@@ -5,7 +5,7 @@ import { routes } from "@/lib/i18n/paths";
 import { buildSearchIndex } from "@/lib/search/index-builder";
 import { SearchDialog } from "@/components/search/SearchDialog";
 import { LanguageSwitcher } from "./LanguageSwitcher";
-import { LogoMark } from "./Logo";
+import { LogoMark, Wordmark } from "./Logo";
 import { MobileMenu } from "./MobileMenu";
 import { NavLinks } from "./NavLinks";
 import { ThemeToggle } from "./ThemeToggle";
@@ -22,7 +22,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
       <div className="container-page relative flex h-16 items-center gap-3">
         <Link href={routes.home(locale)} className="flex shrink-0 items-center gap-2 rounded-lg font-bold tracking-tight">
           <LogoMark />
-          <span className="text-lg">{m.meta.siteName}</span>
+          <Wordmark className="text-lg" />
         </Link>
         <NavLinks links={links} label={m.common.nav.primary} />
         <div className="ml-auto flex items-center gap-1 sm:gap-2">

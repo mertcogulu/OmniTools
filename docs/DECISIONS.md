@@ -96,3 +96,16 @@ output file is unaffected because pdf-lib, not PDF.js, writes it. If previews fa
 still works without them. Thumbnails are kept as small JPEG object URLs, not canvases, to bound
 memory on long documents. Split packages several outputs with `fflate` 0.8.4 (MIT), storing
 entries uncompressed (PDFs are already compressed).
+
+## D-013 — Rebrand from OmniTools to Tulyra (2026-12-21)
+The owner renamed the project to **Tulyra** (wordmark **TULYRA**; philosophy "Every tool. For
+everyone. Always free."). All user-facing text, metadata, docs and package metadata use the new
+name; `lib/brand.ts` holds it, and a unit test keeps every catalog's `meta.siteName` equal to it
+and free of the old name. The wordmark is the name uppercased with CSS, so screen readers say
+"Tulyra". The ring logo mark and favicon carry no lettering and are unchanged. Browser storage
+keys moved from `omnitools:*` to `tulyra:*` without migration: the site was never deployed, so
+no real visitor has saved preferences. Generated PDFs now name Tulyra as producer.
+**Not changed (pending the owner's approval):** the GitHub repository and `origin` URL
+(`mertcogulu/OmniTools`), the local folder name, and the original zip name in `.gitignore`.
+tulyra.com is the *intended* domain only: not purchased or verified, so canonical URLs still come
+from `NEXT_PUBLIC_SITE_URL`.

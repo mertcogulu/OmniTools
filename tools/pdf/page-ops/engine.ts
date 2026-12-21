@@ -45,7 +45,7 @@ export interface SplitResult {
   warnings: PageOpsWarningCode[];
 }
 
-const PRODUCER = "OmniTools (pdf-lib)";
+const PRODUCER = "Tulyra (pdf-lib)";
 
 export function normalizeRotation(value: number): Rotation {
   return ((((Math.round(value / 90) * 90) % 360) + 360) % 360) as Rotation;

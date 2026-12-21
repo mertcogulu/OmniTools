@@ -4,7 +4,7 @@ import { Moon, Sun } from "lucide-react";
 import { useSyncExternalStore } from "react";
 import { useI18n } from "./I18nProvider";
 
-export const THEME_KEY = "omnitools:theme";
+export const THEME_KEY = "tulyra:theme";
 
 /** Inline, render-blocking script that applies the theme before first paint. */
 export const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('${THEME_KEY}');var d=t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;if(d)document.documentElement.classList.add('dark');}catch(e){}})();`;

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import en from "@/messages/en.json";
 import ru from "@/messages/ru.json";
 import tr from "@/messages/tr.json";
+import { BRAND_NAME, BRAND_WORDMARK } from "@/lib/brand";
 import { LOCALES, LOCALE_INFO } from "@/lib/i18n/config";
 import { format, formatBytes, plural } from "@/lib/i18n/format";
 import { localePath, switchLocaleInPath } from "@/lib/i18n/paths";
@@ -112,5 +113,15 @@ describe("locale paths", () => {
     expect(switchLocaleInPath("/en/tools/merge-pdf/", "tr")).toBe("/tr/tools/merge-pdf/");
     expect(switchLocaleInPath("/en", "ru")).toBe("/ru/");
     expect(switchLocaleInPath("/", "ru")).toBe("/ru/");
+  });
+});
+
+describe("brand", () => {
+  it("uses the same brand name in every language and never the former name", () => {
+    expect(BRAND_WORDMARK).toBe(BRAND_NAME.toUpperCase());
+    for (const catalog of [en, tr, ru]) {
+      expect(catalog.meta.siteName).toBe(BRAND_NAME);
+      expect(JSON.stringify(catalog)).not.toMatch(/omni\s*tools/i);
+    }
   });
 });

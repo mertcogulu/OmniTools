@@ -37,7 +37,7 @@ pkgs.sort((a, b) => a.name.localeCompare(b.name) || a.version.localeCompare(b.ve
 const unique = pkgs.filter((p, i) => i === 0 || p.name !== pkgs[i - 1].name || p.version !== pkgs[i - 1].version);
 
 let md = "# Third-party notices\n\n";
-md += "Production (non-dev) dependencies of OmniTools and their licenses. Most are bundled into the\n";
+md += "Production (non-dev) dependencies of Tulyra and their licenses. Most are bundled into the\n";
 md += "JavaScript sent to browsers; a few (e.g. caniuse-lite, used by the CSS build) are build-time only.\n";
 md += "Next.js's optional native image libraries (sharp, @img/*) are excluded: the static export does not use them.\n";
 md += "PDF.js's optional Node.js canvas (@napi-rs/*) is excluded: it is only used outside the browser and is never shipped to visitors.\n";

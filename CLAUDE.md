@@ -3,6 +3,9 @@
 Read [AGENTS.md](AGENTS.md) first. It points to the full project specification in `docs/`
 and contains the per-tool checklist. Its rules apply to Claude in full.
 
+The brand is **Tulyra** (formerly OmniTools). The repository and remote keep the old name until
+the owner approves renaming them.
+
 ## Git and authorship rules (owner-mandated, permanent)
 
 These repeat the rules in AGENTS.md so they're never missed:

@@ -1,7 +1,7 @@
 import type { IconName } from "@/components/ui/icon-names";
 
 /**
- * The 20 categories of the OmniTools catalog. `catalogName` must match the
+ * The 20 categories of the Tulyra catalog. `catalogName` must match the
  * `category` field used in catalog/tool-catalog.json exactly.
  * Localized names and descriptions live in messages/<locale>.json under
  * `categories.<id>`.

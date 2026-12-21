@@ -1,8 +1,8 @@
 {
   "meta": {
-    "siteName": "OmniTools",
-    "slogan": "Her araç. Herkes için.",
-    "homeTitle": "OmniTools — tarayıcınızda çalışan ücretsiz çevrimiçi araçlar",
+    "siteName": "Tulyra",
+    "slogan": "Her araç. Herkes için. Her zaman ücretsiz.",
+    "homeTitle": "Tulyra — tarayıcınızda çalışan ücretsiz çevrimiçi araçlar",
     "homeDescription": "Ücretsiz ve gizlilik odaklı çevrimiçi araçlar. Kayıt yok, reklam yok, filigran yok. Dosyalarınız kendi cihazınızda işlenir ve asla yüklenmez."
   },
   "common": {
@@ -147,7 +147,7 @@
     },
     "localePicker": {
       "title": "Dilinizi seçin",
-      "redirecting": "OmniTools kendi dilinizde açılıyor…"
+      "redirecting": "Tulyra kendi dilinizde açılıyor…"
     },
     "pageTool": {
       "addFile": "PDF dosyası ekle",
@@ -207,7 +207,7 @@
     }
   },
   "home": {
-    "heroTitle": "Her araç. Herkes için.",
+    "heroTitle": "Her araç. Herkes için. Her zaman ücretsiz.",
     "heroSubtitle": "Tarayıcınızda çalışan ücretsiz çevrimiçi araçlar. Kayıt yok, reklam yok, filigran yok — ve dosyalarınız cihazınızdan hiç çıkmaz.",
     "universalTitle": "Neler yapabileceğinizi görmek için bir dosya bırakın",
     "universalHint": "Araç önermek için dosyanın içeriğini yerel olarak kontrol ederiz. Hiçbir şey yüklenmez.",
@@ -313,11 +313,11 @@
   "pages": {
     "allTools": {
       "title": "Tüm araçlar",
-      "metaDescription": "Kullanıma hazır tüm OmniTools araçları, kategorilere göre. Ücretsiz, kayıt gerekmez, tarayıcınızda işlenir.",
+      "metaDescription": "Kullanıma hazır tüm Tulyra araçları, kategorilere göre. Ücretsiz, kayıt gerekmez, tarayıcınızda işlenir.",
       "intro": "{released} araç kullanıma hazır. Araçları yalnızca gerçekten çalıştıklarında ve otomatik testleri geçtiklerinde ekliyoruz."
     },
     "category": {
-      "metaDescription": "OmniTools'ta {name} araçları: {description} Ücretsiz, kayıt gerekmez, tarayıcınızda işlenir.",
+      "metaDescription": "Tulyra'da {name} araçları: {description} Ücretsiz, kayıt gerekmez, tarayıcınızda işlenir.",
       "available": "Şu anda kullanılabilir",
       "noneYet": "Bu kategoride henüz kullanılabilir bir araç yok.",
       "plannedTitle": "Bu kategori için planlananlar",
@@ -325,8 +325,8 @@
     },
     "roadmap": {
       "title": "Yol haritası",
-      "metaDescription": "OmniTools'un sırada ne geliştirdiği ve her aracın yayından önce geçmesi gereken kurallar.",
-      "intro": "OmniTools küçük ve test edilmiş adımlarla büyür. Bir araç, yalnızca gerçek ve doğrulanmış çıktı ürettikten sonra sitede yer alır.",
+      "metaDescription": "Tulyra'nın sırada ne geliştirdiği ve her aracın yayından önce geçmesi gereken kurallar.",
+      "intro": "Tulyra küçük ve test edilmiş adımlarla büyür. Bir araç, yalnızca gerçek ve doğrulanmış çıktı ürettikten sonra sitede yer alır.",
       "stages": [
         {
           "title": "Temel",
@@ -365,8 +365,8 @@
     },
     "about": {
       "title": "Hakkında ve gizlilik",
-      "metaDescription": "OmniTools nasıl çalışır, dosyalarınıza ne olur ve projenin arkasındaki ilkeler.",
-      "intro": "OmniTools, kâr amacıyla değil, faydalı olmak için yapılmış ücretsiz bir günlük araç koleksiyonudur.",
+      "metaDescription": "Tulyra nasıl çalışır, dosyalarınıza ne olur ve projenin arkasındaki ilkeler.",
+      "intro": "Tulyra, kâr amacıyla değil, faydalı olmak için yapılmış, herkes için ücretsiz ve evrensel bir çevrimiçi araç kutusudur.",
       "principlesTitle": "İlkeler",
       "principles": [
         "Kayıt, abonelik, reklam veya filigran olmadan ücretsiz kullanım.",

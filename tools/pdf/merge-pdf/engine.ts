@@ -88,8 +88,8 @@ export async function mergePdfs(sources: readonly PdfSource[], options: MergeOpt
   throwIfAborted(signal);
 
   const now = new Date();
-  merged.setProducer("OmniTools Merge PDF (pdf-lib)");
-  merged.setCreator("OmniTools");
+  merged.setProducer("Tulyra Merge PDF (pdf-lib)");
+  merged.setCreator("Tulyra");
   merged.setCreationDate(now);
   merged.setModificationDate(now);
 

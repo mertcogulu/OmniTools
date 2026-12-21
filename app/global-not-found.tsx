@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BRAND_NAME } from "@/lib/brand";
 import "./globals.css";
 import { LOCALES, LOCALE_INFO } from "@/lib/i18n/config";
 import { getMessages } from "@/lib/i18n/messages";
@@ -6,7 +7,7 @@ import { routes } from "@/lib/i18n/paths";
 import { THEME_INIT_SCRIPT } from "@/components/layout/ThemeToggle";
 
 export const metadata: Metadata = {
-  title: "404 · OmniTools",
+  title: `404 · ${BRAND_NAME}`,
   robots: { index: false, follow: true },
 };
 

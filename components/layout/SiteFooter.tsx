@@ -3,7 +3,7 @@ import { CATEGORIES } from "@/lib/registry";
 import { LOCALE_INFO, type Locale } from "@/lib/i18n/config";
 import { getMessages } from "@/lib/i18n/messages";
 import { routes } from "@/lib/i18n/paths";
-import { LogoMark } from "./Logo";
+import { LogoMark, Wordmark } from "./Logo";
 
 export function SiteFooter({ locale }: { locale: Locale }) {
   const m = getMessages(locale);
@@ -11,8 +11,8 @@ export function SiteFooter({ locale }: { locale: Locale }) {
     <footer className="border-border bg-surface mt-16 border-t">
       <div className="container-page grid gap-10 py-10 md:grid-cols-[1.2fr_2fr_1fr]">
         <div>
-          <p className="flex items-center gap-2 font-bold">
-            <LogoMark size={24} /> {m.meta.siteName}
+          <p className="flex items-center gap-2">
+            <LogoMark size={24} /> <Wordmark />
           </p>
           <p className="text-muted mt-3 text-sm">{m.common.footer.tagline}</p>
           <p className="text-muted mt-3 text-sm">{m.common.footer.principles}</p>

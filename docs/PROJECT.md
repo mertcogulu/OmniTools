@@ -1,7 +1,12 @@
-# OmniTools — project specification
+# Tulyra — project specification
 
 ## Mission
-Build a global, free, privacy-conscious, accessible digital toolbox for everyday users, students, developers, designers and office workers. Optimize for useful completed tasks, repeat visits, organic discovery, sharing and community contributions, not revenue. OmniTools is a working name only; verify trademark/domain before public branding.
+Build a global, free, privacy-conscious, accessible digital toolbox for everyday users, students, developers, designers and office workers. Optimize for useful completed tasks, repeat visits, organic discovery, sharing and community contributions, not revenue. The official brand is **Tulyra** (wordmark TULYRA; formerly the working name OmniTools). Target domain tulyra.com is not yet purchased or verified; verify the domain and trademark before public launch.
+
+## Brand
+- Name: Tulyra · Wordmark: TULYRA · Core philosophy: “Every tool. For everyone. Always free.”
+- Positioning: a free, universal online toolbox for everyone.
+- Personality: modern, minimal, innovative, trustworthy and global.
 
 ## Non-negotiables
 - No subscriptions, paywalls, mandatory accounts, watermarks, ads or artificial daily quotas. Technical safety limits (memory, file size, time, concurrency and abuse protection) are permitted, must be disclosed, and must never be presented as upsells.
