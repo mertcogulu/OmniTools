@@ -6,6 +6,7 @@ import { useI18n } from "@/components/layout/I18nProvider";
 import { FileDropzone } from "@/components/tool-ui/FileDropzone";
 import { takeHandedOffFiles } from "@/lib/artifacts/handoff";
 import { format, formatBytes, plural } from "@/lib/i18n/format";
+import type { Messages } from "@/lib/i18n/messages";
 import { recordRecent } from "@/lib/storage/local-prefs";
 import { ToolError, type ToolErrorCode } from "@/lib/validation/errors";
 import { sanitizeFileName, validateFileSet } from "@/lib/validation/files";
@@ -39,7 +40,8 @@ function createClient() {
   );
 }
 
-export default function MergePdfTool({ slug, input, messages }: ToolUiProps) {
+export default function MergePdfTool({ slug, input, messages: toolMessages }: ToolUiProps) {
+  const messages = toolMessages as Messages["tools"]["merge-pdf"];
   const { locale, common } = useI18n();
   const ui = messages.ui;
   const [items, setItems] = useState<Item[]>([]);

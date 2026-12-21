@@ -11,6 +11,11 @@ import type { ToolUiProps } from "./types";
 
 const loaders: Record<string, ComponentType<ToolUiProps>> = {
   "merge-pdf": dynamic(() => import("./pdf/merge-pdf/MergePdfTool"), { ssr: false, loading: () => <ToolLoading /> }),
+  "split-pdf": dynamic(() => import("./pdf/page-ops/tools").then((m) => m.SplitPdfTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "extract-pdf-pages": dynamic(() => import("./pdf/page-ops/tools").then((m) => m.ExtractPdfPagesTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "delete-pdf-pages": dynamic(() => import("./pdf/page-ops/tools").then((m) => m.DeletePdfPagesTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "reorder-pdf-pages": dynamic(() => import("./pdf/page-ops/tools").then((m) => m.ReorderPdfPagesTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "rotate-pdf-pages": dynamic(() => import("./pdf/page-ops/tools").then((m) => m.RotatePdfPagesTool), { ssr: false, loading: () => <ToolLoading /> }),
 };
 
 export function ToolRenderer(props: ToolUiProps) {

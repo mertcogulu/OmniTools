@@ -141,9 +141,15 @@ export default async function ToolPage({ params }: Props) {
               <Gauge size={18} aria-hidden="true" /> {m.common.limits.title}
             </h2>
             <ul className="mt-2 space-y-1">
-              <li>{format(m.common.limits.files, { min: tool.input.minFiles, max: tool.input.maxFiles })}</li>
-              <li>{format(m.common.limits.fileSize, { size: formatBytes(tool.input.maxFileBytes, locale) })}</li>
-              <li>{format(m.common.limits.totalSize, { size: formatBytes(tool.input.maxTotalBytes, locale) })}</li>
+              {tool.input.maxFiles === 1 ? (
+                <li>{format(m.common.limits.oneFile, { size: formatBytes(tool.input.maxFileBytes, locale) })}</li>
+              ) : (
+                <>
+                  <li>{format(m.common.limits.files, { min: tool.input.minFiles, max: tool.input.maxFiles })}</li>
+                  <li>{format(m.common.limits.fileSize, { size: formatBytes(tool.input.maxFileBytes, locale) })}</li>
+                  <li>{format(m.common.limits.totalSize, { size: formatBytes(tool.input.maxTotalBytes, locale) })}</li>
+                </>
+              )}
             </ul>
             <p className="text-muted mt-2 text-xs">{m.common.limits.why}</p>
           </div>

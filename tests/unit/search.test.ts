@@ -1,3 +1,4 @@
+import { getReleasedTools } from "@/lib/registry";
 import { describe, expect, it } from "vitest";
 import { LOCALES } from "@/lib/i18n/config";
 import { buildSearchIndex } from "@/lib/search/index-builder";
@@ -19,10 +20,11 @@ describe("search index", () => {
     for (const l of LOCALES) {
       const idx = buildSearchIndex(l);
       const tools = idx.filter((i) => i.kind === "tool").map((i) => i.id);
-      expect(tools).toEqual(["merge-pdf"]);
+      expect(tools).toEqual(getReleasedTools().map((t) => t.slug));
+      expect(tools).toContain("split-pdf");
       expect(idx.filter((i) => i.kind === "category")).toHaveLength(20);
-      // "split-pdf" is planned: it must not be a searchable tool.
-      expect(tools).not.toContain("split-pdf");
+      // "compress-pdf" is planned: it must not be a searchable tool.
+      expect(tools).not.toContain("compress-pdf");
     }
   });
 
