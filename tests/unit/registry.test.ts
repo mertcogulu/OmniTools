@@ -1,0 +1,80 @@
+import { existsSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { ICON_NAMES } from "@/components/ui/icon-names";
+import { LOCALES } from "@/lib/i18n/config";
+import { getToolMessages } from "@/lib/i18n/messages";
+import { CATALOG } from "@/lib/registry/catalog";
+import { CATEGORIES, categoryIdForCatalogName } from "@/lib/registry/categories";
+import { getCategoryStats, getPlannedInCategory, getReleasedTools, getRelatedReleasedTools } from "@/lib/registry";
+import { TOOLS } from "@/lib/registry/tools";
+
+const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+describe("planned catalog", () => {
+  it("contains 500 entries with unique ids and slugs", () => {
+    expect(CATALOG).toHaveLength(500);
+    expect(new Set(CATALOG.map((e) => e.id)).size).toBe(500);
+    expect(new Set(CATALOG.map((e) => e.slug)).size).toBe(500);
+  });
+
+  it("uses valid slugs, ids and known categories", () => {
+    for (const e of CATALOG) {
+      expect(e.slug, e.id).toMatch(SLUG_RE);
+      expect(e.id).toMatch(/^T\d{3}$/);
+      expect(categoryIdForCatalogName(e.category), e.category).toBeDefined();
+      expect(["L", "H", "S"]).toContain(e.processingCandidate);
+    }
+  });
+
+  it("maps 25 entries to each of the 20 categories", () => {
+    expect(CATEGORIES).toHaveLength(20);
+    for (const c of CATEGORIES) expect(CATALOG.filter((e) => categoryIdForCatalogName(e.category) === c.id), c.id).toHaveLength(25);
+    expect(new Set(CATEGORIES.map((c) => c.id)).size).toBe(20);
+  });
+});
+
+describe("tool registry", () => {
+  it("has unique ids and slugs that match the catalog", () => {
+    expect(new Set(TOOLS.map((t) => t.slug)).size).toBe(TOOLS.length);
+    expect(new Set(TOOLS.map((t) => t.id)).size).toBe(TOOLS.length);
+    for (const t of TOOLS) {
+      const entry = CATALOG.find((e) => e.id === t.id);
+      expect(entry, t.id).toBeDefined();
+      expect(entry!.slug).toBe(t.slug);
+      expect(categoryIdForCatalogName(entry!.category)).toBe(t.category);
+    }
+  });
+
+  it("enforces the release gate for every released tool", () => {
+    for (const t of getReleasedTools()) {
+      // Localized content in every locale.
+      for (const l of LOCALES) expect(getToolMessages(l, t.slug), `${t.slug}/${l}`).toBeDefined();
+      // Declared tests exist on disk, including a browser (e2e) test.
+      expect(t.tests.length).toBeGreaterThan(0);
+      for (const f of t.tests) expect(existsSync(f), f).toBe(true);
+      expect(t.tests.some((f) => f.startsWith("tests/e2e/"))).toBe(true);
+      // A local badge requires network verification.
+      if (t.processing === "local") expect(t.privacyVerified).toBe(true);
+      expect(ICON_NAMES).toContain(t.icon);
+      // Sane limits.
+      expect(t.input.minFiles).toBeGreaterThanOrEqual(1);
+      expect(t.input.maxFiles).toBeGreaterThanOrEqual(t.input.minFiles);
+      expect(t.input.maxTotalBytes).toBeGreaterThanOrEqual(t.input.maxFileBytes);
+      expect(t.input.kinds.length).toBeGreaterThan(0);
+    }
+  });
+
+  it("never links related tools that are not released", () => {
+    const released = new Set(getReleasedTools().map((t) => t.slug));
+    for (const t of TOOLS) for (const r of getRelatedReleasedTools(t)) expect(released.has(r.slug)).toBe(true);
+  });
+
+  it("excludes implemented tools from planned lists and counts correctly", () => {
+    expect(getPlannedInCategory("pdf").some((e) => e.slug === "merge-pdf")).toBe(false);
+    const stats = getCategoryStats();
+    const released = stats.reduce((n, s) => n + s.released, 0);
+    const planned = stats.reduce((n, s) => n + s.planned, 0);
+    expect(released).toBe(getReleasedTools().length);
+    expect(planned + TOOLS.length).toBe(500);
+  });
+});

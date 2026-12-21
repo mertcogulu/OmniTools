@@ -1,0 +1,43 @@
+import type { FileKind } from "@/lib/registry/types";
+
+/**
+ * Identify a file by its content signature ("magic bytes"), never by name or
+ * declared MIME type alone (ARCHITECTURE.md: "Do not trust extensions alone").
+ * Only the first few KB are needed; pass a slice for large files.
+ */
+export const SIGNATURE_PROBE_BYTES = 1024;
+
+function startsWith(bytes: Uint8Array, sig: readonly number[], offset = 0): boolean {
+  if (bytes.length < offset + sig.length) return false;
+  for (let i = 0; i < sig.length; i++) if (bytes[offset + i] !== sig[i]) return false;
+  return true;
+}
+
+const PDF_MAGIC = [0x25, 0x50, 0x44, 0x46, 0x2d]; // "%PDF-"
+
+/**
+ * The PDF spec requires "%PDF-" at offset 0, but real-world readers (and
+ * Acrobat) accept it anywhere in the first 1024 bytes, e.g. after a BOM or
+ * junk prefix written by some generators. We follow the same tolerance.
+ */
+export function findPdfHeaderOffset(bytes: Uint8Array): number {
+  const limit = Math.min(bytes.length, SIGNATURE_PROBE_BYTES) - PDF_MAGIC.length;
+  for (let i = 0; i <= limit; i++) if (startsWith(bytes, PDF_MAGIC, i)) return i;
+  return -1;
+}
+
+export function detectFileKind(bytes: Uint8Array): FileKind | null {
+  if (findPdfHeaderOffset(bytes) >= 0) return "pdf";
+  if (startsWith(bytes, [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])) return "png";
+  if (startsWith(bytes, [0xff, 0xd8, 0xff])) return "jpeg";
+  if (startsWith(bytes, [0x47, 0x49, 0x46, 0x38])) return "gif";
+  if (startsWith(bytes, [0x52, 0x49, 0x46, 0x46]) && startsWith(bytes, [0x57, 0x45, 0x42, 0x50], 8)) return "webp";
+  if (startsWith(bytes, [0x50, 0x4b, 0x03, 0x04]) || startsWith(bytes, [0x50, 0x4b, 0x05, 0x06])) return "zip";
+  return null;
+}
+
+/** Read just enough of a Blob to identify it. */
+export async function sniffBlob(blob: Blob): Promise<FileKind | null> {
+  const head = new Uint8Array(await blob.slice(0, SIGNATURE_PROBE_BYTES).arrayBuffer());
+  return detectFileKind(head);
+}

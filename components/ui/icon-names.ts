@@ -1,0 +1,9 @@
+/** Icon names allowed in the registry. Kept separate so data files stay JSX-free. */
+export const ICON_NAMES = [
+  "FileText", "FileOutput", "Images", "Crop", "FolderArchive", "Clapperboard",
+  "AudioLines", "Briefcase", "Type", "Braces", "Table", "Calculator", "Wallet",
+  "QrCode", "Palette", "ShieldCheck", "Globe", "GraduationCap", "ScanText", "Box",
+  "Combine",
+] as const;
+
+export type IconName = (typeof ICON_NAMES)[number];

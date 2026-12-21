@@ -1,0 +1,391 @@
+{
+  "meta": {
+    "siteName": "OmniTools",
+    "slogan": "Every tool. For everyone.",
+    "homeTitle": "OmniTools — free online tools that run in your browser",
+    "homeDescription": "Free, privacy-first online tools. No sign-up, no ads, no watermarks. Files are processed on your own device and never uploaded."
+  },
+  "common": {
+    "skipToContent": "Skip to main content",
+    "nav": {
+      "home": "Home",
+      "allTools": "All tools",
+      "categories": "Categories",
+      "roadmap": "Roadmap",
+      "about": "About & privacy",
+      "primary": "Main navigation",
+      "breadcrumb": "Breadcrumb"
+    },
+    "header": {
+      "openMenu": "Open menu",
+      "closeMenu": "Close menu",
+      "close": "Close",
+      "language": "Language",
+      "themeToggle": "Switch color theme",
+      "themeLight": "Light theme",
+      "themeDark": "Dark theme"
+    },
+    "search": {
+      "label": "Search tools",
+      "placeholder": "Search tools, e.g. “merge pdf”",
+      "open": "Search",
+      "shortcut": "Press / to search",
+      "noResults": "No released tool matches “{query}”.",
+      "noResultsHint": "Many more tools are planned — see the roadmap.",
+      "results": {
+        "one": "{count} result",
+        "other": "{count} results"
+      },
+      "tools": "Tools",
+      "categories": "Categories"
+    },
+    "badges": {
+      "local": "Processed on your device",
+      "localDescription": "Your files are processed by your browser and are never uploaded to a server.",
+      "free": "Free, no sign-up",
+      "noWatermark": "No watermark"
+    },
+    "status": {
+      "released": "Available",
+      "planned": "Planned",
+      "plannedNote": "Not available yet"
+    },
+    "counts": {
+      "tools": {
+        "one": "{count} tool",
+        "other": "{count} tools"
+      },
+      "planned": {
+        "one": "{count} planned",
+        "other": "{count} planned"
+      },
+      "files": {
+        "one": "{count} file",
+        "other": "{count} files"
+      },
+      "pages": {
+        "one": "{count} page",
+        "other": "{count} pages"
+      }
+    },
+    "dropzone": {
+      "title": "Drop files here",
+      "or": "or",
+      "browse": "Choose files",
+      "dragActive": "Release to add the files",
+      "accepted": "Accepted: {formats}",
+      "addedAnnouncement": {
+        "one": "{count} file added",
+        "other": "{count} files added"
+      }
+    },
+    "actions": {
+      "download": "Download",
+      "startOver": "Start over",
+      "cancel": "Cancel",
+      "remove": "Remove {name}",
+      "moveUp": "Move {name} up",
+      "moveDown": "Move {name} down",
+      "clearAll": "Remove all",
+      "sortByName": "Sort by name",
+      "retry": "Try again",
+      "backToFiles": "Back to files"
+    },
+    "limits": {
+      "title": "Limits",
+      "files": "{min}–{max} files per run",
+      "fileSize": "Up to {size} per file",
+      "totalSize": "Up to {size} in total",
+      "why": "These are technical safety limits so your browser doesn't run out of memory. They are not quotas — you can run the tool as often as you like."
+    },
+    "errors": {
+      "not_pdf": "This file isn't a PDF. Its content doesn't start with a PDF header, whatever the file name says.",
+      "encrypted": "This PDF is password-protected. Remove the password in the program that created it, then try again.",
+      "corrupt": "This PDF appears to be damaged and couldn't be read.",
+      "empty_file": "This file is empty.",
+      "no_pages": "This PDF has no pages.",
+      "file_too_large": "This file is larger than the {size} safety limit for processing in your browser.",
+      "total_too_large": "Together the files exceed the {size} safety limit.",
+      "too_few_files": "Add at least {min} files.",
+      "too_many_files": "You can use up to {max} files at once.",
+      "aborted": "Cancelled. Nothing was saved.",
+      "worker_unavailable": "Your browser blocked background processing. Try a current version of Chrome, Firefox, Safari or Edge.",
+      "out_of_memory": "Your device ran out of memory. Try fewer or smaller files.",
+      "unknown": "Something went wrong while processing. Your files never left your device."
+    },
+    "favorites": {
+      "add": "Add to favorites",
+      "remove": "Remove from favorites",
+      "title": "Your favorites",
+      "recent": "Recently used",
+      "storedLocally": "Stored only in this browser."
+    },
+    "tool": {
+      "howTo": "How to use",
+      "faq": "Questions",
+      "related": "Related tools",
+      "privacy": "Privacy",
+      "privacyBody": "This tool runs entirely in your browser using {engine}. Your files are not uploaded, stored or seen by anyone. You can disconnect from the internet after the page loads and it still works.",
+      "formats": "Formats",
+      "input": "Input",
+      "output": "Output",
+      "noscript": "This tool needs JavaScript, because all processing happens in your browser."
+    },
+    "footer": {
+      "tagline": "Free, open, privacy-first tools that run in your browser.",
+      "principles": "No sign-up · No ads · No watermarks · No uploads for local tools",
+      "project": "Project",
+      "language": "Language",
+      "translationNote": "This translation has not yet been reviewed by a native speaker."
+    },
+    "notFound": {
+      "title": "Page not found",
+      "body": "This page doesn't exist, or the tool isn't available yet.",
+      "home": "Go to the home page"
+    },
+    "localePicker": {
+      "title": "Choose your language",
+      "redirecting": "Opening OmniTools in your language…"
+    }
+  },
+  "home": {
+    "heroTitle": "Every tool. For everyone.",
+    "heroSubtitle": "Free online tools that run in your browser. No sign-up, no ads, no watermarks — and your files never leave your device.",
+    "universalTitle": "Drop a file to see what you can do with it",
+    "universalHint": "We check the file's content locally to suggest tools. Nothing is uploaded.",
+    "universalDetected": "Detected: {kinds}",
+    "universalUnknown": "We don't have a tool for this file type yet.",
+    "universalSuggestions": "Tools for these files",
+    "availableTitle": "Available tools",
+    "availableSubtitle": "{released} ready to use · {planned} more on the roadmap",
+    "categoriesTitle": "Browse by category",
+    "privacyTitle": "Private by design",
+    "privacyPoints": [
+      "Files are processed by your browser, on your device.",
+      "No account, no tracking cookies, no advertising.",
+      "Safety limits are shown up front and are never upsells.",
+      "Open-source intent: the code will be public for anyone to inspect."
+    ],
+    "roadmapTitle": "Built in the open, one real tool at a time",
+    "roadmapBody": "We only publish tools that actually work and pass automated tests. The full plan covers around 500 tools in 20 categories.",
+    "roadmapLink": "See the roadmap"
+  },
+  "categories": {
+    "pdf": {
+      "name": "PDF",
+      "description": "Merge, split, reorder and organize PDF pages."
+    },
+    "pdf-conversion": {
+      "name": "PDF conversion",
+      "description": "Convert PDFs to and from images, text and other formats."
+    },
+    "image-conversion": {
+      "name": "Image conversion",
+      "description": "Convert between JPG, PNG, WebP and other image formats."
+    },
+    "image-editing": {
+      "name": "Image editing",
+      "description": "Resize, crop, compress and adjust images."
+    },
+    "archive-files": {
+      "name": "Archives & files",
+      "description": "Create and extract ZIP archives and inspect files."
+    },
+    "video": {
+      "name": "Video",
+      "description": "Trim, convert and process video files."
+    },
+    "audio": {
+      "name": "Audio",
+      "description": "Cut, convert and process audio files."
+    },
+    "office-documents": {
+      "name": "Office & documents",
+      "description": "Work with Word, Excel, PowerPoint and other documents."
+    },
+    "text": {
+      "name": "Text",
+      "description": "Count, clean, compare and transform text."
+    },
+    "developer": {
+      "name": "Developer",
+      "description": "Format, validate, encode and decode code and data."
+    },
+    "data-spreadsheet": {
+      "name": "Data & spreadsheets",
+      "description": "Convert and clean CSV, JSON and spreadsheet data."
+    },
+    "math-units": {
+      "name": "Math & units",
+      "description": "Calculators and unit converters."
+    },
+    "daily-finance": {
+      "name": "Daily life & finance",
+      "description": "Everyday calculators for dates, money and health."
+    },
+    "qr-generators": {
+      "name": "QR & generators",
+      "description": "Create QR codes, barcodes and other generated content."
+    },
+    "design-web": {
+      "name": "Design & web",
+      "description": "Colors, CSS, icons and web design helpers."
+    },
+    "security-privacy": {
+      "name": "Security & privacy",
+      "description": "Passwords, hashes, encryption and privacy helpers."
+    },
+    "internet-network": {
+      "name": "Internet & network",
+      "description": "URLs, DNS, IP and other network utilities."
+    },
+    "student-productivity": {
+      "name": "Students & productivity",
+      "description": "Study, planning and productivity helpers."
+    },
+    "ocr-ai": {
+      "name": "OCR & AI",
+      "description": "Text recognition and optional AI-assisted tools."
+    },
+    "3d-engineering": {
+      "name": "3D & engineering",
+      "description": "3D model viewers and engineering calculators."
+    }
+  },
+  "pages": {
+    "allTools": {
+      "title": "All tools",
+      "metaDescription": "Every OmniTools tool that is ready to use, by category. Free, no sign-up, processed in your browser.",
+      "intro": "{released} tools are ready to use. We add tools only when they work for real and pass automated tests."
+    },
+    "category": {
+      "metaDescription": "{name} tools on OmniTools: {description} Free, no sign-up, processed in your browser.",
+      "available": "Available now",
+      "noneYet": "No tools in this category are available yet.",
+      "plannedTitle": "Planned for this category",
+      "plannedIntro": "These tools are on the roadmap and not available yet. Names are working titles in English."
+    },
+    "roadmap": {
+      "title": "Roadmap",
+      "metaDescription": "What OmniTools is building next, and the rules every tool must pass before release.",
+      "intro": "OmniTools grows in small, tested steps. A tool appears on the site only after it produces real, verified output.",
+      "stages": [
+        {
+          "title": "Foundation",
+          "body": "Site structure, design system, languages, search and the tool registry."
+        },
+        {
+          "title": "First tool",
+          "body": "Merge PDF, fully in the browser, with automated tests."
+        },
+        {
+          "title": "Launch set",
+          "body": "20 everyday tools: PDF, images, ZIP, text, JSON and QR codes."
+        },
+        {
+          "title": "Local expansion",
+          "body": "Many more tools that run on your device, category by category."
+        },
+        {
+          "title": "Heavy formats",
+          "body": "Video, audio and Office documents, after quality and cost checks."
+        },
+        {
+          "title": "Optional extras",
+          "body": "Opt-in AI and network features, workflows and offline support."
+        }
+      ],
+      "current": "Current stage",
+      "byCategory": "Planned tools by category",
+      "rules": "Release rules",
+      "rulesList": [
+        "It performs the real operation and produces a valid result.",
+        "It is covered by automated tests with real files.",
+        "Its limits, formats and privacy behavior are stated accurately.",
+        "It is accessible by keyboard and screen reader."
+      ]
+    },
+    "about": {
+      "title": "About & privacy",
+      "metaDescription": "How OmniTools works, what happens to your files, and the principles behind the project.",
+      "intro": "OmniTools is a free collection of everyday tools, built to be useful rather than profitable.",
+      "principlesTitle": "Principles",
+      "principles": [
+        "Free to use, with no sign-up, subscriptions, ads or watermarks.",
+        "Tools run in your browser whenever technically possible.",
+        "Technical limits are disclosed, never used as upsells.",
+        "Only tools that genuinely work are published."
+      ],
+      "privacyTitle": "What happens to your files",
+      "privacyBody": "Tools marked “Processed on your device” work entirely inside your browser. Your files are read into memory on your device, processed there, and offered back to you as a download. They are not uploaded, logged or stored. Closing the tab discards them.",
+      "storageTitle": "What we store",
+      "storageBody": "Your theme, favorites and recently used tools are saved in your browser's local storage so the site can remember them. Only tool names are stored — never file names or contents. Nothing is sent to us.",
+      "analyticsTitle": "Analytics",
+      "analyticsBody": "The site currently collects no analytics. If anonymous, aggregate usage counts are added later, they will exclude file names, file contents and personal identifiers, and this page will say so.",
+      "technicalTitle": "Technical safeguards",
+      "technicalBody": "Pages are served with a Content Security Policy that only allows connections back to this site, so tool code cannot send data to third parties. File types are checked by content, not just by name.",
+      "contactTitle": "Feedback",
+      "contactBody": "The project is preparing its public source repository. Once it is published, issues and feature requests will be welcome there."
+    }
+  },
+  "tools": {
+    "merge-pdf": {
+      "name": "Merge PDF",
+      "short": "Combine several PDF files into one, in the order you choose.",
+      "metaTitle": "Merge PDF — combine PDF files online, free and private",
+      "metaDescription": "Combine multiple PDF files into one document in your browser. Reorder files, no upload, no sign-up, no watermark.",
+      "keywords": [
+        "merge pdf",
+        "combine pdf",
+        "join pdf",
+        "pdf merger",
+        "append pdf"
+      ],
+      "howTo": [
+        "Add two or more PDF files with the button or by dragging them onto the page.",
+        "Put the files in the order you want with the up and down arrows.",
+        "Choose “Merge PDFs” and download the combined file."
+      ],
+      "faq": [
+        {
+          "q": "Are my files uploaded?",
+          "a": "No. Merging happens in your browser using the open-source pdf-lib library. Your files stay on your device."
+        },
+        {
+          "q": "Will the quality change?",
+          "a": "No. Pages are copied as they are — text stays selectable and images are not recompressed."
+        },
+        {
+          "q": "Can I merge password-protected PDFs?",
+          "a": "Not directly. Remove the password first in the program that created the file, then merge it here."
+        },
+        {
+          "q": "What is not kept?",
+          "a": "Bookmarks (the outline panel) are not carried over, and form fields stay visible but can no longer be filled in. We show a notice when this affects your files."
+        }
+      ],
+      "ui": {
+        "addFiles": "Add PDF files",
+        "dropTitle": "Drop PDF files here",
+        "orderHint": "Files are merged from top to bottom.",
+        "checking": "Checking…",
+        "fileError": "Can't be used",
+        "outputName": "File name",
+        "merge": "Merge PDFs",
+        "needMore": "Add at least 2 valid PDF files to merge.",
+        "removeInvalid": "Remove the files marked “Can't be used” to continue.",
+        "progress": "Merging file {done} of {total}…",
+        "writing": "Writing the merged file…",
+        "resultTitle": "Your merged PDF is ready",
+        "resultSummary": "{pages} · {size}",
+        "notices": "Notes about the result",
+        "summary": "{files} · {pages} · {size}",
+        "position": "Position {position} of {total}"
+      },
+      "warnings": {
+        "forms_not_preserved": "“{file}”: form fields remain visible but can no longer be filled in.",
+        "outline_not_preserved": "“{file}”: bookmarks were not carried over."
+      }
+    }
+  }
+}

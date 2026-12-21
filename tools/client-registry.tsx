@@ -1,0 +1,20 @@
+"use client";
+
+/**
+ * Maps a tool slug to its lazily loaded client UI. Each tool's code (and its
+ * engine/worker) is downloaded only on that tool's page, never on the home page.
+ */
+import dynamic from "next/dynamic";
+import type { ComponentType } from "react";
+import { ToolLoading } from "@/components/tool-ui/ToolLoading";
+import type { ToolUiProps } from "./types";
+
+const loaders: Record<string, ComponentType<ToolUiProps>> = {
+  "merge-pdf": dynamic(() => import("./pdf/merge-pdf/MergePdfTool"), { ssr: false, loading: () => <ToolLoading /> }),
+};
+
+export function ToolRenderer(props: ToolUiProps) {
+  const Cmp = loaders[props.slug];
+  if (!Cmp) return null;
+  return <Cmp {...props} />;
+}
