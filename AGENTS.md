@@ -39,6 +39,14 @@ for every deviation or new dependency.
 **Before every commit** run `npm run check` (lint, typecheck, unit/integration tests, build)
 and `npm run test:e2e`. Do not commit if any of them fails; report the failure instead.
 
+**When dependencies change** (`package.json` or `package-lock.json`): change them only with npm
+commands (`npm install`, `npm uninstall`, `npm install <pkg> --save`/`--save-dev`), never by
+editing `package.json` by hand. Then verify in a fresh clone, because a local `node_modules` can
+hide a missing or mis-declared package:
+`git clone . <scratch dir>`, apply the uncommitted changes there, run `npm ci`, `npm run check`
+and `npm run test:e2e`, then delete the clone. Also run `npm run notices` and commit any change
+to `THIRD_PARTY_NOTICES.md`.
+
 **Authorship**
 - Every commit must use the owner's own verified GitHub identity as both author and committer,
   taken from the existing Git configuration. Check it before committing.

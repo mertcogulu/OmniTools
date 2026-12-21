@@ -14,6 +14,8 @@ These repeat the rules in AGENTS.md so they're never missed:
   "Create a merge commit" (never squash or rebase). `main` and `develop` are protected: no direct
   pushes, force-pushes or deletion, for admins too. Releases into `main` need the owner's approval.
 - Before every commit, run `npm run check` and `npm run test:e2e`. Do not commit on failure.
+- When dependencies change, use npm commands only (never hand-edit `package.json`), then verify
+  in a fresh clone with `npm ci`, `npm run check` and `npm run test:e2e`, and run `npm run notices`.
 - Commits use the owner's own Git identity from the existing configuration as author and
   committer. If the name or verified GitHub email is missing, ask the owner. Never invent one.
 - **No AI attribution.** Never add Claude, Anthropic or any AI assistant as author, committer
