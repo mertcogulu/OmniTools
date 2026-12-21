@@ -1,0 +1,81 @@
+# Decision log
+
+Decisions are reversible unless stated. Each records what was chosen, why, and
+what would change it. Dates are absolute.
+
+## D-001 — Static export, no application server (2026-12-21)
+**Chosen:** Next.js 16.5 App Router with `output: "export"`, `trailingSlash: true`.
+Every page is prerendered; the site is plain HTML/CSS/JS deployable to any static host/CDN.
+**Why:** PROJECT.md asks for browser-first processing, minimal infrastructure cost and no
+backend for the MVP. With no server, our code physically cannot receive file uploads.
+**Trade-offs:** no request-time features (Accept-Language redirects, headers, middleware/proxy,
+ISR). `/` therefore picks a language in the browser (links as no-JS fallback), and security
+headers are delivered via a `<meta>` CSP plus `public/_headers` for hosts that support it.
+**Revisit if:** an approved remote engine (milestone 4) requires server routes.
+
+## D-002 — pdf-lib 1.17.1 for PDF page manipulation (2026-12-21)
+**Chosen:** `pdf-lib@1.17.1` (MIT), run inside a dedicated Web Worker.
+**Why:** mature, dependency-light, pure JS (no WASM), ~40M weekly npm downloads, API covers
+merge/split/reorder/rotate/delete — i.e. 6 of the 20 launch tools.
+**Risk:** upstream has had no release since 2021. The maintained fork `@cantoo/pdf-lib`
+(MIT, v2.11, ~4M weekly) is API-compatible and is the fallback if a blocking bug appears;
+it was not chosen now because it is much larger (26 MB unpacked, extra HTML/colour deps).
+**Known behaviour:** pdf-lib's `EncryptedPDFError` is ES5-compiled and fails `instanceof`;
+we load with `ignoreEncryption: true` and reject when `doc.isEncrypted`.
+
+## D-003 — Registry vs. catalog separation (2026-12-21)
+`lib/registry/tools.ts` lists tools with real code and a `status`
+(`planned | experimental | released | disabled`). `catalog/tool-catalog.json` (500 entries)
+is backlog only. Only `released` tools are listed, searched, put in the sitemap or indexed;
+`experimental` tools are routable but `noindex`. Planned tools have **no route** and appear only
+as plain text (no links/buttons) on category and roadmap pages. A unit test enforces the
+release gate: messages in every locale, declared test files exist (incl. an e2e spec),
+`privacyVerified` for local tools.
+
+## D-004 — In-house i18n; unreviewed locales are noindex (2026-12-21)
+**Chosen:** typed JSON dictionaries (`messages/{en,tr,ru}.json`) imported in Server Components,
+`Intl.PluralRules` for plurals (Russian one/few/many), locale-prefixed routes `/en /tr /ru`.
+Client components receive only `common` + their own tool's messages.
+**Why:** static export cannot use middleware-based i18n libraries; the needs are small and a
+typed object gives compile-time key checking. `next-intl` remains an option if ICU
+message syntax becomes necessary.
+**Indexing:** PROJECT.md forbids indexing unreviewed translations. TR and RU were written by
+the AI agent and are marked `reviewed: false` in `lib/i18n/config.ts`: fully usable,
+but `noindex`, excluded from sitemap/hreflang, and flagged in the footer until a native
+speaker reviews them and flips the flag.
+
+## D-005 — Web Worker per tool, cancellation by termination (2026-12-21)
+Heavy work runs in a module worker (`new Worker(new URL(...), { type: "module" })`, bundled by
+Turbopack). `WorkerClient` gives a typed promise RPC with progress events. **Cancel terminates
+the worker** (the only way to stop a busy synchronous parser) and a fresh worker is created on
+the next call. The worker is started when the tool mounts so its code is downloaded up-front —
+the tool keeps working if the connection drops (verified by an offline e2e test). Main-thread
+fallback via dynamic import if `Worker` is unavailable.
+
+## D-006 — Files identified by content, not name (2026-12-21)
+`lib/validation/signatures.ts` sniffs magic bytes from the first 1 KB. A PNG renamed `.pdf` is
+rejected as "not a PDF". The PDF header is accepted anywhere in the first 1024 bytes, matching
+mainstream readers.
+
+## D-007 — CSP with `connect-src 'self'` (2026-12-21)
+Production pages carry a CSP meta tag; the important directive is `connect-src 'self'`, which
+blocks any script (including a compromised dependency) from sending data to another origin.
+`script-src` still needs `'unsafe-inline'` because Next.js static export emits inline
+hydration scripts without per-request nonces. **Follow-up:** compute SHA-256 hashes of inline
+scripts after build and replace `'unsafe-inline'`.
+
+## D-008 — Safety limits for Merge PDF (2026-12-21)
+2–100 files, ≤200 MB each, ≤500 MB total. pdf-lib holds whole documents in memory; these caps
+are conservative for desktop and **not yet benchmarked on low-memory mobile devices** (tracked
+as a limitation). They are shown on the page as technical limits, never as quotas.
+
+## D-009 — Testing stack (2026-12-21)
+Vitest 5 (unit + integration, Node) and Playwright 1.66 (Chromium desktop + Pixel 7 emulation)
+against the built static export. Merged output is verified with **PDF.js** (`pdfjs-dist`,
+Apache-2.0, dev-only) — an independent parser — by reading back unique per-page text labels
+and page widths. Accessibility is checked with `@axe-core/playwright` (MPL-2.0, dev-only)
+for WCAG 2.0/2.1/2.2 A/AA serious+critical rules. This is automated checking, not a WCAG audit.
+
+## D-010 — No web fonts, no analytics (2026-12-21)
+System font stack (covers Latin-extended and Cyrillic) — no third-party font requests.
+No analytics at all for now; any future aggregate metrics need a privacy review first.

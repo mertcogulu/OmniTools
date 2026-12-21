@@ -1,0 +1,20 @@
+name: Tool request
+description: Suggest a new tool or an improvement to an existing one.
+labels: [tool-request]
+body:
+  - type: textarea
+    id: task
+    attributes:
+      label: What do you want to get done?
+      description: Describe the task, not just the tool name.
+    validations:
+      required: true
+  - type: input
+    id: formats
+    attributes:
+      label: Input and output formats
+      placeholder: e.g. HEIC photos → JPG
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else? (file sizes, privacy needs, similar tools you use)

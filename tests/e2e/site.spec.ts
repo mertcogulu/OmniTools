@@ -1,0 +1,97 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test, type Page } from "@playwright/test";
+import { fixture } from "./helpers";
+
+async function expectNoSeriousA11yViolations(page: Page) {
+  const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+  const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+  expect(serious.map((v) => `${v.id}: ${v.help} (${v.nodes.length})`)).toEqual([]);
+}
+
+test.describe("site", () => {
+  test("root picks a language and lands on a localized home", async ({ page }) => {
+    await page.goto("/");
+    await expect(page).toHaveURL(/\/(en|tr|ru)\/$/);
+  });
+
+  test("home shows real counts and only released tools", async ({ page }) => {
+    await page.goto("/en/");
+    await expect(page.getByText("1 tool ready to use · 499 more on the roadmap")).toBeVisible();
+    await expect(page.getByRole("link", { name: /Merge PDF/ }).first()).toBeVisible();
+    // Planned tools are never links.
+    await expect(page.locator('a[href*="/tools/split-pdf"]')).toHaveCount(0);
+  });
+
+  test("planned tools have no page", async ({ page }) => {
+    const res = await page.goto("/en/tools/split-pdf/");
+    expect(res?.status()).toBe(404);
+  });
+
+  test("category pages list planned tools as plain text", async ({ page }) => {
+    await page.goto("/en/categories/pdf/");
+    await expect(page.getByRole("link", { name: /Merge PDF/ })).toBeVisible();
+    await expect(page.getByText("Split PDF", { exact: true })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Split PDF" })).toHaveCount(0);
+  });
+
+  test("search finds tools across languages and navigates", async ({ page, isMobile }) => {
+    await page.goto("/en/");
+    if (isMobile) await page.getByRole("button", { name: "Search tools" }).click();
+    else await page.keyboard.press("/");
+    const box = page.getByRole("dialog").getByRole("combobox");
+    await expect(box).toBeFocused();
+    await box.fill("birleştir");
+    await expect(page.getByRole("option", { name: /Merge PDF/ })).toBeVisible();
+    await box.press("Enter");
+    await expect(page).toHaveURL(/\/en\/tools\/merge-pdf\/$/);
+  });
+
+  test("home universal drop hands files to the tool without uploading", async ({ page }) => {
+    await page.goto("/en/");
+    await page.getByTestId("file-input").setInputFiles([fixture("a-2-pages.pdf"), fixture("c-1-page.pdf")]);
+    await expect(page.getByText("Detected: PDF")).toBeVisible();
+    await page.getByRole("button", { name: /Merge PDF/ }).click();
+    await expect(page).toHaveURL(/\/en\/tools\/merge-pdf\/$/);
+    await expect(page.getByTestId("file-list").locator("li")).toHaveCount(2);
+  });
+
+  test("language switcher keeps the current page", async ({ page, isMobile }) => {
+    await page.goto("/en/tools/merge-pdf/");
+    if (isMobile) await page.getByRole("button", { name: "Open menu" }).click();
+    await page.getByRole("link", { name: "Русский" }).filter({ visible: true }).click();
+    await expect(page).toHaveURL(/\/ru\/tools\/merge-pdf\/$/);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Объединить PDF");
+  });
+
+  test("SEO: reviewed locale is indexable with hreflang; unreviewed locales are noindex", async ({ page }) => {
+    await page.goto("/en/tools/merge-pdf/");
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /index, follow/);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/en\/tools\/merge-pdf\/$/);
+    await expect(page.locator('meta[http-equiv="Content-Security-Policy"]')).toHaveAttribute("content", /connect-src 'self'/);
+    await page.goto("/tr/tools/merge-pdf/");
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+  });
+
+  test("dark theme toggles and persists", async ({ page }) => {
+    await page.goto("/en/about/");
+    await page.getByRole("button", { name: "Dark theme" }).click();
+    await expect(page.locator("html")).toHaveClass(/dark/);
+    await page.reload();
+    await expect(page.locator("html")).toHaveClass(/dark/);
+  });
+
+  for (const path of ["/en/", "/ru/", "/en/tools/merge-pdf/", "/en/categories/pdf/", "/en/roadmap/", "/tr/about/"]) {
+    test(`no serious accessibility violations on ${path}`, async ({ page }) => {
+      await page.goto(path);
+      await expectNoSeriousA11yViolations(page);
+    });
+  }
+
+  test("no serious accessibility violations with files loaded, in dark mode", async ({ page }) => {
+    await page.goto("/en/tools/merge-pdf/");
+    await page.getByRole("button", { name: "Dark theme" }).click();
+    await page.getByTestId("file-input").setInputFiles([fixture("a-2-pages.pdf"), fixture("encrypted.pdf")]);
+    await expect(page.getByTestId("file-list")).toContainText("password-protected");
+    await expectNoSeriousA11yViolations(page);
+  });
+});

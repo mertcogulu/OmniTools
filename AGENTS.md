@@ -1,0 +1,59 @@
+# Instructions for coding agents
+
+The full project rules live in [docs/AGENTS.md](docs/AGENTS.md) — read it, plus
+docs/PROJECT.md, docs/ARCHITECTURE.md, docs/ROADMAP.md, docs/DESIGN_SYSTEM.md,
+docs/FEATURES.md and catalog/tool-catalog.json, before editing.
+Architecture decisions are recorded in [docs/DECISIONS.md](docs/DECISIONS.md); add an entry
+for every deviation or new dependency.
+
+## Adding a tool (checklist)
+1. Engine in `tools/<group>/<slug>/engine.ts` — pure, no DOM, throws `ToolError`.
+2. Worker in `tools/<group>/<slug>/<slug>.worker.ts` using `serveWorker` if the work is heavy.
+3. UI in `tools/<group>/<slug>/<Name>Tool.tsx`, registered in `tools/client-registry.tsx`.
+4. Registry entry in `lib/registry/tools.ts` (catalog `id` + `slug`), start as `experimental`.
+5. Messages under `tools.<slug>` in **every** `messages/*.json`.
+6. Tests: engine unit tests, fixture integration test, e2e spec with the network privacy check.
+7. Only then set `status: "released"` and `privacyVerified: true`.
+
+`npm run check` must pass (lint, typecheck, unit/integration tests, build) plus `npm run test:e2e`.
+
+## Git and authorship rules (owner-mandated, permanent)
+
+**Branches**
+- `main` is the stable release branch. Never commit to it or merge into it without the owner's
+  explicit approval for that specific merge.
+- `develop` is the integration branch. Merge into it only after all checks pass.
+- Do all work on `feature/<short-name>` branches cut from `develop`. Keep completed branches;
+  do not delete them.
+
+**Before every commit** run `npm run check` (lint, typecheck, unit/integration tests, build)
+and `npm run test:e2e`. Do not commit if any of them fails; report the failure instead.
+
+**Authorship**
+- Every commit must use the owner's own verified GitHub identity as both author and committer,
+  taken from the existing Git configuration. Check it before committing.
+- If the name or verified GitHub email is missing or unclear, stop and ask the owner. Never
+  invent, guess or substitute an identity.
+- Never add an AI assistant (Claude, Anthropic or any other) as author, committer or co-author.
+  Never add AI attribution trailers such as `Co-authored-by: Claude …` or "Generated with …"
+  lines to commit messages, tags or pull request descriptions.
+- Never modify the owner's global Git configuration.
+
+**History and remotes**
+- Never force-push, rebase published branches, amend pushed commits or otherwise rewrite history.
+- Do not create a remote repository, add a remote or push until the owner provides or approves
+  the repository URL.
+
+**Licensing**
+- Preserve all third-party copyright and license notices. Regenerate
+  `THIRD_PARTY_NOTICES.md` (`npm run notices`) whenever runtime dependencies change.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->

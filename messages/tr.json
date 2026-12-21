@@ -1,0 +1,391 @@
+{
+  "meta": {
+    "siteName": "OmniTools",
+    "slogan": "Her araç. Herkes için.",
+    "homeTitle": "OmniTools — tarayıcınızda çalışan ücretsiz çevrimiçi araçlar",
+    "homeDescription": "Ücretsiz ve gizlilik odaklı çevrimiçi araçlar. Kayıt yok, reklam yok, filigran yok. Dosyalarınız kendi cihazınızda işlenir ve asla yüklenmez."
+  },
+  "common": {
+    "skipToContent": "Ana içeriğe geç",
+    "nav": {
+      "home": "Ana sayfa",
+      "allTools": "Tüm araçlar",
+      "categories": "Kategoriler",
+      "roadmap": "Yol haritası",
+      "about": "Hakkında ve gizlilik",
+      "primary": "Ana menü",
+      "breadcrumb": "Sayfa konumu"
+    },
+    "header": {
+      "openMenu": "Menüyü aç",
+      "closeMenu": "Menüyü kapat",
+      "close": "Kapat",
+      "language": "Dil",
+      "themeToggle": "Renk temasını değiştir",
+      "themeLight": "Açık tema",
+      "themeDark": "Koyu tema"
+    },
+    "search": {
+      "label": "Araçlarda ara",
+      "placeholder": "Araç ara, ör. “pdf birleştir”",
+      "open": "Ara",
+      "shortcut": "Aramak için / tuşuna basın",
+      "noResults": "“{query}” ile eşleşen yayında bir araç yok.",
+      "noResultsHint": "Çok daha fazla araç planlanıyor — yol haritasına göz atın.",
+      "results": {
+        "one": "{count} sonuç",
+        "other": "{count} sonuç"
+      },
+      "tools": "Araçlar",
+      "categories": "Kategoriler"
+    },
+    "badges": {
+      "local": "Cihazınızda işlenir",
+      "localDescription": "Dosyalarınız tarayıcınız tarafından işlenir ve hiçbir sunucuya yüklenmez.",
+      "free": "Ücretsiz, kayıt gerekmez",
+      "noWatermark": "Filigran yok"
+    },
+    "status": {
+      "released": "Kullanılabilir",
+      "planned": "Planlandı",
+      "plannedNote": "Henüz kullanılamıyor"
+    },
+    "counts": {
+      "tools": {
+        "one": "{count} araç",
+        "other": "{count} araç"
+      },
+      "planned": {
+        "one": "{count} planlandı",
+        "other": "{count} planlandı"
+      },
+      "files": {
+        "one": "{count} dosya",
+        "other": "{count} dosya"
+      },
+      "pages": {
+        "one": "{count} sayfa",
+        "other": "{count} sayfa"
+      }
+    },
+    "dropzone": {
+      "title": "Dosyaları buraya bırakın",
+      "or": "veya",
+      "browse": "Dosya seçin",
+      "dragActive": "Dosyaları eklemek için bırakın",
+      "accepted": "Kabul edilen: {formats}",
+      "addedAnnouncement": {
+        "one": "{count} dosya eklendi",
+        "other": "{count} dosya eklendi"
+      }
+    },
+    "actions": {
+      "download": "İndir",
+      "startOver": "Baştan başla",
+      "cancel": "İptal",
+      "remove": "{name} dosyasını kaldır",
+      "moveUp": "{name} dosyasını yukarı taşı",
+      "moveDown": "{name} dosyasını aşağı taşı",
+      "clearAll": "Tümünü kaldır",
+      "sortByName": "Ada göre sırala",
+      "retry": "Tekrar dene",
+      "backToFiles": "Dosyalara dön"
+    },
+    "limits": {
+      "title": "Sınırlar",
+      "files": "İşlem başına {min}–{max} dosya",
+      "fileSize": "Dosya başına en fazla {size}",
+      "totalSize": "Toplamda en fazla {size}",
+      "why": "Bunlar, tarayıcınızın belleğinin tükenmemesi için konulmuş teknik güvenlik sınırlarıdır. Kota değildir — aracı istediğiniz kadar kullanabilirsiniz."
+    },
+    "errors": {
+      "not_pdf": "Bu dosya bir PDF değil. Dosya adı ne derse desin, içeriği bir PDF başlığıyla başlamıyor.",
+      "encrypted": "Bu PDF parola korumalı. Parolayı dosyayı oluşturan programda kaldırıp tekrar deneyin.",
+      "corrupt": "Bu PDF hasarlı görünüyor ve okunamadı.",
+      "empty_file": "Bu dosya boş.",
+      "no_pages": "Bu PDF'de hiç sayfa yok.",
+      "file_too_large": "Bu dosya, tarayıcıda işleme için belirlenen {size} güvenlik sınırından büyük.",
+      "total_too_large": "Dosyaların toplam boyutu {size} güvenlik sınırını aşıyor.",
+      "too_few_files": "En az {min} dosya ekleyin.",
+      "too_many_files": "Aynı anda en fazla {max} dosya kullanabilirsiniz.",
+      "aborted": "İptal edildi. Hiçbir şey kaydedilmedi.",
+      "worker_unavailable": "Tarayıcınız arka plan işlemeyi engelledi. Chrome, Firefox, Safari veya Edge'in güncel bir sürümünü deneyin.",
+      "out_of_memory": "Cihazınızın belleği yetmedi. Daha az veya daha küçük dosyalarla deneyin.",
+      "unknown": "İşlem sırasında bir sorun oluştu. Dosyalarınız cihazınızdan hiç çıkmadı."
+    },
+    "favorites": {
+      "add": "Favorilere ekle",
+      "remove": "Favorilerden çıkar",
+      "title": "Favorileriniz",
+      "recent": "Son kullanılanlar",
+      "storedLocally": "Yalnızca bu tarayıcıda saklanır."
+    },
+    "tool": {
+      "howTo": "Nasıl kullanılır",
+      "faq": "Sorular",
+      "related": "İlgili araçlar",
+      "privacy": "Gizlilik",
+      "privacyBody": "Bu araç {engine} kullanarak tamamen tarayıcınızda çalışır. Dosyalarınız yüklenmez, saklanmaz ve kimse tarafından görülmez. Sayfa yüklendikten sonra internet bağlantınızı kesseniz bile çalışmaya devam eder.",
+      "formats": "Biçimler",
+      "input": "Girdi",
+      "output": "Çıktı",
+      "noscript": "Tüm işlemler tarayıcınızda yapıldığı için bu araç JavaScript gerektirir."
+    },
+    "footer": {
+      "tagline": "Tarayıcınızda çalışan ücretsiz, açık ve gizlilik odaklı araçlar.",
+      "principles": "Kayıt yok · Reklam yok · Filigran yok · Yerel araçlarda yükleme yok",
+      "project": "Proje",
+      "language": "Dil",
+      "translationNote": "Bu çeviri henüz anadili Türkçe olan biri tarafından gözden geçirilmedi."
+    },
+    "notFound": {
+      "title": "Sayfa bulunamadı",
+      "body": "Bu sayfa mevcut değil veya araç henüz kullanıma sunulmadı.",
+      "home": "Ana sayfaya git"
+    },
+    "localePicker": {
+      "title": "Dilinizi seçin",
+      "redirecting": "OmniTools kendi dilinizde açılıyor…"
+    }
+  },
+  "home": {
+    "heroTitle": "Her araç. Herkes için.",
+    "heroSubtitle": "Tarayıcınızda çalışan ücretsiz çevrimiçi araçlar. Kayıt yok, reklam yok, filigran yok — ve dosyalarınız cihazınızdan hiç çıkmaz.",
+    "universalTitle": "Neler yapabileceğinizi görmek için bir dosya bırakın",
+    "universalHint": "Araç önermek için dosyanın içeriğini yerel olarak kontrol ederiz. Hiçbir şey yüklenmez.",
+    "universalDetected": "Algılanan: {kinds}",
+    "universalUnknown": "Bu dosya türü için henüz bir aracımız yok.",
+    "universalSuggestions": "Bu dosyalar için araçlar",
+    "availableTitle": "Kullanılabilir araçlar",
+    "availableSubtitle": "{released} kullanıma hazır · {planned} araç daha yol haritasında",
+    "categoriesTitle": "Kategoriye göz atın",
+    "privacyTitle": "Tasarımı gereği gizli",
+    "privacyPoints": [
+      "Dosyalar tarayıcınız tarafından, kendi cihazınızda işlenir.",
+      "Hesap yok, izleme çerezi yok, reklam yok.",
+      "Güvenlik sınırları baştan gösterilir ve asla ücretli satışa dönüştürülmez.",
+      "Açık kaynak hedefi: kod herkesin inceleyebileceği şekilde yayımlanacak."
+    ],
+    "roadmapTitle": "Açıkta, her seferinde gerçek bir araçla geliştiriliyor",
+    "roadmapBody": "Yalnızca gerçekten çalışan ve otomatik testleri geçen araçları yayımlıyoruz. Planın tamamı 20 kategoride yaklaşık 500 aracı kapsıyor.",
+    "roadmapLink": "Yol haritasını görün"
+  },
+  "categories": {
+    "pdf": {
+      "name": "PDF",
+      "description": "PDF sayfalarını birleştirin, bölün, yeniden sıralayın ve düzenleyin."
+    },
+    "pdf-conversion": {
+      "name": "PDF dönüştürme",
+      "description": "PDF'leri görsellere, metne ve diğer biçimlere dönüştürün veya bunlardan PDF oluşturun."
+    },
+    "image-conversion": {
+      "name": "Görsel dönüştürme",
+      "description": "JPG, PNG, WebP ve diğer görsel biçimleri arasında dönüştürün."
+    },
+    "image-editing": {
+      "name": "Görsel düzenleme",
+      "description": "Görselleri yeniden boyutlandırın, kırpın, sıkıştırın ve ayarlayın."
+    },
+    "archive-files": {
+      "name": "Arşivler ve dosyalar",
+      "description": "ZIP arşivleri oluşturun, açın ve dosyaları inceleyin."
+    },
+    "video": {
+      "name": "Video",
+      "description": "Video dosyalarını kırpın, dönüştürün ve işleyin."
+    },
+    "audio": {
+      "name": "Ses",
+      "description": "Ses dosyalarını kesin, dönüştürün ve işleyin."
+    },
+    "office-documents": {
+      "name": "Ofis ve belgeler",
+      "description": "Word, Excel, PowerPoint ve diğer belgelerle çalışın."
+    },
+    "text": {
+      "name": "Metin",
+      "description": "Metni sayın, temizleyin, karşılaştırın ve dönüştürün."
+    },
+    "developer": {
+      "name": "Geliştirici",
+      "description": "Kodu ve veriyi biçimlendirin, doğrulayın, kodlayın ve çözün."
+    },
+    "data-spreadsheet": {
+      "name": "Veri ve tablolar",
+      "description": "CSV, JSON ve tablo verilerini dönüştürün ve temizleyin."
+    },
+    "math-units": {
+      "name": "Matematik ve birimler",
+      "description": "Hesap makineleri ve birim dönüştürücüler."
+    },
+    "daily-finance": {
+      "name": "Günlük yaşam ve finans",
+      "description": "Tarih, para ve sağlık için günlük hesaplayıcılar."
+    },
+    "qr-generators": {
+      "name": "QR ve oluşturucular",
+      "description": "QR kodları, barkodlar ve diğer içerikleri oluşturun."
+    },
+    "design-web": {
+      "name": "Tasarım ve web",
+      "description": "Renkler, CSS, simgeler ve web tasarımı yardımcıları."
+    },
+    "security-privacy": {
+      "name": "Güvenlik ve gizlilik",
+      "description": "Parolalar, özetler (hash), şifreleme ve gizlilik yardımcıları."
+    },
+    "internet-network": {
+      "name": "İnternet ve ağ",
+      "description": "URL, DNS, IP ve diğer ağ araçları."
+    },
+    "student-productivity": {
+      "name": "Öğrenciler ve verimlilik",
+      "description": "Ders çalışma, planlama ve verimlilik yardımcıları."
+    },
+    "ocr-ai": {
+      "name": "OCR ve yapay zekâ",
+      "description": "Metin tanıma ve isteğe bağlı yapay zekâ destekli araçlar."
+    },
+    "3d-engineering": {
+      "name": "3B ve mühendislik",
+      "description": "3B model görüntüleyiciler ve mühendislik hesaplayıcıları."
+    }
+  },
+  "pages": {
+    "allTools": {
+      "title": "Tüm araçlar",
+      "metaDescription": "Kullanıma hazır tüm OmniTools araçları, kategorilere göre. Ücretsiz, kayıt gerekmez, tarayıcınızda işlenir.",
+      "intro": "{released} araç kullanıma hazır. Araçları yalnızca gerçekten çalıştıklarında ve otomatik testleri geçtiklerinde ekliyoruz."
+    },
+    "category": {
+      "metaDescription": "OmniTools'ta {name} araçları: {description} Ücretsiz, kayıt gerekmez, tarayıcınızda işlenir.",
+      "available": "Şu anda kullanılabilir",
+      "noneYet": "Bu kategoride henüz kullanılabilir bir araç yok.",
+      "plannedTitle": "Bu kategori için planlananlar",
+      "plannedIntro": "Bu araçlar yol haritasında yer alıyor ve henüz kullanılamıyor. Adlar İngilizce çalışma başlıklarıdır."
+    },
+    "roadmap": {
+      "title": "Yol haritası",
+      "metaDescription": "OmniTools'un sırada ne geliştirdiği ve her aracın yayından önce geçmesi gereken kurallar.",
+      "intro": "OmniTools küçük ve test edilmiş adımlarla büyür. Bir araç, yalnızca gerçek ve doğrulanmış çıktı ürettikten sonra sitede yer alır.",
+      "stages": [
+        {
+          "title": "Temel",
+          "body": "Site yapısı, tasarım sistemi, diller, arama ve araç kaydı."
+        },
+        {
+          "title": "İlk araç",
+          "body": "Tamamen tarayıcıda çalışan, otomatik testli PDF Birleştirme."
+        },
+        {
+          "title": "Lansman seti",
+          "body": "20 günlük araç: PDF, görseller, ZIP, metin, JSON ve QR kodları."
+        },
+        {
+          "title": "Yerel genişleme",
+          "body": "Cihazınızda çalışan çok daha fazla araç, kategori kategori."
+        },
+        {
+          "title": "Ağır biçimler",
+          "body": "Kalite ve maliyet kontrollerinden sonra video, ses ve Office belgeleri."
+        },
+        {
+          "title": "İsteğe bağlı ekler",
+          "body": "İsteğe bağlı yapay zekâ ve ağ özellikleri, iş akışları ve çevrimdışı destek."
+        }
+      ],
+      "current": "Mevcut aşama",
+      "byCategory": "Kategoriye göre planlanan araçlar",
+      "rules": "Yayın kuralları",
+      "rulesList": [
+        "Gerçek işlemi yapar ve geçerli bir sonuç üretir.",
+        "Gerçek dosyalarla otomatik testlerle doğrulanır.",
+        "Sınırları, biçimleri ve gizlilik davranışı doğru şekilde belirtilir.",
+        "Klavye ve ekran okuyucuyla erişilebilirdir."
+      ]
+    },
+    "about": {
+      "title": "Hakkında ve gizlilik",
+      "metaDescription": "OmniTools nasıl çalışır, dosyalarınıza ne olur ve projenin arkasındaki ilkeler.",
+      "intro": "OmniTools, kâr amacıyla değil, faydalı olmak için yapılmış ücretsiz bir günlük araç koleksiyonudur.",
+      "principlesTitle": "İlkeler",
+      "principles": [
+        "Kayıt, abonelik, reklam veya filigran olmadan ücretsiz kullanım.",
+        "Araçlar, teknik olarak mümkün olduğunda tarayıcınızda çalışır.",
+        "Teknik sınırlar açıkça belirtilir, asla ücretli satış için kullanılmaz.",
+        "Yalnızca gerçekten çalışan araçlar yayımlanır."
+      ],
+      "privacyTitle": "Dosyalarınıza ne olur",
+      "privacyBody": "“Cihazınızda işlenir” olarak işaretlenen araçlar tamamen tarayıcınızın içinde çalışır. Dosyalarınız cihazınızda belleğe okunur, orada işlenir ve size indirme olarak geri sunulur. Yüklenmez, kaydedilmez ve saklanmaz. Sekmeyi kapattığınızda silinir.",
+      "storageTitle": "Neleri saklıyoruz",
+      "storageBody": "Temanız, favorileriniz ve son kullandığınız araçlar, sitenin hatırlayabilmesi için tarayıcınızın yerel depolamasına kaydedilir. Yalnızca araç adları saklanır — dosya adları veya içerikleri asla. Bize hiçbir şey gönderilmez.",
+      "analyticsTitle": "Analitik",
+      "analyticsBody": "Site şu anda hiçbir analitik verisi toplamıyor. İleride anonim, toplu kullanım sayıları eklenirse dosya adları, dosya içerikleri ve kişisel tanımlayıcılar hariç tutulacak ve bu sayfada belirtilecektir.",
+      "technicalTitle": "Teknik önlemler",
+      "technicalBody": "Sayfalar, yalnızca bu siteye bağlantıya izin veren bir İçerik Güvenliği Politikası (CSP) ile sunulur; böylece araç kodu üçüncü taraflara veri gönderemez. Dosya türleri yalnızca adlarına göre değil, içeriklerine göre kontrol edilir.",
+      "contactTitle": "Geri bildirim",
+      "contactBody": "Proje, herkese açık kaynak kod deposunu hazırlıyor. Yayımlandığında hata bildirimleri ve özellik istekleri orada memnuniyetle karşılanacak."
+    }
+  },
+  "tools": {
+    "merge-pdf": {
+      "name": "PDF Birleştir",
+      "short": "Birden fazla PDF dosyasını seçtiğiniz sırayla tek bir dosyada birleştirin.",
+      "metaTitle": "PDF Birleştir — PDF dosyalarını çevrimiçi, ücretsiz ve gizli birleştirin",
+      "metaDescription": "Birden fazla PDF dosyasını tarayıcınızda tek bir belgede birleştirin. Dosyaları sıralayın; yükleme, kayıt ve filigran yok.",
+      "keywords": [
+        "pdf birleştir",
+        "pdf birleştirme",
+        "pdf dosyalarını birleştir",
+        "pdf ekle",
+        "pdf tek dosya"
+      ],
+      "howTo": [
+        "Düğmeyle veya sayfaya sürükleyerek iki ya da daha fazla PDF dosyası ekleyin.",
+        "Yukarı ve aşağı oklarla dosyaları istediğiniz sıraya koyun.",
+        "“PDF'leri birleştir”i seçin ve birleştirilmiş dosyayı indirin."
+      ],
+      "faq": [
+        {
+          "q": "Dosyalarım yükleniyor mu?",
+          "a": "Hayır. Birleştirme, açık kaynaklı pdf-lib kütüphanesiyle tarayıcınızda yapılır. Dosyalarınız cihazınızda kalır."
+        },
+        {
+          "q": "Kalite değişir mi?",
+          "a": "Hayır. Sayfalar olduğu gibi kopyalanır — metin seçilebilir kalır ve görseller yeniden sıkıştırılmaz."
+        },
+        {
+          "q": "Parola korumalı PDF'leri birleştirebilir miyim?",
+          "a": "Doğrudan değil. Önce parolayı dosyayı oluşturan programda kaldırın, sonra burada birleştirin."
+        },
+        {
+          "q": "Neler korunmaz?",
+          "a": "Yer imleri (ana hat paneli) aktarılmaz; form alanları görünür kalır ancak artık doldurulamaz. Dosyalarınızı etkilediğinde bir uyarı gösteririz."
+        }
+      ],
+      "ui": {
+        "addFiles": "PDF dosyası ekle",
+        "dropTitle": "PDF dosyalarını buraya bırakın",
+        "orderHint": "Dosyalar yukarıdan aşağıya doğru birleştirilir.",
+        "checking": "Kontrol ediliyor…",
+        "fileError": "Kullanılamıyor",
+        "outputName": "Dosya adı",
+        "merge": "PDF'leri birleştir",
+        "needMore": "Birleştirmek için en az 2 geçerli PDF dosyası ekleyin.",
+        "removeInvalid": "Devam etmek için “Kullanılamıyor” olarak işaretlenen dosyaları kaldırın.",
+        "progress": "{total} dosyadan {done}. dosya birleştiriliyor…",
+        "writing": "Birleştirilmiş dosya yazılıyor…",
+        "resultTitle": "Birleştirilmiş PDF'iniz hazır",
+        "resultSummary": "{pages} · {size}",
+        "notices": "Sonuçla ilgili notlar",
+        "summary": "{files} · {pages} · {size}",
+        "position": "Sıra: {position} / {total}"
+      },
+      "warnings": {
+        "forms_not_preserved": "“{file}”: form alanları görünür kalır ancak artık doldurulamaz.",
+        "outline_not_preserved": "“{file}”: yer imleri aktarılmadı."
+      }
+    }
+  }
+}

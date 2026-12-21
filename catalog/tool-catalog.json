@@ -1,0 +1,5002 @@
+[
+  {
+    "id": "T001",
+    "category": "PDF",
+    "slug": "merge-pdf",
+    "name": "Merge PDF",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "PDF > PDF",
+    "status": "planned"
+  },
+  {
+    "id": "T002",
+    "category": "PDF",
+    "slug": "split-pdf",
+    "name": "Split PDF",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "PDF > PDF",
+    "status": "planned"
+  },
+  {
+    "id": "T003",
+    "category": "PDF",
+    "slug": "extract-pdf-pages",
+    "name": "Extract PDF pages",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "PDF > PDF",
+    "status": "planned"
+  },
+  {
+    "id": "T004",
+    "category": "PDF",
+    "slug": "delete-pdf-pages",
+    "name": "Delete PDF pages",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "PDF > PDF",
+    "status": "planned"
+  },
+  {
+    "id": "T005",
+    "category": "PDF",
+    "slug": "reorder-pdf-pages",
+    "name": "Reorder PDF pages",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "PDF > PDF",
+    "status": "planned"
+  },
+  {
+    "id": "T006",
+    "category": "PDF",
+    "slug": "rotate-pdf-pages",
+    "name": "Rotate PDF pages",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "PDF > PDF",
+    "status": "planned"
+  },
+  {
+    "id": "T007",
+    "category": "PDF",
+    "slug": "duplicate-pdf-pages",
+    "name": "Duplicate PDF pages",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "PDF > PDF",
+    "status": "planned"
+  },
+  {
+    "id": "T008",
+    "category": "PDF",
+    "slug": "insert-blank-pdf-pages",
+    "name": "Insert blank PDF pages",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "PDF > PDF",
+    "status": "planned"
+  },
+  {
+    "id": "T009",
+    "category": "PDF",
+    "slug": "crop-pdf-pages",
+    "name": "Crop PDF pages",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "PDF > PDF",
+    "status": "planned"
+  },
+  {
+    "id": "T010",
+    "category": "PDF",
+    "slug": "resize-pdf-pages",
+    "name": "Resize PDF pages",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "PDF > PDF",
+    "status": "planned"
+  },
+  {
+    "id": "T011",
+    "category": "PDF",
+    "slug": "add-pdf-page-numbers",
+    "name": "Add PDF page numbers",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "PDF > PDF",
+    "status": "planned"
+  },
+  {
+    "id": "T012",
+    "category": "PDF",
+    "slug": "add-pdf-text-watermark",
+    "name": "Add PDF text watermark",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "PDF > PDF",
+    "status": "planned"
+  },
+  {
+    "id": "T013",
+    "category": "PDF",
+    "slug": "add-pdf-image-watermark",
+    "name": "Add PDF image watermark",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "PDF > PDF",
+    "status": "planned"
+  },
+  {
+    "id": "T014",
+    "category": "PDF",
+    "slug": "annotate-pdf",
+    "name": "Annotate PDF",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "PDF > PDF",
+    "status": "planned"
+  },
+  {
+    "id": "T015",
+    "category": "PDF",
+    "slug": "fill-pdf-forms",
+    "name": "Fill PDF forms",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "PDF > PDF",
+    "status": "planned"
+  },
+  {
+    "id": "T016",
+    "category": "PDF",
+    "slug": "flatten-pdf-forms",
+    "name": "Flatten PDF forms",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "PDF > PDF",
+    "status": "planned"
+  },
+  {
+    "id": "T017",
+    "category": "PDF",
+    "slug": "add-handwritten-signature",
+    "name": "Add handwritten signature",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "PDF > PDF",
+    "status": "planned"
+  },
+  {
+    "id": "T018",
+    "category": "PDF",
+    "slug": "edit-pdf-metadata",
+    "name": "Edit PDF metadata",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "PDF > PDF",
+    "status": "planned"
+  },
+  {
+    "id": "T019",
+    "category": "PDF",
+    "slug": "remove-pdf-metadata",
+    "name": "Remove PDF metadata",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "PDF > PDF",
+    "status": "planned"
+  },
+  {
+    "id": "T020",
+    "category": "PDF",
+    "slug": "compress-pdf",
+    "name": "Compress PDF",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "PDF > PDF",
+    "status": "planned"
+  },
+  {
+    "id": "T021",
+    "category": "PDF",
+    "slug": "repair-pdf",
+    "name": "Repair PDF",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "PDF > PDF",
+    "status": "planned"
+  },
+  {
+    "id": "T022",
+    "category": "PDF",
+    "slug": "edit-existing-pdf-text",
+    "name": "Edit existing PDF text",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "PDF > PDF",
+    "status": "planned"
+  },
+  {
+    "id": "T023",
+    "category": "PDF",
+    "slug": "redact-pdf-securely",
+    "name": "Redact PDF securely",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "PDF > PDF",
+    "status": "planned"
+  },
+  {
+    "id": "T024",
+    "category": "PDF",
+    "slug": "password-protect-pdf",
+    "name": "Password protect PDF",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "PDF > PDF",
+    "status": "planned"
+  },
+  {
+    "id": "T025",
+    "category": "PDF",
+    "slug": "unlock-pdf-with-known-password",
+    "name": "Unlock PDF with known password",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "PDF > PDF",
+    "status": "planned"
+  },
+  {
+    "id": "T026",
+    "category": "PDF Conversion",
+    "slug": "pdf-to-png",
+    "name": "PDF to PNG",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "PDF > PNG/JPG/TXT/JSON",
+    "status": "planned"
+  },
+  {
+    "id": "T027",
+    "category": "PDF Conversion",
+    "slug": "pdf-to-jpg",
+    "name": "PDF to JPG",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "PDF > PNG/JPG/TXT/JSON",
+    "status": "planned"
+  },
+  {
+    "id": "T028",
+    "category": "PDF Conversion",
+    "slug": "pdf-to-text",
+    "name": "PDF to text",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "PDF > PNG/JPG/TXT/JSON",
+    "status": "planned"
+  },
+  {
+    "id": "T029",
+    "category": "PDF Conversion",
+    "slug": "extract-pdf-images",
+    "name": "Extract PDF images",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "PDF > PNG/JPG/TXT/JSON",
+    "status": "planned"
+  },
+  {
+    "id": "T030",
+    "category": "PDF Conversion",
+    "slug": "extract-pdf-links",
+    "name": "Extract PDF links",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "PDF > PNG/JPG/TXT/JSON",
+    "status": "planned"
+  },
+  {
+    "id": "T031",
+    "category": "PDF Conversion",
+    "slug": "extract-pdf-form-data",
+    "name": "Extract PDF form data",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "PDF > PNG/JPG/TXT/JSON",
+    "status": "planned"
+  },
+  {
+    "id": "T032",
+    "category": "PDF Conversion",
+    "slug": "pdf-page-thumbnails",
+    "name": "PDF page thumbnails",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "PDF > PNG/JPG/TXT/JSON",
+    "status": "planned"
+  },
+  {
+    "id": "T033",
+    "category": "PDF Conversion",
+    "slug": "pdf-text-search",
+    "name": "PDF text search",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "PDF > PNG/JPG/TXT/JSON",
+    "status": "planned"
+  },
+  {
+    "id": "T034",
+    "category": "PDF Conversion",
+    "slug": "jpg-to-pdf",
+    "name": "JPG to PDF",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "PNG/JPG/WebP/TXT/HTML/CSV > PDF",
+    "status": "planned"
+  },
+  {
+    "id": "T035",
+    "category": "PDF Conversion",
+    "slug": "png-to-pdf",
+    "name": "PNG to PDF",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "PNG/JPG/WebP/TXT/HTML/CSV > PDF",
+    "status": "planned"
+  },
+  {
+    "id": "T036",
+    "category": "PDF Conversion",
+    "slug": "webp-to-pdf",
+    "name": "WebP to PDF",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "PNG/JPG/WebP/TXT/HTML/CSV > PDF",
+    "status": "planned"
+  },
+  {
+    "id": "T037",
+    "category": "PDF Conversion",
+    "slug": "text-to-pdf",
+    "name": "Text to PDF",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "PNG/JPG/WebP/TXT/HTML/CSV > PDF",
+    "status": "planned"
+  },
+  {
+    "id": "T038",
+    "category": "PDF Conversion",
+    "slug": "csv-to-pdf",
+    "name": "CSV to PDF",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "PNG/JPG/WebP/TXT/HTML/CSV > PDF",
+    "status": "planned"
+  },
+  {
+    "id": "T039",
+    "category": "PDF Conversion",
+    "slug": "markdown-to-pdf",
+    "name": "Markdown to PDF",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "PNG/JPG/WebP/TXT/HTML/CSV > PDF",
+    "status": "planned"
+  },
+  {
+    "id": "T040",
+    "category": "PDF Conversion",
+    "slug": "html-to-pdf",
+    "name": "HTML to PDF",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "PNG/JPG/WebP/TXT/HTML/CSV > PDF",
+    "status": "planned"
+  },
+  {
+    "id": "T041",
+    "category": "PDF Conversion",
+    "slug": "pdf-to-word",
+    "name": "PDF to Word",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "PDF/DOCX/XLSX/PPTX/ODT/EPUB > target format",
+    "status": "planned"
+  },
+  {
+    "id": "T042",
+    "category": "PDF Conversion",
+    "slug": "pdf-to-excel",
+    "name": "PDF to Excel",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "PDF/DOCX/XLSX/PPTX/ODT/EPUB > target format",
+    "status": "planned"
+  },
+  {
+    "id": "T043",
+    "category": "PDF Conversion",
+    "slug": "pdf-to-powerpoint",
+    "name": "PDF to PowerPoint",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "PDF/DOCX/XLSX/PPTX/ODT/EPUB > target format",
+    "status": "planned"
+  },
+  {
+    "id": "T044",
+    "category": "PDF Conversion",
+    "slug": "pdf-to-html",
+    "name": "PDF to HTML",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "PDF/DOCX/XLSX/PPTX/ODT/EPUB > target format",
+    "status": "planned"
+  },
+  {
+    "id": "T045",
+    "category": "PDF Conversion",
+    "slug": "word-to-pdf",
+    "name": "Word to PDF",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "PDF/DOCX/XLSX/PPTX/ODT/EPUB > target format",
+    "status": "planned"
+  },
+  {
+    "id": "T046",
+    "category": "PDF Conversion",
+    "slug": "excel-to-pdf",
+    "name": "Excel to PDF",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "PDF/DOCX/XLSX/PPTX/ODT/EPUB > target format",
+    "status": "planned"
+  },
+  {
+    "id": "T047",
+    "category": "PDF Conversion",
+    "slug": "powerpoint-to-pdf",
+    "name": "PowerPoint to PDF",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "PDF/DOCX/XLSX/PPTX/ODT/EPUB > target format",
+    "status": "planned"
+  },
+  {
+    "id": "T048",
+    "category": "PDF Conversion",
+    "slug": "odt-to-pdf",
+    "name": "ODT to PDF",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "PDF/DOCX/XLSX/PPTX/ODT/EPUB > target format",
+    "status": "planned"
+  },
+  {
+    "id": "T049",
+    "category": "PDF Conversion",
+    "slug": "epub-to-pdf",
+    "name": "EPUB to PDF",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "PDF/DOCX/XLSX/PPTX/ODT/EPUB > target format",
+    "status": "planned"
+  },
+  {
+    "id": "T050",
+    "category": "PDF Conversion",
+    "slug": "pdf-to-epub",
+    "name": "PDF to EPUB",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "PDF/DOCX/XLSX/PPTX/ODT/EPUB > target format",
+    "status": "planned"
+  },
+  {
+    "id": "T051",
+    "category": "Image Conversion",
+    "slug": "jpg-to-png",
+    "name": "JPG to PNG",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Image > target image format",
+    "status": "planned"
+  },
+  {
+    "id": "T052",
+    "category": "Image Conversion",
+    "slug": "png-to-jpg",
+    "name": "PNG to JPG",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Image > target image format",
+    "status": "planned"
+  },
+  {
+    "id": "T053",
+    "category": "Image Conversion",
+    "slug": "jpg-to-webp",
+    "name": "JPG to WebP",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Image > target image format",
+    "status": "planned"
+  },
+  {
+    "id": "T054",
+    "category": "Image Conversion",
+    "slug": "png-to-webp",
+    "name": "PNG to WebP",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Image > target image format",
+    "status": "planned"
+  },
+  {
+    "id": "T055",
+    "category": "Image Conversion",
+    "slug": "webp-to-jpg",
+    "name": "WebP to JPG",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Image > target image format",
+    "status": "planned"
+  },
+  {
+    "id": "T056",
+    "category": "Image Conversion",
+    "slug": "webp-to-png",
+    "name": "WebP to PNG",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Image > target image format",
+    "status": "planned"
+  },
+  {
+    "id": "T057",
+    "category": "Image Conversion",
+    "slug": "heic-to-jpg",
+    "name": "HEIC to JPG",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Image > target image format",
+    "status": "planned"
+  },
+  {
+    "id": "T058",
+    "category": "Image Conversion",
+    "slug": "heic-to-png",
+    "name": "HEIC to PNG",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Image > target image format",
+    "status": "planned"
+  },
+  {
+    "id": "T059",
+    "category": "Image Conversion",
+    "slug": "avif-to-jpg",
+    "name": "AVIF to JPG",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Image > target image format",
+    "status": "planned"
+  },
+  {
+    "id": "T060",
+    "category": "Image Conversion",
+    "slug": "avif-to-png",
+    "name": "AVIF to PNG",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Image > target image format",
+    "status": "planned"
+  },
+  {
+    "id": "T061",
+    "category": "Image Conversion",
+    "slug": "jpg-to-avif",
+    "name": "JPG to AVIF",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Image > target image format",
+    "status": "planned"
+  },
+  {
+    "id": "T062",
+    "category": "Image Conversion",
+    "slug": "png-to-avif",
+    "name": "PNG to AVIF",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Image > target image format",
+    "status": "planned"
+  },
+  {
+    "id": "T063",
+    "category": "Image Conversion",
+    "slug": "bmp-to-png",
+    "name": "BMP to PNG",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Image > target image format",
+    "status": "planned"
+  },
+  {
+    "id": "T064",
+    "category": "Image Conversion",
+    "slug": "tiff-to-png",
+    "name": "TIFF to PNG",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Image > target image format",
+    "status": "planned"
+  },
+  {
+    "id": "T065",
+    "category": "Image Conversion",
+    "slug": "gif-to-png",
+    "name": "GIF to PNG",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Image > target image format",
+    "status": "planned"
+  },
+  {
+    "id": "T066",
+    "category": "Image Conversion",
+    "slug": "svg-to-png",
+    "name": "SVG to PNG",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Image > target image format",
+    "status": "planned"
+  },
+  {
+    "id": "T067",
+    "category": "Image Conversion",
+    "slug": "svg-to-jpg",
+    "name": "SVG to JPG",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Image > target image format",
+    "status": "planned"
+  },
+  {
+    "id": "T068",
+    "category": "Image Conversion",
+    "slug": "svg-to-webp",
+    "name": "SVG to WebP",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Image > target image format",
+    "status": "planned"
+  },
+  {
+    "id": "T069",
+    "category": "Image Conversion",
+    "slug": "ico-to-png",
+    "name": "ICO to PNG",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Image > target image format",
+    "status": "planned"
+  },
+  {
+    "id": "T070",
+    "category": "Image Conversion",
+    "slug": "png-to-ico",
+    "name": "PNG to ICO",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Image > target image format",
+    "status": "planned"
+  },
+  {
+    "id": "T071",
+    "category": "Image Conversion",
+    "slug": "image-to-base64",
+    "name": "Image to Base64",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Image > target image format",
+    "status": "planned"
+  },
+  {
+    "id": "T072",
+    "category": "Image Conversion",
+    "slug": "base64-to-image",
+    "name": "Base64 to image",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Image > target image format",
+    "status": "planned"
+  },
+  {
+    "id": "T073",
+    "category": "Image Conversion",
+    "slug": "image-to-grayscale-png",
+    "name": "Image to grayscale PNG",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Image > target image format",
+    "status": "planned"
+  },
+  {
+    "id": "T074",
+    "category": "Image Conversion",
+    "slug": "batch-image-converter",
+    "name": "Batch image converter",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Image > target image format",
+    "status": "planned"
+  },
+  {
+    "id": "T075",
+    "category": "Image Conversion",
+    "slug": "animated-gif-to-webp",
+    "name": "Animated GIF to WebP",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Image > target image format",
+    "status": "planned"
+  },
+  {
+    "id": "T076",
+    "category": "Image Editing",
+    "slug": "resize-image",
+    "name": "Resize image",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Image > image",
+    "status": "planned"
+  },
+  {
+    "id": "T077",
+    "category": "Image Editing",
+    "slug": "crop-image",
+    "name": "Crop image",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Image > image",
+    "status": "planned"
+  },
+  {
+    "id": "T078",
+    "category": "Image Editing",
+    "slug": "rotate-image",
+    "name": "Rotate image",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Image > image",
+    "status": "planned"
+  },
+  {
+    "id": "T079",
+    "category": "Image Editing",
+    "slug": "flip-image",
+    "name": "Flip image",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Image > image",
+    "status": "planned"
+  },
+  {
+    "id": "T080",
+    "category": "Image Editing",
+    "slug": "compress-jpg",
+    "name": "Compress JPG",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Image > image",
+    "status": "planned"
+  },
+  {
+    "id": "T081",
+    "category": "Image Editing",
+    "slug": "compress-png",
+    "name": "Compress PNG",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Image > image",
+    "status": "planned"
+  },
+  {
+    "id": "T082",
+    "category": "Image Editing",
+    "slug": "compress-webp",
+    "name": "Compress WebP",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Image > image",
+    "status": "planned"
+  },
+  {
+    "id": "T083",
+    "category": "Image Editing",
+    "slug": "add-image-watermark",
+    "name": "Add image watermark",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Image > image",
+    "status": "planned"
+  },
+  {
+    "id": "T084",
+    "category": "Image Editing",
+    "slug": "add-text-to-image",
+    "name": "Add text to image",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Image > image",
+    "status": "planned"
+  },
+  {
+    "id": "T085",
+    "category": "Image Editing",
+    "slug": "blur-image",
+    "name": "Blur image",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Image > image",
+    "status": "planned"
+  },
+  {
+    "id": "T086",
+    "category": "Image Editing",
+    "slug": "pixelate-image",
+    "name": "Pixelate image",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Image > image",
+    "status": "planned"
+  },
+  {
+    "id": "T087",
+    "category": "Image Editing",
+    "slug": "adjust-brightness",
+    "name": "Adjust brightness",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Image > image",
+    "status": "planned"
+  },
+  {
+    "id": "T088",
+    "category": "Image Editing",
+    "slug": "adjust-contrast",
+    "name": "Adjust contrast",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Image > image",
+    "status": "planned"
+  },
+  {
+    "id": "T089",
+    "category": "Image Editing",
+    "slug": "adjust-saturation",
+    "name": "Adjust saturation",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Image > image",
+    "status": "planned"
+  },
+  {
+    "id": "T090",
+    "category": "Image Editing",
+    "slug": "convert-image-to-grayscale",
+    "name": "Convert image to grayscale",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Image > image",
+    "status": "planned"
+  },
+  {
+    "id": "T091",
+    "category": "Image Editing",
+    "slug": "invert-image-colors",
+    "name": "Invert image colors",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Image > image",
+    "status": "planned"
+  },
+  {
+    "id": "T092",
+    "category": "Image Editing",
+    "slug": "remove-exif-metadata",
+    "name": "Remove EXIF metadata",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Image > image",
+    "status": "planned"
+  },
+  {
+    "id": "T093",
+    "category": "Image Editing",
+    "slug": "view-exif-metadata",
+    "name": "View EXIF metadata",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Image > image",
+    "status": "planned"
+  },
+  {
+    "id": "T094",
+    "category": "Image Editing",
+    "slug": "image-collage-maker",
+    "name": "Image collage maker",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Image > image",
+    "status": "planned"
+  },
+  {
+    "id": "T095",
+    "category": "Image Editing",
+    "slug": "image-border-maker",
+    "name": "Image border maker",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Image > image",
+    "status": "planned"
+  },
+  {
+    "id": "T096",
+    "category": "Image Editing",
+    "slug": "round-image-corners",
+    "name": "Round image corners",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Image > image",
+    "status": "planned"
+  },
+  {
+    "id": "T097",
+    "category": "Image Editing",
+    "slug": "image-color-picker",
+    "name": "Image color picker",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Image > image",
+    "status": "planned"
+  },
+  {
+    "id": "T098",
+    "category": "Image Editing",
+    "slug": "remove-image-background",
+    "name": "Remove image background",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Image > image",
+    "status": "planned"
+  },
+  {
+    "id": "T099",
+    "category": "Image Editing",
+    "slug": "upscale-image",
+    "name": "Upscale image",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Image > image",
+    "status": "planned"
+  },
+  {
+    "id": "T100",
+    "category": "Image Editing",
+    "slug": "restore-old-photo",
+    "name": "Restore old photo",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Image > image",
+    "status": "planned"
+  },
+  {
+    "id": "T101",
+    "category": "Archive & Files",
+    "slug": "create-zip",
+    "name": "Create ZIP",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Files/archive > files/archive/report",
+    "status": "planned"
+  },
+  {
+    "id": "T102",
+    "category": "Archive & Files",
+    "slug": "extract-zip",
+    "name": "Extract ZIP",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Files/archive > files/archive/report",
+    "status": "planned"
+  },
+  {
+    "id": "T103",
+    "category": "Archive & Files",
+    "slug": "create-tar",
+    "name": "Create TAR",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Files/archive > files/archive/report",
+    "status": "planned"
+  },
+  {
+    "id": "T104",
+    "category": "Archive & Files",
+    "slug": "extract-tar",
+    "name": "Extract TAR",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Files/archive > files/archive/report",
+    "status": "planned"
+  },
+  {
+    "id": "T105",
+    "category": "Archive & Files",
+    "slug": "create-gzip",
+    "name": "Create GZIP",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Files/archive > files/archive/report",
+    "status": "planned"
+  },
+  {
+    "id": "T106",
+    "category": "Archive & Files",
+    "slug": "extract-gzip",
+    "name": "Extract GZIP",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Files/archive > files/archive/report",
+    "status": "planned"
+  },
+  {
+    "id": "T107",
+    "category": "Archive & Files",
+    "slug": "create-tar-gz",
+    "name": "Create TAR.GZ",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Files/archive > files/archive/report",
+    "status": "planned"
+  },
+  {
+    "id": "T108",
+    "category": "Archive & Files",
+    "slug": "extract-tar-gz",
+    "name": "Extract TAR.GZ",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Files/archive > files/archive/report",
+    "status": "planned"
+  },
+  {
+    "id": "T109",
+    "category": "Archive & Files",
+    "slug": "extract-7z",
+    "name": "Extract 7Z",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Files/archive > files/archive/report",
+    "status": "planned"
+  },
+  {
+    "id": "T110",
+    "category": "Archive & Files",
+    "slug": "extract-rar",
+    "name": "Extract RAR",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Files/archive > files/archive/report",
+    "status": "planned"
+  },
+  {
+    "id": "T111",
+    "category": "Archive & Files",
+    "slug": "create-7z",
+    "name": "Create 7Z",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Files/archive > files/archive/report",
+    "status": "planned"
+  },
+  {
+    "id": "T112",
+    "category": "Archive & Files",
+    "slug": "create-encrypted-zip",
+    "name": "Create encrypted ZIP",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Files/archive > files/archive/report",
+    "status": "planned"
+  },
+  {
+    "id": "T113",
+    "category": "Archive & Files",
+    "slug": "extract-encrypted-zip-with-password",
+    "name": "Extract encrypted ZIP with password",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Files/archive > files/archive/report",
+    "status": "planned"
+  },
+  {
+    "id": "T114",
+    "category": "Archive & Files",
+    "slug": "zip-to-tar",
+    "name": "ZIP to TAR",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Files/archive > files/archive/report",
+    "status": "planned"
+  },
+  {
+    "id": "T115",
+    "category": "Archive & Files",
+    "slug": "tar-to-zip",
+    "name": "TAR to ZIP",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Files/archive > files/archive/report",
+    "status": "planned"
+  },
+  {
+    "id": "T116",
+    "category": "Archive & Files",
+    "slug": "split-binary-file",
+    "name": "Split binary file",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Files/archive > files/archive/report",
+    "status": "planned"
+  },
+  {
+    "id": "T117",
+    "category": "Archive & Files",
+    "slug": "join-binary-file-chunks",
+    "name": "Join binary file chunks",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Files/archive > files/archive/report",
+    "status": "planned"
+  },
+  {
+    "id": "T118",
+    "category": "Archive & Files",
+    "slug": "bulk-rename-files",
+    "name": "Bulk rename files",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Files/archive > files/archive/report",
+    "status": "planned"
+  },
+  {
+    "id": "T119",
+    "category": "Archive & Files",
+    "slug": "detect-file-type",
+    "name": "Detect file type",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Files/archive > files/archive/report",
+    "status": "planned"
+  },
+  {
+    "id": "T120",
+    "category": "Archive & Files",
+    "slug": "file-size-analyzer",
+    "name": "File size analyzer",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Files/archive > files/archive/report",
+    "status": "planned"
+  },
+  {
+    "id": "T121",
+    "category": "Archive & Files",
+    "slug": "file-sha-256-checksum",
+    "name": "File SHA-256 checksum",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Files/archive > files/archive/report",
+    "status": "planned"
+  },
+  {
+    "id": "T122",
+    "category": "Archive & Files",
+    "slug": "verify-file-checksum",
+    "name": "Verify file checksum",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Files/archive > files/archive/report",
+    "status": "planned"
+  },
+  {
+    "id": "T123",
+    "category": "Archive & Files",
+    "slug": "compare-binary-files",
+    "name": "Compare binary files",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Files/archive > files/archive/report",
+    "status": "planned"
+  },
+  {
+    "id": "T124",
+    "category": "Archive & Files",
+    "slug": "find-duplicate-files",
+    "name": "Find duplicate files",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Files/archive > files/archive/report",
+    "status": "planned"
+  },
+  {
+    "id": "T125",
+    "category": "Archive & Files",
+    "slug": "inspect-archive-contents",
+    "name": "Inspect archive contents",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Files/archive > files/archive/report",
+    "status": "planned"
+  },
+  {
+    "id": "T126",
+    "category": "Video",
+    "slug": "mov-to-mp4",
+    "name": "MOV to MP4",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Video/audio/subtitles > video/audio/image",
+    "status": "planned"
+  },
+  {
+    "id": "T127",
+    "category": "Video",
+    "slug": "avi-to-mp4",
+    "name": "AVI to MP4",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Video/audio/subtitles > video/audio/image",
+    "status": "planned"
+  },
+  {
+    "id": "T128",
+    "category": "Video",
+    "slug": "mkv-to-mp4",
+    "name": "MKV to MP4",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Video/audio/subtitles > video/audio/image",
+    "status": "planned"
+  },
+  {
+    "id": "T129",
+    "category": "Video",
+    "slug": "webm-to-mp4",
+    "name": "WebM to MP4",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Video/audio/subtitles > video/audio/image",
+    "status": "planned"
+  },
+  {
+    "id": "T130",
+    "category": "Video",
+    "slug": "mp4-to-webm",
+    "name": "MP4 to WebM",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Video/audio/subtitles > video/audio/image",
+    "status": "planned"
+  },
+  {
+    "id": "T131",
+    "category": "Video",
+    "slug": "mp4-to-mov",
+    "name": "MP4 to MOV",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Video/audio/subtitles > video/audio/image",
+    "status": "planned"
+  },
+  {
+    "id": "T132",
+    "category": "Video",
+    "slug": "mp4-to-avi",
+    "name": "MP4 to AVI",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Video/audio/subtitles > video/audio/image",
+    "status": "planned"
+  },
+  {
+    "id": "T133",
+    "category": "Video",
+    "slug": "mp4-to-mkv",
+    "name": "MP4 to MKV",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Video/audio/subtitles > video/audio/image",
+    "status": "planned"
+  },
+  {
+    "id": "T134",
+    "category": "Video",
+    "slug": "compress-video",
+    "name": "Compress video",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Video/audio/subtitles > video/audio/image",
+    "status": "planned"
+  },
+  {
+    "id": "T135",
+    "category": "Video",
+    "slug": "trim-video",
+    "name": "Trim video",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Video/audio/subtitles > video/audio/image",
+    "status": "planned"
+  },
+  {
+    "id": "T136",
+    "category": "Video",
+    "slug": "merge-videos",
+    "name": "Merge videos",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Video/audio/subtitles > video/audio/image",
+    "status": "planned"
+  },
+  {
+    "id": "T137",
+    "category": "Video",
+    "slug": "crop-video",
+    "name": "Crop video",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Video/audio/subtitles > video/audio/image",
+    "status": "planned"
+  },
+  {
+    "id": "T138",
+    "category": "Video",
+    "slug": "rotate-video",
+    "name": "Rotate video",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Video/audio/subtitles > video/audio/image",
+    "status": "planned"
+  },
+  {
+    "id": "T139",
+    "category": "Video",
+    "slug": "flip-video",
+    "name": "Flip video",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Video/audio/subtitles > video/audio/image",
+    "status": "planned"
+  },
+  {
+    "id": "T140",
+    "category": "Video",
+    "slug": "resize-video",
+    "name": "Resize video",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Video/audio/subtitles > video/audio/image",
+    "status": "planned"
+  },
+  {
+    "id": "T141",
+    "category": "Video",
+    "slug": "change-video-frame-rate",
+    "name": "Change video frame rate",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Video/audio/subtitles > video/audio/image",
+    "status": "planned"
+  },
+  {
+    "id": "T142",
+    "category": "Video",
+    "slug": "change-video-speed",
+    "name": "Change video speed",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Video/audio/subtitles > video/audio/image",
+    "status": "planned"
+  },
+  {
+    "id": "T143",
+    "category": "Video",
+    "slug": "mute-video",
+    "name": "Mute video",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Video/audio/subtitles > video/audio/image",
+    "status": "planned"
+  },
+  {
+    "id": "T144",
+    "category": "Video",
+    "slug": "extract-audio-from-video",
+    "name": "Extract audio from video",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Video/audio/subtitles > video/audio/image",
+    "status": "planned"
+  },
+  {
+    "id": "T145",
+    "category": "Video",
+    "slug": "video-to-gif",
+    "name": "Video to GIF",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Video/audio/subtitles > video/audio/image",
+    "status": "planned"
+  },
+  {
+    "id": "T146",
+    "category": "Video",
+    "slug": "extract-video-frames",
+    "name": "Extract video frames",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Video/audio/subtitles > video/audio/image",
+    "status": "planned"
+  },
+  {
+    "id": "T147",
+    "category": "Video",
+    "slug": "add-subtitles-to-video",
+    "name": "Add subtitles to video",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Video/audio/subtitles > video/audio/image",
+    "status": "planned"
+  },
+  {
+    "id": "T148",
+    "category": "Video",
+    "slug": "add-video-watermark",
+    "name": "Add video watermark",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Video/audio/subtitles > video/audio/image",
+    "status": "planned"
+  },
+  {
+    "id": "T149",
+    "category": "Video",
+    "slug": "change-video-aspect-ratio",
+    "name": "Change video aspect ratio",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Video/audio/subtitles > video/audio/image",
+    "status": "planned"
+  },
+  {
+    "id": "T150",
+    "category": "Video",
+    "slug": "inspect-video-metadata",
+    "name": "Inspect video metadata",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Video/audio/subtitles > video/audio/image",
+    "status": "planned"
+  },
+  {
+    "id": "T151",
+    "category": "Audio",
+    "slug": "wav-to-mp3",
+    "name": "WAV to MP3",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Audio/video/text > audio/report",
+    "status": "planned"
+  },
+  {
+    "id": "T152",
+    "category": "Audio",
+    "slug": "mp3-to-wav",
+    "name": "MP3 to WAV",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Audio/video/text > audio/report",
+    "status": "planned"
+  },
+  {
+    "id": "T153",
+    "category": "Audio",
+    "slug": "flac-to-mp3",
+    "name": "FLAC to MP3",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Audio/video/text > audio/report",
+    "status": "planned"
+  },
+  {
+    "id": "T154",
+    "category": "Audio",
+    "slug": "mp3-to-flac",
+    "name": "MP3 to FLAC",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Audio/video/text > audio/report",
+    "status": "planned"
+  },
+  {
+    "id": "T155",
+    "category": "Audio",
+    "slug": "aac-to-mp3",
+    "name": "AAC to MP3",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Audio/video/text > audio/report",
+    "status": "planned"
+  },
+  {
+    "id": "T156",
+    "category": "Audio",
+    "slug": "m4a-to-mp3",
+    "name": "M4A to MP3",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Audio/video/text > audio/report",
+    "status": "planned"
+  },
+  {
+    "id": "T157",
+    "category": "Audio",
+    "slug": "ogg-to-mp3",
+    "name": "OGG to MP3",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Audio/video/text > audio/report",
+    "status": "planned"
+  },
+  {
+    "id": "T158",
+    "category": "Audio",
+    "slug": "mp3-to-ogg",
+    "name": "MP3 to OGG",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Audio/video/text > audio/report",
+    "status": "planned"
+  },
+  {
+    "id": "T159",
+    "category": "Audio",
+    "slug": "wav-to-flac",
+    "name": "WAV to FLAC",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Audio/video/text > audio/report",
+    "status": "planned"
+  },
+  {
+    "id": "T160",
+    "category": "Audio",
+    "slug": "compress-audio",
+    "name": "Compress audio",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Audio/video/text > audio/report",
+    "status": "planned"
+  },
+  {
+    "id": "T161",
+    "category": "Audio",
+    "slug": "trim-audio",
+    "name": "Trim audio",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Audio/video/text > audio/report",
+    "status": "planned"
+  },
+  {
+    "id": "T162",
+    "category": "Audio",
+    "slug": "merge-audio",
+    "name": "Merge audio",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Audio/video/text > audio/report",
+    "status": "planned"
+  },
+  {
+    "id": "T163",
+    "category": "Audio",
+    "slug": "normalize-volume",
+    "name": "Normalize volume",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Audio/video/text > audio/report",
+    "status": "planned"
+  },
+  {
+    "id": "T164",
+    "category": "Audio",
+    "slug": "adjust-audio-speed",
+    "name": "Adjust audio speed",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Audio/video/text > audio/report",
+    "status": "planned"
+  },
+  {
+    "id": "T165",
+    "category": "Audio",
+    "slug": "adjust-audio-pitch",
+    "name": "Adjust audio pitch",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Audio/video/text > audio/report",
+    "status": "planned"
+  },
+  {
+    "id": "T166",
+    "category": "Audio",
+    "slug": "fade-audio-in-and-out",
+    "name": "Fade audio in and out",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Audio/video/text > audio/report",
+    "status": "planned"
+  },
+  {
+    "id": "T167",
+    "category": "Audio",
+    "slug": "reverse-audio",
+    "name": "Reverse audio",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Audio/video/text > audio/report",
+    "status": "planned"
+  },
+  {
+    "id": "T168",
+    "category": "Audio",
+    "slug": "remove-audio-silence",
+    "name": "Remove audio silence",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Audio/video/text > audio/report",
+    "status": "planned"
+  },
+  {
+    "id": "T169",
+    "category": "Audio",
+    "slug": "convert-stereo-to-mono",
+    "name": "Convert stereo to mono",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Audio/video/text > audio/report",
+    "status": "planned"
+  },
+  {
+    "id": "T170",
+    "category": "Audio",
+    "slug": "change-audio-sample-rate",
+    "name": "Change audio sample rate",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Audio/video/text > audio/report",
+    "status": "planned"
+  },
+  {
+    "id": "T171",
+    "category": "Audio",
+    "slug": "generate-test-tone",
+    "name": "Generate test tone",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Audio/video/text > audio/report",
+    "status": "planned"
+  },
+  {
+    "id": "T172",
+    "category": "Audio",
+    "slug": "audio-waveform-viewer",
+    "name": "Audio waveform viewer",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Audio/video/text > audio/report",
+    "status": "planned"
+  },
+  {
+    "id": "T173",
+    "category": "Audio",
+    "slug": "audio-spectrum-viewer",
+    "name": "Audio spectrum viewer",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Audio/video/text > audio/report",
+    "status": "planned"
+  },
+  {
+    "id": "T174",
+    "category": "Audio",
+    "slug": "edit-audio-metadata",
+    "name": "Edit audio metadata",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Audio/video/text > audio/report",
+    "status": "planned"
+  },
+  {
+    "id": "T175",
+    "category": "Audio",
+    "slug": "record-microphone-audio",
+    "name": "Record microphone audio",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Audio/video/text > audio/report",
+    "status": "planned"
+  },
+  {
+    "id": "T176",
+    "category": "Office & Documents",
+    "slug": "doc-to-docx",
+    "name": "DOC to DOCX",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Office/ebook/document > target format",
+    "status": "planned"
+  },
+  {
+    "id": "T177",
+    "category": "Office & Documents",
+    "slug": "docx-to-odt",
+    "name": "DOCX to ODT",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Office/ebook/document > target format",
+    "status": "planned"
+  },
+  {
+    "id": "T178",
+    "category": "Office & Documents",
+    "slug": "odt-to-docx",
+    "name": "ODT to DOCX",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Office/ebook/document > target format",
+    "status": "planned"
+  },
+  {
+    "id": "T179",
+    "category": "Office & Documents",
+    "slug": "docx-to-txt",
+    "name": "DOCX to TXT",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Office/ebook/document > target format",
+    "status": "planned"
+  },
+  {
+    "id": "T180",
+    "category": "Office & Documents",
+    "slug": "rtf-to-docx",
+    "name": "RTF to DOCX",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Office/ebook/document > target format",
+    "status": "planned"
+  },
+  {
+    "id": "T181",
+    "category": "Office & Documents",
+    "slug": "txt-to-docx",
+    "name": "TXT to DOCX",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Office/ebook/document > target format",
+    "status": "planned"
+  },
+  {
+    "id": "T182",
+    "category": "Office & Documents",
+    "slug": "html-to-docx",
+    "name": "HTML to DOCX",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Office/ebook/document > target format",
+    "status": "planned"
+  },
+  {
+    "id": "T183",
+    "category": "Office & Documents",
+    "slug": "docx-to-html",
+    "name": "DOCX to HTML",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Office/ebook/document > target format",
+    "status": "planned"
+  },
+  {
+    "id": "T184",
+    "category": "Office & Documents",
+    "slug": "xls-to-xlsx",
+    "name": "XLS to XLSX",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Office/ebook/document > target format",
+    "status": "planned"
+  },
+  {
+    "id": "T185",
+    "category": "Office & Documents",
+    "slug": "xlsx-to-xls",
+    "name": "XLSX to XLS",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Office/ebook/document > target format",
+    "status": "planned"
+  },
+  {
+    "id": "T186",
+    "category": "Office & Documents",
+    "slug": "xlsx-to-ods",
+    "name": "XLSX to ODS",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Office/ebook/document > target format",
+    "status": "planned"
+  },
+  {
+    "id": "T187",
+    "category": "Office & Documents",
+    "slug": "ods-to-xlsx",
+    "name": "ODS to XLSX",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Office/ebook/document > target format",
+    "status": "planned"
+  },
+  {
+    "id": "T188",
+    "category": "Office & Documents",
+    "slug": "ppt-to-pptx",
+    "name": "PPT to PPTX",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Office/ebook/document > target format",
+    "status": "planned"
+  },
+  {
+    "id": "T189",
+    "category": "Office & Documents",
+    "slug": "pptx-to-odp",
+    "name": "PPTX to ODP",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Office/ebook/document > target format",
+    "status": "planned"
+  },
+  {
+    "id": "T190",
+    "category": "Office & Documents",
+    "slug": "odp-to-pptx",
+    "name": "ODP to PPTX",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Office/ebook/document > target format",
+    "status": "planned"
+  },
+  {
+    "id": "T191",
+    "category": "Office & Documents",
+    "slug": "pptx-to-png",
+    "name": "PPTX to PNG",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Office/ebook/document > target format",
+    "status": "planned"
+  },
+  {
+    "id": "T192",
+    "category": "Office & Documents",
+    "slug": "epub-to-txt",
+    "name": "EPUB to TXT",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Office/ebook/document > target format",
+    "status": "planned"
+  },
+  {
+    "id": "T193",
+    "category": "Office & Documents",
+    "slug": "epub-to-html",
+    "name": "EPUB to HTML",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Office/ebook/document > target format",
+    "status": "planned"
+  },
+  {
+    "id": "T194",
+    "category": "Office & Documents",
+    "slug": "mobi-to-epub",
+    "name": "MOBI to EPUB",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Office/ebook/document > target format",
+    "status": "planned"
+  },
+  {
+    "id": "T195",
+    "category": "Office & Documents",
+    "slug": "fb2-to-epub",
+    "name": "FB2 to EPUB",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Office/ebook/document > target format",
+    "status": "planned"
+  },
+  {
+    "id": "T196",
+    "category": "Office & Documents",
+    "slug": "docx-visual-editor",
+    "name": "DOCX visual editor",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Office/ebook/document > target format",
+    "status": "planned"
+  },
+  {
+    "id": "T197",
+    "category": "Office & Documents",
+    "slug": "spreadsheet-editor",
+    "name": "Spreadsheet editor",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Office/ebook/document > target format",
+    "status": "planned"
+  },
+  {
+    "id": "T198",
+    "category": "Office & Documents",
+    "slug": "presentation-editor",
+    "name": "Presentation editor",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Office/ebook/document > target format",
+    "status": "planned"
+  },
+  {
+    "id": "T199",
+    "category": "Office & Documents",
+    "slug": "compare-docx-documents",
+    "name": "Compare DOCX documents",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Office/ebook/document > target format",
+    "status": "planned"
+  },
+  {
+    "id": "T200",
+    "category": "Office & Documents",
+    "slug": "extract-docx-images",
+    "name": "Extract DOCX images",
+    "processingCandidate": "H",
+    "phase": 3,
+    "formatFamily": "Office/ebook/document > target format",
+    "status": "planned"
+  },
+  {
+    "id": "T201",
+    "category": "Text",
+    "slug": "word-counter",
+    "name": "Word counter",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Text > text/report",
+    "status": "planned"
+  },
+  {
+    "id": "T202",
+    "category": "Text",
+    "slug": "character-counter",
+    "name": "Character counter",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Text > text/report",
+    "status": "planned"
+  },
+  {
+    "id": "T203",
+    "category": "Text",
+    "slug": "sentence-counter",
+    "name": "Sentence counter",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Text > text/report",
+    "status": "planned"
+  },
+  {
+    "id": "T204",
+    "category": "Text",
+    "slug": "paragraph-counter",
+    "name": "Paragraph counter",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Text > text/report",
+    "status": "planned"
+  },
+  {
+    "id": "T205",
+    "category": "Text",
+    "slug": "reading-time-estimator",
+    "name": "Reading time estimator",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Text > text/report",
+    "status": "planned"
+  },
+  {
+    "id": "T206",
+    "category": "Text",
+    "slug": "uppercase-converter",
+    "name": "Uppercase converter",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Text > text/report",
+    "status": "planned"
+  },
+  {
+    "id": "T207",
+    "category": "Text",
+    "slug": "lowercase-converter",
+    "name": "Lowercase converter",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Text > text/report",
+    "status": "planned"
+  },
+  {
+    "id": "T208",
+    "category": "Text",
+    "slug": "title-case-converter",
+    "name": "Title case converter",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Text > text/report",
+    "status": "planned"
+  },
+  {
+    "id": "T209",
+    "category": "Text",
+    "slug": "sentence-case-converter",
+    "name": "Sentence case converter",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Text > text/report",
+    "status": "planned"
+  },
+  {
+    "id": "T210",
+    "category": "Text",
+    "slug": "remove-duplicate-lines",
+    "name": "Remove duplicate lines",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Text > text/report",
+    "status": "planned"
+  },
+  {
+    "id": "T211",
+    "category": "Text",
+    "slug": "sort-lines-alphabetically",
+    "name": "Sort lines alphabetically",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Text > text/report",
+    "status": "planned"
+  },
+  {
+    "id": "T212",
+    "category": "Text",
+    "slug": "reverse-lines",
+    "name": "Reverse lines",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Text > text/report",
+    "status": "planned"
+  },
+  {
+    "id": "T213",
+    "category": "Text",
+    "slug": "shuffle-lines",
+    "name": "Shuffle lines",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Text > text/report",
+    "status": "planned"
+  },
+  {
+    "id": "T214",
+    "category": "Text",
+    "slug": "remove-empty-lines",
+    "name": "Remove empty lines",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Text > text/report",
+    "status": "planned"
+  },
+  {
+    "id": "T215",
+    "category": "Text",
+    "slug": "normalize-whitespace",
+    "name": "Normalize whitespace",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Text > text/report",
+    "status": "planned"
+  },
+  {
+    "id": "T216",
+    "category": "Text",
+    "slug": "find-and-replace-text",
+    "name": "Find and replace text",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Text > text/report",
+    "status": "planned"
+  },
+  {
+    "id": "T217",
+    "category": "Text",
+    "slug": "text-diff",
+    "name": "Text diff",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Text > text/report",
+    "status": "planned"
+  },
+  {
+    "id": "T218",
+    "category": "Text",
+    "slug": "extract-email-addresses",
+    "name": "Extract email addresses",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Text > text/report",
+    "status": "planned"
+  },
+  {
+    "id": "T219",
+    "category": "Text",
+    "slug": "extract-urls",
+    "name": "Extract URLs",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Text > text/report",
+    "status": "planned"
+  },
+  {
+    "id": "T220",
+    "category": "Text",
+    "slug": "extract-phone-number-candidates",
+    "name": "Extract phone number candidates",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Text > text/report",
+    "status": "planned"
+  },
+  {
+    "id": "T221",
+    "category": "Text",
+    "slug": "remove-html-tags",
+    "name": "Remove HTML tags",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Text > text/report",
+    "status": "planned"
+  },
+  {
+    "id": "T222",
+    "category": "Text",
+    "slug": "strip-accents",
+    "name": "Strip accents",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Text > text/report",
+    "status": "planned"
+  },
+  {
+    "id": "T223",
+    "category": "Text",
+    "slug": "unicode-normalizer",
+    "name": "Unicode normalizer",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Text > text/report",
+    "status": "planned"
+  },
+  {
+    "id": "T224",
+    "category": "Text",
+    "slug": "lorem-ipsum-generator",
+    "name": "Lorem ipsum generator",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Text > text/report",
+    "status": "planned"
+  },
+  {
+    "id": "T225",
+    "category": "Text",
+    "slug": "text-line-numbering",
+    "name": "Text line numbering",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Text > text/report",
+    "status": "planned"
+  },
+  {
+    "id": "T226",
+    "category": "Developer",
+    "slug": "json-formatter",
+    "name": "JSON formatter",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Code/text > code/text/report",
+    "status": "planned"
+  },
+  {
+    "id": "T227",
+    "category": "Developer",
+    "slug": "json-validator",
+    "name": "JSON validator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Code/text > code/text/report",
+    "status": "planned"
+  },
+  {
+    "id": "T228",
+    "category": "Developer",
+    "slug": "json-minifier",
+    "name": "JSON minifier",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Code/text > code/text/report",
+    "status": "planned"
+  },
+  {
+    "id": "T229",
+    "category": "Developer",
+    "slug": "xml-formatter",
+    "name": "XML formatter",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Code/text > code/text/report",
+    "status": "planned"
+  },
+  {
+    "id": "T230",
+    "category": "Developer",
+    "slug": "xml-validator",
+    "name": "XML validator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Code/text > code/text/report",
+    "status": "planned"
+  },
+  {
+    "id": "T231",
+    "category": "Developer",
+    "slug": "yaml-formatter",
+    "name": "YAML formatter",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Code/text > code/text/report",
+    "status": "planned"
+  },
+  {
+    "id": "T232",
+    "category": "Developer",
+    "slug": "yaml-validator",
+    "name": "YAML validator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Code/text > code/text/report",
+    "status": "planned"
+  },
+  {
+    "id": "T233",
+    "category": "Developer",
+    "slug": "json-to-yaml",
+    "name": "JSON to YAML",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Code/text > code/text/report",
+    "status": "planned"
+  },
+  {
+    "id": "T234",
+    "category": "Developer",
+    "slug": "yaml-to-json",
+    "name": "YAML to JSON",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Code/text > code/text/report",
+    "status": "planned"
+  },
+  {
+    "id": "T235",
+    "category": "Developer",
+    "slug": "json-to-xml",
+    "name": "JSON to XML",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Code/text > code/text/report",
+    "status": "planned"
+  },
+  {
+    "id": "T236",
+    "category": "Developer",
+    "slug": "xml-to-json",
+    "name": "XML to JSON",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Code/text > code/text/report",
+    "status": "planned"
+  },
+  {
+    "id": "T237",
+    "category": "Developer",
+    "slug": "html-formatter",
+    "name": "HTML formatter",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Code/text > code/text/report",
+    "status": "planned"
+  },
+  {
+    "id": "T238",
+    "category": "Developer",
+    "slug": "css-formatter",
+    "name": "CSS formatter",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Code/text > code/text/report",
+    "status": "planned"
+  },
+  {
+    "id": "T239",
+    "category": "Developer",
+    "slug": "javascript-formatter",
+    "name": "JavaScript formatter",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Code/text > code/text/report",
+    "status": "planned"
+  },
+  {
+    "id": "T240",
+    "category": "Developer",
+    "slug": "sql-formatter",
+    "name": "SQL formatter",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Code/text > code/text/report",
+    "status": "planned"
+  },
+  {
+    "id": "T241",
+    "category": "Developer",
+    "slug": "html-minifier",
+    "name": "HTML minifier",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Code/text > code/text/report",
+    "status": "planned"
+  },
+  {
+    "id": "T242",
+    "category": "Developer",
+    "slug": "css-minifier",
+    "name": "CSS minifier",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Code/text > code/text/report",
+    "status": "planned"
+  },
+  {
+    "id": "T243",
+    "category": "Developer",
+    "slug": "javascript-minifier",
+    "name": "JavaScript minifier",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Code/text > code/text/report",
+    "status": "planned"
+  },
+  {
+    "id": "T244",
+    "category": "Developer",
+    "slug": "regex-tester",
+    "name": "Regex tester",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Code/text > code/text/report",
+    "status": "planned"
+  },
+  {
+    "id": "T245",
+    "category": "Developer",
+    "slug": "uuid-generator",
+    "name": "UUID generator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Code/text > code/text/report",
+    "status": "planned"
+  },
+  {
+    "id": "T246",
+    "category": "Developer",
+    "slug": "cron-expression-builder",
+    "name": "Cron expression builder",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Code/text > code/text/report",
+    "status": "planned"
+  },
+  {
+    "id": "T247",
+    "category": "Developer",
+    "slug": "unix-timestamp-converter",
+    "name": "Unix timestamp converter",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Code/text > code/text/report",
+    "status": "planned"
+  },
+  {
+    "id": "T248",
+    "category": "Developer",
+    "slug": "markdown-preview",
+    "name": "Markdown preview",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Code/text > code/text/report",
+    "status": "planned"
+  },
+  {
+    "id": "T249",
+    "category": "Developer",
+    "slug": "sandboxed-html-preview",
+    "name": "Sandboxed HTML preview",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Code/text > code/text/report",
+    "status": "planned"
+  },
+  {
+    "id": "T250",
+    "category": "Developer",
+    "slug": "code-diff",
+    "name": "Code diff",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Code/text > code/text/report",
+    "status": "planned"
+  },
+  {
+    "id": "T251",
+    "category": "Data & Spreadsheet",
+    "slug": "csv-to-json",
+    "name": "CSV to JSON",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "CSV/TSV/JSON/XLSX > data/report",
+    "status": "planned"
+  },
+  {
+    "id": "T252",
+    "category": "Data & Spreadsheet",
+    "slug": "json-to-csv",
+    "name": "JSON to CSV",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "CSV/TSV/JSON/XLSX > data/report",
+    "status": "planned"
+  },
+  {
+    "id": "T253",
+    "category": "Data & Spreadsheet",
+    "slug": "csv-to-xlsx",
+    "name": "CSV to XLSX",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "CSV/TSV/JSON/XLSX > data/report",
+    "status": "planned"
+  },
+  {
+    "id": "T254",
+    "category": "Data & Spreadsheet",
+    "slug": "xlsx-to-csv",
+    "name": "XLSX to CSV",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "CSV/TSV/JSON/XLSX > data/report",
+    "status": "planned"
+  },
+  {
+    "id": "T255",
+    "category": "Data & Spreadsheet",
+    "slug": "tsv-to-csv",
+    "name": "TSV to CSV",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "CSV/TSV/JSON/XLSX > data/report",
+    "status": "planned"
+  },
+  {
+    "id": "T256",
+    "category": "Data & Spreadsheet",
+    "slug": "csv-to-tsv",
+    "name": "CSV to TSV",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "CSV/TSV/JSON/XLSX > data/report",
+    "status": "planned"
+  },
+  {
+    "id": "T257",
+    "category": "Data & Spreadsheet",
+    "slug": "csv-delimiter-converter",
+    "name": "CSV delimiter converter",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "CSV/TSV/JSON/XLSX > data/report",
+    "status": "planned"
+  },
+  {
+    "id": "T258",
+    "category": "Data & Spreadsheet",
+    "slug": "csv-column-selector",
+    "name": "CSV column selector",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "CSV/TSV/JSON/XLSX > data/report",
+    "status": "planned"
+  },
+  {
+    "id": "T259",
+    "category": "Data & Spreadsheet",
+    "slug": "csv-row-filter",
+    "name": "CSV row filter",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "CSV/TSV/JSON/XLSX > data/report",
+    "status": "planned"
+  },
+  {
+    "id": "T260",
+    "category": "Data & Spreadsheet",
+    "slug": "csv-deduplicator",
+    "name": "CSV deduplicator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "CSV/TSV/JSON/XLSX > data/report",
+    "status": "planned"
+  },
+  {
+    "id": "T261",
+    "category": "Data & Spreadsheet",
+    "slug": "csv-sorter",
+    "name": "CSV sorter",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "CSV/TSV/JSON/XLSX > data/report",
+    "status": "planned"
+  },
+  {
+    "id": "T262",
+    "category": "Data & Spreadsheet",
+    "slug": "csv-transpose",
+    "name": "CSV transpose",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "CSV/TSV/JSON/XLSX > data/report",
+    "status": "planned"
+  },
+  {
+    "id": "T263",
+    "category": "Data & Spreadsheet",
+    "slug": "csv-merge",
+    "name": "CSV merge",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "CSV/TSV/JSON/XLSX > data/report",
+    "status": "planned"
+  },
+  {
+    "id": "T264",
+    "category": "Data & Spreadsheet",
+    "slug": "csv-split",
+    "name": "CSV split",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "CSV/TSV/JSON/XLSX > data/report",
+    "status": "planned"
+  },
+  {
+    "id": "T265",
+    "category": "Data & Spreadsheet",
+    "slug": "csv-header-editor",
+    "name": "CSV header editor",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "CSV/TSV/JSON/XLSX > data/report",
+    "status": "planned"
+  },
+  {
+    "id": "T266",
+    "category": "Data & Spreadsheet",
+    "slug": "csv-missing-value-report",
+    "name": "CSV missing value report",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "CSV/TSV/JSON/XLSX > data/report",
+    "status": "planned"
+  },
+  {
+    "id": "T267",
+    "category": "Data & Spreadsheet",
+    "slug": "csv-data-profiler",
+    "name": "CSV data profiler",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "CSV/TSV/JSON/XLSX > data/report",
+    "status": "planned"
+  },
+  {
+    "id": "T268",
+    "category": "Data & Spreadsheet",
+    "slug": "csv-pivot-table",
+    "name": "CSV pivot table",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "CSV/TSV/JSON/XLSX > data/report",
+    "status": "planned"
+  },
+  {
+    "id": "T269",
+    "category": "Data & Spreadsheet",
+    "slug": "csv-to-html-table",
+    "name": "CSV to HTML table",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "CSV/TSV/JSON/XLSX > data/report",
+    "status": "planned"
+  },
+  {
+    "id": "T270",
+    "category": "Data & Spreadsheet",
+    "slug": "html-table-to-csv",
+    "name": "HTML table to CSV",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "CSV/TSV/JSON/XLSX > data/report",
+    "status": "planned"
+  },
+  {
+    "id": "T271",
+    "category": "Data & Spreadsheet",
+    "slug": "json-to-table-viewer",
+    "name": "JSON to table viewer",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "CSV/TSV/JSON/XLSX > data/report",
+    "status": "planned"
+  },
+  {
+    "id": "T272",
+    "category": "Data & Spreadsheet",
+    "slug": "flatten-nested-json",
+    "name": "Flatten nested JSON",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "CSV/TSV/JSON/XLSX > data/report",
+    "status": "planned"
+  },
+  {
+    "id": "T273",
+    "category": "Data & Spreadsheet",
+    "slug": "generate-sample-csv",
+    "name": "Generate sample CSV",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "CSV/TSV/JSON/XLSX > data/report",
+    "status": "planned"
+  },
+  {
+    "id": "T274",
+    "category": "Data & Spreadsheet",
+    "slug": "generate-sample-json",
+    "name": "Generate sample JSON",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "CSV/TSV/JSON/XLSX > data/report",
+    "status": "planned"
+  },
+  {
+    "id": "T275",
+    "category": "Data & Spreadsheet",
+    "slug": "chart-from-csv",
+    "name": "Chart from CSV",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "CSV/TSV/JSON/XLSX > data/report",
+    "status": "planned"
+  },
+  {
+    "id": "T276",
+    "category": "Math & Units",
+    "slug": "scientific-calculator",
+    "name": "Scientific calculator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Numbers/units > calculation",
+    "status": "planned"
+  },
+  {
+    "id": "T277",
+    "category": "Math & Units",
+    "slug": "percentage-calculator",
+    "name": "Percentage calculator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Numbers/units > calculation",
+    "status": "planned"
+  },
+  {
+    "id": "T278",
+    "category": "Math & Units",
+    "slug": "percentage-change-calculator",
+    "name": "Percentage change calculator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Numbers/units > calculation",
+    "status": "planned"
+  },
+  {
+    "id": "T279",
+    "category": "Math & Units",
+    "slug": "fraction-calculator",
+    "name": "Fraction calculator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Numbers/units > calculation",
+    "status": "planned"
+  },
+  {
+    "id": "T280",
+    "category": "Math & Units",
+    "slug": "ratio-calculator",
+    "name": "Ratio calculator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Numbers/units > calculation",
+    "status": "planned"
+  },
+  {
+    "id": "T281",
+    "category": "Math & Units",
+    "slug": "gcd-calculator",
+    "name": "GCD calculator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Numbers/units > calculation",
+    "status": "planned"
+  },
+  {
+    "id": "T282",
+    "category": "Math & Units",
+    "slug": "lcm-calculator",
+    "name": "LCM calculator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Numbers/units > calculation",
+    "status": "planned"
+  },
+  {
+    "id": "T283",
+    "category": "Math & Units",
+    "slug": "prime-number-checker",
+    "name": "Prime number checker",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Numbers/units > calculation",
+    "status": "planned"
+  },
+  {
+    "id": "T284",
+    "category": "Math & Units",
+    "slug": "prime-factorization",
+    "name": "Prime factorization",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Numbers/units > calculation",
+    "status": "planned"
+  },
+  {
+    "id": "T285",
+    "category": "Math & Units",
+    "slug": "quadratic-equation-solver",
+    "name": "Quadratic equation solver",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Numbers/units > calculation",
+    "status": "planned"
+  },
+  {
+    "id": "T286",
+    "category": "Math & Units",
+    "slug": "matrix-calculator",
+    "name": "Matrix calculator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Numbers/units > calculation",
+    "status": "planned"
+  },
+  {
+    "id": "T287",
+    "category": "Math & Units",
+    "slug": "statistics-calculator",
+    "name": "Statistics calculator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Numbers/units > calculation",
+    "status": "planned"
+  },
+  {
+    "id": "T288",
+    "category": "Math & Units",
+    "slug": "standard-deviation-calculator",
+    "name": "Standard deviation calculator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Numbers/units > calculation",
+    "status": "planned"
+  },
+  {
+    "id": "T289",
+    "category": "Math & Units",
+    "slug": "probability-combination-calculator",
+    "name": "Probability combination calculator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Numbers/units > calculation",
+    "status": "planned"
+  },
+  {
+    "id": "T290",
+    "category": "Math & Units",
+    "slug": "length-converter",
+    "name": "Length converter",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Numbers/units > calculation",
+    "status": "planned"
+  },
+  {
+    "id": "T291",
+    "category": "Math & Units",
+    "slug": "area-converter",
+    "name": "Area converter",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Numbers/units > calculation",
+    "status": "planned"
+  },
+  {
+    "id": "T292",
+    "category": "Math & Units",
+    "slug": "volume-converter",
+    "name": "Volume converter",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Numbers/units > calculation",
+    "status": "planned"
+  },
+  {
+    "id": "T293",
+    "category": "Math & Units",
+    "slug": "mass-converter",
+    "name": "Mass converter",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Numbers/units > calculation",
+    "status": "planned"
+  },
+  {
+    "id": "T294",
+    "category": "Math & Units",
+    "slug": "temperature-converter",
+    "name": "Temperature converter",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Numbers/units > calculation",
+    "status": "planned"
+  },
+  {
+    "id": "T295",
+    "category": "Math & Units",
+    "slug": "speed-converter",
+    "name": "Speed converter",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Numbers/units > calculation",
+    "status": "planned"
+  },
+  {
+    "id": "T296",
+    "category": "Math & Units",
+    "slug": "pressure-converter",
+    "name": "Pressure converter",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Numbers/units > calculation",
+    "status": "planned"
+  },
+  {
+    "id": "T297",
+    "category": "Math & Units",
+    "slug": "energy-converter",
+    "name": "Energy converter",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Numbers/units > calculation",
+    "status": "planned"
+  },
+  {
+    "id": "T298",
+    "category": "Math & Units",
+    "slug": "power-converter",
+    "name": "Power converter",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Numbers/units > calculation",
+    "status": "planned"
+  },
+  {
+    "id": "T299",
+    "category": "Math & Units",
+    "slug": "angle-converter",
+    "name": "Angle converter",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Numbers/units > calculation",
+    "status": "planned"
+  },
+  {
+    "id": "T300",
+    "category": "Math & Units",
+    "slug": "digital-storage-converter",
+    "name": "Digital storage converter",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Numbers/units > calculation",
+    "status": "planned"
+  },
+  {
+    "id": "T301",
+    "category": "Daily & Finance",
+    "slug": "age-calculator",
+    "name": "Age calculator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Numbers/dates/text > calculation/report",
+    "status": "planned"
+  },
+  {
+    "id": "T302",
+    "category": "Daily & Finance",
+    "slug": "date-difference-calculator",
+    "name": "Date difference calculator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Numbers/dates/text > calculation/report",
+    "status": "planned"
+  },
+  {
+    "id": "T303",
+    "category": "Daily & Finance",
+    "slug": "add-days-to-date",
+    "name": "Add days to date",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Numbers/dates/text > calculation/report",
+    "status": "planned"
+  },
+  {
+    "id": "T304",
+    "category": "Daily & Finance",
+    "slug": "business-days-calculator",
+    "name": "Business days calculator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Numbers/dates/text > calculation/report",
+    "status": "planned"
+  },
+  {
+    "id": "T305",
+    "category": "Daily & Finance",
+    "slug": "time-zone-converter",
+    "name": "Time zone converter",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Numbers/dates/text > calculation/report",
+    "status": "planned"
+  },
+  {
+    "id": "T306",
+    "category": "Daily & Finance",
+    "slug": "countdown-timer",
+    "name": "Countdown timer",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Numbers/dates/text > calculation/report",
+    "status": "planned"
+  },
+  {
+    "id": "T307",
+    "category": "Daily & Finance",
+    "slug": "stopwatch",
+    "name": "Stopwatch",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Numbers/dates/text > calculation/report",
+    "status": "planned"
+  },
+  {
+    "id": "T308",
+    "category": "Daily & Finance",
+    "slug": "pomodoro-timer",
+    "name": "Pomodoro timer",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Numbers/dates/text > calculation/report",
+    "status": "planned"
+  },
+  {
+    "id": "T309",
+    "category": "Daily & Finance",
+    "slug": "tip-calculator",
+    "name": "Tip calculator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Numbers/dates/text > calculation/report",
+    "status": "planned"
+  },
+  {
+    "id": "T310",
+    "category": "Daily & Finance",
+    "slug": "bill-splitter",
+    "name": "Bill splitter",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Numbers/dates/text > calculation/report",
+    "status": "planned"
+  },
+  {
+    "id": "T311",
+    "category": "Daily & Finance",
+    "slug": "discount-calculator",
+    "name": "Discount calculator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Numbers/dates/text > calculation/report",
+    "status": "planned"
+  },
+  {
+    "id": "T312",
+    "category": "Daily & Finance",
+    "slug": "vat-calculator",
+    "name": "VAT calculator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Numbers/dates/text > calculation/report",
+    "status": "planned"
+  },
+  {
+    "id": "T313",
+    "category": "Daily & Finance",
+    "slug": "sales-tax-calculator",
+    "name": "Sales tax calculator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Numbers/dates/text > calculation/report",
+    "status": "planned"
+  },
+  {
+    "id": "T314",
+    "category": "Daily & Finance",
+    "slug": "loan-payment-calculator",
+    "name": "Loan payment calculator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Numbers/dates/text > calculation/report",
+    "status": "planned"
+  },
+  {
+    "id": "T315",
+    "category": "Daily & Finance",
+    "slug": "compound-interest-calculator",
+    "name": "Compound interest calculator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Numbers/dates/text > calculation/report",
+    "status": "planned"
+  },
+  {
+    "id": "T316",
+    "category": "Daily & Finance",
+    "slug": "savings-goal-calculator",
+    "name": "Savings goal calculator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Numbers/dates/text > calculation/report",
+    "status": "planned"
+  },
+  {
+    "id": "T317",
+    "category": "Daily & Finance",
+    "slug": "inflation-scenario-calculator",
+    "name": "Inflation scenario calculator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Numbers/dates/text > calculation/report",
+    "status": "planned"
+  },
+  {
+    "id": "T318",
+    "category": "Daily & Finance",
+    "slug": "hourly-to-annual-salary-calculator",
+    "name": "Hourly to annual salary calculator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Numbers/dates/text > calculation/report",
+    "status": "planned"
+  },
+  {
+    "id": "T319",
+    "category": "Daily & Finance",
+    "slug": "fuel-cost-calculator",
+    "name": "Fuel cost calculator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Numbers/dates/text > calculation/report",
+    "status": "planned"
+  },
+  {
+    "id": "T320",
+    "category": "Daily & Finance",
+    "slug": "trip-cost-splitter",
+    "name": "Trip cost splitter",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Numbers/dates/text > calculation/report",
+    "status": "planned"
+  },
+  {
+    "id": "T321",
+    "category": "Daily & Finance",
+    "slug": "unit-price-comparison",
+    "name": "Unit price comparison",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Numbers/dates/text > calculation/report",
+    "status": "planned"
+  },
+  {
+    "id": "T322",
+    "category": "Daily & Finance",
+    "slug": "download-time-calculator",
+    "name": "Download time calculator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Numbers/dates/text > calculation/report",
+    "status": "planned"
+  },
+  {
+    "id": "T323",
+    "category": "Daily & Finance",
+    "slug": "cooking-portion-scaler",
+    "name": "Cooking portion scaler",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Numbers/dates/text > calculation/report",
+    "status": "planned"
+  },
+  {
+    "id": "T324",
+    "category": "Daily & Finance",
+    "slug": "recipe-unit-converter",
+    "name": "Recipe unit converter",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Numbers/dates/text > calculation/report",
+    "status": "planned"
+  },
+  {
+    "id": "T325",
+    "category": "Daily & Finance",
+    "slug": "calendar-event-generator",
+    "name": "Calendar event generator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Numbers/dates/text > calculation/report",
+    "status": "planned"
+  },
+  {
+    "id": "T326",
+    "category": "QR & Generators",
+    "slug": "qr-code-generator",
+    "name": "QR code generator",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Text/parameters > image/text/file",
+    "status": "planned"
+  },
+  {
+    "id": "T327",
+    "category": "QR & Generators",
+    "slug": "qr-code-reader",
+    "name": "QR code reader",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Text/parameters > image/text/file",
+    "status": "planned"
+  },
+  {
+    "id": "T328",
+    "category": "QR & Generators",
+    "slug": "wi-fi-qr-generator",
+    "name": "Wi-Fi QR generator",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Text/parameters > image/text/file",
+    "status": "planned"
+  },
+  {
+    "id": "T329",
+    "category": "QR & Generators",
+    "slug": "vcard-qr-generator",
+    "name": "vCard QR generator",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Text/parameters > image/text/file",
+    "status": "planned"
+  },
+  {
+    "id": "T330",
+    "category": "QR & Generators",
+    "slug": "email-qr-generator",
+    "name": "Email QR generator",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Text/parameters > image/text/file",
+    "status": "planned"
+  },
+  {
+    "id": "T331",
+    "category": "QR & Generators",
+    "slug": "sms-qr-generator",
+    "name": "SMS QR generator",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Text/parameters > image/text/file",
+    "status": "planned"
+  },
+  {
+    "id": "T332",
+    "category": "QR & Generators",
+    "slug": "phone-qr-generator",
+    "name": "Phone QR generator",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Text/parameters > image/text/file",
+    "status": "planned"
+  },
+  {
+    "id": "T333",
+    "category": "QR & Generators",
+    "slug": "calendar-qr-generator",
+    "name": "Calendar QR generator",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Text/parameters > image/text/file",
+    "status": "planned"
+  },
+  {
+    "id": "T334",
+    "category": "QR & Generators",
+    "slug": "ean-13-barcode-generator",
+    "name": "EAN-13 barcode generator",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Text/parameters > image/text/file",
+    "status": "planned"
+  },
+  {
+    "id": "T335",
+    "category": "QR & Generators",
+    "slug": "code-128-barcode-generator",
+    "name": "Code 128 barcode generator",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Text/parameters > image/text/file",
+    "status": "planned"
+  },
+  {
+    "id": "T336",
+    "category": "QR & Generators",
+    "slug": "upc-a-barcode-generator",
+    "name": "UPC-A barcode generator",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Text/parameters > image/text/file",
+    "status": "planned"
+  },
+  {
+    "id": "T337",
+    "category": "QR & Generators",
+    "slug": "barcode-reader",
+    "name": "Barcode reader",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Text/parameters > image/text/file",
+    "status": "planned"
+  },
+  {
+    "id": "T338",
+    "category": "QR & Generators",
+    "slug": "random-number-generator",
+    "name": "Random number generator",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Text/parameters > image/text/file",
+    "status": "planned"
+  },
+  {
+    "id": "T339",
+    "category": "QR & Generators",
+    "slug": "random-name-picker",
+    "name": "Random name picker",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Text/parameters > image/text/file",
+    "status": "planned"
+  },
+  {
+    "id": "T340",
+    "category": "QR & Generators",
+    "slug": "random-team-generator",
+    "name": "Random team generator",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Text/parameters > image/text/file",
+    "status": "planned"
+  },
+  {
+    "id": "T341",
+    "category": "QR & Generators",
+    "slug": "random-list-shuffler",
+    "name": "Random list shuffler",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Text/parameters > image/text/file",
+    "status": "planned"
+  },
+  {
+    "id": "T342",
+    "category": "QR & Generators",
+    "slug": "dice-roller",
+    "name": "Dice roller",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Text/parameters > image/text/file",
+    "status": "planned"
+  },
+  {
+    "id": "T343",
+    "category": "QR & Generators",
+    "slug": "coin-flip-simulator",
+    "name": "Coin flip simulator",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Text/parameters > image/text/file",
+    "status": "planned"
+  },
+  {
+    "id": "T344",
+    "category": "QR & Generators",
+    "slug": "spin-wheel-picker",
+    "name": "Spin wheel picker",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Text/parameters > image/text/file",
+    "status": "planned"
+  },
+  {
+    "id": "T345",
+    "category": "QR & Generators",
+    "slug": "password-generator",
+    "name": "Password generator",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Text/parameters > image/text/file",
+    "status": "planned"
+  },
+  {
+    "id": "T346",
+    "category": "QR & Generators",
+    "slug": "passphrase-generator",
+    "name": "Passphrase generator",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Text/parameters > image/text/file",
+    "status": "planned"
+  },
+  {
+    "id": "T347",
+    "category": "QR & Generators",
+    "slug": "placeholder-image-generator",
+    "name": "Placeholder image generator",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Text/parameters > image/text/file",
+    "status": "planned"
+  },
+  {
+    "id": "T348",
+    "category": "QR & Generators",
+    "slug": "dummy-text-generator",
+    "name": "Dummy text generator",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Text/parameters > image/text/file",
+    "status": "planned"
+  },
+  {
+    "id": "T349",
+    "category": "QR & Generators",
+    "slug": "email-signature-generator",
+    "name": "Email signature generator",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Text/parameters > image/text/file",
+    "status": "planned"
+  },
+  {
+    "id": "T350",
+    "category": "QR & Generators",
+    "slug": "vcard-file-generator",
+    "name": "vCard file generator",
+    "processingCandidate": "L",
+    "phase": 1,
+    "formatFamily": "Text/parameters > image/text/file",
+    "status": "planned"
+  },
+  {
+    "id": "T351",
+    "category": "Design & Web",
+    "slug": "hex-to-rgb",
+    "name": "HEX to RGB",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Color/image/text > code/image/report",
+    "status": "planned"
+  },
+  {
+    "id": "T352",
+    "category": "Design & Web",
+    "slug": "rgb-to-hex",
+    "name": "RGB to HEX",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Color/image/text > code/image/report",
+    "status": "planned"
+  },
+  {
+    "id": "T353",
+    "category": "Design & Web",
+    "slug": "rgb-to-hsl",
+    "name": "RGB to HSL",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Color/image/text > code/image/report",
+    "status": "planned"
+  },
+  {
+    "id": "T354",
+    "category": "Design & Web",
+    "slug": "hsl-to-rgb",
+    "name": "HSL to RGB",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Color/image/text > code/image/report",
+    "status": "planned"
+  },
+  {
+    "id": "T355",
+    "category": "Design & Web",
+    "slug": "cmyk-approximation-converter",
+    "name": "CMYK approximation converter",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Color/image/text > code/image/report",
+    "status": "planned"
+  },
+  {
+    "id": "T356",
+    "category": "Design & Web",
+    "slug": "color-palette-generator",
+    "name": "Color palette generator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Color/image/text > code/image/report",
+    "status": "planned"
+  },
+  {
+    "id": "T357",
+    "category": "Design & Web",
+    "slug": "color-contrast-checker",
+    "name": "Color contrast checker",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Color/image/text > code/image/report",
+    "status": "planned"
+  },
+  {
+    "id": "T358",
+    "category": "Design & Web",
+    "slug": "color-gradient-generator",
+    "name": "Color gradient generator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Color/image/text > code/image/report",
+    "status": "planned"
+  },
+  {
+    "id": "T359",
+    "category": "Design & Web",
+    "slug": "css-box-shadow-generator",
+    "name": "CSS box shadow generator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Color/image/text > code/image/report",
+    "status": "planned"
+  },
+  {
+    "id": "T360",
+    "category": "Design & Web",
+    "slug": "css-border-radius-generator",
+    "name": "CSS border radius generator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Color/image/text > code/image/report",
+    "status": "planned"
+  },
+  {
+    "id": "T361",
+    "category": "Design & Web",
+    "slug": "css-flexbox-playground",
+    "name": "CSS flexbox playground",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Color/image/text > code/image/report",
+    "status": "planned"
+  },
+  {
+    "id": "T362",
+    "category": "Design & Web",
+    "slug": "css-grid-playground",
+    "name": "CSS grid playground",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Color/image/text > code/image/report",
+    "status": "planned"
+  },
+  {
+    "id": "T363",
+    "category": "Design & Web",
+    "slug": "css-clip-path-generator",
+    "name": "CSS clip path generator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Color/image/text > code/image/report",
+    "status": "planned"
+  },
+  {
+    "id": "T364",
+    "category": "Design & Web",
+    "slug": "css-transform-playground",
+    "name": "CSS transform playground",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Color/image/text > code/image/report",
+    "status": "planned"
+  },
+  {
+    "id": "T365",
+    "category": "Design & Web",
+    "slug": "svg-optimizer",
+    "name": "SVG optimizer",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Color/image/text > code/image/report",
+    "status": "planned"
+  },
+  {
+    "id": "T366",
+    "category": "Design & Web",
+    "slug": "svg-path-preview",
+    "name": "SVG path preview",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Color/image/text > code/image/report",
+    "status": "planned"
+  },
+  {
+    "id": "T367",
+    "category": "Design & Web",
+    "slug": "favicon-generator",
+    "name": "Favicon generator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Color/image/text > code/image/report",
+    "status": "planned"
+  },
+  {
+    "id": "T368",
+    "category": "Design & Web",
+    "slug": "social-media-image-resizer",
+    "name": "Social media image resizer",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Color/image/text > code/image/report",
+    "status": "planned"
+  },
+  {
+    "id": "T369",
+    "category": "Design & Web",
+    "slug": "open-graph-image-maker",
+    "name": "Open Graph image maker",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Color/image/text > code/image/report",
+    "status": "planned"
+  },
+  {
+    "id": "T370",
+    "category": "Design & Web",
+    "slug": "aspect-ratio-calculator",
+    "name": "Aspect ratio calculator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Color/image/text > code/image/report",
+    "status": "planned"
+  },
+  {
+    "id": "T371",
+    "category": "Design & Web",
+    "slug": "pixel-to-rem-converter",
+    "name": "Pixel to REM converter",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Color/image/text > code/image/report",
+    "status": "planned"
+  },
+  {
+    "id": "T372",
+    "category": "Design & Web",
+    "slug": "typography-scale-generator",
+    "name": "Typography scale generator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Color/image/text > code/image/report",
+    "status": "planned"
+  },
+  {
+    "id": "T373",
+    "category": "Design & Web",
+    "slug": "color-blindness-simulator",
+    "name": "Color blindness simulator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Color/image/text > code/image/report",
+    "status": "planned"
+  },
+  {
+    "id": "T374",
+    "category": "Design & Web",
+    "slug": "image-dominant-colors",
+    "name": "Image dominant colors",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Color/image/text > code/image/report",
+    "status": "planned"
+  },
+  {
+    "id": "T375",
+    "category": "Design & Web",
+    "slug": "css-color-name-finder",
+    "name": "CSS color name finder",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Color/image/text > code/image/report",
+    "status": "planned"
+  },
+  {
+    "id": "T376",
+    "category": "Security & Privacy",
+    "slug": "base64-encoder",
+    "name": "Base64 encoder",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Text/file > encrypted data/report",
+    "status": "planned"
+  },
+  {
+    "id": "T377",
+    "category": "Security & Privacy",
+    "slug": "base64-decoder",
+    "name": "Base64 decoder",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Text/file > encrypted data/report",
+    "status": "planned"
+  },
+  {
+    "id": "T378",
+    "category": "Security & Privacy",
+    "slug": "url-encoder",
+    "name": "URL encoder",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Text/file > encrypted data/report",
+    "status": "planned"
+  },
+  {
+    "id": "T379",
+    "category": "Security & Privacy",
+    "slug": "url-decoder",
+    "name": "URL decoder",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Text/file > encrypted data/report",
+    "status": "planned"
+  },
+  {
+    "id": "T380",
+    "category": "Security & Privacy",
+    "slug": "html-entity-encoder",
+    "name": "HTML entity encoder",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Text/file > encrypted data/report",
+    "status": "planned"
+  },
+  {
+    "id": "T381",
+    "category": "Security & Privacy",
+    "slug": "html-entity-decoder",
+    "name": "HTML entity decoder",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Text/file > encrypted data/report",
+    "status": "planned"
+  },
+  {
+    "id": "T382",
+    "category": "Security & Privacy",
+    "slug": "sha-256-text-hash",
+    "name": "SHA-256 text hash",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Text/file > encrypted data/report",
+    "status": "planned"
+  },
+  {
+    "id": "T383",
+    "category": "Security & Privacy",
+    "slug": "sha-512-text-hash",
+    "name": "SHA-512 text hash",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Text/file > encrypted data/report",
+    "status": "planned"
+  },
+  {
+    "id": "T384",
+    "category": "Security & Privacy",
+    "slug": "sha-1-legacy-checksum",
+    "name": "SHA-1 legacy checksum",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Text/file > encrypted data/report",
+    "status": "planned"
+  },
+  {
+    "id": "T385",
+    "category": "Security & Privacy",
+    "slug": "md5-legacy-checksum",
+    "name": "MD5 legacy checksum",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Text/file > encrypted data/report",
+    "status": "planned"
+  },
+  {
+    "id": "T386",
+    "category": "Security & Privacy",
+    "slug": "hmac-generator",
+    "name": "HMAC generator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Text/file > encrypted data/report",
+    "status": "planned"
+  },
+  {
+    "id": "T387",
+    "category": "Security & Privacy",
+    "slug": "hmac-verifier",
+    "name": "HMAC verifier",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Text/file > encrypted data/report",
+    "status": "planned"
+  },
+  {
+    "id": "T388",
+    "category": "Security & Privacy",
+    "slug": "aes-gcm-file-encryptor",
+    "name": "AES-GCM file encryptor",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Text/file > encrypted data/report",
+    "status": "planned"
+  },
+  {
+    "id": "T389",
+    "category": "Security & Privacy",
+    "slug": "aes-gcm-file-decryptor",
+    "name": "AES-GCM file decryptor",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Text/file > encrypted data/report",
+    "status": "planned"
+  },
+  {
+    "id": "T390",
+    "category": "Security & Privacy",
+    "slug": "jwt-inspector",
+    "name": "JWT inspector",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Text/file > encrypted data/report",
+    "status": "planned"
+  },
+  {
+    "id": "T391",
+    "category": "Security & Privacy",
+    "slug": "jwt-signature-verifier",
+    "name": "JWT signature verifier",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Text/file > encrypted data/report",
+    "status": "planned"
+  },
+  {
+    "id": "T392",
+    "category": "Security & Privacy",
+    "slug": "password-strength-estimator",
+    "name": "Password strength estimator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Text/file > encrypted data/report",
+    "status": "planned"
+  },
+  {
+    "id": "T393",
+    "category": "Security & Privacy",
+    "slug": "password-entropy-estimator",
+    "name": "Password entropy estimator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Text/file > encrypted data/report",
+    "status": "planned"
+  },
+  {
+    "id": "T394",
+    "category": "Security & Privacy",
+    "slug": "csp-header-builder",
+    "name": "CSP header builder",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Text/file > encrypted data/report",
+    "status": "planned"
+  },
+  {
+    "id": "T395",
+    "category": "Security & Privacy",
+    "slug": "permissions-policy-builder",
+    "name": "Permissions Policy builder",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Text/file > encrypted data/report",
+    "status": "planned"
+  },
+  {
+    "id": "T396",
+    "category": "Security & Privacy",
+    "slug": "remove-image-location-metadata",
+    "name": "Remove image location metadata",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Text/file > encrypted data/report",
+    "status": "planned"
+  },
+  {
+    "id": "T397",
+    "category": "Security & Privacy",
+    "slug": "remove-document-metadata",
+    "name": "Remove document metadata",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Text/file > encrypted data/report",
+    "status": "planned"
+  },
+  {
+    "id": "T398",
+    "category": "Security & Privacy",
+    "slug": "mask-email-addresses",
+    "name": "Mask email addresses",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Text/file > encrypted data/report",
+    "status": "planned"
+  },
+  {
+    "id": "T399",
+    "category": "Security & Privacy",
+    "slug": "mask-phone-numbers",
+    "name": "Mask phone numbers",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Text/file > encrypted data/report",
+    "status": "planned"
+  },
+  {
+    "id": "T400",
+    "category": "Security & Privacy",
+    "slug": "inspect-url-tracking-parameters",
+    "name": "Inspect URL tracking parameters",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Text/file > encrypted data/report",
+    "status": "planned"
+  },
+  {
+    "id": "T401",
+    "category": "Internet & Network",
+    "slug": "url-parser",
+    "name": "URL parser",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "URL/IP/text > report/text",
+    "status": "planned"
+  },
+  {
+    "id": "T402",
+    "category": "Internet & Network",
+    "slug": "url-query-builder",
+    "name": "URL query builder",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "URL/IP/text > report/text",
+    "status": "planned"
+  },
+  {
+    "id": "T403",
+    "category": "Internet & Network",
+    "slug": "utm-link-builder",
+    "name": "UTM link builder",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "URL/IP/text > report/text",
+    "status": "planned"
+  },
+  {
+    "id": "T404",
+    "category": "Internet & Network",
+    "slug": "remove-utm-parameters",
+    "name": "Remove UTM parameters",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "URL/IP/text > report/text",
+    "status": "planned"
+  },
+  {
+    "id": "T405",
+    "category": "Internet & Network",
+    "slug": "ipv4-subnet-calculator",
+    "name": "IPv4 subnet calculator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "URL/IP/text > report/text",
+    "status": "planned"
+  },
+  {
+    "id": "T406",
+    "category": "Internet & Network",
+    "slug": "ipv6-subnet-calculator",
+    "name": "IPv6 subnet calculator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "URL/IP/text > report/text",
+    "status": "planned"
+  },
+  {
+    "id": "T407",
+    "category": "Internet & Network",
+    "slug": "cidr-range-calculator",
+    "name": "CIDR range calculator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "URL/IP/text > report/text",
+    "status": "planned"
+  },
+  {
+    "id": "T408",
+    "category": "Internet & Network",
+    "slug": "ip-address-validator",
+    "name": "IP address validator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "URL/IP/text > report/text",
+    "status": "planned"
+  },
+  {
+    "id": "T409",
+    "category": "Internet & Network",
+    "slug": "mac-address-validator",
+    "name": "MAC address validator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "URL/IP/text > report/text",
+    "status": "planned"
+  },
+  {
+    "id": "T410",
+    "category": "Internet & Network",
+    "slug": "url-slug-generator",
+    "name": "URL slug generator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "URL/IP/text > report/text",
+    "status": "planned"
+  },
+  {
+    "id": "T411",
+    "category": "Internet & Network",
+    "slug": "robots-txt-generator",
+    "name": "Robots.txt generator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "URL/IP/text > report/text",
+    "status": "planned"
+  },
+  {
+    "id": "T412",
+    "category": "Internet & Network",
+    "slug": "sitemap-xml-generator",
+    "name": "Sitemap XML generator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "URL/IP/text > report/text",
+    "status": "planned"
+  },
+  {
+    "id": "T413",
+    "category": "Internet & Network",
+    "slug": "http-status-code-reference",
+    "name": "HTTP status code reference",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "URL/IP/text > report/text",
+    "status": "planned"
+  },
+  {
+    "id": "T414",
+    "category": "Internet & Network",
+    "slug": "mime-type-reference",
+    "name": "MIME type reference",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "URL/IP/text > report/text",
+    "status": "planned"
+  },
+  {
+    "id": "T415",
+    "category": "Internet & Network",
+    "slug": "user-agent-parser",
+    "name": "User agent parser",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "URL/IP/text > report/text",
+    "status": "planned"
+  },
+  {
+    "id": "T416",
+    "category": "Internet & Network",
+    "slug": "http-header-formatter",
+    "name": "HTTP header formatter",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "URL/IP/text > report/text",
+    "status": "planned"
+  },
+  {
+    "id": "T417",
+    "category": "Internet & Network",
+    "slug": "cookie-attribute-inspector",
+    "name": "Cookie attribute inspector",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "URL/IP/text > report/text",
+    "status": "planned"
+  },
+  {
+    "id": "T418",
+    "category": "Internet & Network",
+    "slug": "html-meta-tag-generator",
+    "name": "HTML meta tag generator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "URL/IP/text > report/text",
+    "status": "planned"
+  },
+  {
+    "id": "T419",
+    "category": "Internet & Network",
+    "slug": "canonical-url-builder",
+    "name": "Canonical URL builder",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "URL/IP/text > report/text",
+    "status": "planned"
+  },
+  {
+    "id": "T420",
+    "category": "Internet & Network",
+    "slug": "hreflang-tag-generator",
+    "name": "Hreflang tag generator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "URL/IP/text > report/text",
+    "status": "planned"
+  },
+  {
+    "id": "T421",
+    "category": "Internet & Network",
+    "slug": "dns-record-lookup",
+    "name": "DNS record lookup",
+    "processingCandidate": "S",
+    "phase": 4,
+    "formatFamily": "Public URL/domain > report",
+    "status": "planned"
+  },
+  {
+    "id": "T422",
+    "category": "Internet & Network",
+    "slug": "public-ip-lookup",
+    "name": "Public IP lookup",
+    "processingCandidate": "S",
+    "phase": 4,
+    "formatFamily": "Public URL/domain > report",
+    "status": "planned"
+  },
+  {
+    "id": "T423",
+    "category": "Internet & Network",
+    "slug": "rdap-domain-lookup",
+    "name": "RDAP domain lookup",
+    "processingCandidate": "S",
+    "phase": 4,
+    "formatFamily": "Public URL/domain > report",
+    "status": "planned"
+  },
+  {
+    "id": "T424",
+    "category": "Internet & Network",
+    "slug": "public-tls-certificate-inspector",
+    "name": "Public TLS certificate inspector",
+    "processingCandidate": "S",
+    "phase": 4,
+    "formatFamily": "Public URL/domain > report",
+    "status": "planned"
+  },
+  {
+    "id": "T425",
+    "category": "Internet & Network",
+    "slug": "public-http-header-checker",
+    "name": "Public HTTP header checker",
+    "processingCandidate": "S",
+    "phase": 4,
+    "formatFamily": "Public URL/domain > report",
+    "status": "planned"
+  },
+  {
+    "id": "T426",
+    "category": "Student & Productivity",
+    "slug": "gpa-calculator",
+    "name": "GPA calculator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Text/parameters > document/report",
+    "status": "planned"
+  },
+  {
+    "id": "T427",
+    "category": "Student & Productivity",
+    "slug": "weighted-grade-calculator",
+    "name": "Weighted grade calculator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Text/parameters > document/report",
+    "status": "planned"
+  },
+  {
+    "id": "T428",
+    "category": "Student & Productivity",
+    "slug": "required-final-exam-score-calculator",
+    "name": "Required final exam score calculator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Text/parameters > document/report",
+    "status": "planned"
+  },
+  {
+    "id": "T429",
+    "category": "Student & Productivity",
+    "slug": "study-schedule-maker",
+    "name": "Study schedule maker",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Text/parameters > document/report",
+    "status": "planned"
+  },
+  {
+    "id": "T430",
+    "category": "Student & Productivity",
+    "slug": "weekly-planner",
+    "name": "Weekly planner",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Text/parameters > document/report",
+    "status": "planned"
+  },
+  {
+    "id": "T431",
+    "category": "Student & Productivity",
+    "slug": "daily-task-checklist",
+    "name": "Daily task checklist",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Text/parameters > document/report",
+    "status": "planned"
+  },
+  {
+    "id": "T432",
+    "category": "Student & Productivity",
+    "slug": "habit-tracker",
+    "name": "Habit tracker",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Text/parameters > document/report",
+    "status": "planned"
+  },
+  {
+    "id": "T433",
+    "category": "Student & Productivity",
+    "slug": "flashcard-editor",
+    "name": "Flashcard editor",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Text/parameters > document/report",
+    "status": "planned"
+  },
+  {
+    "id": "T434",
+    "category": "Student & Productivity",
+    "slug": "flashcard-quiz",
+    "name": "Flashcard quiz",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Text/parameters > document/report",
+    "status": "planned"
+  },
+  {
+    "id": "T435",
+    "category": "Student & Productivity",
+    "slug": "multiple-choice-quiz-builder",
+    "name": "Multiple choice quiz builder",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Text/parameters > document/report",
+    "status": "planned"
+  },
+  {
+    "id": "T436",
+    "category": "Student & Productivity",
+    "slug": "citation-formatter-apa",
+    "name": "Citation formatter APA",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Text/parameters > document/report",
+    "status": "planned"
+  },
+  {
+    "id": "T437",
+    "category": "Student & Productivity",
+    "slug": "citation-formatter-mla",
+    "name": "Citation formatter MLA",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Text/parameters > document/report",
+    "status": "planned"
+  },
+  {
+    "id": "T438",
+    "category": "Student & Productivity",
+    "slug": "citation-formatter-chicago",
+    "name": "Citation formatter Chicago",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Text/parameters > document/report",
+    "status": "planned"
+  },
+  {
+    "id": "T439",
+    "category": "Student & Productivity",
+    "slug": "bibliography-sorter",
+    "name": "Bibliography sorter",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Text/parameters > document/report",
+    "status": "planned"
+  },
+  {
+    "id": "T440",
+    "category": "Student & Productivity",
+    "slug": "reading-progress-tracker",
+    "name": "Reading progress tracker",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Text/parameters > document/report",
+    "status": "planned"
+  },
+  {
+    "id": "T441",
+    "category": "Student & Productivity",
+    "slug": "cornell-notes-template",
+    "name": "Cornell notes template",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Text/parameters > document/report",
+    "status": "planned"
+  },
+  {
+    "id": "T442",
+    "category": "Student & Productivity",
+    "slug": "printable-graph-paper",
+    "name": "Printable graph paper",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Text/parameters > document/report",
+    "status": "planned"
+  },
+  {
+    "id": "T443",
+    "category": "Student & Productivity",
+    "slug": "printable-lined-paper",
+    "name": "Printable lined paper",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Text/parameters > document/report",
+    "status": "planned"
+  },
+  {
+    "id": "T444",
+    "category": "Student & Productivity",
+    "slug": "printable-calendar",
+    "name": "Printable calendar",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Text/parameters > document/report",
+    "status": "planned"
+  },
+  {
+    "id": "T445",
+    "category": "Student & Productivity",
+    "slug": "meeting-agenda-maker",
+    "name": "Meeting agenda maker",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Text/parameters > document/report",
+    "status": "planned"
+  },
+  {
+    "id": "T446",
+    "category": "Student & Productivity",
+    "slug": "decision-matrix",
+    "name": "Decision matrix",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Text/parameters > document/report",
+    "status": "planned"
+  },
+  {
+    "id": "T447",
+    "category": "Student & Productivity",
+    "slug": "project-timeline-maker",
+    "name": "Project timeline maker",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Text/parameters > document/report",
+    "status": "planned"
+  },
+  {
+    "id": "T448",
+    "category": "Student & Productivity",
+    "slug": "kanban-board",
+    "name": "Kanban board",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Text/parameters > document/report",
+    "status": "planned"
+  },
+  {
+    "id": "T449",
+    "category": "Student & Productivity",
+    "slug": "resume-template-builder",
+    "name": "Resume template builder",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Text/parameters > document/report",
+    "status": "planned"
+  },
+  {
+    "id": "T450",
+    "category": "Student & Productivity",
+    "slug": "invoice-template-builder",
+    "name": "Invoice template builder",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Text/parameters > document/report",
+    "status": "planned"
+  },
+  {
+    "id": "T451",
+    "category": "OCR & AI",
+    "slug": "image-ocr",
+    "name": "Image OCR",
+    "processingCandidate": "H",
+    "phase": 4,
+    "formatFamily": "Image/PDF/audio/text > text/image/report",
+    "status": "planned"
+  },
+  {
+    "id": "T452",
+    "category": "OCR & AI",
+    "slug": "scanned-pdf-ocr",
+    "name": "Scanned PDF OCR",
+    "processingCandidate": "H",
+    "phase": 4,
+    "formatFamily": "Image/PDF/audio/text > text/image/report",
+    "status": "planned"
+  },
+  {
+    "id": "T453",
+    "category": "OCR & AI",
+    "slug": "receipt-field-extraction",
+    "name": "Receipt field extraction",
+    "processingCandidate": "H",
+    "phase": 4,
+    "formatFamily": "Image/PDF/audio/text > text/image/report",
+    "status": "planned"
+  },
+  {
+    "id": "T454",
+    "category": "OCR & AI",
+    "slug": "table-ocr",
+    "name": "Table OCR",
+    "processingCandidate": "H",
+    "phase": 4,
+    "formatFamily": "Image/PDF/audio/text > text/image/report",
+    "status": "planned"
+  },
+  {
+    "id": "T455",
+    "category": "OCR & AI",
+    "slug": "handwriting-recognition",
+    "name": "Handwriting recognition",
+    "processingCandidate": "H",
+    "phase": 4,
+    "formatFamily": "Image/PDF/audio/text > text/image/report",
+    "status": "planned"
+  },
+  {
+    "id": "T456",
+    "category": "OCR & AI",
+    "slug": "speech-to-text",
+    "name": "Speech to text",
+    "processingCandidate": "H",
+    "phase": 4,
+    "formatFamily": "Image/PDF/audio/text > text/image/report",
+    "status": "planned"
+  },
+  {
+    "id": "T457",
+    "category": "OCR & AI",
+    "slug": "text-to-speech",
+    "name": "Text to speech",
+    "processingCandidate": "H",
+    "phase": 4,
+    "formatFamily": "Image/PDF/audio/text > text/image/report",
+    "status": "planned"
+  },
+  {
+    "id": "T458",
+    "category": "OCR & AI",
+    "slug": "automatic-subtitle-generator",
+    "name": "Automatic subtitle generator",
+    "processingCandidate": "H",
+    "phase": 4,
+    "formatFamily": "Image/PDF/audio/text > text/image/report",
+    "status": "planned"
+  },
+  {
+    "id": "T459",
+    "category": "OCR & AI",
+    "slug": "noise-reduction",
+    "name": "Noise reduction",
+    "processingCandidate": "H",
+    "phase": 4,
+    "formatFamily": "Image/PDF/audio/text > text/image/report",
+    "status": "planned"
+  },
+  {
+    "id": "T460",
+    "category": "OCR & AI",
+    "slug": "vocal-isolation",
+    "name": "Vocal isolation",
+    "processingCandidate": "H",
+    "phase": 4,
+    "formatFamily": "Image/PDF/audio/text > text/image/report",
+    "status": "planned"
+  },
+  {
+    "id": "T461",
+    "category": "OCR & AI",
+    "slug": "pdf-summarizer",
+    "name": "PDF summarizer",
+    "processingCandidate": "H",
+    "phase": 4,
+    "formatFamily": "Image/PDF/audio/text > text/image/report",
+    "status": "planned"
+  },
+  {
+    "id": "T462",
+    "category": "OCR & AI",
+    "slug": "document-question-answering",
+    "name": "Document question answering",
+    "processingCandidate": "H",
+    "phase": 4,
+    "formatFamily": "Image/PDF/audio/text > text/image/report",
+    "status": "planned"
+  },
+  {
+    "id": "T463",
+    "category": "OCR & AI",
+    "slug": "text-summarizer",
+    "name": "Text summarizer",
+    "processingCandidate": "H",
+    "phase": 4,
+    "formatFamily": "Image/PDF/audio/text > text/image/report",
+    "status": "planned"
+  },
+  {
+    "id": "T464",
+    "category": "OCR & AI",
+    "slug": "text-rewriter",
+    "name": "Text rewriter",
+    "processingCandidate": "H",
+    "phase": 4,
+    "formatFamily": "Image/PDF/audio/text > text/image/report",
+    "status": "planned"
+  },
+  {
+    "id": "T465",
+    "category": "OCR & AI",
+    "slug": "grammar-checker",
+    "name": "Grammar checker",
+    "processingCandidate": "H",
+    "phase": 4,
+    "formatFamily": "Image/PDF/audio/text > text/image/report",
+    "status": "planned"
+  },
+  {
+    "id": "T466",
+    "category": "OCR & AI",
+    "slug": "text-translator",
+    "name": "Text translator",
+    "processingCandidate": "H",
+    "phase": 4,
+    "formatFamily": "Image/PDF/audio/text > text/image/report",
+    "status": "planned"
+  },
+  {
+    "id": "T467",
+    "category": "OCR & AI",
+    "slug": "meeting-notes-generator",
+    "name": "Meeting notes generator",
+    "processingCandidate": "H",
+    "phase": 4,
+    "formatFamily": "Image/PDF/audio/text > text/image/report",
+    "status": "planned"
+  },
+  {
+    "id": "T468",
+    "category": "OCR & AI",
+    "slug": "flashcards-from-text",
+    "name": "Flashcards from text",
+    "processingCandidate": "H",
+    "phase": 4,
+    "formatFamily": "Image/PDF/audio/text > text/image/report",
+    "status": "planned"
+  },
+  {
+    "id": "T469",
+    "category": "OCR & AI",
+    "slug": "quiz-from-text",
+    "name": "Quiz from text",
+    "processingCandidate": "H",
+    "phase": 4,
+    "formatFamily": "Image/PDF/audio/text > text/image/report",
+    "status": "planned"
+  },
+  {
+    "id": "T470",
+    "category": "OCR & AI",
+    "slug": "image-caption-generator",
+    "name": "Image caption generator",
+    "processingCandidate": "H",
+    "phase": 4,
+    "formatFamily": "Image/PDF/audio/text > text/image/report",
+    "status": "planned"
+  },
+  {
+    "id": "T471",
+    "category": "OCR & AI",
+    "slug": "image-alt-text-generator",
+    "name": "Image alt text generator",
+    "processingCandidate": "H",
+    "phase": 4,
+    "formatFamily": "Image/PDF/audio/text > text/image/report",
+    "status": "planned"
+  },
+  {
+    "id": "T472",
+    "category": "OCR & AI",
+    "slug": "semantic-tool-search",
+    "name": "Semantic tool search",
+    "processingCandidate": "H",
+    "phase": 4,
+    "formatFamily": "Image/PDF/audio/text > text/image/report",
+    "status": "planned"
+  },
+  {
+    "id": "T473",
+    "category": "OCR & AI",
+    "slug": "document-language-detection",
+    "name": "Document language detection",
+    "processingCandidate": "H",
+    "phase": 4,
+    "formatFamily": "Image/PDF/audio/text > text/image/report",
+    "status": "planned"
+  },
+  {
+    "id": "T474",
+    "category": "OCR & AI",
+    "slug": "sensitive-text-detection",
+    "name": "Sensitive text detection",
+    "processingCandidate": "H",
+    "phase": 4,
+    "formatFamily": "Image/PDF/audio/text > text/image/report",
+    "status": "planned"
+  },
+  {
+    "id": "T475",
+    "category": "OCR & AI",
+    "slug": "document-entity-extraction",
+    "name": "Document entity extraction",
+    "processingCandidate": "H",
+    "phase": 4,
+    "formatFamily": "Image/PDF/audio/text > text/image/report",
+    "status": "planned"
+  },
+  {
+    "id": "T476",
+    "category": "3D & Engineering",
+    "slug": "stl-viewer",
+    "name": "STL viewer",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Model/numbers > model/report",
+    "status": "planned"
+  },
+  {
+    "id": "T477",
+    "category": "3D & Engineering",
+    "slug": "obj-viewer",
+    "name": "OBJ viewer",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Model/numbers > model/report",
+    "status": "planned"
+  },
+  {
+    "id": "T478",
+    "category": "3D & Engineering",
+    "slug": "gltf-viewer",
+    "name": "GLTF viewer",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Model/numbers > model/report",
+    "status": "planned"
+  },
+  {
+    "id": "T479",
+    "category": "3D & Engineering",
+    "slug": "glb-viewer",
+    "name": "GLB viewer",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Model/numbers > model/report",
+    "status": "planned"
+  },
+  {
+    "id": "T480",
+    "category": "3D & Engineering",
+    "slug": "stl-to-obj",
+    "name": "STL to OBJ",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Model/numbers > model/report",
+    "status": "planned"
+  },
+  {
+    "id": "T481",
+    "category": "3D & Engineering",
+    "slug": "obj-to-stl",
+    "name": "OBJ to STL",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Model/numbers > model/report",
+    "status": "planned"
+  },
+  {
+    "id": "T482",
+    "category": "3D & Engineering",
+    "slug": "gltf-to-glb",
+    "name": "GLTF to GLB",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Model/numbers > model/report",
+    "status": "planned"
+  },
+  {
+    "id": "T483",
+    "category": "3D & Engineering",
+    "slug": "glb-to-gltf",
+    "name": "GLB to GLTF",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Model/numbers > model/report",
+    "status": "planned"
+  },
+  {
+    "id": "T484",
+    "category": "3D & Engineering",
+    "slug": "3d-model-dimensions",
+    "name": "3D model dimensions",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Model/numbers > model/report",
+    "status": "planned"
+  },
+  {
+    "id": "T485",
+    "category": "3D & Engineering",
+    "slug": "mesh-triangle-counter",
+    "name": "Mesh triangle counter",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Model/numbers > model/report",
+    "status": "planned"
+  },
+  {
+    "id": "T486",
+    "category": "3D & Engineering",
+    "slug": "3d-bounding-box-calculator",
+    "name": "3D bounding box calculator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Model/numbers > model/report",
+    "status": "planned"
+  },
+  {
+    "id": "T487",
+    "category": "3D & Engineering",
+    "slug": "3d-print-material-estimator",
+    "name": "3D print material estimator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Model/numbers > model/report",
+    "status": "planned"
+  },
+  {
+    "id": "T488",
+    "category": "3D & Engineering",
+    "slug": "scale-model-calculator",
+    "name": "Scale model calculator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Model/numbers > model/report",
+    "status": "planned"
+  },
+  {
+    "id": "T489",
+    "category": "3D & Engineering",
+    "slug": "ohms-law-calculator",
+    "name": "Ohms law calculator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Model/numbers > model/report",
+    "status": "planned"
+  },
+  {
+    "id": "T490",
+    "category": "3D & Engineering",
+    "slug": "electrical-power-calculator",
+    "name": "Electrical power calculator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Model/numbers > model/report",
+    "status": "planned"
+  },
+  {
+    "id": "T491",
+    "category": "3D & Engineering",
+    "slug": "resistor-color-code-calculator",
+    "name": "Resistor color code calculator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Model/numbers > model/report",
+    "status": "planned"
+  },
+  {
+    "id": "T492",
+    "category": "3D & Engineering",
+    "slug": "series-resistor-calculator",
+    "name": "Series resistor calculator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Model/numbers > model/report",
+    "status": "planned"
+  },
+  {
+    "id": "T493",
+    "category": "3D & Engineering",
+    "slug": "parallel-resistor-calculator",
+    "name": "Parallel resistor calculator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Model/numbers > model/report",
+    "status": "planned"
+  },
+  {
+    "id": "T494",
+    "category": "3D & Engineering",
+    "slug": "voltage-divider-calculator",
+    "name": "Voltage divider calculator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Model/numbers > model/report",
+    "status": "planned"
+  },
+  {
+    "id": "T495",
+    "category": "3D & Engineering",
+    "slug": "led-resistor-calculator",
+    "name": "LED resistor calculator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Model/numbers > model/report",
+    "status": "planned"
+  },
+  {
+    "id": "T496",
+    "category": "3D & Engineering",
+    "slug": "torque-calculator",
+    "name": "Torque calculator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Model/numbers > model/report",
+    "status": "planned"
+  },
+  {
+    "id": "T497",
+    "category": "3D & Engineering",
+    "slug": "gear-ratio-calculator",
+    "name": "Gear ratio calculator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Model/numbers > model/report",
+    "status": "planned"
+  },
+  {
+    "id": "T498",
+    "category": "3D & Engineering",
+    "slug": "density-calculator",
+    "name": "Density calculator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Model/numbers > model/report",
+    "status": "planned"
+  },
+  {
+    "id": "T499",
+    "category": "3D & Engineering",
+    "slug": "circle-geometry-calculator",
+    "name": "Circle geometry calculator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Model/numbers > model/report",
+    "status": "planned"
+  },
+  {
+    "id": "T500",
+    "category": "3D & Engineering",
+    "slug": "triangle-geometry-calculator",
+    "name": "Triangle geometry calculator",
+    "processingCandidate": "L",
+    "phase": 2,
+    "formatFamily": "Model/numbers > model/report",
+    "status": "planned"
+  }
+]
