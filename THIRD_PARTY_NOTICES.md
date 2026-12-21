@@ -1,6 +1,6 @@
 # Third-party notices
 
-Production (non-dev) dependencies of OmniTools and their licenses. Most are bundled into the
+Production (non-dev) dependencies of Tulyra and their licenses. Most are bundled into the
 JavaScript sent to browsers; a few (e.g. caniuse-lite, used by the CSS build) are build-time only.
 Next.js's optional native image libraries (sharp, @img/*) are excluded: the static export does not use them.
 PDF.js's optional Node.js canvas (@napi-rs/*) is excluded: it is only used outside the browser and is never shipped to visitors.

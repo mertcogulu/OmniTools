@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import { LogoMark } from "@/components/layout/Logo";
+import { LogoMark, Wordmark } from "@/components/layout/Logo";
+import { BRAND_NAME } from "@/lib/brand";
 import { DEFAULT_LOCALE, LOCALES, LOCALE_INFO } from "@/lib/i18n/config";
 import { getMessages } from "@/lib/i18n/messages";
 import { routes } from "@/lib/i18n/paths";
 import { absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "OmniTools",
+  title: BRAND_NAME,
   description: getMessages(DEFAULT_LOCALE).meta.homeDescription,
   robots: { index: false, follow: true },
   alternates: { canonical: absoluteUrl(routes.home(DEFAULT_LOCALE)) },
@@ -26,7 +27,9 @@ export default function LanguagePickerPage() {
       <div className="flex justify-center">
         <LogoMark size={48} />
       </div>
-      <h1 className="mt-4 text-2xl font-bold">OmniTools</h1>
+      <h1 className="mt-4 text-2xl">
+        <Wordmark />
+      </h1>
       <p className="text-muted mt-1">{getMessages(DEFAULT_LOCALE).meta.slogan}</p>
       <ul className="mt-8 grid gap-3">
         {LOCALES.map((l) => (

@@ -1,5 +1,10 @@
 # Instructions for coding agents
 
+The project's brand is **Tulyra** (wordmark TULYRA). Use that name in all user-facing text and
+docs; it lives in `lib/brand.ts` and `meta.siteName` in each message catalog. "OmniTools" is the
+former working name and survives only in the GitHub repository name and local folder, which the
+owner has not renamed. Never treat tulyra.com as a live or verified domain.
+
 The full project rules live in [docs/AGENTS.md](docs/AGENTS.md) — read it, plus
 docs/PROJECT.md, docs/ARCHITECTURE.md, docs/ROADMAP.md, docs/DESIGN_SYSTEM.md,
 docs/FEATURES.md and catalog/tool-catalog.json, before editing.

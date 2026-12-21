@@ -19,7 +19,7 @@ async function labeled(prefix, count, baseWidth, { form = false } = {}) {
   const doc = await PDFDocument.create();
   doc.setCreationDate(FIXED_DATE);
   doc.setModificationDate(FIXED_DATE);
-  doc.setProducer("OmniTools fixture generator");
+  doc.setProducer("Tulyra fixture generator");
   doc.setTitle(`Fixture ${prefix}`);
   const font = await doc.embedFont(StandardFonts.Helvetica);
   for (let i = 1; i <= count; i++) {

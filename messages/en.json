@@ -1,8 +1,8 @@
 {
   "meta": {
-    "siteName": "OmniTools",
-    "slogan": "Every tool. For everyone.",
-    "homeTitle": "OmniTools — free online tools that run in your browser",
+    "siteName": "Tulyra",
+    "slogan": "Every tool. For everyone. Always free.",
+    "homeTitle": "Tulyra — free online tools that run in your browser",
     "homeDescription": "Free, privacy-first online tools. No sign-up, no ads, no watermarks. Files are processed on your own device and never uploaded."
   },
   "common": {
@@ -147,7 +147,7 @@
     },
     "localePicker": {
       "title": "Choose your language",
-      "redirecting": "Opening OmniTools in your language…"
+      "redirecting": "Opening Tulyra in your language…"
     },
     "pageTool": {
       "addFile": "Add a PDF file",
@@ -207,7 +207,7 @@
     }
   },
   "home": {
-    "heroTitle": "Every tool. For everyone.",
+    "heroTitle": "Every tool. For everyone. Always free.",
     "heroSubtitle": "Free online tools that run in your browser. No sign-up, no ads, no watermarks — and your files never leave your device.",
     "universalTitle": "Drop a file to see what you can do with it",
     "universalHint": "We check the file's content locally to suggest tools. Nothing is uploaded.",
@@ -313,11 +313,11 @@
   "pages": {
     "allTools": {
       "title": "All tools",
-      "metaDescription": "Every OmniTools tool that is ready to use, by category. Free, no sign-up, processed in your browser.",
+      "metaDescription": "Every Tulyra tool that is ready to use, by category. Free, no sign-up, processed in your browser.",
       "intro": "{released} tools are ready to use. We add tools only when they work for real and pass automated tests."
     },
     "category": {
-      "metaDescription": "{name} tools on OmniTools: {description} Free, no sign-up, processed in your browser.",
+      "metaDescription": "{name} tools on Tulyra: {description} Free, no sign-up, processed in your browser.",
       "available": "Available now",
       "noneYet": "No tools in this category are available yet.",
       "plannedTitle": "Planned for this category",
@@ -325,8 +325,8 @@
     },
     "roadmap": {
       "title": "Roadmap",
-      "metaDescription": "What OmniTools is building next, and the rules every tool must pass before release.",
-      "intro": "OmniTools grows in small, tested steps. A tool appears on the site only after it produces real, verified output.",
+      "metaDescription": "What Tulyra is building next, and the rules every tool must pass before release.",
+      "intro": "Tulyra grows in small, tested steps. A tool appears on the site only after it produces real, verified output.",
       "stages": [
         {
           "title": "Foundation",
@@ -365,8 +365,8 @@
     },
     "about": {
       "title": "About & privacy",
-      "metaDescription": "How OmniTools works, what happens to your files, and the principles behind the project.",
-      "intro": "OmniTools is a free collection of everyday tools, built to be useful rather than profitable.",
+      "metaDescription": "How Tulyra works, what happens to your files, and the principles behind the project.",
+      "intro": "Tulyra is a free, universal online toolbox for everyone, built to be useful rather than profitable.",
       "principlesTitle": "Principles",
       "principles": [
         "Free to use, with no sign-up, subscriptions, ads or watermarks.",

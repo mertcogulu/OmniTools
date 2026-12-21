@@ -5,13 +5,13 @@
  * full, or contain tampered values.
  */
 const KEYS = {
-  favorites: "omnitools:favorites",
-  recents: "omnitools:recents",
+  favorites: "tulyra:favorites",
+  recents: "tulyra:recents",
 } as const;
 
 const MAX_RECENTS = 8;
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const EVENT = "omnitools:prefs";
+const EVENT = "tulyra:prefs";
 
 function readList(key: string): string[] {
   try {
