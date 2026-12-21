@@ -94,6 +94,7 @@
     "limits": {
       "title": "Limits",
       "files": "{min}–{max} files per run",
+      "oneFile": "One file per run, up to {size}",
       "fileSize": "Up to {size} per file",
       "totalSize": "Up to {size} in total",
       "why": "These are technical safety limits so your browser doesn't run out of memory. They are not quotas — you can run the tool as often as you like."
@@ -104,6 +105,7 @@
       "corrupt": "This PDF appears to be damaged and couldn't be read.",
       "empty_file": "This file is empty.",
       "no_pages": "This PDF has no pages.",
+      "invalid_pages": "The selected pages don't exist in this document. Check the page numbers and try again.",
       "file_too_large": "This file is larger than the {size} safety limit for processing in your browser.",
       "total_too_large": "Together the files exceed the {size} safety limit.",
       "too_few_files": "Add at least {min} files.",
@@ -146,6 +148,62 @@
     "localePicker": {
       "title": "Choose your language",
       "redirecting": "Opening OmniTools in your language…"
+    },
+    "pageTool": {
+      "addFile": "Add a PDF file",
+      "dropTitle": "Drop a PDF file here",
+      "changeFile": "Use another file",
+      "oneFileOnly": "This tool works on one file at a time, so only “{file}” was added.",
+      "checking": "Checking the file…",
+      "fileSummary": "{pages} · {size}",
+      "pageLabel": "Page {page}",
+      "selectAll": "Select all",
+      "selectNone": "Clear selection",
+      "invert": "Invert selection",
+      "selectedCount": "{selected} of {total} selected",
+      "pagesInput": "Pages",
+      "pagesHint": "Type pages and ranges, for example 1-3, 5, 8-",
+      "rangeErrors": {
+        "empty": "Enter at least one page number.",
+        "syntax": "“{token}” isn't a page number or range.",
+        "out_of_range": "“{token}” is outside this document's pages (1–{max}).",
+        "reversed": "“{token}” runs backwards. Put the smaller number first."
+      },
+      "rotateLeft": "Rotate page {page} left",
+      "rotateRight": "Rotate page {page} right",
+      "rotateAllLeft": "Rotate all left",
+      "rotateAllRight": "Rotate all right",
+      "rotatedBy": "Rotated {degrees}°",
+      "moveEarlier": "Move page {page} earlier",
+      "moveLater": "Move page {page} later",
+      "reverse": "Reverse order",
+      "reset": "Reset",
+      "movedAnnouncement": "Page {page} moved to position {position} of {total}.",
+      "cantDeleteAll": "At least one page must remain. Deselect a page to continue.",
+      "splitMode": "How to split",
+      "splitEach": "Every page as its own file",
+      "splitEvery": "A fixed number of pages per file",
+      "splitRanges": "Custom ranges",
+      "everyLabel": "Pages per file",
+      "rangesLabel": "Ranges",
+      "rangesHint": "Each range becomes one file, for example 1-3, 4-8, 9",
+      "partsPreview": "Creates {files}",
+      "partBadge": "File {n}",
+      "notIncluded": "Not included",
+      "zipNote": "Several files are downloaded together as one ZIP archive.",
+      "outputName": "File name",
+      "working": "Working on your file…",
+      "writing": "Writing the result…",
+      "progress": "Creating file {done} of {total}…",
+      "resultSummary": "{pages} · {size}",
+      "resultFiles": "{files} · {pages} · {size}",
+      "backToEditing": "Back to editing",
+      "notices": "Notes about the result",
+      "warnings": {
+        "forms_not_preserved": "Form fields remain visible but can no longer be filled in.",
+        "outline_not_preserved": "Bookmarks were not carried over."
+      },
+      "previewUnavailable": "Page previews couldn't be shown for this file, but it can still be processed."
     }
   },
   "home": {
@@ -385,6 +443,218 @@
       "warnings": {
         "forms_not_preserved": "“{file}”: form fields remain visible but can no longer be filled in.",
         "outline_not_preserved": "“{file}”: bookmarks were not carried over."
+      }
+    },
+    "split-pdf": {
+      "name": "Split PDF",
+      "short": "Split a PDF into several files: every page, every few pages, or custom ranges.",
+      "metaTitle": "Split PDF — separate PDF pages into files, free and private",
+      "metaDescription": "Split a PDF into separate files by page, by a fixed number of pages, or by custom ranges. Runs in your browser: no upload, no sign-up, no watermark.",
+      "keywords": [
+        "split pdf",
+        "separate pdf",
+        "pdf splitter",
+        "divide pdf",
+        "cut pdf",
+        "split pdf pages"
+      ],
+      "howTo": [
+        "Add a PDF file with the button or by dragging it onto the page.",
+        "Choose how to split it: every page, a fixed number of pages per file, or your own ranges.",
+        "Choose “Split PDF” and download the result. Several files come as one ZIP archive."
+      ],
+      "faq": [
+        {
+          "q": "Are my files uploaded?",
+          "a": "No. Splitting happens in your browser using the open-source pdf-lib library. Your file stays on your device."
+        },
+        {
+          "q": "Will the quality change?",
+          "a": "No. Pages are copied as they are — text stays selectable and images are not recompressed."
+        },
+        {
+          "q": "Why do I get a ZIP file?",
+          "a": "When the split creates more than one PDF, they are packed into one ZIP archive so you can download them in a single step. Your computer or phone can open it without extra software."
+        },
+        {
+          "q": "What is not kept?",
+          "a": "Bookmarks are not carried over to the new files, and form fields stay visible but can no longer be filled in. We show a notice when this affects your file."
+        }
+      ],
+      "ui": {
+        "action": "Split PDF",
+        "resultTitle": "Your split files are ready",
+        "gridHint": "The badge on each page shows which file it goes into.",
+        "blocked": "Fix the ranges to continue.",
+        "suffix": "split"
+      }
+    },
+    "extract-pdf-pages": {
+      "name": "Extract PDF pages",
+      "short": "Pick pages from a PDF and save them as a new PDF.",
+      "metaTitle": "Extract PDF pages — save selected pages as a new PDF, free and private",
+      "metaDescription": "Select pages from a PDF by clicking or typing ranges and save them as a new document. Runs in your browser: no upload, no sign-up, no watermark.",
+      "keywords": [
+        "extract pdf pages",
+        "select pdf pages",
+        "save pdf pages",
+        "pdf page extractor",
+        "copy pages from pdf"
+      ],
+      "howTo": [
+        "Add a PDF file with the button or by dragging it onto the page.",
+        "Click the pages you want, or type them, for example 1-3, 5.",
+        "Choose “Extract pages” and download the new PDF."
+      ],
+      "faq": [
+        {
+          "q": "Are my files uploaded?",
+          "a": "No. Pages are extracted in your browser using the open-source pdf-lib library. Your file stays on your device."
+        },
+        {
+          "q": "Is the original file changed?",
+          "a": "No. You get a new PDF with only the selected pages; your original stays as it is."
+        },
+        {
+          "q": "In what order are pages saved?",
+          "a": "In the order they appear in the original document. To change the order, use Reorder PDF pages afterwards."
+        },
+        {
+          "q": "What is not kept?",
+          "a": "Bookmarks are not carried over, and form fields stay visible but can no longer be filled in. We show a notice when this affects your file."
+        }
+      ],
+      "ui": {
+        "action": "Extract pages",
+        "resultTitle": "Your new PDF is ready",
+        "gridHint": "Click pages to select them.",
+        "blocked": "Select at least one page.",
+        "suffix": "extracted"
+      }
+    },
+    "delete-pdf-pages": {
+      "name": "Delete PDF pages",
+      "short": "Remove unwanted pages from a PDF and save the rest.",
+      "metaTitle": "Delete PDF pages — remove pages from a PDF, free and private",
+      "metaDescription": "Remove pages from a PDF by clicking them or typing ranges, then download the cleaned-up file. Runs in your browser: no upload, no sign-up, no watermark.",
+      "keywords": [
+        "delete pdf pages",
+        "remove pdf pages",
+        "pdf page remover",
+        "remove page from pdf",
+        "cut pages from pdf"
+      ],
+      "howTo": [
+        "Add a PDF file with the button or by dragging it onto the page.",
+        "Click the pages you want to remove, or type them, for example 2, 7-9.",
+        "Choose “Delete pages” and download the PDF without them."
+      ],
+      "faq": [
+        {
+          "q": "Are my files uploaded?",
+          "a": "No. Pages are removed in your browser using the open-source pdf-lib library. Your file stays on your device."
+        },
+        {
+          "q": "Is the original file changed?",
+          "a": "No. You download a new copy without the removed pages; your original stays as it is."
+        },
+        {
+          "q": "Can I delete every page?",
+          "a": "No. A PDF needs at least one page, so at least one has to remain."
+        },
+        {
+          "q": "What is not kept?",
+          "a": "Bookmarks are not carried over, and form fields stay visible but can no longer be filled in. We show a notice when this affects your file."
+        }
+      ],
+      "ui": {
+        "action": "Delete pages",
+        "resultTitle": "Your PDF without the removed pages is ready",
+        "gridHint": "Click the pages you want to remove.",
+        "blocked": "Select at least one page to remove.",
+        "suffix": "edited"
+      }
+    },
+    "reorder-pdf-pages": {
+      "name": "Reorder PDF pages",
+      "short": "Change the order of pages in a PDF by dragging or with arrow buttons.",
+      "metaTitle": "Reorder PDF pages — rearrange PDF pages, free and private",
+      "metaDescription": "Rearrange the pages of a PDF by dragging thumbnails or using the arrow buttons, then download the result. Runs in your browser: no upload, no sign-up.",
+      "keywords": [
+        "reorder pdf pages",
+        "rearrange pdf",
+        "sort pdf pages",
+        "organize pdf",
+        "move pdf pages"
+      ],
+      "howTo": [
+        "Add a PDF file with the button or by dragging it onto the page.",
+        "Drag the pages into the order you want, or use the arrow buttons on each page.",
+        "Choose “Save new order” and download the rearranged PDF."
+      ],
+      "faq": [
+        {
+          "q": "Are my files uploaded?",
+          "a": "No. Pages are rearranged in your browser using the open-source pdf-lib library. Your file stays on your device."
+        },
+        {
+          "q": "Can I use it without a mouse?",
+          "a": "Yes. Every page has buttons to move it earlier or later, which work with the keyboard, screen readers and touch screens."
+        },
+        {
+          "q": "Will the quality change?",
+          "a": "No. Pages are copied as they are — text stays selectable and images are not recompressed."
+        },
+        {
+          "q": "What is not kept?",
+          "a": "Bookmarks are not carried over, and form fields stay visible but can no longer be filled in. We show a notice when this affects your file."
+        }
+      ],
+      "ui": {
+        "action": "Save new order",
+        "resultTitle": "Your rearranged PDF is ready",
+        "gridHint": "Drag pages, or use the arrows on each page, to change the order.",
+        "blocked": "Move at least one page to change the order.",
+        "suffix": "reordered"
+      }
+    },
+    "rotate-pdf-pages": {
+      "name": "Rotate PDF pages",
+      "short": "Turn individual pages or a whole PDF by 90 or 180 degrees.",
+      "metaTitle": "Rotate PDF pages — turn PDF pages permanently, free and private",
+      "metaDescription": "Rotate single pages or all pages of a PDF and save the result permanently. Runs in your browser: no upload, no sign-up, no watermark.",
+      "keywords": [
+        "rotate pdf",
+        "rotate pdf pages",
+        "turn pdf",
+        "flip pdf page",
+        "pdf rotation"
+      ],
+      "howTo": [
+        "Add a PDF file with the button or by dragging it onto the page.",
+        "Use the rotate buttons on each page, or rotate all pages at once.",
+        "Choose “Save rotated PDF” and download the result."
+      ],
+      "faq": [
+        {
+          "q": "Are my files uploaded?",
+          "a": "No. Pages are rotated in your browser using the open-source pdf-lib library. Your file stays on your device."
+        },
+        {
+          "q": "Is the rotation permanent?",
+          "a": "Yes. The new rotation is saved in the file, so every PDF viewer shows the pages the right way up."
+        },
+        {
+          "q": "Will the quality change?",
+          "a": "No. Only the page orientation changes. Text, images, links, form fields and bookmarks are kept."
+        }
+      ],
+      "ui": {
+        "action": "Save rotated PDF",
+        "resultTitle": "Your rotated PDF is ready",
+        "gridHint": "Use the buttons on each page to rotate it.",
+        "blocked": "Rotate at least one page.",
+        "suffix": "rotated"
       }
     }
   }

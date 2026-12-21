@@ -53,6 +53,7 @@ const files = {
   "a-2-pages.pdf": a,
   "b-3-pages.pdf": await labeled("B", 3, 400),
   "c-1-page.pdf": await labeled("C", 1, 500),
+  "d-10-pages.pdf": await labeled("D", 10, 300),
   "form-1-page.pdf": await labeled("F", 1, 600, { form: true }),
   "encrypted.pdf": new TextEncoder().encode(ENCRYPTED),
   "truncated.pdf": a.slice(0, 80),

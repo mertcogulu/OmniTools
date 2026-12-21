@@ -64,6 +64,14 @@ describe("tool registry", () => {
     }
   });
 
+  it("gives the five PDF page tools the same UI message keys in every locale", () => {
+    const slugs = ["split-pdf", "extract-pdf-pages", "delete-pdf-pages", "reorder-pdf-pages", "rotate-pdf-pages"];
+    for (const l of LOCALES) {
+      const keys = slugs.map((s) => Object.keys((getToolMessages(l, s) as { ui: object }).ui).sort().join(","));
+      expect(new Set(keys).size, l).toBe(1);
+    }
+  });
+
   it("never links related tools that are not released", () => {
     const released = new Set(getReleasedTools().map((t) => t.slug));
     for (const t of TOOLS) for (const r of getRelatedReleasedTools(t)) expect(released.has(r.slug)).toBe(true);

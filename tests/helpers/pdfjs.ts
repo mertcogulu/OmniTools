@@ -5,7 +5,7 @@
  */
 import { getDocument } from "pdfjs-dist/legacy/build/pdf.mjs";
 
-export async function readPdfWithPdfJs(bytes: Uint8Array): Promise<{ pageCount: number; pageTexts: string[]; widths: number[] }> {
+export async function readPdfWithPdfJs(bytes: Uint8Array): Promise<{ pageCount: number; pageTexts: string[]; widths: number[]; rotations: number[] }> {
   const task = getDocument({
     data: new Uint8Array(bytes), // PDF.js may detach the buffer; pass a copy.
     disableFontFace: true,
@@ -16,6 +16,7 @@ export async function readPdfWithPdfJs(bytes: Uint8Array): Promise<{ pageCount: 
   try {
     const pageTexts: string[] = [];
     const widths: number[] = [];
+    const rotations: number[] = [];
     for (let i = 1; i <= doc.numPages; i++) {
       const page = await doc.getPage(i);
       const content = await page.getTextContent();
@@ -26,8 +27,9 @@ export async function readPdfWithPdfJs(bytes: Uint8Array): Promise<{ pageCount: 
           .trim(),
       );
       widths.push(Math.round(page.view[2] - page.view[0]));
+      rotations.push(page.rotate);
     }
-    return { pageCount: doc.numPages, pageTexts, widths };
+    return { pageCount: doc.numPages, pageTexts, widths, rotations };
   } finally {
     await task.destroy();
   }

@@ -94,6 +94,7 @@
     "limits": {
       "title": "Sınırlar",
       "files": "İşlem başına {min}–{max} dosya",
+      "oneFile": "Her işlemde bir dosya, en fazla {size}",
       "fileSize": "Dosya başına en fazla {size}",
       "totalSize": "Toplamda en fazla {size}",
       "why": "Bunlar, tarayıcınızın belleğinin tükenmemesi için konulmuş teknik güvenlik sınırlarıdır. Kota değildir — aracı istediğiniz kadar kullanabilirsiniz."
@@ -104,6 +105,7 @@
       "corrupt": "Bu PDF hasarlı görünüyor ve okunamadı.",
       "empty_file": "Bu dosya boş.",
       "no_pages": "Bu PDF'de hiç sayfa yok.",
+      "invalid_pages": "Seçilen sayfalar bu belgede yok. Sayfa numaralarını kontrol edip tekrar deneyin.",
       "file_too_large": "Bu dosya, tarayıcıda işleme için belirlenen {size} güvenlik sınırından büyük.",
       "total_too_large": "Dosyaların toplam boyutu {size} güvenlik sınırını aşıyor.",
       "too_few_files": "En az {min} dosya ekleyin.",
@@ -146,6 +148,62 @@
     "localePicker": {
       "title": "Dilinizi seçin",
       "redirecting": "OmniTools kendi dilinizde açılıyor…"
+    },
+    "pageTool": {
+      "addFile": "PDF dosyası ekle",
+      "dropTitle": "PDF dosyasını buraya bırakın",
+      "changeFile": "Başka bir dosya kullan",
+      "oneFileOnly": "Bu araç tek seferde bir dosyayla çalışır, bu yüzden yalnızca “{file}” eklendi.",
+      "checking": "Dosya kontrol ediliyor…",
+      "fileSummary": "{pages} · {size}",
+      "pageLabel": "Sayfa {page}",
+      "selectAll": "Tümünü seç",
+      "selectNone": "Seçimi temizle",
+      "invert": "Seçimi tersine çevir",
+      "selectedCount": "{total} sayfadan {selected} seçili",
+      "pagesInput": "Sayfalar",
+      "pagesHint": "Sayfa ve aralıkları yazın, örneğin 1-3, 5, 8-",
+      "rangeErrors": {
+        "empty": "En az bir sayfa numarası girin.",
+        "syntax": "“{token}” bir sayfa numarası veya aralık değil.",
+        "out_of_range": "“{token}” bu belgenin sayfaları dışında (1–{max}).",
+        "reversed": "“{token}” ters yazılmış. Küçük sayıyı önce yazın."
+      },
+      "rotateLeft": "{page}. sayfayı sola döndür",
+      "rotateRight": "{page}. sayfayı sağa döndür",
+      "rotateAllLeft": "Tümünü sola döndür",
+      "rotateAllRight": "Tümünü sağa döndür",
+      "rotatedBy": "{degrees}° döndürüldü",
+      "moveEarlier": "{page}. sayfayı öne taşı",
+      "moveLater": "{page}. sayfayı arkaya taşı",
+      "reverse": "Sırayı ters çevir",
+      "reset": "Sıfırla",
+      "movedAnnouncement": "{page}. sayfa {total} konumdan {position}. konuma taşındı.",
+      "cantDeleteAll": "En az bir sayfa kalmalı. Devam etmek için bir sayfanın seçimini kaldırın.",
+      "splitMode": "Nasıl bölünsün",
+      "splitEach": "Her sayfa ayrı bir dosya",
+      "splitEvery": "Dosya başına sabit sayıda sayfa",
+      "splitRanges": "Özel aralıklar",
+      "everyLabel": "Dosya başına sayfa",
+      "rangesLabel": "Aralıklar",
+      "rangesHint": "Her aralık bir dosya olur, örneğin 1-3, 4-8, 9",
+      "partsPreview": "{files} oluşturulacak",
+      "partBadge": "Dosya {n}",
+      "notIncluded": "Dahil değil",
+      "zipNote": "Birden fazla dosya tek bir ZIP arşivi olarak birlikte indirilir.",
+      "outputName": "Dosya adı",
+      "working": "Dosyanız işleniyor…",
+      "writing": "Sonuç yazılıyor…",
+      "progress": "{total} dosyadan {done}. oluşturuluyor…",
+      "resultSummary": "{pages} · {size}",
+      "resultFiles": "{files} · {pages} · {size}",
+      "backToEditing": "Düzenlemeye dön",
+      "notices": "Sonuçla ilgili notlar",
+      "warnings": {
+        "forms_not_preserved": "Form alanları görünür kalır ancak artık doldurulamaz.",
+        "outline_not_preserved": "Yer imleri aktarılmadı."
+      },
+      "previewUnavailable": "Bu dosya için sayfa önizlemeleri gösterilemedi, ancak dosya yine de işlenebilir."
     }
   },
   "home": {
@@ -385,6 +443,218 @@
       "warnings": {
         "forms_not_preserved": "“{file}”: form alanları görünür kalır ancak artık doldurulamaz.",
         "outline_not_preserved": "“{file}”: yer imleri aktarılmadı."
+      }
+    },
+    "split-pdf": {
+      "name": "PDF Böl",
+      "short": "Bir PDF'i birkaç dosyaya bölün: her sayfayı, birkaç sayfada bir veya özel aralıklarla.",
+      "metaTitle": "PDF Böl — PDF sayfalarını dosyalara ayırın, ücretsiz ve gizli",
+      "metaDescription": "Bir PDF'i sayfa sayfa, sabit sayıda sayfayla veya özel aralıklarla ayrı dosyalara bölün. Tarayıcınızda çalışır: yükleme yok, kayıt yok, filigran yok.",
+      "keywords": [
+        "pdf böl",
+        "pdf ayır",
+        "pdf bölme",
+        "pdf sayfalarını ayır",
+        "pdf parçala",
+        "split pdf"
+      ],
+      "howTo": [
+        "Düğmeyle veya sayfaya sürükleyerek bir PDF dosyası ekleyin.",
+        "Nasıl bölüneceğini seçin: her sayfa, dosya başına sabit sayıda sayfa veya kendi aralıklarınız.",
+        "“PDF Böl”ü seçin ve sonucu indirin. Birden fazla dosya tek bir ZIP arşivi olarak gelir."
+      ],
+      "faq": [
+        {
+          "q": "Dosyalarım yükleniyor mu?",
+          "a": "Hayır. Bölme işlemi açık kaynaklı pdf-lib kütüphanesiyle tarayıcınızda yapılır. Dosyanız cihazınızda kalır."
+        },
+        {
+          "q": "Kalite değişir mi?",
+          "a": "Hayır. Sayfalar olduğu gibi kopyalanır; metin seçilebilir kalır ve görüntüler yeniden sıkıştırılmaz."
+        },
+        {
+          "q": "Neden ZIP dosyası alıyorum?",
+          "a": "Bölme birden fazla PDF oluşturduğunda, tek adımda indirebilmeniz için hepsi bir ZIP arşivinde toplanır. Bilgisayarınız veya telefonunuz ek yazılım olmadan açabilir."
+        },
+        {
+          "q": "Neler korunmaz?",
+          "a": "Yer imleri yeni dosyalara aktarılmaz ve form alanları görünür kalır ancak artık doldurulamaz. Dosyanız etkilendiğinde bir not gösteririz."
+        }
+      ],
+      "ui": {
+        "action": "PDF Böl",
+        "resultTitle": "Bölünmüş dosyalarınız hazır",
+        "gridHint": "Her sayfadaki etiket, sayfanın hangi dosyaya gireceğini gösterir.",
+        "blocked": "Devam etmek için aralıkları düzeltin.",
+        "suffix": "bolunmus"
+      }
+    },
+    "extract-pdf-pages": {
+      "name": "PDF Sayfalarını Çıkar",
+      "short": "Bir PDF'ten sayfa seçin ve yeni bir PDF olarak kaydedin.",
+      "metaTitle": "PDF Sayfalarını Çıkar — seçili sayfaları yeni PDF olarak kaydedin, ücretsiz ve gizli",
+      "metaDescription": "Bir PDF'ten tıklayarak veya aralık yazarak sayfa seçin ve yeni bir belge olarak kaydedin. Tarayıcınızda çalışır: yükleme yok, kayıt yok, filigran yok.",
+      "keywords": [
+        "pdf sayfa çıkar",
+        "pdf sayfa seç",
+        "pdf sayfalarını kaydet",
+        "pdf sayfa ayıklama",
+        "pdften sayfa kopyala"
+      ],
+      "howTo": [
+        "Düğmeyle veya sayfaya sürükleyerek bir PDF dosyası ekleyin.",
+        "İstediğiniz sayfalara tıklayın ya da yazın, örneğin 1-3, 5.",
+        "“Sayfaları çıkar”ı seçin ve yeni PDF'i indirin."
+      ],
+      "faq": [
+        {
+          "q": "Dosyalarım yükleniyor mu?",
+          "a": "Hayır. Sayfalar açık kaynaklı pdf-lib kütüphanesiyle tarayıcınızda çıkarılır. Dosyanız cihazınızda kalır."
+        },
+        {
+          "q": "Orijinal dosya değişir mi?",
+          "a": "Hayır. Yalnızca seçili sayfaları içeren yeni bir PDF alırsınız; orijinaliniz olduğu gibi kalır."
+        },
+        {
+          "q": "Sayfalar hangi sırayla kaydedilir?",
+          "a": "Orijinal belgedeki sırayla. Sırayı değiştirmek için ardından PDF Sayfalarını Sırala aracını kullanın."
+        },
+        {
+          "q": "Neler korunmaz?",
+          "a": "Yer imleri aktarılmaz ve form alanları görünür kalır ancak artık doldurulamaz. Dosyanız etkilendiğinde bir not gösteririz."
+        }
+      ],
+      "ui": {
+        "action": "Sayfaları çıkar",
+        "resultTitle": "Yeni PDF'iniz hazır",
+        "gridHint": "Seçmek için sayfalara tıklayın.",
+        "blocked": "En az bir sayfa seçin.",
+        "suffix": "cikarilan"
+      }
+    },
+    "delete-pdf-pages": {
+      "name": "PDF Sayfalarını Sil",
+      "short": "Bir PDF'ten istemediğiniz sayfaları kaldırın ve geri kalanını kaydedin.",
+      "metaTitle": "PDF Sayfalarını Sil — PDF'ten sayfa kaldırın, ücretsiz ve gizli",
+      "metaDescription": "Bir PDF'ten tıklayarak veya aralık yazarak sayfa kaldırın, ardından temizlenmiş dosyayı indirin. Tarayıcınızda çalışır: yükleme yok, kayıt yok, filigran yok.",
+      "keywords": [
+        "pdf sayfa sil",
+        "pdf sayfa kaldır",
+        "pdften sayfa silme",
+        "pdf sayfa çıkarma",
+        "pdf sayfa kes"
+      ],
+      "howTo": [
+        "Düğmeyle veya sayfaya sürükleyerek bir PDF dosyası ekleyin.",
+        "Kaldırmak istediğiniz sayfalara tıklayın ya da yazın, örneğin 2, 7-9.",
+        "“Sayfaları sil”i seçin ve o sayfalar olmadan PDF'i indirin."
+      ],
+      "faq": [
+        {
+          "q": "Dosyalarım yükleniyor mu?",
+          "a": "Hayır. Sayfalar açık kaynaklı pdf-lib kütüphanesiyle tarayıcınızda kaldırılır. Dosyanız cihazınızda kalır."
+        },
+        {
+          "q": "Orijinal dosya değişir mi?",
+          "a": "Hayır. Kaldırılan sayfalar olmadan yeni bir kopya indirirsiniz; orijinaliniz olduğu gibi kalır."
+        },
+        {
+          "q": "Tüm sayfaları silebilir miyim?",
+          "a": "Hayır. Bir PDF'in en az bir sayfası olmalıdır, bu yüzden en az bir sayfa kalmalı."
+        },
+        {
+          "q": "Neler korunmaz?",
+          "a": "Yer imleri aktarılmaz ve form alanları görünür kalır ancak artık doldurulamaz. Dosyanız etkilendiğinde bir not gösteririz."
+        }
+      ],
+      "ui": {
+        "action": "Sayfaları sil",
+        "resultTitle": "Kaldırılan sayfalar olmadan PDF'iniz hazır",
+        "gridHint": "Kaldırmak istediğiniz sayfalara tıklayın.",
+        "blocked": "Kaldırmak için en az bir sayfa seçin.",
+        "suffix": "duzenlenmis"
+      }
+    },
+    "reorder-pdf-pages": {
+      "name": "PDF Sayfalarını Sırala",
+      "short": "Bir PDF'teki sayfaların sırasını sürükleyerek veya ok düğmeleriyle değiştirin.",
+      "metaTitle": "PDF Sayfalarını Sırala — PDF sayfalarını yeniden düzenleyin, ücretsiz ve gizli",
+      "metaDescription": "Bir PDF'in sayfalarını küçük resimleri sürükleyerek veya ok düğmeleriyle yeniden düzenleyin, ardından sonucu indirin. Tarayıcınızda çalışır: yükleme yok, kayıt yok.",
+      "keywords": [
+        "pdf sayfa sırala",
+        "pdf sayfa düzenle",
+        "pdf sayfa sırası değiştir",
+        "pdf sayfa taşı",
+        "pdf düzenle"
+      ],
+      "howTo": [
+        "Düğmeyle veya sayfaya sürükleyerek bir PDF dosyası ekleyin.",
+        "Sayfaları istediğiniz sıraya sürükleyin ya da her sayfadaki ok düğmelerini kullanın.",
+        "“Yeni sırayı kaydet”i seçin ve yeniden düzenlenmiş PDF'i indirin."
+      ],
+      "faq": [
+        {
+          "q": "Dosyalarım yükleniyor mu?",
+          "a": "Hayır. Sayfalar açık kaynaklı pdf-lib kütüphanesiyle tarayıcınızda yeniden düzenlenir. Dosyanız cihazınızda kalır."
+        },
+        {
+          "q": "Fare olmadan kullanabilir miyim?",
+          "a": "Evet. Her sayfada onu öne veya arkaya taşıyan düğmeler vardır; klavye, ekran okuyucu ve dokunmatik ekranlarla çalışır."
+        },
+        {
+          "q": "Kalite değişir mi?",
+          "a": "Hayır. Sayfalar olduğu gibi kopyalanır; metin seçilebilir kalır ve görüntüler yeniden sıkıştırılmaz."
+        },
+        {
+          "q": "Neler korunmaz?",
+          "a": "Yer imleri aktarılmaz ve form alanları görünür kalır ancak artık doldurulamaz. Dosyanız etkilendiğinde bir not gösteririz."
+        }
+      ],
+      "ui": {
+        "action": "Yeni sırayı kaydet",
+        "resultTitle": "Yeniden düzenlenmiş PDF'iniz hazır",
+        "gridHint": "Sırayı değiştirmek için sayfaları sürükleyin veya her sayfadaki okları kullanın.",
+        "blocked": "Sırayı değiştirmek için en az bir sayfayı taşıyın.",
+        "suffix": "siralanmis"
+      }
+    },
+    "rotate-pdf-pages": {
+      "name": "PDF Sayfalarını Döndür",
+      "short": "Tek tek sayfaları veya tüm PDF'i 90 ya da 180 derece döndürün.",
+      "metaTitle": "PDF Sayfalarını Döndür — PDF sayfalarını kalıcı olarak döndürün, ücretsiz ve gizli",
+      "metaDescription": "Bir PDF'in tek sayfalarını veya tüm sayfalarını döndürün ve sonucu kalıcı olarak kaydedin. Tarayıcınızda çalışır: yükleme yok, kayıt yok, filigran yok.",
+      "keywords": [
+        "pdf döndür",
+        "pdf sayfa döndür",
+        "pdf çevir",
+        "pdf sayfa yönü",
+        "pdf rotate"
+      ],
+      "howTo": [
+        "Düğmeyle veya sayfaya sürükleyerek bir PDF dosyası ekleyin.",
+        "Her sayfadaki döndürme düğmelerini kullanın veya tüm sayfaları birlikte döndürün.",
+        "“Döndürülmüş PDF'i kaydet”i seçin ve sonucu indirin."
+      ],
+      "faq": [
+        {
+          "q": "Dosyalarım yükleniyor mu?",
+          "a": "Hayır. Sayfalar açık kaynaklı pdf-lib kütüphanesiyle tarayıcınızda döndürülür. Dosyanız cihazınızda kalır."
+        },
+        {
+          "q": "Döndürme kalıcı mı?",
+          "a": "Evet. Yeni yön dosyaya kaydedilir, böylece her PDF görüntüleyici sayfaları doğru yönde gösterir."
+        },
+        {
+          "q": "Kalite değişir mi?",
+          "a": "Hayır. Yalnızca sayfa yönü değişir. Metin, görüntüler, bağlantılar, form alanları ve yer imleri korunur."
+        }
+      ],
+      "ui": {
+        "action": "Döndürülmüş PDF'i kaydet",
+        "resultTitle": "Döndürülmüş PDF'iniz hazır",
+        "gridHint": "Bir sayfayı döndürmek için üzerindeki düğmeleri kullanın.",
+        "blocked": "En az bir sayfayı döndürün.",
+        "suffix": "dondurulmus"
       }
     }
   }

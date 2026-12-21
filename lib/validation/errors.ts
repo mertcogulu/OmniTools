@@ -9,6 +9,7 @@ export const TOOL_ERROR_CODES = [
   "corrupt",
   "empty_file",
   "no_pages",
+  "invalid_pages",
   "file_too_large",
   "total_too_large",
   "too_few_files",

@@ -79,3 +79,20 @@ for WCAG 2.0/2.1/2.2 A/AA serious+critical rules. This is automated checking, no
 ## D-010 — No web fonts, no analytics (2026-12-21)
 System font stack (covers Latin-extended and Cyrillic) — no third-party font requests.
 No analytics at all for now; any future aggregate metrics need a privacy review first.
+
+## D-011 — PDF page tools share one engine, worker and UI (2026-12-21)
+Split, Extract, Delete, Reorder and Rotate PDF (T002–T006) use one pdf-lib engine
+(`tools/pdf/page-ops/`), one Web Worker and one page-grid component with a per-tool mode.
+Extract, Delete, Reorder and Split copy pages into a new document (bookmarks and fillable forms
+can't follow single pages; a warning says so, as in Merge). Rotate edits the original in place,
+so nothing is lost. Limits: one file, ≤200 MB (same unbenchmarked caveat as D-008).
+
+## D-012 — PDF.js for page previews; fflate for ZIP output (2026-12-21)
+`pdfjs-dist` moves from a dev-only verifier to a runtime dependency (Apache-2.0) to render page
+thumbnails. It runs in its own worker and is given **no asset URLs** (no wasm, CMaps or standard
+fonts): it makes no network requests, works offline, and needs no CSP change (`wasm-unsafe-eval`
+is not granted). Cost: non-embedded fonts and some image codecs may preview imperfectly; the
+output file is unaffected because pdf-lib, not PDF.js, writes it. If previews fail, the tool
+still works without them. Thumbnails are kept as small JPEG object URLs, not canvases, to bound
+memory on long documents. Split packages several outputs with `fflate` 0.8.4 (MIT), storing
+entries uncompressed (PDFs are already compressed).
