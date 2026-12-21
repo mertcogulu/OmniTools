@@ -22,9 +22,19 @@ for every deviation or new dependency.
 **Branches**
 - `main` is the stable release branch. Never commit to it or merge into it without the owner's
   explicit approval for that specific merge.
-- `develop` is the integration branch. Merge into it only after all checks pass.
-- Do all work on `feature/<short-name>` branches cut from `develop`. Keep completed branches;
-  do not delete them.
+- `develop` is the integration branch and the repository's default branch.
+- Do all work on `feature/<short-name>` branches cut from an up-to-date `develop`. Keep completed
+  branches; do not delete them.
+
+**Pull request workflow** (enforced by GitHub branch protection on `main` and `develop`)
+1. Commit on the feature branch, push it, and open a pull request into `develop`.
+2. The CI `check` job must pass and the branch must be up to date with `develop`.
+3. Merge with **"Create a merge commit"** only — never squash or rebase, so every feature commit
+   keeps the owner as author and committer.
+4. Pull requests into `main` (releases) are opened and merged only with the owner's explicit
+   approval for that specific release.
+5. Direct pushes, force-pushes and branch deletion on `main` and `develop` are blocked for
+   everyone, including admins. Do not try to work around branch protection.
 
 **Before every commit** run `npm run check` (lint, typecheck, unit/integration tests, build)
 and `npm run test:e2e`. Do not commit if any of them fails; report the failure instead.
@@ -38,11 +48,15 @@ and `npm run test:e2e`. Do not commit if any of them fails; report the failure i
   Never add AI attribution trailers such as `Co-authored-by: Claude …` or "Generated with …"
   lines to commit messages, tags or pull request descriptions.
 - Never modify the owner's global Git configuration.
+- **Owner-approved exception (2026-12-21):** merge commits created by GitHub when a pull request
+  is merged have GitHub (`noreply@github.com`) as committer; the owner remains the author. This
+  is accepted because branch protection requires pull requests. It applies only to those merge
+  commits — every commit made locally must still have the owner as both author and committer.
 
 **History and remotes**
 - Never force-push, rebase published branches, amend pushed commits or otherwise rewrite history.
-- Do not create a remote repository, add a remote or push until the owner provides or approves
-  the repository URL.
+- The only approved remote is `origin` = https://github.com/mertcogulu/OmniTools.git. Do not
+  create other repositories, add other remotes or push elsewhere without the owner's approval.
 
 **Licensing**
 - Preserve all third-party copyright and license notices. Regenerate

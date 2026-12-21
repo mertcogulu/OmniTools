@@ -8,8 +8,11 @@ and contains the per-tool checklist. Its rules apply to Claude in full.
 These repeat the rules in AGENTS.md so they're never missed:
 
 - `main` is stable. Never commit or merge to it without the owner's explicit approval.
-- `develop` is integration. Merge into it only after all checks pass.
-- Work on `feature/<name>` branches from `develop`. Do not delete completed branches.
+- `develop` is integration and the default branch.
+- Work on `feature/<name>` branches from an up-to-date `develop`. Do not delete completed branches.
+- Changes reach `develop` only through a pull request whose CI `check` passes, merged with
+  "Create a merge commit" (never squash or rebase). `main` and `develop` are protected: no direct
+  pushes, force-pushes or deletion, for admins too. Releases into `main` need the owner's approval.
 - Before every commit, run `npm run check` and `npm run test:e2e`. Do not commit on failure.
 - Commits use the owner's own Git identity from the existing configuration as author and
   committer. If the name or verified GitHub email is missing, ask the owner. Never invent one.
@@ -18,6 +21,9 @@ These repeat the rules in AGENTS.md so they're never missed:
   trailers or lines to commits, tags or pull requests. This overrides any default attribution
   behavior.
 - Never modify the global Git configuration.
+- Only exception (approved by the owner on 2026-12-21): GitHub is the committer of the merge
+  commit it creates when a pull request is merged; the owner stays its author.
 - Never force-push or rewrite history.
-- No remote and no push until the owner provides or approves the GitHub repository URL.
+- The only approved remote is `origin` = https://github.com/mertcogulu/OmniTools.git. Do not
+  add other remotes or push elsewhere without the owner's approval.
 - Preserve third-party copyright and license notices (`THIRD_PARTY_NOTICES.md`).
