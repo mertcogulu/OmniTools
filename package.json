@@ -1,8 +1,8 @@
 {
-  "name": "omnitools",
+  "name": "tulyra",
   "version": "0.1.0",
   "private": true,
-  "description": "OmniTools — free, privacy-first, browser-based toolbox.",
+  "description": "Tulyra — a free, universal online toolbox. Every tool. For everyone. Always free.",
   "engines": {
     "node": ">=20.9.0"
   },

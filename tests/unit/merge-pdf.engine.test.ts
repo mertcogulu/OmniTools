@@ -81,7 +81,7 @@ describe("mergePdfs", () => {
     for (let i = 1; i < events.length; i++) expect(events[i][0]).toBeGreaterThanOrEqual(events[i - 1][0]);
   });
 
-  it("writes OmniTools producer metadata and does not copy source titles", async () => {
+  it("writes Tulyra producer metadata and does not copy source titles", async () => {
     const src = await PDFDocument.create();
     src.setTitle("Secret title");
     src.addPage();
@@ -92,7 +92,7 @@ describe("mergePdfs", () => {
     ]);
     const out = await PDFDocument.load(result.bytes, { updateMetadata: false });
     expect(out.getTitle()).toBeUndefined();
-    expect(out.getProducer()).toContain("OmniTools");
+    expect(out.getProducer()).toContain("Tulyra");
   });
 
   it("warns when form fields or outlines cannot be preserved", async () => {

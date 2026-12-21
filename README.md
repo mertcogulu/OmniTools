@@ -1,9 +1,11 @@
-# OmniTools
+# Tulyra
 
-**Every tool. For everyone.** — a free, privacy-first toolbox whose tools run in your browser.
+**Every tool. For everyone. Always free.** — a free, universal online toolbox for everyone. Its tools run in your browser and are privacy-first.
 No sign-up, no ads, no watermarks, no uploads for local tools.
 
-> Working name; domain and trademark not yet verified (see docs/PROJECT.md).
+> **Tulyra** is the official brand name (wordmark: **TULYRA**). The target domain, tulyra.com, has not been
+> purchased or verified yet, and no trademark search has been done. The GitHub repository is still named
+> `OmniTools`, the project's former name (see docs/DECISIONS.md, D-013).
 
 ## Status (milestone 0 + 1)
 
@@ -73,4 +75,4 @@ docs/                       specification + DECISIONS.md
 
 See [AGENTS.md](AGENTS.md) for the per-tool checklist and [docs/DECISIONS.md](docs/DECISIONS.md)
 for architecture decisions. Third-party licenses are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
-A license for OmniTools itself has not been chosen yet.
+A license for Tulyra itself has not been chosen yet.

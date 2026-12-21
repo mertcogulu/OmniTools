@@ -11,7 +11,7 @@ interface PageSeo {
   description: string;
   /** Set false for pages that should never be indexed (e.g. empty categories). */
   indexable?: boolean;
-  /** Use the title as-is, without the " · OmniTools" suffix. */
+  /** Use the title as-is, without the " · Tulyra" suffix. */
   absoluteTitle?: boolean;
 }
 

@@ -1,7 +1,7 @@
 /**
  * Tool registry types.
  *
- * The registry is the single source of truth for what OmniTools actually offers.
+ * The registry is the single source of truth for what Tulyra actually offers.
  * The 500-entry backlog in catalog/tool-catalog.json is *planned* work only and
  * is never routed, searched or indexed as if it worked (docs/DECISIONS.md, D-003).
  */

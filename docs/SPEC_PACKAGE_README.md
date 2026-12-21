@@ -1,4 +1,4 @@
-# OmniTools — AI coding project starter
+# Tulyra (formerly OmniTools) — AI coding project starter
 
 This is a specification package, not a running website. The 500 catalog entries are planned, not implemented. Extract this folder into your coding workspace or attach all files to your coding agent. Paste START_PROMPT.txt as the first instruction. Keep the project docs available during subsequent tasks. Working name and tech choices are preliminary; domain, licenses, library versions, hosting and costs are not verified.
 
