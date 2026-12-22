@@ -370,7 +370,28 @@
       "useAsInput": "Girdi olarak kullan",
       "copy": "Kopyala",
       "copied": "Kopyalandı",
-      "emptyOutput": "Sonuç siz yazdıkça burada görünür."
+      "emptyOutput": "Sonuç siz yazdıkça burada görünür.",
+      "find": "Bul",
+      "replaceWith": "Şununla değiştir",
+      "matchCase": "Büyük/küçük harf eşleşsin",
+      "wholeWord": "Yalnızca tam kelimeler",
+      "replacements": "{count} değiştirildi",
+      "htmlBreaks": "Paragrafları ve satır sonlarını koru",
+      "decodeEntities": "&amp; gibi kodları karaktere çevir",
+      "specialLetters": "Özel harfleri de değiştir (ı → i, ß → ss, ø → o, ł → l)",
+      "normalForm": "Biçim:",
+      "forms": {
+        "NFC": "NFC — birleşik (önerilen)",
+        "NFD": "NFD — ayrışık",
+        "NFKC": "NFKC — uyumluluk, birleşik",
+        "NFKD": "NFKD — uyumluluk, ayrışık"
+      },
+      "numberStart": "Başlangıç",
+      "numberSeparator": "Biçim",
+      "tab": "Sekme",
+      "space": "Boşluk",
+      "numberSkipEmpty": "Boş satırları numaralandırma",
+      "numberPad": "Sıfırla doldur (01, 02 …)"
     }
   },
   "home": {
@@ -2150,6 +2171,206 @@
           "invalid": "Bu bir zaman damgası veya 2024-05-01T10:30:00Z gibi bir ISO 8601 tarihi değil.",
           "out_of_range": "Bu zaman tarih olarak gösterilemeyecek kadar 1970'ten uzak. Birimi kontrol edin."
         }
+      }
+    },
+    "find-and-replace-text": {
+      "name": "Metinde bul ve değiştir",
+      "short": "Bir kelimenin veya ifadenin metindeki her geçişini değiştirin.",
+      "metaTitle": "Metinde bul ve değiştir — ücretsiz ve gizli",
+      "metaDescription": "Bir metindeki bir kelimenin veya ifadenin tüm geçişlerini büyük/küçük harf ve tam kelime seçenekleriyle değiştirin; kaç tanesinin değiştiğini görün. Metniniz cihazınızdan çıkmaz.",
+      "keywords": [
+        "bul ve değiştir",
+        "metin değiştirme",
+        "kelime değiştirme",
+        "toplu kelime değiştirme",
+        "metinde arama"
+      ],
+      "howTo": [
+        "Metninizi yapıştırın veya bir metin dosyası açın.",
+        "Neyi bulacağınızı ve yerine ne yazılacağını girin.",
+        "Sayıyı kontrol edin, sonra sonucu kopyalayın veya indirin."
+      ],
+      "faq": [
+        {
+          "q": "Düzenli ifade (regex) kullanabilir miyim?",
+          "a": "Bu araçta hayır: yazdığınız metin olduğu gibi aranır; . * ( ) gibi karakterler için kaçış gerekmez. Bu sayede hiçbir desen sayfayı donduramaz."
+        },
+        {
+          "q": "“Yalnızca tam kelimeler” ne işe yarar?",
+          "a": "“kar”ı değiştirir ama “karpuz” içindeki “kar”ı değiştirmez. Her dilin harfleri kelime karakteri sayılır; Türkçe ve Rusça kelimeler de çalışır."
+        },
+        {
+          "q": "Bir kelimeyi her yerden silebilir miyim?",
+          "a": "Evet: “Şununla değiştir” alanını boş bırakın."
+        },
+        {
+          "q": "Metnim bir yere gönderiliyor mu?",
+          "a": "Hayır. Metin tarayıcınızda değiştirilir; hiçbir şey gönderilmez veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "outputLabel": "Sonuç",
+        "fileName": "degistirilmis"
+      }
+    },
+    "remove-html-tags": {
+      "name": "HTML etiketlerini kaldır",
+      "short": "HTML'yi temiz, okunur düz metne çevirin.",
+      "metaTitle": "HTML etiketlerini kaldırma — HTML'yi düz metne çevirin",
+      "metaDescription": "HTML etiketlerini, betikleri, stilleri ve yorumları kaldırarak paragrafları ve satır sonlarını koruyan okunur düz metin elde edin. Hiçbir şey çalıştırılmaz veya yüklenmez. Metniniz cihazınızdan çıkmaz.",
+      "keywords": [
+        "html etiketlerini kaldır",
+        "html'den metne",
+        "html temizleme",
+        "html düz metin",
+        "html silme"
+      ],
+      "howTo": [
+        "HTML yapıştırın veya bir .html dosyası açın.",
+        "Paragrafların korunup korunmayacağını ve &amp; gibi kodların çözülüp çözülmeyeceğini seçin.",
+        "Düz metni kopyalayın veya .txt dosyası olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Herhangi bir yerden HTML yapıştırmak güvenli mi?",
+          "a": "Evet. HTML metin olarak ele alınır ve basit kurallarla işlenir: hiçbir zaman sayfa olarak gösterilmez; betikler çalışmaz, görseller yüklenmez."
+        },
+        {
+          "q": "Hangi karakter kodları çözülüyor?",
+          "a": "Sayısal kodlar (&#233;, &#x1F600;) ve yaygın adlandırılmış olanlar (&amp;, &nbsp;, &copy;, tırnaklar, tireler ve daha fazlası). Daha nadir adlar yazıldığı gibi kalır."
+        },
+        {
+          "q": "Tablolara ve listelere ne olur?",
+          "a": "Her liste öğesi ve tablo hücresi kendi satırına geçer; paragraflar, başlıklar ve tablolar boş satırla ayrılır."
+        },
+        {
+          "q": "Metnim bir yere gönderiliyor mu?",
+          "a": "Hayır. Metin tarayıcınızda değiştirilir; hiçbir şey gönderilmez veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "outputLabel": "Düz metin",
+        "fileName": "duz-metin"
+      }
+    },
+    "strip-accents": {
+      "name": "Türkçe karakterleri ve aksanları kaldır",
+      "short": "é, ç, ş, ü harflerini e, c, s, u'ya çevirin.",
+      "metaTitle": "Türkçe karakterleri İngilizceye çevirme — aksan kaldırma",
+      "metaDescription": "Latin ve Yunan harflerindeki aksanları kaldırın (ç → c, ş → s, ğ → g, ü → u); ı, ß, ø ve ł için isteğe bağlı düz biçimler. Kiril harfleri bozulmaz. Metniniz cihazınızdan çıkmaz.",
+      "keywords": [
+        "türkçe karakter çevirme",
+        "türkçe karakterleri ingilizceye çevirme",
+        "aksan kaldırma",
+        "türkçe karakter temizleme",
+        "şapka kaldırma"
+      ],
+      "howTo": [
+        "Metninizi yapıştırın veya bir metin dosyası açın.",
+        "ı ve ß gibi harflerin de değiştirilip değiştirilmeyeceğini seçin.",
+        "Sonucu kopyalayın veya .txt dosyası olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Ne işe yarar?",
+          "a": "Dosya adları, web adresleri, kullanıcı adları ve yalnızca A–Z harflerini kabul eden eski sistemler için."
+        },
+        {
+          "q": "Rusça harfler neden değişmiyor?",
+          "a": "Kiril alfabesinde й ve ё ayrı harflerdir, aksanlı biçimler değildir; işaretlerini kaldırmak kelimeyi değiştirir. Yalnızca Latin ve Yunan harfleri sadeleştirilir."
+        },
+        {
+          "q": "Emojileri değiştirir mi?",
+          "a": "Hayır. Ten renkleri dahil emojiler olduğu gibi kalır."
+        },
+        {
+          "q": "Metnim bir yere gönderiliyor mu?",
+          "a": "Hayır. Metin tarayıcınızda değiştirilir; hiçbir şey gönderilmez veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "outputLabel": "Aksansız metin",
+        "fileName": "aksansiz"
+      }
+    },
+    "unicode-normalizer": {
+      "name": "Unicode normalleştirici",
+      "short": "Metni NFC, NFD, NFKC veya NFKD biçimine çevirin.",
+      "metaTitle": "Unicode normalleştirici — NFC, NFD, NFKC, NFKD",
+      "metaDescription": "Unicode metni NFC, NFD, NFKC veya NFKD biçimine normalleştirin; aynı görünen harfler aynı biçimde saklansın. Arama, sıralama ve karşılaştırma sorunlarını giderir. Metniniz cihazınızdan çıkmaz.",
+      "keywords": [
+        "unicode normalleştirme",
+        "nfc nfd dönüştürücü",
+        "unicode dönüştürücü",
+        "nfkc",
+        "unicode normalize"
+      ],
+      "howTo": [
+        "Metninizi yapıştırın veya bir metin dosyası açın.",
+        "Normalleştirme biçimini seçin; NFC neredeyse her şeye uygundur.",
+        "Sonucu kopyalayın veya .txt dosyası olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Metnin neden normalleştirilmesi gerekir?",
+          "a": "Bir “é” tek karakter olarak ya da “e” artı aksan olarak saklanabilir. Aynı görünürler ama ikisi de aynı biçimi kullanana kadar aramalarda ve karşılaştırmalarda eşleşmezler."
+        },
+        {
+          "q": "Hangi biçimi seçmeliyim?",
+          "a": "Web dahil neredeyse her şey için NFC. NFD harfleri ve aksanları ayırır. NFKC ve NFKD benzer görünen karakterleri de değiştirir (ﬁ → fi, ① → 1, tam genişlikli harfler); bu anlamı değiştirebileceği için insanların okuduğu metinde değil, arama anahtarlarında kullanın."
+        },
+        {
+          "q": "Bir fark görecek miyim?",
+          "a": "Genellikle hayır: sonuç aynı görünür ama farklı saklanır. Amaç da budur."
+        },
+        {
+          "q": "Metnim bir yere gönderiliyor mu?",
+          "a": "Hayır. Metin tarayıcınızda değiştirilir; hiçbir şey gönderilmez veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "outputLabel": "Normalleştirilmiş metin",
+        "fileName": "normallestirilmis"
+      }
+    },
+    "text-line-numbering": {
+      "name": "Satırlara numara ekle",
+      "short": "Bir metnin veya listenin her satırını numaralandırın.",
+      "metaTitle": "Satırlara numara ekleme — ücretsiz ve gizli",
+      "metaDescription": "Bir metnin, listenin veya kodun her satırını numaralandırın: başlangıcı, biçimi (1. 1) 1: veya sekme), sıfır doldurmayı ve boş satırların atlanıp atlanmayacağını seçin. Metniniz cihazınızdan çıkmaz.",
+      "keywords": [
+        "satır numarası ekleme",
+        "satırları numaralandırma",
+        "numaralı liste",
+        "satır numaralama",
+        "listeye numara ekleme"
+      ],
+      "howTo": [
+        "Metninizi yapıştırın veya bir metin dosyası açın.",
+        "Başlangıç numarasını, biçimi ve diğer seçenekleri belirleyin.",
+        "Sonucu kopyalayın veya .txt dosyası olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Boş satırları atlayabilir miyim?",
+          "a": "Evet. “Boş satırları numaralandırma” açıkken boş satırlar boş kalır ve numaralandırma metin içeren sonraki satırda devam eder."
+        },
+        {
+          "q": "Numaraları nasıl hizalarım?",
+          "a": "“Sıfırla doldur”u açın: 100 satırda numaralar 001, 002 … 100 olur."
+        },
+        {
+          "q": "Numaraları tekrar kaldırabilir miyim?",
+          "a": "Bu araçla hayır; sabit bir önek için Metinde bul ve değiştir aracını kullanın."
+        },
+        {
+          "q": "Metnim bir yere gönderiliyor mu?",
+          "a": "Hayır. Metin tarayıcınızda değiştirilir; hiçbir şey gönderilmez veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "outputLabel": "Numaralı metin",
+        "fileName": "numarali"
       }
     }
   }

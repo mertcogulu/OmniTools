@@ -243,3 +243,24 @@ nanosecond timestamps convert without losing digits. The unit is guessed from th
 non-ISO behaviour differs between browsers); a date without a zone is read as UTC, and the page
 says so. Display uses `Intl.DateTimeFormat` in any IANA time zone and `Intl.RelativeTimeFormat`.
 BigInt values are written as `BigInt("…")` because the TypeScript target predates BigInt literals.
+
+## D-021 — Five more text tools on the transform engine (2026-12-22)
+Find and replace, Remove HTML tags, Remove accents, Unicode normalizer and Add line numbers are
+new modes of `transformText` and the shared `TextTransformTool` screen (D-019).
+
+- **Find and replace** searches literally: the search text is escaped before it becomes a
+  pattern, so no input can cause catastrophic backtracking on the main thread, which runs on every
+  keystroke. Whole words use Unicode-aware look-arounds (`\p{L}\p{N}_`), so Turkish and Russian
+  words work. The replacement is inserted literally (`$&` is not special). Regular expressions
+  belong in the planned regex tester, which needs a worker with a time limit.
+- **Remove HTML tags** never builds a document: no `DOMParser` or `innerHTML`, only string rules,
+  so pasted HTML cannot run scripts or load resources. Script, style, head, template and
+  noscript contents and comments are dropped. Paragraph-level closers and double `<br>` give a
+  blank line, other block edges one line break. Numeric entities and about 40 common named ones
+  are decoded; rarer names stay as written rather than shipping the full 2,000-entry table.
+- **Remove accents** decomposes (NFD), drops combining marks only after Latin and Greek letters,
+  and recomposes. In Cyrillic, й and ё are letters of their own and stay. An option maps letters
+  without marks (ı, ß, ø, ł, đ, æ, œ…) to plain Latin.
+- **Unicode normalizer** is `String.prototype.normalize` with the four forms explained in the UI.
+- **Add line numbers**: start, style (". ", ") ", ": ", " - ", tab, space), zero padding to the
+  widest number, optional skipping of empty lines.

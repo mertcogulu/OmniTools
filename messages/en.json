@@ -370,7 +370,28 @@
       "useAsInput": "Use as input",
       "copy": "Copy",
       "copied": "Copied",
-      "emptyOutput": "The result appears here as you type."
+      "emptyOutput": "The result appears here as you type.",
+      "find": "Find",
+      "replaceWith": "Replace with",
+      "matchCase": "Match case",
+      "wholeWord": "Whole words only",
+      "replacements": "{count} replaced",
+      "htmlBreaks": "Keep paragraphs and line breaks",
+      "decodeEntities": "Turn codes like &amp; into characters",
+      "specialLetters": "Also replace special letters (ı → i, ß → ss, ø → o, ł → l)",
+      "normalForm": "Form:",
+      "forms": {
+        "NFC": "NFC — composed (recommended)",
+        "NFD": "NFD — decomposed",
+        "NFKC": "NFKC — compatibility, composed",
+        "NFKD": "NFKD — compatibility, decomposed"
+      },
+      "numberStart": "Start at",
+      "numberSeparator": "Style",
+      "tab": "Tab",
+      "space": "Space",
+      "numberSkipEmpty": "Don't number empty lines",
+      "numberPad": "Pad with zeros (01, 02 …)"
     }
   },
   "home": {
@@ -2150,6 +2171,206 @@
           "invalid": "This isn't a timestamp or an ISO 8601 date such as 2024-05-01T10:30:00Z.",
           "out_of_range": "This time is too far from 1970 to show as a date. Check the unit."
         }
+      }
+    },
+    "find-and-replace-text": {
+      "name": "Find and replace text",
+      "short": "Replace every occurrence of a word or phrase in your text.",
+      "metaTitle": "Find and replace text online — free and private",
+      "metaDescription": "Replace every occurrence of a word or phrase in a text, with match-case and whole-word options, and see how many were replaced. Your text never leaves your device.",
+      "keywords": [
+        "find and replace",
+        "replace text online",
+        "replace words in text",
+        "search and replace",
+        "text replacer"
+      ],
+      "howTo": [
+        "Paste your text, or open a text file.",
+        "Type what to find and what to put in its place.",
+        "Check the count, then copy or download the result."
+      ],
+      "faq": [
+        {
+          "q": "Can I use regular expressions?",
+          "a": "Not in this tool: what you type is searched for literally, so characters like . * ( ) need no escaping. This also means no pattern can freeze the page."
+        },
+        {
+          "q": "What does “Whole words only” do?",
+          "a": "It replaces “cat” but not the “cat” inside “concat”. Letters of every language count as word characters, so Turkish and Russian words work too."
+        },
+        {
+          "q": "Can I delete a word everywhere?",
+          "a": "Yes: leave “Replace with” empty."
+        },
+        {
+          "q": "Is my text sent anywhere?",
+          "a": "No. The text is changed in your browser; nothing is sent or saved."
+        }
+      ],
+      "ui": {
+        "outputLabel": "Result",
+        "fileName": "replaced"
+      }
+    },
+    "remove-html-tags": {
+      "name": "Remove HTML tags",
+      "short": "Turn HTML into clean, readable plain text.",
+      "metaTitle": "Remove HTML tags — convert HTML to plain text online",
+      "metaDescription": "Strip HTML tags, scripts, styles and comments to get readable plain text, keeping paragraphs and line breaks. Nothing is run or loaded. Your text never leaves your device.",
+      "keywords": [
+        "remove html tags",
+        "html to text",
+        "strip html",
+        "html to plain text",
+        "clean html"
+      ],
+      "howTo": [
+        "Paste HTML, or open an .html file.",
+        "Choose whether to keep paragraphs and decode codes like &amp;.",
+        "Copy the plain text or download it as a .txt file."
+      ],
+      "faq": [
+        {
+          "q": "Is it safe to paste HTML from anywhere?",
+          "a": "Yes. The HTML is treated as text and processed with simple rules: it is never shown as a page, so scripts don't run and images aren't loaded."
+        },
+        {
+          "q": "Which character codes are decoded?",
+          "a": "Numeric codes (&#233;, &#x1F600;) and the common named ones (&amp;, &nbsp;, &copy;, quotes, dashes and more). Rarer names are left as written."
+        },
+        {
+          "q": "What happens to tables and lists?",
+          "a": "Each list item and table cell goes on its own line; paragraphs, headings and tables are separated by a blank line."
+        },
+        {
+          "q": "Is my text sent anywhere?",
+          "a": "No. The text is changed in your browser; nothing is sent or saved."
+        }
+      ],
+      "ui": {
+        "outputLabel": "Plain text",
+        "fileName": "plain-text"
+      }
+    },
+    "strip-accents": {
+      "name": "Remove accents",
+      "short": "Turn é, ç, ş, ü into e, c, s, u.",
+      "metaTitle": "Remove accents from text — strip diacritics online",
+      "metaDescription": "Remove accents and diacritics from Latin and Greek letters (é → e, ş → s, ü → u), with optional plain forms for ı, ß, ø and ł. Cyrillic letters stay intact. Your text never leaves your device.",
+      "keywords": [
+        "remove accents",
+        "strip diacritics",
+        "remove diacritics",
+        "accent remover",
+        "turkish characters to english"
+      ],
+      "howTo": [
+        "Paste your text, or open a text file.",
+        "Choose whether letters like ı and ß should also be replaced.",
+        "Copy the result or download it as a .txt file."
+      ],
+      "faq": [
+        {
+          "q": "What is it useful for?",
+          "a": "File names, web addresses, usernames and old systems that only accept plain A–Z letters."
+        },
+        {
+          "q": "Why aren't Russian letters changed?",
+          "a": "In Cyrillic, й and ё are letters of their own, not accented versions, so removing their marks would change the word. Only Latin and Greek letters are simplified."
+        },
+        {
+          "q": "Does it change emoji?",
+          "a": "No. Emoji, including skin tones, stay as they are."
+        },
+        {
+          "q": "Is my text sent anywhere?",
+          "a": "No. The text is changed in your browser; nothing is sent or saved."
+        }
+      ],
+      "ui": {
+        "outputLabel": "Text without accents",
+        "fileName": "no-accents"
+      }
+    },
+    "unicode-normalizer": {
+      "name": "Unicode normalizer",
+      "short": "Convert text to NFC, NFD, NFKC or NFKD normalization form.",
+      "metaTitle": "Unicode normalizer — NFC, NFD, NFKC, NFKD online",
+      "metaDescription": "Normalize Unicode text to NFC, NFD, NFKC or NFKD, so letters that look the same are stored the same way. Fixes search, sorting and comparison problems. Your text never leaves your device.",
+      "keywords": [
+        "unicode normalizer",
+        "nfc nfd converter",
+        "unicode normalization",
+        "nfkc",
+        "normalize unicode"
+      ],
+      "howTo": [
+        "Paste your text, or open a text file.",
+        "Choose the normalization form; NFC suits almost everything.",
+        "Copy the result or download it as a .txt file."
+      ],
+      "faq": [
+        {
+          "q": "Why would text need normalizing?",
+          "a": "An “é” can be stored as one character or as “e” plus an accent. They look identical but don't match in searches or comparisons until both use the same form."
+        },
+        {
+          "q": "Which form should I choose?",
+          "a": "NFC for almost everything, including the web. NFD splits letters and accents. NFKC and NFKD also replace look-alike characters (ﬁ → fi, ① → 1, full-width letters), which can change meaning, so use them for search keys rather than for text people read."
+        },
+        {
+          "q": "Will I see a difference?",
+          "a": "Usually not: the result looks the same but is stored differently. That is the point."
+        },
+        {
+          "q": "Is my text sent anywhere?",
+          "a": "No. The text is changed in your browser; nothing is sent or saved."
+        }
+      ],
+      "ui": {
+        "outputLabel": "Normalized text",
+        "fileName": "normalized"
+      }
+    },
+    "text-line-numbering": {
+      "name": "Add line numbers",
+      "short": "Number every line of a text or list.",
+      "metaTitle": "Add line numbers to text online — free and private",
+      "metaDescription": "Number every line of a text, list or code: choose the start, the style (1. 1) 1: or tab), zero padding and whether empty lines are skipped. Your text never leaves your device.",
+      "keywords": [
+        "add line numbers",
+        "number lines",
+        "line numbering",
+        "numbered list",
+        "add numbers to lines"
+      ],
+      "howTo": [
+        "Paste your text, or open a text file.",
+        "Choose the starting number, the style and the other options.",
+        "Copy the result or download it as a .txt file."
+      ],
+      "faq": [
+        {
+          "q": "Can I skip blank lines?",
+          "a": "Yes. With “Don't number empty lines”, blank lines stay empty and the numbering continues on the next line with text."
+        },
+        {
+          "q": "How do I make the numbers line up?",
+          "a": "Turn on “Pad with zeros”: with 100 lines, numbering becomes 001, 002 … 100."
+        },
+        {
+          "q": "Can I remove numbers again?",
+          "a": "Not with this tool; use Find and replace for a fixed prefix."
+        },
+        {
+          "q": "Is my text sent anywhere?",
+          "a": "No. The text is changed in your browser; nothing is sent or saved."
+        }
+      ],
+      "ui": {
+        "outputLabel": "Numbered text",
+        "fileName": "numbered"
       }
     }
   }

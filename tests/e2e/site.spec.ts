@@ -16,7 +16,7 @@ test.describe("site", () => {
 
   test("home shows real counts and only released tools", async ({ page }) => {
     await page.goto("/en/");
-    await expect(page.getByText("34 tools ready to use · 466 more on the roadmap")).toBeVisible();
+    await expect(page.getByText("39 tools ready to use · 461 more on the roadmap")).toBeVisible();
     await expect(page.getByRole("link", { name: /Merge PDF/ }).first()).toBeVisible();
     // Planned tools are never links.
     await expect(page.locator('a[href*="/tools/crop-pdf-pages"]')).toHaveCount(0);
@@ -135,7 +135,7 @@ test.describe("site", () => {
   });
 
   test("no serious accessibility violations in the text transform tools", async ({ page }) => {
-    for (const slug of ["sort-lines-alphabetically", "shuffle-lines", "normalize-whitespace"]) {
+    for (const slug of ["sort-lines-alphabetically", "shuffle-lines", "normalize-whitespace", "find-and-replace-text", "unicode-normalizer", "text-line-numbering"]) {
       await page.goto(`/en/tools/${slug}/`);
       await page.getByTestId("text-input").fill("b\na\n\n c ");
       await expect(page.getByTestId("text-output")).not.toHaveValue("");

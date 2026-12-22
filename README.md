@@ -24,10 +24,11 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **Word counter, JSON formatter, QR code generator** | ✅ released |
 | **Case converters (UPPER, lower, Title, Sentence) and line tools (dedupe, sort, reverse, shuffle, remove empty, normalize whitespace)** | ✅ released |
 | **JSON validator, JSON minifier, UUID generator, Unix timestamp converter** | ✅ released |
+| **Find and replace, Remove HTML tags, Remove accents, Unicode normalizer, Add line numbers** | ✅ released |
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **34** (PDF, PDF conversion, images, archives, text, developer, QR). Planned (backlog, not available): **466**.
+Released tools: **39** (PDF, PDF conversion, images, archives, text, developer, QR). Planned (backlog, not available): **461**.
 
 | Tool | What it does |
 |---|---|
@@ -52,6 +53,10 @@ Released tools: **34** (PDF, PDF conversion, images, archives, text, developer, 
 | UPPERCASE, lowercase, Title Case, Sentence case | Correct Turkish i/İ and ı/I; acronyms kept unless the text is shouting |
 | Remove duplicate lines, Sort lines, Reverse lines, Shuffle lines | Language-aware sorting, natural numbers, fair cryptographic shuffle; line endings kept |
 | Remove empty lines, Normalize whitespace | Blank lines, double spaces, odd and invisible characters; emoji kept intact |
+| Find and replace text | Literal search (no pattern can freeze the page), match case, Unicode-aware whole words, replacement count |
+| Remove HTML tags | HTML to readable text with string rules only: nothing runs or loads; paragraphs, lists, entities |
+| Remove accents | Latin and Greek accents (ç → c, ş → s); ı/ß/ø/ł optional; Cyrillic й and ё untouched |
+| Unicode normalizer, Add line numbers | NFC/NFD/NFKC/NFKD; numbering with start, style, zero padding, skip empty lines |
 | JSON validator, JSON minifier | Same strict parser as the formatter: exact errors, structure summary, size before/after |
 | UUID generator | Version 4 (random) or 7 (time-ordered), up to 10,000 at once, upper case / no hyphens |
 | Unix timestamp converter | Seconds to nanoseconds (auto-detected) ⇄ ISO 8601; any time zone; exact BigInt arithmetic |

@@ -79,3 +79,60 @@ describe("line tools", () => {
     for (const c of counts) expect(c).toBeGreaterThan(850);
   });
 });
+
+describe("cleaning tools", () => {
+  it("turns HTML into readable text without running or loading anything", () => {
+    const html = `<!doctype html><html><head><title>x</title><style>p{color:red}</style></head><body>
+      <h1>Caf&eacute; &amp; Bar</h1><!-- hidden --><p>Hello<br>world &#8212; &#x1F600; &nbsp;ok</p>
+      <script>alert(1)</script><ul><li>One</li><li>Two &lt;3</li></ul><img src="https://example.com/x.png" onerror="x()"></body></html>`;
+    // &eacute; is not in the common list, so it stays as written.
+    expect(t(html, "strip-html")).toBe("Caf&eacute; & Bar\n\nHello\nworld — 😀 \u00a0ok\n\nOne\nTwo <3");
+    expect(t("<b>bold</b> &amp;", "strip-html", { decodeEntities: false })).toBe("bold &amp;");
+    expect(t("<p>a</p><p>b</p>", "strip-html", { htmlBreaks: false })).toBe("ab");
+    expect(t("<div>a</div><div>b</div>line<br>next<br><br>para<table><tr><td>1</td><td>2</td></tr></table>end", "strip-html")).toBe(
+      "a\nb\nline\nnext\n\npara\n1\n2\n\nend",
+    );
+    expect(t("5 < 6 and 7 > 3", "strip-html")).toBe("5 < 6 and 7 > 3");
+    expect(t("unclosed <script>alert(1)", "strip-html")).toBe("unclosed");
+  });
+
+  it("strips accents from Latin and Greek, not from Cyrillic letters", () => {
+    expect(t("Şırnak'ta güzel bir gün, Çağrı! Ä Ö Ü ß ø Łódź", "strip-accents")).toBe("Sirnak'ta guzel bir gun, Cagri! A O U ss o Lodz");
+    expect(t("ıß", "strip-accents", { specialLetters: false })).toBe("ıß");
+    expect(t("Ελληνικά ἀρχή", "strip-accents")).toBe("Ελληνικα αρχη");
+    expect(t("Йошкар-Ола, ёлка", "strip-accents")).toBe("Йошкар-Ола, ёлка");
+    expect(t("👍🏽 e\u0301", "strip-accents")).toBe("👍🏽 e");
+  });
+
+  it("normalizes Unicode forms", () => {
+    const composed = "\u00e9";
+    const decomposed = "e\u0301";
+    expect(t(decomposed, "unicode-normalize", { normalForm: "NFC" })).toBe(composed);
+    expect(t(composed, "unicode-normalize", { normalForm: "NFD" })).toBe(decomposed);
+    expect(t("ﬁ ① Ｈ", "unicode-normalize", { normalForm: "NFKC" })).toBe("fi 1 H");
+  });
+
+  it("numbers lines", () => {
+    expect(t("a\nb\n\nc\n", "number-lines")).toBe("1. a\n2. b\n3. \n4. c\n");
+    expect(t("a\n\nb", "number-lines", { numberSkipEmpty: true, numberSeparator: ") " })).toBe("1) a\n\n2) b");
+    const ten = Array.from({ length: 10 }, (_, i) => `x${i}`).join("\n");
+    expect(t(ten, "number-lines", { numberPad: true, numberSeparator: "\t" }).split("\n")[0]).toBe("01\tx0");
+    expect(t("a\nb", "number-lines", { numberStart: 99, numberPad: true })).toBe("099. a\n100. b");
+  });
+
+  it("finds and replaces plain text safely", () => {
+    const r = transformText("Cat cat CAT concat", "find-replace", { find: "cat", replace: "dog" });
+    expect(r.text).toBe("dog dog dog condog");
+    expect(r.replacements).toBe(4);
+    expect(t("Cat cat CAT concat", "find-replace", { find: "cat", replace: "dog", matchCase: true })).toBe("Cat dog CAT condog");
+    expect(t("cat concat çatı cat_x", "find-replace", { find: "cat", replace: "dog", wholeWord: true })).toBe("dog concat çatı cat_x");
+    expect(t("ağaç ağaçlar", "find-replace", { find: "ağaç", replace: "tree", wholeWord: true })).toBe("tree ağaçlar");
+    // Special characters are literal, in the search and in the replacement.
+    expect(t("a.b a+b (x)", "find-replace", { find: "a.b", replace: "$&$1" })).toBe("$&$1 a+b (x)");
+    expect(t("(x)", "find-replace", { find: "(x)", replace: "y" })).toBe("y");
+    expect(transformText("abc", "find-replace", { find: "" })).toMatchObject({ text: "abc", replacements: 0 });
+    const t0 = performance.now();
+    t("a".repeat(100_000), "find-replace", { find: "aaaaaaaaaaaaaaaaaaaaaaaaaab", replace: "x" });
+    expect(performance.now() - t0).toBeLessThan(2000);
+  });
+});

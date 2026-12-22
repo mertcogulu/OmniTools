@@ -75,4 +75,56 @@ test.describe("Text transform tools", () => {
     await page.getByRole("button", { name: "Shuffle again" }).click();
     await expect(out(page)).not.toHaveValue(first);
   });
+
+  test("find and replace counts replacements and treats the search literally", async ({ page, baseURL }) => {
+    const requests = recordRequests(page);
+    await page.goto("/en/tools/find-and-replace-text/");
+    await page.getByTestId("text-input").fill("The cat sat. Concat (cat) CAT.");
+    await page.getByTestId("find-input").fill("cat");
+    await page.getByTestId("replace-input").fill("dog");
+    await expect(out(page)).toHaveValue("The dog sat. Condog (dog) dog.");
+    await expect(page.getByTestId("replace-summary")).toHaveText("4 replaced");
+    await page.getByLabel("Whole words only").check();
+    await page.getByLabel("Match case").check();
+    await expect(out(page)).toHaveValue("The dog sat. Concat (dog) CAT.");
+    await page.getByTestId("find-input").fill("(dog)");
+    await page.getByTestId("replace-input").fill("$&");
+    await page.getByLabel("Whole words only").uncheck();
+    await expect(page.getByTestId("replace-summary")).toHaveText("0 replaced");
+    assertNoFileUpload(requests, new URL(baseURL!).origin);
+  });
+
+  test("removes HTML without loading anything it contains", async ({ page }) => {
+    const external: string[] = [];
+    page.on("request", (r) => {
+      if (!r.url().startsWith("http://localhost")) external.push(r.url());
+    });
+    await page.goto("/en/tools/remove-html-tags/");
+    await page
+      .getByTestId("text-input")
+      .fill('<h1>Title</h1><p>Hello &amp; <b>welcome</b></p><img src="https://example.com/pixel.png"><script>document.title="x"</script><ul><li>A</li><li>B</li></ul>');
+    await expect(out(page)).toHaveValue("Title\n\nHello & welcome\n\nA\nB");
+    await expect(page).not.toHaveTitle("x");
+    expect(external).toEqual([]);
+  });
+
+  test("strips accents, normalizes Unicode and numbers lines", async ({ page }) => {
+    await page.goto("/tr/tools/strip-accents/");
+    await page.getByTestId("text-input").fill("Çağrı Işık şöförü, ёлка");
+    await expect(out(page)).toHaveValue("Cagri Isik soforu, ёлка");
+
+    await page.goto("/en/tools/unicode-normalizer/");
+    await page.getByTestId("text-input").fill("e\u0301 ﬁ");
+    await expect(out(page)).toHaveValue("\u00e9 ﬁ");
+    await page.getByLabel("Form:").selectOption("NFKC");
+    await expect(out(page)).toHaveValue("\u00e9 fi");
+
+    await page.goto("/en/tools/text-line-numbering/");
+    await page.getByTestId("text-input").fill("a\n\nb");
+    await expect(out(page)).toHaveValue("1. a\n2. \n3. b");
+    await page.getByLabel("Don't number empty lines").check();
+    await page.getByLabel("Start at").fill("9");
+    await page.getByLabel("Pad with zeros (01, 02 …)").check();
+    await expect(out(page)).toHaveValue("09. a\n\n10. b");
+  });
 });
