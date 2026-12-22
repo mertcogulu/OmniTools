@@ -403,6 +403,28 @@
         "bad_percent": "This contains a % that isn't followed by a valid code, such as %20.",
         "bad_text": "The text contains a broken character (an unpaired surrogate) that can't be encoded."
       }
+    },
+    "hashTool": {
+      "source": "What to hash",
+      "sourceText": "Text",
+      "sourceFile": "File",
+      "textLabel": "Text",
+      "textPlaceholder": "Type or paste text…",
+      "utf8Note": "Text is hashed as UTF-8 bytes, exactly as typed (spaces and line breaks count).",
+      "chooseFile": "Choose a file",
+      "fileLimit": "Any file type, up to {size}. The file is read on your device only.",
+      "fileTooLarge": "This file is larger than the {size} limit.",
+      "fileFailed": "The file couldn't be read. Try choosing it again.",
+      "hashing": "Hashing… {percent}%",
+      "resultLabel": "Result",
+      "resultTitle": "{algorithm} hash",
+      "uppercase": "Upper case",
+      "hex": "Hex",
+      "copy": "Copy",
+      "compare": "Compare with an expected hash",
+      "comparePlaceholder": "Paste the hash you were given",
+      "match": "Match: the hashes are identical.",
+      "noMatch": "No match: the hashes differ."
     }
   },
   "home": {
@@ -2622,6 +2644,162 @@
       "ui": {
         "outputLabel": "Decoded text",
         "fileName": "html-decoded"
+      }
+    },
+    "sha-256-text-hash": {
+      "name": "SHA-256 hash generator",
+      "short": "Make a SHA-256 hash of text or a file, and check it.",
+      "metaTitle": "SHA-256 hash generator — text and file checksum online",
+      "metaDescription": "Calculate the SHA-256 hash of text or any file (up to 1 GB) in your browser, as hex or Base64, and compare it with an expected value. Nothing is uploaded.",
+      "keywords": [
+        "sha256 hash",
+        "sha-256 generator",
+        "sha256 checksum",
+        "file hash sha256",
+        "sha256 online"
+      ],
+      "howTo": [
+        "Choose Text or File.",
+        "Type the text, or choose the file.",
+        "Copy the hash, or paste an expected hash to compare."
+      ],
+      "faq": [
+        {
+          "q": "What is SHA-256 used for?",
+          "a": "Checking that a download or file is exactly the original, detecting changes, and as a building block in signatures and blockchains."
+        },
+        {
+          "q": "Can a SHA-256 hash be reversed?",
+          "a": "No. It is a one-way function. Short or common texts can still be guessed by trying many inputs, so never use a plain hash to protect passwords."
+        },
+        {
+          "q": "Why does my text hash differ from another tool?",
+          "a": "The bytes differ: we hash UTF-8 exactly as typed, so a trailing space or line break changes the result."
+        },
+        {
+          "q": "Is my text or file uploaded?",
+          "a": "No. Hashing happens in your browser; nothing is sent, so you can hash private files safely."
+        }
+      ],
+      "ui": {
+        "note": "SHA-256 is the standard choice for checksums and integrity checks."
+      }
+    },
+    "sha-512-text-hash": {
+      "name": "SHA-512 hash generator",
+      "short": "Make a SHA-512 hash of text or a file, and check it.",
+      "metaTitle": "SHA-512 hash generator — text and file checksum online",
+      "metaDescription": "Calculate the SHA-512 hash of text or any file (up to 1 GB) in your browser, as hex or Base64, and compare it with an expected value. Nothing is uploaded.",
+      "keywords": [
+        "sha512 hash",
+        "sha-512 generator",
+        "sha512 checksum",
+        "file hash sha512",
+        "sha512 online"
+      ],
+      "howTo": [
+        "Choose Text or File.",
+        "Type the text, or choose the file.",
+        "Copy the hash, or paste an expected hash to compare."
+      ],
+      "faq": [
+        {
+          "q": "SHA-512 or SHA-256?",
+          "a": "Both are secure. SHA-512 gives a longer hash (128 hex characters) and is often faster on 64-bit computers; use whichever the other side expects."
+        },
+        {
+          "q": "Can a SHA-512 hash be reversed?",
+          "a": "No. It is a one-way function. Short or common texts can still be guessed by trying many inputs, so never use a plain hash to protect passwords."
+        },
+        {
+          "q": "Why does my text hash differ from another tool?",
+          "a": "The bytes differ: we hash UTF-8 exactly as typed, so a trailing space or line break changes the result."
+        },
+        {
+          "q": "Is my text or file uploaded?",
+          "a": "No. Hashing happens in your browser; nothing is sent, so you can hash private files safely."
+        }
+      ],
+      "ui": {
+        "note": "SHA-512 is a secure hash with a longer result than SHA-256."
+      }
+    },
+    "sha-1-legacy-checksum": {
+      "name": "SHA-1 checksum",
+      "short": "Make a SHA-1 checksum of text or a file for older systems.",
+      "metaTitle": "SHA-1 checksum — text and file hash online",
+      "metaDescription": "Calculate the SHA-1 checksum of text or any file (up to 1 GB) for comparing with older systems. Not for security. Nothing is uploaded.",
+      "keywords": [
+        "sha1 checksum",
+        "sha-1 hash",
+        "sha1 generator",
+        "file sha1",
+        "sha1 online"
+      ],
+      "howTo": [
+        "Choose Text or File.",
+        "Type the text, or choose the file.",
+        "Copy the checksum, or paste an expected one to compare."
+      ],
+      "faq": [
+        {
+          "q": "Is SHA-1 still safe?",
+          "a": "Not for security: different files with the same SHA-1 have been made on purpose. It is fine for spotting accidental changes or matching an old published checksum."
+        },
+        {
+          "q": "What should I use instead?",
+          "a": "SHA-256, for anything where someone might tamper with the file."
+        },
+        {
+          "q": "Why does my text hash differ from another tool?",
+          "a": "The bytes differ: we hash UTF-8 exactly as typed, so a trailing space or line break changes the result."
+        },
+        {
+          "q": "Is my text or file uploaded?",
+          "a": "No. Hashing happens in your browser; nothing is sent, so you can hash private files safely."
+        }
+      ],
+      "ui": {
+        "note": "SHA-1 is broken for security. Use it only to compare with an existing SHA-1 checksum; for anything else, use SHA-256."
+      }
+    },
+    "md5-legacy-checksum": {
+      "name": "MD5 checksum",
+      "short": "Make an MD5 checksum of text or a file for older systems.",
+      "metaTitle": "MD5 checksum — text and file hash online",
+      "metaDescription": "Calculate the MD5 checksum of text or any file (up to 1 GB) for comparing with published checksums. Not for security. Nothing is uploaded.",
+      "keywords": [
+        "md5 checksum",
+        "md5 hash",
+        "md5 generator",
+        "file md5",
+        "md5 online"
+      ],
+      "howTo": [
+        "Choose Text or File.",
+        "Type the text, or choose the file.",
+        "Copy the checksum, or paste an expected one to compare."
+      ],
+      "faq": [
+        {
+          "q": "Is MD5 safe?",
+          "a": "Not for security: matching MD5s can be made on purpose in seconds. It is fine for spotting accidental corruption or matching an old published checksum."
+        },
+        {
+          "q": "Can I hash passwords with MD5?",
+          "a": "No. Passwords need slow, salted algorithms such as Argon2 or bcrypt; MD5 can be guessed billions of times per second."
+        },
+        {
+          "q": "Why is MD5 not built into browsers?",
+          "a": "Because it is broken for security. We implement it ourselves (RFC 1321) only for checksums, and test it against the standard's test values."
+        },
+        {
+          "q": "Is my text or file uploaded?",
+          "a": "No. Hashing happens in your browser; nothing is sent, so you can hash private files safely."
+        }
+      ],
+      "ui": {
+        "note": "MD5 is broken for security. Use it only to compare with an existing MD5 checksum; for anything else, use SHA-256."
       }
     }
   }

@@ -403,6 +403,28 @@
         "bad_percent": "Bu metinde ardından %20 gibi geçerli bir kod gelmeyen bir % var.",
         "bad_text": "Metinde kodlanamayan bozuk bir karakter (eşleşmemiş vekil) var."
       }
+    },
+    "hashTool": {
+      "source": "Neyin özeti alınacak",
+      "sourceText": "Metin",
+      "sourceFile": "Dosya",
+      "textLabel": "Metin",
+      "textPlaceholder": "Metni yazın veya yapıştırın…",
+      "utf8Note": "Metin, yazıldığı gibi UTF-8 baytları olarak özetlenir (boşluklar ve satır sonları da sayılır).",
+      "chooseFile": "Dosya seç",
+      "fileLimit": "Her dosya türü, en fazla {size}. Dosya yalnızca cihazınızda okunur.",
+      "fileTooLarge": "Bu dosya {size} sınırından büyük.",
+      "fileFailed": "Dosya okunamadı. Yeniden seçmeyi deneyin.",
+      "hashing": "Özet alınıyor… %{percent}",
+      "resultLabel": "Sonuç",
+      "resultTitle": "{algorithm} özeti",
+      "uppercase": "Büyük harf",
+      "hex": "Hex",
+      "copy": "Kopyala",
+      "compare": "Beklenen özetle karşılaştır",
+      "comparePlaceholder": "Size verilen özeti yapıştırın",
+      "match": "Eşleşiyor: özetler aynı.",
+      "noMatch": "Eşleşmiyor: özetler farklı."
     }
   },
   "home": {
@@ -2622,6 +2644,162 @@
       "ui": {
         "outputLabel": "Çözülen metin",
         "fileName": "html-cozulmus"
+      }
+    },
+    "sha-256-text-hash": {
+      "name": "SHA-256 özet oluşturucu",
+      "short": "Metnin veya dosyanın SHA-256 özetini alın ve doğrulayın.",
+      "metaTitle": "SHA-256 özet oluşturucu — metin ve dosya sağlama toplamı",
+      "metaDescription": "Metnin veya herhangi bir dosyanın (en fazla 1 GB) SHA-256 özetini tarayıcınızda hex veya Base64 olarak hesaplayın ve beklenen değerle karşılaştırın. Hiçbir şey yüklenmez.",
+      "keywords": [
+        "sha256 hash",
+        "sha-256 oluşturucu",
+        "sha256 checksum",
+        "dosya sha256",
+        "sha256 hesaplama"
+      ],
+      "howTo": [
+        "Metin veya Dosya'yı seçin.",
+        "Metni yazın veya dosyayı seçin.",
+        "Özeti kopyalayın ya da karşılaştırmak için beklenen özeti yapıştırın."
+      ],
+      "faq": [
+        {
+          "q": "SHA-256 ne için kullanılır?",
+          "a": "Bir indirmenin veya dosyanın orijinalin tam aynısı olduğunu doğrulamak, değişiklikleri fark etmek ve imzalarla blok zincirlerinde yapı taşı olarak."
+        },
+        {
+          "q": "SHA-256 özeti geri çevrilebilir mi?",
+          "a": "Hayır, tek yönlü bir işlevdir. Yine de kısa veya yaygın metinler çok sayıda deneme ile tahmin edilebilir; parolaları korumak için asla düz özet kullanmayın."
+        },
+        {
+          "q": "Metnimin özeti neden başka bir araçtan farklı?",
+          "a": "Baytlar farklıdır: metni yazıldığı gibi UTF-8 olarak özetliyoruz; sondaki bir boşluk veya satır sonu sonucu değiştirir."
+        },
+        {
+          "q": "Metnim veya dosyam yükleniyor mu?",
+          "a": "Hayır. Özet tarayıcınızda hesaplanır; hiçbir şey gönderilmez, bu yüzden özel dosyalarınızın özetini güvenle alabilirsiniz."
+        }
+      ],
+      "ui": {
+        "note": "SHA-256, sağlama toplamları ve bütünlük kontrolleri için standart seçimdir."
+      }
+    },
+    "sha-512-text-hash": {
+      "name": "SHA-512 özet oluşturucu",
+      "short": "Metnin veya dosyanın SHA-512 özetini alın ve doğrulayın.",
+      "metaTitle": "SHA-512 özet oluşturucu — metin ve dosya sağlama toplamı",
+      "metaDescription": "Metnin veya herhangi bir dosyanın (en fazla 1 GB) SHA-512 özetini tarayıcınızda hex veya Base64 olarak hesaplayın ve beklenen değerle karşılaştırın. Hiçbir şey yüklenmez.",
+      "keywords": [
+        "sha512 hash",
+        "sha-512 oluşturucu",
+        "sha512 checksum",
+        "dosya sha512",
+        "sha512 hesaplama"
+      ],
+      "howTo": [
+        "Metin veya Dosya'yı seçin.",
+        "Metni yazın veya dosyayı seçin.",
+        "Özeti kopyalayın ya da karşılaştırmak için beklenen özeti yapıştırın."
+      ],
+      "faq": [
+        {
+          "q": "SHA-512 mi SHA-256 mı?",
+          "a": "İkisi de güvenlidir. SHA-512 daha uzun bir özet (128 hex karakter) verir ve 64 bit bilgisayarlarda çoğu zaman daha hızlıdır; karşı tarafın beklediğini kullanın."
+        },
+        {
+          "q": "SHA-512 özeti geri çevrilebilir mi?",
+          "a": "Hayır, tek yönlü bir işlevdir. Yine de kısa veya yaygın metinler çok sayıda deneme ile tahmin edilebilir; parolaları korumak için asla düz özet kullanmayın."
+        },
+        {
+          "q": "Metnimin özeti neden başka bir araçtan farklı?",
+          "a": "Baytlar farklıdır: metni yazıldığı gibi UTF-8 olarak özetliyoruz; sondaki bir boşluk veya satır sonu sonucu değiştirir."
+        },
+        {
+          "q": "Metnim veya dosyam yükleniyor mu?",
+          "a": "Hayır. Özet tarayıcınızda hesaplanır; hiçbir şey gönderilmez, bu yüzden özel dosyalarınızın özetini güvenle alabilirsiniz."
+        }
+      ],
+      "ui": {
+        "note": "SHA-512, SHA-256'dan daha uzun sonuç veren güvenli bir özet algoritmasıdır."
+      }
+    },
+    "sha-1-legacy-checksum": {
+      "name": "SHA-1 sağlama toplamı",
+      "short": "Eski sistemler için metnin veya dosyanın SHA-1 sağlama toplamını alın.",
+      "metaTitle": "SHA-1 sağlama toplamı — metin ve dosya özeti",
+      "metaDescription": "Eski sistemlerle karşılaştırmak için metnin veya herhangi bir dosyanın (en fazla 1 GB) SHA-1 sağlama toplamını hesaplayın. Güvenlik amaçlı değildir. Hiçbir şey yüklenmez.",
+      "keywords": [
+        "sha1 checksum",
+        "sha-1 hash",
+        "sha1 oluşturucu",
+        "dosya sha1",
+        "sha1 hesaplama"
+      ],
+      "howTo": [
+        "Metin veya Dosya'yı seçin.",
+        "Metni yazın veya dosyayı seçin.",
+        "Sağlama toplamını kopyalayın ya da karşılaştırmak için beklenen değeri yapıştırın."
+      ],
+      "faq": [
+        {
+          "q": "SHA-1 hâlâ güvenli mi?",
+          "a": "Güvenlik için değil: aynı SHA-1'e sahip farklı dosyalar kasıtlı olarak üretildi. Kazara değişiklikleri fark etmek veya eski yayımlanmış bir sağlama toplamıyla eşleştirmek için uygundur."
+        },
+        {
+          "q": "Bunun yerine ne kullanmalıyım?",
+          "a": "Birinin dosyayı kurcalayabileceği her durumda SHA-256."
+        },
+        {
+          "q": "Metnimin özeti neden başka bir araçtan farklı?",
+          "a": "Baytlar farklıdır: metni yazıldığı gibi UTF-8 olarak özetliyoruz; sondaki bir boşluk veya satır sonu sonucu değiştirir."
+        },
+        {
+          "q": "Metnim veya dosyam yükleniyor mu?",
+          "a": "Hayır. Özet tarayıcınızda hesaplanır; hiçbir şey gönderilmez, bu yüzden özel dosyalarınızın özetini güvenle alabilirsiniz."
+        }
+      ],
+      "ui": {
+        "note": "SHA-1 güvenlik açısından kırılmıştır. Yalnızca mevcut bir SHA-1 sağlama toplamıyla karşılaştırmak için kullanın; diğer her şey için SHA-256 kullanın."
+      }
+    },
+    "md5-legacy-checksum": {
+      "name": "MD5 sağlama toplamı",
+      "short": "Eski sistemler için metnin veya dosyanın MD5 sağlama toplamını alın.",
+      "metaTitle": "MD5 sağlama toplamı — metin ve dosya özeti",
+      "metaDescription": "Yayımlanmış sağlama toplamlarıyla karşılaştırmak için metnin veya herhangi bir dosyanın (en fazla 1 GB) MD5 değerini hesaplayın. Güvenlik amaçlı değildir. Hiçbir şey yüklenmez.",
+      "keywords": [
+        "md5 checksum",
+        "md5 hash",
+        "md5 oluşturucu",
+        "dosya md5",
+        "md5 hesaplama"
+      ],
+      "howTo": [
+        "Metin veya Dosya'yı seçin.",
+        "Metni yazın veya dosyayı seçin.",
+        "Sağlama toplamını kopyalayın ya da karşılaştırmak için beklenen değeri yapıştırın."
+      ],
+      "faq": [
+        {
+          "q": "MD5 güvenli mi?",
+          "a": "Güvenlik için değil: eşleşen MD5'ler saniyeler içinde kasıtlı olarak üretilebilir. Kazara bozulmaları fark etmek veya eski yayımlanmış bir sağlama toplamıyla eşleştirmek için uygundur."
+        },
+        {
+          "q": "Parolaları MD5 ile özetleyebilir miyim?",
+          "a": "Hayır. Parolalar Argon2 veya bcrypt gibi yavaş ve tuzlu algoritmalar gerektirir; MD5 saniyede milyarlarca kez denenebilir."
+        },
+        {
+          "q": "MD5 neden tarayıcılarda yerleşik değil?",
+          "a": "Çünkü güvenlik açısından kırılmıştır. Yalnızca sağlama toplamları için kendimiz (RFC 1321) uyguluyor ve standardın test değerleriyle doğruluyoruz."
+        },
+        {
+          "q": "Metnim veya dosyam yükleniyor mu?",
+          "a": "Hayır. Özet tarayıcınızda hesaplanır; hiçbir şey gönderilmez, bu yüzden özel dosyalarınızın özetini güvenle alabilirsiniz."
+        }
+      ],
+      "ui": {
+        "note": "MD5 güvenlik açısından kırılmıştır. Yalnızca mevcut bir MD5 sağlama toplamıyla karşılaştırmak için kullanın; diğer her şey için SHA-256 kullanın."
       }
     }
   }
