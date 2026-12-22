@@ -602,7 +602,27 @@
       "enterWhole": "Enter a whole number.",
       "between": "Enter a value from {min} to {max}.",
       "person": "Person {n}",
-      "downloadCsv": "Download CSV"
+      "downloadCsv": "Download CSV",
+      "underSecond": "under 1 second",
+      "never": "never at these values",
+      "units": {
+        "days": {
+          "one": "{count} day",
+          "other": "{count} days"
+        },
+        "hours": {
+          "one": "{count} h",
+          "other": "{count} h"
+        },
+        "minutes": {
+          "one": "{count} min",
+          "other": "{count} min"
+        },
+        "seconds": {
+          "one": "{count} s",
+          "other": "{count} s"
+        }
+      }
     },
     "dates": {
       "today": "Today",
@@ -5005,6 +5025,254 @@
         "useSuggestion": "Use it",
         "alphaNote": "Transparent colours were flattened: text over the background, background over white.",
         "note": "Uses the WCAG 2 relative-luminance formula. Contrast is one part of readability: font size, weight and the reader's screen matter too."
+      }
+    },
+    "savings-goal-calculator": {
+      "name": "Savings goal calculator",
+      "short": "See how long a savings goal takes, or what to save each month.",
+      "metaTitle": "Savings goal calculator — time to goal or monthly saving",
+      "metaDescription": "Find how many months it takes to reach a savings goal, or how much to save each month to reach it by a date, with interest compounded monthly. Private, in your browser.",
+      "keywords": [
+        "savings goal calculator",
+        "how long to save",
+        "monthly savings calculator",
+        "savings plan",
+        "save for a goal"
+      ],
+      "howTo": [
+        "Enter the goal and what you already have.",
+        "Choose to find the time, or the monthly amount for a number of months.",
+        "Add an interest rate if the savings earn interest."
+      ],
+      "faq": [
+        {
+          "q": "How is interest counted?",
+          "a": "The yearly rate is split into 12 monthly rates and added each month; deposits are made at the end of each month."
+        },
+        {
+          "q": "Why does it say “never”?",
+          "a": "With no deposits and no interest (or no starting amount), the balance never grows, so the goal can't be reached."
+        },
+        {
+          "q": "Are taxes and inflation included?",
+          "a": "No. Interest is before tax, and the goal is in today's money; raise the goal if you expect prices to rise."
+        },
+        {
+          "q": "Is anything sent or saved?",
+          "a": "No. The calculation runs in your browser; the numbers you enter never leave your device."
+        }
+      ],
+      "ui": {
+        "fields": {
+          "goal": "Savings goal",
+          "start": "Saved already",
+          "mode": "Calculate",
+          "deposit": "Monthly deposit",
+          "months": "Months to the goal",
+          "rate": "Yearly interest rate"
+        },
+        "outputs": {
+          "time": "Time to reach the goal",
+          "monthlyDeposit": "Save each month",
+          "totalDeposits": "Total you put in",
+          "interest": "Interest earned",
+          "finalBalance": "Balance at the end"
+        },
+        "options": {
+          "time": "How long it takes",
+          "deposit": "How much to save monthly"
+        },
+        "hint": "Deposits at the end of each month; interest compounded monthly."
+      }
+    },
+    "hourly-to-annual-salary-calculator": {
+      "name": "Salary converter",
+      "short": "Convert hourly pay to yearly salary and back.",
+      "metaTitle": "Hourly to annual salary — pay per hour, day, week, month, year",
+      "metaDescription": "Convert pay between hourly, daily, weekly, monthly and yearly amounts using your own hours per week, days per week and paid weeks per year. Private, in your browser.",
+      "keywords": [
+        "hourly to salary",
+        "annual salary calculator",
+        "hourly wage to yearly",
+        "salary converter",
+        "monthly to hourly"
+      ],
+      "howTo": [
+        "Enter the pay and choose its period.",
+        "Set your hours per week, days per week and paid weeks per year.",
+        "Read the same pay per hour, day, week, month and year."
+      ],
+      "faq": [
+        {
+          "q": "Is it before or after tax?",
+          "a": "It converts whatever you enter; enter gross pay to get gross amounts, net pay for net amounts."
+        },
+        {
+          "q": "Why are the weeks per year adjustable?",
+          "a": "Some jobs pay 52 weeks, others fewer (unpaid holidays, seasonal work). Use the number of weeks you're actually paid for."
+        },
+        {
+          "q": "How is the monthly amount worked out?",
+          "a": "The yearly amount divided by 12, so months of different length get the same pay."
+        },
+        {
+          "q": "Is anything sent or saved?",
+          "a": "No. The calculation runs in your browser; the numbers you enter never leave your device."
+        }
+      ],
+      "ui": {
+        "fields": {
+          "amount": "Pay",
+          "period": "Paid per",
+          "hours": "Hours per week",
+          "days": "Days per week",
+          "weeks": "Paid weeks per year"
+        },
+        "outputs": {
+          "yearly": "Per year",
+          "monthly": "Per month",
+          "weekly": "Per week",
+          "daily": "Per day",
+          "hourly": "Per hour"
+        },
+        "options": {
+          "hourly": "Hour",
+          "daily": "Day",
+          "weekly": "Week",
+          "monthly": "Month",
+          "yearly": "Year"
+        }
+      }
+    },
+    "fuel-cost-calculator": {
+      "name": "Fuel cost calculator",
+      "short": "Work out the fuel cost of a trip and the share per person.",
+      "metaTitle": "Fuel cost calculator — trip fuel cost per person",
+      "metaDescription": "Calculate the fuel and cost of a trip from distance, consumption (L/100 km, km/L or mpg) and fuel price, for one way or a round trip, split between passengers. Private, in your browser.",
+      "keywords": [
+        "fuel cost calculator",
+        "trip cost calculator",
+        "petrol cost",
+        "gas cost calculator",
+        "fuel consumption cost"
+      ],
+      "howTo": [
+        "Choose how your car's consumption is measured.",
+        "Enter the distance, consumption and fuel price.",
+        "Add passengers and a round trip if needed."
+      ],
+      "faq": [
+        {
+          "q": "Which consumption units can I use?",
+          "a": "Litres per 100 km, kilometres per litre, or miles per US or UK gallon. US and UK gallons differ (3.785 vs 4.546 litres)."
+        },
+        {
+          "q": "Is the cost split fairly?",
+          "a": "The total is divided equally between the people in the car, driver included."
+        },
+        {
+          "q": "Why is my real cost higher?",
+          "a": "Consumption depends on speed, traffic, load and weather; use your car's real average for the best estimate."
+        },
+        {
+          "q": "Is anything sent or saved?",
+          "a": "No. The calculation runs in your browser; the numbers you enter never leave your device."
+        }
+      ],
+      "ui": {
+        "fields": {
+          "system": "Consumption measured in",
+          "distanceKm": "Distance (km)",
+          "distanceMi": "Distance (miles)",
+          "l100km": "Litres per 100 km",
+          "kmpl": "Kilometres per litre",
+          "mpg": "Miles per gallon",
+          "priceLitre": "Fuel price per litre",
+          "priceGallon": "Fuel price per gallon",
+          "people": "People sharing",
+          "roundTrip": "Round trip (double the distance)"
+        },
+        "outputs": {
+          "cost": "Fuel cost",
+          "perPerson": "Per person",
+          "fuelLitres": "Fuel needed (litres)",
+          "fuelGallons": "Fuel needed (gallons)",
+          "perKm": "Cost per km",
+          "perMile": "Cost per mile",
+          "totalKm": "Distance driven (km)",
+          "totalMiles": "Distance driven (miles)"
+        },
+        "options": {
+          "l100km": "L/100 km",
+          "kmpl": "km/L",
+          "mpgUs": "mpg (US gallons)",
+          "mpgUk": "mpg (UK gallons)"
+        }
+      }
+    },
+    "download-time-calculator": {
+      "name": "Download time calculator",
+      "short": "Estimate how long a file takes to download or upload.",
+      "metaTitle": "Download time calculator — file size and internet speed",
+      "metaDescription": "Estimate how long a download or upload takes from the file size and the connection speed, in bits or bytes per second, with an allowance for real-world overhead. Private, in your browser.",
+      "keywords": [
+        "download time calculator",
+        "how long to download",
+        "file transfer time",
+        "upload time calculator",
+        "internet speed time"
+      ],
+      "howTo": [
+        "Enter the file size and its unit.",
+        "Enter the connection speed and its unit.",
+        "Set the overhead: the share of speed lost in practice."
+      ],
+      "faq": [
+        {
+          "q": "Why bits and bytes?",
+          "a": "Internet speeds are given in bits per second (Mbps), file sizes in bytes (MB); one byte is 8 bits, so 100 Mbps moves about 12.5 MB per second."
+        },
+        {
+          "q": "What is the difference between GB and GiB?",
+          "a": "GB is 1,000,000,000 bytes; GiB is 1,073,741,824 bytes (2³⁰). Operating systems often show GiB but label it GB."
+        },
+        {
+          "q": "What overhead should I use?",
+          "a": "Protocols, Wi-Fi and other traffic take part of the line; 10–20% is typical. Set 0% for the theoretical best."
+        },
+        {
+          "q": "Is anything sent or saved?",
+          "a": "No. The calculation runs in your browser; the numbers you enter never leave your device."
+        }
+      ],
+      "ui": {
+        "fields": {
+          "size": "File size",
+          "sizeUnit": "Size unit",
+          "speed": "Connection speed",
+          "speedUnit": "Speed unit",
+          "overhead": "Overhead"
+        },
+        "outputs": {
+          "time": "Estimated time",
+          "ideal": "At the full line speed",
+          "seconds": "In seconds"
+        },
+        "options": {
+          "KB": "KB (1,000 bytes)",
+          "MB": "MB (1,000² bytes)",
+          "GB": "GB (1,000³ bytes)",
+          "TB": "TB (1,000⁴ bytes)",
+          "KiB": "KiB (1,024 bytes)",
+          "MiB": "MiB (1,024² bytes)",
+          "GiB": "GiB (1,024³ bytes)",
+          "TiB": "TiB (1,024⁴ bytes)",
+          "kbps": "kbit/s",
+          "Mbps": "Mbit/s",
+          "Gbps": "Gbit/s",
+          "MBps": "MB/s (megabytes)"
+        },
+        "hint": "Real speeds vary with the server, Wi-Fi and other traffic."
       }
     }
   }
