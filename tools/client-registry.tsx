@@ -95,6 +95,8 @@ const loaders = {
   "regex-tester": dynamic(() => import("./regex/RegexTool").then((m) => m.RegexTool), { ssr: false, loading: () => <ToolLoading /> }),
   "text-diff": dynamic(() => import("./diff/DiffTool").then((m) => m.TextDiffTool), { ssr: false, loading: () => <ToolLoading /> }),
   "code-diff": dynamic(() => import("./diff/DiffTool").then((m) => m.CodeDiffTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "dice-roller": dynamic(() => import("./random/tools").then((m) => m.DiceRollerTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "coin-flip-simulator": dynamic(() => import("./random/tools").then((m) => m.CoinFlipTool), { ssr: false, loading: () => <ToolLoading /> }),
   "qr-code-generator": dynamic(() => import("./qr/QrTool").then((m) => m.QrTool), { ssr: false, loading: () => <ToolLoading /> }),
 } as unknown as Record<string, ComponentType<ToolUiProps<InputSpec>>>;
 

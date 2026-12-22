@@ -4680,6 +4680,104 @@
         "fileB": "degistirilmis",
         "fileName": "kod-farki"
       }
+    },
+    "dice-roller": {
+      "name": "Zar atma",
+      "short": "d4'ten d100'e istediğiniz kadar zarı, değiştiriciyle atın.",
+      "metaTitle": "Zar atma — çevrimiçi d6, d20 ve daha fazlası",
+      "metaDescription": "Tek seferde 100'e kadar adil zar atın: d4, d6, d8, d10, d12, d20, d100 veya istediğiniz yüz sayısı; değiştirici ve son atışların geçmişiyle. Gizli, tarayıcınızda.",
+      "keywords": [
+        "zar at",
+        "online zar",
+        "d20 zar",
+        "sanal zar",
+        "rastgele zar"
+      ],
+      "howTo": [
+        "Kaç zar ve kaç yüz olacağını seçin.",
+        "Oyununuz gerektiriyorsa bir değiştirici ekleyin.",
+        "At'a basın; önceki atışlar geçmişte kalır."
+      ],
+      "faq": [
+        {
+          "q": "Zarlar adil mi?",
+          "a": "Evet. Her zar, ret örneklemesiyle tarayıcınızın kriptografik rastgele üretecini kullanır; her yüzün gelme olasılığı tam olarak eşittir."
+        },
+        {
+          "q": "2d6+3 ne demek?",
+          "a": "İki altı yüzlü zar atıp toplama 3 eklemek. Düğme atışı bu gösterimle yazar."
+        },
+        {
+          "q": "Alışılmadık zarlar atabilir miyim?",
+          "a": "2 ile 1.000 arasında herhangi bir yüz sayısı için Özel'i seçin."
+        },
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Sonuçlar cihazınızda üretilir ve geçmiş sayfadan ayrıldığınızda silinir."
+        }
+      ],
+      "ui": {
+        "count": "Zar",
+        "sides": "Yüz",
+        "custom": "Özel",
+        "customSides": "Yüz sayısı",
+        "modifier": "Değiştirici",
+        "roll": "At: {dice}",
+        "range": "Olası toplamlar: {min} ile {max} arası, ortalama {mean}",
+        "dice": "Zar değerleri",
+        "history": "Önceki atışlar"
+      }
+    },
+    "coin-flip-simulator": {
+      "name": "Yazı tura",
+      "short": "Adil bir para atın ya da binlercesini, sayıları görün.",
+      "metaTitle": "Yazı tura — çevrimiçi adil para atma",
+      "metaDescription": "Yazı mı tura mı için bir adil para atın ya da tek seferde 10.000'e kadar; sayılar, yüzdeler ve en uzun seriler. Gizli, tarayıcınızda.",
+      "keywords": [
+        "yazı tura",
+        "yazı tura at",
+        "para at",
+        "online yazı tura",
+        "yazı tura simülasyonu"
+      ],
+      "howTo": [
+        "Kaç para atılacağını seçin.",
+        "At'a basın.",
+        "Yazı ya da turayı veya çok atışta sayıları ve serileri okuyun."
+      ],
+      "faq": [
+        {
+          "q": "Gerçekten yüzde 50 mi?",
+          "a": "Evet. Her atış tarayıcınızın kriptografik rastgele üretecinden bir bittir; yazı ve tura tam olarak eşit olasılıklıdır."
+        },
+        {
+          "q": "100 atış neden tam 50 yazı değil?",
+          "a": "Rastlantı değişkendir. 100 atışta yaklaşık 40 ile 60 arası yazı normaldir; atış sayısı arttıkça oran %50'ye yaklaşır."
+        },
+        {
+          "q": "En uzun seri nedir?",
+          "a": "Art arda gelen en çok yazı (veya tura). Uzun seriler sanıldığından yaygındır: 100 atışta 6 veya daha uzun bir seri olasıdır."
+        },
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Sonuçlar cihazınızda üretilir ve geçmiş sayfadan ayrıldığınızda silinir."
+        }
+      ],
+      "ui": {
+        "count": "Atış sayısı",
+        "flipOne": "At",
+        "flipMany": "{n} para at",
+        "heads": "Yazı",
+        "tails": "Tura",
+        "headsShort": "Y",
+        "tailsShort": "T",
+        "longestRun": {
+          "one": "en uzun seri: {count}",
+          "other": "en uzun seri: {count}"
+        },
+        "sequence": "Atış sırası (Y = yazı, T = tura)",
+        "expectation": "Her atış bağımsızdır: önceki sonuçlar bir sonrakini asla değiştirmez."
+      }
     }
   }
 }

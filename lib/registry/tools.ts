@@ -1236,4 +1236,32 @@ export const TOOLS: readonly ToolDefinition[] = [
     related: ["text-diff", "json-formatter", "regex-tester"],
     tests: ["tests/unit/diff.test.ts", "tests/e2e/regex-and-diff.spec.ts"],
   },
+  {
+    id: "T342",
+    slug: "dice-roller",
+    category: "qr-generators",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/random-tools.spec.ts
+    icon: "Dice5",
+    input: { type: "none", maxCount: 100 },
+    output: { type: "report" },
+    engine: { library: "Web Crypto API", license: "Web standard", worker: false },
+    related: ["coin-flip-simulator", "random-number-generator", "random-name-picker"],
+    tests: ["tests/unit/random.test.ts", "tests/e2e/random-tools.spec.ts"],
+  },
+  {
+    id: "T343",
+    slug: "coin-flip-simulator",
+    category: "qr-generators",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/random-tools.spec.ts
+    icon: "Coins",
+    input: { type: "none", maxCount: 10_000 },
+    output: { type: "report" },
+    engine: { library: "Web Crypto API", license: "Web standard", worker: false },
+    related: ["dice-roller", "random-number-generator", "random-team-generator"],
+    tests: ["tests/unit/random.test.ts", "tests/e2e/random-tools.spec.ts"],
+  },
 ];

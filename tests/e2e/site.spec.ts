@@ -16,7 +16,7 @@ test.describe("site", () => {
 
   test("home shows real counts and only released tools", async ({ page }) => {
     await page.goto("/en/");
-    await expect(page.getByText("83 tools ready to use · 417 more on the roadmap")).toBeVisible();
+    await expect(page.getByText("85 tools ready to use · 415 more on the roadmap")).toBeVisible();
     await expect(page.getByRole("link", { name: /Merge PDF/ }).first()).toBeVisible();
     // Planned tools are never links.
     await expect(page.locator('a[href*="/tools/crop-pdf-pages"]')).toHaveCount(0);
@@ -153,6 +153,19 @@ test.describe("site", () => {
     await page.goto("/en/tools/unix-timestamp-converter/");
     await page.getByTestId("time-input").fill("1700000000");
     await expect(page.getByTestId("time-iso")).toBeVisible();
+    await expectNoSeriousA11yViolations(page);
+  });
+
+  test("no serious accessibility violations in the dice roller and coin flip", async ({ page }) => {
+    await page.goto("/en/tools/dice-roller/");
+    await page.getByTestId("dice-roll").click();
+    await page.getByTestId("dice-roll").click();
+    await expect(page.getByTestId("dice-history")).toBeVisible();
+    await expectNoSeriousA11yViolations(page);
+    await page.goto("/ru/tools/coin-flip-simulator/");
+    await page.getByTestId("coin-count").fill("50");
+    await page.getByTestId("coin-flip").click();
+    await expect(page.getByTestId("coin-stats")).toBeVisible();
     await expectNoSeriousA11yViolations(page);
   });
 
