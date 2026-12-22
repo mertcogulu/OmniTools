@@ -105,7 +105,8 @@
       "count": "Up to {count} at a time",
       "values": "Results are exact to about 15 significant digits (standard double precision).",
       "valuesExact": "Whole numbers are calculated exactly, with no rounding; each tool states the largest number it accepts.",
-      "valuesCalendar": "Dates from year 1 to 9999 in the Gregorian calendar; results count whole days, so time zones and daylight saving can't shift them."
+      "valuesCalendar": "Dates from year 1 to 9999 in the Gregorian calendar; results count whole days, so time zones and daylight saving can't shift them.",
+      "valuesClock": "Times come from your device's clock and your browser's built-in time zone data (IANA), which includes daylight saving rules."
     },
     "errors": {
       "not_pdf": "This file isn't a PDF. Its content doesn't start with a PDF header, whatever the file name says.",
@@ -6551,6 +6552,169 @@
         "notTracking": "Not a known tracker",
         "cleaned": "Link without trackers",
         "note": "Only well-known tracking parameters are flagged. Nothing is opened or looked up."
+      }
+    },
+    "time-zone-converter": {
+      "name": "Time zone converter",
+      "short": "Convert a date and time between time zones, with daylight saving time handled.",
+      "metaTitle": "Time zone converter — convert time between cities",
+      "metaDescription": "Convert a date and time from one time zone to many others at once. Uses your browser's IANA time zone data, handles daylight saving time and warns about skipped or repeated times. Private, in your browser.",
+      "keywords": [
+        "time zone converter",
+        "convert time zones",
+        "time difference between cities",
+        "utc converter",
+        "meeting time planner"
+      ],
+      "howTo": [
+        "Pick the date and time, or press Now.",
+        "Choose the time zone it is in.",
+        "Read the same moment in the other zones; add or remove zones as you like."
+      ],
+      "faq": [
+        {
+          "q": "How is daylight saving time handled?",
+          "a": "With the IANA time zone database built into your browser, which knows each zone's past and planned clock changes."
+        },
+        {
+          "q": "What does “happens twice” mean?",
+          "a": "When clocks go back, one hour repeats, so a time such as 01:30 exists twice. The first occurrence is used and both offsets are shown."
+        },
+        {
+          "q": "What if the time doesn't exist?",
+          "a": "When clocks go forward, an hour is skipped. The time is read with the offset before the change, which lands just after the jump, and you are told."
+        },
+        {
+          "q": "Is anything sent or stored?",
+          "a": "No. Everything runs in your browser, using its built-in clock and time zone data; nothing is sent, and nothing is kept after you close the page."
+        }
+      ],
+      "ui": {
+        "dateTime": "Date and time",
+        "now": "Now",
+        "from": "Time zone",
+        "results": "Same moment in other zones",
+        "ambiguous": "This time happens twice because the clocks go back. The first occurrence ({first}) is used; the second is at {second}.",
+        "skipped": "This time is skipped: the clocks jump forward by {minutes} minutes. It is read as {time}.",
+        "invalid": "Enter a valid date and time.",
+        "nextDay": "next day",
+        "previousDay": "previous day",
+        "remove": "Remove {zone}",
+        "add": "Add a time zone",
+        "addPlaceholder": "Choose a time zone…",
+        "note": "Time zone rules come from your browser's built-in IANA database; planned future changes may still be revised by governments."
+      }
+    },
+    "countdown-timer": {
+      "name": "Countdown timer",
+      "short": "Count down a duration or to a date and time, with a sound at the end.",
+      "metaTitle": "Countdown timer — online timer with alarm",
+      "metaDescription": "A simple countdown timer: set hours, minutes and seconds, or count down to a date and time. Pause, resume, a beep at zero and the time left in the tab title. Works offline, in your browser.",
+      "keywords": [
+        "countdown timer",
+        "online timer",
+        "timer with alarm",
+        "countdown to date",
+        "minute timer"
+      ],
+      "howTo": [
+        "Set a duration, or choose a date and time.",
+        "Press Start; pause or reset at any time.",
+        "When the time is up you see a message and hear a beep."
+      ],
+      "faq": [
+        {
+          "q": "Does it keep counting in a background tab?",
+          "a": "Yes. The end time is fixed when you start, so the remaining time stays exact even if the browser slows down background tabs; the beep may come a moment late there."
+        },
+        {
+          "q": "Which time zone does the date use?",
+          "a": "Your device's time zone, shown under the field."
+        },
+        {
+          "q": "Can I turn the sound off?",
+          "a": "Yes, untick “Play a sound”. The message and the tab title still show when the time is up."
+        },
+        {
+          "q": "Is anything sent or stored?",
+          "a": "No. Everything runs in your browser, using its built-in clock and time zone data; nothing is sent, and nothing is kept after you close the page."
+        }
+      ],
+      "ui": {
+        "mode": "Count down",
+        "modes": {
+          "duration": "A duration",
+          "date": "To a date and time"
+        },
+        "hours": "Hours",
+        "minutes": "Minutes",
+        "seconds": "Seconds",
+        "until": "Until",
+        "zoneNote": "In your time zone ({zone}).",
+        "sound": "Play a sound at the end",
+        "start": "Start",
+        "pause": "Pause",
+        "resume": "Resume",
+        "reset": "Reset",
+        "done": "Time's up!",
+        "invalidDuration": "Enter whole numbers, up to 100 hours in total.",
+        "invalidDate": "Enter a valid date and time.",
+        "pastDate": "Choose a time in the future.",
+        "note": "Keep this tab open for the sound. The timer is not saved if you close the page."
+      }
+    },
+    "stopwatch": {
+      "name": "Stopwatch",
+      "short": "Time anything to the hundredth of a second, with laps you can copy or download.",
+      "metaTitle": "Stopwatch — online stopwatch with laps",
+      "metaDescription": "An accurate online stopwatch: start, stop, resume and record laps, with the fastest and slowest lap marked. Copy the laps or download them as CSV. Works offline, in your browser.",
+      "keywords": [
+        "stopwatch",
+        "online stopwatch",
+        "stopwatch with laps",
+        "lap timer",
+        "timer stopwatch"
+      ],
+      "howTo": [
+        "Press Start.",
+        "Press Lap to record split times while it runs.",
+        "Stop, then copy or download the laps."
+      ],
+      "faq": [
+        {
+          "q": "How accurate is it?",
+          "a": "It uses the browser's high-resolution monotonic clock, which does not jump when the system time changes. The display updates about 25 times a second and shows hundredths."
+        },
+        {
+          "q": "Which laps are marked?",
+          "a": "With two or more laps, the fastest is marked best and the slowest worst."
+        },
+        {
+          "q": "What is in the CSV file?",
+          "a": "One row per lap: its number, the lap time and the total time, as h:mm:ss.cc."
+        },
+        {
+          "q": "Is anything sent or stored?",
+          "a": "No. Everything runs in your browser, using its built-in clock and time zone data; nothing is sent, and nothing is kept after you close the page."
+        }
+      ],
+      "ui": {
+        "start": "Start",
+        "stop": "Stop",
+        "resume": "Resume",
+        "lap": "Lap",
+        "reset": "Reset",
+        "laps": "Laps",
+        "columns": {
+          "lap": "Lap",
+          "lapTime": "Lap time",
+          "total": "Total"
+        },
+        "best": "best",
+        "worst": "worst",
+        "copyCsv": "Copy laps as CSV",
+        "downloadCsv": "Download CSV",
+        "note": "The time is kept only on this page; it is lost if you reload or close it."
       }
     }
   }

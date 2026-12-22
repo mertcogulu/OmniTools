@@ -503,3 +503,14 @@ so the original layout stays. The calling code is found with the E.164 prefix-fr
 were masked and tell the user to review the result. The tracking inspector reuses the remover's
 conservative list (D-035) and adds a kind (campaign tag, ad click ID, recipient ID, analytics
 ID) and the defining service; unknown parameters are never flagged as tracking.
+
+## D-040 — Time tools use the browser's clock and IANA data (2026-12-22)
+The time zone converter relies on `Intl` and the IANA database built into the browser; no time
+zone library or data file is added. A wall-clock time is resolved by testing the offsets a day
+before and after: two valid instants mean the time happens twice (the first is used and both
+offsets are shown), none means it is skipped (it is read with the offset before the jump, the
+usual behaviour, and the user is told). Results were checked against Python's `zoneinfo`,
+including half-hour DST (Lord Howe). The countdown fixes its end time when started, so it stays
+exact when background tabs are throttled; the beep is generated with Web Audio (no sound file).
+The stopwatch uses `performance.now()`, which does not jump when the system clock changes.
+Nothing is stored between visits.

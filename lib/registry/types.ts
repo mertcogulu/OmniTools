@@ -62,9 +62,10 @@ export interface ValuesInputSpec {
   type: "values";
   /**
    * "double": ordinary numbers (about 15 significant digits); "exact": whole-number arithmetic
-   * without rounding; "calendar": dates from year 1 to 9999.
+   * without rounding; "calendar": dates from year 1 to 9999; "clock": times from the device's
+   * clock and the browser's time zone data.
    */
-  precision: "double" | "exact" | "calendar";
+  precision: "double" | "exact" | "calendar" | "clock";
 }
 
 export type InputSpec = FileInputSpec | TextInputSpec | NoInputSpec | ValuesInputSpec;
