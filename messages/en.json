@@ -766,6 +766,9 @@
         "jti": "Token ID"
       },
       "noRegistered": "The payload has none of the registered claims."
+    },
+    "mask": {
+      "maskChar": "Mask character"
     }
   },
   "home": {
@@ -6371,6 +6374,183 @@
           "no_matching_jwk": "No key in the JWK Set has the token's kid.",
           "unsupported_in_browser": "This browser does not support Ed25519 yet."
         }
+      }
+    },
+    "mask-email-addresses": {
+      "name": "Mask email addresses",
+      "short": "Hide the email addresses in a text, keeping as much as you choose.",
+      "metaTitle": "Mask email addresses — redact emails in text",
+      "metaDescription": "Find every email address in a text and mask it: keep the first letters and the domain, only the TLD, or nothing, and optionally hide the length. Private, in your browser.",
+      "keywords": [
+        "mask email addresses",
+        "redact email",
+        "hide email in text",
+        "anonymize emails",
+        "email masking"
+      ],
+      "howTo": [
+        "Paste the text.",
+        "Choose how much of each address to keep.",
+        "Copy the masked text."
+      ],
+      "faq": [
+        {
+          "q": "Which addresses are found?",
+          "a": "Addresses of the form name@domain.tld, including international letters such as ayşe@örnek.com.tr. Something like name@localhost has no top-level domain and is left alone."
+        },
+        {
+          "q": "Why hide the length?",
+          "a": "The number of mask characters can hint at the original name. With “same length for all” every hidden part becomes three characters."
+        },
+        {
+          "q": "Is the result fully anonymous?",
+          "a": "It hides the addresses only. Names, signatures or other details in the text stay; review the result before sharing."
+        },
+        {
+          "q": "Is my text sent anywhere?",
+          "a": "No. Everything runs in your browser; the text and links are never sent, stored or logged."
+        }
+      ],
+      "ui": {
+        "input": "Text",
+        "placeholder": "Paste text that contains email addresses…",
+        "result": "Masked text",
+        "found": {
+          "one": "{count} email address masked.",
+          "other": "{count} email addresses masked."
+        },
+        "none": "No email addresses found.",
+        "note": "Detection follows the usual name@domain.tld form. Review the result before you share it.",
+        "keepStart": "Letters to keep",
+        "domain": "Domain",
+        "domains": {
+          "full": "Keep the domain",
+          "tld": "Keep only the ending (.com)",
+          "none": "Hide the domain"
+        },
+        "fixedLength": "Same length for all (hides the length)"
+      }
+    },
+    "mask-phone-numbers": {
+      "name": "Mask phone numbers",
+      "short": "Hide the phone numbers in a text, keeping the country code and last digits if you like.",
+      "metaTitle": "Mask phone numbers — redact phone numbers in text",
+      "metaDescription": "Find phone numbers in a text and mask their digits while keeping the original spacing. Optionally keep the country code and the last digits. Dates, IP addresses and decimals are skipped. Private, in your browser.",
+      "keywords": [
+        "mask phone numbers",
+        "redact phone numbers",
+        "hide phone number",
+        "anonymize phone numbers",
+        "phone number masking"
+      ],
+      "howTo": [
+        "Paste the text.",
+        "Choose how many last digits to keep and whether to keep the country code.",
+        "Copy the masked text."
+      ],
+      "faq": [
+        {
+          "q": "How are phone numbers recognized?",
+          "a": "A run of 7 to 15 digits, optionally starting with + or 00, with single spaces, dots, hyphens or brackets between groups. A bare run of digits counts only from 10 digits, so short IDs are left alone."
+        },
+        {
+          "q": "What is skipped?",
+          "a": "Dates such as 2024-01-15 or 15.01.2024, IPv4 addresses, decimals such as 3.14159 and ISBN-13 numbers."
+        },
+        {
+          "q": "How is the country code found?",
+          "a": "After + or 00, using the E.164 rule that calling codes are 1 digit (1 and 7), 2 digits for a fixed list, or 3 digits otherwise."
+        },
+        {
+          "q": "Is my text sent anywhere?",
+          "a": "No. Everything runs in your browser; the text and links are never sent, stored or logged."
+        }
+      ],
+      "ui": {
+        "input": "Text",
+        "placeholder": "Paste text that contains phone numbers…",
+        "result": "Masked text",
+        "found": {
+          "one": "{count} phone number masked.",
+          "other": "{count} phone numbers masked."
+        },
+        "none": "No phone numbers found.",
+        "note": "Phone numbers are recognized by their shape, which is a heuristic: check the result before you share it.",
+        "keepLast": "Last digits to keep",
+        "keepCountryCode": "Keep the country code (after + or 00)"
+      }
+    },
+    "inspect-url-tracking-parameters": {
+      "name": "Inspect URL tracking parameters",
+      "short": "See which parameters in a link track you, who sets them and what the link looks like without them.",
+      "metaTitle": "Inspect URL tracking parameters — utm, fbclid, gclid explained",
+      "metaDescription": "Paste links to see every query parameter explained: UTM campaign tags, ad click IDs such as fbclid and gclid, email recipient IDs and analytics IDs, with the service that sets them and a clean link. Private, in your browser.",
+      "keywords": [
+        "url tracking parameters",
+        "what is fbclid",
+        "what is gclid",
+        "utm parameters explained",
+        "link tracking checker"
+      ],
+      "howTo": [
+        "Paste one or more links, one per line.",
+        "Read what each parameter is and who sets it.",
+        "Copy the clean link without the trackers."
+      ],
+      "faq": [
+        {
+          "q": "Which parameters identify me?",
+          "a": "Email recipient IDs such as mc_eid or mkt_tok tell the sender who clicked. Ad click IDs such as fbclid or gclid tie your visit to a click recorded by the ad platform. UTM tags only name the campaign."
+        },
+        {
+          "q": "Is every unknown parameter safe?",
+          "a": "Not necessarily: some sites use their own names for tracking. Only well-known trackers are flagged, so other parameters are never removed by mistake."
+        },
+        {
+          "q": "Does the clean link still work?",
+          "a": "Usually yes: tracking parameters are not needed to show the page. The other parameters are kept exactly as they were."
+        },
+        {
+          "q": "Is my text sent anywhere?",
+          "a": "No. Everything runs in your browser; the text and links are never sent, stored or logged."
+        }
+      ],
+      "ui": {
+        "urls": "Links",
+        "hint": "One link per line. Lines that are not links are skipped.",
+        "noUrls": "No links found.",
+        "skipped": {
+          "one": "{count} line that is not a link was skipped.",
+          "other": "{count} lines that are not links were skipped."
+        },
+        "truncated": "Only the first {n} links are shown.",
+        "linkTitle": "Link {n}: {host}",
+        "found": {
+          "one": "{count} tracking parameter.",
+          "other": "{count} tracking parameters."
+        },
+        "clean": "No known tracking parameters.",
+        "columns": {
+          "parameter": "Parameter",
+          "value": "Value",
+          "what": "What it is"
+        },
+        "kinds": {
+          "campaign": "Campaign tag",
+          "click": "Ad click ID",
+          "recipient": "Recipient ID",
+          "analytics": "Analytics ID"
+        },
+        "explain": {
+          "campaign": "Names the campaign or source of the link, not you.",
+          "click": "Links this visit to the click recorded by the ad platform.",
+          "recipient": "Identifies the email recipient to the sender.",
+          "analytics": "Carries an analytics visitor ID from another site."
+        },
+        "unknownSource": "Various services",
+        "notTracking": "Not a known tracker",
+        "cleaned": "Link without trackers",
+        "note": "Only well-known tracking parameters are flagged. Nothing is opened or looked up."
       }
     }
   }

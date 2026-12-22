@@ -10,7 +10,7 @@ import {
   Percent, TrendingUp, Divide, Asterisk, SquareFunction, Atom,
   Tag, Receipt, HandCoins, Split, Landmark, PiggyBank,
   Cake, CalendarRange, CalendarPlus, CalendarCheck,
-  Regex, Diff, FileDiff, Coins, Dice5, Pipette, SwatchBook, Contrast, Goal, BriefcaseBusiness, Fuel, CloudDownload, ChartColumn, Sigma, Scale, Radical, SearchCode, ListPlus, Megaphone, Unlink, Network, Router, Waypoints, ListChecks, ScanEye, BadgeCheck, type LucideIcon,
+  Regex, Diff, FileDiff, Coins, Dice5, Pipette, SwatchBook, Contrast, Goal, BriefcaseBusiness, Fuel, CloudDownload, ChartColumn, Sigma, Scale, Radical, SearchCode, ListPlus, Megaphone, Unlink, Network, Router, Waypoints, ListChecks, ScanEye, BadgeCheck, MailX, PhoneOff, Radar, type LucideIcon,
 } from "lucide-react";
 import type { IconName } from "./icon-names";
 
@@ -26,7 +26,7 @@ const ICONS: Record<IconName, LucideIcon> = {
   Percent, TrendingUp, Divide, Asterisk, SquareFunction, Atom,
   Tag, Receipt, HandCoins, Split, Landmark, PiggyBank,
   Cake, CalendarRange, CalendarPlus, CalendarCheck,
-  Regex, Diff, FileDiff, Coins, Dice5, Pipette, SwatchBook, Contrast, Goal, BriefcaseBusiness, Fuel, CloudDownload, ChartColumn, Sigma, Scale, Radical, SearchCode, ListPlus, Megaphone, Unlink, Network, Router, Waypoints, ListChecks, ScanEye, BadgeCheck,
+  Regex, Diff, FileDiff, Coins, Dice5, Pipette, SwatchBook, Contrast, Goal, BriefcaseBusiness, Fuel, CloudDownload, ChartColumn, Sigma, Scale, Radical, SearchCode, ListPlus, Megaphone, Unlink, Network, Router, Waypoints, ListChecks, ScanEye, BadgeCheck, MailX, PhoneOff, Radar,
 };
 
 export function Icon({ name, className, size = 20 }: { name: IconName; className?: string; size?: number }) {

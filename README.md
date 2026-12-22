@@ -41,10 +41,11 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **URL parser, query string builder, UTM link builder, remove UTM parameters** | ✅ released |
 | **IPv4 and IPv6 subnet calculators, CIDR range calculator, IP address validator** | ✅ released |
 | **HMAC generator and verifier, JWT inspector, JWT signature verifier** | ✅ released |
+| **Mask email addresses, mask phone numbers, inspect URL tracking parameters** | ✅ released |
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **112** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance). Planned (backlog, not available): **388**.
+Released tools: **115** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance). Planned (backlog, not available): **385**.
 
 | Tool | What it does |
 |---|---|
@@ -80,6 +81,9 @@ Released tools: **112** (PDF, PDF conversion, images, archives, text, developer,
 | HMAC generator and verifier | HMAC-SHA-256/384/512 and SHA-1 with a text, hex or Base64 key; hex, Base64 and Base64url output; constant-time check of an expected HMAC |
 | JWT inspector | Header and payload as JSON, exp/iat/nbf as dates with expiry status, warnings such as alg none or key URLs |
 | JWT signature verifier | HS256/384/512 with a secret; RS, PS, ES and EdDSA with a PEM or JWK public key (JWK Sets by kid); refuses alg none and private keys |
+| Mask email addresses | Masks every address in a text: keep the first letters and the domain, only the TLD or nothing; optional fixed length |
+| Mask phone numbers | Masks digits but keeps the spacing; optional country code (E.164) and last digits; skips dates, IPs, decimals and ISBNs |
+| Inspect URL tracking parameters | Explains each parameter (campaign tag, ad click ID, recipient ID, analytics ID) with the service that sets it, and gives the clean link |
 | Password generator | 4–128 characters, chosen sets (one of each guaranteed), look-alike filter, up to 100 at once, entropy meter |
 | Random number generator | Any safe-integer range, up to 10,000, no repeats, sorted, choice of separator |
 | Random name picker, random team generator | Names by line or comma; fair picks; teams by count or size, balanced |
