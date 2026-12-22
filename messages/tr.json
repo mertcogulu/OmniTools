@@ -43,7 +43,8 @@
       "local": "Cihazınızda işlenir",
       "localDescription": "Dosyalarınız tarayıcınız tarafından işlenir ve hiçbir sunucuya yüklenmez.",
       "free": "Ücretsiz, kayıt gerekmez",
-      "noWatermark": "Filigran yok"
+      "noWatermark": "Filigran yok",
+      "localDescriptionText": "Metniniz tarayıcınız tarafından işlenir ve hiçbir sunucuya gönderilmez."
     },
     "status": {
       "released": "Kullanılabilir",
@@ -97,7 +98,8 @@
       "oneFile": "Her işlemde bir dosya, en fazla {size}",
       "fileSize": "Dosya başına en fazla {size}",
       "totalSize": "Toplamda en fazla {size}",
-      "why": "Bunlar, tarayıcınızın belleğinin tükenmemesi için konulmuş teknik güvenlik sınırlarıdır. Kota değildir — aracı istediğiniz kadar kullanabilirsiniz."
+      "why": "Bunlar, tarayıcınızın belleğinin tükenmemesi için konulmuş teknik güvenlik sınırlarıdır. Kota değildir — aracı istediğiniz kadar kullanabilirsiniz.",
+      "text": "En fazla {chars} karakter"
     },
     "errors": {
       "not_pdf": "Bu dosya bir PDF değil. Dosya adı ne derse desin, içeriği bir PDF başlığıyla başlamıyor.",
@@ -122,7 +124,8 @@
       "corrupt_archive": "Bu ZIP arşivi hasarlı görünüyor ve okunamadı.",
       "too_many_entries": "Bu arşivde {max} öğeden fazlası var; tarayıcınızda güvenle listelenemeyecek kadar çok.",
       "encrypted_entry": "Bu dosya arşivin içinde parolayla korunuyor. Parolalı ZIP dosyaları henüz desteklenmiyor.",
-      "unsupported_method": "Bu dosya desteklenmeyen bir sıkıştırma yöntemi kullanıyor (yalnızca standart ZIP yöntemi destekleniyor)."
+      "unsupported_method": "Bu dosya desteklenmeyen bir sıkıştırma yöntemi kullanıyor (yalnızca standart ZIP yöntemi destekleniyor).",
+      "qr_too_long": "Bu içerik tek bir QR kod için fazla uzun. Kısaltın veya daha düşük bir hata düzeltme seviyesi seçin."
     },
     "favorites": {
       "add": "Favorilere ekle",
@@ -142,7 +145,10 @@
       "output": "Çıktı",
       "noscript": "Tüm işlemler tarayıcınızda yapıldığı için bu araç JavaScript gerektirir.",
       "anyFile": "Her türlü dosya",
-      "archiveContents": "Arşivdeki dosyalar"
+      "archiveContents": "Arşivdeki dosyalar",
+      "privacyBodyText": "Bu araç {engine} kullanarak tamamen tarayıcınızda çalışır. Metniniz gönderilmez, saklanmaz ve kimse tarafından görülmez. Sayfa yüklendikten sonra internet bağlantınızı kesseniz bile çalışmaya devam eder.",
+      "textInput": "Yazdığınız veya yapıştırdığınız metin",
+      "reportOutput": "Sayfada sayımlar"
     },
     "footer": {
       "tagline": "Tarayıcınızda çalışan ücretsiz, açık ve gizlilik odaklı araçlar.",
@@ -333,6 +339,15 @@
       "entryTooBig": "Tarayıcınızda açma sınırı olan {size} boyutundan büyük.",
       "downloadEntry": "{name} dosyasını indir",
       "moreEntries": "…ve {count} öğe daha. Tüm dosyalar için “Tümünü bir klasöre kaydet”i kullanın."
+    },
+    "textTool": {
+      "openFile": "Dosya aç",
+      "clear": "Temizle",
+      "truncated": "Yalnızca ilk {chars} karakter kullanılır.",
+      "fileTooLarge": "Bu dosya, metin için {size} sınırından büyük.",
+      "notText": "Bu dosya düz metin gibi görünmüyor.",
+      "minutes": "{n} dk",
+      "underMinute": "1 dk'dan az"
     }
   },
   "home": {
@@ -1257,6 +1272,193 @@
       "ui": {
         "addFiles": "ZIP arşivi ekle",
         "dropTitle": "ZIP arşivini buraya bırakın"
+      }
+    },
+    "word-counter": {
+      "name": "Kelime sayacı",
+      "short": "Yazarken kelimeleri, karakterleri, cümleleri ve paragrafları sayın.",
+      "metaTitle": "Kelime sayacı — kelime ve karakter sayın, ücretsiz ve gizli",
+      "metaDescription": "Yazarken kelime, karakter (boşluklu ve boşluksuz), cümle, paragraf ve okuma süresini sayın. Her dilde çalışır. Metniniz cihazınızdan çıkmaz.",
+      "keywords": [
+        "kelime sayacı",
+        "karakter sayacı",
+        "kelime sayma",
+        "harf sayma",
+        "karakter sayısı"
+      ],
+      "howTo": [
+        "Metninizi yazın veya yapıştırın ya da bir metin dosyası açın.",
+        "Sayımlar siz yazdıkça güncellenir.",
+        "Uzunluk sınırı olan ödevler, gönderiler ve formlar için kullanın."
+      ],
+      "faq": [
+        {
+          "q": "Metnim bir yere gönderiliyor mu?",
+          "a": "Hayır. Sayım tarayıcınızda yapılır; hiçbir şey gönderilmez veya kaydedilmez."
+        },
+        {
+          "q": "Kelimeler nasıl sayılıyor?",
+          "a": "Tarayıcınızın dile duyarlı kelime kurallarıyla; böylece kesme işaretli ekler, tireler ve boşluksuz diller (Çince veya Japonca gibi) doğru işlenir."
+        },
+        {
+          "q": "Karakter sayısı neden başka araçlardan farklı olabilir?",
+          "a": "Karakterleri insanların gördüğü gibi sayıyoruz: aksanlı bir harf veya ten rengi seçilmiş bir emoji, birden çok kod birimiyle saklansa bile tek karakterdir."
+        },
+        {
+          "q": "Okuma süresi nasıl hesaplanıyor?",
+          "a": "Sessiz okuma için dakikada 230, sesli okuma için 140 kelime; yetişkinler için tipik ortalamalar."
+        }
+      ],
+      "ui": {
+        "inputLabel": "Metniniz",
+        "placeholder": "Metni buraya yazın veya yapıştırın…",
+        "statsLabel": "Sayımlar",
+        "words": "Kelime",
+        "characters": "Karakter",
+        "charactersNoSpaces": "Boşluksuz karakter",
+        "sentences": "Cümle",
+        "paragraphs": "Paragraf",
+        "lines": "Satır",
+        "readingTime": "Okuma süresi",
+        "speakingTime": "Konuşma süresi"
+      }
+    },
+    "json-formatter": {
+      "name": "JSON biçimlendirici",
+      "short": "JSON'u biçimlendirin, küçültün ve doğrulayın; hataların tam yerini görün.",
+      "metaTitle": "JSON biçimlendirici ve doğrulayıcı — ücretsiz ve gizli",
+      "metaDescription": "JSON'u tarayıcınızda biçimlendirin, küçültün, sıralayın ve doğrulayın. Hatalar için tam satır ve sütun, büyük sayılar olduğu gibi korunur. Verileriniz cihazınızdan çıkmaz.",
+      "keywords": [
+        "json biçimlendirici",
+        "json doğrulayıcı",
+        "json formatlama",
+        "json düzenleme",
+        "json küçültme"
+      ],
+      "howTo": [
+        "JSON yapıştırın veya bir .json dosyası açın.",
+        "Girintiyi veya küçültmeyi ve anahtarların sıralanıp sıralanmayacağını seçin.",
+        "“Biçimlendir”i seçin, sonra sonucu kopyalayın veya indirin."
+      ],
+      "faq": [
+        {
+          "q": "JSON'um bir yere gönderiliyor mu?",
+          "a": "Hayır. Tarayıcınızda kontrol edilip biçimlendirilir; API anahtarları ve kişisel veriler cihazınızda kalır."
+        },
+        {
+          "q": "Biçimlendirme verilerimi değiştirir mi?",
+          "a": "Hayır. Sayılar, metinler ve kaçış dizileri yazıldığı gibi korunur; birçok biçimlendiricinin sessizce yuvarladığı, JavaScript için fazla büyük sayılar da."
+        },
+        {
+          "q": "Yorumları veya sondaki virgülleri kabul ediyor mu?",
+          "a": "Hayır. JSON standardına sıkı sıkıya uyar ve geçerli olmayan her şeyin tam satırını ve sütununu gösterir."
+        },
+        {
+          "q": "Yinelenen anahtarlar ne olur?",
+          "a": "Yazıldığı gibi korunur ve listelenir; çünkü farklı programlar bunları farklı işler."
+        }
+      ],
+      "ui": {
+        "inputLabel": "JSON",
+        "outputLabel": "Biçimlendirilmiş JSON",
+        "style": "Biçim",
+        "indent2": "2 boşluk",
+        "indent4": "4 boşluk",
+        "indentTab": "Sekme",
+        "minify": "Küçült",
+        "sortKeys": "Anahtarları A–Z sırala",
+        "action": "Biçimlendir",
+        "errorAt": "Satır {line}, sütun {column}:",
+        "reasons": {
+          "unexpected_end": "JSON erken bitiyor; kapanış parantezi veya tırnak gibi bir şey eksik.",
+          "unexpected_character": "“{found}” burada kullanılamaz. Eksik veya fazla virgül, iki nokta ya da tırnak olup olmadığına bakın.",
+          "bad_string": "Bu metin değeri geçersiz: sekme ve satır sonu gibi kontrol karakterleri kaçışla yazılmalıdır (\\t, \\n) ve yalnızca geçerli kaçışlar kullanılabilir.",
+          "bad_number": "Bu sayı geçerli JSON değil (örneğin baştaki sıfırlar veya sondaki nokta kullanılamaz).",
+          "trailing_content": "JSON değerinin bitiminden sonra başka içerik var.",
+          "too_deep": "JSON 1.000 seviyeden daha derin iç içe geçmiş."
+        },
+        "showError": "Metinde göster",
+        "valid": "Geçerli JSON",
+        "copy": "Kopyala",
+        "copied": "Kopyalandı",
+        "fileName": "bicimlendirilmis",
+        "duplicates": "Yazıldığı gibi korunan yinelenen anahtarlar: {keys}."
+      }
+    },
+    "qr-code-generator": {
+      "name": "QR kod oluşturucu",
+      "short": "Bağlantılar, metin, Wi-Fi, e-posta ve telefon numaraları için QR kod oluşturun.",
+      "metaTitle": "QR kod oluşturucu — ücretsiz, kayıt yok, takip yok",
+      "metaDescription": "Bağlantılar, metin, Wi-Fi ağları, e-posta ve telefon numaraları için QR kod oluşturun. PNG veya SVG indirin. Kodlar statiktir, süresi dolmaz. Tarayıcınızda oluşturulur.",
+      "keywords": [
+        "qr kod oluşturucu",
+        "qr kod oluşturma",
+        "qr kod yapma",
+        "wifi qr kod",
+        "ücretsiz qr kod"
+      ],
+      "howTo": [
+        "Kodun ne içereceğini seçip alanları doldurun.",
+        "İsterseniz hata düzeltmeyi, boyutu ve renkleri ayarlayın.",
+        "Kodu PNG veya SVG olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Kodların süresi doluyor mu, taramalar takip ediliyor mu?",
+          "a": "Hayır. İçerik kodun kendisinde saklanır; yönlendirme bağlantısı, takip veya sonradan kapatılabilecek bir şey yoktur."
+        },
+        {
+          "q": "Wi-Fi şifrem bir yere gönderiliyor mu?",
+          "a": "Hayır. Kod tarayıcınızda oluşturulur. Kodu tarayan herkes şifreyi okuyabilir; bu yüzden yalnızca güvendiğiniz misafirlerle paylaşın."
+        },
+        {
+          "q": "Hangi hata düzeltmeyi seçmeliyim?",
+          "a": "Çoğu kullanım için Orta uygundur. Daha yüksek seviyeler küçük basılan, kirlenen veya kısmen örtülen kodları okunur tutar ama kodu daha yoğun yapar."
+        },
+        {
+          "q": "PNG mi SVG mi?",
+          "a": "PNG her yerde çalışır. SVG her boyutta kusursuz keskin kalır; baskı için en iyisidir."
+        }
+      ],
+      "ui": {
+        "contentType": "İçerik",
+        "contentTypes": {
+          "text": "Metin veya bağlantı",
+          "wifi": "Wi-Fi",
+          "email": "E-posta",
+          "phone": "Telefon"
+        },
+        "textLabel": "Metin veya bağlantı",
+        "ssid": "Ağ adı (SSID)",
+        "password": "Şifre",
+        "security": "Güvenlik",
+        "noPassword": "Şifresiz",
+        "hidden": "Gizli ağ",
+        "wifiNote": "Bu kodu tarayan telefonlar şifre yazmadan ağa katılabilir.",
+        "emailTo": "Alıcı",
+        "emailSubject": "Konu (isteğe bağlı)",
+        "emailBody": "Mesaj (isteğe bağlı)",
+        "phone": "Telefon numarası",
+        "errorCorrection": "Hata düzeltme",
+        "ecc": {
+          "L": "Düşük",
+          "M": "Orta",
+          "Q": "Yüksek",
+          "H": "En yüksek"
+        },
+        "eccHint": "Yüksek seviyeler hasara daha dayanıklıdır ama kodu daha yoğun yapar.",
+        "pngSize": "PNG boyutu",
+        "foreground": "Kod rengi",
+        "background": "Arka plan",
+        "colourWarnings": {
+          "inverted": "Birçok tarayıcı koyu arka plandaki açık renkli kodları okuyamaz. Açık arka plan üzerinde koyu bir kod kullanın.",
+          "low_contrast": "Renkler birbirine çok yakın; bazı tarayıcılar okuyamayabilir. Kontrastı artırın."
+        },
+        "preview": "Önizleme",
+        "previewAlt": "QR kod önizlemesi",
+        "empty": "QR kodunuzu görmek için alanları doldurun.",
+        "info": "{modules} × {modules} modül · {chars} karakter",
+        "fileName": "qr-kod"
       }
     }
   }

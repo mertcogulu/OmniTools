@@ -311,4 +311,47 @@ export const TOOLS: readonly ToolDefinition[] = [
     related: ["create-zip", "jpg-to-png", "merge-pdf", "pdf-to-png"],
     tests: ["tests/unit/zip.test.ts", "tests/e2e/extract-zip.spec.ts"],
   },
+  {
+    id: "T201",
+    slug: "word-counter",
+    category: "text",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/word-counter.spec.ts
+    icon: "Type",
+    input: { type: "text", maxChars: 1_000_000 },
+    output: { type: "report" },
+    engine: { library: "Intl.Segmenter", license: "Web standard", worker: false },
+    related: ["json-formatter", "pdf-to-text", "qr-code-generator"],
+    tests: ["tests/unit/text-tools.test.ts", "tests/e2e/word-counter.spec.ts"],
+  },
+  {
+    id: "T226",
+    slug: "json-formatter",
+    category: "developer",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/json-formatter.spec.ts
+    icon: "Braces",
+    input: { type: "text", maxChars: 5_000_000 },
+    output: { type: "file", mimeType: "application/json", extension: ".json" },
+    engine: { library: "Tulyra JSON parser", license: "Own code (project license)", worker: false },
+    related: ["word-counter", "qr-code-generator", "create-zip"],
+    tests: ["tests/unit/text-tools.test.ts", "tests/e2e/json-formatter.spec.ts"],
+  },
+  {
+    id: "T326",
+    slug: "qr-code-generator",
+    category: "qr-generators",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/qr-code-generator.spec.ts
+    icon: "QrCode",
+    // The largest QR code (version 40, level L) holds 2 953 bytes.
+    input: { type: "text", maxChars: 2953 },
+    output: { type: "file", mimeType: "image/png", extension: ".png/.svg" },
+    engine: { library: "qrcode-generator 2.0.4", license: "MIT", worker: false },
+    related: ["word-counter", "json-formatter", "png-to-jpg"],
+    tests: ["tests/unit/text-tools.test.ts", "tests/e2e/qr-code-generator.spec.ts"],
+  },
 ];

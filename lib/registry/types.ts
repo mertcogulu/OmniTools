@@ -43,6 +43,20 @@ export interface FileInputSpec {
   maxTotalBytes: number;
 }
 
+/** Tools that work on typed or pasted text (no file input). */
+export interface TextInputSpec {
+  type: "text";
+  /** Largest input, in characters (a safety limit disclosed in the UI). */
+  maxChars: number;
+}
+
+export type InputSpec = FileInputSpec | TextInputSpec;
+
+/** Results shown on the page (e.g. counts) rather than a file to download. */
+export interface ReportOutputSpec {
+  type: "report";
+}
+
 export interface FileOutputSpec {
   type: "file";
   mimeType: string;
@@ -70,8 +84,8 @@ export interface ToolDefinition {
    */
   privacyVerified: boolean;
   icon: IconName;
-  input: FileInputSpec;
-  output: FileOutputSpec;
+  input: InputSpec;
+  output: FileOutputSpec | ReportOutputSpec;
   engine: EngineInfo;
   /** Slugs of related tools. Only released ones are ever rendered. */
   related: string[];

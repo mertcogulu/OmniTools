@@ -7,9 +7,12 @@
 import dynamic from "next/dynamic";
 import type { ComponentType } from "react";
 import { ToolLoading } from "@/components/tool-ui/ToolLoading";
+import type { InputSpec } from "@/lib/registry/types";
 import type { ToolUiProps } from "./types";
 
-const loaders: Record<string, ComponentType<ToolUiProps>> = {
+// Each tool declares the input spec it expects (file or text); the registry
+// guarantees the slug's spec matches, hence the single cast below.
+const loaders = {
   "merge-pdf": dynamic(() => import("./pdf/merge-pdf/MergePdfTool"), { ssr: false, loading: () => <ToolLoading /> }),
   "split-pdf": dynamic(() => import("./pdf/page-ops/tools").then((m) => m.SplitPdfTool), { ssr: false, loading: () => <ToolLoading /> }),
   "extract-pdf-pages": dynamic(() => import("./pdf/page-ops/tools").then((m) => m.ExtractPdfPagesTool), { ssr: false, loading: () => <ToolLoading /> }),
@@ -27,9 +30,12 @@ const loaders: Record<string, ComponentType<ToolUiProps>> = {
   "compress-jpg": dynamic(() => import("./image/tools").then((m) => m.CompressJpgTool), { ssr: false, loading: () => <ToolLoading /> }),
   "create-zip": dynamic(() => import("./archive/CreateZipTool").then((m) => m.CreateZipTool), { ssr: false, loading: () => <ToolLoading /> }),
   "extract-zip": dynamic(() => import("./archive/ExtractZipTool").then((m) => m.ExtractZipTool), { ssr: false, loading: () => <ToolLoading /> }),
-};
+  "word-counter": dynamic(() => import("./text/WordCounterTool").then((m) => m.WordCounterTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "json-formatter": dynamic(() => import("./dev/JsonFormatterTool").then((m) => m.JsonFormatterTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "qr-code-generator": dynamic(() => import("./qr/QrTool").then((m) => m.QrTool), { ssr: false, loading: () => <ToolLoading /> }),
+} as unknown as Record<string, ComponentType<ToolUiProps<InputSpec>>>;
 
-export function ToolRenderer(props: ToolUiProps) {
+export function ToolRenderer(props: ToolUiProps<InputSpec>) {
   const Cmp = loaders[props.slug];
   if (!Cmp) return null;
   return <Cmp {...props} />;

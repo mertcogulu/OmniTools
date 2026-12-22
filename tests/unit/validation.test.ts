@@ -2,9 +2,10 @@ import { describe, expect, it } from "vitest";
 import { TOOLS } from "@/lib/registry/tools";
 import { ToolError } from "@/lib/validation/errors";
 import { sanitizeFileName, validateFileSet } from "@/lib/validation/files";
+import type { FileInputSpec } from "@/lib/registry/types";
 import { detectFileKind, findPdfHeaderOffset } from "@/lib/validation/signatures";
 
-const spec = TOOLS.find((t) => t.slug === "merge-pdf")!.input;
+const spec = TOOLS.find((t) => t.slug === "merge-pdf")!.input as FileInputSpec;
 const MB = 1024 * 1024;
 
 function codeOf(fn: () => void): string | undefined {

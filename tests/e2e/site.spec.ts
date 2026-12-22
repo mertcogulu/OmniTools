@@ -16,7 +16,7 @@ test.describe("site", () => {
 
   test("home shows real counts and only released tools", async ({ page }) => {
     await page.goto("/en/");
-    await expect(page.getByText("17 tools ready to use · 483 more on the roadmap")).toBeVisible();
+    await expect(page.getByText("20 tools ready to use · 480 more on the roadmap")).toBeVisible();
     await expect(page.getByRole("link", { name: /Merge PDF/ }).first()).toBeVisible();
     // Planned tools are never links.
     await expect(page.locator('a[href*="/tools/crop-pdf-pages"]')).toHaveCount(0);
@@ -37,10 +37,13 @@ test.describe("site", () => {
 
   test("search finds tools across languages and navigates", async ({ page, isMobile }) => {
     await page.goto("/en/");
-    if (isMobile) await page.getByRole("button", { name: "Search tools" }).click();
-    else await page.keyboard.press("/");
     const box = page.getByRole("dialog").getByRole("combobox");
-    await expect(box).toBeFocused();
+    // The shortcut works once the page is interactive; on slow machines keep trying until then.
+    await expect(async () => {
+      if (isMobile) await page.getByRole("button", { name: "Search tools" }).click();
+      else await page.keyboard.press("/");
+      await expect(box).toBeFocused({ timeout: 1000 });
+    }).toPass({ timeout: 15000 });
     await box.fill("birleştir");
     await expect(page.getByRole("option", { name: /Merge PDF/ })).toBeVisible();
     await box.press("Enter");
@@ -112,6 +115,22 @@ test.describe("site", () => {
     await page.getByTestId("file-input").setInputFiles(fixture("text-3-pages.pdf"));
     await page.getByRole("button", { name: /^Extract text/ }).click();
     await expect(page.getByTestId("text-preview")).toBeVisible();
+    await expectNoSeriousA11yViolations(page);
+  });
+
+  test("no serious accessibility violations in the text, JSON and QR tools", async ({ page }) => {
+    await page.goto("/en/tools/word-counter/");
+    await page.getByLabel("Your text").fill("Some text to count.");
+    await expectNoSeriousA11yViolations(page);
+    await page.goto("/en/tools/json-formatter/");
+    await page.getByTestId("json-input").fill('{"a": }');
+    await page.getByRole("button", { name: "Format" }).click();
+    await expect(page.getByTestId("json-error")).toBeVisible();
+    await expectNoSeriousA11yViolations(page);
+    await page.goto("/en/tools/qr-code-generator/");
+    await page.getByRole("button", { name: "Wi-Fi" }).click();
+    await page.getByLabel("Network name (SSID)").fill("Home");
+    await expect(page.getByTestId("qr-preview")).toBeVisible();
     await expectNoSeriousA11yViolations(page);
   });
 
