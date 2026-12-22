@@ -2314,4 +2314,18 @@ export const TOOLS: readonly ToolDefinition[] = [
     related: ["css-formatter", "json-formatter", "xml-formatter"],
     tests: ["tests/unit/css.test.ts", "tests/e2e/css-tools.spec.ts"],
   },
+  {
+    id: "T413",
+    slug: "http-status-code-reference",
+    category: "internet-network",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/http-status.spec.ts
+    icon: "ServerCrash",
+    input: { type: "text", maxChars: 100 },
+    output: { type: "report" },
+    engine: { library: "IANA HTTP Status Code Registry (data)", license: "Facts from a public registry", worker: false },
+    related: ["http-header-formatter", "cookie-attribute-inspector", "url-parser"],
+    tests: ["tests/unit/http-status.test.ts", "tests/e2e/http-status.spec.ts"],
+  },
 ];

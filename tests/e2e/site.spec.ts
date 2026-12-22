@@ -16,7 +16,7 @@ test.describe("site", () => {
 
   test("home shows real counts and only released tools", async ({ page }) => {
     await page.goto("/en/");
-    await expect(page.getByText("160 tools ready to use · 340 more on the roadmap")).toBeVisible();
+    await expect(page.getByText("161 tools ready to use · 339 more on the roadmap")).toBeVisible();
     await expect(page.getByRole("link", { name: /Merge PDF/ }).first()).toBeVisible();
     // Planned tools are never links.
     await expect(page.locator('a[href*="/tools/crop-pdf-pages"]')).toHaveCount(0);
@@ -159,6 +159,14 @@ test.describe("site", () => {
     await page.getByTestId("time-input").fill("1700000000");
     await expect(page.getByTestId("time-iso")).toBeVisible();
     await expectNoSeriousA11yViolations(page);
+  });
+
+  test("no serious accessibility violations in the HTTP status code reference", async ({ page }) => {
+    for (const path of ["/en/tools/http-status-code-reference/", "/tr/tools/http-status-code-reference/"]) {
+      await page.goto(path);
+      await expect(page.getByTestId("hs-list")).toBeVisible();
+      await expectNoSeriousA11yViolations(page);
+    }
   });
 
   test("no serious accessibility violations in the CSS formatter and minifier", async ({ page }) => {
