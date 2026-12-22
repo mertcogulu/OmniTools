@@ -119,3 +119,32 @@ but that redirect is not permanent, so every clone should point at the new URL:
 default branch (`develop`) carried over unchanged. This supersedes the repository part of D-013's
 "not changed" list; the local folder name and the original zip name in `.gitignore` still keep the
 old name.
+
+## D-015 — PDF conversions and images to PDF; PDF.js data files served locally (2026-12-22)
+**PDF to PNG and PDF to text** reuse the single-file page tool (thumbnails, page selection) and
+run on PDF.js, which both draws and reads pages; pdf-lib still validates the file first, so
+password-protected and damaged PDFs get the same messages as the other PDF tools. Rendering
+happens on the main thread (PDF.js parses in its worker), one page at a time, with cancellation
+between pages. Pages are rendered at 72/150/300 DPI; a page whose canvas would exceed what every
+supported browser can allocate (16.7 MP, 16 384 px per side, the iOS Safari limits) is scaled
+down and the result says so. Several PNGs are zipped (fflate, stored). Text is joined in PDF.js
+content order with its end-of-line marks; there is no layout reconstruction and no OCR, and a
+PDF without text gets an explicit notice.
+**JPG to PDF and PNG to PDF** share one engine on pdf-lib: JPEGs are embedded byte-for-byte
+(DCTDecode, no recompression), PNGs losslessly with alpha as a soft mask. pdf-lib ignores EXIF
+orientation, so each image is drawn with its own matrix; an integration test renders the output
+with PDF.js to check a sideways phone photo comes out upright. Images are placed at 96 DPI
+natural size, scaled down (never up) to fit A4/Letter inside the margin. PNGs above 50 MP are
+refused because pdf-lib decodes them to RGBA in memory. Formats are checked by content: each
+page accepts only its own format, and new error codes say so (`wrong_format`, `corrupt_image`,
+`image_too_large`). JPEG/PNG fixtures come from tiny encoders in `scripts/lib/`, no new
+dependency.
+**PDF.js data files.** This partly supersedes D-012: PDF.js now gets URLs for its CMaps and
+standard fonts, pointing at this site's own copies in `public/vendor/pdfjs/` (copied from
+`pdfjs-dist` by `scripts/copy-pdfjs-assets.mjs` before `dev`/`build`, git-ignored). Without the
+CMaps, text in PDFs using predefined CJK encodings can't be read at all (a fixture proves it).
+They are fetched only when a document needs them and only from this origin (CSP `connect-src
+'self'` unchanged; tests assert no off-origin request). Licenses: CMaps (Adobe, BSD-3-Clause)
+and Foxit fonts (BSD-style) are listed in THIRD_PARTY_NOTICES.md. **Pending the owner's review:**
+the Liberation Sans fonts (GPL-2.0 with font exception) are *not* copied, so PDF.js uses system
+fonts for non-embedded Helvetica/Arial, as before.

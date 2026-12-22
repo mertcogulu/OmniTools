@@ -16,6 +16,10 @@ const loaders: Record<string, ComponentType<ToolUiProps>> = {
   "delete-pdf-pages": dynamic(() => import("./pdf/page-ops/tools").then((m) => m.DeletePdfPagesTool), { ssr: false, loading: () => <ToolLoading /> }),
   "reorder-pdf-pages": dynamic(() => import("./pdf/page-ops/tools").then((m) => m.ReorderPdfPagesTool), { ssr: false, loading: () => <ToolLoading /> }),
   "rotate-pdf-pages": dynamic(() => import("./pdf/page-ops/tools").then((m) => m.RotatePdfPagesTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "pdf-to-png": dynamic(() => import("./pdf/page-ops/tools").then((m) => m.PdfToPngTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "pdf-to-text": dynamic(() => import("./pdf/page-ops/tools").then((m) => m.PdfToTextTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "jpg-to-pdf": dynamic(() => import("./pdf/images-to-pdf/ImagesToPdfTool").then((m) => m.ImagesToPdfTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "png-to-pdf": dynamic(() => import("./pdf/images-to-pdf/ImagesToPdfTool").then((m) => m.ImagesToPdfTool), { ssr: false, loading: () => <ToolLoading /> }),
 };
 
 export function ToolRenderer(props: ToolUiProps) {

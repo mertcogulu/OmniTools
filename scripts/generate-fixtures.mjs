@@ -9,7 +9,8 @@
  */
 import { mkdir, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
-import { PDFDocument, StandardFonts } from "pdf-lib";
+import { beginText, endText, moveText, PDFDocument, PDFHexString, PDFName, PDFString, setFontAndSize, showText, StandardFonts } from "pdf-lib";
+import { encodeJpeg, encodePng } from "./lib/image-encoders.mjs";
 
 const OUT = fileURLToPath(new URL("../tests/fixtures/", import.meta.url));
 // Fixed dates keep fixture bytes reproducible.
@@ -47,6 +48,69 @@ const PNG_1x1 = Uint8Array.from(
   Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==", "base64"),
 );
 
+/** Quadrant colours: top-left red, top-right green, bottom-left blue, bottom-right yellow. */
+function quadrant(x, y, w, h) {
+  const right = x >= w / 2;
+  const bottom = y >= h / 2;
+  return bottom ? (right ? [250, 210, 20] : [20, 60, 220]) : right ? [20, 170, 60] : [220, 30, 30];
+}
+
+/** Text over three pages; the middle page is blank. */
+async function textPdf() {
+  const doc = await PDFDocument.create();
+  doc.setCreationDate(FIXED_DATE);
+  doc.setModificationDate(FIXED_DATE);
+  doc.setProducer("Tulyra fixture generator");
+  const font = await doc.embedFont(StandardFonts.Helvetica);
+  const p1 = doc.addPage([400, 300]);
+  p1.drawText("Hello from Tulyra\nSecond line of page one", { x: 20, y: 250, size: 16, lineHeight: 24, font });
+  doc.addPage([400, 300]);
+  doc.addPage([400, 300]).drawText("Last page", { x: 20, y: 250, size: 16, font });
+  return doc.save();
+}
+
+/**
+ * Chinese text set in a non-embedded font with the predefined CMap
+ * UniGB-UCS2-H. Reading it needs PDF.js's CMap files, so it proves that the
+ * site's own copies (public/vendor/pdfjs) are found and used.
+ */
+async function cjkPdf() {
+  const doc = await PDFDocument.create();
+  doc.setCreationDate(FIXED_DATE);
+  doc.setModificationDate(FIXED_DATE);
+  doc.setProducer("Tulyra fixture generator");
+  const ctx = doc.context;
+  const descriptor = ctx.obj({
+    Type: "FontDescriptor", FontName: "STSong-Light", Flags: 6, FontBBox: [-25, -254, 1000, 880],
+    ItalicAngle: 0, Ascent: 880, Descent: -120, CapHeight: 880, StemV: 93,
+  });
+  const cidFont = ctx.obj({
+    Type: "Font", Subtype: "CIDFontType0", BaseFont: "STSong-Light",
+    CIDSystemInfo: { Registry: PDFString.of("Adobe"), Ordering: PDFString.of("GB1"), Supplement: 2 },
+    FontDescriptor: ctx.register(descriptor), DW: 1000,
+  });
+  const font = ctx.register(ctx.obj({
+    Type: "Font", Subtype: "Type0", BaseFont: "STSong-Light-UniGB-UCS2-H", Encoding: "UniGB-UCS2-H",
+    DescendantFonts: [ctx.register(cidFont)],
+  }));
+  const page = doc.addPage([300, 200]);
+  page.node.setFontDictionary(PDFName.of("F1"), font);
+  // "你好世界" ("Hello, world") as UCS-2 codes.
+  page.pushOperators(beginText(), setFontAndSize("F1", 24), moveText(20, 100), showText(PDFHexString.of("4F60597D4E16754C")), endText());
+  return doc.save();
+}
+
+/** One page that contains only a picture, like a scan. */
+async function imageOnlyPdf(png) {
+  const doc = await PDFDocument.create();
+  doc.setCreationDate(FIXED_DATE);
+  doc.setModificationDate(FIXED_DATE);
+  doc.setProducer("Tulyra fixture generator");
+  const image = await doc.embedPng(png);
+  doc.addPage([200, 150]).drawImage(image, { x: 0, y: 0, width: 200, height: 150 });
+  return doc.save();
+}
+
 await mkdir(OUT, { recursive: true });
 const a = await labeled("A", 2, 300);
 const files = {
@@ -59,8 +123,20 @@ const files = {
   "truncated.pdf": a.slice(0, 80),
   "image-named-as.pdf": PNG_1x1,
   "empty.pdf": new Uint8Array(),
+  "text-3-pages.pdf": await textPdf(),
+  "chinese-cmap.pdf": await cjkPdf(),
+  "image-only.pdf": await imageOnlyPdf(encodePng(40, 30, (x, y) => quadrant(x, y, 40, 30))),
+  // Images: JPEG blocks are 8×8 px, so quadrants are drawn per block.
+  "photo-landscape.jpg": encodeJpeg(64, 48, (bx, by) => quadrant(bx, by, 8, 6)),
+  "photo-portrait.jpg": encodeJpeg(48, 64, (bx, by) => quadrant(bx, by, 6, 8)),
+  // Stored sideways (64×48) with EXIF orientation 6: upright it is 48×64.
+  "photo-exif-rotated.jpg": encodeJpeg(64, 48, (bx, by) => quadrant(bx, by, 8, 6), { orientation: 6 }),
+  "graphic.png": encodePng(50, 40, (x, y) => quadrant(x, y, 50, 40)),
+  "graphic-alpha.png": encodePng(40, 40, (x, y) => [...quadrant(x, y, 40, 40), x < 20 ? 255 : 0], { alpha: true }),
+  "corrupt.jpg": Uint8Array.from([0xff, 0xd8, 0xff, 0xe0, 0x00, 0x04, 0x00, 0x00, 0xff, 0xd9]),
+  "pdf-named-as.jpg": a,
 };
 for (const [name, bytes] of Object.entries(files)) {
   await writeFile(OUT + name, bytes);
-  console.log(`${name.padEnd(22)} ${bytes.length} bytes`);
+  console.log(`${name.padEnd(24)} ${bytes.length} bytes`);
 }
