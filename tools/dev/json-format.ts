@@ -217,3 +217,34 @@ export function formatJson(root: JsonNode, { indent, sortKeys }: FormatOptions):
   emit(root, "");
   return out.join("");
 }
+
+export interface JsonStats {
+  type: "object" | "array" | "string" | "number" | "boolean" | "null";
+  /** Every value in the document, the root included. */
+  values: number;
+  /** Deepest nesting: a scalar is 0, [1] is 1, [[1]] is 2. */
+  depth: number;
+}
+
+function scalarType(raw: string): JsonStats["type"] {
+  if (raw.startsWith('"')) return "string";
+  if (raw === "true" || raw === "false") return "boolean";
+  if (raw === "null") return "null";
+  return "number";
+}
+
+/** Counts without recursion, so the 1,000-level documents the parser accepts are safe. */
+export function jsonStats(root: JsonNode): JsonStats {
+  let values = 0;
+  let depth = 0;
+  const stack: [JsonNode, number][] = [[root, 0]];
+  while (stack.length) {
+    const [node, d] = stack.pop()!;
+    values++;
+    if (node.kind === "scalar") continue;
+    depth = Math.max(depth, d + 1);
+    const children = node.kind === "object" ? node.members.map((m) => m.value) : node.items;
+    for (const child of children) stack.push([child, d + 1]);
+  }
+  return { type: root.kind === "scalar" ? scalarType(root.raw) : root.kind, values, depth };
+}

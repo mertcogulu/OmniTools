@@ -31,7 +31,7 @@ export function makeTextTransformTool(mode: TransformMode) {
     const [whitespaceIsEmpty, setWhitespaceIsEmpty] = useState(true);
     const [maxBlankLines, setMaxBlankLines] = useState(1);
     const [shuffles, setShuffles] = useState(0);
-    const [copied, setCopied] = useState(false);
+    const [copiedText, setCopiedText] = useState<string | null>(null);
     const deferred = useDeferredValue(text);
     const fileRef = useRef<HTMLInputElement>(null);
     const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -55,7 +55,8 @@ export function makeTextTransformTool(mode: TransformMode) {
       if (!downloadUrl) return;
       return () => URL.revokeObjectURL(downloadUrl);
     }, [downloadUrl]);
-    useEffect(() => setCopied(false), [result]);
+
+    const copied = !!result && copiedText === result.text;
 
     function change(value: string) {
       setNotice(value.length > input.maxChars ? format(common.textTool.truncated, { chars: nf.format(input.maxChars) }) : "");
@@ -76,7 +77,7 @@ export function makeTextTransformTool(mode: TransformMode) {
     async function copy() {
       if (!result) return;
       await navigator.clipboard.writeText(result.text);
-      setCopied(true);
+      setCopiedText(result.text);
     }
 
     const check = (label: string, value: boolean, set: (v: boolean) => void) => (

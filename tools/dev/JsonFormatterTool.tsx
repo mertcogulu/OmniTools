@@ -1,6 +1,6 @@
 "use client";
 
-/** JSON formatter: format, minify, sort keys and validate, with exact error positions. */
+/** JSON formatter, validator and minifier: one screen, exact error positions. */
 import { Check, CircleAlert, CircleCheck, Copy, Download, FileText, X } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { useI18n } from "@/components/layout/I18nProvider";
@@ -10,16 +10,29 @@ import type { TextInputSpec } from "@/lib/registry/types";
 import { recordRecent } from "@/lib/storage/local-prefs";
 import { readTextFile, TEXT_FILE_LIMIT } from "@/tools/text/read-text-file";
 import type { ToolUiProps } from "@/tools/types";
-import { formatJson, JsonSyntaxError, parseJson, type Indent, type JsonErrorInfo } from "./json-format";
+import { formatJson, jsonStats, JsonSyntaxError, parseJson, type Indent, type JsonErrorInfo, type JsonStats } from "./json-format";
 
 type Style = Indent | "minify";
-type Result = { kind: "ok"; text: string; duplicates: string[] } | { kind: "error"; info: JsonErrorInfo } | null;
+type Mode = "format" | "validate" | "minify";
+type Result = { kind: "ok"; text: string; duplicates: string[]; stats: JsonStats; bytesIn: number; bytesOut: number } | { kind: "error"; info: JsonErrorInfo } | null;
 
-export function JsonFormatterTool({ slug, input, messages: toolMessages }: ToolUiProps<TextInputSpec>) {
+const bytes = (s: string) => new TextEncoder().encode(s).length;
+
+export const JsonFormatterTool = makeJsonTool("format");
+export const JsonValidatorTool = makeJsonTool("validate");
+export const JsonMinifierTool = makeJsonTool("minify");
+
+function makeJsonTool(mode: Mode) {
+  return function JsonTool(props: ToolUiProps<TextInputSpec>) {
+    return <JsonToolScreen mode={mode} {...props} />;
+  };
+}
+
+function JsonToolScreen({ mode, slug, input, messages: toolMessages }: ToolUiProps<TextInputSpec> & { mode: Mode }) {
   const ui = (toolMessages as Messages["tools"]["json-formatter"]).ui;
   const { locale, common } = useI18n();
   const [source, setSource] = useState("");
-  const [style, setStyle] = useState<Style>(2);
+  const [style, setStyle] = useState<Style>(mode === "minify" ? "minify" : 2);
   const [sortKeys, setSortKeys] = useState(false);
   const [result, setResult] = useState<Result>(null);
   const [notice, setNotice] = useState("");
@@ -42,7 +55,7 @@ export function JsonFormatterTool({ slug, input, messages: toolMessages }: ToolU
     try {
       const parsed = parseJson(text);
       const out = formatJson(parsed.root, { indent: s === "minify" ? null : s, sortKeys: sort });
-      setResult({ kind: "ok", text: out, duplicates: parsed.duplicateKeys });
+      setResult({ kind: "ok", text: out, duplicates: parsed.duplicateKeys, stats: jsonStats(parsed.root), bytesIn: bytes(text), bytesOut: bytes(out) });
       setDownloadUrl(URL.createObjectURL(new Blob([out + (s === "minify" ? "" : "\n")], { type: "application/json" })));
       recordRecent(slug);
     } catch (err) {
@@ -134,38 +147,42 @@ export function JsonFormatterTool({ slug, input, messages: toolMessages }: ToolU
         )}
 
         <div className="mt-3 flex flex-wrap items-end gap-x-6 gap-y-3">
-          <fieldset>
-            <legend className="mb-1.5 text-sm font-semibold">{ui.style}</legend>
-            <div className="flex flex-wrap gap-x-4 gap-y-2">
-              {styles.map(([s, label]) => (
-                <label key={String(s)} className="flex items-center gap-2 text-sm">
-                  <input
-                    type="radio"
-                    name="json-style"
-                    checked={style === s}
-                    onChange={() => {
-                      setStyle(s);
-                      if (result) run(source, s, sortKeys);
-                    }}
-                    className="accent-[var(--color-accent)] size-4"
-                  />
-                  {label}
-                </label>
-              ))}
-            </div>
-          </fieldset>
-          <label className="flex items-center gap-2 text-sm">
-            <input
-              type="checkbox"
-              checked={sortKeys}
-              onChange={(e) => {
-                setSortKeys(e.target.checked);
-                if (result) run(source, style, e.target.checked);
-              }}
-              className="accent-[var(--color-accent)] size-4"
-            />
-            {ui.sortKeys}
-          </label>
+          {mode !== "validate" && (
+            <>
+              <fieldset>
+                <legend className="mb-1.5 text-sm font-semibold">{ui.style}</legend>
+                <div className="flex flex-wrap gap-x-4 gap-y-2">
+                  {styles.map(([s, label]) => (
+                    <label key={String(s)} className="flex items-center gap-2 text-sm">
+                      <input
+                        type="radio"
+                        name="json-style"
+                        checked={style === s}
+                        onChange={() => {
+                          setStyle(s);
+                          if (result) run(source, s, sortKeys);
+                        }}
+                        className="accent-[var(--color-accent)] size-4"
+                      />
+                      {label}
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+              <label className="flex items-center gap-2 text-sm">
+                <input
+                  type="checkbox"
+                  checked={sortKeys}
+                  onChange={(e) => {
+                    setSortKeys(e.target.checked);
+                    if (result) run(source, style, e.target.checked);
+                  }}
+                  className="accent-[var(--color-accent)] size-4"
+                />
+                {ui.sortKeys}
+              </label>
+            </>
+          )}
           <button type="button" className="btn btn-primary ml-auto px-6" onClick={() => run()} disabled={!source.trim()}>
             {ui.action}
           </button>
@@ -191,33 +208,43 @@ export function JsonFormatterTool({ slug, input, messages: toolMessages }: ToolU
             <p className="text-success flex items-center gap-1.5 text-sm font-semibold" role="status" data-testid="json-valid">
               <CircleCheck size={18} aria-hidden="true" /> {ui.valid}
             </p>
-            <div className="ml-auto flex gap-2">
-              <button type="button" className="btn btn-secondary min-h-9 px-3 text-sm" onClick={copy}>
-                {copied ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />} {copied ? ui.copied : ui.copy}
-              </button>
-              {downloadUrl && (
-                <a href={downloadUrl} download={`${ui.fileName}.json`} className="btn btn-primary min-h-9 px-3 text-sm" data-testid="download-link">
-                  <Download size={16} aria-hidden="true" /> {common.actions.download}
-                </a>
-              )}
+            {mode !== "validate" && (
+              <div className="ml-auto flex gap-2">
+                <button type="button" className="btn btn-secondary min-h-9 px-3 text-sm" onClick={copy}>
+                  {copied ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />} {copied ? ui.copied : ui.copy}
+                </button>
+                {downloadUrl && (
+                  <a href={downloadUrl} download={`${ui.fileName}.json`} className="btn btn-primary min-h-9 px-3 text-sm" data-testid="download-link">
+                    <Download size={16} aria-hidden="true" /> {common.actions.download}
+                  </a>
+            )}
             </div>
+            )}
           </div>
+          <p className="text-muted mb-2 text-sm" data-testid="json-stats">
+            {format(ui.stats, { type: ui.types[result.stats.type], values: result.stats.values.toLocaleString(locale), depth: result.stats.depth })}
+            {mode !== "validate" && ` · ${format(ui.sizeChange, { before: formatBytes(result.bytesIn, locale), after: formatBytes(result.bytesOut, locale) })}`}
+          </p>
           {result.duplicates.length > 0 && (
             <p className="text-muted mb-2 text-sm" data-testid="json-duplicates">
               {format(ui.duplicates, { keys: result.duplicates.map((k) => `“${k}”`).join(", ") })}
             </p>
           )}
-          <label htmlFor={outputId} className="sr-only">
-            {ui.outputLabel}
-          </label>
-          <textarea
-            id={outputId}
-            readOnly
-            className="input min-h-56 w-full resize-y py-3 font-mono text-sm"
-            value={result.text}
-            spellCheck={false}
-            data-testid="json-output"
-          />
+          {mode !== "validate" && (
+            <>
+              <label htmlFor={outputId} className="sr-only">
+                {ui.outputLabel}
+              </label>
+              <textarea
+                id={outputId}
+                readOnly
+                className="input min-h-56 w-full resize-y py-3 font-mono text-sm"
+                value={result.text}
+                spellCheck={false}
+                data-testid="json-output"
+              />
+            </>
+          )}
         </div>
       )}
     </div>

@@ -50,7 +50,14 @@ export interface TextInputSpec {
   maxChars: number;
 }
 
-export type InputSpec = FileInputSpec | TextInputSpec;
+/** Generators: no input, only settings. */
+export interface NoInputSpec {
+  type: "none";
+  /** Most items produced at once. */
+  maxCount: number;
+}
+
+export type InputSpec = FileInputSpec | TextInputSpec | NoInputSpec;
 
 /** Results shown on the page (e.g. counts) rather than a file to download. */
 export interface ReportOutputSpec {

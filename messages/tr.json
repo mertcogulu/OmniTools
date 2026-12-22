@@ -44,7 +44,8 @@
       "localDescription": "Dosyalarınız tarayıcınız tarafından işlenir ve hiçbir sunucuya yüklenmez.",
       "free": "Ücretsiz, kayıt gerekmez",
       "noWatermark": "Filigran yok",
-      "localDescriptionText": "Metniniz tarayıcınız tarafından işlenir ve hiçbir sunucuya gönderilmez."
+      "localDescriptionText": "Metniniz tarayıcınız tarafından işlenir ve hiçbir sunucuya gönderilmez.",
+      "localDescriptionGenerated": "Değerler tarayıcınızda oluşturulur ve hiçbir sunucuya gönderilmez."
     },
     "status": {
       "released": "Kullanılabilir",
@@ -99,7 +100,8 @@
       "fileSize": "Dosya başına en fazla {size}",
       "totalSize": "Toplamda en fazla {size}",
       "why": "Bunlar, tarayıcınızın belleğinin tükenmemesi için konulmuş teknik güvenlik sınırlarıdır. Kota değildir — aracı istediğiniz kadar kullanabilirsiniz.",
-      "text": "En fazla {chars} karakter"
+      "text": "En fazla {chars} karakter",
+      "count": "Tek seferde en fazla {count}"
     },
     "errors": {
       "not_pdf": "Bu dosya bir PDF değil. Dosya adı ne derse desin, içeriği bir PDF başlığıyla başlamıyor.",
@@ -148,7 +150,9 @@
       "archiveContents": "Arşivdeki dosyalar",
       "privacyBodyText": "Bu araç {engine} kullanarak tamamen tarayıcınızda çalışır. Metniniz gönderilmez, saklanmaz ve kimse tarafından görülmez. Sayfa yüklendikten sonra internet bağlantınızı kesseniz bile çalışmaya devam eder.",
       "textInput": "Yazdığınız veya yapıştırdığınız metin",
-      "reportOutput": "Sayfada sayımlar"
+      "reportOutput": "Sayfada sayımlar",
+      "privacyBodyGenerated": "Bu araç {engine} kullanarak tamamen tarayıcınızda çalışır. Hiçbir şey gönderilmez, saklanmaz veya kimse tarafından görülmez. Sayfa yüklendikten sonra internet bağlantınızı kesseniz bile çalışmaya devam eder.",
+      "noInput": "Yüklenecek bir şey yok: yalnızca ayarlar"
     },
     "footer": {
       "tagline": "Tarayıcınızda çalışan ücretsiz, açık ve gizlilik odaklı araçlar.",
@@ -1401,7 +1405,17 @@
         "copy": "Kopyala",
         "copied": "Kopyalandı",
         "fileName": "bicimlendirilmis",
-        "duplicates": "Yazıldığı gibi korunan yinelenen anahtarlar: {keys}."
+        "duplicates": "Yazıldığı gibi korunan yinelenen anahtarlar: {keys}.",
+        "stats": "{type} · {values} değer · iç içe derinlik {depth}",
+        "types": {
+          "object": "Nesne",
+          "array": "Dizi",
+          "string": "Metin",
+          "number": "Sayı",
+          "boolean": "Mantıksal",
+          "null": "null"
+        },
+        "sizeChange": "{before} → {after}"
       }
     },
     "qr-code-generator": {
@@ -1878,6 +1892,264 @@
       "ui": {
         "outputLabel": "Temiz metin",
         "fileName": "temiz-metin"
+      }
+    },
+    "json-validator": {
+      "name": "JSON doğrulayıcı",
+      "short": "JSON'un geçerli olup olmadığını kontrol edin, hatanın tam yerini görün.",
+      "metaTitle": "JSON doğrulayıcı — JSON kontrolü, ücretsiz ve gizli",
+      "metaDescription": "JSON'u standarda göre doğrulayın; her hatanın tam satırını ve sütununu, yinelenen anahtarları ve yapıyı görün. Verileriniz cihazınızdan çıkmaz.",
+      "keywords": [
+        "json doğrulayıcı",
+        "json doğrulama",
+        "json kontrol",
+        "json hata bulma",
+        "json lint"
+      ],
+      "howTo": [
+        "JSON yapıştırın veya bir .json dosyası açın.",
+        "“Doğrula”yı seçin.",
+        "Geçerli olup olmadığını görün veya doğrudan hataya gidin."
+      ],
+      "faq": [
+        {
+          "q": "JSON'um bir yere gönderiliyor mu?",
+          "a": "Hayır. Tarayıcınızda kontrol edilir; API anahtarları ve kişisel veriler cihazınızda kalır."
+        },
+        {
+          "q": "Hangi kurallar kontrol ediliyor?",
+          "a": "JSON standardı (RFC 8259) sıkı biçimde: yorum yok, sonda virgül yok, tek tırnak yok, geçerli kaçışlar ve sayılar. Diğer her şey satırı ve sütunuyla bildirilir."
+        },
+        {
+          "q": "JSON Şeması'na göre kontrol ediyor mu?",
+          "a": "Hayır. Metnin geçerli JSON olup olmadığını kontrol eder; bir şemaya göre doğrulama ayrı bir iştir."
+        },
+        {
+          "q": "Yinelenen anahtarlar neden bildiriliyor?",
+          "a": "Sözdizimi olarak geçerlidirler ama programlar onları farklı işler (çoğu sonuncuyu tutar); bu yüzden çoğu zaman hataları gizlerler."
+        }
+      ],
+      "ui": {
+        "inputLabel": "JSON",
+        "outputLabel": "Biçimlendirilmiş JSON",
+        "style": "Biçim",
+        "indent2": "2 boşluk",
+        "indent4": "4 boşluk",
+        "indentTab": "Sekme",
+        "minify": "Küçült",
+        "sortKeys": "Anahtarları A–Z sırala",
+        "action": "Doğrula",
+        "errorAt": "Satır {line}, sütun {column}:",
+        "reasons": {
+          "unexpected_end": "JSON erken bitiyor; kapanış parantezi veya tırnak gibi bir şey eksik.",
+          "unexpected_character": "“{found}” burada kullanılamaz. Eksik veya fazla virgül, iki nokta ya da tırnak olup olmadığına bakın.",
+          "bad_string": "Bu metin değeri geçersiz: sekme ve satır sonu gibi kontrol karakterleri kaçışla yazılmalıdır (\\t, \\n) ve yalnızca geçerli kaçışlar kullanılabilir.",
+          "bad_number": "Bu sayı geçerli JSON değil (örneğin baştaki sıfırlar veya sondaki nokta kullanılamaz).",
+          "trailing_content": "JSON değerinin bitiminden sonra başka içerik var.",
+          "too_deep": "JSON 1.000 seviyeden daha derin iç içe geçmiş."
+        },
+        "showError": "Metinde göster",
+        "valid": "Geçerli JSON",
+        "copy": "Kopyala",
+        "copied": "Kopyalandı",
+        "fileName": "dogrulanmis",
+        "duplicates": "Yazıldığı gibi korunan yinelenen anahtarlar: {keys}.",
+        "stats": "{type} · {values} değer · iç içe derinlik {depth}",
+        "types": {
+          "object": "Nesne",
+          "array": "Dizi",
+          "string": "Metin",
+          "number": "Sayı",
+          "boolean": "Mantıksal",
+          "null": "null"
+        },
+        "sizeChange": "{before} → {after}"
+      }
+    },
+    "json-minifier": {
+      "name": "JSON küçültücü",
+      "short": "JSON'daki tüm boşlukları kaldırarak olabildiğince küçültün.",
+      "metaTitle": "JSON küçültücü — JSON sıkıştırma, ücretsiz ve gizli",
+      "metaDescription": "JSON'u hiçbir değeri değiştirmeden tüm gereksiz boşluk ve satır sonlarını kaldırarak küçültün. Önceki ve sonraki boyutu görün. Verileriniz cihazınızdan çıkmaz.",
+      "keywords": [
+        "json küçültücü",
+        "json küçültme",
+        "json sıkıştırma",
+        "json minify",
+        "json boşluk silme"
+      ],
+      "howTo": [
+        "JSON yapıştırın veya bir .json dosyası açın.",
+        "“Küçült”ü seçin.",
+        "Sonucu kopyalayın veya .json dosyası olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "JSON'um bir yere gönderiliyor mu?",
+          "a": "Hayır. Tarayıcınızda küçültülür; API anahtarları ve kişisel veriler cihazınızda kalır."
+        },
+        {
+          "q": "Küçültme verilerimi değiştirebilir mi?",
+          "a": "Hayır. Yalnızca değerler arasındaki boşluklar ve satır sonları kaldırılır; çok büyük sayılar dahil sayılar ve metinler yazıldığı gibi kalır."
+        },
+        {
+          "q": "Ne kadar küçülür?",
+          "a": "Girintiye bağlıdır; tipik biçimlendirilmiş JSON %10–30 küçülür. Araç önceki ve sonraki boyutu tam olarak gösterir."
+        },
+        {
+          "q": "Tekrar okunur JSON'a çevirebilir miyim?",
+          "a": "Evet: JSON biçimlendiriciyi kullanın veya burada 2 boşluğu seçin."
+        }
+      ],
+      "ui": {
+        "inputLabel": "JSON",
+        "outputLabel": "Biçimlendirilmiş JSON",
+        "style": "Biçim",
+        "indent2": "2 boşluk",
+        "indent4": "4 boşluk",
+        "indentTab": "Sekme",
+        "minify": "Küçült",
+        "sortKeys": "Anahtarları A–Z sırala",
+        "action": "Küçült",
+        "errorAt": "Satır {line}, sütun {column}:",
+        "reasons": {
+          "unexpected_end": "JSON erken bitiyor; kapanış parantezi veya tırnak gibi bir şey eksik.",
+          "unexpected_character": "“{found}” burada kullanılamaz. Eksik veya fazla virgül, iki nokta ya da tırnak olup olmadığına bakın.",
+          "bad_string": "Bu metin değeri geçersiz: sekme ve satır sonu gibi kontrol karakterleri kaçışla yazılmalıdır (\\t, \\n) ve yalnızca geçerli kaçışlar kullanılabilir.",
+          "bad_number": "Bu sayı geçerli JSON değil (örneğin baştaki sıfırlar veya sondaki nokta kullanılamaz).",
+          "trailing_content": "JSON değerinin bitiminden sonra başka içerik var.",
+          "too_deep": "JSON 1.000 seviyeden daha derin iç içe geçmiş."
+        },
+        "showError": "Metinde göster",
+        "valid": "Geçerli JSON",
+        "copy": "Kopyala",
+        "copied": "Kopyalandı",
+        "fileName": "kucultulmus",
+        "duplicates": "Yazıldığı gibi korunan yinelenen anahtarlar: {keys}.",
+        "stats": "{type} · {values} değer · iç içe derinlik {depth}",
+        "types": {
+          "object": "Nesne",
+          "array": "Dizi",
+          "string": "Metin",
+          "number": "Sayı",
+          "boolean": "Mantıksal",
+          "null": "null"
+        },
+        "sizeChange": "{before} → {after}"
+      }
+    },
+    "uuid-generator": {
+      "name": "UUID oluşturucu",
+      "short": "Toplu olarak rastgele (v4) veya zaman sıralı (v7) UUID oluşturun.",
+      "metaTitle": "UUID oluşturucu — v4 ve v7 UUID oluşturun",
+      "metaDescription": "Sürüm 4 (rastgele) veya sürüm 7 (zaman sıralı) UUID'leri tek tek veya binlercesini kriptografik rastgelelikle oluşturun. Kopyalayın veya indirin. Hiçbir şey gönderilmez.",
+      "keywords": [
+        "uuid oluşturucu",
+        "guid oluşturucu",
+        "uuid üretme",
+        "uuid v4",
+        "uuid v7"
+      ],
+      "howTo": [
+        "Sürüm 4 veya 7'yi ve kaç tane gerektiğini seçin.",
+        "Sisteminiz gerektiriyorsa büyük harf veya tiresiz biçimi seçin.",
+        "Listeyi kopyalayın veya .txt dosyası olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Bu UUID'ler gerçekten benzersiz mi?",
+          "a": "Sürüm 4 UUID'ler tarayıcınızın kriptografik üretecinden 122 rastgele bit içerir; çakışma pratikte imkânsızdır."
+        },
+        {
+          "q": "Sürüm 4'ü mü 7'yi mi kullanmalıyım?",
+          "a": "Sürüm 7 oluşturulma zamanıyla başlar; kimlikler oluşturulma sırasına göre sıralanır ve veritabanı dizinleri verimli kalır. Kimliğin ne zaman oluşturulduğunu göstermemesi gerekiyorsa sürüm 4'ü kullanın."
+        },
+        {
+          "q": "GUID aynı şey mi?",
+          "a": "Evet. GUID, Microsoft'un UUID için kullandığı addır; aracınız GUID'leri büyük harfle bekliyorsa büyük harfi seçin."
+        },
+        {
+          "q": "Oluşturulan kimlikler saklanıyor mu?",
+          "a": "Hayır. Siz kopyalayana veya indirene kadar yalnızca bu sayfada bulunurlar."
+        }
+      ],
+      "ui": {
+        "version": "Sürüm",
+        "v4": "Sürüm 4 (rastgele)",
+        "v7": "Sürüm 7 (zaman sıralı)",
+        "count": "Adet",
+        "uppercase": "Büyük harf",
+        "hyphens": "Tireli",
+        "action": "Yenilerini oluştur",
+        "outputLabel": "UUID'ler",
+        "copy": "Tümünü kopyala",
+        "copied": "Kopyalandı",
+        "fileName": "uuidler",
+        "v7Note": "Sürüm 7 UUID'ler o anki zamanla başlar; bu yüzden ne zaman oluşturulduklarını gösterirler."
+      }
+    },
+    "unix-timestamp-converter": {
+      "name": "Unix zaman damgası dönüştürücü",
+      "short": "Unix zaman damgalarını tarihe ve tersine, her saat diliminde çevirin.",
+      "metaTitle": "Unix zaman damgası dönüştürücü — epoch'tan tarihe",
+      "metaDescription": "Saniye, milisaniye, mikrosaniye veya nanosaniye cinsinden Unix zaman damgalarını her saat diliminde okunur tarihe, ISO tarihlerini de zaman damgasına çevirin. Nanosaniyesine kadar kesin.",
+      "keywords": [
+        "unix zaman damgası",
+        "epoch dönüştürücü",
+        "timestamp tarihe çevirme",
+        "tarihi timestamp'e çevirme",
+        "epoch zamanı"
+      ],
+      "howTo": [
+        "Bir zaman damgası veya ISO 8601 tarihi yapıştırın ya da “Şimdi”yi seçin.",
+        "Doğru algılanmadıysa birimi ve bir saat dilimi seçin.",
+        "İhtiyacınız olan biçimi kopyalayın."
+      ],
+      "faq": [
+        {
+          "q": "Birim nasıl algılanıyor?",
+          "a": "Basamak sayısına göre: 10 saniye, 13 milisaniye, 16 mikrosaniye, 19 nanosaniye demektir. Birimi kendiniz de seçebilirsiniz."
+        },
+        {
+          "q": "Hangi tarih biçimlerini girebilirim?",
+          "a": "ISO 8601; örneğin 2024-05-01, 2024-05-01T10:30:00Z veya 2024-05-01 10:30+03:00. Saat dilimi olmayan tarih UTC olarak okunur."
+        },
+        {
+          "q": "Artık saniyeler sayılıyor mu?",
+          "a": "Hayır. Unix zamanı, neredeyse tüm bilgisayar saatleri gibi artık saniyeleri yok sayar."
+        },
+        {
+          "q": "Hangi aralık destekleniyor?",
+          "a": "JavaScript'in gösterebildiği tarihler: 1970'in yaklaşık 270.000 yıl öncesi ve sonrası."
+        }
+      ],
+      "ui": {
+        "inputLabel": "Zaman damgası veya tarih",
+        "hint": "1970'ten bu yana saniye, milisaniye, mikrosaniye veya nanosaniye ya da bir ISO 8601 tarihi (saat dilimi yoksa UTC olarak okunur).",
+        "now": "Şimdi",
+        "unit": "Birim",
+        "units": {
+          "auto": "Otomatik algıla",
+          "s": "Saniye",
+          "ms": "Milisaniye",
+          "us": "Mikrosaniye",
+          "ns": "Nanosaniye"
+        },
+        "timeZone": "Saat dilimi",
+        "resultsLabel": "Dönüştürülmüş zaman",
+        "readAs": "Okunan birim:",
+        "rows": {
+          "seconds": "Unix zamanı (saniye)",
+          "milliseconds": "Unix zamanı (milisaniye)",
+          "iso": "ISO 8601 (UTC)",
+          "zoned": "Seçilen saat diliminde",
+          "relative": "Göreli"
+        },
+        "copy": "Kopyala",
+        "errors": {
+          "invalid": "Bu bir zaman damgası veya 2024-05-01T10:30:00Z gibi bir ISO 8601 tarihi değil.",
+          "out_of_range": "Bu zaman tarih olarak gösterilemeyecek kadar 1970'ten uzak. Birimi kontrol edin."
+        }
       }
     }
   }

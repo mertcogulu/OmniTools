@@ -55,10 +55,13 @@ export default async function ToolPage({ params }: Props) {
   const isLocal = tool.processing === "local" && tool.privacyVerified;
   const input = tool.input;
   const isText = input.type === "text";
+  const isGenerator = input.type === "none";
   const formats =
     input.type === "text"
       ? m.common.tool.textInput
-      : input.kinds.includes("any")
+      : input.type === "none"
+        ? m.common.tool.noInput
+        : input.kinds.includes("any")
         ? m.common.tool.anyFile
         : input.extensions.map((e) => e.replace(".", "").toUpperCase()).join(", ");
   const output =
@@ -109,7 +112,7 @@ export default async function ToolPage({ params }: Props) {
               <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{tm.name}</h1>
               <p className="text-muted mt-2 text-lg">{tm.short}</p>
               <div className="mt-4 flex flex-wrap gap-2">
-                {isLocal && <LocalBadge label={m.common.badges.local} description={isText ? m.common.badges.localDescriptionText : m.common.badges.localDescription} />}
+                {isLocal && <LocalBadge label={m.common.badges.local} description={isGenerator ? m.common.badges.localDescriptionGenerated : isText ? m.common.badges.localDescriptionText : m.common.badges.localDescription} />}
                 <Badge tone="accent">{m.common.badges.free}</Badge>
                 <Badge>{m.common.badges.noWatermark}</Badge>
               </div>
@@ -132,7 +135,7 @@ export default async function ToolPage({ params }: Props) {
             <h2 className="flex items-center gap-2 font-semibold">
               <ShieldCheck size={18} aria-hidden="true" className="text-success" /> {m.common.tool.privacy}
             </h2>
-            <p className="text-muted mt-2">{format(isText ? m.common.tool.privacyBodyText : m.common.tool.privacyBody, { engine: tool.engine.library })}</p>
+            <p className="text-muted mt-2">{format(isGenerator ? m.common.tool.privacyBodyGenerated : isText ? m.common.tool.privacyBodyText : m.common.tool.privacyBody, { engine: tool.engine.library })}</p>
           </div>
           <div className="card p-5">
             <h2 className="flex items-center gap-2 font-semibold">
@@ -154,7 +157,9 @@ export default async function ToolPage({ params }: Props) {
               <Gauge size={18} aria-hidden="true" /> {m.common.limits.title}
             </h2>
             <ul className="mt-2 space-y-1">
-              {input.type === "text" ? (
+              {input.type === "none" ? (
+                <li>{format(m.common.limits.count, { count: input.maxCount.toLocaleString(locale) })}</li>
+              ) : input.type === "text" ? (
                 <li>{format(m.common.limits.text, { chars: input.maxChars.toLocaleString(locale) })}</li>
               ) : input.maxFiles === 1 ? (
                 <li>{format(m.common.limits.oneFile, { size: formatBytes(input.maxFileBytes, locale) })}</li>
