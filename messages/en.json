@@ -348,6 +348,25 @@
       "notText": "This file doesn't look like plain text.",
       "minutes": "{n} min",
       "underMinute": "under 1 min"
+    },
+    "textTransform": {
+      "inputLabel": "Your text",
+      "placeholder": "Type or paste text here…",
+      "options": "Options",
+      "turkishRules": "Turkish and Azerbaijani letters (i ↔ İ, ı ↔ I)",
+      "keepCapitals": "Keep words in capitals (NASA, PDF)",
+      "ignoreCase": "Ignore upper and lower case",
+      "trimCompare": "Ignore spaces at the start and end of lines",
+      "descending": "Reverse order (Z → A)",
+      "numeric": "Sort numbers by value (2 before 10)",
+      "whitespaceIsEmpty": "Lines with only spaces count as empty",
+      "maxBlankLines": "Blank lines allowed in a row:",
+      "lineSummary": "{before} lines → {after} lines",
+      "shuffleAgain": "Shuffle again",
+      "useAsInput": "Use as input",
+      "copy": "Copy",
+      "copied": "Copied",
+      "emptyOutput": "The result appears here as you type."
     }
   },
   "home": {
@@ -1459,6 +1478,406 @@
         "empty": "Fill in the fields to see your QR code.",
         "info": "{modules} × {modules} modules · {chars} characters",
         "fileName": "qr-code"
+      }
+    },
+    "uppercase-converter": {
+      "name": "UPPERCASE converter",
+      "short": "Convert text to CAPITAL LETTERS, with correct Turkish İ.",
+      "metaTitle": "Uppercase converter — convert text to capital letters online",
+      "metaDescription": "Convert any text to UPPERCASE in your browser, with correct letter rules for Turkish and German. Copy or download the result. Your text never leaves your device.",
+      "keywords": [
+        "uppercase converter",
+        "convert to uppercase",
+        "capital letters converter",
+        "all caps converter",
+        "text to uppercase"
+      ],
+      "howTo": [
+        "Type or paste your text, or open a text file.",
+        "The uppercase version appears as you type.",
+        "Copy it or download it as a .txt file."
+      ],
+      "faq": [
+        {
+          "q": "What happens to ß and other special letters?",
+          "a": "They follow Unicode rules: German ß becomes SS, and accented letters keep their accents (é → É)."
+        },
+        {
+          "q": "Does it change numbers or punctuation?",
+          "a": "No. Only letters change; numbers, symbols, spaces and emoji stay exactly as they were."
+        },
+        {
+          "q": "Does it handle the Turkish i correctly?",
+          "a": "Yes. With “Turkish and Azerbaijani letters” on (the default on the Turkish site), i becomes İ and ı becomes I, and the other way round."
+        },
+        {
+          "q": "Is my text sent anywhere?",
+          "a": "No. The text is changed in your browser; nothing is sent or saved."
+        }
+      ],
+      "ui": {
+        "outputLabel": "Uppercase text",
+        "fileName": "uppercase"
+      }
+    },
+    "lowercase-converter": {
+      "name": "lowercase converter",
+      "short": "Convert text to small letters, with correct Turkish ı.",
+      "metaTitle": "Lowercase converter — convert text to lowercase online",
+      "metaDescription": "Convert any text to lowercase in your browser, with correct letter rules for Turkish (I → ı, İ → i). Copy or download the result. Your text never leaves your device.",
+      "keywords": [
+        "lowercase converter",
+        "convert to lowercase",
+        "small letters converter",
+        "text to lowercase",
+        "caps lock fix"
+      ],
+      "howTo": [
+        "Type or paste your text, or open a text file.",
+        "The lowercase version appears as you type.",
+        "Copy it or download it as a .txt file."
+      ],
+      "faq": [
+        {
+          "q": "I typed with Caps Lock on. Can this fix it?",
+          "a": "Yes: convert to lowercase, then use Sentence case if you want capitals back at the start of sentences."
+        },
+        {
+          "q": "Does it change numbers or punctuation?",
+          "a": "No. Only letters change; numbers, symbols, spaces and emoji stay exactly as they were."
+        },
+        {
+          "q": "Does it handle the Turkish i correctly?",
+          "a": "Yes. With “Turkish and Azerbaijani letters” on (the default on the Turkish site), i becomes İ and ı becomes I, and the other way round."
+        },
+        {
+          "q": "Is my text sent anywhere?",
+          "a": "No. The text is changed in your browser; nothing is sent or saved."
+        }
+      ],
+      "ui": {
+        "outputLabel": "Lowercase text",
+        "fileName": "lowercase"
+      }
+    },
+    "title-case-converter": {
+      "name": "Title Case converter",
+      "short": "Capitalize The First Letter Of Every Word.",
+      "metaTitle": "Title case converter — capitalize every word online",
+      "metaDescription": "Capitalize the first letter of every word, keeping acronyms like NASA or PDF. Works for Turkish and other languages. Your text never leaves your device.",
+      "keywords": [
+        "title case converter",
+        "capitalize every word",
+        "capitalize first letter",
+        "title capitalization",
+        "headline case"
+      ],
+      "howTo": [
+        "Type or paste your text, or open a text file.",
+        "Choose whether words in capitals (acronyms) stay as they are.",
+        "Copy the result or download it as a .txt file."
+      ],
+      "faq": [
+        {
+          "q": "Are small words like “and” or “of” left lowercase?",
+          "a": "No. Every word is capitalized. Style guides disagree on which small words stay lowercase, so we don't guess; change them by hand if your style needs it."
+        },
+        {
+          "q": "What about hyphens and apostrophes?",
+          "a": "Each part of a hyphenated word is capitalized (Three-Part). After an apostrophe the word continues, so “fox's” becomes “Fox's” and “İzmir'de” stays one word."
+        },
+        {
+          "q": "Does it handle the Turkish i correctly?",
+          "a": "Yes. With “Turkish and Azerbaijani letters” on (the default on the Turkish site), i becomes İ and ı becomes I, and the other way round."
+        },
+        {
+          "q": "Is my text sent anywhere?",
+          "a": "No. The text is changed in your browser; nothing is sent or saved."
+        }
+      ],
+      "ui": {
+        "outputLabel": "Title case text",
+        "fileName": "title-case"
+      }
+    },
+    "sentence-case-converter": {
+      "name": "Sentence case converter",
+      "short": "Start each sentence with a capital letter and lowercase the rest.",
+      "metaTitle": "Sentence case converter — fix capitalization online",
+      "metaDescription": "Turn ALL CAPS or messy text into sentence case: a capital at the start of each sentence, lowercase elsewhere. Acronyms can be kept. Your text never leaves your device.",
+      "keywords": [
+        "sentence case converter",
+        "sentence case",
+        "fix capitalization",
+        "capitalize sentences",
+        "caps to normal text"
+      ],
+      "howTo": [
+        "Type or paste your text, or open a text file.",
+        "Choose whether words in capitals (acronyms) stay as they are.",
+        "Copy the result or download it as a .txt file."
+      ],
+      "faq": [
+        {
+          "q": "Where does a new sentence start?",
+          "a": "At the start of the text, after . ! ? or … followed by a space or line break, and after a blank line. A line break alone (wrapped text) doesn't start a sentence."
+        },
+        {
+          "q": "Will names keep their capitals?",
+          "a": "Names are lowercased like other words, because the tool can't tell a name from an ordinary word. Words written fully in capitals can be kept with the option. When most of the text is in capitals, it is treated as shouting and changed anyway."
+        },
+        {
+          "q": "Does it handle the Turkish i correctly?",
+          "a": "Yes. With “Turkish and Azerbaijani letters” on (the default on the Turkish site), i becomes İ and ı becomes I, and the other way round."
+        },
+        {
+          "q": "Is my text sent anywhere?",
+          "a": "No. The text is changed in your browser; nothing is sent or saved."
+        }
+      ],
+      "ui": {
+        "outputLabel": "Sentence case text",
+        "fileName": "sentence-case"
+      }
+    },
+    "remove-duplicate-lines": {
+      "name": "Remove duplicate lines",
+      "short": "Delete repeated lines and keep the first of each.",
+      "metaTitle": "Remove duplicate lines — online tool, free and private",
+      "metaDescription": "Remove repeated lines from a list or text, keeping the first occurrence and the original order. Optionally ignore case and spaces. Your text never leaves your device.",
+      "keywords": [
+        "remove duplicate lines",
+        "delete duplicate lines",
+        "dedupe list",
+        "unique lines",
+        "remove duplicates from list"
+      ],
+      "howTo": [
+        "Paste your list or text, or open a text file.",
+        "Choose whether case and surrounding spaces matter.",
+        "Copy the unique lines or download them as a .txt file."
+      ],
+      "faq": [
+        {
+          "q": "Which copy of a duplicate is kept?",
+          "a": "The first one, in its original place. The order of the remaining lines doesn't change."
+        },
+        {
+          "q": "Are blank lines removed?",
+          "a": "No. Blank lines separate paragraphs, so they are never treated as duplicates. Use Remove empty lines for that."
+        },
+        {
+          "q": "Are my line breaks kept?",
+          "a": "Yes. Windows (CRLF) and Unix (LF) line breaks are kept as they were, and so is a final line break."
+        },
+        {
+          "q": "Is my text sent anywhere?",
+          "a": "No. The text is changed in your browser; nothing is sent or saved."
+        }
+      ],
+      "ui": {
+        "outputLabel": "Lines without duplicates",
+        "fileName": "unique-lines"
+      }
+    },
+    "sort-lines-alphabetically": {
+      "name": "Sort lines alphabetically",
+      "short": "Sort lines A–Z or Z–A with correct language rules.",
+      "metaTitle": "Sort lines alphabetically — A to Z online, free and private",
+      "metaDescription": "Sort lines A–Z or Z–A using real alphabet rules (Turkish Ç and Ş in the right place) and natural number order (2 before 10). Your text never leaves your device.",
+      "keywords": [
+        "sort lines alphabetically",
+        "alphabetical order",
+        "sort list a-z",
+        "alphabetize list",
+        "sort text lines"
+      ],
+      "howTo": [
+        "Paste your list or text, or open a text file.",
+        "Choose the order and whether case and numbers matter.",
+        "Copy the sorted lines or download them as a .txt file."
+      ],
+      "faq": [
+        {
+          "q": "Why do accented letters sort correctly?",
+          "a": "Sorting uses your language's alphabet, not computer codes, so Ç comes after C and Ş after S with Turkish letters on, and é sorts with e."
+        },
+        {
+          "q": "Where do blank lines go?",
+          "a": "To the end, so they don't fill the top of your list. Equal lines keep their original order."
+        },
+        {
+          "q": "Are my line breaks kept?",
+          "a": "Yes. Windows (CRLF) and Unix (LF) line breaks are kept as they were, and so is a final line break."
+        },
+        {
+          "q": "Is my text sent anywhere?",
+          "a": "No. The text is changed in your browser; nothing is sent or saved."
+        }
+      ],
+      "ui": {
+        "outputLabel": "Sorted lines",
+        "fileName": "sorted-lines"
+      }
+    },
+    "reverse-lines": {
+      "name": "Reverse lines",
+      "short": "Flip the order of lines: the last line comes first.",
+      "metaTitle": "Reverse lines — flip line order online, free and private",
+      "metaDescription": "Reverse the order of lines in a list or text so the last line comes first. The text of each line stays unchanged. Your text never leaves your device.",
+      "keywords": [
+        "reverse lines",
+        "reverse line order",
+        "flip list order",
+        "invert lines",
+        "reverse list"
+      ],
+      "howTo": [
+        "Paste your list or text, or open a text file.",
+        "The reversed list appears as you type.",
+        "Copy it or download it as a .txt file."
+      ],
+      "faq": [
+        {
+          "q": "Does it reverse the letters too?",
+          "a": "No. Only the order of lines changes; each line reads exactly as before."
+        },
+        {
+          "q": "What is it useful for?",
+          "a": "Turning newest-first logs or lists into oldest-first, or the other way round."
+        },
+        {
+          "q": "Are my line breaks kept?",
+          "a": "Yes. Windows (CRLF) and Unix (LF) line breaks are kept as they were, and so is a final line break."
+        },
+        {
+          "q": "Is my text sent anywhere?",
+          "a": "No. The text is changed in your browser; nothing is sent or saved."
+        }
+      ],
+      "ui": {
+        "outputLabel": "Reversed lines",
+        "fileName": "reversed-lines"
+      }
+    },
+    "shuffle-lines": {
+      "name": "Shuffle lines",
+      "short": "Put lines in a random order, fairly.",
+      "metaTitle": "Shuffle lines — randomize a list online, free and private",
+      "metaDescription": "Shuffle the lines of a list into a fair random order, for draws, quiz questions or playlists. Uses your browser's cryptographic randomness. Your text never leaves your device.",
+      "keywords": [
+        "shuffle lines",
+        "randomize list",
+        "random order",
+        "shuffle list",
+        "random list generator"
+      ],
+      "howTo": [
+        "Paste your list, or open a text file.",
+        "A shuffled version appears at once.",
+        "Choose “Shuffle again” for another order, then copy or download it."
+      ],
+      "faq": [
+        {
+          "q": "Is the order really random?",
+          "a": "Yes. Every order is equally likely: it uses the Fisher–Yates shuffle with your browser's cryptographic random numbers."
+        },
+        {
+          "q": "Can I use it for a prize draw?",
+          "a": "It's fair, but it doesn't keep a record anyone else can check. For official draws, use a method your rules accept."
+        },
+        {
+          "q": "Are my line breaks kept?",
+          "a": "Yes. Windows (CRLF) and Unix (LF) line breaks are kept as they were, and so is a final line break."
+        },
+        {
+          "q": "Is my text sent anywhere?",
+          "a": "No. The text is changed in your browser; nothing is sent or saved."
+        }
+      ],
+      "ui": {
+        "outputLabel": "Shuffled lines",
+        "fileName": "shuffled-lines"
+      }
+    },
+    "remove-empty-lines": {
+      "name": "Remove empty lines",
+      "short": "Delete blank lines from text or lists.",
+      "metaTitle": "Remove empty lines — delete blank lines online, free and private",
+      "metaDescription": "Delete blank lines from text, lists and code, including lines that contain only spaces. Your text never leaves your device.",
+      "keywords": [
+        "remove empty lines",
+        "delete blank lines",
+        "remove blank lines",
+        "remove line breaks between lines",
+        "clean up list"
+      ],
+      "howTo": [
+        "Paste your text, or open a text file.",
+        "Choose whether lines with only spaces count as empty.",
+        "Copy the result or download it as a .txt file."
+      ],
+      "faq": [
+        {
+          "q": "Does it join my lines together?",
+          "a": "No. Only empty lines are deleted; the other lines stay on their own lines."
+        },
+        {
+          "q": "Can I keep one blank line between paragraphs?",
+          "a": "Yes: use Normalize whitespace, which limits blank lines in a row instead of removing them all."
+        },
+        {
+          "q": "Are my line breaks kept?",
+          "a": "Yes. Windows (CRLF) and Unix (LF) line breaks are kept as they were, and so is a final line break."
+        },
+        {
+          "q": "Is my text sent anywhere?",
+          "a": "No. The text is changed in your browser; nothing is sent or saved."
+        }
+      ],
+      "ui": {
+        "outputLabel": "Text without empty lines",
+        "fileName": "without-empty-lines"
+      }
+    },
+    "normalize-whitespace": {
+      "name": "Normalize whitespace",
+      "short": "Clean up extra spaces, tabs, blank lines and invisible characters.",
+      "metaTitle": "Normalize whitespace — remove extra spaces online",
+      "metaDescription": "Remove double spaces, tabs, spaces at line ends, extra blank lines and invisible characters from copied text. Emoji stay intact. Your text never leaves your device.",
+      "keywords": [
+        "remove extra spaces",
+        "normalize whitespace",
+        "remove double spaces",
+        "clean text",
+        "remove invisible characters"
+      ],
+      "howTo": [
+        "Paste the text you copied, or open a text file.",
+        "Choose how many blank lines may follow each other.",
+        "Copy the clean text or download it as a .txt file."
+      ],
+      "faq": [
+        {
+          "q": "What exactly is cleaned?",
+          "a": "Runs of spaces and tabs become one space; spaces at the start and end of lines go; no-break and other special spaces become normal spaces; zero-width spaces, byte-order marks and soft hyphens are removed; blank lines are limited."
+        },
+        {
+          "q": "Will it break emoji or scripts that need joiners?",
+          "a": "No. The zero-width joiner used in emoji such as 👨‍👩‍👧 is kept."
+        },
+        {
+          "q": "Are my line breaks kept?",
+          "a": "Yes. Windows (CRLF) and Unix (LF) line breaks are kept as they were, and so is a final line break."
+        },
+        {
+          "q": "Is my text sent anywhere?",
+          "a": "No. The text is changed in your browser; nothing is sent or saved."
+        }
+      ],
+      "ui": {
+        "outputLabel": "Clean text",
+        "fileName": "clean-text"
       }
     }
   }
