@@ -593,3 +593,22 @@ a TLD of 2+ letters, and are de-duplicated ignoring case. URLs start with http(s
 lose sentence punctuation and keep a closing bracket only when it is balanced; bare domains are
 not matched. Phone numbers are labelled candidates: 7–15 digits; dates, IPv4 and decimals are
 skipped; + or 00 becomes +country format; no numbering plan is checked (that would need a library).
+
+## D-047 — XML tools use their own parser and never load external entities (2026-12-23)
+XML formatter, validator and the XML ↔ JSON converters share one well-formedness parser written
+for the project (`tools/dev/xml.ts`). DOMParser isn't used: its error messages differ by browser
+(and it doesn't exist in Node for unit tests), and formatting through a DOM would rewrite
+entities and attribute quotes. The parser checks XML 1.0 well-formedness: names, matching tags,
+quoted and unique attributes, entity and character references, one root, comments, CDATA,
+declaration placement. It reports line and column. Only the five predefined entities are
+allowed unless a DOCTYPE is present; DOCTYPE contents are skipped, never expanded, and no
+external DTD is fetched (no XXE or entity-expansion risk). DTD or XSD validation is out of scope.
+Formatting only changes whitespace between elements; elements with mixed content or
+`xml:space="preserve"` are emitted as written. XML → JSON uses a configurable attribute prefix
+(default "@"), "#text" for text beside elements, arrays for repeated names (optionally always),
+and keeps values as strings unless the user enables number/boolean typing, since XML has no types.
+JSON → XML reuses the exact-number JSON parser (D-018), maps prefixed keys to attributes, repeats
+elements for arrays, unwraps a single top-level key as the root so conversions round-trip, and
+renames keys that aren't valid XML names (listing every rename).
+The generic "report" output label now reads "Result shown on the page" instead of "Counts on the
+page", which fits validators and references as well as counters.

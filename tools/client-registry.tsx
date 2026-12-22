@@ -157,6 +157,10 @@ const loaders = {
   "extract-email-addresses": dynamic(() => import("./text/CounterTools").then((m) => m.ExtractEmailsTool), { ssr: false, loading: () => <ToolLoading /> }),
   "extract-urls": dynamic(() => import("./text/CounterTools").then((m) => m.ExtractUrlsTool), { ssr: false, loading: () => <ToolLoading /> }),
   "extract-phone-number-candidates": dynamic(() => import("./text/CounterTools").then((m) => m.ExtractPhonesTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "xml-formatter": dynamic(() => import("./dev/XmlTools").then((m) => m.XmlFormatterTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "xml-validator": dynamic(() => import("./dev/XmlTools").then((m) => m.XmlValidatorTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "xml-to-json": dynamic(() => import("./dev/XmlTools").then((m) => m.XmlToJsonTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "json-to-xml": dynamic(() => import("./dev/XmlTools").then((m) => m.JsonToXmlTool), { ssr: false, loading: () => <ToolLoading /> }),
   "qr-code-generator": dynamic(() => import("./qr/QrTool").then((m) => m.QrTool), { ssr: false, loading: () => <ToolLoading /> }),
 } as unknown as Record<string, ComponentType<ToolUiProps<InputSpec>>>;
 
