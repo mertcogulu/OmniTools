@@ -23,10 +23,11 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **Create ZIP, Extract ZIP** | ✅ released |
 | **Word counter, JSON formatter, QR code generator** | ✅ released |
 | **Case converters (UPPER, lower, Title, Sentence) and line tools (dedupe, sort, reverse, shuffle, remove empty, normalize whitespace)** | ✅ released |
+| **JSON validator, JSON minifier, UUID generator, Unix timestamp converter** | ✅ released |
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **30** (PDF, PDF conversion, images, archives, text, developer, QR). Planned (backlog, not available): **470**.
+Released tools: **34** (PDF, PDF conversion, images, archives, text, developer, QR). Planned (backlog, not available): **466**.
 
 | Tool | What it does |
 |---|---|
@@ -51,6 +52,9 @@ Released tools: **30** (PDF, PDF conversion, images, archives, text, developer, 
 | UPPERCASE, lowercase, Title Case, Sentence case | Correct Turkish i/İ and ı/I; acronyms kept unless the text is shouting |
 | Remove duplicate lines, Sort lines, Reverse lines, Shuffle lines | Language-aware sorting, natural numbers, fair cryptographic shuffle; line endings kept |
 | Remove empty lines, Normalize whitespace | Blank lines, double spaces, odd and invisible characters; emoji kept intact |
+| JSON validator, JSON minifier | Same strict parser as the formatter: exact errors, structure summary, size before/after |
+| UUID generator | Version 4 (random) or 7 (time-ordered), up to 10,000 at once, upper case / no hyphens |
+| Unix timestamp converter | Seconds to nanoseconds (auto-detected) ⇄ ISO 8601; any time zone; exact BigInt arithmetic |
 
 ## Requirements
 
@@ -106,7 +110,7 @@ tools/pdf/convert/          render sizing and text assembly for the PDF conversi
 tools/image/                image engine (Canvas in a worker), geometry and shared UI for the image tools
 tools/archive/              ZIP reader (own, defensive) and streaming writer (fflate), worker and UI
 tools/text/                 word counter, text transforms (case, lines, whitespace), text-file reader
-tools/dev/                  strict JSON parser/formatter and UI
+tools/dev/                  strict JSON parser (formatter, validator, minifier), UUIDs, timestamps
 tools/qr/                   QR code engine (qrcode-generator, UTF-8), SVG/PNG output and UI
 tools/pdf/shared/           PDF loading, PDF.js document (thumbnails, PNG, text), ZIP packaging
 messages/{en,tr,ru}.json

@@ -62,8 +62,10 @@ describe("tool registry", () => {
         expect(t.input.maxFiles).toBeGreaterThanOrEqual(t.input.minFiles);
         expect(t.input.maxTotalBytes).toBeGreaterThanOrEqual(t.input.maxFileBytes);
         expect(t.input.kinds.length).toBeGreaterThan(0);
-      } else {
+      } else if (t.input.type === "text") {
         expect(t.input.maxChars).toBeGreaterThan(0);
+      } else {
+        expect(t.input.maxCount).toBeGreaterThan(0);
       }
     }
   });
@@ -76,6 +78,8 @@ describe("tool registry", () => {
       ["jpg-to-pdf", "png-to-pdf"],
       // Image tools (ImageTool).
       ["jpg-to-png", "png-to-jpg", "resize-image", "crop-image", "compress-jpg"],
+      // JSON tools (JsonFormatterTool modes).
+      ["json-formatter", "json-validator", "json-minifier"],
       // Text transforms (TextTransformTool).
       ["uppercase-converter", "lowercase-converter", "title-case-converter", "sentence-case-converter", "remove-duplicate-lines", "sort-lines-alphabetically", "reverse-lines", "shuffle-lines", "remove-empty-lines", "normalize-whitespace"],
     ];

@@ -224,3 +224,22 @@ Each keeps its own page because people look for each by name; options differ per
   sequences survive.
 - Remaining Text backlog items (counters T202–T205) overlap the word counter; they will get
   pages only with distinct intent and must not duplicate content.
+
+## D-020 — Developer tools: JSON modes, UUIDs, timestamps, generator input (2026-12-22)
+**JSON validator** and **JSON minifier** are modes of the JSON formatter screen on the same strict
+parser (D-018), with their own pages because people search for each task by name. The validator
+shows validity, the exact error position and a structure summary (root type, value count, nesting
+depth) without an output; the minifier starts in minify style and shows the size before and after.
+
+**UUID generator** makes RFC 9562 version 4 and version 7 UUIDs from `crypto.getRandomValues`.
+Within one millisecond, version 7 uses the 12-bit `rand_a` field as a counter (method 1) and moves
+to the next millisecond when it overflows, so a batch is strictly increasing. Up to 10,000 at once.
+Generators have no input, so the registry has a third input kind, `{ type: "none", maxCount }`;
+the tool page then says "Nothing to upload: settings only" and states the count limit.
+
+**Unix timestamp converter** keeps time as nanoseconds in a `BigInt`, so microsecond and
+nanosecond timestamps convert without losing digits. The unit is guessed from the digit count
+(10/13/16/19) and can be set by hand. Dates are accepted only as ISO 8601 (no `Date.parse`, whose
+non-ISO behaviour differs between browsers); a date without a zone is read as UTC, and the page
+says so. Display uses `Intl.DateTimeFormat` in any IANA time zone and `Intl.RelativeTimeFormat`.
+BigInt values are written as `BigInt("…")` because the TypeScript target predates BigInt literals.

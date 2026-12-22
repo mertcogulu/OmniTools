@@ -135,3 +135,15 @@ describe("decodeText", () => {
     expect(decodeText(new Uint8Array([0x25, 0x50, 0x44, 0x46, 0x00, 0x01]))).toEqual({ ok: false, reason: "not_text" });
   });
 });
+
+describe("jsonStats", () => {
+  it("describes a document", async () => {
+    const { jsonStats } = await import("@/tools/dev/json-format");
+    expect(jsonStats(parseJson('{"a":[1,{"b":null}],"c":"x"}').root)).toEqual({ type: "object", values: 6, depth: 3 });
+    expect(jsonStats(parseJson("[]").root)).toEqual({ type: "array", values: 1, depth: 1 });
+    expect(jsonStats(parseJson("-1.5e3").root)).toEqual({ type: "number", values: 1, depth: 0 });
+    expect(jsonStats(parseJson('"s"').root).type).toBe("string");
+    const deep = "[".repeat(1000) + "]".repeat(1000);
+    expect(jsonStats(parseJson(deep).root).depth).toBe(1000);
+  });
+});
