@@ -399,3 +399,17 @@ on 60,000 d6 rolls. A short roll history stays in page memory only.
 The catalog's "random list shuffler" (T341) is not built as its own page: the released "shuffle
 lines" tool already shuffles a list with the same cryptographic generator, and a second page
 doing the same thing would add nothing. It stays in the backlog until it has a distinct purpose.
+
+## D-031 — Colour converters and contrast checker (2026-12-22)
+The four converters (HEX→RGB, RGB→HEX, RGB→HSL, HSL→RGB) are one screen that accepts every
+format; each page puts its own target format first. Parsing follows CSS Color 4 for hex,
+rgb() and hsl() (legacy commas or modern spaces with "/ alpha", hue units deg/turn/rad/grad).
+HSL is shown with one decimal: whole numbers can't reproduce every RGB colour, and a test
+round-trips a grid of RGB colours through HSL exactly. HSL is computed from the rounded RGB
+channels, so all outputs describe the same colour.
+
+The contrast checker uses the WCAG 2 relative-luminance formula (0.04045 threshold). The ratio
+is cut, not rounded, to two decimals, so a failing 4.499 never reads "4.50". Transparent text is
+flattened onto the background and a transparent background onto white. When AA normal text
+fails, it suggests the nearest passing text colour with the same hue and saturation (binary
+search on HSL lightness, in both directions).

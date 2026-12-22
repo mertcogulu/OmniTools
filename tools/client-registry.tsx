@@ -97,6 +97,11 @@ const loaders = {
   "code-diff": dynamic(() => import("./diff/DiffTool").then((m) => m.CodeDiffTool), { ssr: false, loading: () => <ToolLoading /> }),
   "dice-roller": dynamic(() => import("./random/tools").then((m) => m.DiceRollerTool), { ssr: false, loading: () => <ToolLoading /> }),
   "coin-flip-simulator": dynamic(() => import("./random/tools").then((m) => m.CoinFlipTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "hex-to-rgb": dynamic(() => import("./color/ColorTools").then((m) => m.HexToRgbTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "rgb-to-hex": dynamic(() => import("./color/ColorTools").then((m) => m.RgbToHexTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "rgb-to-hsl": dynamic(() => import("./color/ColorTools").then((m) => m.RgbToHslTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "hsl-to-rgb": dynamic(() => import("./color/ColorTools").then((m) => m.HslToRgbTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "color-contrast-checker": dynamic(() => import("./color/ColorTools").then((m) => m.ContrastTool), { ssr: false, loading: () => <ToolLoading /> }),
   "qr-code-generator": dynamic(() => import("./qr/QrTool").then((m) => m.QrTool), { ssr: false, loading: () => <ToolLoading /> }),
 } as unknown as Record<string, ComponentType<ToolUiProps<InputSpec>>>;
 

@@ -636,6 +636,21 @@
         "months": "Months",
         "years": "Years"
       }
+    },
+    "color": {
+      "picker": "Pick {label} with the colour picker",
+      "invalid": "Not a colour this tool understands. Try #3b82f6, rgb(59 130 246) or hsl(217 91% 60%).",
+      "accepts": "Accepts HEX (#rgb, #rrggbb, with or without alpha), rgb()/rgba(), hsl()/hsla() in old or new CSS syntax, or three numbers (R G B).",
+      "swatch": "Colour preview: {color}",
+      "formats": {
+        "hex": "HEX",
+        "hexUpper": "HEX (upper case)",
+        "rgb": "RGB (CSS)",
+        "rgbLegacy": "RGB (legacy, commas)",
+        "hsl": "HSL (CSS)",
+        "hslLegacy": "HSL (legacy, commas)"
+      },
+      "alphaNote": "The colour is partly transparent; the preview shows it over a checkerboard."
     }
   },
   "home": {
@@ -4777,6 +4792,219 @@
         },
         "sequence": "Sequence of flips (H = heads, T = tails)",
         "expectation": "Each flip is independent: earlier results never change the next one."
+      }
+    },
+    "hex-to-rgb": {
+      "name": "HEX to RGB",
+      "short": "Convert a HEX colour code to RGB and HSL.",
+      "metaTitle": "HEX to RGB converter — colour code to rgb()",
+      "metaDescription": "Convert HEX colour codes like #3b82f6 to RGB and HSL in modern and legacy CSS syntax, with alpha, a colour picker and a preview. Private, in your browser.",
+      "keywords": [
+        "hex to rgb",
+        "hex to rgb converter",
+        "color code converter",
+        "hex color to rgb",
+        "convert hex"
+      ],
+      "howTo": [
+        "Paste a HEX code or pick a colour.",
+        "Read the RGB value at the top, with HSL and other forms below.",
+        "Copy the one you need."
+      ],
+      "faq": [
+        {
+          "q": "Can it handle short and transparent HEX codes?",
+          "a": "Yes: #abc, #abcd, #aabbcc and #aabbccdd all work; the last two digits (or the fourth) are the alpha."
+        },
+        {
+          "q": "What is the difference between the RGB forms?",
+          "a": "rgb(59 130 246) is the current CSS syntax; rgb(59, 130, 246) with commas is the older one. Browsers accept both."
+        },
+        {
+          "q": "Do I need the # sign?",
+          "a": "No. 3b82f6 works as well as #3b82f6."
+        },
+        {
+          "q": "Is anything sent anywhere?",
+          "a": "No. Colours are converted in your browser and nothing you type is sent or saved."
+        }
+      ],
+      "ui": {
+        "input": "HEX colour"
+      }
+    },
+    "rgb-to-hex": {
+      "name": "RGB to HEX",
+      "short": "Convert RGB colour values to a HEX code.",
+      "metaTitle": "RGB to HEX converter — rgb() to colour code",
+      "metaDescription": "Convert RGB colours such as rgb(59 130 246) or 59, 130, 246 to HEX codes, upper or lower case, with alpha, plus HSL. Private, in your browser.",
+      "keywords": [
+        "rgb to hex",
+        "rgb to hex converter",
+        "rgb color to hex",
+        "convert rgb",
+        "rgba to hex"
+      ],
+      "howTo": [
+        "Type the RGB value: rgb(59 130 246), rgba(…) or just three numbers.",
+        "Read the HEX code at the top.",
+        "Copy it in lower or upper case."
+      ],
+      "faq": [
+        {
+          "q": "Can I enter just three numbers?",
+          "a": "Yes. 59 130 246 or 59, 130, 246 are read as red, green and blue."
+        },
+        {
+          "q": "What happens to the alpha value?",
+          "a": "With transparency the HEX code gets two more digits (#rrggbbaa), which all modern browsers support."
+        },
+        {
+          "q": "Are percentages allowed?",
+          "a": "Yes, rgb(100% 50% 0%) works; each percentage is a share of 255."
+        },
+        {
+          "q": "Is anything sent anywhere?",
+          "a": "No. Colours are converted in your browser and nothing you type is sent or saved."
+        }
+      ],
+      "ui": {
+        "input": "RGB colour"
+      }
+    },
+    "rgb-to-hsl": {
+      "name": "RGB to HSL",
+      "short": "Convert RGB colours to HSL (hue, saturation, lightness).",
+      "metaTitle": "RGB to HSL converter — rgb() to hsl()",
+      "metaDescription": "Convert RGB colours to HSL (hue, saturation, lightness) for CSS, with one decimal of precision, plus HEX. Private, in your browser.",
+      "keywords": [
+        "rgb to hsl",
+        "rgb to hsl converter",
+        "hsl color",
+        "convert rgb to hsl",
+        "hue saturation lightness"
+      ],
+      "howTo": [
+        "Type an RGB colour or pick one.",
+        "Read the HSL value at the top.",
+        "Copy the modern or legacy CSS form."
+      ],
+      "faq": [
+        {
+          "q": "Why use HSL?",
+          "a": "Hue, saturation and lightness are easier to adjust by hand: change the lightness to make a darker or lighter shade of the same colour."
+        },
+        {
+          "q": "Why does HSL have decimals?",
+          "a": "Whole numbers can't hit every RGB colour exactly; one decimal place keeps the conversion exact for all 16.7 million colours."
+        },
+        {
+          "q": "Is it the same as HSV or HSB?",
+          "a": "No. HSV/HSB (used in some design apps) measures brightness differently; CSS uses HSL."
+        },
+        {
+          "q": "Is anything sent anywhere?",
+          "a": "No. Colours are converted in your browser and nothing you type is sent or saved."
+        }
+      ],
+      "ui": {
+        "input": "RGB colour"
+      }
+    },
+    "hsl-to-rgb": {
+      "name": "HSL to RGB",
+      "short": "Convert HSL colours to RGB and HEX.",
+      "metaTitle": "HSL to RGB converter — hsl() to rgb() and HEX",
+      "metaDescription": "Convert HSL colours like hsl(217 91% 60%) to RGB and HEX, with hue in degrees or turns and optional alpha. Private, in your browser.",
+      "keywords": [
+        "hsl to rgb",
+        "hsl to rgb converter",
+        "hsl to hex",
+        "convert hsl",
+        "hsla to rgba"
+      ],
+      "howTo": [
+        "Type an HSL colour, e.g. hsl(217 91% 60%).",
+        "Read the RGB value at the top, with HEX below.",
+        "Copy the form you need."
+      ],
+      "faq": [
+        {
+          "q": "Which hue units work?",
+          "a": "Degrees (the default), turn, rad and grad, as in CSS: hsl(0.5turn 100% 50%) is cyan."
+        },
+        {
+          "q": "Why might the result differ by 1 from another tool?",
+          "a": "RGB channels are whole numbers, so values are rounded; tools that cut decimals off instead can differ by 1."
+        },
+        {
+          "q": "Is alpha supported?",
+          "a": "Yes: hsl(217 91% 60% / 50%) or hsla(217, 91%, 60%, 0.5)."
+        },
+        {
+          "q": "Is anything sent anywhere?",
+          "a": "No. Colours are converted in your browser and nothing you type is sent or saved."
+        }
+      ],
+      "ui": {
+        "input": "HSL colour"
+      }
+    },
+    "color-contrast-checker": {
+      "name": "Colour contrast checker",
+      "short": "Check text and background colours against WCAG contrast rules.",
+      "metaTitle": "Colour contrast checker — WCAG AA and AAA",
+      "metaDescription": "Check the contrast ratio of text and background colours against WCAG 2 AA and AAA for normal and large text and UI components, preview it, and get the nearest passing colour. Private, in your browser.",
+      "keywords": [
+        "contrast checker",
+        "color contrast checker",
+        "wcag contrast",
+        "accessibility color contrast",
+        "contrast ratio"
+      ],
+      "howTo": [
+        "Enter the text colour and the background colour.",
+        "Read the contrast ratio and which WCAG levels pass.",
+        "If it fails, use the suggested colour that passes AA."
+      ],
+      "faq": [
+        {
+          "q": "What ratio do I need?",
+          "a": "WCAG AA asks for 4.5:1 for normal text and 3:1 for large text (24 px, or 18.7 px bold) and for UI components; AAA asks for 7:1 and 4.5:1."
+        },
+        {
+          "q": "Why is the ratio not rounded up?",
+          "a": "So a ratio of 4.499 shows as 4.49 and is marked as failing, as the rule requires, instead of looking like 4.50."
+        },
+        {
+          "q": "How are transparent colours handled?",
+          "a": "A transparent text colour is mixed into the background, and a transparent background into white, before the ratio is measured."
+        },
+        {
+          "q": "Is anything sent anywhere?",
+          "a": "No. Colours are converted in your browser and nothing you type is sent or saved."
+        }
+      ],
+      "ui": {
+        "text": "Text colour",
+        "background": "Background colour",
+        "swap": "Swap text and background",
+        "ratio": "Contrast ratio",
+        "sampleNormal": "Normal text: the quick brown fox jumps over the lazy dog.",
+        "sampleLarge": "Large text sample",
+        "levels": {
+          "aaNormal": "AA normal text",
+          "aaLarge": "AA large text",
+          "aaaNormal": "AAA normal text",
+          "aaaLarge": "AAA large text",
+          "ui": "UI components and graphics"
+        },
+        "pass": "Pass",
+        "fail": "Fail",
+        "suggestion": "{color} is the closest text colour that passes AA ({ratio}:1).",
+        "useSuggestion": "Use it",
+        "alphaNote": "Transparent colours were flattened: text over the background, background over white.",
+        "note": "Uses the WCAG 2 relative-luminance formula. Contrast is one part of readability: font size, weight and the reader's screen matter too."
       }
     }
   }
