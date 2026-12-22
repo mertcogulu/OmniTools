@@ -64,6 +64,16 @@ describe("number input and output", () => {
     expect(parseNumber("−2e3")).toBe(-2000);
     expect(parseNumber(".5")).toBe(0.5);
     for (const bad of ["", "abc", "1..2", "1e", "--1", "1-2"]) expect(parseNumber(bad), bad).toBeNaN();
+    // A lone separator is a thousands separator only where the locale uses it so, in groups of three.
+    expect(parseNumber("1.180", "tr")).toBe(1180);
+    expect(parseNumber("1.234.567", "tr")).toBe(1234567);
+    expect(parseNumber("1.5", "tr")).toBe(1.5);
+    expect(parseNumber("1,180", "tr")).toBe(1.18);
+    expect(parseNumber("1,180", "en")).toBe(1180);
+    expect(parseNumber("1.180", "en")).toBe(1.18);
+    expect(parseNumber("1,5", "en")).toBe(1.5);
+    expect(parseNumber("1.500", "ru")).toBe(1.5);
+    expect(parseNumber("1 500,25", "ru")).toBe(1500.25);
   });
 
   it("formats for people and for copying", () => {

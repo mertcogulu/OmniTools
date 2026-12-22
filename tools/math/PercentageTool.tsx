@@ -24,7 +24,7 @@ export function PercentageTool({ slug, messages: toolMessages }: ToolUiProps<Val
   const { locale } = useI18n();
   const [v, setV] = useState({ p1: "15", y1: "200", x2: "30", y2: "200", y3: "200", p3: "15" });
   const set = (k: keyof typeof v) => (value: string) => setV((s) => ({ ...s, [k]: value }));
-  const n = (k: keyof typeof v) => parseNumber(v[k]);
+  const n = (k: keyof typeof v) => parseNumber(v[k], locale);
   const touched = useRef(false);
   useEffect(() => {
     if (!touched.current && Object.values(v).join() !== "15,200,30,200,200,15") {

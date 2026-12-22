@@ -83,16 +83,33 @@ export function convert(q: Quantity, value: number, from: string, to: string): n
 /** Below absolute zero is not a temperature. */
 export const belowAbsoluteZero = (q: Quantity, value: number, unit: string) => q === "temperature" && TEMPERATURE[unit].toK(value) < -1e-9;
 
+const groupSeparators = new Map<string, string>();
+function groupSeparator(locale: string): string {
+  let sep = groupSeparators.get(locale);
+  if (sep === undefined) {
+    sep = new Intl.NumberFormat(locale).formatToParts(12345).find((p) => p.type === "group")?.value ?? "";
+    groupSeparators.set(locale, sep);
+  }
+  return sep;
+}
+
 /**
  * Read a number typed in any of our locales: "1,5", "1.5", "1 234,5",
- * "1,234.5", "-2e3". The last of "," and "." is the decimal separator.
+ * "1,234.5", "-2e3". With both "," and ".", the last one is the decimal
+ * separator. With only one of them, it is read as the locale's thousands
+ * separator when it is one and the digits come in exact groups of three
+ * ("1.180" is 1180 in Turkish, "1,180" is 1180 in English); otherwise it is
+ * the decimal separator ("1.5" and "1,5" are 1.5 everywhere).
  */
-export function parseNumber(text: string): number {
+export function parseNumber(text: string, locale?: string): number {
   let t = text.trim().replace(/[\s  ']/g, "").replace(/^−/, "-");
   if (!t) return NaN;
   const comma = t.lastIndexOf(",");
   const dot = t.lastIndexOf(".");
-  if (comma > dot) t = t.replace(/\./g, "").replace(",", ".");
+  const only = comma >= 0 && dot < 0 ? "," : dot >= 0 && comma < 0 ? "." : null;
+  const grouped = only === "," ? /^[-+]?\d{1,3}(,\d{3})+$/ : /^[-+]?\d{1,3}(\.\d{3})+$/;
+  if (only && locale && groupSeparator(locale) === only && grouped.test(t)) t = t.split(only).join("");
+  else if (comma > dot) t = t.replace(/\./g, "").replace(",", ".");
   else if (dot > comma && comma >= 0) t = t.replace(/,/g, "");
   if (!/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(t)) return NaN;
   return Number(t);

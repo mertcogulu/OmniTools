@@ -596,7 +596,12 @@
       "wholeNumber": "Tam sayı",
       "notWholeOne": "97 veya 1 000 003 gibi bir tam sayı girin.",
       "tooLarge": "{max} değerinden küçük bir sayı girin.",
-      "primeLimit": "{max} değerinden küçük her tam sayı; sonuç tahmin değil, kesindir."
+      "primeLimit": "{max} değerinden küçük her tam sayı; sonuç tahmin değil, kesindir.",
+      "enterNumber": "Bir sayı girin.",
+      "enterWhole": "Bir tam sayı girin.",
+      "between": "{min} ile {max} arasında bir değer girin.",
+      "person": "{n}. kişi",
+      "downloadCsv": "CSV indir"
     }
   },
   "home": {
@@ -3889,6 +3894,323 @@
         "divisors": "Bölen sayısı",
         "previous": "Önceki asal",
         "next": "Sonraki asal"
+      }
+    },
+    "discount-calculator": {
+      "name": "İndirim hesaplama",
+      "short": "İndirimli fiyatı ve ne kadar tasarruf ettiğinizi görün.",
+      "metaTitle": "İndirim hesaplama — indirimli fiyat ve tasarruf",
+      "metaDescription": "Yüzde indirimden indirimli fiyatı ve tasarrufunuzu, ek indirim dahil gerçek toplam indirimle birlikte hesaplayın. Her para birimi. Gizli, tarayıcınızda.",
+      "keywords": [
+        "indirim hesaplama",
+        "indirimli fiyat hesaplama",
+        "yüzde indirim",
+        "indirim yüzdesi",
+        "tasarruf hesaplama"
+      ],
+      "howTo": [
+        "Orijinal fiyatı ve indirimi girin.",
+        "Varsa ek indirimi ekleyin (örneğin kasada kupon).",
+        "Ödenecek fiyatı ve tasarrufunuzu okuyun."
+      ],
+      "faq": [
+        {
+          "q": "İndirim nasıl hesaplanır?",
+          "a": "İndirimli fiyat = fiyat × (1 − indirim ÷ 100). 200'den %25 indirim: 200 × 0,75 = 150."
+        },
+        {
+          "q": "%20 artı %10 ek indirim, %30 indirimle aynı mı?",
+          "a": "Hayır. Ek %10 zaten düşmüş fiyattan alınır; toplam %30 değil %28'dir. Araç gerçek toplamı gösterir."
+        },
+        {
+          "q": "Hangi para birimi kullanılıyor?",
+          "a": "Hepsi: araç yalnızca hesabı yapar, tutarları kendi para biriminizle girin."
+        },
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda hesaplanır; tutarlarınız cihazınızdan çıkmaz."
+        }
+      ],
+      "ui": {
+        "fields": {
+          "price": "Orijinal fiyat",
+          "percent": "İndirim",
+          "extra": "Ek indirim (isteğe bağlı)"
+        },
+        "outputs": {
+          "final": "Ödenecek fiyat",
+          "saved": "Tasarruf",
+          "effective": "Toplam indirim"
+        }
+      }
+    },
+    "vat-calculator": {
+      "name": "KDV hesaplama",
+      "short": "Net fiyata KDV ekleyin veya KDV dahil fiyattan çıkarın.",
+      "metaTitle": "KDV hesaplama — KDV ekleme ve KDV dahil fiyattan çıkarma",
+      "metaDescription": "Net fiyata KDV ekleyin veya KDV dahil fiyattan KDV'yi ayırın; her oranla. Net, KDV ve brüt tutarları görün. Her para birimi, varsayılan oran yok. Gizli, tarayıcınızda.",
+      "keywords": [
+        "kdv hesaplama",
+        "kdv dahil hesaplama",
+        "kdv hariç hesaplama",
+        "kdv ekleme",
+        "tersten kdv hesaplama"
+      ],
+      "howTo": [
+        "Tutarı ve size uygulanan KDV oranını girin.",
+        "KDV eklemeyi veya KDV dahil fiyattan çıkarmayı seçin.",
+        "Net tutarı, KDV'yi ve brüt tutarı okuyun."
+      ],
+      "faq": [
+        {
+          "q": "KDV dahil fiyattan KDV nasıl çıkarılır?",
+          "a": "(1 + oran ÷ 100) değerine bölün. %20'de 120 ÷ 1,2 = 100 net, KDV 20'dir. 120'den doğrudan %20 düşmek yanlış olur (96)."
+        },
+        {
+          "q": "Hangi KDV oranını kullanmalıyım?",
+          "a": "Ürününüze ve ülkenize uygulanan oranı. Oranlar ülkeye göre değişir ve zamanla güncellenir; araç bir oran varsaymaz, vergi idaresinden kontrol edin."
+        },
+        {
+          "q": "Satış vergisi için de çalışır mı?",
+          "a": "Evet: net fiyata yüzde vergi eklemek aynı hesaptır."
+        },
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda hesaplanır; tutarlarınız cihazınızdan çıkmaz."
+        }
+      ],
+      "ui": {
+        "fields": {
+          "amount": "Tutar",
+          "rate": "KDV oranı",
+          "mode": "Hesaplama"
+        },
+        "options": {
+          "add": "Net fiyata KDV ekle",
+          "remove": "KDV dahil fiyattan KDV'yi çıkar"
+        },
+        "outputs": {
+          "net": "Net (KDV hariç)",
+          "tax": "KDV",
+          "gross": "Brüt (KDV dahil)"
+        }
+      }
+    },
+    "tip-calculator": {
+      "name": "Bahşiş hesaplama",
+      "short": "Bahşişi ve kişi başı ödenecek tutarı hesaplayın.",
+      "metaTitle": "Bahşiş hesaplama — bahşiş tutarı ve kişi başı",
+      "metaDescription": "Bahşişi ve toplamı hesaplayın, istediğiniz sayıda kişiye bölün; her payı tam tutara yukarı yuvarlama seçeneğiyle. Her para birimi. Gizli, tarayıcınızda.",
+      "keywords": [
+        "bahşiş hesaplama",
+        "servis ücreti hesaplama",
+        "kişi başı bahşiş",
+        "hesap bölme bahşiş",
+        "restoran bahşiş"
+      ],
+      "howTo": [
+        "Hesap tutarını ve bahşiş yüzdesini girin.",
+        "Kaç kişinin ödeyeceğini girin.",
+        "İsterseniz her kişinin payını tam tutara yukarı yuvarlayın."
+      ],
+      "faq": [
+        {
+          "q": "Bahşiş nasıl hesaplanır?",
+          "a": "Bahşiş = hesap × yüzde ÷ 100. 84,60'a %15 bahşiş 12,69'dur; toplam 97,29 olur."
+        },
+        {
+          "q": "Yukarı yuvarlama ne yapar?",
+          "a": "Her pay tam tutara yukarı yuvarlanır; bu bahşişi biraz artırır. Araç ortaya çıkan gerçek bahşiş yüzdesini gösterir."
+        },
+        {
+          "q": "Ne kadar bahşiş vermeliyim?",
+          "a": "Gelenekler ülkeye ve hizmete göre değişir; araç bir oran varsaymaz."
+        },
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda hesaplanır; tutarlarınız cihazınızdan çıkmaz."
+        }
+      ],
+      "ui": {
+        "fields": {
+          "bill": "Hesap tutarı",
+          "percent": "Bahşiş",
+          "people": "Kişi sayısı",
+          "roundUp": "Her payı tam tutara yukarı yuvarla"
+        },
+        "outputs": {
+          "perPerson": "Kişi başı",
+          "tip": "Bahşiş",
+          "total": "Bahşişli toplam",
+          "effective": "Gerçek bahşiş"
+        }
+      }
+    },
+    "bill-splitter": {
+      "name": "Hesap bölüştürme",
+      "short": "Toplamı kuruşuna kadar adil şekilde bölün.",
+      "metaTitle": "Hesap bölüştürme — hesabı kuruşu kuruşuna eşit bölün",
+      "metaDescription": "Bir hesabı veya ortak masrafı istediğiniz sayıda kişiye, paylar toplamı tam tutacak şekilde bölün: artan kuruşlar birer birer dağıtılır. Her para birimi. Gizli, tarayıcınızda.",
+      "keywords": [
+        "hesap bölüştürme",
+        "hesap bölme",
+        "masraf paylaşma",
+        "adisyon bölme",
+        "ortak masraf hesaplama"
+      ],
+      "howTo": [
+        "Toplam tutarı girin.",
+        "Kişi sayısını girin.",
+        "Herkesin payını görün; paylar toplamı tam tutar."
+      ],
+      "faq": [
+        {
+          "q": "Neden bazı kişiler bir kuruş fazla ödüyor?",
+          "a": "100'ün üçe bölümü 33,333…'tür; herkes 33,33 öderse bir kuruş eksik kalır. Bu yüzden bir kişi 33,34 öder ve toplam tam tutar."
+        },
+        {
+          "q": "Önce bahşiş ekleyebilir miyim?",
+          "a": "Bahşiş hesaplamayı kullanın ya da buraya bahşiş dahil toplamı girin."
+        },
+        {
+          "q": "Hangi para birimi kullanılıyor?",
+          "a": "Kuruşlu (iki ondalıklı) her para birimi; araç yalnızca hesabı yapar."
+        },
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda hesaplanır; tutarlarınız cihazınızdan çıkmaz."
+        }
+      ],
+      "ui": {
+        "fields": {
+          "total": "Toplam tutar",
+          "people": "Kişi sayısı"
+        },
+        "outputs": {
+          "each": "Kişi başı",
+          "check": "Payların toplamı",
+          "shares": "Kim ne ödüyor"
+        }
+      }
+    },
+    "loan-payment-calculator": {
+      "name": "Kredi hesaplama",
+      "short": "Bir kredinin aylık taksitini ve toplam faizini bulun.",
+      "metaTitle": "Kredi hesaplama — aylık taksit ve ödeme planı",
+      "metaDescription": "Sabit faizli bir kredinin aylık taksitini, toplam faizini ve CSV olarak indirebileceğiniz aylık ödeme planını hesaplayın. Gizli, tarayıcınızda.",
+      "keywords": [
+        "kredi hesaplama",
+        "aylık taksit hesaplama",
+        "konut kredisi hesaplama",
+        "ödeme planı",
+        "kredi faizi hesaplama"
+      ],
+      "howTo": [
+        "Kredi tutarını, yıllık faiz oranını ve vadeyi ay olarak girin.",
+        "Aylık taksiti ve toplam faizi okuyun.",
+        "Aylık ödeme planını inceleyin veya indirin."
+      ],
+      "faq": [
+        {
+          "q": "Aylık taksit nasıl hesaplanır?",
+          "a": "Standart anüite formülüyle: P × r ÷ (1 − (1 + r)^−n); r aylık faiz (yıllık oran ÷ 12), n ay sayısıdır."
+        },
+        {
+          "q": "Türkiye'de bankalar aylık faiz veriyor; ne girmeliyim?",
+          "a": "Buraya yıllık oranı girin: aylık oranı 12 ile çarpın (örneğin aylık %2,5 için 30). Araç ayrıca BSMV veya KKDF gibi vergileri eklemez."
+        },
+        {
+          "q": "Masraflar veya sigorta dahil mi?",
+          "a": "Hayır. Sabit nominal faizle saf kredi hesabını gösterir; bankalar masraf, vergi veya sigorta ekleyebilir."
+        },
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda hesaplanır; tutarlarınız cihazınızdan çıkmaz."
+        }
+      ],
+      "ui": {
+        "fields": {
+          "amount": "Kredi tutarı",
+          "rate": "Yıllık faiz oranı",
+          "months": "Vade (ay)"
+        },
+        "outputs": {
+          "payment": "Aylık taksit",
+          "totalInterest": "Toplam faiz",
+          "totalPaid": "Toplam geri ödeme",
+          "table": "Ödeme planı"
+        },
+        "columns": {
+          "period": "Ay",
+          "payment": "Taksit",
+          "interest": "Faiz",
+          "principal": "Anapara",
+          "balance": "Kalan borç"
+        },
+        "hint": "Aylık faiz oranı verildiyse 12 ile çarparak yıllık orana çevirin. 10 yıllık kredi 120 aydır."
+      }
+    },
+    "compound-interest-calculator": {
+      "name": "Bileşik faiz hesaplama",
+      "short": "Birikimin bileşik faizle nasıl büyüdüğünü görün.",
+      "metaTitle": "Bileşik faiz hesaplama — aylık katkıyla birikim",
+      "metaDescription": "Paranın bileşik faizle nasıl büyüdüğünü görün: aylık katkı, yıllık, üç aylık, aylık veya günlük faiz işletimi ve indirebileceğiniz yıllık tablo. Gizli, tarayıcınızda.",
+      "keywords": [
+        "bileşik faiz hesaplama",
+        "birikim hesaplama",
+        "yatırım getirisi",
+        "faiz hesaplama",
+        "gelecek değer hesaplama"
+      ],
+      "howTo": [
+        "Başlangıç tutarını, yıllık oranı ve yıl sayısını girin.",
+        "Faizin ne sıklıkla işleyeceğini seçin, isterseniz aylık katkı ekleyin.",
+        "Son bakiyeyi okuyun ve yıllık tabloyu inceleyin."
+      ],
+      "faq": [
+        {
+          "q": "Bileşik faiz nedir?",
+          "a": "Yalnızca yatırdığınız paraya değil önceki faize de faiz işlemesi; bu yüzden büyüme zamanla hızlanır."
+        },
+        {
+          "q": "Aylık katkılar nasıl hesaplanıyor?",
+          "a": "Her katkı ayın sonunda eklenir ve o andan itibaren faiz kazanır."
+        },
+        {
+          "q": "Sonuç garanti mi?",
+          "a": "Hayır. Sabit bir oran varsayar; gerçek getiriler değişir, vergi, masraf ve enflasyon dahil değildir."
+        },
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda hesaplanır; tutarlarınız cihazınızdan çıkmaz."
+        }
+      ],
+      "ui": {
+        "fields": {
+          "principal": "Başlangıç tutarı",
+          "rate": "Yıllık faiz oranı",
+          "years": "Yıl",
+          "compounding": "Faiz işletimi",
+          "monthly": "Aylık katkı"
+        },
+        "options": {
+          "1": "Yıllık",
+          "4": "Üç aylık",
+          "12": "Aylık",
+          "365": "Günlük"
+        },
+        "outputs": {
+          "final": "Son bakiye",
+          "interest": "Kazanılan faiz",
+          "contributions": "Toplam yatırılan",
+          "table": "Yıl yıl"
+        },
+        "columns": {
+          "year": "Yıl",
+          "contributions": "Yatırılan",
+          "interest": "Faiz",
+          "balance": "Bakiye"
+        }
       }
     }
   }

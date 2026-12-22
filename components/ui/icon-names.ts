@@ -11,6 +11,7 @@ export const ICON_NAMES = [
   "Binary", "Link", "Code", "Hash", "KeyRound", "Dices", "UserRoundCheck", "UsersRound",
   "Ruler", "Grid2x2", "Beaker", "Weight", "Thermometer", "Gauge", "Wind", "Zap", "Plug", "TriangleRight", "HardDrive",
   "Percent", "TrendingUp", "Divide", "Asterisk", "SquareFunction", "Atom",
+  "Tag", "Receipt", "HandCoins", "Split", "Landmark", "PiggyBank",
 ] as const;
 
 export type IconName = (typeof ICON_NAMES)[number];

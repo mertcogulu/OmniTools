@@ -82,6 +82,12 @@ const loaders = {
   "lcm-calculator": dynamic(() => import("./math/tools").then((m) => m.LcmTool), { ssr: false, loading: () => <ToolLoading /> }),
   "prime-number-checker": dynamic(() => import("./math/tools").then((m) => m.PrimeCheckerTool), { ssr: false, loading: () => <ToolLoading /> }),
   "prime-factorization": dynamic(() => import("./math/tools").then((m) => m.PrimeFactorizationTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "discount-calculator": dynamic(() => import("./finance/tools").then((m) => m.DiscountTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "vat-calculator": dynamic(() => import("./finance/tools").then((m) => m.VatTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "tip-calculator": dynamic(() => import("./finance/tools").then((m) => m.TipTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "bill-splitter": dynamic(() => import("./finance/tools").then((m) => m.BillSplitterTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "loan-payment-calculator": dynamic(() => import("./finance/tools").then((m) => m.LoanTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "compound-interest-calculator": dynamic(() => import("./finance/tools").then((m) => m.CompoundInterestTool), { ssr: false, loading: () => <ToolLoading /> }),
   "qr-code-generator": dynamic(() => import("./qr/QrTool").then((m) => m.QrTool), { ssr: false, loading: () => <ToolLoading /> }),
 } as unknown as Record<string, ComponentType<ToolUiProps<InputSpec>>>;
 

@@ -596,7 +596,12 @@
       "wholeNumber": "Whole number",
       "notWholeOne": "Enter a whole number, such as 97 or 1 000 003.",
       "tooLarge": "Enter a number below {max}.",
-      "primeLimit": "Any whole number below {max}; the answer is exact, not a guess."
+      "primeLimit": "Any whole number below {max}; the answer is exact, not a guess.",
+      "enterNumber": "Enter a number.",
+      "enterWhole": "Enter a whole number.",
+      "between": "Enter a value from {min} to {max}.",
+      "person": "Person {n}",
+      "downloadCsv": "Download CSV"
     }
   },
   "home": {
@@ -3889,6 +3894,323 @@
         "divisors": "Number of divisors",
         "previous": "Previous prime",
         "next": "Next prime"
+      }
+    },
+    "discount-calculator": {
+      "name": "Discount calculator",
+      "short": "See the sale price and how much you save.",
+      "metaTitle": "Discount calculator — sale price and savings",
+      "metaDescription": "Work out the sale price and your savings from a percentage discount, including an extra discount on top, with the real total discount. Any currency. Private, in your browser.",
+      "keywords": [
+        "discount calculator",
+        "sale price calculator",
+        "percent off",
+        "price after discount",
+        "savings calculator"
+      ],
+      "howTo": [
+        "Enter the original price and the discount.",
+        "Add an extra discount if there is one (for example, a coupon at checkout).",
+        "Read the price to pay and your savings."
+      ],
+      "faq": [
+        {
+          "q": "How is a discount calculated?",
+          "a": "Sale price = price × (1 − discount ÷ 100). 25% off 200 is 200 × 0.75 = 150."
+        },
+        {
+          "q": "Is 20% plus an extra 10% the same as 30% off?",
+          "a": "No. The extra 10% comes off the already reduced price, so the total is 28%, not 30%. The tool shows the real total."
+        },
+        {
+          "q": "Which currency is used?",
+          "a": "Any: the tool only does the maths, so enter amounts in your own currency."
+        },
+        {
+          "q": "Is anything sent or saved?",
+          "a": "No. Everything is calculated in your browser; your amounts never leave your device."
+        }
+      ],
+      "ui": {
+        "fields": {
+          "price": "Original price",
+          "percent": "Discount",
+          "extra": "Extra discount (optional)"
+        },
+        "outputs": {
+          "final": "Price to pay",
+          "saved": "You save",
+          "effective": "Total discount"
+        }
+      }
+    },
+    "vat-calculator": {
+      "name": "VAT calculator",
+      "short": "Add VAT to a net price or remove it from a gross price.",
+      "metaTitle": "VAT calculator — add or remove VAT from a price",
+      "metaDescription": "Add VAT (sales tax) to a net price or take it out of a gross price, at any rate. See net, tax and gross amounts. Any currency, no rates assumed. Private, in your browser.",
+      "keywords": [
+        "vat calculator",
+        "add vat",
+        "remove vat",
+        "reverse vat",
+        "price including vat"
+      ],
+      "howTo": [
+        "Enter the amount and the VAT rate that applies to you.",
+        "Choose whether to add VAT or remove it from a price that includes it.",
+        "Read the net amount, the VAT and the gross amount."
+      ],
+      "faq": [
+        {
+          "q": "How do I remove VAT from a price?",
+          "a": "Divide by (1 + rate ÷ 100). At 20%, 120 ÷ 1.2 = 100 net, so the VAT is 20. Simply taking 20% off 120 would be wrong (96)."
+        },
+        {
+          "q": "Which VAT rate should I use?",
+          "a": "The rate for your country and product. Rates differ by country and change over time, so the tool doesn't assume one: check your tax authority."
+        },
+        {
+          "q": "Does it work for sales tax too?",
+          "a": "Yes: adding a percentage tax to a net price is the same calculation."
+        },
+        {
+          "q": "Is anything sent or saved?",
+          "a": "No. Everything is calculated in your browser; your amounts never leave your device."
+        }
+      ],
+      "ui": {
+        "fields": {
+          "amount": "Amount",
+          "rate": "VAT rate",
+          "mode": "Calculation"
+        },
+        "options": {
+          "add": "Add VAT to a net price",
+          "remove": "Remove VAT from a gross price"
+        },
+        "outputs": {
+          "net": "Net (without VAT)",
+          "tax": "VAT",
+          "gross": "Gross (with VAT)"
+        }
+      }
+    },
+    "tip-calculator": {
+      "name": "Tip calculator",
+      "short": "Work out the tip and what each person pays.",
+      "metaTitle": "Tip calculator — tip amount and split per person",
+      "metaDescription": "Work out the tip and the total, split between any number of people, with an option to round each share up to a whole amount. Any currency. Private, in your browser.",
+      "keywords": [
+        "tip calculator",
+        "gratuity calculator",
+        "tip per person",
+        "split tip",
+        "restaurant tip"
+      ],
+      "howTo": [
+        "Enter the bill and the tip percentage.",
+        "Enter how many people are paying.",
+        "Optionally round each person's share up to a whole amount."
+      ],
+      "faq": [
+        {
+          "q": "How is the tip calculated?",
+          "a": "Tip = bill × percentage ÷ 100. A 15% tip on 84.60 is 12.69, so the total is 97.29."
+        },
+        {
+          "q": "What does rounding up do?",
+          "a": "Each share is rounded up to a whole amount, which slightly raises the tip; the tool shows the resulting real tip percentage."
+        },
+        {
+          "q": "How much should I tip?",
+          "a": "Customs differ by country and service; the tool doesn't assume one."
+        },
+        {
+          "q": "Is anything sent or saved?",
+          "a": "No. Everything is calculated in your browser; your amounts never leave your device."
+        }
+      ],
+      "ui": {
+        "fields": {
+          "bill": "Bill amount",
+          "percent": "Tip",
+          "people": "People",
+          "roundUp": "Round each share up to a whole amount"
+        },
+        "outputs": {
+          "perPerson": "Each person pays",
+          "tip": "Tip",
+          "total": "Total with tip",
+          "effective": "Real tip"
+        }
+      }
+    },
+    "bill-splitter": {
+      "name": "Bill splitter",
+      "short": "Split a total fairly, down to the cent.",
+      "metaTitle": "Bill splitter — split a bill evenly to the cent",
+      "metaDescription": "Split a bill or shared cost between any number of people so the shares add up exactly to the total: leftover cents are shared out one each. Any currency. Private, in your browser.",
+      "keywords": [
+        "bill splitter",
+        "split the bill",
+        "split cost",
+        "divide bill",
+        "expense splitter"
+      ],
+      "howTo": [
+        "Enter the total amount.",
+        "Enter the number of people.",
+        "See each person's share; they add up exactly to the total."
+      ],
+      "faq": [
+        {
+          "q": "Why do some people pay one cent more?",
+          "a": "100 split three ways is 33.333…; paying 33.33 each would leave one cent unpaid, so one person pays 33.34 and the total is exact."
+        },
+        {
+          "q": "Can I add a tip first?",
+          "a": "Use the tip calculator, or enter the total including the tip here."
+        },
+        {
+          "q": "Which currency is used?",
+          "a": "Any with cents (two decimals); the tool only does the maths."
+        },
+        {
+          "q": "Is anything sent or saved?",
+          "a": "No. Everything is calculated in your browser; your amounts never leave your device."
+        }
+      ],
+      "ui": {
+        "fields": {
+          "total": "Total amount",
+          "people": "People"
+        },
+        "outputs": {
+          "each": "Per person",
+          "check": "Shares add up to",
+          "shares": "Who pays what"
+        }
+      }
+    },
+    "loan-payment-calculator": {
+      "name": "Loan payment calculator",
+      "short": "Find the monthly payment and total interest of a loan.",
+      "metaTitle": "Loan calculator — monthly payment and amortization schedule",
+      "metaDescription": "Calculate the monthly payment of a fixed-rate loan or mortgage, the total interest, and a month-by-month amortization schedule you can download as CSV. Private, in your browser.",
+      "keywords": [
+        "loan calculator",
+        "mortgage calculator",
+        "monthly payment",
+        "amortization schedule",
+        "loan interest calculator"
+      ],
+      "howTo": [
+        "Enter the loan amount, the yearly interest rate and the term in months.",
+        "Read the monthly payment and total interest.",
+        "Check or download the month-by-month schedule."
+      ],
+      "faq": [
+        {
+          "q": "How is the monthly payment calculated?",
+          "a": "With the standard annuity formula, P × r ÷ (1 − (1 + r)^−n), where r is the monthly rate (yearly rate ÷ 12) and n the number of months."
+        },
+        {
+          "q": "Why is most of each early payment interest?",
+          "a": "Interest is charged on the remaining balance, which is largest at the start; as the balance falls, more of each payment repays the loan."
+        },
+        {
+          "q": "Does it include fees or insurance?",
+          "a": "No. It shows the pure loan maths at a fixed nominal rate; banks may add fees, taxes or insurance and quote an APR that includes them."
+        },
+        {
+          "q": "Is anything sent or saved?",
+          "a": "No. Everything is calculated in your browser; your amounts never leave your device."
+        }
+      ],
+      "ui": {
+        "fields": {
+          "amount": "Loan amount",
+          "rate": "Yearly interest rate",
+          "months": "Term (months)"
+        },
+        "outputs": {
+          "payment": "Monthly payment",
+          "totalInterest": "Total interest",
+          "totalPaid": "Total paid",
+          "table": "Amortization schedule"
+        },
+        "columns": {
+          "period": "Month",
+          "payment": "Payment",
+          "interest": "Interest",
+          "principal": "Principal",
+          "balance": "Balance"
+        },
+        "hint": "A 30-year loan is 360 months, 15 years is 180."
+      }
+    },
+    "compound-interest-calculator": {
+      "name": "Compound interest calculator",
+      "short": "See how savings grow with compound interest.",
+      "metaTitle": "Compound interest calculator — growth with monthly deposits",
+      "metaDescription": "See how money grows with compound interest, with monthly deposits and yearly, quarterly, monthly or daily compounding, and a year-by-year table you can download. Private, in your browser.",
+      "keywords": [
+        "compound interest calculator",
+        "savings calculator",
+        "investment growth",
+        "interest calculator",
+        "future value calculator"
+      ],
+      "howTo": [
+        "Enter the starting amount, the yearly rate and the number of years.",
+        "Choose how often interest compounds and add a monthly deposit if you like.",
+        "Read the final balance and check the year-by-year table."
+      ],
+      "faq": [
+        {
+          "q": "What is compound interest?",
+          "a": "Interest earned on earlier interest as well as on your deposits, so growth speeds up over time."
+        },
+        {
+          "q": "How are monthly deposits handled?",
+          "a": "Each deposit is added at the end of the month and earns interest from then on."
+        },
+        {
+          "q": "Is the result guaranteed?",
+          "a": "No. It assumes a constant rate; real returns vary, and taxes, fees and inflation are not included."
+        },
+        {
+          "q": "Is anything sent or saved?",
+          "a": "No. Everything is calculated in your browser; your amounts never leave your device."
+        }
+      ],
+      "ui": {
+        "fields": {
+          "principal": "Starting amount",
+          "rate": "Yearly interest rate",
+          "years": "Years",
+          "compounding": "Compounding",
+          "monthly": "Monthly deposit"
+        },
+        "options": {
+          "1": "Yearly",
+          "4": "Quarterly",
+          "12": "Monthly",
+          "365": "Daily"
+        },
+        "outputs": {
+          "final": "Final balance",
+          "interest": "Interest earned",
+          "contributions": "Total deposited",
+          "table": "Year by year"
+        },
+        "columns": {
+          "year": "Year",
+          "contributions": "Deposited",
+          "interest": "Interest",
+          "balance": "Balance"
+        }
       }
     }
   }

@@ -342,3 +342,20 @@ input kind now carries `precision`: "double" for ordinary numbers (about 15 sign
   trial division by primes up to 10,000 and Pollard–Brent; the worst case (two 12-digit primes)
   takes about 0.3 s, so results are computed live with a deferred value.
 - Test expectations for large values were checked independently in Python.
+
+## D-027 — Finance calculators and locale-aware number input (2026-12-22)
+Discount, VAT, tip, bill splitter, loan payment and compound interest are described as data
+(fields in, labelled outputs out, optional table or share list) and rendered by one component,
+`tools/finance/Calculator.tsx`.
+
+- No currency and no tax rate is assumed: rates differ by country and change, so the user enters
+  them. Money is shown with two decimals, rounded half away from zero.
+- The bill splitter works in whole cents so the shares add up exactly; leftover cents go one each.
+- Loans use the annuity formula with the last payment absorbing rounding; the schedule (up to 600
+  months) downloads as CSV. Compound interest compounds n times a year at the nominal rate, with
+  monthly deposits at the end of each month. Results were checked against textbook values.
+- Number input became locale-aware: with a single "," or ".", it is a thousands separator only
+  if the page's locale uses it as one and the digits form exact groups of three ("1.180" is 1180
+  in Turkish, "1,180" is 1180 in English); otherwise it is the decimal mark. Applies to the unit
+  converters and percentage tools too.
+- The dark-theme e2e test now retries the click until hydration, like the search shortcut test.
