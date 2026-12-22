@@ -34,10 +34,11 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **Age, date difference, add to a date, business days** | ✅ released |
 | **Regex tester, text diff, code diff** | ✅ released |
 | **Dice roller, coin flip** | ✅ released |
+| **HEX ↔ RGB, RGB ↔ HSL, colour contrast checker** | ✅ released |
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **85** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance). Planned (backlog, not available): **415**.
+Released tools: **90** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance). Planned (backlog, not available): **410**.
 
 | Tool | What it does |
 |---|---|
@@ -84,6 +85,8 @@ Released tools: **85** (PDF, PDF conversion, images, archives, text, developer, 
 | Regex tester | JavaScript engine in a worker stopped after 2 s; matches, groups, replacement |
 | Text diff, code diff | Minimal Myers diff with word highlights, inline or side by side, unified .diff patch |
 | Dice roller, coin flip | Up to 100 dice (d4–d100 or custom, modifier, history); up to 10,000 flips with counts and streaks |
+| Colour converters | HEX (with alpha), rgb()/hsl() in modern and legacy CSS syntax, colour picker |
+| Colour contrast checker | WCAG 2 ratio, AA/AAA levels, preview, nearest passing colour |
 | JSON validator, JSON minifier | Same strict parser as the formatter: exact errors, structure summary, size before/after |
 | UUID generator | Version 4 (random) or 7 (time-ordered), up to 10,000 at once, upper case / no hyphens |
 | Unix timestamp converter | Seconds to nanoseconds (auto-detected) ⇄ ISO 8601; any time zone; exact BigInt arithmetic |
@@ -143,6 +146,7 @@ tools/image/                image engine (Canvas in a worker), geometry and shar
 tools/archive/              ZIP reader (own, defensive) and streaming writer (fflate), worker and UI
 tools/text/                 word counter, text transforms (case, lines, whitespace), text-file reader
 tools/dates/                calendar-date maths (UTC day numbers)
+tools/color/                colour parsing, HEX/RGB/HSL, WCAG contrast
 tools/diff/                 Myers diff (linear space), word diff, unified patches, worker
 tools/regex/                regex runner and its time-limited worker
 tools/finance/              money maths and a declarative calculator screen

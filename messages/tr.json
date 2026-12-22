@@ -636,6 +636,21 @@
         "months": "Ay",
         "years": "Yıl"
       }
+    },
+    "color": {
+      "picker": "{label} için renk seçiciyi kullan",
+      "invalid": "Bu aracın anladığı bir renk değil. #3b82f6, rgb(59 130 246) veya hsl(217 91% 60%) deneyin.",
+      "accepts": "HEX (#rgb, #rrggbb, alfa ile veya alfasız), rgb()/rgba(), eski ya da yeni CSS söz diziminde hsl()/hsla() veya üç sayı (R G B) kabul eder.",
+      "swatch": "Renk önizlemesi: {color}",
+      "formats": {
+        "hex": "HEX",
+        "hexUpper": "HEX (büyük harf)",
+        "rgb": "RGB (CSS)",
+        "rgbLegacy": "RGB (eski, virgüllü)",
+        "hsl": "HSL (CSS)",
+        "hslLegacy": "HSL (eski, virgüllü)"
+      },
+      "alphaNote": "Renk kısmen saydam; önizleme onu dama deseni üzerinde gösterir."
     }
   },
   "home": {
@@ -4777,6 +4792,219 @@
         },
         "sequence": "Atış sırası (Y = yazı, T = tura)",
         "expectation": "Her atış bağımsızdır: önceki sonuçlar bir sonrakini asla değiştirmez."
+      }
+    },
+    "hex-to-rgb": {
+      "name": "HEX'ten RGB'ye",
+      "short": "HEX renk kodunu RGB ve HSL'ye dönüştürün.",
+      "metaTitle": "HEX'ten RGB'ye dönüştürücü — renk kodundan rgb()'ye",
+      "metaDescription": "#3b82f6 gibi HEX renk kodlarını modern ve eski CSS söz diziminde RGB ve HSL'ye dönüştürün; alfa, renk seçici ve önizlemeyle. Gizli, tarayıcınızda.",
+      "keywords": [
+        "hex rgb dönüştürme",
+        "hex to rgb",
+        "renk kodu dönüştürücü",
+        "hex rengi rgb",
+        "hex çevirme"
+      ],
+      "howTo": [
+        "Bir HEX kodu yapıştırın veya renk seçin.",
+        "Üstte RGB değerini, altta HSL ve diğer biçimleri okuyun.",
+        "İhtiyacınız olanı kopyalayın."
+      ],
+      "faq": [
+        {
+          "q": "Kısa ve saydam HEX kodlarını işler mi?",
+          "a": "Evet: #abc, #abcd, #aabbcc ve #aabbccdd çalışır; son iki hane (veya dördüncü) alfadır."
+        },
+        {
+          "q": "RGB biçimleri arasındaki fark ne?",
+          "a": "rgb(59 130 246) güncel CSS söz dizimidir; virgüllü rgb(59, 130, 246) eskisidir. Tarayıcılar ikisini de kabul eder."
+        },
+        {
+          "q": "# işareti gerekli mi?",
+          "a": "Hayır. 3b82f6 da #3b82f6 kadar çalışır."
+        },
+        {
+          "q": "Bir şey bir yere gönderiliyor mu?",
+          "a": "Hayır. Renkler tarayıcınızda dönüştürülür; yazdığınız hiçbir şey gönderilmez veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "input": "HEX renk"
+      }
+    },
+    "rgb-to-hex": {
+      "name": "RGB'den HEX'e",
+      "short": "RGB renk değerlerini HEX koduna dönüştürün.",
+      "metaTitle": "RGB'den HEX'e dönüştürücü — rgb()'den renk koduna",
+      "metaDescription": "rgb(59 130 246) veya 59, 130, 246 gibi RGB renkleri büyük ya da küçük harfli, alfalı HEX kodlarına ve HSL'ye dönüştürün. Gizli, tarayıcınızda.",
+      "keywords": [
+        "rgb hex dönüştürme",
+        "rgb to hex",
+        "rgb renk kodu",
+        "rgb çevirme",
+        "rgba hex"
+      ],
+      "howTo": [
+        "RGB değerini yazın: rgb(59 130 246), rgba(…) veya yalnızca üç sayı.",
+        "Üstte HEX kodunu okuyun.",
+        "Küçük veya büyük harfle kopyalayın."
+      ],
+      "faq": [
+        {
+          "q": "Yalnızca üç sayı girebilir miyim?",
+          "a": "Evet. 59 130 246 veya 59, 130, 246 kırmızı, yeşil ve mavi olarak okunur."
+        },
+        {
+          "q": "Alfa değerine ne olur?",
+          "a": "Saydamlık varsa HEX kodu iki hane daha alır (#rrggbbaa); tüm modern tarayıcılar destekler."
+        },
+        {
+          "q": "Yüzde kullanılabilir mi?",
+          "a": "Evet, rgb(100% 50% 0%) çalışır; her yüzde 255'in bir payıdır."
+        },
+        {
+          "q": "Bir şey bir yere gönderiliyor mu?",
+          "a": "Hayır. Renkler tarayıcınızda dönüştürülür; yazdığınız hiçbir şey gönderilmez veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "input": "RGB renk"
+      }
+    },
+    "rgb-to-hsl": {
+      "name": "RGB'den HSL'ye",
+      "short": "RGB renkleri HSL'ye (ton, doygunluk, açıklık) dönüştürün.",
+      "metaTitle": "RGB'den HSL'ye dönüştürücü — rgb()'den hsl()'ye",
+      "metaDescription": "RGB renkleri CSS için HSL'ye (ton, doygunluk, açıklık) bir ondalık hassasiyetle ve HEX'e dönüştürün. Gizli, tarayıcınızda.",
+      "keywords": [
+        "rgb hsl dönüştürme",
+        "rgb to hsl",
+        "hsl renk",
+        "rgb hsl çevirme",
+        "ton doygunluk açıklık"
+      ],
+      "howTo": [
+        "Bir RGB renk yazın veya seçin.",
+        "Üstte HSL değerini okuyun.",
+        "Modern veya eski CSS biçimini kopyalayın."
+      ],
+      "faq": [
+        {
+          "q": "Neden HSL?",
+          "a": "Ton, doygunluk ve açıklık elle ayarlamaya daha uygundur: aynı rengin daha koyu veya açık tonu için açıklığı değiştirin."
+        },
+        {
+          "q": "HSL neden ondalıklı?",
+          "a": "Tam sayılar her RGB rengine tam ulaşamaz; bir ondalık basamak 16,7 milyon rengin hepsinde dönüşümü kesin tutar."
+        },
+        {
+          "q": "HSV veya HSB ile aynı mı?",
+          "a": "Hayır. Bazı tasarım uygulamalarındaki HSV/HSB parlaklığı farklı ölçer; CSS HSL kullanır."
+        },
+        {
+          "q": "Bir şey bir yere gönderiliyor mu?",
+          "a": "Hayır. Renkler tarayıcınızda dönüştürülür; yazdığınız hiçbir şey gönderilmez veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "input": "RGB renk"
+      }
+    },
+    "hsl-to-rgb": {
+      "name": "HSL'den RGB'ye",
+      "short": "HSL renkleri RGB ve HEX'e dönüştürün.",
+      "metaTitle": "HSL'den RGB'ye dönüştürücü — hsl()'den rgb() ve HEX'e",
+      "metaDescription": "hsl(217 91% 60%) gibi HSL renkleri RGB ve HEX'e dönüştürün; ton derece veya tur cinsinden, isteğe bağlı alfayla. Gizli, tarayıcınızda.",
+      "keywords": [
+        "hsl rgb dönüştürme",
+        "hsl to rgb",
+        "hsl hex",
+        "hsl çevirme",
+        "hsla rgba"
+      ],
+      "howTo": [
+        "Bir HSL renk yazın, örneğin hsl(217 91% 60%).",
+        "Üstte RGB değerini, altta HEX'i okuyun.",
+        "İhtiyacınız olan biçimi kopyalayın."
+      ],
+      "faq": [
+        {
+          "q": "Hangi ton birimleri çalışır?",
+          "a": "CSS'teki gibi derece (varsayılan), turn, rad ve grad: hsl(0.5turn 100% 50%) camgöbeğidir."
+        },
+        {
+          "q": "Sonuç başka bir araçtan neden 1 farklı olabilir?",
+          "a": "RGB kanalları tam sayıdır, değerler yuvarlanır; ondalıkları kesen araçlar 1 farklı olabilir."
+        },
+        {
+          "q": "Alfa destekleniyor mu?",
+          "a": "Evet: hsl(217 91% 60% / 50%) veya hsla(217, 91%, 60%, 0.5)."
+        },
+        {
+          "q": "Bir şey bir yere gönderiliyor mu?",
+          "a": "Hayır. Renkler tarayıcınızda dönüştürülür; yazdığınız hiçbir şey gönderilmez veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "input": "HSL renk"
+      }
+    },
+    "color-contrast-checker": {
+      "name": "Renk kontrastı denetleyici",
+      "short": "Metin ve arka plan renklerini WCAG kontrast kurallarına göre denetleyin.",
+      "metaTitle": "Renk kontrastı denetleyici — WCAG AA ve AAA",
+      "metaDescription": "Metin ve arka plan renklerinin kontrast oranını normal ve büyük metin ile arayüz bileşenleri için WCAG 2 AA ve AAA'ya göre denetleyin, önizleyin ve geçen en yakın rengi alın. Gizli, tarayıcınızda.",
+      "keywords": [
+        "kontrast denetleyici",
+        "renk kontrastı",
+        "wcag kontrast",
+        "erişilebilir renk",
+        "kontrast oranı"
+      ],
+      "howTo": [
+        "Metin rengini ve arka plan rengini girin.",
+        "Kontrast oranını ve hangi WCAG düzeylerinin geçtiğini okuyun.",
+        "Geçmiyorsa AA'yı geçen önerilen rengi kullanın."
+      ],
+      "faq": [
+        {
+          "q": "Hangi oran gerekli?",
+          "a": "WCAG AA normal metin için 4,5:1, büyük metin (24 px veya kalın 18,7 px) ve arayüz bileşenleri için 3:1 ister; AAA 7:1 ve 4,5:1 ister."
+        },
+        {
+          "q": "Oran neden yukarı yuvarlanmıyor?",
+          "a": "4,499'luk bir oran 4,50 gibi görünmesin, kuralın gerektirdiği gibi 4,49 gösterilip geçmedi işaretlensin diye."
+        },
+        {
+          "q": "Saydam renkler nasıl işleniyor?",
+          "a": "Oran ölçülmeden önce saydam metin rengi arka planla, saydam arka plan beyazla karıştırılır."
+        },
+        {
+          "q": "Bir şey bir yere gönderiliyor mu?",
+          "a": "Hayır. Renkler tarayıcınızda dönüştürülür; yazdığınız hiçbir şey gönderilmez veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "text": "Metin rengi",
+        "background": "Arka plan rengi",
+        "swap": "Metin ve arka planı değiştir",
+        "ratio": "Kontrast oranı",
+        "sampleNormal": "Normal metin: Pijamalı hasta yağız şoföre çabucak güvendi.",
+        "sampleLarge": "Büyük metin örneği",
+        "levels": {
+          "aaNormal": "AA normal metin",
+          "aaLarge": "AA büyük metin",
+          "aaaNormal": "AAA normal metin",
+          "aaaLarge": "AAA büyük metin",
+          "ui": "Arayüz bileşenleri ve grafikler"
+        },
+        "pass": "Geçti",
+        "fail": "Kaldı",
+        "suggestion": "{color}, AA'yı geçen en yakın metin rengi ({ratio}:1).",
+        "useSuggestion": "Kullan",
+        "alphaNote": "Saydam renkler düzleştirildi: metin arka planın, arka plan beyazın üzerine.",
+        "note": "WCAG 2 bağıl parlaklık formülünü kullanır. Kontrast okunabilirliğin bir parçasıdır: yazı boyutu, kalınlığı ve okuyucunun ekranı da önemlidir."
       }
     }
   }

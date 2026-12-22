@@ -16,7 +16,7 @@ test.describe("site", () => {
 
   test("home shows real counts and only released tools", async ({ page }) => {
     await page.goto("/en/");
-    await expect(page.getByText("85 tools ready to use · 415 more on the roadmap")).toBeVisible();
+    await expect(page.getByText("90 tools ready to use · 410 more on the roadmap")).toBeVisible();
     await expect(page.getByRole("link", { name: /Merge PDF/ }).first()).toBeVisible();
     // Planned tools are never links.
     await expect(page.locator('a[href*="/tools/crop-pdf-pages"]')).toHaveCount(0);
@@ -153,6 +153,15 @@ test.describe("site", () => {
     await page.goto("/en/tools/unix-timestamp-converter/");
     await page.getByTestId("time-input").fill("1700000000");
     await expect(page.getByTestId("time-iso")).toBeVisible();
+    await expectNoSeriousA11yViolations(page);
+  });
+
+  test("no serious accessibility violations in the colour tools", async ({ page }) => {
+    await page.goto("/en/tools/hex-to-rgb/");
+    await expect(page.getByTestId("color-out-rgb")).toBeVisible();
+    await expectNoSeriousA11yViolations(page);
+    await page.goto("/ru/tools/color-contrast-checker/");
+    await expect(page.getByTestId("contrast-ratio")).toBeVisible();
     await expectNoSeriousA11yViolations(page);
   });
 
