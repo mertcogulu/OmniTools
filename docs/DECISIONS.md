@@ -282,3 +282,19 @@ alert with copy, download and "use as input" disabled.
   so no element is ever created, and the document has no browsing context, so nothing can run or
   load either way (verified by an e2e test with an `<img onerror>` payload). Unit tests use the
   built-in common-entity table through the same injectable `htmlDecoder` option.
+
+## D-023 — Hash tools: SHA via Web Crypto, own MD5, files in a worker (2026-12-22)
+SHA-256, SHA-512, SHA-1 and MD5 share one screen (`tools/security/HashTool.tsx`). The catalog
+calls them text hashes, but checksums are mostly needed for files, so each page hashes either
+typed text (UTF-8, exactly as typed, live) or any file up to 1 GB. A compare field accepts the
+expected hash as hex (any case, spaces, a `sha256:` prefix) or Base64.
+
+- SHA-1/256/512 use `crypto.subtle.digest`, which needs the whole input, hence the 1 GB limit.
+- MD5 is not in Web Crypto, so it is implemented from RFC 1321 as an incremental hasher with
+  constant memory, checked against the RFC's test suite and Node's `crypto` in e2e. Its 64
+  constants are written out rather than computed with `Math.sin`, which browsers need not round
+  identically.
+- Files are hashed in a worker (8 MB slices with progress for MD5), so the page stays responsive;
+  changing the file or source cancels the work by terminating the worker.
+- The MD5 and SHA-1 pages carry a prominent warning that they are broken for security and should
+  only be used to compare with existing checksums.

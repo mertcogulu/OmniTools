@@ -57,6 +57,10 @@ const loaders = {
   "url-decoder": dynamic(() => import("./text/transform-tools").then((m) => m.UrlDecoderTool), { ssr: false, loading: () => <ToolLoading /> }),
   "html-entity-encoder": dynamic(() => import("./text/transform-tools").then((m) => m.HtmlEntityEncoderTool), { ssr: false, loading: () => <ToolLoading /> }),
   "html-entity-decoder": dynamic(() => import("./text/transform-tools").then((m) => m.HtmlEntityDecoderTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "sha-256-text-hash": dynamic(() => import("./security/tools").then((m) => m.Sha256Tool), { ssr: false, loading: () => <ToolLoading /> }),
+  "sha-512-text-hash": dynamic(() => import("./security/tools").then((m) => m.Sha512Tool), { ssr: false, loading: () => <ToolLoading /> }),
+  "sha-1-legacy-checksum": dynamic(() => import("./security/tools").then((m) => m.Sha1Tool), { ssr: false, loading: () => <ToolLoading /> }),
+  "md5-legacy-checksum": dynamic(() => import("./security/tools").then((m) => m.Md5Tool), { ssr: false, loading: () => <ToolLoading /> }),
   "qr-code-generator": dynamic(() => import("./qr/QrTool").then((m) => m.QrTool), { ssr: false, loading: () => <ToolLoading /> }),
 } as unknown as Record<string, ComponentType<ToolUiProps<InputSpec>>>;
 
