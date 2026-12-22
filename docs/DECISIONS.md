@@ -436,3 +436,15 @@ values are checked against Python's `statistics` module.
 
 Combinations and permutations are exact BigInt results (n, k ≤ 1,000, up to about 3,000 digits),
 with a powers-of-ten approximation for long numbers and the "1 in N" odds of one combination.
+
+## D-034 — Fractions, ratios and quadratic equations (2026-12-22)
+Fractions and ratios use one exact BigInt rational type (`tools/math/rational.ts`). Decimals are
+parsed exactly from their digits, so 0.1 + 0.2 is 3/10; repeating decimals are found by tracking
+remainders and the period is drawn with an overline (capped at 60 digits, then "…"). The ratio
+tool simplifies to whole numbers and solves A : B = C : x exactly.
+
+The quadratic solver uses the numerically stable form (larger root from q = −½(b + sign(b)√D),
+the other from c/q), so tiny roots are not lost to cancellation when b² ≫ 4ac. For whole-number
+coefficients up to 10⁶ it also gives the exact form (p ± q√r)/s with r square-free, or two
+fractions when the roots are rational. a = 0 is solved as a linear equation. The graph is a plain
+inline SVG (decorative; the values are in the text).

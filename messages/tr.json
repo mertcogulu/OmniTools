@@ -5494,6 +5494,161 @@
         "digits": "{n} basamak",
         "odds": "Belirli bir kombinasyonun çıkma olasılığı {n}'de 1."
       }
+    },
+    "fraction-calculator": {
+      "name": "Kesir hesaplama",
+      "short": "Kesirleri kesin olarak toplayın, çıkarın, çarpın, bölün ve sadeleştirin.",
+      "metaTitle": "Kesir hesaplama — kesir toplama, çıkarma, sadeleştirme",
+      "metaDescription": "Kesirleri, tam sayılı kesirleri ve ondalıkları kesin sonuçla toplayın, çıkarın, çarpın ve bölün; sonuç sadeleşmiş, tam sayılı kesir ve devirli kısmı işaretli ondalık olarak gösterilir. Gizli, tarayıcınızda.",
+      "keywords": [
+        "kesir hesaplama",
+        "kesir sadeleştirme",
+        "tam sayılı kesir hesaplama",
+        "kesirlerde toplama",
+        "kesri ondalığa çevirme"
+      ],
+      "howTo": [
+        "Birinci kesri, tam sayılı kesri veya ondalığı girin.",
+        "İşlemi seçin ve ikinci sayıyı girin.",
+        "Sade sonucu, tam sayılı kesri ve kesin ondalığı okuyun."
+      ],
+      "faq": [
+        {
+          "q": "Tam sayılı kesri nasıl girerim?",
+          "a": "Tam kısmı, bir boşluk, sonra kesri yazın: 2 3/4. Öndeki eksi işareti sayının tamamına uygulanır."
+        },
+        {
+          "q": "Sonuçlar yuvarlanıyor mu?",
+          "a": "Hayır. Tüm işlemler kesin tam sayılarla yapılır; 0,1 + 0,2 tam olarak 3/10'dur ve devirli ondalıklar kesilmek yerine işaretlenir."
+        },
+        {
+          "q": "Bir kesri yalnızca nasıl sadeleştiririm?",
+          "a": "Birinci sayı olarak girin, ikincisini boş bırakın; 18/24, 3/4 olur."
+        },
+        {
+          "q": "Sayılarım bir yere gönderiliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda hesaplanır; sayılar cihazınızdan çıkmaz."
+        }
+      ],
+      "ui": {
+        "first": "Birinci sayı",
+        "second": "İkinci sayı",
+        "operation": "İşlem",
+        "ops": {
+          "add": "topla",
+          "sub": "çıkar",
+          "mul": "çarp",
+          "div": "böl"
+        },
+        "hint": "Kesirleri 3/4, tam sayılı kesirleri 1 1/2, ondalıkları 0,75 gibi yazın. İlkini sadeleştirmek için ikinci sayıyı boş bırakın.",
+        "invalid": "3/4 gibi bir kesir, 1 1/2 gibi bir tam sayılı kesir veya bir ondalık sayı girin.",
+        "divideByZero": "Sıfıra bölünemez.",
+        "mixed": "Tam sayılı kesir",
+        "decimal": "Ondalık",
+        "percent": "Yüzde",
+        "repeatNote": "Rakamların üstündeki çizgi sonsuza dek tekrar eden kısmı gösterir; sonuçlar yuvarlanmaz, kesindir."
+      }
+    },
+    "ratio-calculator": {
+      "name": "Oran hesaplama",
+      "short": "Oranları sadeleştirin ve orantıdaki eksik değeri bulun.",
+      "metaTitle": "Oran hesaplama — oran sadeleştirme, orantı çözme",
+      "metaDescription": "Bir oranı tam sayılara sadeleştirin, 1 : x ve yüzde olarak görün; 16 : 9 = 1920 : x gibi bir orantıdaki eksik değeri bulun. Gizli, tarayıcınızda.",
+      "keywords": [
+        "oran hesaplama",
+        "oran sadeleştirme",
+        "orantı hesaplama",
+        "en boy oranı hesaplama",
+        "doğru orantı"
+      ],
+      "howTo": [
+        "Oranın iki parçasını girin.",
+        "En sade hali ve diğer yazılışları okuyun.",
+        "Ölçeklemek için C'ye bir değer girin ve x'i okuyun."
+      ],
+      "faq": [
+        {
+          "q": "Ondalık kullanabilir miyim?",
+          "a": "Evet: 1,5 : 2 kesin olarak 3 : 4'e sadeleşir. 1/2 gibi kesirler de çalışır."
+        },
+        {
+          "q": "Eksik değer nasıl bulunuyor?",
+          "a": "A : B = C : x çözülür, yani x = B × C ÷ A. 1920 piksel genişliğinde 16 : 9 bir ekran için x = 1080."
+        },
+        {
+          "q": "Yüzde payları ne anlama geliyor?",
+          "a": "Bir toplamın bu oranda nasıl bölündüğünü: 1 : 3, %25 ve %75 demektir."
+        },
+        {
+          "q": "Sayılarım bir yere gönderiliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda hesaplanır; sayılar cihazınızdan çıkmaz."
+        }
+      ],
+      "ui": {
+        "positive": "İki pozitif sayı girin (tam sayı, ondalık veya kesir).",
+        "simplified": "En sade hali",
+        "asOneToX": "1 : x olarak",
+        "asXToOne": "x : 1 olarak",
+        "shares": "Toplamdaki paylar olarak",
+        "solveTitle": "Eksik değeri bulun",
+        "solveHint": "Oranı ölçekler: 16 : 9 ve 1920 genişlik için yükseklik 1080'dir."
+      }
+    },
+    "quadratic-equation-solver": {
+      "name": "İkinci dereceden denklem çözücü",
+      "short": "ax² + bx + c = 0 denklemini kesin kökler, tepe noktası ve grafikle çözün.",
+      "metaTitle": "İkinci dereceden denklem çözücü — kökler, diskriminant",
+      "metaDescription": "Herhangi bir ax² + bx + c = 0 denklemini çözün: gerçek veya karmaşık kökler, tam sayı katsayılar için köklü kesin biçim, diskriminant, tepe noktası ve grafik. Gizli, tarayıcınızda.",
+      "keywords": [
+        "ikinci dereceden denklem çözme",
+        "diskriminant hesaplama",
+        "kök bulma",
+        "delta hesaplama",
+        "parabol tepe noktası"
+      ],
+      "howTo": [
+        "a, b ve c katsayılarını girin.",
+        "Kökleri ve gerçek, çift veya karmaşık olduklarını okuyun.",
+        "Kesin biçimi, tepe noktasını ve grafiği inceleyin."
+      ],
+      "faq": [
+        {
+          "q": "Diskriminant ne söyler?",
+          "a": "b² − 4ac pozitifse iki gerçek kök, sıfırsa bir çift kök, negatifse iki karmaşık kök vardır."
+        },
+        {
+          "q": "Kesin kökler ne zaman gösterilir?",
+          "a": "Tam sayı katsayılarda, karekök sadeleştirilmiş (p ± q√r) / s biçiminde veya kökler rasyonelse kesir olarak."
+        },
+        {
+          "q": "a sıfırsa ne olur?",
+          "a": "O zaman bx + c = 0 doğrusal denklemidir ve öyle çözülür."
+        },
+        {
+          "q": "Sayılarım bir yere gönderiliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda hesaplanır; sayılar cihazınızdan çıkmaz."
+        }
+      ],
+      "ui": {
+        "invalid": "a, b ve c için birer sayı girin.",
+        "kinds": {
+          "two": "İki gerçek kök",
+          "double": "Bir çift (çakışık) kök",
+          "complex": "İki karmaşık kök (gerçek çözüm yok)",
+          "linear": "Doğrusal denklem (a = 0): bir kök",
+          "none": "Çözüm yok",
+          "all": "Her sayı bir çözümdür"
+        },
+        "exact": "Kesin kökler",
+        "discriminant": "Diskriminant (b² − 4ac)",
+        "vertex": "Tepe noktası",
+        "opens": "Parabolün kolları",
+        "up": "yukarı",
+        "down": "aşağı",
+        "yIntercept": "y eksenini kestiği nokta",
+        "plotCaption": "y = ax² + bx + c grafiği; noktalar gerçek köklerdir.",
+        "formula": "x = (−b ± √(b² − 4ac)) / 2a. Kökler, b² 4ac'den çok büyük olduğunda da doğru kalan bir yöntemle hesaplanır."
+      }
     }
   }
 }
