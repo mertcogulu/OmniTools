@@ -770,6 +770,46 @@
     },
     "mask": {
       "maskChar": "Maske karakteri"
+    },
+    "csv": {
+      "inputDelimiter": "Giriş ayracı",
+      "outputDelimiter": "Çıkış ayracı",
+      "auto": "Otomatik algıla",
+      "delimiters": {
+        "comma": "Virgül (,)",
+        "semicolon": "Noktalı virgül (;)",
+        "tab": "Sekme",
+        "pipe": "Dikey çizgi (|)"
+      },
+      "header": "İlk satır başlık",
+      "infer": "Sayıları, true/false değerlerini ve boş değerleri algıla",
+      "pretty": "JSON'u girintile",
+      "flatten": "İç içe nesneleri düzleştir (address.city)",
+      "protect": "Elektronik tablo formüllerine karşı koru",
+      "crlf": "Windows satır sonları (CRLF)",
+      "records": {
+        "one": "{count} satır",
+        "other": "{count} satır"
+      },
+      "columns": {
+        "one": "{count} sütun",
+        "other": "{count} sütun"
+      },
+      "detected": "ayraç: {delimiter}",
+      "preview": "Önizleme (ilk satırlar)",
+      "problems": {
+        "unclosed_quote": "Satır {line}: tırnak içindeki bir alan hiç kapanmıyor, bu yüzden metnin sonuna kadar uzanıyor.",
+        "stray_quote": "Satır {line}: tırnaksız bir alanın içindeki tırnak işareti metin olarak bırakıldı."
+      },
+      "jsonErrors": {
+        "not_json": "Bu geçerli bir JSON değil. JSON doğrulayıcıyla kontrol edin.",
+        "not_table": "Bu JSON bir tablo değil: nesnelerden oluşan bir dizi, dizilerden oluşan bir dizi veya tek bir nesne kullanın.",
+        "empty": "Dizi boş."
+      },
+      "download": "{ext} indir",
+      "truncatedOutput": "Sonuç ({size}) burada tamamen gösterilemeyecek kadar uzun; tamamı için kopyalayın veya indirin.",
+      "noteJson": "Algılama açık değilse değerler metin olarak kalır; çok büyük tam sayılar hiçbir hane kaybolmasın diye metin kalır.",
+      "noteCsv": "Alanlar yalnızca gerektiğinde tırnak içine alınır. İndirilen dosya, Excel'in Türkçe karakterleri doğru okuması için UTF-8 işaretiyle başlar."
     }
   },
   "home": {
@@ -6715,6 +6755,206 @@
         "copyCsv": "Turları CSV olarak kopyala",
         "downloadCsv": "CSV indir",
         "note": "Süre yalnızca bu sayfada tutulur; sayfayı yenilerseniz veya kapatırsanız kaybolur."
+      }
+    },
+    "csv-to-json": {
+      "name": "CSV'den JSON'a",
+      "short": "CSV'yi JSON nesnelerine dönüştürün; ayraç algılanır, sayılar tanınır.",
+      "metaTitle": "CSV'den JSON'a dönüştürücü — çevrimiçi, gizli",
+      "metaDescription": "CSV veya TSV'yi JSON nesne (veya dizi) dizisine dönüştürün. Tırnaklı alanlar, değerlerdeki satır sonları, yinelenen başlıklar ve büyük sayılar işlenir; ayraç algılanır. Gizli, tarayıcınızda.",
+      "keywords": [
+        "csv json dönüştürme",
+        "csv'yi json'a çevir",
+        "csv json dizisi",
+        "csv json dönüştürücü",
+        "tsv json"
+      ],
+      "howTo": [
+        "CSV yapıştırın veya bir dosya açın.",
+        "Ayracı kontrol edin ve seçenekleri belirleyin.",
+        "JSON'u kopyalayın veya indirin."
+      ],
+      "faq": [
+        {
+          "q": "Değerlerin içindeki virgüller ve satır sonları nasıl işleniyor?",
+          "a": "Çift tırnak içindeki değerler, RFC 4180'deki gibi ayracı, satır sonlarını ve çift yazılmış tırnakları (\"\") içerebilir. Çıktıdaki değerler yalnızca gerektiğinde tırnak içine alınır."
+        },
+        {
+          "q": "Yinelenen veya boş başlıklara ne olur?",
+          "a": "Benzersiz hale getirilir: boş bir başlık column_3, ikinci “name” ise name_2 olur. Başlığın ötesindeki fazla hücreler column_N olarak korunur."
+        },
+        {
+          "q": "Hangi değerler sayıya dönüşür?",
+          "a": "Algılama açıkken 42, -0.5 veya 1e3 gibi düz sayılar sayıya dönüşür; 007, +1 ve kesin tutulamayacak kadar büyük tam sayılar metin kalır. true ve false mantıksal değere, boş hücreler null'a dönüşür."
+        },
+        {
+          "q": "Verilerim yükleniyor mu?",
+          "a": "Hayır. Dosya veya metin tarayıcınızda okunur ve dönüştürülür; hiçbir şey yüklenmez, saklanmaz veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "inputLabel": "CSV",
+        "outputLabel": "JSON"
+      }
+    },
+    "json-to-csv": {
+      "name": "JSON'dan CSV'ye",
+      "short": "Bir JSON dizisini CSV'ye dönüştürün; iç içe nesneler sütunlara açılır.",
+      "metaTitle": "JSON'dan CSV'ye dönüştürücü — çevrimiçi, gizli",
+      "metaDescription": "Bir JSON nesne dizisini her anahtarın bir sütun olduğu CSV'ye dönüştürün; iç içe nesneler düzleştirilir (address.city), değerler yalnızca gerektiğinde tırnaklanır. Ayracı seçin. Gizli, tarayıcınızda.",
+      "keywords": [
+        "json csv dönüştürme",
+        "json'u csv'ye çevir",
+        "json dizisi csv",
+        "json excel csv",
+        "json csv dönüştürücü"
+      ],
+      "howTo": [
+        "JSON yapıştırın veya bir dosya açın.",
+        "Ayracı ve seçenekleri belirleyin.",
+        "CSV'yi kopyalayın veya indirin."
+      ],
+      "faq": [
+        {
+          "q": "Hangi JSON yapıları çalışır?",
+          "a": "Nesnelerden oluşan bir dizi (sütunlar, ilk kullanıldıkları sırayla tüm anahtarlardır), dizilerden oluşan bir dizi, tek bir nesne veya {\"data\": [...]} gibi tek bir dizi barındıran bir nesne."
+        },
+        {
+          "q": "İç içe değerlere ne olur?",
+          "a": "Düzleştirme açıkken iç içe nesneler address.city gibi sütunlara dönüşür; diziler tek bir hücreye JSON metni olarak yazılır."
+        },
+        {
+          "q": "“Elektronik tablo formüllerine karşı koru” ne yapar?",
+          "a": "=, +, - veya @ ile başlayan hücrelerin önüne kesme işareti eklenir; böylece Excel veya LibreOffice bunları formül olarak çalıştırmak yerine metin olarak gösterir (CSV enjeksiyonu). Verileri birebir korumak için kapalı bırakın."
+        },
+        {
+          "q": "Verilerim yükleniyor mu?",
+          "a": "Hayır. Dosya veya metin tarayıcınızda okunur ve dönüştürülür; hiçbir şey yüklenmez, saklanmaz veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "inputLabel": "JSON",
+        "outputLabel": "CSV"
+      }
+    },
+    "tsv-to-csv": {
+      "name": "TSV'den CSV'ye",
+      "short": "Sekmeyle ayrılmış değerleri virgülle ayrılmış CSV'ye dönüştürün.",
+      "metaTitle": "TSV'den CSV'ye dönüştürücü — sekmeden virgüle",
+      "metaDescription": "TSV'yi (elektronik tablodan kopyalandığı gibi sekmeyle ayrılmış değerler) CSV'ye dönüştürün; virgül, tırnak veya satır sonu içeren değerler tırnaklanır. Gizli, tarayıcınızda.",
+      "keywords": [
+        "tsv csv dönüştürme",
+        "sekmeli metni csv'ye çevir",
+        "tsv dönüştür",
+        "sekmeden virgüle",
+        "tsv dönüştürücü"
+      ],
+      "howTo": [
+        "TSV yapıştırın (örneğin elektronik tablodan kopyalanan hücreler) veya bir dosya açın.",
+        "Seçenekleri belirleyin.",
+        "CSV'yi kopyalayın veya indirin."
+      ],
+      "faq": [
+        {
+          "q": "Excel veya Google E-Tablolar'dan hücre yapıştırabilir miyim?",
+          "a": "Evet: kopyalanan hücreler sekmeyle ayrılır, bu yüzden doğrudan dönüşür."
+        },
+        {
+          "q": "Değerlerin içindeki virgüller ve satır sonları nasıl işleniyor?",
+          "a": "Çift tırnak içindeki değerler, RFC 4180'deki gibi ayracı, satır sonlarını ve çift yazılmış tırnakları (\"\") içerebilir. Çıktıdaki değerler yalnızca gerektiğinde tırnak içine alınır."
+        },
+        {
+          "q": "“Elektronik tablo formüllerine karşı koru” ne yapar?",
+          "a": "=, +, - veya @ ile başlayan hücrelerin önüne kesme işareti eklenir; böylece Excel veya LibreOffice bunları formül olarak çalıştırmak yerine metin olarak gösterir (CSV enjeksiyonu). Verileri birebir korumak için kapalı bırakın."
+        },
+        {
+          "q": "Verilerim yükleniyor mu?",
+          "a": "Hayır. Dosya veya metin tarayıcınızda okunur ve dönüştürülür; hiçbir şey yüklenmez, saklanmaz veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "inputLabel": "TSV",
+        "outputLabel": "CSV"
+      }
+    },
+    "csv-to-tsv": {
+      "name": "CSV'den TSV'ye",
+      "short": "Virgül veya noktalı virgülle ayrılmış CSV'yi sekmeyle ayrılmış değerlere dönüştürün.",
+      "metaTitle": "CSV'den TSV'ye dönüştürücü — virgülden sekmeye",
+      "metaDescription": "CSV'yi elektronik tablolara temizce yapışan TSV'ye (sekmeyle ayrılmış değerler) dönüştürün. Giriş ayracı algılanır; tırnaklı değerler işlenir. Gizli, tarayıcınızda.",
+      "keywords": [
+        "csv tsv dönüştürme",
+        "csv'yi sekmeli yap",
+        "csv'yi tsv'ye çevir",
+        "virgülden sekmeye",
+        "csv tsv dönüştürücü"
+      ],
+      "howTo": [
+        "CSV yapıştırın veya bir dosya açın.",
+        "Algılanan ayracı kontrol edin.",
+        "TSV'yi kopyalayın veya indirin."
+      ],
+      "faq": [
+        {
+          "q": "Neden TSV?",
+          "a": "Verilerde sekme nadiren bulunur; bu yüzden TSV daha az tırnak gerektirir ve elektronik tablolara ayrı hücreler olarak yapışır."
+        },
+        {
+          "q": "Değerlerin içindeki virgüller ve satır sonları nasıl işleniyor?",
+          "a": "Çift tırnak içindeki değerler, RFC 4180'deki gibi ayracı, satır sonlarını ve çift yazılmış tırnakları (\"\") içerebilir. Çıktıdaki değerler yalnızca gerektiğinde tırnak içine alınır."
+        },
+        {
+          "q": "“Elektronik tablo formüllerine karşı koru” ne yapar?",
+          "a": "=, +, - veya @ ile başlayan hücrelerin önüne kesme işareti eklenir; böylece Excel veya LibreOffice bunları formül olarak çalıştırmak yerine metin olarak gösterir (CSV enjeksiyonu). Verileri birebir korumak için kapalı bırakın."
+        },
+        {
+          "q": "Verilerim yükleniyor mu?",
+          "a": "Hayır. Dosya veya metin tarayıcınızda okunur ve dönüştürülür; hiçbir şey yüklenmez, saklanmaz veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "inputLabel": "CSV",
+        "outputLabel": "TSV"
+      }
+    },
+    "csv-delimiter-converter": {
+      "name": "CSV ayraç dönüştürücü",
+      "short": "Bir CSV'nin ayracını virgül, noktalı virgül, sekme ve dikey çizgi arasında değiştirin.",
+      "metaTitle": "CSV ayraç dönüştürücü — virgül, noktalı virgül, sekme, dikey çizgi",
+      "metaDescription": "Bir CSV dosyasının ayracını değiştirin: virgül, noktalı virgül (Türkçe dahil birçok bölgesel Excel ayarında kullanılır), sekme veya dikey çizgi. Tırnaklı değerler bozulmadan kalır. Gizli, tarayıcınızda.",
+      "keywords": [
+        "csv ayraç dönüştürücü",
+        "csv ayracını değiştir",
+        "virgülden noktalı virgüle csv",
+        "noktalı virgülden virgüle",
+        "csv ayırıcı"
+      ],
+      "howTo": [
+        "CSV yapıştırın veya bir dosya açın.",
+        "Yeni ayracı seçin.",
+        "Sonucu kopyalayın veya indirin."
+      ],
+      "faq": [
+        {
+          "q": "Excel neden her şeyi tek sütuna koyuyor?",
+          "a": "Türkiye dahil birçok ülkede ondalık ayırıcı virgül olduğu için Excel noktalı virgül bekler. Bu ayarlar için noktalı virgüle, diğerleri için virgüle dönüştürün."
+        },
+        {
+          "q": "Değerlerin içindeki virgüller ve satır sonları nasıl işleniyor?",
+          "a": "Çift tırnak içindeki değerler, RFC 4180'deki gibi ayracı, satır sonlarını ve çift yazılmış tırnakları (\"\") içerebilir. Çıktıdaki değerler yalnızca gerektiğinde tırnak içine alınır."
+        },
+        {
+          "q": "“Elektronik tablo formüllerine karşı koru” ne yapar?",
+          "a": "=, +, - veya @ ile başlayan hücrelerin önüne kesme işareti eklenir; böylece Excel veya LibreOffice bunları formül olarak çalıştırmak yerine metin olarak gösterir (CSV enjeksiyonu). Verileri birebir korumak için kapalı bırakın."
+        },
+        {
+          "q": "Verilerim yükleniyor mu?",
+          "a": "Hayır. Dosya veya metin tarayıcınızda okunur ve dönüştürülür; hiçbir şey yüklenmez, saklanmaz veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "inputLabel": "CSV",
+        "outputLabel": "Sonuç"
       }
     }
   }
