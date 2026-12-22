@@ -164,6 +164,8 @@ const loaders = {
   "csv-merge": dynamic(() => import("./data/CsvMergeTools").then((m) => m.CsvMergeTool), { ssr: false, loading: () => <ToolLoading /> }),
   "csv-split": dynamic(() => import("./data/CsvMergeTools").then((m) => m.CsvSplitTool), { ssr: false, loading: () => <ToolLoading /> }),
   "csv-header-editor": dynamic(() => import("./data/CsvMergeTools").then((m) => m.CsvHeaderEditorTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "cron-expression-builder": dynamic(() => import("./dev/CronTool").then((m) => m.CronBuilderTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "lorem-ipsum-generator": dynamic(() => import("./text/LoremTool").then((m) => m.LoremIpsumTool), { ssr: false, loading: () => <ToolLoading /> }),
   "qr-code-generator": dynamic(() => import("./qr/QrTool").then((m) => m.QrTool), { ssr: false, loading: () => <ToolLoading /> }),
 } as unknown as Record<string, ComponentType<ToolUiProps<InputSpec>>>;
 

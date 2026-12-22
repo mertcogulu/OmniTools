@@ -628,3 +628,18 @@ header row to headerless data. All CSV downloads keep the UTF-8 BOM for Excel (D
 Search ties now keep registry order instead of alphabetical order: with "CSV merge" added, the
 query "combine" scored Merge PDF and CSV merge equally and the alphabetical tie-break put the newer,
 narrower tool first.
+
+## D-049 — Cron expression builder and lorem ipsum generator (2026-12-23)
+**Cron** uses the standard five fields (crontab, cronie, Kubernetes CronJob, GitHub Actions):
+lists, ranges, steps, `a/n` meaning "from a to the end", JAN–DEC and SUN–SAT names, 7 as Sunday,
+`?` in the day fields, and the `@hourly`…`@yearly` macros. `@reboot` is reported as having no
+schedule. Six- and seven-field formats (Quartz, Spring) are out of scope and stated in the FAQ.
+When both day of month and day of week are restricted, a day matching either runs (Vixie cron);
+the page shows a note whenever that applies, since it surprises many users. Each field is
+described from structured parts so wording is translated, with month and day names from `Intl`.
+Next runs are found day by day for up to eight years (so 29 February schedules work and 30
+February reports "never runs"), in local time or UTC; local times that a daylight-saving change
+skips are left out and a repeated hour runs once. The run list refreshes every 30 seconds.
+**Lorem ipsum** uses the classic word list from Cicero's De finibus (public domain), with an
+optional standard opening sentence, random 6–14-word sentences and 3–7-sentence paragraphs from
+`crypto.getRandomValues`. One limit for all units, 1,000, matches the registry's `maxCount`.

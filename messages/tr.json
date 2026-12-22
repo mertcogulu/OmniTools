@@ -8720,6 +8720,149 @@
         "inputLabel": "CSV",
         "placeholder": "CSV yapıştırın veya bir dosya açın…"
       }
+    },
+    "cron-expression-builder": {
+      "name": "Cron ifadesi oluşturucu",
+      "short": "Cron zamanlamaları oluşturun, okuyun ve bir sonraki çalışma zamanlarını görün.",
+      "metaTitle": "Cron ifadesi oluşturucu — crontab üretici ve açıklayıcı",
+      "metaDescription": "Cron ifadelerini hazır seçeneklerden veya alan alan oluşturun, her alanın anlamını sade bir dille okuyun, sonraki 10 çalışma zamanını yerel saatinizde veya UTC'de görün. Aralık, adım, ad ve @daily gibi makroları destekler. Gizli, tarayıcınızda.",
+      "keywords": [
+        "cron ifadesi oluşturucu",
+        "crontab oluşturma",
+        "cron zamanlama",
+        "cron açıklama",
+        "cron sonraki çalışma"
+      ],
+      "howTo": [
+        "Yaygın bir zamanlama seçin veya bir ifade yazın.",
+        "Tek tek alanları düzenleyin ve her birinin anlamını okuyun.",
+        "Sonraki çalışma zamanlarını kontrol edip ifadeyi kopyalayın."
+      ],
+      "faq": [
+        {
+          "q": "Hangi cron biçimini kullanıyor?",
+          "a": "Linux ve macOS'taki crontab, cronie, Kubernetes CronJob ve GitHub Actions'ın kullandığı standart beş alanı: dakika, saat, ayın günü, ay ve haftanın günü."
+        },
+        {
+          "q": "İşim neden beklediğimden fazla günde çalışıyor?",
+          "a": "Hem ayın günü hem haftanın günü kısıtlandığında cron, ikisinden birine uyan günlerde çalışır. “Ayın ilk pazartesisi” için betik içinde bir denetim veya zamanlayıcının kendi uzantısını kullanın."
+        },
+        {
+          "q": "Saniye veya yıl destekleniyor mu?",
+          "a": "Hayır. Altı ve yedi alanlı biçimler (Quartz, Spring) saniye ve yıl ekler; bu araç beş alanlı standardı kullanır."
+        },
+        {
+          "q": "Bir sunucuya bir şey gönderiliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda çalışır; yazdığınız hiçbir şey yüklenmez, saklanmaz veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "expression": "Cron ifadesi",
+        "presetsLabel": "Yaygın zamanlamalar",
+        "presets": {
+          "everyMinute": "Her dakika",
+          "every5": "5 dakikada bir",
+          "hourly": "Saatte bir",
+          "daily": "Her gün gece yarısı",
+          "weekdays9": "Hafta içi 09:00",
+          "weekly": "Pazartesi 09:00",
+          "monthly": "Ayın 1'i",
+          "yearly": "Her yıl 1 Ocak"
+        },
+        "fieldsLabel": "Alanlar",
+        "field": "Alan",
+        "value": "Değer",
+        "meaning": "Anlamı",
+        "fields": {
+          "minute": "Dakika",
+          "hour": "Saat",
+          "dom": "Ayın günü",
+          "month": "Ay",
+          "dow": "Haftanın günü"
+        },
+        "every": {
+          "minute": "her dakika",
+          "hour": "her saat",
+          "dom": "her gün",
+          "month": "her ay",
+          "dow": "haftanın her günü"
+        },
+        "range": "{a} – {b} arası",
+        "stepWhole": "{n} aralıklarla",
+        "stepRange": "{a} – {b} arası {n} aralıklarla",
+        "atTime": "Çalışma saati: {time}",
+        "orNote": "Hem ayın günü hem haftanın günü belirlenmiş; bu yüzden iş, ikisinden birine uyan günlerde çalışır (standart cron davranışı), yalnızca ikisine birden uyan günlerde değil.",
+        "syntax": "Söz dizimi: * herhangi · 5 bir değer · 1-5 aralık · 1,15 liste · */10 10 aralıklarla · JAN–DEC ve SUN–SAT adları · @hourly @daily @weekly @monthly @yearly makroları.",
+        "nextRuns": "Sonraki çalışmalar",
+        "zone": "Saat dilimi",
+        "local": "Yerel saat ({tz})",
+        "never": "Bu zamanlama hiç çalışmaz (örneğin 30 Şubat).",
+        "runsNote": "Saatler {tz} dilimindedir. Sunucunuzdaki cron kendi saat dilimini kullanır; yaz saati değişikliğinde atlanan saatler gösterilmez.",
+        "errors": {
+          "field_count": "Bir cron ifadesi 5 alan gerektirir (dakika saat gün ay haftagünü); bunda {token} alan var.",
+          "bad_value": "{field}: “{token}” geçerli bir değer değil.",
+          "out_of_range": "{field}: “{token}” aralık dışında.",
+          "bad_step": "{field}: “{token}” içindeki adım pozitif bir sayı olmalı.",
+          "bad_range": "{field}: “{token}” içinde başlangıç bitişten sonra.",
+          "reboot": "@reboot yalnızca açılışta bir kez çalışır, bu yüzden gösterilecek bir zamanlaması yoktur.",
+          "empty": "Bir cron ifadesi girin veya bir zamanlama seçin."
+        }
+      }
+    },
+    "lorem-ipsum-generator": {
+      "name": "Lorem ipsum üretici",
+      "short": "Paragraf, cümle veya kelime olarak yer tutucu metin oluşturun.",
+      "metaTitle": "Lorem ipsum üretici — yer tutucu metin, ücretsiz",
+      "metaDescription": "Lorem ipsum yer tutucu metni oluşturun: paragraf, cümle veya kelime seçin, klasik “Lorem ipsum dolor sit amet” ile başlatın, <p> etiketleriyle sarın, kopyalayın veya indirin. Gizli, tarayıcınızda.",
+      "keywords": [
+        "lorem ipsum üretici",
+        "yer tutucu metin",
+        "sahte metin oluşturucu",
+        "lorem ipsum",
+        "dolgu metni"
+      ],
+      "howTo": [
+        "Kaç paragraf, cümle veya kelime gerektiğini seçin.",
+        "“Lorem ipsum” ile başlayıp başlamayacağına ve <p> etiketi eklenip eklenmeyeceğine karar verin.",
+        "Metni kopyalayın veya indirin."
+      ],
+      "faq": [
+        {
+          "q": "Lorem ipsum nedir?",
+          "a": "Cicero'nun “De finibus bonorum et malorum” (MÖ 45) eserinden türetilmiş karıştırılmış Latince. Okunabilir bir anlamı olmadan gerçek metnin ritmine yakındır; böylece tasarımlar içerikle değil tasarımla değerlendirilir."
+        },
+        {
+          "q": "Metin her seferinde farklı mı?",
+          "a": "Evet. Cümleler klasik kelime listesinden rastgele sırayla oluşturulur; “Yeniden oluştur” yeni bir sürüm yapar."
+        },
+        {
+          "q": "Ticari olarak kullanabilir miyim?",
+          "a": "Evet. Latince kaynak yüzyıllar öncesine aittir ve kamu malıdır."
+        },
+        {
+          "q": "Bir sunucuya bir şey gönderiliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda çalışır; yazdığınız hiçbir şey yüklenmez, saklanmaz veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "count": "Kaç tane",
+        "unit": "Birim",
+        "units": {
+          "paragraphs": "Paragraf",
+          "sentences": "Cümle",
+          "words": "Kelime"
+        },
+        "startWithLorem": "“Lorem ipsum dolor sit amet…” ile başlat",
+        "html": "<p> etiketleriyle sar",
+        "again": "Yeniden oluştur",
+        "words": {
+          "one": "{count} kelime",
+          "other": "{count} kelime"
+        },
+        "output": "Yer tutucu metin",
+        "download": "İndir",
+        "note": "Cicero'nun “De finibus” eserinden karıştırılmış Latince (kamu malı). Yayımlamadan önce gerçek içerikle değiştirin."
+      }
     }
   }
 }
