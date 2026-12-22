@@ -1,88 +1,18 @@
 "use client";
 
 /** Character, sentence and paragraph counters, reading time, and text extractors. */
-import { FileText, X } from "lucide-react";
-import { useDeferredValue, useId, useMemo, useRef, useState, type ReactNode } from "react";
+import { useDeferredValue, useId, useMemo, useState, type ReactNode } from "react";
 import { useI18n } from "@/components/layout/I18nProvider";
-import { format, formatBytes, plural } from "@/lib/i18n/format";
+import { format, plural } from "@/lib/i18n/format";
 import type { Messages } from "@/lib/i18n/messages";
 import type { TextInputSpec } from "@/lib/registry/types";
-import { recordRecent } from "@/lib/storage/local-prefs";
 import type { ToolUiProps } from "@/tools/types";
 import { Output } from "@/tools/web/SeoTools";
 import { charStats, countWords, paragraphs, readingSeconds, sentences, smsInfo, splitDuration, summarize, WPM_PRESETS, type Piece, type WpmPreset } from "./counters";
 import { extractEmails, extractPhones, extractUrls } from "./extract";
-import { readTextFile, TEXT_FILE_LIMIT } from "./read-text-file";
+import { TextBox, useTextBox } from "./TextBox";
 
 type Tools = Messages["tools"];
-
-/** Textarea with open-file and clear, shared by every tool here. */
-function useTextBox(slug: string, maxChars: number, initial = "") {
-  const { locale, common } = useI18n();
-  const [text, setText] = useState(initial);
-  const [notice, setNotice] = useState("");
-  const recorded = useRef(false);
-  const nf = new Intl.NumberFormat(locale);
-
-  function change(value: string) {
-    setText(value.slice(0, maxChars));
-    setNotice(value.length > maxChars ? format(common.textTool.truncated, { chars: nf.format(maxChars) }) : "");
-    if (!recorded.current && value && value !== initial) {
-      recorded.current = true;
-      recordRecent(slug);
-    }
-  }
-
-  async function open(file: File | undefined) {
-    if (!file) return;
-    const result = await readTextFile(file);
-    if (result.ok) change(result.text);
-    else setNotice(result.reason === "too_large" ? format(common.textTool.fileTooLarge, { size: formatBytes(TEXT_FILE_LIMIT, locale) }) : common.textTool.notText);
-  }
-  return { text, change, open, notice };
-}
-
-function TextBox({ box, label, placeholder, rows = "min-h-56" }: { box: ReturnType<typeof useTextBox>; label: string; placeholder: string; rows?: string }) {
-  const { common } = useI18n();
-  const fileRef = useRef<HTMLInputElement>(null);
-  const id = useId();
-  return (
-    <div className="card p-3 sm:p-4">
-      <div className="mb-2 flex flex-wrap items-center gap-2">
-        <label htmlFor={id} className="text-sm font-semibold">
-          {label}
-        </label>
-        <div className="ml-auto flex gap-2">
-          <button type="button" className="btn btn-secondary min-h-9 px-3 text-sm" onClick={() => fileRef.current?.click()}>
-            <FileText size={16} aria-hidden="true" /> {common.textTool.openFile}
-          </button>
-          <button type="button" className="btn btn-ghost min-h-9 px-3 text-sm" onClick={() => box.change("")} disabled={!box.text}>
-            <X size={16} aria-hidden="true" /> {common.textTool.clear}
-          </button>
-        </div>
-        <input
-          ref={fileRef}
-          type="file"
-          accept=".txt,.md,.csv,.tsv,.html,.htm,.xml,.json,.srt,.vcf,.eml,.log,text/*"
-          className="sr-only"
-          tabIndex={-1}
-          aria-hidden="true"
-          data-testid="text-file-input"
-          onChange={(e) => {
-            void box.open(e.target.files?.[0]);
-            e.target.value = "";
-          }}
-        />
-      </div>
-      <textarea id={id} className={`input ${rows} w-full resize-y py-3 font-[inherit] leading-relaxed`} value={box.text} onChange={(e) => box.change(e.target.value)} placeholder={placeholder} spellCheck={false} data-testid="text-input" />
-      {box.notice && (
-        <p role="status" className="text-muted mt-2 text-sm">
-          {box.notice}
-        </p>
-      )}
-    </div>
-  );
-}
 
 function Stats({ label, cells }: { label: string; cells: [string, string, string][] }) {
   return (

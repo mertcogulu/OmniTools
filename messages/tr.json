@@ -155,7 +155,7 @@
       "archiveContents": "Arşivdeki dosyalar",
       "privacyBodyText": "Bu araç {engine} kullanarak tamamen tarayıcınızda çalışır. Metniniz gönderilmez, saklanmaz ve kimse tarafından görülmez. Sayfa yüklendikten sonra internet bağlantınızı kesseniz bile çalışmaya devam eder.",
       "textInput": "Yazdığınız veya yapıştırdığınız metin",
-      "reportOutput": "Sayfada sayımlar",
+      "reportOutput": "Sonuç sayfada gösterilir",
       "privacyBodyGenerated": "Bu araç {engine} kullanarak tamamen tarayıcınızda çalışır. Hiçbir şey gönderilmez, saklanmaz veya kimse tarafından görülmez. Sayfa yüklendikten sonra internet bağlantınızı kesseniz bile çalışmaya devam eder.",
       "noInput": "Yüklenecek bir şey yok: yalnızca ayarlar",
       "valuesInput": "Yazdığınız sayılar",
@@ -863,6 +863,67 @@
         "not_number": "Karşılaştırılacak bir sayı girin, örneğin 10 veya 2,5."
       },
       "note": "Başlık satırı en üstte kalır. Çıktı, girişin ayracını kullanır; indirilen dosya Excel için UTF-8 işaretiyle başlar."
+    },
+    "xml": {
+      "indent": "Girinti",
+      "jsonIndent": "JSON girintisi",
+      "indent2": "2 boşluk",
+      "indent4": "4 boşluk",
+      "tab": "Sekme",
+      "minify": "Küçült (tek satır)",
+      "keepComments": "Yorumları koru",
+      "prefix": "Öznitelik ön eki",
+      "typed": "Sayılar ve true/false JSON türü olsun",
+      "alwaysArray": "Alt öğeler için her zaman dizi kullan",
+      "rootName": "Kök öğe",
+      "itemName": "Dizi öğesi adı",
+      "declaration": "XML bildirimi ekle",
+      "summary": "Kök <{root}> · {elements} öğe · {attributes} öznitelik · derinlik {depth}",
+      "valid": "XML iyi biçimli.",
+      "doctype": "Belgede bir DOCTYPE var. Varlıkları genişletilmez ve harici DTD yüklenmez; DTD'ye göre geçerlilik denetlenmez.",
+      "namespaces": "Ad alanları: {list}",
+      "renamed": "“{from}” anahtarı geçerli bir XML adı değil, bu yüzden <{to}> oldu.",
+      "errorAt": "Satır {line}, sütun {column}:",
+      "jsonError": "Geçersiz JSON: {reason}",
+      "jsonReasons": {
+        "unexpected_end": "metin erken bitiyor.",
+        "unexpected_character": "beklenmeyen karakter.",
+        "bad_string": "geçersiz dize.",
+        "bad_number": "geçersiz sayı.",
+        "trailing_content": "değerden sonra fazladan metin var.",
+        "too_deep": "iç içe geçme çok derin."
+      },
+      "download": "{file} indir",
+      "output": {
+        "format": "Biçimlendirilmiş XML",
+        "xml2json": "JSON",
+        "json2xml": "XML"
+      },
+      "errors": {
+        "unexpected_end": "Belge erken bitiyor.",
+        "unexpected_character": "Burada beklenmeyen bir karakter var.",
+        "mismatched_tag": "</{name}> kapanış etiketi açık olan <{expected}> ile eşleşmiyor.",
+        "unclosed_tag": "<{name}> hiç kapatılmamış.",
+        "unexpected_close": "Hiçbir öğe açılmadan bir kapanış etiketi geliyor.",
+        "duplicate_attribute": "“{name}” özniteliği aynı etikette iki kez geçiyor.",
+        "bad_attribute": "Öznitelik değerleri tırnak içinde olmalı ve “<” içeremez.",
+        "bad_entity": "“&” bir varlık başlatmalıdır (&amp; veya &#169; gibi) — düz ve işareti için &amp; yazın.",
+        "undefined_entity": "&{name}; XML'de tanımlı değil (bir DTD daha fazlasını tanımlamadıkça yalnızca &lt; &gt; &amp; &quot; &apos; tanımlıdır). &#160; gibi sayısal bir başvuru kullanın.",
+        "multiple_roots": "Bir XML belgesinin yalnızca bir kök öğesi olabilir.",
+        "no_root": "Kök öğe yok.",
+        "text_outside_root": "Kök öğenin dışında metne izin verilmez.",
+        "bad_name": "Geçersiz ad: öğe ve öznitelik adları rakam, boşluk veya noktalama ile başlayamaz.",
+        "misplaced_declaration": "<?xml …?> bildirimi belgenin en başında olmalıdır.",
+        "bad_comment": "Yorumlar “--” içeremez ve “-” ile bitemez.",
+        "bad_cdata_end": "Metinde “]]>” kullanılamaz; ]]&gt; yazın.",
+        "too_deep": "İç içe geçme çok derin (1.000 düzeyden fazla)."
+      },
+      "notes": {
+        "format": "Metin, öznitelik değerleri ve varlıklar olduğu gibi korunur; karışık metinli veya xml:space=\"preserve\" olan öğeler yazıldığı gibi kalır, böylece içeriğe boşluk eklenmez.",
+        "validate": "XML 1.0 iyi biçimliliğini denetler (etiketler, öznitelikler, varlıklar, tek kök). DTD veya XML Schema'ya göre doğrulama yapmaz.",
+        "xml2json": "Özniteliklere ön ek eklenir, yinelenen öğeler dizi olur, karışık metin “#text” içine konur. Yorumlar ve işleme talimatları atılır.",
+        "json2xml": "Ön ekli anahtarlar öznitelik, “#text” öğe metni olur. Diziler öğeyi yineler; sayılar JSON'daki gibi aynen yazılır."
+      }
     }
   },
   "home": {
@@ -8320,6 +8381,166 @@
           "semicolon": "Noktalı virgül"
         },
         "download": ".txt indir"
+      }
+    },
+    "xml-formatter": {
+      "name": "XML biçimlendirici",
+      "short": "XML'i metnini değiştirmeden düzenli hale getirin veya küçültün.",
+      "metaTitle": "XML biçimlendirici — XML güzelleştirme ve küçültme",
+      "metaDescription": "XML'i 2 veya 4 boşluk ya da sekmeyle biçimlendirin veya tek satıra küçültün. Metin, öznitelikler, varlıklar, CDATA ve karışık içerik aynen korunur; hatalar satır ve sütunuyla gösterilir. Gizli, tarayıcınızda.",
+      "keywords": [
+        "xml biçimlendirici",
+        "xml güzelleştirici",
+        "xml düzenleme",
+        "xml küçültme",
+        "online xml formatlama"
+      ],
+      "howTo": [
+        "XML yapıştırın veya bir dosya açın.",
+        "Girintiyi seçin veya küçültün.",
+        "Sonucu kopyalayın veya indirin."
+      ],
+      "faq": [
+        {
+          "q": "Biçimlendirme verilerimi değiştirir mi?",
+          "a": "Hayır. Yalnızca öğeler arasındaki boşluklar değişir. Metin, öznitelik değerleri, varlıklar ve CDATA korunur; karışık metinli veya xml:space=\"preserve\" olan öğeler yazıldığı gibi bırakılır."
+        },
+        {
+          "q": "Geçersiz XML'de ne oluyor?",
+          "a": "Hiçbir şey biçimlendirilmez; ilk hatanın tam satırını ve sütununu açıklamasıyla görürsünüz."
+        },
+        {
+          "q": "Yorumlar korunuyor mu?",
+          "a": "Varsayılan olarak evet. Örneğin küçültürken atmak için “Yorumları koru” seçeneğini kapatın."
+        },
+        {
+          "q": "Verilerim yükleniyor mu?",
+          "a": "Hayır. Ayrıştırma ve dönüştürme tarayıcınızda çalışır; hiçbir şey yüklenmez, saklanmaz veya kaydedilmez ve hiçbir harici DTD ya da varlık indirilmez."
+        }
+      ],
+      "ui": {
+        "inputLabel": "XML",
+        "placeholder": "XML yapıştırın veya bir dosya açın…"
+      }
+    },
+    "xml-validator": {
+      "name": "XML doğrulayıcı",
+      "short": "XML'in iyi biçimli olduğunu denetleyin ve hatayı tam yerinde bulun.",
+      "metaTitle": "XML doğrulayıcı — iyi biçimli XML denetimi",
+      "metaDescription": "XML'i iyi biçimlilik açısından denetleyin: eşleşmeyen veya kapanmamış etiketler, yinelenen veya tırnaksız öznitelikler, hatalı varlıklar, birden çok kök. Satır, sütun ve anlaşılır bir açıklama alın. Gizli, tarayıcınızda.",
+      "keywords": [
+        "xml doğrulayıcı",
+        "xml kontrol",
+        "xml sözdizimi denetimi",
+        "online xml doğrulama",
+        "xml hata bulma"
+      ],
+      "howTo": [
+        "XML yapıştırın veya bir dosya açın.",
+        "Sonuç siz yazarken görünür.",
+        "Bildirilen satırı düzeltin veya onayı kopyalayın."
+      ],
+      "faq": [
+        {
+          "q": "XSD veya DTD'ye göre doğruluyor mu?",
+          "a": "Hayır. Her ayrıştırıcının gerektirdiği XML 1.0 iyi biçimliliğini denetler. Şema doğrulaması şema dosyasını ve çok daha büyük bir motoru gerektirir."
+        },
+        {
+          "q": "&nbsp; neden hata?",
+          "a": "XML yalnızca &lt; &gt; &amp; &quot; ve &apos; varlıklarını tanımlar. &nbsp; gibi HTML varlıkları bir DTD gerektirir; bunun yerine &#160; gibi sayısal bir başvuru kullanın."
+        },
+        {
+          "q": "Metinde neden “&” kullanamıyorum?",
+          "a": "XML'de ve işareti her zaman bir varlık başlatır. Düz ve işareti için &amp; yazın, örneğin AT&amp;T."
+        },
+        {
+          "q": "Verilerim yükleniyor mu?",
+          "a": "Hayır. Ayrıştırma ve dönüştürme tarayıcınızda çalışır; hiçbir şey yüklenmez, saklanmaz veya kaydedilmez ve hiçbir harici DTD ya da varlık indirilmez."
+        }
+      ],
+      "ui": {
+        "inputLabel": "XML",
+        "placeholder": "XML yapıştırın veya bir dosya açın…"
+      }
+    },
+    "xml-to-json": {
+      "name": "XML'den JSON'a dönüştürücü",
+      "short": "XML'i öznitelikleri, dizileri ve metni öngörülebilir şekilde JSON'a çevirin.",
+      "metaTitle": "XML'den JSON'a dönüştürücü — ücretsiz ve gizli",
+      "metaDescription": "XML'i JSON'a dönüştürün: seçtiğiniz ön ekle öznitelikler, dizi olarak yinelenen öğeler, çözülen CDATA ve varlıklar, isteğe bağlı sayı ve mantıksal değerler. Hatalar satır ve sütunuyla gösterilir. Gizli, tarayıcınızda.",
+      "keywords": [
+        "xml json dönüştürme",
+        "xml'den json'a",
+        "xml json çevirici",
+        "online xml ayrıştırıcı",
+        "xml to json"
+      ],
+      "howTo": [
+        "XML yapıştırın veya bir dosya açın.",
+        "Öznitelik ön ekini, dizi ve tür seçeneklerini belirleyin.",
+        "JSON'u kopyalayın veya data.json olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Öznitelikler nasıl gösteriliyor?",
+          "a": "Ön ekli anahtarlar olarak (varsayılan “@”); <price currency=\"TRY\">10</price> şuna dönüşür: {\"@currency\": \"TRY\", \"#text\": \"10\"}."
+        },
+        {
+          "q": "Ne zaman dizi oluşuyor?",
+          "a": "Bir öğe adı kardeşleri arasında yinelendiğinde. Liste tek öğeli olduğunda kodun bozulmaması için sabit bir yapı istiyorsanız “Her zaman dizi kullan”ı açın."
+        },
+        {
+          "q": "Değerler sayıya çevriliyor mu?",
+          "a": "Varsayılan olarak hayır; çünkü XML'de tür yoktur ve 007 veya 1.10 gibi değerler değişirdi. Düz sayıları ve true/false'u çevirmek için seçeneği açın."
+        },
+        {
+          "q": "Verilerim yükleniyor mu?",
+          "a": "Hayır. Ayrıştırma ve dönüştürme tarayıcınızda çalışır; hiçbir şey yüklenmez, saklanmaz veya kaydedilmez ve hiçbir harici DTD ya da varlık indirilmez."
+        }
+      ],
+      "ui": {
+        "inputLabel": "XML",
+        "placeholder": "XML yapıştırın veya bir dosya açın…"
+      }
+    },
+    "json-to-xml": {
+      "name": "JSON'dan XML'e dönüştürücü",
+      "short": "JSON'u öznitelikler ve aynen korunan sayılarla iyi biçimli XML'e çevirin.",
+      "metaTitle": "JSON'dan XML'e dönüştürücü — ücretsiz ve gizli",
+      "metaDescription": "JSON'u iyi biçimli XML'e dönüştürün: ön ekli anahtarlar öznitelik olur, diziler öğeyi yineler, sayılar aynen kalır, geçersiz anahtar adları düzeltilip bildirilir. Kök ve öğe adlarını seçin. Gizli, tarayıcınızda.",
+      "keywords": [
+        "json xml dönüştürme",
+        "json'dan xml'e",
+        "json xml çevirici",
+        "online json to xml",
+        "json ile xml oluşturma"
+      ],
+      "howTo": [
+        "JSON yapıştırın veya bir dosya açın.",
+        "Kök ve öğe adlarını ve öznitelik ön ekini belirleyin.",
+        "XML'i kopyalayın veya data.xml olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Öznitelik nasıl oluşturulur?",
+          "a": "Anahtara ön ek ekleyin (varsayılan “@”): {\"@id\": 7} id=\"7\" olur. “#text” anahtarı öğenin metni olur."
+        },
+        {
+          "q": "Geçerli XML adı olmayan anahtarlara ne oluyor?",
+          "a": "Boşluklar ve diğer geçersiz karakterler alt çizgiye dönüşür, rakamla başlayanlara alt çizgi eklenir: “first name” → <first_name>, “2nd” → <_2nd>. Her değişiklik listelenir."
+        },
+        {
+          "q": "Sonucu geri dönüştürebilir miyim?",
+          "a": "Evet. XML'den JSON'a dönüştürücü aynı kuralları kullanır, böylece veriler gidiş-dönüşte korunur."
+        },
+        {
+          "q": "Verilerim yükleniyor mu?",
+          "a": "Hayır. Ayrıştırma ve dönüştürme tarayıcınızda çalışır; hiçbir şey yüklenmez, saklanmaz veya kaydedilmez ve hiçbir harici DTD ya da varlık indirilmez."
+        }
+      ],
+      "ui": {
+        "inputLabel": "JSON",
+        "placeholder": "JSON yapıştırın veya bir dosya açın…"
       }
     }
   }

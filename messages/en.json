@@ -155,7 +155,7 @@
       "archiveContents": "Files from the archive",
       "privacyBodyText": "This tool runs entirely in your browser using {engine}. Your text is not sent, stored or seen by anyone. You can disconnect from the internet after the page loads and it still works.",
       "textInput": "Text you type or paste",
-      "reportOutput": "Counts on the page",
+      "reportOutput": "Result shown on the page",
       "privacyBodyGenerated": "This tool runs entirely in your browser using {engine}. Nothing is sent, stored or seen by anyone. You can disconnect from the internet after the page loads and it still works.",
       "noInput": "Nothing to upload: settings only",
       "valuesInput": "Numbers you type",
@@ -863,6 +863,67 @@
         "not_number": "Enter a number to compare with, such as 10 or 2.5."
       },
       "note": "The header row stays at the top. The output uses the input's delimiter; the download starts with a UTF-8 marker for Excel."
+    },
+    "xml": {
+      "indent": "Indentation",
+      "jsonIndent": "JSON indentation",
+      "indent2": "2 spaces",
+      "indent4": "4 spaces",
+      "tab": "Tab",
+      "minify": "Minify (one line)",
+      "keepComments": "Keep comments",
+      "prefix": "Attribute prefix",
+      "typed": "Numbers and true/false as JSON types",
+      "alwaysArray": "Always use arrays for child elements",
+      "rootName": "Root element",
+      "itemName": "Array item element",
+      "declaration": "Add XML declaration",
+      "summary": "Root <{root}> · {elements} elements · {attributes} attributes · depth {depth}",
+      "valid": "Well-formed XML.",
+      "doctype": "The document has a DOCTYPE. Its entities are not expanded and no external DTD is loaded; validity against the DTD isn't checked.",
+      "namespaces": "Namespaces: {list}",
+      "renamed": "Key “{from}” isn't a valid XML name, so it became <{to}>.",
+      "errorAt": "Line {line}, column {column}:",
+      "jsonError": "Invalid JSON: {reason}",
+      "jsonReasons": {
+        "unexpected_end": "the text ends too early.",
+        "unexpected_character": "unexpected character.",
+        "bad_string": "invalid string.",
+        "bad_number": "invalid number.",
+        "trailing_content": "extra text after the value.",
+        "too_deep": "nested too deeply."
+      },
+      "download": "Download {file}",
+      "output": {
+        "format": "Formatted XML",
+        "xml2json": "JSON",
+        "json2xml": "XML"
+      },
+      "errors": {
+        "unexpected_end": "The document ends too early.",
+        "unexpected_character": "Unexpected character here.",
+        "mismatched_tag": "Closing tag </{name}> doesn't match the open <{expected}>.",
+        "unclosed_tag": "<{name}> is never closed.",
+        "unexpected_close": "A closing tag appears before any element is open.",
+        "duplicate_attribute": "Attribute “{name}” appears twice in the same tag.",
+        "bad_attribute": "Attribute values need quotes and can't contain “<”.",
+        "bad_entity": "“&” must start an entity such as &amp; or &#169; — write &amp; for a literal ampersand.",
+        "undefined_entity": "&{name}; isn't defined in XML (only &lt; &gt; &amp; &quot; &apos; are, unless a DTD defines more). Use a numeric reference such as &#160;.",
+        "multiple_roots": "An XML document can have only one root element.",
+        "no_root": "There is no root element.",
+        "text_outside_root": "Text isn't allowed outside the root element.",
+        "bad_name": "Invalid name: element and attribute names can't start with a digit, space or punctuation.",
+        "misplaced_declaration": "The <?xml …?> declaration must be the very first thing in the document.",
+        "bad_comment": "Comments can't contain “--” or end with “-”.",
+        "bad_cdata_end": "“]]>” isn't allowed in text; write ]]&gt;.",
+        "too_deep": "Nested too deeply (over 1,000 levels)."
+      },
+      "notes": {
+        "format": "Text, attribute values and entities are kept exactly; elements with mixed text or xml:space=\"preserve\" stay as written so no whitespace is added to content.",
+        "validate": "Checks XML 1.0 well-formedness (tags, attributes, entities, one root). It doesn't validate against a DTD or XML Schema.",
+        "xml2json": "Attributes get the prefix, repeated elements become arrays, mixed text goes in “#text”. Comments and processing instructions are dropped.",
+        "json2xml": "Keys with the prefix become attributes and “#text” becomes element text. Arrays repeat the element; numbers are written exactly as in the JSON."
+      }
     }
   },
   "home": {
@@ -8320,6 +8381,166 @@
           "semicolon": "Semicolons"
         },
         "download": "Download .txt"
+      }
+    },
+    "xml-formatter": {
+      "name": "XML formatter",
+      "short": "Pretty-print or minify XML without changing its text.",
+      "metaTitle": "XML formatter — beautify and minify XML online",
+      "metaDescription": "Format XML with 2 or 4 spaces or tabs, or minify it to one line. Text, attributes, entities, CDATA and mixed content stay exactly as written, and errors show the line and column. Private, in your browser.",
+      "keywords": [
+        "xml formatter",
+        "xml beautifier",
+        "pretty print xml",
+        "xml minifier",
+        "format xml online"
+      ],
+      "howTo": [
+        "Paste XML or open a file.",
+        "Choose the indentation, or minify.",
+        "Copy the result or download it."
+      ],
+      "faq": [
+        {
+          "q": "Will formatting change my data?",
+          "a": "No. Only whitespace between elements changes. Text, attribute values, entities and CDATA are kept, and elements with mixed text or xml:space=\"preserve\" are left as written."
+        },
+        {
+          "q": "What happens with invalid XML?",
+          "a": "Nothing is formatted; you see the exact line and column of the first error with an explanation."
+        },
+        {
+          "q": "Are comments kept?",
+          "a": "Yes by default. Turn off “Keep comments” to drop them, for example when minifying."
+        },
+        {
+          "q": "Is my data uploaded?",
+          "a": "No. Parsing and conversion run in your browser; nothing is uploaded, stored or logged, and no external DTD or entity is ever fetched."
+        }
+      ],
+      "ui": {
+        "inputLabel": "XML",
+        "placeholder": "Paste XML or open a file…"
+      }
+    },
+    "xml-validator": {
+      "name": "XML validator",
+      "short": "Check that XML is well-formed and find the exact error.",
+      "metaTitle": "XML validator — check well-formed XML online",
+      "metaDescription": "Check XML for well-formedness: mismatched or unclosed tags, duplicate or unquoted attributes, bad entities, several roots. Get the line, column and a plain explanation. Private, in your browser.",
+      "keywords": [
+        "xml validator",
+        "check xml",
+        "xml syntax checker",
+        "validate xml online",
+        "xml lint"
+      ],
+      "howTo": [
+        "Paste XML or open a file.",
+        "The result appears as you type.",
+        "Fix the reported line, or copy the confirmation."
+      ],
+      "faq": [
+        {
+          "q": "Does it validate against an XSD or DTD?",
+          "a": "No. It checks XML 1.0 well-formedness, which every parser requires. Schema validation would need the schema file and a much larger engine."
+        },
+        {
+          "q": "Why is &nbsp; an error?",
+          "a": "XML defines only &lt; &gt; &amp; &quot; and &apos;. HTML entities such as &nbsp; need a DTD; use a numeric reference like &#160; instead."
+        },
+        {
+          "q": "Why can't I use “&” in text?",
+          "a": "In XML an ampersand always starts an entity. Write &amp; for a literal ampersand, for example AT&amp;T."
+        },
+        {
+          "q": "Is my data uploaded?",
+          "a": "No. Parsing and conversion run in your browser; nothing is uploaded, stored or logged, and no external DTD or entity is ever fetched."
+        }
+      ],
+      "ui": {
+        "inputLabel": "XML",
+        "placeholder": "Paste XML or open a file…"
+      }
+    },
+    "xml-to-json": {
+      "name": "XML to JSON converter",
+      "short": "Convert XML to JSON with attributes, arrays and text handled predictably.",
+      "metaTitle": "XML to JSON converter — free and private",
+      "metaDescription": "Convert XML to JSON: attributes with a prefix you choose, repeated elements as arrays, CDATA and entities decoded, optional numbers and booleans. Errors show the line and column. Private, in your browser.",
+      "keywords": [
+        "xml to json",
+        "convert xml to json",
+        "xml json converter",
+        "xml parser online",
+        "xml to json online"
+      ],
+      "howTo": [
+        "Paste XML or open a file.",
+        "Choose the attribute prefix and array and type options.",
+        "Copy the JSON or download data.json."
+      ],
+      "faq": [
+        {
+          "q": "How are attributes represented?",
+          "a": "As keys with a prefix, “@” by default, so <price currency=\"TRY\">10</price> becomes {\"@currency\": \"TRY\", \"#text\": \"10\"}."
+        },
+        {
+          "q": "When do I get an array?",
+          "a": "When an element name repeats among its siblings. Turn on “Always use arrays” for a stable shape, so code doesn't break when a list has one item."
+        },
+        {
+          "q": "Are values converted to numbers?",
+          "a": "Not by default, because XML has no types and values like 007 or 1.10 would change. Turn on the option to convert plain numbers and true/false."
+        },
+        {
+          "q": "Is my data uploaded?",
+          "a": "No. Parsing and conversion run in your browser; nothing is uploaded, stored or logged, and no external DTD or entity is ever fetched."
+        }
+      ],
+      "ui": {
+        "inputLabel": "XML",
+        "placeholder": "Paste XML or open a file…"
+      }
+    },
+    "json-to-xml": {
+      "name": "JSON to XML converter",
+      "short": "Convert JSON to well-formed XML, with attributes and exact numbers.",
+      "metaTitle": "JSON to XML converter — free and private",
+      "metaDescription": "Convert JSON to well-formed XML: prefixed keys become attributes, arrays repeat elements, numbers stay exact, invalid key names are fixed and reported. Choose root and item names. Private, in your browser.",
+      "keywords": [
+        "json to xml",
+        "convert json to xml",
+        "json xml converter",
+        "json to xml online",
+        "generate xml from json"
+      ],
+      "howTo": [
+        "Paste JSON or open a file.",
+        "Set the root and item element names and the attribute prefix.",
+        "Copy the XML or download data.xml."
+      ],
+      "faq": [
+        {
+          "q": "How do I create attributes?",
+          "a": "Prefix the key, “@” by default: {\"@id\": 7} becomes id=\"7\". A “#text” key becomes the element's text."
+        },
+        {
+          "q": "What happens to keys that aren't valid XML names?",
+          "a": "Spaces and other invalid characters become underscores and a leading digit gets an underscore, so “first name” → <first_name> and “2nd” → <_2nd>. Every change is listed."
+        },
+        {
+          "q": "Can I convert the result back?",
+          "a": "Yes. The XML to JSON converter uses the same conventions, so data survives the round trip."
+        },
+        {
+          "q": "Is my data uploaded?",
+          "a": "No. Parsing and conversion run in your browser; nothing is uploaded, stored or logged, and no external DTD or entity is ever fetched."
+        }
+      ],
+      "ui": {
+        "inputLabel": "JSON",
+        "placeholder": "Paste JSON or open a file…"
       }
     }
   }
