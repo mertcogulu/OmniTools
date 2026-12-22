@@ -933,6 +933,25 @@
       "hashing": "Reading {done} of {total}",
       "tooBig": "{name}: {algorithm} can only check files up to {size} in the browser. Use SHA-256 or MD5, which read files of any size.",
       "failed": "A file couldn't be read. It may have been moved or changed; choose it again."
+    },
+    "css": {
+      "indent": "Indentation",
+      "indent2": "2 spaces",
+      "indent4": "4 spaces",
+      "tab": "Tab",
+      "selectorPerLine": "One selector per line",
+      "keepLicense": "Keep /*! licence */ comments",
+      "removeEmpty": "Remove empty rules",
+      "summary": "{rules} rules · {declarations} declarations",
+      "saved": "{before} → {after} ({percent}% smaller)",
+      "errorAt": "Line {line}:",
+      "errors": {
+        "unclosed_comment": "a comment is opened with /* but never closed.",
+        "unclosed_string": "a quoted string isn't closed on the same line.",
+        "unexpected_brace": "there is a } without a matching {.",
+        "unclosed_block": "a { opened here is never closed."
+      },
+      "note": "Selectors, values and their order are kept exactly as written; only whitespace, comments and punctuation that CSS ignores change."
     }
   },
   "home": {
@@ -9097,6 +9116,88 @@
         "largest": "Largest files",
         "csv": "Every file (CSV)",
         "note": "Sizes are exact file sizes, not space used on disk."
+      }
+    },
+    "css-formatter": {
+      "name": "CSS formatter",
+      "short": "Format and indent CSS so it's easy to read, including nested rules and media queries.",
+      "metaTitle": "CSS formatter — beautify and indent CSS online, privately",
+      "metaDescription": "Beautify minified or messy CSS: consistent indentation, one declaration per line, selectors on their own lines, media queries and CSS nesting handled. Reports syntax errors with a line number. Private, in your browser.",
+      "keywords": [
+        "css formatter",
+        "css beautifier",
+        "format css online",
+        "prettify css",
+        "unminify css"
+      ],
+      "howTo": [
+        "Paste CSS or open a .css file.",
+        "Choose the indentation and whether to split selector lists.",
+        "Copy the result or download styles.css."
+      ],
+      "faq": [
+        {
+          "q": "Does it change how my CSS behaves?",
+          "a": "No. Only whitespace changes (and a missing final semicolon is added); selectors, values, comments and the order of rules stay exactly as written."
+        },
+        {
+          "q": "Does it support modern CSS?",
+          "a": "Yes. Media and container queries, @supports, @layer, custom properties and native CSS nesting are formatted as blocks; values such as calc() and url() are kept as they are."
+        },
+        {
+          "q": "What if my CSS has an error?",
+          "a": "Unclosed comments, strings and braces are reported with the line number instead of producing broken output."
+        },
+        {
+          "q": "Is my CSS uploaded?",
+          "a": "No. Formatting runs in your browser; nothing is uploaded, stored or logged, and URLs in the stylesheet are never fetched."
+        }
+      ],
+      "ui": {
+        "inputLabel": "CSS",
+        "placeholder": "Paste CSS or open a file…",
+        "output": "Formatted CSS"
+      }
+    },
+    "css-minifier": {
+      "name": "CSS minifier",
+      "short": "Minify CSS by removing whitespace and comments, safely, and see how much smaller it gets.",
+      "metaTitle": "CSS minifier — compress CSS online, privately",
+      "metaDescription": "Shrink CSS for production: removes comments, whitespace and last semicolons without touching values, keeps /*! licence */ comments, optionally drops empty rules, and shows the size saved. Private, in your browser.",
+      "keywords": [
+        "css minifier",
+        "minify css",
+        "compress css",
+        "css compressor",
+        "reduce css size"
+      ],
+      "howTo": [
+        "Paste CSS or open a .css file.",
+        "Choose whether to keep licence comments and remove empty rules.",
+        "Copy the result or download styles.min.css."
+      ],
+      "faq": [
+        {
+          "q": "Is minification safe?",
+          "a": "It only removes whitespace and comments where CSS ignores them. Spaces that matter, such as in calc(1px + 2px), descendant selectors and values like “0 auto”, are kept."
+        },
+        {
+          "q": "Does it rewrite colours or merge rules?",
+          "a": "No. Advanced optimisations (shortening colours, merging rules) can change behaviour in edge cases, so values and rules are kept exactly as written."
+        },
+        {
+          "q": "Why keep /*! comments?",
+          "a": "By convention, comments starting with /*! hold licence notices that must stay with the code."
+        },
+        {
+          "q": "Is my CSS uploaded?",
+          "a": "No. Formatting runs in your browser; nothing is uploaded, stored or logged, and URLs in the stylesheet are never fetched."
+        }
+      ],
+      "ui": {
+        "inputLabel": "CSS",
+        "placeholder": "Paste CSS or open a file…",
+        "output": "Minified CSS"
       }
     }
   }

@@ -933,6 +933,25 @@
       "hashing": "{total} içinden {done} okundu",
       "tooBig": "{name}: {algorithm} tarayıcıda en fazla {size} boyutundaki dosyaları denetleyebilir. Her boyutta dosyayı okuyabilen SHA-256 veya MD5'i kullanın.",
       "failed": "Bir dosya okunamadı. Taşınmış veya değişmiş olabilir; yeniden seçin."
+    },
+    "css": {
+      "indent": "Girinti",
+      "indent2": "2 boşluk",
+      "indent4": "4 boşluk",
+      "tab": "Sekme",
+      "selectorPerLine": "Her seçici ayrı satırda",
+      "keepLicense": "/*! lisans */ yorumlarını koru",
+      "removeEmpty": "Boş kuralları kaldır",
+      "summary": "{rules} kural · {declarations} bildirim",
+      "saved": "{before} → {after} (%{percent} daha küçük)",
+      "errorAt": "Satır {line}:",
+      "errors": {
+        "unclosed_comment": "bir yorum /* ile açılmış ama kapatılmamış.",
+        "unclosed_string": "tırnaklı bir metin aynı satırda kapatılmamış.",
+        "unexpected_brace": "eşi olmayan bir } var.",
+        "unclosed_block": "burada açılan bir { hiç kapatılmamış."
+      },
+      "note": "Seçiciler, değerler ve sıraları tam yazıldığı gibi korunur; yalnızca CSS'in yok saydığı boşluklar, yorumlar ve noktalama değişir."
     }
   },
   "home": {
@@ -9097,6 +9116,88 @@
         "largest": "En büyük dosyalar",
         "csv": "Tüm dosyalar (CSV)",
         "note": "Boyutlar diskte kullanılan alan değil, tam dosya boyutlarıdır."
+      }
+    },
+    "css-formatter": {
+      "name": "CSS biçimlendirici",
+      "short": "CSS'i okunması kolay olacak şekilde biçimlendirin ve girintileyin; iç içe kurallar ve medya sorguları dahil.",
+      "metaTitle": "CSS biçimlendirici — CSS'i çevrimiçi güzelleştirin ve girintileyin, gizli",
+      "metaDescription": "Küçültülmüş veya dağınık CSS'i güzelleştirin: tutarlı girinti, her satırda bir bildirim, ayrı satırlarda seçiciler; medya sorguları ve CSS iç içe yazımı desteklenir. Söz dizimi hatalarını satır numarasıyla bildirir. Gizli, tarayıcınızda.",
+      "keywords": [
+        "css biçimlendirici",
+        "css güzelleştirici",
+        "css düzenleme",
+        "css girintileme",
+        "küçültülmüş css açma"
+      ],
+      "howTo": [
+        "CSS yapıştırın veya bir .css dosyası açın.",
+        "Girintiyi ve seçici listelerinin bölünüp bölünmeyeceğini seçin.",
+        "Sonucu kopyalayın veya styles.css olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "CSS'imin davranışını değiştirir mi?",
+          "a": "Hayır. Yalnızca boşluklar değişir (eksik son noktalı virgül eklenir); seçiciler, değerler, yorumlar ve kuralların sırası tam yazıldığı gibi kalır."
+        },
+        {
+          "q": "Modern CSS'i destekliyor mu?",
+          "a": "Evet. Medya ve kapsayıcı sorguları, @supports, @layer, özel özellikler ve yerel CSS iç içe yazımı blok olarak biçimlendirilir; calc() ve url() gibi değerler olduğu gibi korunur."
+        },
+        {
+          "q": "CSS'imde hata varsa ne olur?",
+          "a": "Kapatılmamış yorumlar, metinler ve süslü parantezler bozuk bir çıktı üretmek yerine satır numarasıyla bildirilir."
+        },
+        {
+          "q": "CSS'im yükleniyor mu?",
+          "a": "Hayır. Biçimlendirme tarayıcınızda çalışır; hiçbir şey yüklenmez, saklanmaz veya kaydedilmez ve stil dosyasındaki adresler asla açılmaz."
+        }
+      ],
+      "ui": {
+        "inputLabel": "CSS",
+        "placeholder": "CSS yapıştırın veya bir dosya açın…",
+        "output": "Biçimlendirilmiş CSS"
+      }
+    },
+    "css-minifier": {
+      "name": "CSS küçültücü",
+      "short": "CSS'i boşlukları ve yorumları güvenle kaldırarak küçültün, ne kadar küçüldüğünü görün.",
+      "metaTitle": "CSS küçültücü — CSS'i çevrimiçi sıkıştırın, gizli",
+      "metaDescription": "Yayın için CSS'i küçültün: değerlere dokunmadan yorumları, boşlukları ve son noktalı virgülleri kaldırır, /*! lisans */ yorumlarını korur, isteğe bağlı olarak boş kuralları siler ve kazanılan boyutu gösterir. Gizli, tarayıcınızda.",
+      "keywords": [
+        "css küçültücü",
+        "css küçültme",
+        "css sıkıştırma",
+        "css minify",
+        "css boyutunu azaltma"
+      ],
+      "howTo": [
+        "CSS yapıştırın veya bir .css dosyası açın.",
+        "Lisans yorumlarının korunup korunmayacağını ve boş kuralların kaldırılıp kaldırılmayacağını seçin.",
+        "Sonucu kopyalayın veya styles.min.css olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Küçültme güvenli mi?",
+          "a": "Yalnızca CSS'in yok saydığı yerlerdeki boşlukları ve yorumları kaldırır. calc(1px + 2px) içindekiler, alt öğe seçicileri ve “0 auto” gibi değerlerdeki önemli boşluklar korunur."
+        },
+        {
+          "q": "Renkleri yeniden yazıyor veya kuralları birleştiriyor mu?",
+          "a": "Hayır. Gelişmiş iyileştirmeler (renkleri kısaltma, kuralları birleştirme) uç durumlarda davranışı değiştirebilir; bu yüzden değerler ve kurallar tam yazıldığı gibi kalır."
+        },
+        {
+          "q": "/*! yorumları neden korunuyor?",
+          "a": "Geleneksel olarak /*! ile başlayan yorumlar, kodla birlikte kalması gereken lisans bildirimlerini içerir."
+        },
+        {
+          "q": "CSS'im yükleniyor mu?",
+          "a": "Hayır. Biçimlendirme tarayıcınızda çalışır; hiçbir şey yüklenmez, saklanmaz veya kaydedilmez ve stil dosyasındaki adresler asla açılmaz."
+        }
+      ],
+      "ui": {
+        "inputLabel": "CSS",
+        "placeholder": "CSS yapıştırın veya bir dosya açın…",
+        "output": "Küçültülmüş CSS"
       }
     }
   }
