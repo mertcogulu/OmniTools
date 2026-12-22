@@ -33,10 +33,11 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **Discount, VAT, tip, bill splitter, loan payment, compound interest** | ✅ released |
 | **Age, date difference, add to a date, business days** | ✅ released |
 | **Regex tester, text diff, code diff** | ✅ released |
+| **Dice roller, coin flip** | ✅ released |
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **83** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance). Planned (backlog, not available): **417**.
+Released tools: **85** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance). Planned (backlog, not available): **415**.
 
 | Tool | What it does |
 |---|---|
@@ -82,6 +83,7 @@ Released tools: **83** (PDF, PDF conversion, images, archives, text, developer, 
 | Business days | Count or add working days, choice of weekend, your own holiday list |
 | Regex tester | JavaScript engine in a worker stopped after 2 s; matches, groups, replacement |
 | Text diff, code diff | Minimal Myers diff with word highlights, inline or side by side, unified .diff patch |
+| Dice roller, coin flip | Up to 100 dice (d4–d100 or custom, modifier, history); up to 10,000 flips with counts and streaks |
 | JSON validator, JSON minifier | Same strict parser as the formatter: exact errors, structure summary, size before/after |
 | UUID generator | Version 4 (random) or 7 (time-ordered), up to 10,000 at once, upper case / no hyphens |
 | Unix timestamp converter | Seconds to nanoseconds (auto-detected) ⇄ ISO 8601; any time zone; exact BigInt arithmetic |

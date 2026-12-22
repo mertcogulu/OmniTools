@@ -78,7 +78,7 @@ export function makeNameListTool(kind: Kind) {
               </fieldset>
             )}
             <div>
-              <label htmlFor={nId} className="text-sm font-semibold">
+              <label htmlFor={nId} className="block text-sm font-semibold">
                 {kind === "picker" ? c.pickCount : mode === "teams" ? c.teamCount : c.teamSize}
               </label>
               <input id={nId} type="number" inputMode="numeric" min={1} className="input mt-1 w-24" value={nText} onChange={(e) => setNText(e.target.value)} onBlur={() => setNText(String(n))} />

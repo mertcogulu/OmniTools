@@ -390,3 +390,12 @@ diff. Output includes a unified patch (`diff -u` format, 3 lines of context, "No
 of file" markers); a line's newline counts as part of it, so a shared last line that ends only
 one side without a newline is written as removed and added. Tests: minimality against
 brute-force LCS on 3,000 random cases, and 400 random patches applied with `patch`.
+
+## D-030 — Dice roller and coin flip; no separate list shuffler (2026-12-22)
+Dice use `randomBelow` (crypto.getRandomValues with rejection sampling), so every face is
+exactly equally likely; coins use one random bit per flip. Unit tests include a chi-square check
+on 60,000 d6 rolls. A short roll history stays in page memory only.
+
+The catalog's "random list shuffler" (T341) is not built as its own page: the released "shuffle
+lines" tool already shuffles a list with the same cryptographic generator, and a second page
+doing the same thing would add nothing. It stays in the backlog until it has a distinct purpose.

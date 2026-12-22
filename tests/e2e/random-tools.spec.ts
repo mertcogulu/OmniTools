@@ -61,4 +61,43 @@ test.describe("Random generators", () => {
     expect(sizes.sort()).toEqual([2, 2, 3]);
     await expect(page.getByTestId("names-output")).toHaveValue(/^Takım 1\n/);
   });
+
+  test("dice roller: totals in range, modifier, custom dice and history", async ({ page, baseURL }) => {
+    const requests = recordRequests(page);
+    await page.goto("/en/tools/dice-roller/");
+    await expect(page.getByText("Possible totals: 2 to 12, average 7")).toBeVisible();
+    await page.getByTestId("dice-mod").fill("3");
+    await page.getByTestId("dice-roll").click();
+    await expect(page.getByTestId("dice-roll")).toHaveText(/Roll 2d6\+3/);
+    const total = Number(await page.getByTestId("dice-total").textContent());
+    const values = (await page.getByTestId("dice-values").getByRole("listitem").allTextContents()).map(Number);
+    expect(values).toHaveLength(2);
+    expect(values.every((v) => v >= 1 && v <= 6)).toBe(true);
+    expect(total).toBe(values[0] + values[1] + 3);
+
+    await page.getByTestId("dice-sides").selectOption("custom");
+    await page.getByTestId("dice-custom").fill("3");
+    await page.getByTestId("dice-count").fill("100");
+    await page.getByTestId("dice-mod").fill("0");
+    await page.getByTestId("dice-roll").click();
+    await expect(page.getByTestId("dice-values").getByRole("listitem")).toHaveCount(100);
+    const big = Number(await page.getByTestId("dice-total").textContent());
+    expect(big).toBeGreaterThanOrEqual(100);
+    expect(big).toBeLessThanOrEqual(300);
+    await expect(page.getByTestId("dice-history").getByRole("listitem")).toHaveCount(1);
+    assertNoFileUpload(requests, new URL(baseURL!).origin);
+  });
+
+  test("coin flip: one coin, then many with counts that add up", async ({ page }) => {
+    await page.goto("/tr/tools/coin-flip-simulator/");
+    await page.getByTestId("coin-flip").click();
+    await expect(page.getByTestId("coin-result")).toHaveText(/^(Yazı|Tura)$/);
+    await page.getByTestId("coin-count").fill("100");
+    await page.getByTestId("coin-flip").click();
+    const seq = (await page.getByTestId("coin-sequence").textContent())!;
+    expect(seq).toMatch(/^[YT]{100}$/);
+    const heads = seq.split("").filter((c) => c === "Y").length;
+    await expect(page.getByTestId("coin-stats")).toContainText(String(heads));
+    await expect(page.getByTestId("coin-stats")).toContainText(String(100 - heads));
+  });
 });

@@ -120,3 +120,30 @@ describe("passwords", () => {
     expect(strengthOf(95)).toBe("veryStrong");
   });
 });
+
+import { diceRange, flipCoins, flipStats, rollDice } from "@/tools/random/random";
+
+describe("dice and coins", () => {
+  it("rolls fair dice within range", () => {
+    const counts = new Array(7).fill(0);
+    for (let i = 0; i < 600; i++) for (const v of rollDice(100, 6)) counts[v]++;
+    expect(counts[0]).toBe(0);
+    // 60,000 rolls: each face expected 10,000; chi-square with 5 d.f. stays far below 30 for a fair die.
+    const chi = counts.slice(1).reduce((s, c) => s + (c - 10_000) ** 2 / 10_000, 0);
+    expect(chi).toBeLessThan(30);
+    expect(rollDice(3, 20).every((v) => v >= 1 && v <= 20)).toBe(true);
+    expect(() => rollDice(0, 6)).toThrow(RangeError);
+    expect(() => rollDice(101, 6)).toThrow(RangeError);
+    expect(() => rollDice(1, 1)).toThrow(RangeError);
+    expect(diceRange(2, 6, 3)).toEqual({ min: 5, max: 15, mean: 10 });
+  });
+
+  it("flips fair coins and counts streaks", () => {
+    const r = flipCoins(10_000);
+    expect(r.heads + r.tails).toBe(10_000);
+    // Within 5 standard deviations (σ = 50) of 5,000.
+    expect(Math.abs(r.heads - 5000)).toBeLessThan(250);
+    expect(flipStats([true, true, false, true, true, true, false, false])).toEqual({ heads: 5, tails: 3, longestHeads: 3, longestTails: 2 });
+    expect(() => flipCoins(10_001)).toThrow(RangeError);
+  });
+});

@@ -141,3 +141,50 @@ export function passwordEntropy(o: PasswordOptions): number {
 
 export type Strength = "weak" | "fair" | "strong" | "veryStrong";
 export const strengthOf = (bits: number): Strength => (bits < 40 ? "weak" : bits < 60 ? "fair" : bits < 80 ? "strong" : "veryStrong");
+
+export const DICE_SIDES = [4, 6, 8, 10, 12, 20, 100] as const;
+export const MAX_DICE = 100;
+export const MAX_FLIPS = 10_000;
+
+/** Roll `count` fair dice with `sides` faces each (values 1…sides). */
+export function rollDice(count: number, sides: number): number[] {
+  if (!Number.isInteger(count) || count < 1 || count > MAX_DICE) throw new RangeError(`rollDice count: ${count}`);
+  if (!Number.isInteger(sides) || sides < 2 || sides > 1000) throw new RangeError(`rollDice sides: ${sides}`);
+  return Array.from({ length: count }, () => randomBelow(sides) + 1);
+}
+
+/** Lowest and highest possible totals, and the mean, of `count` dice with a modifier. */
+export function diceRange(count: number, sides: number, modifier: number) {
+  return { min: count + modifier, max: count * sides + modifier, mean: (count * (sides + 1)) / 2 + modifier };
+}
+
+export interface FlipStats {
+  flips: boolean[]; // true = heads
+  heads: number;
+  tails: number;
+  longestHeads: number;
+  longestTails: number;
+}
+
+export function flipCoins(n: number): FlipStats {
+  if (!Number.isInteger(n) || n < 1 || n > MAX_FLIPS) throw new RangeError(`flipCoins: ${n}`);
+  // One random bit per flip, from whole random bytes.
+  const bytes = new Uint8Array(Math.ceil(n / 8));
+  crypto.getRandomValues(bytes);
+  const flips = Array.from({ length: n }, (_, i) => ((bytes[i >> 3] >> (i & 7)) & 1) === 1);
+  return { flips, ...flipStats(flips) };
+}
+
+export function flipStats(flips: boolean[]): Omit<FlipStats, "flips"> {
+  let heads = 0;
+  let longestHeads = 0;
+  let longestTails = 0;
+  let run = 0;
+  flips.forEach((f, i) => {
+    if (f) heads++;
+    run = i > 0 && flips[i - 1] === f ? run + 1 : 1;
+    if (f) longestHeads = Math.max(longestHeads, run);
+    else longestTails = Math.max(longestTails, run);
+  });
+  return { heads, tails: flips.length - heads, longestHeads, longestTails };
+}
