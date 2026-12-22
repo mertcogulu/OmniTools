@@ -8720,6 +8720,149 @@
         "inputLabel": "CSV",
         "placeholder": "Paste CSV or open a file…"
       }
+    },
+    "cron-expression-builder": {
+      "name": "Cron expression builder",
+      "short": "Build and read cron schedules and see when they will run next.",
+      "metaTitle": "Cron expression builder — crontab generator and explainer",
+      "metaDescription": "Build cron expressions from presets or field by field, read each field in plain words, and see the next 10 run times in your time zone or UTC. Supports ranges, steps, names and @daily-style macros. Private, in your browser.",
+      "keywords": [
+        "cron expression generator",
+        "crontab generator",
+        "cron schedule",
+        "cron explainer",
+        "cron next run"
+      ],
+      "howTo": [
+        "Pick a common schedule or type an expression.",
+        "Adjust single fields and read what each one means.",
+        "Check the next run times, then copy the expression."
+      ],
+      "faq": [
+        {
+          "q": "Which cron format does it use?",
+          "a": "The standard five fields used by crontab on Linux and macOS, cronie, Kubernetes CronJobs and GitHub Actions: minute, hour, day of month, month and day of week."
+        },
+        {
+          "q": "Why does my job run on more days than expected?",
+          "a": "When both day of month and day of week are restricted, cron runs on days matching either. For “the first Monday”, use a script check or the scheduler's own extension."
+        },
+        {
+          "q": "Are seconds or years supported?",
+          "a": "No. Six- and seven-field formats (Quartz, Spring) add seconds and years; this tool uses the five-field standard."
+        },
+        {
+          "q": "Is anything sent to a server?",
+          "a": "No. Everything runs in your browser; nothing you type is uploaded, stored or logged."
+        }
+      ],
+      "ui": {
+        "expression": "Cron expression",
+        "presetsLabel": "Common schedules",
+        "presets": {
+          "everyMinute": "Every minute",
+          "every5": "Every 5 minutes",
+          "hourly": "Every hour",
+          "daily": "Every day at midnight",
+          "weekdays9": "Weekdays at 9:00",
+          "weekly": "Mondays at 9:00",
+          "monthly": "1st of the month",
+          "yearly": "Every year on 1 January"
+        },
+        "fieldsLabel": "Fields",
+        "field": "Field",
+        "value": "Value",
+        "meaning": "Meaning",
+        "fields": {
+          "minute": "Minute",
+          "hour": "Hour",
+          "dom": "Day of month",
+          "month": "Month",
+          "dow": "Day of week"
+        },
+        "every": {
+          "minute": "every minute",
+          "hour": "every hour",
+          "dom": "every day",
+          "month": "every month",
+          "dow": "every day of the week"
+        },
+        "range": "{a} to {b}",
+        "stepWhole": "every {n}",
+        "stepRange": "every {n} from {a} to {b}",
+        "atTime": "Runs at {time}",
+        "orNote": "Both day of month and day of week are set, so the job runs on days that match either one (standard cron behaviour), not only days that match both.",
+        "syntax": "Syntax: * any · 5 a value · 1-5 a range · 1,15 a list · */10 every 10 · names JAN–DEC and SUN–SAT · macros @hourly @daily @weekly @monthly @yearly.",
+        "nextRuns": "Next runs",
+        "zone": "Time zone",
+        "local": "Local time ({tz})",
+        "never": "This schedule never runs (for example, 30 February).",
+        "runsNote": "Times in {tz}. Your server's cron uses its own time zone; times skipped by a daylight-saving change are left out.",
+        "errors": {
+          "field_count": "A cron expression needs 5 fields (minute hour day month weekday); this has {token}.",
+          "bad_value": "{field}: “{token}” isn't a valid value.",
+          "out_of_range": "{field}: “{token}” is out of range.",
+          "bad_step": "{field}: the step in “{token}” must be a positive number.",
+          "bad_range": "{field}: in “{token}” the start is after the end.",
+          "reboot": "@reboot runs once at start-up, so it has no schedule to show.",
+          "empty": "Enter a cron expression or pick a schedule."
+        }
+      }
+    },
+    "lorem-ipsum-generator": {
+      "name": "Lorem ipsum generator",
+      "short": "Generate placeholder text by paragraphs, sentences or words.",
+      "metaTitle": "Lorem ipsum generator — placeholder text, free",
+      "metaDescription": "Generate lorem ipsum placeholder text: choose paragraphs, sentences or words, start with the classic “Lorem ipsum dolor sit amet”, wrap in <p> tags, copy or download. Private, in your browser.",
+      "keywords": [
+        "lorem ipsum generator",
+        "placeholder text",
+        "dummy text generator",
+        "lorem ipsum",
+        "filler text"
+      ],
+      "howTo": [
+        "Choose how many paragraphs, sentences or words you need.",
+        "Decide whether to start with “Lorem ipsum” and add <p> tags.",
+        "Copy the text or download it."
+      ],
+      "faq": [
+        {
+          "q": "What is lorem ipsum?",
+          "a": "Scrambled Latin derived from Cicero's “De finibus bonorum et malorum” (45 BC). It has roughly the rhythm of real text without readable meaning, so layouts are judged on design, not content."
+        },
+        {
+          "q": "Is the text different each time?",
+          "a": "Yes. Sentences are built from the classic word list in a random order; “Generate again” makes a new version."
+        },
+        {
+          "q": "Can I use it commercially?",
+          "a": "Yes. The Latin source is centuries old and in the public domain."
+        },
+        {
+          "q": "Is anything sent to a server?",
+          "a": "No. Everything runs in your browser; nothing you type is uploaded, stored or logged."
+        }
+      ],
+      "ui": {
+        "count": "How many",
+        "unit": "Of",
+        "units": {
+          "paragraphs": "Paragraphs",
+          "sentences": "Sentences",
+          "words": "Words"
+        },
+        "startWithLorem": "Start with “Lorem ipsum dolor sit amet…”",
+        "html": "Wrap in <p> tags",
+        "again": "Generate again",
+        "words": {
+          "one": "{count} word",
+          "other": "{count} words"
+        },
+        "output": "Placeholder text",
+        "download": "Download",
+        "note": "Scrambled Latin from Cicero's “De finibus” (public domain). Replace it with real content before publishing."
+      }
     }
   }
 }

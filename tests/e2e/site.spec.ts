@@ -16,7 +16,7 @@ test.describe("site", () => {
 
   test("home shows real counts and only released tools", async ({ page }) => {
     await page.goto("/en/");
-    await expect(page.getByText("152 tools ready to use · 348 more on the roadmap")).toBeVisible();
+    await expect(page.getByText("154 tools ready to use · 346 more on the roadmap")).toBeVisible();
     await expect(page.getByRole("link", { name: /Merge PDF/ }).first()).toBeVisible();
     // Planned tools are never links.
     await expect(page.locator('a[href*="/tools/crop-pdf-pages"]')).toHaveCount(0);
@@ -159,6 +159,17 @@ test.describe("site", () => {
     await page.getByTestId("time-input").fill("1700000000");
     await expect(page.getByTestId("time-iso")).toBeVisible();
     await expectNoSeriousA11yViolations(page);
+  });
+
+  test("no serious accessibility violations in the cron builder and lorem ipsum generator", async ({ page }) => {
+    for (const [path, id] of [
+      ["/en/tools/cron-expression-builder/", "cron-runs"],
+      ["/tr/tools/lorem-ipsum-generator/", "lorem-output"],
+    ]) {
+      await page.goto(path);
+      await expect(page.getByTestId(id)).toBeVisible();
+      await expectNoSeriousA11yViolations(page);
+    }
   });
 
   test("no serious accessibility violations in CSV merge, split and header editor", async ({ page }) => {

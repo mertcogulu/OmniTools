@@ -2202,4 +2202,32 @@ export const TOOLS: readonly ToolDefinition[] = [
     related: ["csv-column-selector", "csv-merge", "csv-to-json"],
     tests: ["tests/unit/csv-merge.test.ts", "tests/e2e/csv-merge-split.spec.ts"],
   },
+  {
+    id: "T246",
+    slug: "cron-expression-builder",
+    category: "developer",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/cron-lorem.spec.ts
+    icon: "CalendarClock",
+    input: { type: "text", maxChars: 200 },
+    output: { type: "report" },
+    engine: { library: "Tulyra cron parser", license: "Own code (project license)", worker: false },
+    related: ["unix-timestamp-converter", "time-zone-converter", "countdown-timer"],
+    tests: ["tests/unit/cron-lorem.test.ts", "tests/e2e/cron-lorem.spec.ts"],
+  },
+  {
+    id: "T224",
+    slug: "lorem-ipsum-generator",
+    category: "text",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/cron-lorem.spec.ts
+    icon: "ScrollText",
+    input: { type: "none", maxCount: 1000 },
+    output: { type: "file", mimeType: "text/plain", extension: ".txt" },
+    engine: { library: "Tulyra lorem ipsum (Cicero, public domain)", license: "Own code (project license)", worker: false },
+    related: ["word-counter", "html-meta-tag-generator", "character-counter"],
+    tests: ["tests/unit/cron-lorem.test.ts", "tests/e2e/cron-lorem.spec.ts"],
+  },
 ];
