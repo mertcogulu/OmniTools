@@ -42,10 +42,11 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **IPv4 and IPv6 subnet calculators, CIDR range calculator, IP address validator** | ✅ released |
 | **HMAC generator and verifier, JWT inspector, JWT signature verifier** | ✅ released |
 | **Mask email addresses, mask phone numbers, inspect URL tracking parameters** | ✅ released |
+| **Time zone converter, countdown timer, stopwatch** | ✅ released |
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **115** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance). Planned (backlog, not available): **385**.
+Released tools: **118** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance). Planned (backlog, not available): **382**.
 
 | Tool | What it does |
 |---|---|
@@ -84,6 +85,9 @@ Released tools: **115** (PDF, PDF conversion, images, archives, text, developer,
 | Mask email addresses | Masks every address in a text: keep the first letters and the domain, only the TLD or nothing; optional fixed length |
 | Mask phone numbers | Masks digits but keeps the spacing; optional country code (E.164) and last digits; skips dates, IPs, decimals and ISBNs |
 | Inspect URL tracking parameters | Explains each parameter (campaign tag, ad click ID, recipient ID, analytics ID) with the service that sets it, and gives the clean link |
+| Time zone converter | One time to many zones with the browser's IANA data; warns when a time is skipped or happens twice at a DST change |
+| Countdown timer | A duration or a date and time; pause, resume, beep at zero, time left in the tab title |
+| Stopwatch | Hundredths of a second on a monotonic clock; laps with best and worst marked; copy or download as CSV |
 | Password generator | 4–128 characters, chosen sets (one of each guaranteed), look-alike filter, up to 100 at once, entropy meter |
 | Random number generator | Any safe-integer range, up to 10,000, no repeats, sorted, choice of separator |
 | Random name picker, random team generator | Names by line or comma; fair picks; teams by count or size, balanced |

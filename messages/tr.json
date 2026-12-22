@@ -105,7 +105,8 @@
       "count": "Tek seferde en fazla {count}",
       "values": "Sonuçlar yaklaşık 15 anlamlı basamağa kadar kesindir (standart çift duyarlık).",
       "valuesExact": "Tam sayılar yuvarlama olmadan kesin olarak hesaplanır; her araç kabul ettiği en büyük sayıyı belirtir.",
-      "valuesCalendar": "Gregoryen takviminde 1 ile 9999 yılları arasındaki tarihler; sonuçlar tam gün sayar, bu yüzden saat dilimleri ve yaz saati onları kaydıramaz."
+      "valuesCalendar": "Gregoryen takviminde 1 ile 9999 yılları arasındaki tarihler; sonuçlar tam gün sayar, bu yüzden saat dilimleri ve yaz saati onları kaydıramaz.",
+      "valuesClock": "Zamanlar cihazınızın saatinden ve tarayıcınızın yaz saati kurallarını da içeren yerleşik saat dilimi verilerinden (IANA) gelir."
     },
     "errors": {
       "not_pdf": "Bu dosya bir PDF değil. Dosya adı ne derse desin, içeriği bir PDF başlığıyla başlamıyor.",
@@ -6551,6 +6552,169 @@
         "notTracking": "Bilinen bir izleyici değil",
         "cleaned": "İzleyicisiz bağlantı",
         "note": "Yalnızca iyi bilinen izleme parametreleri işaretlenir. Hiçbir şey açılmaz veya sorgulanmaz."
+      }
+    },
+    "time-zone-converter": {
+      "name": "Saat dilimi dönüştürücü",
+      "short": "Bir tarih ve saati saat dilimleri arasında, yaz saati dikkate alınarak dönüştürün.",
+      "metaTitle": "Saat dilimi dönüştürücü — şehirler arası saat çevirme",
+      "metaDescription": "Bir tarih ve saati bir saat diliminden birçok diğerine aynı anda dönüştürün. Tarayıcınızın IANA saat dilimi verilerini kullanır, yaz saatini hesaba katar ve atlanan veya tekrarlanan saatler için uyarır. Gizli, tarayıcınızda.",
+      "keywords": [
+        "saat dilimi dönüştürücü",
+        "saat farkı hesaplama",
+        "şehirler arası saat farkı",
+        "utc dönüştürücü",
+        "toplantı saati planlama"
+      ],
+      "howTo": [
+        "Tarih ve saati seçin veya Şimdi'ye basın.",
+        "Hangi saat diliminde olduğunu seçin.",
+        "Aynı anı diğer dilimlerde okuyun; istediğiniz dilimi ekleyin veya kaldırın."
+      ],
+      "faq": [
+        {
+          "q": "Yaz saati nasıl hesaba katılıyor?",
+          "a": "Tarayıcınızda yerleşik olan, her dilimin geçmiş ve planlanmış saat değişikliklerini bilen IANA saat dilimi veritabanıyla."
+        },
+        {
+          "q": "“İki kez yaşanır” ne demek?",
+          "a": "Saatler geri alındığında bir saat tekrarlanır; 01:30 gibi bir saat iki kez yaşanır. İlki kullanılır ve iki fark da gösterilir."
+        },
+        {
+          "q": "Saat hiç yaşanmıyorsa ne olur?",
+          "a": "Saatler ileri alındığında bir saat atlanır. Saat, değişiklikten önceki farkla okunur; bu da sıçramanın hemen sonrasına denk gelir ve size bildirilir."
+        },
+        {
+          "q": "Bir şey gönderiliyor veya saklanıyor mu?",
+          "a": "Hayır. Her şey tarayıcınızın yerleşik saati ve saat dilimi verileriyle tarayıcınızda çalışır; hiçbir şey gönderilmez, sayfayı kapattıktan sonra hiçbir şey saklanmaz."
+        }
+      ],
+      "ui": {
+        "dateTime": "Tarih ve saat",
+        "now": "Şimdi",
+        "from": "Saat dilimi",
+        "results": "Diğer dilimlerde aynı an",
+        "ambiguous": "Saatler geri alındığı için bu saat iki kez yaşanır. İlki ({first}) kullanılıyor; ikincisi {second} farkıyla.",
+        "skipped": "Bu saat atlanıyor: saatler {minutes} dakika ileri alınıyor. {time} olarak okunuyor.",
+        "invalid": "Geçerli bir tarih ve saat girin.",
+        "nextDay": "ertesi gün",
+        "previousDay": "önceki gün",
+        "remove": "{zone} dilimini kaldır",
+        "add": "Saat dilimi ekle",
+        "addPlaceholder": "Bir saat dilimi seçin…",
+        "note": "Saat dilimi kuralları tarayıcınızın yerleşik IANA veritabanından gelir; ileriye dönük planlanmış değişiklikler hükümetlerce yine de değiştirilebilir."
+      }
+    },
+    "countdown-timer": {
+      "name": "Geri sayım sayacı",
+      "short": "Bir süreyi veya bir tarih ve saate kadar geri sayın; sonunda ses çalsın.",
+      "metaTitle": "Geri sayım sayacı — alarmlı çevrimiçi zamanlayıcı",
+      "metaDescription": "Basit bir geri sayım sayacı: saat, dakika ve saniyeyi ayarlayın ya da bir tarih ve saate kadar geri sayın. Duraklatma, devam etme, sıfırda bip sesi ve sekme başlığında kalan süre. Çevrimdışı çalışır, tarayıcınızda.",
+      "keywords": [
+        "geri sayım sayacı",
+        "çevrimiçi zamanlayıcı",
+        "alarmlı zamanlayıcı",
+        "tarihe geri sayım",
+        "dakika sayacı"
+      ],
+      "howTo": [
+        "Bir süre ayarlayın veya bir tarih ve saat seçin.",
+        "Başlat'a basın; istediğiniz an duraklatın veya sıfırlayın.",
+        "Süre dolduğunda bir mesaj görür ve bip sesi duyarsınız."
+      ],
+      "faq": [
+        {
+          "q": "Arka plandaki sekmede saymaya devam eder mi?",
+          "a": "Evet. Bitiş zamanı başlattığınızda sabitlenir; tarayıcı arka plan sekmelerini yavaşlatsa bile kalan süre doğru kalır, ancak bip sesi orada biraz gecikebilir."
+        },
+        {
+          "q": "Tarih hangi saat dilimini kullanıyor?",
+          "a": "Cihazınızın saat dilimini; alanın altında gösterilir."
+        },
+        {
+          "q": "Sesi kapatabilir miyim?",
+          "a": "Evet, “Sonunda ses çal” işaretini kaldırın. Süre dolduğunda mesaj ve sekme başlığı yine görünür."
+        },
+        {
+          "q": "Bir şey gönderiliyor veya saklanıyor mu?",
+          "a": "Hayır. Her şey tarayıcınızın yerleşik saati ve saat dilimi verileriyle tarayıcınızda çalışır; hiçbir şey gönderilmez, sayfayı kapattıktan sonra hiçbir şey saklanmaz."
+        }
+      ],
+      "ui": {
+        "mode": "Geri sayım",
+        "modes": {
+          "duration": "Bir süre",
+          "date": "Bir tarih ve saate kadar"
+        },
+        "hours": "Saat",
+        "minutes": "Dakika",
+        "seconds": "Saniye",
+        "until": "Bitiş",
+        "zoneNote": "Saat diliminizde ({zone}).",
+        "sound": "Sonunda ses çal",
+        "start": "Başlat",
+        "pause": "Duraklat",
+        "resume": "Devam et",
+        "reset": "Sıfırla",
+        "done": "Süre doldu!",
+        "invalidDuration": "Toplamda en fazla 100 saat olacak şekilde tam sayılar girin.",
+        "invalidDate": "Geçerli bir tarih ve saat girin.",
+        "pastDate": "Gelecekte bir zaman seçin.",
+        "note": "Ses için bu sekmeyi açık tutun. Sayfayı kapatırsanız sayaç kaydedilmez."
+      }
+    },
+    "stopwatch": {
+      "name": "Kronometre",
+      "short": "Her şeyi salisesine kadar ölçün; turları kopyalayın veya indirin.",
+      "metaTitle": "Kronometre — turlu çevrimiçi kronometre",
+      "metaDescription": "Hassas bir çevrimiçi kronometre: başlatın, durdurun, devam ettirin ve tur kaydedin; en hızlı ve en yavaş tur işaretlenir. Turları kopyalayın veya CSV olarak indirin. Çevrimdışı çalışır, tarayıcınızda.",
+      "keywords": [
+        "kronometre",
+        "çevrimiçi kronometre",
+        "turlu kronometre",
+        "tur sayacı",
+        "süre ölçer"
+      ],
+      "howTo": [
+        "Başlat'a basın.",
+        "Çalışırken ara süreleri kaydetmek için Tur'a basın.",
+        "Durdurun, ardından turları kopyalayın veya indirin."
+      ],
+      "faq": [
+        {
+          "q": "Ne kadar hassas?",
+          "a": "Sistem saati değişince sıçramayan, tarayıcının yüksek çözünürlüklü monoton saatini kullanır. Ekran saniyede yaklaşık 25 kez güncellenir ve salise gösterir."
+        },
+        {
+          "q": "Hangi turlar işaretleniyor?",
+          "a": "İki veya daha fazla turda en hızlısı en iyi, en yavaşı en kötü olarak işaretlenir."
+        },
+        {
+          "q": "CSV dosyasında ne var?",
+          "a": "Her tur için bir satır: tur numarası, tur süresi ve toplam süre; s:dd:ss.ss biçiminde."
+        },
+        {
+          "q": "Bir şey gönderiliyor veya saklanıyor mu?",
+          "a": "Hayır. Her şey tarayıcınızın yerleşik saati ve saat dilimi verileriyle tarayıcınızda çalışır; hiçbir şey gönderilmez, sayfayı kapattıktan sonra hiçbir şey saklanmaz."
+        }
+      ],
+      "ui": {
+        "start": "Başlat",
+        "stop": "Durdur",
+        "resume": "Devam et",
+        "lap": "Tur",
+        "reset": "Sıfırla",
+        "laps": "Turlar",
+        "columns": {
+          "lap": "Tur",
+          "lapTime": "Tur süresi",
+          "total": "Toplam"
+        },
+        "best": "en iyi",
+        "worst": "en kötü",
+        "copyCsv": "Turları CSV olarak kopyala",
+        "downloadCsv": "CSV indir",
+        "note": "Süre yalnızca bu sayfada tutulur; sayfayı yenilerseniz veya kapatırsanız kaybolur."
       }
     }
   }
