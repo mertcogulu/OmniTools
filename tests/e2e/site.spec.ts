@@ -16,7 +16,7 @@ test.describe("site", () => {
 
   test("home shows real counts and only released tools", async ({ page }) => {
     await page.goto("/en/");
-    await expect(page.getByText("70 tools ready to use · 430 more on the roadmap")).toBeVisible();
+    await expect(page.getByText("76 tools ready to use · 424 more on the roadmap")).toBeVisible();
     await expect(page.getByRole("link", { name: /Merge PDF/ }).first()).toBeVisible();
     // Planned tools are never links.
     await expect(page.locator('a[href*="/tools/crop-pdf-pages"]')).toHaveCount(0);
@@ -78,8 +78,11 @@ test.describe("site", () => {
 
   test("dark theme toggles and persists", async ({ page }) => {
     await page.goto("/en/about/");
-    await page.getByRole("button", { name: "Dark theme" }).click();
-    await expect(page.locator("html")).toHaveClass(/dark/);
+    // A click before hydration does nothing, so retry until the page responds.
+    await expect(async () => {
+      if (!/dark/.test((await page.locator("html").getAttribute("class")) ?? "")) await page.getByRole("button", { name: "Dark theme" }).click();
+      await expect(page.locator("html")).toHaveClass(/dark/, { timeout: 1000 });
+    }).toPass({ timeout: 15_000 });
     await page.reload();
     await expect(page.locator("html")).toHaveClass(/dark/);
   });
@@ -150,6 +153,17 @@ test.describe("site", () => {
     await page.goto("/en/tools/unix-timestamp-converter/");
     await page.getByTestId("time-input").fill("1700000000");
     await expect(page.getByTestId("time-iso")).toBeVisible();
+    await expectNoSeriousA11yViolations(page);
+  });
+
+  test("no serious accessibility violations in the finance calculators", async ({ page }) => {
+    await page.goto("/en/tools/loan-payment-calculator/");
+    await expect(page.getByTestId("calc-table")).toBeVisible();
+    await expectNoSeriousA11yViolations(page);
+    await page.goto("/tr/tools/bill-splitter/");
+    await expect(page.getByTestId("calc-shares")).toBeVisible();
+    await page.getByTestId("calc-people").fill("x");
+    await expect(page.getByText("Bir sayı girin.")).toBeVisible();
     await expectNoSeriousA11yViolations(page);
   });
 

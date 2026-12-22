@@ -26,7 +26,7 @@ export function makeUnitConverter(quantity: Quantity, defaults: { from: string; 
     const toId = useId();
     const recorded = useRef(false);
 
-    const value = parseNumber(valueText);
+    const value = parseNumber(valueText, locale);
     const invalid = valueText.trim() !== "" && Number.isNaN(value);
     const impossible = !Number.isNaN(value) && belowAbsoluteZero(quantity, value, from);
     const ok = !Number.isNaN(value) && !impossible;

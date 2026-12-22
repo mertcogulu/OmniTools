@@ -20,9 +20,9 @@ export function PercentageChangeTool({ slug, messages: toolMessages }: ToolUiPro
   const fromId = useId();
   const toId = useId();
   const touched = useRef(false);
-  const a = parseNumber(fromText);
-  const b = parseNumber(toText);
-  const bad = [fromText, toText].some((t) => t.trim() !== "" && Number.isNaN(parseNumber(t)));
+  const a = parseNumber(fromText, locale);
+  const b = parseNumber(toText, locale);
+  const bad = [fromText, toText].some((t) => t.trim() !== "" && Number.isNaN(parseNumber(t, locale)));
   const change = percentChange(a, b);
   const diff = b - a;
   const sym = percentDifference(a, b);

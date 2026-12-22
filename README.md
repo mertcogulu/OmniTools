@@ -30,10 +30,11 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **Password, random number, random name picker, random team generators** | ✅ released |
 | **Unit converters: length, area, volume, mass, temperature, speed, pressure, energy, power, angle, data size** | ✅ released |
 | **Percentage, percentage change, GCD, LCM, prime checker, prime factorization** | ✅ released |
+| **Discount, VAT, tip, bill splitter, loan payment, compound interest** | ✅ released |
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **70** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units). Planned (backlog, not available): **430**.
+Released tools: **76** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance). Planned (backlog, not available): **424**.
 
 | Tool | What it does |
 |---|---|
@@ -73,6 +74,8 @@ Released tools: **70** (PDF, PDF conversion, images, archives, text, developer, 
 | Percentage, percentage change | Three everyday questions live; change, difference, symmetric difference, ratio |
 | GCD, LCM | Any number of integers up to 1,000 digits, exact (BigInt), Euclid's steps |
 | Prime checker, prime factorization | Exact below 10^24 (deterministic Miller–Rabin, Pollard–Brent), divisors, nearest primes |
+| Discount, VAT, tip, bill splitter | Any currency, no tax rates assumed; stacked discounts; VAT add/remove; shares exact to the cent |
+| Loan payment, compound interest | Annuity payment and month-by-month schedule; growth with monthly deposits; CSV download |
 | JSON validator, JSON minifier | Same strict parser as the formatter: exact errors, structure summary, size before/after |
 | UUID generator | Version 4 (random) or 7 (time-ordered), up to 10,000 at once, upper case / no hyphens |
 | Unix timestamp converter | Seconds to nanoseconds (auto-detected) ⇄ ISO 8601; any time zone; exact BigInt arithmetic |
@@ -131,6 +134,7 @@ tools/pdf/convert/          render sizing and text assembly for the PDF conversi
 tools/image/                image engine (Canvas in a worker), geometry and shared UI for the image tools
 tools/archive/              ZIP reader (own, defensive) and streaming writer (fflate), worker and UI
 tools/text/                 word counter, text transforms (case, lines, whitespace), text-file reader
+tools/finance/              money maths and a declarative calculator screen
 tools/math/                 percentages and exact integer maths (BigInt)
 tools/units/                unit tables and converter (exact definitions)
 tools/random/               crypto random engine (passwords, numbers, picks, teams)
