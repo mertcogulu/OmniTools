@@ -602,7 +602,27 @@
       "enterWhole": "Bir tam sayı girin.",
       "between": "{min} ile {max} arasında bir değer girin.",
       "person": "{n}. kişi",
-      "downloadCsv": "CSV indir"
+      "downloadCsv": "CSV indir",
+      "underSecond": "1 saniyeden kısa",
+      "never": "bu değerlerle hiçbir zaman",
+      "units": {
+        "days": {
+          "one": "{count} gün",
+          "other": "{count} gün"
+        },
+        "hours": {
+          "one": "{count} sa",
+          "other": "{count} sa"
+        },
+        "minutes": {
+          "one": "{count} dk",
+          "other": "{count} dk"
+        },
+        "seconds": {
+          "one": "{count} sn",
+          "other": "{count} sn"
+        }
+      }
     },
     "dates": {
       "today": "Bugün",
@@ -5005,6 +5025,254 @@
         "useSuggestion": "Kullan",
         "alphaNote": "Saydam renkler düzleştirildi: metin arka planın, arka plan beyazın üzerine.",
         "note": "WCAG 2 bağıl parlaklık formülünü kullanır. Kontrast okunabilirliğin bir parçasıdır: yazı boyutu, kalınlığı ve okuyucunun ekranı da önemlidir."
+      }
+    },
+    "savings-goal-calculator": {
+      "name": "Birikim hedefi hesaplama",
+      "short": "Bir birikim hedefinin ne kadar süreceğini veya aylık ne biriktirmeniz gerektiğini görün.",
+      "metaTitle": "Birikim hedefi hesaplama — hedefe süre veya aylık birikim",
+      "metaDescription": "Bir birikim hedefine kaç ayda ulaşacağınızı veya bir tarihe kadar ulaşmak için her ay ne kadar biriktirmeniz gerektiğini aylık bileşik faizle hesaplayın. Gizli, tarayıcınızda.",
+      "keywords": [
+        "birikim hesaplama",
+        "birikim hedefi",
+        "aylık birikim hesaplama",
+        "para biriktirme planı",
+        "hedefe kaç ayda"
+      ],
+      "howTo": [
+        "Hedefi ve şu an elinizdekini girin.",
+        "Süreyi veya belirli ay sayısı için aylık tutarı bulmayı seçin.",
+        "Birikim faiz getiriyorsa faiz oranı ekleyin."
+      ],
+      "faq": [
+        {
+          "q": "Faiz nasıl hesaplanıyor?",
+          "a": "Yıllık oran 12 aylık orana bölünür ve her ay eklenir; yatırımlar her ayın sonunda yapılır."
+        },
+        {
+          "q": "Neden “hiçbir zaman” diyor?",
+          "a": "Yatırım ve faiz yoksa (veya başlangıç tutarı yoksa) bakiye büyümez, hedefe ulaşılamaz."
+        },
+        {
+          "q": "Vergi ve enflasyon dahil mi?",
+          "a": "Hayır. Faiz vergi öncesidir ve hedef bugünkü parayla ifade edilir; fiyatların artmasını bekliyorsanız hedefi yükseltin."
+        },
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Hesaplama tarayıcınızda yapılır; girdiğiniz sayılar cihazınızdan çıkmaz."
+        }
+      ],
+      "ui": {
+        "fields": {
+          "goal": "Birikim hedefi",
+          "start": "Şu anki birikim",
+          "mode": "Hesapla",
+          "deposit": "Aylık yatırım",
+          "months": "Hedefe kalan ay",
+          "rate": "Yıllık faiz oranı"
+        },
+        "outputs": {
+          "time": "Hedefe ulaşma süresi",
+          "monthlyDeposit": "Aylık biriktirin",
+          "totalDeposits": "Yatırdığınız toplam",
+          "interest": "Kazanılan faiz",
+          "finalBalance": "Sondaki bakiye"
+        },
+        "options": {
+          "time": "Ne kadar sürer",
+          "deposit": "Aylık ne biriktirmeli"
+        },
+        "hint": "Yatırımlar her ayın sonunda; faiz aylık bileşik."
+      }
+    },
+    "hourly-to-annual-salary-calculator": {
+      "name": "Maaş dönüştürücü",
+      "short": "Saatlik ücreti yıllık maaşa ve tersine dönüştürün.",
+      "metaTitle": "Saatlik ücretten yıllık maaşa — saatlik, günlük, haftalık, aylık, yıllık",
+      "metaDescription": "Ücreti kendi haftalık saatiniz, haftalık gün sayınız ve yıllık ücretli hafta sayınızla saatlik, günlük, haftalık, aylık ve yıllık tutarlar arasında dönüştürün. Gizli, tarayıcınızda.",
+      "keywords": [
+        "saatlik ücret hesaplama",
+        "yıllık maaş hesaplama",
+        "aylık maaştan saatlik",
+        "maaş dönüştürücü",
+        "saat ücreti"
+      ],
+      "howTo": [
+        "Ücreti girin ve dönemini seçin.",
+        "Haftalık saat, haftalık gün ve yıllık ücretli hafta sayısını ayarlayın.",
+        "Aynı ücreti saat, gün, hafta, ay ve yıl başına okuyun."
+      ],
+      "faq": [
+        {
+          "q": "Brüt mü net mi?",
+          "a": "Girdiğinizi dönüştürür; brüt tutar için brüt, net tutar için net ücret girin."
+        },
+        {
+          "q": "Yıllık hafta sayısı neden ayarlanabilir?",
+          "a": "Bazı işler 52 hafta öder, bazıları daha az (ücretsiz izin, mevsimlik iş). Gerçekten ödeme aldığınız hafta sayısını kullanın."
+        },
+        {
+          "q": "Aylık tutar nasıl bulunuyor?",
+          "a": "Yıllık tutar 12'ye bölünür; farklı uzunluktaki aylar aynı ücreti alır."
+        },
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Hesaplama tarayıcınızda yapılır; girdiğiniz sayılar cihazınızdan çıkmaz."
+        }
+      ],
+      "ui": {
+        "fields": {
+          "amount": "Ücret",
+          "period": "Ödeme dönemi",
+          "hours": "Haftalık saat",
+          "days": "Haftalık gün",
+          "weeks": "Yıllık ücretli hafta"
+        },
+        "outputs": {
+          "yearly": "Yıllık",
+          "monthly": "Aylık",
+          "weekly": "Haftalık",
+          "daily": "Günlük",
+          "hourly": "Saatlik"
+        },
+        "options": {
+          "hourly": "Saat",
+          "daily": "Gün",
+          "weekly": "Hafta",
+          "monthly": "Ay",
+          "yearly": "Yıl"
+        }
+      }
+    },
+    "fuel-cost-calculator": {
+      "name": "Yakıt maliyeti hesaplama",
+      "short": "Bir yolculuğun yakıt maliyetini ve kişi başı payı hesaplayın.",
+      "metaTitle": "Yakıt maliyeti hesaplama — yolculuk ve kişi başı yakıt",
+      "metaDescription": "Mesafe, tüketim (L/100 km, km/L veya mpg) ve yakıt fiyatından bir yolculuğun yakıtını ve maliyetini tek yön veya gidiş-dönüş, yolcular arasında bölüşerek hesaplayın. Gizli, tarayıcınızda.",
+      "keywords": [
+        "yakıt hesaplama",
+        "yol masrafı hesaplama",
+        "benzin hesaplama",
+        "yakıt maliyeti",
+        "100 km yakıt"
+      ],
+      "howTo": [
+        "Aracınızın tüketiminin nasıl ölçüldüğünü seçin.",
+        "Mesafeyi, tüketimi ve yakıt fiyatını girin.",
+        "Gerekirse yolcu sayısı ve gidiş-dönüş ekleyin."
+      ],
+      "faq": [
+        {
+          "q": "Hangi tüketim birimlerini kullanabilirim?",
+          "a": "100 km'de litre, litre başına kilometre veya ABD ya da İngiliz galonu başına mil. ABD ve İngiliz galonu farklıdır (3,785'e karşı 4,546 litre)."
+        },
+        {
+          "q": "Maliyet adil bölünüyor mu?",
+          "a": "Toplam, sürücü dahil araçtaki kişiler arasında eşit bölünür."
+        },
+        {
+          "q": "Gerçek maliyetim neden daha yüksek?",
+          "a": "Tüketim hıza, trafiğe, yüke ve havaya bağlıdır; en iyi tahmin için aracınızın gerçek ortalamasını kullanın."
+        },
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Hesaplama tarayıcınızda yapılır; girdiğiniz sayılar cihazınızdan çıkmaz."
+        }
+      ],
+      "ui": {
+        "fields": {
+          "system": "Tüketim birimi",
+          "distanceKm": "Mesafe (km)",
+          "distanceMi": "Mesafe (mil)",
+          "l100km": "100 km'de litre",
+          "kmpl": "Litre başına km",
+          "mpg": "Galon başına mil",
+          "priceLitre": "Litre fiyatı",
+          "priceGallon": "Galon fiyatı",
+          "people": "Bölüşen kişi",
+          "roundTrip": "Gidiş-dönüş (mesafeyi iki katına çıkar)"
+        },
+        "outputs": {
+          "cost": "Yakıt maliyeti",
+          "perPerson": "Kişi başı",
+          "fuelLitres": "Gereken yakıt (litre)",
+          "fuelGallons": "Gereken yakıt (galon)",
+          "perKm": "Km başına maliyet",
+          "perMile": "Mil başına maliyet",
+          "totalKm": "Gidilen mesafe (km)",
+          "totalMiles": "Gidilen mesafe (mil)"
+        },
+        "options": {
+          "l100km": "L/100 km",
+          "kmpl": "km/L",
+          "mpgUs": "mpg (ABD galonu)",
+          "mpgUk": "mpg (İngiliz galonu)"
+        }
+      }
+    },
+    "download-time-calculator": {
+      "name": "İndirme süresi hesaplama",
+      "short": "Bir dosyanın ne kadar sürede inip yükleneceğini tahmin edin.",
+      "metaTitle": "İndirme süresi hesaplama — dosya boyutu ve internet hızı",
+      "metaDescription": "Dosya boyutu ve bağlantı hızından (bit veya bayt/saniye) bir indirme ya da yüklemenin süresini, gerçek koşullardaki kayıp payıyla tahmin edin. Gizli, tarayıcınızda.",
+      "keywords": [
+        "indirme süresi hesaplama",
+        "dosya ne kadar sürede iner",
+        "internet hızı hesaplama",
+        "yükleme süresi",
+        "mbps hesaplama"
+      ],
+      "howTo": [
+        "Dosya boyutunu ve birimini girin.",
+        "Bağlantı hızını ve birimini girin.",
+        "Kayıp payını ayarlayın: pratikte kaybolan hız oranı."
+      ],
+      "faq": [
+        {
+          "q": "Neden bit ve bayt?",
+          "a": "İnternet hızı saniyede bit (Mbps), dosya boyutu bayt (MB) ile verilir; bir bayt 8 bittir, yani 100 Mbps saniyede yaklaşık 12,5 MB taşır."
+        },
+        {
+          "q": "GB ile GiB arasındaki fark ne?",
+          "a": "GB 1.000.000.000 bayttır; GiB 1.073.741.824 bayttır (2³⁰). İşletim sistemleri çoğu zaman GiB gösterip GB yazar."
+        },
+        {
+          "q": "Hangi kayıp payını kullanmalıyım?",
+          "a": "Protokoller, Wi-Fi ve diğer trafik hattın bir kısmını alır; %10–20 tipiktir. Teorik en iyi için %0 girin."
+        },
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Hesaplama tarayıcınızda yapılır; girdiğiniz sayılar cihazınızdan çıkmaz."
+        }
+      ],
+      "ui": {
+        "fields": {
+          "size": "Dosya boyutu",
+          "sizeUnit": "Boyut birimi",
+          "speed": "Bağlantı hızı",
+          "speedUnit": "Hız birimi",
+          "overhead": "Kayıp payı"
+        },
+        "outputs": {
+          "time": "Tahmini süre",
+          "ideal": "Tam hat hızında",
+          "seconds": "Saniye olarak"
+        },
+        "options": {
+          "KB": "KB (1.000 bayt)",
+          "MB": "MB (1.000² bayt)",
+          "GB": "GB (1.000³ bayt)",
+          "TB": "TB (1.000⁴ bayt)",
+          "KiB": "KiB (1.024 bayt)",
+          "MiB": "MiB (1.024² bayt)",
+          "GiB": "GiB (1.024³ bayt)",
+          "TiB": "TiB (1.024⁴ bayt)",
+          "kbps": "kbit/sn",
+          "Mbps": "Mbit/sn",
+          "Gbps": "Gbit/sn",
+          "MBps": "MB/sn (megabayt)"
+        },
+        "hint": "Gerçek hız sunucuya, Wi-Fi'ye ve diğer trafiğe göre değişir."
       }
     }
   }

@@ -102,6 +102,10 @@ const loaders = {
   "rgb-to-hsl": dynamic(() => import("./color/ColorTools").then((m) => m.RgbToHslTool), { ssr: false, loading: () => <ToolLoading /> }),
   "hsl-to-rgb": dynamic(() => import("./color/ColorTools").then((m) => m.HslToRgbTool), { ssr: false, loading: () => <ToolLoading /> }),
   "color-contrast-checker": dynamic(() => import("./color/ColorTools").then((m) => m.ContrastTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "savings-goal-calculator": dynamic(() => import("./finance/tools").then((m) => m.SavingsGoalTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "hourly-to-annual-salary-calculator": dynamic(() => import("./finance/tools").then((m) => m.SalaryTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "fuel-cost-calculator": dynamic(() => import("./finance/tools").then((m) => m.FuelCostTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "download-time-calculator": dynamic(() => import("./finance/tools").then((m) => m.DownloadTimeTool), { ssr: false, loading: () => <ToolLoading /> }),
   "qr-code-generator": dynamic(() => import("./qr/QrTool").then((m) => m.QrTool), { ssr: false, loading: () => <ToolLoading /> }),
 } as unknown as Record<string, ComponentType<ToolUiProps<InputSpec>>>;
 

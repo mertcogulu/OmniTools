@@ -7,7 +7,7 @@
 import { Download } from "lucide-react";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useI18n } from "@/components/layout/I18nProvider";
-import { format } from "@/lib/i18n/format";
+import { format, plural } from "@/lib/i18n/format";
 import type { ValuesInputSpec } from "@/lib/registry/types";
 import { recordRecent } from "@/lib/storage/local-prefs";
 import { CopyButton } from "@/tools/math/fields";
@@ -15,16 +15,22 @@ import type { ToolUiProps } from "@/tools/types";
 import { formatNumber, parseNumber } from "@/tools/units/units";
 import { formatMoney, roundCents } from "./finance";
 
-export type NumberKind = "money" | "percent" | "count" | "years";
-export type FieldSpec =
-  | { id: string; kind: NumberKind; default: string; min?: number; max?: number; integer?: boolean }
-  | { id: string; kind: "choice"; options: string[]; default: string }
-  | { id: string; kind: "toggle"; default: boolean };
+export type NumberKind = "money" | "percent" | "count" | "years" | "number";
+type Raw = Record<string, string | boolean>;
+/** `showIf` hides a field (and skips its validation) unless it returns true for the current inputs. */
+type FieldBase = { id: string; showIf?: (raw: Raw) => boolean };
+export type FieldSpec = FieldBase &
+  (
+    | { kind: NumberKind; default: string; min?: number; max?: number; integer?: boolean }
+    | { kind: "choice"; options: string[]; default: string }
+    | { kind: "toggle"; default: boolean }
+  );
 export type Values = Record<string, number | string | boolean>;
 export interface OutputSpec {
   id: string;
   value: number;
-  kind: "money" | "percent" | "number";
+  /** "duration" is in seconds; "months" is a whole number of months, shown as years and months. */
+  kind: "money" | "percent" | "number" | "duration" | "months";
   main?: boolean;
 }
 export interface CalcResult {
@@ -46,7 +52,7 @@ export function makeCalculator(fields: FieldSpec[], compute: (v: Values) => Calc
     const ui = (toolMessages as { ui: CalcUi }).ui;
     const { locale, common } = useI18n();
     const c = common.calculator;
-    const [raw, setRaw] = useState<Record<string, string | boolean>>(() => Object.fromEntries(fields.map((f) => [f.id, f.default])));
+    const [raw, setRaw] = useState<Raw>(() => Object.fromEntries(fields.map((f) => [f.id, f.default])));
     const baseId = useId();
     const touched = useRef(false);
 
@@ -63,6 +69,7 @@ export function makeCalculator(fields: FieldSpec[], compute: (v: Values) => Calc
       const problems: Record<string, string> = {};
       for (const f of fields) {
         const r = raw[f.id];
+        if (f.showIf && !f.showIf(raw)) continue;
         if (f.kind === "choice" || f.kind === "toggle") {
           values[f.id] = r;
           continue;
@@ -78,9 +85,43 @@ export function makeCalculator(fields: FieldSpec[], compute: (v: Values) => Calc
     const ok = Object.keys(problems).length === 0;
     const result = useMemo(() => (ok ? compute(values) : null), [ok, values]);
 
+    const duration = (seconds: number) => {
+      if (seconds < 1) return c.underSecond;
+      const total = Math.round(seconds);
+      const parts: [keyof typeof c.units, number][] = [
+        ["days", Math.floor(total / 86_400)],
+        ["hours", Math.floor((total % 86_400) / 3600)],
+        ["minutes", Math.floor((total % 3600) / 60)],
+        ["seconds", total % 60],
+      ];
+      const first = parts.findIndex(([, v]) => v > 0);
+      return parts
+        .slice(first, first + 2)
+        .filter(([, v]) => v > 0)
+        .map(([u, v]) => plural(locale, v, c.units[u]))
+        .join(" ");
+    };
+    const months = (m: number) => {
+      const y = Math.floor(m / 12);
+      const rest = m % 12;
+      return [y && plural(locale, y, common.dates.units.years), (rest || !y) && plural(locale, rest, common.dates.units.months)].filter(Boolean).join(", ");
+    };
     const show = (o: OutputSpec) =>
-      !Number.isFinite(o.value) ? "—" : o.kind === "money" ? formatMoney(o.value, locale) : o.kind === "percent" ? formatNumber(Math.round(o.value * 100) / 100, locale) + "%" : formatNumber(o.value, locale);
-    const plain = (o: OutputSpec) => (!Number.isFinite(o.value) ? "" : o.kind === "money" ? roundCents(o.value).toFixed(2) : String(Math.round(o.value * 100) / 100));
+      !Number.isFinite(o.value)
+        ? o.kind === "months" || o.kind === "duration"
+          ? c.never
+          : "—"
+        : o.kind === "money"
+          ? formatMoney(o.value, locale)
+          : o.kind === "percent"
+            ? formatNumber(Math.round(o.value * 100) / 100, locale) + "%"
+            : o.kind === "duration"
+              ? duration(o.value)
+              : o.kind === "months"
+                ? months(o.value)
+                : formatNumber(o.value, locale);
+    const plain = (o: OutputSpec) =>
+      !Number.isFinite(o.value) ? "" : o.kind === "money" ? roundCents(o.value).toFixed(2) : o.kind === "duration" || o.kind === "months" ? show(o) : String(Math.round(o.value * 100) / 100);
 
     const csvUrl = useMemo(() => {
       if (!result?.table) return null;
@@ -96,6 +137,7 @@ export function makeCalculator(fields: FieldSpec[], compute: (v: Values) => Calc
       <div className="space-y-4">
         <div className="card grid gap-4 p-4 sm:grid-cols-2 sm:p-5">
           {fields.map((f) => {
+            if (f.showIf && !f.showIf(raw)) return null;
             const id = `${baseId}-${f.id}`;
             if (f.kind === "toggle")
               return (

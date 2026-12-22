@@ -413,3 +413,14 @@ is cut, not rounded, to two decimals, so a failing 4.499 never reads "4.50". Tra
 flattened onto the background and a transparent background onto white. When AA normal text
 fails, it suggests the nearest passing text colour with the same hue and saturation (binary
 search on HSL lightness, in both directions).
+
+## D-032 — Everyday calculators on the shared calculator (2026-12-22)
+Savings goal, salary converter, fuel cost and download time are specs for `makeCalculator`,
+which gained: a plain `number` field kind, `showIf` (a field hidden by the current inputs is also
+skipped in validation, e.g. distance in km vs miles), and `duration` (seconds, shown as the two
+largest units) and `months` (shown as years and months) outputs, with "never" for an infinite
+result. Savings use monthly compounding with end-of-month deposits and solve for the months
+in closed form (rounded up) or for the deposit. Fuel supports L/100 km, km/L and US or UK mpg
+(gallon sizes differ). Download time keeps decimal (GB) and binary (GiB) units apart, converts
+bytes to bits, and applies a user-set overhead (default 10%). The catalog's sales-tax calculator
+is left out: the VAT calculator already adds or removes a percentage tax.

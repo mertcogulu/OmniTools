@@ -35,10 +35,11 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **Regex tester, text diff, code diff** | ✅ released |
 | **Dice roller, coin flip** | ✅ released |
 | **HEX ↔ RGB, RGB ↔ HSL, colour contrast checker** | ✅ released |
+| **Savings goal, salary converter, fuel cost, download time** | ✅ released |
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **90** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance). Planned (backlog, not available): **410**.
+Released tools: **94** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance). Planned (backlog, not available): **406**.
 
 | Tool | What it does |
 |---|---|
@@ -87,6 +88,7 @@ Released tools: **90** (PDF, PDF conversion, images, archives, text, developer, 
 | Dice roller, coin flip | Up to 100 dice (d4–d100 or custom, modifier, history); up to 10,000 flips with counts and streaks |
 | Colour converters | HEX (with alpha), rgb()/hsl() in modern and legacy CSS syntax, colour picker |
 | Colour contrast checker | WCAG 2 ratio, AA/AAA levels, preview, nearest passing colour |
+| Savings goal, salary, fuel cost, download time | Monthly compounding; any pay period; L/100 km, km/L, US/UK mpg; bits vs bytes, SI vs binary units |
 | JSON validator, JSON minifier | Same strict parser as the formatter: exact errors, structure summary, size before/after |
 | UUID generator | Version 4 (random) or 7 (time-ordered), up to 10,000 at once, upper case / no hyphens |
 | Unix timestamp converter | Seconds to nanoseconds (auto-detected) ⇄ ISO 8601; any time zone; exact BigInt arithmetic |

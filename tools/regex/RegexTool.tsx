@@ -53,9 +53,15 @@ export function RegexTool({ slug, input, messages: toolMessages }: ToolUiProps<T
   const [touched, setTouched] = useState(false);
   const ids = { pattern: useId(), text: useId(), replace: useId() };
   const clientRef = useRef<ReturnType<typeof createRegexClient> | null>(null);
+  // Resolves once the current worker has started and answered; the time limit only
+  // counts after that, so loading the worker on a slow device is never mistaken for a slow pattern.
+  const readyRef = useRef<Promise<unknown> | null>(null);
+  const ready = () => (readyRef.current ??= clientRef.current!.call("run", { pattern: "", flags: "", text: "", replacement: null }).catch(() => {}));
 
   useEffect(() => {
     clientRef.current = createRegexClient();
+    readyRef.current = null;
+    void ready();
     return () => clientRef.current?.dispose();
   }, []);
   useEffect(() => {
@@ -71,12 +77,17 @@ export function RegexTool({ slug, input, messages: toolMessages }: ToolUiProps<T
     if (!client) return;
     const controller = new AbortController();
     let timedOut = false;
+    let settled = false;
+    let limit: ReturnType<typeof setTimeout> | undefined;
+    // Aborting a pending call terminates the worker; the next call starts a fresh one.
+    const abort = () => {
+      if (settled) return;
+      controller.abort();
+      readyRef.current = null;
+    };
     const start = setTimeout(() => {
       setState((s) => (s.kind === "done" ? s : { kind: "busy" }));
-      const limit = setTimeout(() => {
-        timedOut = true;
-        controller.abort();
-      }, TIME_LIMIT_MS);
+      const warm = ready();
       client
         .call("run", { pattern, flags: flagString, text, replacement: useReplace ? replacement : null }, { signal: controller.signal })
         .then((result) => setState({ kind: "done", result }))
@@ -84,11 +95,22 @@ export function RegexTool({ slug, input, messages: toolMessages }: ToolUiProps<T
           if (timedOut) setState({ kind: "timeout" });
           else if (!controller.signal.aborted) setState({ kind: "error", message: e.message ?? String(e) });
         })
-        .finally(() => clearTimeout(limit));
+        .finally(() => {
+          settled = true;
+          clearTimeout(limit);
+        });
+      void warm.then(() => {
+        if (settled || controller.signal.aborted) return;
+        limit = setTimeout(() => {
+          timedOut = true;
+          abort();
+        }, TIME_LIMIT_MS);
+      });
     }, 150);
     return () => {
       clearTimeout(start);
-      if (!timedOut) controller.abort();
+      clearTimeout(limit);
+      if (!timedOut) abort();
     };
   }, [compiled, pattern, flagString, text, useReplace, replacement]);
 
