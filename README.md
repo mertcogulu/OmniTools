@@ -48,10 +48,11 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **MAC address validator, URL slug generator, HTTP header formatter, cookie attribute inspector** | ✅ released |
 | **Pomodoro timer, robots.txt generator, hreflang tag generator** | ✅ released |
 | **Sitemap XML generator, HTML meta tag generator, canonical URL builder** | ✅ released |
+| **Character, sentence and paragraph counters, reading time estimator, email / URL / phone extractors** | ✅ released |
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **138** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **362**.
+Released tools: **145** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **355**.
 
 | Tool | What it does |
 |---|---|
@@ -98,6 +99,7 @@ Released tools: **138** (PDF, PDF conversion, images, archives, text, developer,
 | MAC, slug, HTTP headers, cookies | MAC notations and unicast/multicast/local bits; slugs with Turkish and Cyrillic transliteration; raw headers to text/JSON/curl/fetch with a security-header checklist; Set-Cookie checks for SameSite, Secure, prefixes and the 400-day cap |
 | Pomodoro, robots.txt, hreflang | Focus/short/long cycle from the clock with auto-start and sound; robots.txt groups with AI-crawler preset and mistake checks; hreflang codes checked via Intl (jp → ja, en-UK → en-GB) as HTML, HTTP header or sitemap |
 | Sitemap, meta tags, canonical URLs | Sitemap from a URL list with host, duplicate and 50,000-URL checks; head tags with search and share previews (image never loaded) and length checks; URL normalisation (https, www, slash, index file, tracking parameters) with rel=canonical tags |
+| Counters and extractors | Character limits, SMS segments (GSM-7 / UCS-2) and byte lengths; sentences and paragraphs listed with their length and long ones flagged; reading time at a chosen speed; email, URL and phone-number candidates found, de-duplicated and normalised |
 | Password generator | 4–128 characters, chosen sets (one of each guaranteed), look-alike filter, up to 100 at once, entropy meter |
 | Random number generator | Any safe-integer range, up to 10,000, no repeats, sorted, choice of separator |
 | Random name picker, random team generator | Names by line or comma; fair picks; teams by count or size, balanced |

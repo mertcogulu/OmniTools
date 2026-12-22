@@ -7919,6 +7919,408 @@
         "output": "Canonical URLs",
         "note": "Pick one form and use it everywhere: in rel=canonical, internal links, the sitemap and redirects. Only lower-case paths if your server treats /Page and /page as the same."
       }
+    },
+    "character-counter": {
+      "name": "Character counter",
+      "short": "Count characters against a limit, SMS segments, and bytes.",
+      "metaTitle": "Character counter — limits, SMS segments and bytes",
+      "metaDescription": "Count characters with and without spaces, check a character limit, see how many SMS segments a message needs (GSM-7 or UCS-2), and get code-point, UTF-16 and UTF-8 byte lengths. Private, in your browser.",
+      "keywords": [
+        "character counter",
+        "letter counter",
+        "sms character counter",
+        "count characters",
+        "character limit checker"
+      ],
+      "howTo": [
+        "Type or paste your text, or open a text file.",
+        "Set a character limit or pick a common one.",
+        "Check the remaining characters, SMS segments and byte lengths."
+      ],
+      "faq": [
+        {
+          "q": "Why does one emoji count as one character here but two elsewhere?",
+          "a": "This tool counts characters as people see them. JavaScript, many databases and some sites count UTF-16 code units, where most emoji take two; that number is shown under Technical lengths."
+        },
+        {
+          "q": "How are SMS segments calculated?",
+          "a": "A message in the GSM-7 alphabet fits 160 characters, or 153 per part when split. One character outside it, such as ı, ş or a Cyrillic letter, switches the whole message to UCS-2: 70, or 67 per part."
+        },
+        {
+          "q": "Why is the byte count higher than the character count?",
+          "a": "In UTF-8, letters outside basic Latin take 2–4 bytes. Limits measured in bytes, such as some database columns, fill up faster with them."
+        },
+        {
+          "q": "Is my text sent anywhere?",
+          "a": "No. Everything runs in your browser; the text is never uploaded, stored or logged."
+        }
+      ],
+      "ui": {
+        "statsLabel": "Character counts",
+        "characters": "Characters",
+        "noSpaces": "Without spaces",
+        "letters": "Letters",
+        "digits": "Digits",
+        "spaces": "Spaces",
+        "punctuation": "Punctuation & symbols",
+        "emoji": "Emoji",
+        "lineBreaks": "Line breaks",
+        "limitTitle": "Character limit",
+        "limit": "Limit",
+        "left": "{n} characters left",
+        "over": "{n} characters over the limit",
+        "limitNote": "Counted as you see characters: an emoji or accented letter is one. Some sites count differently (X weights some characters double, for example).",
+        "smsTitle": "SMS length",
+        "smsEmpty": "Type a message to see how many SMS segments it needs.",
+        "smsSegments": {
+          "one": "{count} SMS segment ({encoding}) · {left} left in this segment",
+          "other": "{count} SMS segments ({encoding}) · {left} left in the last segment"
+        },
+        "nonGsm": "These characters switch the message to UCS-2, which cuts a segment to 70: {chars}",
+        "smsNote": "GSM-7 fits 160 characters in one SMS (153 per part when split); characters such as €, [ ] count twice. Any other character switches to UCS-2: 70, or 67 per part.",
+        "techTitle": "Technical lengths",
+        "codePoints": "Unicode code points",
+        "utf16": "UTF-16 code units (JavaScript, many databases)",
+        "utf8": "UTF-8 bytes",
+        "techNote": "Use these when a form, API or database column measures length in code units or bytes rather than visible characters.",
+        "inputLabel": "Your text",
+        "placeholder": "Type or paste text here…"
+      }
+    },
+    "sentence-counter": {
+      "name": "Sentence counter",
+      "short": "Count sentences, see each one's length and spot long sentences.",
+      "metaTitle": "Sentence counter — count sentences and find long ones",
+      "metaDescription": "Count sentences and words per sentence, see the average and longest, and list every sentence with long ones highlighted. Handles abbreviations like Dr. and e.g. Private, in your browser.",
+      "keywords": [
+        "sentence counter",
+        "count sentences",
+        "sentence length checker",
+        "long sentence finder",
+        "words per sentence"
+      ],
+      "howTo": [
+        "Type or paste your text, or open a file.",
+        "Set the length at which a sentence counts as long.",
+        "Read the list and shorten the highlighted sentences."
+      ],
+      "faq": [
+        {
+          "q": "How does it decide where a sentence ends?",
+          "a": "It uses your browser's language-aware sentence rules, keeps common abbreviations such as Dr., e.g. and initials inside the sentence, and treats a line break (a heading or list item) as an end."
+        },
+        {
+          "q": "What is a good sentence length?",
+          "a": "Readability guides usually aim for an average of 15–20 words and few sentences over 25. Mix short and long ones; the list shows where to start."
+        },
+        {
+          "q": "How is this different from the word counter?",
+          "a": "The word counter gives an overview of all counts. This tool lists each sentence with its length so you can find and fix the long ones."
+        },
+        {
+          "q": "Is my text sent anywhere?",
+          "a": "No. Everything runs in your browser; the text is never uploaded, stored or logged."
+        }
+      ],
+      "ui": {
+        "statsLabel": "Sentence counts",
+        "sentences": "Sentences",
+        "average": "Average words per sentence",
+        "longest": "Longest (words)",
+        "overLimit": "Over {n} words",
+        "limit": "Flag sentences longer than (words)",
+        "note": "Style guides often suggest keeping most sentences under 20–25 words. Abbreviations like “Dr.” and “e.g.” don't end a sentence; a line break does.",
+        "inputLabel": "Your text",
+        "placeholder": "Type or paste text here…",
+        "words": {
+          "one": "{count} word",
+          "other": "{count} words"
+        },
+        "longOnly": "Show only long ones",
+        "showing": "Showing the first {n} of {total}."
+      }
+    },
+    "paragraph-counter": {
+      "name": "Paragraph counter",
+      "short": "Count paragraphs and see the length of each one.",
+      "metaTitle": "Paragraph counter — count paragraphs and their length",
+      "metaDescription": "Count paragraphs, see words and sentences per paragraph, the average and longest, and spot paragraphs that are too long for comfortable reading. Private, in your browser.",
+      "keywords": [
+        "paragraph counter",
+        "count paragraphs",
+        "paragraph length checker",
+        "words per paragraph",
+        "how many paragraphs"
+      ],
+      "howTo": [
+        "Type or paste your text, or open a file.",
+        "Set the length at which a paragraph counts as long.",
+        "Review the list and split the highlighted paragraphs."
+      ],
+      "faq": [
+        {
+          "q": "What counts as a paragraph?",
+          "a": "Text separated by at least one blank line. Single line breaks stay inside the paragraph, as in most editors and Markdown."
+        },
+        {
+          "q": "How long should a paragraph be?",
+          "a": "For screen reading, 40–150 words (about 2–6 sentences) is a common target. Essays and print can use longer ones."
+        },
+        {
+          "q": "Does it work with text copied from Word or Google Docs?",
+          "a": "Yes. Pasted paragraphs arrive separated by blank lines, so they are counted the same way."
+        },
+        {
+          "q": "Is my text sent anywhere?",
+          "a": "No. Everything runs in your browser; the text is never uploaded, stored or logged."
+        }
+      ],
+      "ui": {
+        "statsLabel": "Paragraph counts",
+        "paragraphs": "Paragraphs",
+        "average": "Average words per paragraph",
+        "longest": "Longest (words)",
+        "overLimit": "Over {n} words",
+        "limit": "Flag paragraphs longer than (words)",
+        "sentencesCount": {
+          "one": "{count} sentence",
+          "other": "{count} sentences"
+        },
+        "note": "Paragraphs are separated by a blank line. On screens, paragraphs of 40–150 words are easier to scan; very long ones are worth splitting.",
+        "inputLabel": "Your text",
+        "placeholder": "Type or paste text here…",
+        "words": {
+          "one": "{count} word",
+          "other": "{count} words"
+        },
+        "longOnly": "Show only long ones",
+        "showing": "Showing the first {n} of {total}."
+      }
+    },
+    "reading-time-estimator": {
+      "name": "Reading time estimator",
+      "short": "Estimate how long a text takes to read or say, at the speed you choose.",
+      "metaTitle": "Reading time estimator — read and speaking time",
+      "metaDescription": "Estimate reading and speaking time for any text in minutes and seconds: choose careful, average, fast or skimming speed, reading aloud, a presentation pace or your own words per minute. Private, in your browser.",
+      "keywords": [
+        "reading time calculator",
+        "reading time estimator",
+        "speech time calculator",
+        "how long to read",
+        "words per minute calculator"
+      ],
+      "howTo": [
+        "Type or paste your text, or open a file.",
+        "Pick a reading or speaking speed, or enter your own.",
+        "Read the time, and compare other speeds below."
+      ],
+      "faq": [
+        {
+          "q": "What speed should I choose?",
+          "a": "Most adults read about 200–260 words per minute silently, so 230 is the default. Use 140 for reading aloud and about 120 for a talk with pauses."
+        },
+        {
+          "q": "Can I time a speech or presentation?",
+          "a": "Yes. Choose reading aloud or presentation, or measure your own pace by reading a passage for a minute and entering the number of words."
+        },
+        {
+          "q": "Why are seconds rounded up?",
+          "a": "So the estimate is never shorter than the time needed; the result is given to the second."
+        },
+        {
+          "q": "Is my text sent anywhere?",
+          "a": "No. Everything runs in your browser; the text is never uploaded, stored or logged."
+        }
+      ],
+      "ui": {
+        "speed": "Speed",
+        "wpm": "Words per minute",
+        "presets": {
+          "slow": "Careful reading ({wpm} wpm)",
+          "average": "Average reading ({wpm} wpm)",
+          "fast": "Fast reading ({wpm} wpm)",
+          "skim": "Skimming ({wpm} wpm)",
+          "speaking": "Reading aloud ({wpm} wpm)",
+          "presentation": "Presentation or speech ({wpm} wpm)",
+          "custom": "Custom"
+        },
+        "summary": "{words} words at {wpm} words per minute",
+        "allSpeeds": "At other speeds",
+        "hms": "{h} h {m} min {s} s",
+        "ms": "{m} min {s} s",
+        "s": "{s} s",
+        "note": "Speeds are typical adult averages; technical or unfamiliar text reads slower. Words are counted with your browser's language rules, so languages without spaces are counted too.",
+        "inputLabel": "Your text",
+        "placeholder": "Type or paste text here…"
+      }
+    },
+    "extract-email-addresses": {
+      "name": "Extract email addresses",
+      "short": "Pull every email address out of text, de-duplicated and ready to copy.",
+      "metaTitle": "Extract email addresses from text — free email extractor",
+      "metaDescription": "Find all email addresses in text, email threads, CSV or HTML: remove duplicates, sort, convert to lower case and copy or download the list separated by new lines, commas or semicolons. Private, in your browser.",
+      "keywords": [
+        "email extractor",
+        "extract emails from text",
+        "email address finder",
+        "get emails from list",
+        "email grabber"
+      ],
+      "howTo": [
+        "Paste the text or open a file.",
+        "Choose whether to remove duplicates, sort and lower-case.",
+        "Copy the list or download it as a text file."
+      ],
+      "faq": [
+        {
+          "q": "Does it find addresses with international characters?",
+          "a": "Yes. Letters such as ş, ü or Cyrillic in the name or domain are recognised, as are plus addressing (name+tag@) and sub-domains."
+        },
+        {
+          "q": "Why was something that looks like an address skipped?",
+          "a": "It needs a domain with a dot and a top-level domain of at least two letters, and no double dots, so fragments like a@b or user@host.c are not listed."
+        },
+        {
+          "q": "Can I paste a whole mailbox export?",
+          "a": "Yes, up to the size limit shown on the page. Everything is processed on your device."
+        },
+        {
+          "q": "Is my text sent anywhere?",
+          "a": "No. Everything runs in your browser; the text is never uploaded, stored or logged."
+        }
+      ],
+      "ui": {
+        "inputLabel": "Text to search",
+        "placeholder": "Paste text, an email thread, a CSV or HTML…",
+        "lowercase": "Convert to lower case",
+        "found": {
+          "one": "{count} email address found",
+          "other": "{count} email addresses found"
+        },
+        "output": "Email addresses",
+        "note": "Duplicates are matched ignoring letter case. Only use addresses you are allowed to contact.",
+        "unique": "Remove duplicates",
+        "sort": "Sort A–Z",
+        "separator": "Separate with",
+        "separators": {
+          "newline": "New lines",
+          "comma": "Commas",
+          "semicolon": "Semicolons"
+        },
+        "download": "Download .txt"
+      }
+    },
+    "extract-urls": {
+      "name": "Extract URLs",
+      "short": "Pull every link out of text, with trailing punctuation removed.",
+      "metaTitle": "Extract URLs from text — free link extractor",
+      "metaDescription": "Find all links in text, Markdown, HTML or logs: http, https and www addresses, with sentence punctuation trimmed, duplicates removed, optional sorting and a domains-only list. Private, in your browser.",
+      "keywords": [
+        "url extractor",
+        "extract links from text",
+        "link grabber",
+        "find urls in text",
+        "extract domains"
+      ],
+      "howTo": [
+        "Paste the text or open a file.",
+        "Choose duplicates, sorting or domains only.",
+        "Copy the list or download it as a text file."
+      ],
+      "faq": [
+        {
+          "q": "Are links without http:// found?",
+          "a": "Addresses starting with www. are. Bare domains like example.com are not, because they are too easy to confuse with file names and sentences."
+        },
+        {
+          "q": "What happens to brackets and punctuation?",
+          "a": "A full stop, comma or other punctuation ending the sentence is removed. A closing bracket stays only when the link contains its opening bracket, as in Wikipedia links."
+        },
+        {
+          "q": "Does it visit the links?",
+          "a": "No. Links are only found in the text; none is opened or checked."
+        },
+        {
+          "q": "Is my text sent anywhere?",
+          "a": "No. Everything runs in your browser; the text is never uploaded, stored or logged."
+        }
+      ],
+      "ui": {
+        "inputLabel": "Text to search",
+        "placeholder": "Paste text, Markdown, HTML or a log…",
+        "hostsOnly": "Domains only",
+        "found": {
+          "one": "{count} URL found",
+          "other": "{count} URLs found"
+        },
+        "output": "URLs",
+        "note": "Finds links starting with http://, https:// or www., and drops punctuation that ends the sentence. A closing bracket is kept only when it belongs to the link.",
+        "unique": "Remove duplicates",
+        "sort": "Sort A–Z",
+        "separator": "Separate with",
+        "separators": {
+          "newline": "New lines",
+          "comma": "Commas",
+          "semicolon": "Semicolons"
+        },
+        "download": "Download .txt"
+      }
+    },
+    "extract-phone-number-candidates": {
+      "name": "Extract phone numbers",
+      "short": "Find phone-number candidates in text and normalise them.",
+      "metaTitle": "Extract phone numbers from text — free and private",
+      "metaDescription": "Find phone-number candidates in text, signatures, contact lists or CSV: 7–15 digits, dates, IPs and decimals skipped, +country format for numbers written with + or 00, duplicates removed. Private, in your browser.",
+      "keywords": [
+        "phone number extractor",
+        "extract phone numbers from text",
+        "find phone numbers",
+        "phone number list",
+        "number grabber"
+      ],
+      "howTo": [
+        "Paste the text or open a file.",
+        "Choose duplicates, sorting or keeping the original formatting.",
+        "Copy the list or download it as a text file."
+      ],
+      "faq": [
+        {
+          "q": "Why “candidates”?",
+          "a": "Phone formats differ by country and nothing here checks a numbering plan, so a long reference number can look like a phone number. Review the list before using it."
+        },
+        {
+          "q": "How are numbers normalised?",
+          "a": "Spaces, dots, dashes and brackets are removed. Numbers written with + or 00 become +country format (+90…, +1…); others are listed as their digits."
+        },
+        {
+          "q": "What is skipped?",
+          "a": "Dates such as 2026-12-23 or 23.12.2026, IPv4 addresses, decimals, and digit groups shorter than 7 or longer than 15 digits."
+        },
+        {
+          "q": "Is my text sent anywhere?",
+          "a": "No. Everything runs in your browser; the text is never uploaded, stored or logged."
+        }
+      ],
+      "ui": {
+        "inputLabel": "Text to search",
+        "placeholder": "Paste text, a signature, a contact list or a CSV…",
+        "asWritten": "Keep as written",
+        "found": {
+          "one": "{count} phone number candidate found",
+          "other": "{count} phone number candidates found"
+        },
+        "output": "Phone numbers",
+        "note": "Candidates have 7–15 digits; dates, IP addresses and decimals are skipped. Numbers written with + or 00 become +country format; others are listed as digits. The tool doesn't check whether a number exists.",
+        "unique": "Remove duplicates",
+        "sort": "Sort A–Z",
+        "separator": "Separate with",
+        "separators": {
+          "newline": "New lines",
+          "comma": "Commas",
+          "semicolon": "Semicolons"
+        },
+        "download": "Download .txt"
+      }
     }
   }
 }

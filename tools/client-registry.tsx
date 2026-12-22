@@ -150,6 +150,13 @@ const loaders = {
   "sitemap-xml-generator": dynamic(() => import("./web/tools").then((m) => m.SitemapGeneratorTool), { ssr: false, loading: () => <ToolLoading /> }),
   "html-meta-tag-generator": dynamic(() => import("./web/tools").then((m) => m.MetaTagGeneratorTool), { ssr: false, loading: () => <ToolLoading /> }),
   "canonical-url-builder": dynamic(() => import("./web/tools").then((m) => m.CanonicalUrlTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "character-counter": dynamic(() => import("./text/CounterTools").then((m) => m.CharacterCounterTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "sentence-counter": dynamic(() => import("./text/CounterTools").then((m) => m.SentenceCounterTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "paragraph-counter": dynamic(() => import("./text/CounterTools").then((m) => m.ParagraphCounterTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "reading-time-estimator": dynamic(() => import("./text/CounterTools").then((m) => m.ReadingTimeTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "extract-email-addresses": dynamic(() => import("./text/CounterTools").then((m) => m.ExtractEmailsTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "extract-urls": dynamic(() => import("./text/CounterTools").then((m) => m.ExtractUrlsTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "extract-phone-number-candidates": dynamic(() => import("./text/CounterTools").then((m) => m.ExtractPhonesTool), { ssr: false, loading: () => <ToolLoading /> }),
   "qr-code-generator": dynamic(() => import("./qr/QrTool").then((m) => m.QrTool), { ssr: false, loading: () => <ToolLoading /> }),
 } as unknown as Record<string, ComponentType<ToolUiProps<InputSpec>>>;
 

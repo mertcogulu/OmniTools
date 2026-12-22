@@ -578,3 +578,18 @@ descriptions, shown as warnings. The canonical URL builder relies on the WHATWG 
 (host case, default ports, dot segments), then applies the chosen rules; by default it upgrades
 to https, drops index files, tracking parameters (the tracking inspector's list) and fragments,
 and keeps the path's case because most servers are case-sensitive.
+
+## D-046 — Text counters have their own job; extractors stay practical (2026-12-23)
+Per D-019 the counters don't repeat the word counter's overview. The **character counter** checks
+a limit and adds what limits are measured in: SMS segments (GSM 03.38 default alphabet, extension
+characters count twice, otherwise UCS-2 at 70/67), Unicode code points, UTF-16 code units and
+UTF-8 bytes. The **sentence** and **paragraph counters** list every piece with its length and flag
+those over an adjustable limit (25 words / 150 words). Sentences use `Intl.Segmenter`, then merge
+after common EN/TR/RU abbreviations and initials, and split at line breaks. The **reading time
+estimator** uses a chosen speed (careful 180, average 230, fast 300, skim 450, aloud 140,
+presentation 120 or custom) and rounds up to the second.
+The **extractors** use practical patterns, not full RFC grammars. Emails need a dotted domain and
+a TLD of 2+ letters, and are de-duplicated ignoring case. URLs start with http(s):// or www.,
+lose sentence punctuation and keep a closing bracket only when it is balanced; bare domains are
+not matched. Phone numbers are labelled candidates: 7–15 digits; dates, IPv4 and decimals are
+skipped; + or 00 becomes +country format; no numbering plan is checked (that would need a library).
