@@ -7919,6 +7919,408 @@
         "output": "Canonical URL'ler",
         "note": "Tek bir biçim seçin ve her yerde kullanın: rel=canonical'da, iç bağlantılarda, site haritasında ve yönlendirmelerde. Yolu yalnızca sunucunuz /Sayfa ile /sayfa'yı aynı sayıyorsa küçük harfe çevirin."
       }
+    },
+    "character-counter": {
+      "name": "Karakter sayacı",
+      "short": "Karakterleri bir sınıra göre, SMS parçalarını ve baytları sayın.",
+      "metaTitle": "Karakter sayacı — sınır, SMS parçası ve bayt",
+      "metaDescription": "Boşluklu ve boşluksuz karakterleri sayın, bir karakter sınırını denetleyin, mesajın kaç SMS parçası tuttuğunu (GSM-7 veya UCS-2) görün; kod noktası, UTF-16 ve UTF-8 bayt uzunluklarını alın. Gizli, tarayıcınızda.",
+      "keywords": [
+        "karakter sayacı",
+        "harf sayacı",
+        "sms karakter sayısı",
+        "karakter sayma",
+        "karakter sınırı"
+      ],
+      "howTo": [
+        "Metninizi yazın, yapıştırın veya bir metin dosyası açın.",
+        "Bir karakter sınırı girin veya yaygın birini seçin.",
+        "Kalan karakterleri, SMS parçalarını ve bayt uzunluklarını kontrol edin."
+      ],
+      "faq": [
+        {
+          "q": "Bir emoji neden burada bir, başka yerde iki karakter sayılıyor?",
+          "a": "Bu araç karakterleri göründüğü gibi sayar. JavaScript, birçok veritabanı ve bazı siteler UTF-16 kod birimlerini sayar; çoğu emoji orada iki birimdir. Bu sayı Teknik uzunluklar bölümünde gösterilir."
+        },
+        {
+          "q": "SMS parçaları nasıl hesaplanıyor?",
+          "a": "GSM-7 alfabesindeki bir mesaj 160 karaktere, bölünürse parça başına 153 karaktere sığar. Bu alfabe dışındaki tek bir karakter (ı, ş, ğ gibi) tüm mesajı UCS-2'ye geçirir: 70, bölünürse parça başına 67."
+        },
+        {
+          "q": "Bayt sayısı neden karakter sayısından fazla?",
+          "a": "UTF-8'de temel Latin dışındaki harfler 2–4 bayt yer kaplar. Bayt ile ölçülen sınırlar (bazı veritabanı sütunları gibi) bu harflerle daha çabuk dolar."
+        },
+        {
+          "q": "Metnim bir yere gönderiliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda çalışır; metin hiçbir zaman yüklenmez, saklanmaz veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "statsLabel": "Karakter sayıları",
+        "characters": "Karakter",
+        "noSpaces": "Boşluksuz",
+        "letters": "Harf",
+        "digits": "Rakam",
+        "spaces": "Boşluk",
+        "punctuation": "Noktalama ve simgeler",
+        "emoji": "Emoji",
+        "lineBreaks": "Satır sonu",
+        "limitTitle": "Karakter sınırı",
+        "limit": "Sınır",
+        "left": "{n} karakter kaldı",
+        "over": "Sınır {n} karakter aşıldı",
+        "limitNote": "Karakterler göründüğü gibi sayılır: bir emoji veya aksanlı harf tek karakterdir. Bazı siteler farklı sayar (örneğin X bazı karakterleri iki sayar).",
+        "smsTitle": "SMS uzunluğu",
+        "smsEmpty": "Kaç SMS parçası gerektiğini görmek için bir mesaj yazın.",
+        "smsSegments": {
+          "one": "{count} SMS parçası ({encoding}) · bu parçada {left} karakter kaldı",
+          "other": "{count} SMS parçası ({encoding}) · son parçada {left} karakter kaldı"
+        },
+        "nonGsm": "Bu karakterler mesajı UCS-2'ye geçirir ve bir parçayı 70 karaktere düşürür: {chars}",
+        "smsNote": "GSM-7 tek SMS'e 160 karakter sığdırır (bölünürse parça başına 153); €, [ ] gibi karakterler iki sayılır. Diğer karakterler (Türkçedeki ı, ş, ğ, İ gibi) UCS-2'ye geçirir: 70, bölünürse parça başına 67.",
+        "techTitle": "Teknik uzunluklar",
+        "codePoints": "Unicode kod noktaları",
+        "utf16": "UTF-16 kod birimleri (JavaScript, birçok veritabanı)",
+        "utf8": "UTF-8 bayt",
+        "techNote": "Bir form, API veya veritabanı sütunu uzunluğu görünen karakter yerine kod birimi ya da bayt olarak ölçüyorsa bunları kullanın.",
+        "inputLabel": "Metniniz",
+        "placeholder": "Metni buraya yazın veya yapıştırın…"
+      }
+    },
+    "sentence-counter": {
+      "name": "Cümle sayacı",
+      "short": "Cümleleri sayın, her birinin uzunluğunu görün ve uzun cümleleri bulun.",
+      "metaTitle": "Cümle sayacı — cümleleri sayın, uzun olanları bulun",
+      "metaDescription": "Cümleleri ve cümle başına kelimeyi sayın, ortalamayı ve en uzunu görün, uzun olanları vurgulanmış şekilde her cümleyi listeleyin. Dr., vb. gibi kısaltmaları tanır. Gizli, tarayıcınızda.",
+      "keywords": [
+        "cümle sayacı",
+        "cümle sayma",
+        "cümle uzunluğu",
+        "uzun cümle bulma",
+        "cümle başına kelime"
+      ],
+      "howTo": [
+        "Metninizi yazın, yapıştırın veya bir dosya açın.",
+        "Bir cümlenin kaç kelimeden sonra uzun sayılacağını belirleyin.",
+        "Listeyi okuyun ve vurgulanan cümleleri kısaltın."
+      ],
+      "faq": [
+        {
+          "q": "Cümlenin nerede bittiğine nasıl karar veriyor?",
+          "a": "Tarayıcınızın dile duyarlı cümle kurallarını kullanır; Dr., vb. gibi yaygın kısaltmaları ve baş harfleri cümle içinde tutar, satır sonunu (başlık veya liste öğesi) cümle sonu sayar."
+        },
+        {
+          "q": "İyi bir cümle uzunluğu nedir?",
+          "a": "Okunabilirlik kılavuzları genellikle ortalama 15–20 kelimeyi ve 25 kelimeyi aşan az sayıda cümleyi hedefler. Kısa ve uzun cümleleri karıştırın; liste nereden başlayacağınızı gösterir."
+        },
+        {
+          "q": "Kelime sayacından farkı ne?",
+          "a": "Kelime sayacı tüm sayıların özetini verir. Bu araç her cümleyi uzunluğuyla listeler; böylece uzun olanları bulup düzeltebilirsiniz."
+        },
+        {
+          "q": "Metnim bir yere gönderiliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda çalışır; metin hiçbir zaman yüklenmez, saklanmaz veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "statsLabel": "Cümle sayıları",
+        "sentences": "Cümle",
+        "average": "Cümle başına ortalama kelime",
+        "longest": "En uzun (kelime)",
+        "overLimit": "{n} kelimeden uzun",
+        "limit": "Şundan uzun cümleleri işaretle (kelime)",
+        "note": "Yazım kılavuzları cümlelerin çoğunu 20–25 kelimenin altında tutmayı önerir. “Dr.”, “vb.” gibi kısaltmalar cümleyi bitirmez; satır sonu bitirir.",
+        "inputLabel": "Metniniz",
+        "placeholder": "Metni buraya yazın veya yapıştırın…",
+        "words": {
+          "one": "{count} kelime",
+          "other": "{count} kelime"
+        },
+        "longOnly": "Yalnızca uzun olanları göster",
+        "showing": "{total} öğenin ilk {n} tanesi gösteriliyor."
+      }
+    },
+    "paragraph-counter": {
+      "name": "Paragraf sayacı",
+      "short": "Paragrafları sayın ve her birinin uzunluğunu görün.",
+      "metaTitle": "Paragraf sayacı — paragrafları ve uzunluklarını sayın",
+      "metaDescription": "Paragrafları sayın; paragraf başına kelime ve cümleyi, ortalamayı ve en uzunu görün, rahat okuma için fazla uzun paragrafları bulun. Gizli, tarayıcınızda.",
+      "keywords": [
+        "paragraf sayacı",
+        "paragraf sayma",
+        "paragraf uzunluğu",
+        "paragraf başına kelime",
+        "kaç paragraf"
+      ],
+      "howTo": [
+        "Metninizi yazın, yapıştırın veya bir dosya açın.",
+        "Bir paragrafın kaç kelimeden sonra uzun sayılacağını belirleyin.",
+        "Listeyi inceleyin ve vurgulanan paragrafları bölün."
+      ],
+      "faq": [
+        {
+          "q": "Paragraf olarak ne sayılıyor?",
+          "a": "En az bir boş satırla ayrılmış metin. Tek satır sonları, çoğu düzenleyicide ve Markdown'da olduğu gibi paragrafın içinde kalır."
+        },
+        {
+          "q": "Bir paragraf ne uzunlukta olmalı?",
+          "a": "Ekranda okuma için 40–150 kelime (yaklaşık 2–6 cümle) yaygın bir hedeftir. Denemeler ve basılı metinler daha uzun paragraflar kullanabilir."
+        },
+        {
+          "q": "Word veya Google Dokümanlar'dan kopyalanan metinle çalışır mı?",
+          "a": "Evet. Yapıştırılan paragraflar boş satırlarla ayrılmış gelir, bu yüzden aynı şekilde sayılır."
+        },
+        {
+          "q": "Metnim bir yere gönderiliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda çalışır; metin hiçbir zaman yüklenmez, saklanmaz veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "statsLabel": "Paragraf sayıları",
+        "paragraphs": "Paragraf",
+        "average": "Paragraf başına ortalama kelime",
+        "longest": "En uzun (kelime)",
+        "overLimit": "{n} kelimeden uzun",
+        "limit": "Şundan uzun paragrafları işaretle (kelime)",
+        "sentencesCount": {
+          "one": "{count} cümle",
+          "other": "{count} cümle"
+        },
+        "note": "Paragraflar boş bir satırla ayrılır. Ekranda 40–150 kelimelik paragraflar daha kolay taranır; çok uzun olanları bölmeye değer.",
+        "inputLabel": "Metniniz",
+        "placeholder": "Metni buraya yazın veya yapıştırın…",
+        "words": {
+          "one": "{count} kelime",
+          "other": "{count} kelime"
+        },
+        "longOnly": "Yalnızca uzun olanları göster",
+        "showing": "{total} öğenin ilk {n} tanesi gösteriliyor."
+      }
+    },
+    "reading-time-estimator": {
+      "name": "Okuma süresi hesaplayıcı",
+      "short": "Bir metnin okunması veya söylenmesi için gereken süreyi seçtiğiniz hızda hesaplayın.",
+      "metaTitle": "Okuma süresi hesaplayıcı — okuma ve konuşma süresi",
+      "metaDescription": "Herhangi bir metin için okuma ve konuşma süresini dakika ve saniye olarak hesaplayın: dikkatli, ortalama, hızlı veya göz gezdirme hızı, sesli okuma, sunum temposu ya da kendi dakikada kelime değeriniz. Gizli, tarayıcınızda.",
+      "keywords": [
+        "okuma süresi hesaplama",
+        "okuma süresi",
+        "konuşma süresi hesaplama",
+        "kaç dakikada okunur",
+        "dakikada kelime"
+      ],
+      "howTo": [
+        "Metninizi yazın, yapıştırın veya bir dosya açın.",
+        "Bir okuma veya konuşma hızı seçin ya da kendinizinkini girin.",
+        "Süreyi okuyun ve aşağıda diğer hızlarla karşılaştırın."
+      ],
+      "faq": [
+        {
+          "q": "Hangi hızı seçmeliyim?",
+          "a": "Yetişkinlerin çoğu sessiz okurken dakikada 200–260 kelime okur, bu yüzden varsayılan 230'dur. Sesli okuma için 140, duraklamalı bir konuşma için yaklaşık 120 kullanın."
+        },
+        {
+          "q": "Bir konuşmanın veya sunumun süresini ölçebilir miyim?",
+          "a": "Evet. Sesli okuma veya sunumu seçin ya da bir paragrafı bir dakika okuyup kelime sayısını girerek kendi hızınızı ölçün."
+        },
+        {
+          "q": "Saniyeler neden yukarı yuvarlanıyor?",
+          "a": "Tahmin gereken süreden hiçbir zaman kısa olmasın diye; sonuç saniyesine kadar verilir."
+        },
+        {
+          "q": "Metnim bir yere gönderiliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda çalışır; metin hiçbir zaman yüklenmez, saklanmaz veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "speed": "Hız",
+        "wpm": "Dakikada kelime",
+        "presets": {
+          "slow": "Dikkatli okuma ({wpm} kelime/dk)",
+          "average": "Ortalama okuma ({wpm} kelime/dk)",
+          "fast": "Hızlı okuma ({wpm} kelime/dk)",
+          "skim": "Göz gezdirme ({wpm} kelime/dk)",
+          "speaking": "Sesli okuma ({wpm} kelime/dk)",
+          "presentation": "Sunum veya konuşma ({wpm} kelime/dk)",
+          "custom": "Özel"
+        },
+        "summary": "Dakikada {wpm} kelimeyle {words} kelime",
+        "allSpeeds": "Diğer hızlarda",
+        "hms": "{h} sa {m} dk {s} sn",
+        "ms": "{m} dk {s} sn",
+        "s": "{s} sn",
+        "note": "Hızlar yetişkin ortalamalarıdır; teknik veya yabancı metinler daha yavaş okunur. Kelimeler tarayıcınızın dil kurallarıyla sayılır, bu yüzden boşluksuz yazılan diller de sayılır.",
+        "inputLabel": "Metniniz",
+        "placeholder": "Metni buraya yazın veya yapıştırın…"
+      }
+    },
+    "extract-email-addresses": {
+      "name": "E-posta adreslerini çıkar",
+      "short": "Metindeki tüm e-posta adreslerini yinelenmeden, kopyalamaya hazır şekilde çıkarın.",
+      "metaTitle": "Metinden e-posta adreslerini çıkarma — ücretsiz",
+      "metaDescription": "Metinde, e-posta yazışmalarında, CSV veya HTML'de tüm e-posta adreslerini bulun: yinelenenleri kaldırın, sıralayın, küçük harfe çevirin, listeyi yeni satır, virgül veya noktalı virgülle kopyalayın ya da indirin. Gizli, tarayıcınızda.",
+      "keywords": [
+        "e-posta çıkarıcı",
+        "metinden e-posta çıkarma",
+        "e-posta adresi bulma",
+        "mail adresi ayıklama",
+        "e-posta listesi"
+      ],
+      "howTo": [
+        "Metni yapıştırın veya bir dosya açın.",
+        "Yinelenenleri kaldırma, sıralama ve küçük harfe çevirme seçeneklerini belirleyin.",
+        "Listeyi kopyalayın veya metin dosyası olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Uluslararası karakterli adresleri buluyor mu?",
+          "a": "Evet. Ad veya alan adındaki ş, ü gibi harfler ya da Kiril harfleri, artı adresleme (ad+etiket@) ve alt alan adları tanınır."
+        },
+        {
+          "q": "Adrese benzeyen bir şey neden atlandı?",
+          "a": "Noktalı bir alan adı, en az iki harfli bir üst düzey alan adı gerekir ve çift nokta olmamalıdır; bu yüzden a@b veya kullanici@host.c gibi parçalar listelenmez."
+        },
+        {
+          "q": "Bütün bir posta kutusu dışa aktarımını yapıştırabilir miyim?",
+          "a": "Evet, sayfada gösterilen boyut sınırına kadar. Her şey cihazınızda işlenir."
+        },
+        {
+          "q": "Metnim bir yere gönderiliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda çalışır; metin hiçbir zaman yüklenmez, saklanmaz veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "inputLabel": "Aranacak metin",
+        "placeholder": "Metin, bir e-posta yazışması, CSV veya HTML yapıştırın…",
+        "lowercase": "Küçük harfe çevir",
+        "found": {
+          "one": "{count} e-posta adresi bulundu",
+          "other": "{count} e-posta adresi bulundu"
+        },
+        "output": "E-posta adresleri",
+        "note": "Yinelenenler büyük/küçük harf ayrımı yapılmadan eşleştirilir. Yalnızca iletişim kurmanıza izin verilen adresleri kullanın.",
+        "unique": "Yinelenenleri kaldır",
+        "sort": "A–Z sırala",
+        "separator": "Ayırıcı",
+        "separators": {
+          "newline": "Yeni satır",
+          "comma": "Virgül",
+          "semicolon": "Noktalı virgül"
+        },
+        "download": ".txt indir"
+      }
+    },
+    "extract-urls": {
+      "name": "URL'leri çıkar",
+      "short": "Metindeki tüm bağlantıları, sondaki noktalama temizlenmiş şekilde çıkarın.",
+      "metaTitle": "Metinden URL çıkarma — ücretsiz bağlantı çıkarıcı",
+      "metaDescription": "Metin, Markdown, HTML veya günlüklerdeki tüm bağlantıları bulun: http, https ve www adresleri; cümle noktalaması temizlenir, yinelenenler kaldırılır, isteğe bağlı sıralama ve yalnızca alan adı listesi. Gizli, tarayıcınızda.",
+      "keywords": [
+        "url çıkarıcı",
+        "metinden link çıkarma",
+        "bağlantı ayıklama",
+        "metinde url bulma",
+        "alan adı çıkarma"
+      ],
+      "howTo": [
+        "Metni yapıştırın veya bir dosya açın.",
+        "Yinelenenler, sıralama veya yalnızca alan adı seçeneğini belirleyin.",
+        "Listeyi kopyalayın veya metin dosyası olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "http:// olmadan yazılan bağlantılar bulunuyor mu?",
+          "a": "www. ile başlayanlar bulunur. example.com gibi yalın alan adları bulunmaz, çünkü dosya adları ve cümlelerle kolayca karışırlar."
+        },
+        {
+          "q": "Parantezlere ve noktalamaya ne oluyor?",
+          "a": "Cümleyi bitiren nokta, virgül veya diğer noktalama işaretleri kaldırılır. Kapanan parantez yalnızca bağlantı açılan parantezi de içeriyorsa kalır (Vikipedi bağlantılarındaki gibi)."
+        },
+        {
+          "q": "Bağlantılara gidiyor mu?",
+          "a": "Hayır. Bağlantılar yalnızca metinde bulunur; hiçbiri açılmaz veya denetlenmez."
+        },
+        {
+          "q": "Metnim bir yere gönderiliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda çalışır; metin hiçbir zaman yüklenmez, saklanmaz veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "inputLabel": "Aranacak metin",
+        "placeholder": "Metin, Markdown, HTML veya bir günlük yapıştırın…",
+        "hostsOnly": "Yalnızca alan adları",
+        "found": {
+          "one": "{count} URL bulundu",
+          "other": "{count} URL bulundu"
+        },
+        "output": "URL'ler",
+        "note": "http://, https:// veya www. ile başlayan bağlantıları bulur ve cümleyi bitiren noktalama işaretlerini atar. Kapanan parantez yalnızca bağlantıya aitse korunur.",
+        "unique": "Yinelenenleri kaldır",
+        "sort": "A–Z sırala",
+        "separator": "Ayırıcı",
+        "separators": {
+          "newline": "Yeni satır",
+          "comma": "Virgül",
+          "semicolon": "Noktalı virgül"
+        },
+        "download": ".txt indir"
+      }
+    },
+    "extract-phone-number-candidates": {
+      "name": "Telefon numaralarını çıkar",
+      "short": "Metindeki olası telefon numaralarını bulun ve standart biçime getirin.",
+      "metaTitle": "Metinden telefon numarası çıkarma — ücretsiz, gizli",
+      "metaDescription": "Metin, imza, kişi listesi veya CSV'deki olası telefon numaralarını bulun: 7–15 rakam; tarihler, IP'ler ve ondalıklar atlanır; + veya 00 ile yazılanlar +ülke biçimine çevrilir, yinelenenler kaldırılır. Gizli, tarayıcınızda.",
+      "keywords": [
+        "telefon numarası çıkarıcı",
+        "metinden telefon numarası çıkarma",
+        "telefon numarası bulma",
+        "numara ayıklama",
+        "telefon listesi"
+      ],
+      "howTo": [
+        "Metni yapıştırın veya bir dosya açın.",
+        "Yinelenenler, sıralama veya özgün biçimi koruma seçeneğini belirleyin.",
+        "Listeyi kopyalayın veya metin dosyası olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Neden “olası” numaralar?",
+          "a": "Telefon biçimleri ülkeden ülkeye değişir ve burada bir numaralandırma planı denetlenmez; bu yüzden uzun bir referans numarası telefon numarasına benzeyebilir. Kullanmadan önce listeyi gözden geçirin."
+        },
+        {
+          "q": "Numaralar nasıl standart hale getiriliyor?",
+          "a": "Boşluk, nokta, tire ve parantezler kaldırılır. + veya 00 ile yazılan numaralar +ülke biçimine (+90…, +1…) çevrilir; diğerleri rakamlarıyla listelenir."
+        },
+        {
+          "q": "Neler atlanıyor?",
+          "a": "2026-12-23 veya 23.12.2026 gibi tarihler, IPv4 adresleri, ondalık sayılar ve 7 rakamdan kısa ya da 15 rakamdan uzun gruplar."
+        },
+        {
+          "q": "Metnim bir yere gönderiliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda çalışır; metin hiçbir zaman yüklenmez, saklanmaz veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "inputLabel": "Aranacak metin",
+        "placeholder": "Metin, bir imza, kişi listesi veya CSV yapıştırın…",
+        "asWritten": "Yazıldığı gibi bırak",
+        "found": {
+          "one": "{count} olası telefon numarası bulundu",
+          "other": "{count} olası telefon numarası bulundu"
+        },
+        "output": "Telefon numaraları",
+        "note": "Adaylar 7–15 rakamdan oluşur; tarihler, IP adresleri ve ondalık sayılar atlanır. + veya 00 ile yazılan numaralar +ülke biçimine çevrilir, diğerleri rakam olarak listelenir. Araç numaranın gerçekten var olup olmadığını denetlemez.",
+        "unique": "Yinelenenleri kaldır",
+        "sort": "A–Z sırala",
+        "separator": "Ayırıcı",
+        "separators": {
+          "newline": "Yeni satır",
+          "comma": "Virgül",
+          "semicolon": "Noktalı virgül"
+        },
+        "download": ".txt indir"
+      }
     }
   }
 }
