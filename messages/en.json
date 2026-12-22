@@ -7701,6 +7701,224 @@
         "output": "Tags",
         "note": "Put the same full set on every language version, including a link to itself; search engines ignore annotations that aren't returned by the other pages."
       }
+    },
+    "sitemap-xml-generator": {
+      "name": "Sitemap XML generator",
+      "short": "Turn a list of page URLs into a valid XML sitemap.",
+      "metaTitle": "Sitemap XML generator — free, from a URL list",
+      "metaDescription": "Create a valid sitemap.xml from a list of URLs: escaped, de-duplicated, checked for other hosts and the 50,000-URL limit, with optional lastmod, changefreq and priority. Private, in your browser.",
+      "keywords": [
+        "sitemap generator",
+        "xml sitemap generator",
+        "create sitemap.xml",
+        "sitemap from url list",
+        "google sitemap"
+      ],
+      "howTo": [
+        "Paste the URLs of your pages, one per line.",
+        "Optionally set the last-modified date.",
+        "Copy or download sitemap.xml and upload it to your site."
+      ],
+      "faq": [
+        {
+          "q": "Does it crawl my site?",
+          "a": "No. It builds the sitemap only from the URLs you paste, so nothing is fetched and private or staging sites work too."
+        },
+        {
+          "q": "Should I set changefreq and priority?",
+          "a": "Google ignores both and uses lastmod only when it is consistently accurate. Bing and Yandex read them. Leaving them out is fine."
+        },
+        {
+          "q": "How many URLs can one sitemap hold?",
+          "a": "Up to 50,000 URLs and 50 MB uncompressed. For more, split them into several sitemaps listed in a sitemap index."
+        },
+        {
+          "q": "Is anything sent to a server?",
+          "a": "No. Everything is built in your browser; nothing you enter is uploaded, stored or logged, and no URL you type is visited."
+        }
+      ],
+      "ui": {
+        "urls": "Page URLs, one per line",
+        "urlsHint": "Full URLs of the pages you want indexed, all on the same site.",
+        "lastmod": "Last modified (all URLs)",
+        "none": "None",
+        "optionalNote": "Google uses lastmod when it is accurate and ignores changefreq and priority; Bing reads them. Leave them empty if unsure.",
+        "count": {
+          "one": "{count} URL",
+          "other": "{count} URLs"
+        },
+        "issues": {
+          "bad_url": "Line {line}: “{url}” isn't a full http(s) URL, so it was left out.",
+          "duplicate": "Line {line}: {url} is already listed.",
+          "other_host": "Line {line}: {url} isn't on {host}; a sitemap may only list URLs of its own site.",
+          "fragment": "Line {line}: the #fragment was removed — it doesn't make a separate page.",
+          "too_many": "{count} URLs: one sitemap may hold {max}; only the first {max} are included. Split the list into several sitemaps.",
+          "bad_date": "The last-modified date isn't valid, so it was left out.",
+          "bad_priority": "Priority must be between 0.0 and 1.0."
+        },
+        "download": "Download sitemap.xml",
+        "note": "Upload the file to your site, then add “Sitemap: https://…/sitemap.xml” to robots.txt or submit it in Google Search Console."
+      }
+    },
+    "html-meta-tag-generator": {
+      "name": "HTML meta tag generator",
+      "short": "Write title, description, Open Graph and X card tags with live previews and length checks.",
+      "metaTitle": "Meta tag generator — SEO, Open Graph, Twitter cards",
+      "metaDescription": "Generate HTML head tags: title, meta description, canonical, robots, Open Graph and X (Twitter) card tags, with search and share previews and length checks. Private, in your browser.",
+      "keywords": [
+        "meta tag generator",
+        "open graph generator",
+        "twitter card generator",
+        "seo meta tags",
+        "og tags generator"
+      ],
+      "howTo": [
+        "Fill in the title, description and page URL.",
+        "Add the share image and site details.",
+        "Check the previews and copy the tags into your page's <head>."
+      ],
+      "faq": [
+        {
+          "q": "How long should the title and description be?",
+          "a": "About 60 characters for the title and 70–160 for the description; longer ones are usually cut off. Search engines measure in pixels, so treat these as guides."
+        },
+        {
+          "q": "Why is there no twitter:title or twitter:image?",
+          "a": "X falls back to og:title, og:description and og:image, so only twitter:card (and optionally twitter:site) is needed."
+        },
+        {
+          "q": "Are the previews exact?",
+          "a": "They are close approximations. Each platform styles results differently, and the image isn't loaded here so nothing is fetched."
+        },
+        {
+          "q": "Is anything sent to a server?",
+          "a": "No. Everything is built in your browser; nothing you enter is uploaded, stored or logged, and no URL you type is visited."
+        }
+      ],
+      "ui": {
+        "fields": {
+          "title": "Page title",
+          "description": "Meta description",
+          "url": "Canonical URL",
+          "siteName": "Site name",
+          "image": "Share image URL",
+          "imageAlt": "Image description",
+          "locale": "og:locale",
+          "twitter": "X (Twitter) username"
+        },
+        "hints": {
+          "url": "The full address of this page.",
+          "image": "A full URL; 1200 × 630 px works on most platforms."
+        },
+        "cards": {
+          "summary_large_image": "Large image",
+          "summary": "Small image"
+        },
+        "index": "Allow search engines to index",
+        "follow": "Allow following links",
+        "searchPreview": "Search result (approximate)",
+        "sharePreview": "Link preview (approximate)",
+        "noTitle": "(no title)",
+        "noImage": "No image",
+        "issues": {
+          "no_title": "Add a title: it is the headline of the search result.",
+          "title_long": "The title is over {title} characters; search results usually cut it off.",
+          "no_description": "Add a description; otherwise search engines pick text from the page.",
+          "description_short": "The description is under {min} characters; a fuller one makes a better snippet.",
+          "description_long": "The description is over {max} characters and will probably be shortened.",
+          "bad_url": "The canonical URL must be a full http(s) address.",
+          "relative_image": "The image needs a full URL (https://…); link previews can't resolve relative paths.",
+          "bad_image": "The image URL must start with http:// or https://.",
+          "bad_locale": "og:locale uses an underscore and a region, such as tr_TR or en_US.",
+          "bad_twitter": "An X username has up to 15 letters, digits or underscores.",
+          "noindex": "noindex is on: this page will not appear in search results."
+        },
+        "output": "Tags for the <head>",
+        "note": "Lengths are guides, not hard limits: search engines measure in pixels and may rewrite titles and snippets."
+      }
+    },
+    "canonical-url-builder": {
+      "name": "Canonical URL builder",
+      "short": "Rewrite URLs into one consistent canonical form and get rel=canonical tags.",
+      "metaTitle": "Canonical URL builder — normalize URLs for SEO",
+      "metaDescription": "Normalize URLs to one canonical form: https, www or not, trailing slash, index.html, tracking parameters, sorted query, fragments and dot segments — with rel=canonical tags. Private, in your browser.",
+      "keywords": [
+        "canonical url",
+        "canonical tag generator",
+        "normalize url",
+        "url canonicalization",
+        "rel canonical"
+      ],
+      "howTo": [
+        "Paste one or more URLs.",
+        "Choose your preferred host, slash and query rules.",
+        "Copy the canonical URLs or the <link rel=\"canonical\"> tags."
+      ],
+      "faq": [
+        {
+          "q": "Why do canonical URLs matter?",
+          "a": "The same page reachable at several addresses splits ranking signals and wastes crawling. A canonical URL tells search engines which address is the main one."
+        },
+        {
+          "q": "Which query parameters are removed?",
+          "a": "By default only tracking ones such as utm_*, fbclid, gclid and mc_eid; parameters that change the content, like id or page, are kept."
+        },
+        {
+          "q": "Is the host lower-cased?",
+          "a": "Yes, host names are case-insensitive. Paths are kept as typed unless you choose to lower-case them, because most servers treat /Page and /page as different."
+        },
+        {
+          "q": "Is anything sent to a server?",
+          "a": "No. Everything is built in your browser; nothing you enter is uploaded, stored or logged, and no URL you type is visited."
+        }
+      ],
+      "ui": {
+        "urls": "URLs, one per line",
+        "urlsHint": "Each address is rewritten to one consistent form.",
+        "www": "www",
+        "wwwOptions": {
+          "keep": "Keep as is",
+          "remove": "Remove www",
+          "add": "Add www"
+        },
+        "slash": "Trailing slash",
+        "slashOptions": {
+          "keep": "Keep as is",
+          "remove": "Remove",
+          "add": "Add (not to file names)"
+        },
+        "query": "Query parameters",
+        "queryOptions": {
+          "tracking": "Remove tracking (utm_, fbclid …)",
+          "keep": "Keep all",
+          "all": "Remove all"
+        },
+        "https": "Use https",
+        "dropIndex": "Drop index.html / index.php",
+        "sortQuery": "Sort parameters",
+        "lowerPath": "Lower-case the path",
+        "asTag": "Output as <link> tags",
+        "changes": {
+          "https": "http → https",
+          "www_removed": "www removed",
+          "www_added": "www added",
+          "port": "default port removed",
+          "index": "index file removed",
+          "slash_removed": "trailing slash removed",
+          "slash_added": "trailing slash added",
+          "tracking": "tracking parameters removed",
+          "query": "query removed",
+          "sorted": "parameters sorted",
+          "fragment": "#fragment removed",
+          "lower": "path lower-cased",
+          "dot_segments": "./ and ../ resolved",
+          "encoding": "needless %-encoding decoded"
+        },
+        "unchanged": "Already canonical",
+        "invalid": "Not a full http(s) URL",
+        "output": "Canonical URLs",
+        "note": "Pick one form and use it everywhere: in rel=canonical, internal links, the sitemap and redirects. Only lower-case paths if your server treats /Page and /page as the same."
+      }
     }
   }
 }

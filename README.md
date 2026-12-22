@@ -47,10 +47,11 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **CSV column selector, row filter, deduplicator, sorter, transpose** | ✅ released |
 | **MAC address validator, URL slug generator, HTTP header formatter, cookie attribute inspector** | ✅ released |
 | **Pomodoro timer, robots.txt generator, hreflang tag generator** | ✅ released |
+| **Sitemap XML generator, HTML meta tag generator, canonical URL builder** | ✅ released |
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **135** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **365**.
+Released tools: **138** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **362**.
 
 | Tool | What it does |
 |---|---|
@@ -96,6 +97,7 @@ Released tools: **135** (PDF, PDF conversion, images, archives, text, developer,
 | CSV columns, filter, dedupe, sort, transpose | Pick and reorder columns; filter rows by text, number (1,234.5 / 1.234,5 / 12%) or regex; remove duplicates by chosen columns; stable multi-column natural sort with empties last; transpose with padding |
 | MAC, slug, HTTP headers, cookies | MAC notations and unicast/multicast/local bits; slugs with Turkish and Cyrillic transliteration; raw headers to text/JSON/curl/fetch with a security-header checklist; Set-Cookie checks for SameSite, Secure, prefixes and the 400-day cap |
 | Pomodoro, robots.txt, hreflang | Focus/short/long cycle from the clock with auto-start and sound; robots.txt groups with AI-crawler preset and mistake checks; hreflang codes checked via Intl (jp → ja, en-UK → en-GB) as HTML, HTTP header or sitemap |
+| Sitemap, meta tags, canonical URLs | Sitemap from a URL list with host, duplicate and 50,000-URL checks; head tags with search and share previews (image never loaded) and length checks; URL normalisation (https, www, slash, index file, tracking parameters) with rel=canonical tags |
 | Password generator | 4–128 characters, chosen sets (one of each guaranteed), look-alike filter, up to 100 at once, entropy meter |
 | Random number generator | Any safe-integer range, up to 10,000, no repeats, sorted, choice of separator |
 | Random name picker, random team generator | Names by line or comma; fair picks; teams by count or size, balanced |

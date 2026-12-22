@@ -14,7 +14,7 @@ import { buildRobots, PRESETS, type RobotsInput } from "./robots";
 
 type Tools = Messages["tools"];
 
-function Field({ label, value, onChange, testId, multiline, placeholder, hint }: { label: string; value: string; onChange: (v: string) => void; testId: string; multiline?: boolean; placeholder?: string; hint?: string }) {
+export function Field({ label, value, onChange, testId, multiline, placeholder, hint }: { label: string; value: string; onChange: (v: string) => void; testId: string; multiline?: boolean; placeholder?: string; hint?: string }) {
   const id = useId();
   return (
     <div className="min-w-0 flex-1 basis-56">
@@ -31,7 +31,7 @@ function Field({ label, value, onChange, testId, multiline, placeholder, hint }:
   );
 }
 
-function Issues({ items, testId }: { items: string[]; testId: string }) {
+export function Issues({ items, testId }: { items: string[]; testId: string }) {
   if (!items.length) return null;
   return (
     <ul className="text-warning space-y-1 text-sm" data-testid={testId}>
@@ -45,7 +45,7 @@ function Issues({ items, testId }: { items: string[]; testId: string }) {
   );
 }
 
-function Output({ label, text, testId, download }: { label: string; text: string; testId: string; download?: { name: string; label: string } }) {
+export function Output({ label, text, testId, download }: { label: string; text: string; testId: string; download?: { name: string; label: string; type?: string } }) {
   const id = useId();
   const urlRef = useRef<string | null>(null);
   useEffect(
@@ -57,7 +57,7 @@ function Output({ label, text, testId, download }: { label: string; text: string
   function save() {
     if (!download) return;
     if (urlRef.current) URL.revokeObjectURL(urlRef.current);
-    urlRef.current = URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" }));
+    urlRef.current = URL.createObjectURL(new Blob([text], { type: download.type ?? "text/plain;charset=utf-8" }));
     const a = document.createElement("a");
     a.href = urlRef.current;
     a.download = download.name;

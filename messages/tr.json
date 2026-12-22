@@ -7701,6 +7701,224 @@
         "output": "Etiketler",
         "note": "Aynı tam listeyi, kendisine bağlantı dahil her dil sürümüne koyun; arama motorları diğer sayfaların karşılık vermediği işaretlemeleri yok sayar."
       }
+    },
+    "sitemap-xml-generator": {
+      "name": "Site haritası XML oluşturucu",
+      "short": "Sayfa URL'leri listesini geçerli bir XML site haritasına dönüştürün.",
+      "metaTitle": "Site haritası XML oluşturucu — URL listesinden, ücretsiz",
+      "metaDescription": "URL listesinden geçerli bir sitemap.xml oluşturun: kaçış karakterleri, yinelenenlerin temizlenmesi, başka alan adları ve 50.000 URL sınırı denetlenir; isteğe bağlı lastmod, changefreq ve priority. Gizli, tarayıcınızda.",
+      "keywords": [
+        "site haritası oluşturucu",
+        "xml sitemap oluşturma",
+        "sitemap.xml hazırlama",
+        "url listesinden sitemap",
+        "google site haritası"
+      ],
+      "howTo": [
+        "Sayfalarınızın URL'lerini her satıra bir tane gelecek şekilde yapıştırın.",
+        "İsterseniz son değişiklik tarihini belirleyin.",
+        "sitemap.xml'i kopyalayın veya indirip sitenize yükleyin."
+      ],
+      "faq": [
+        {
+          "q": "Sitemi tarıyor mu?",
+          "a": "Hayır. Site haritasını yalnızca yapıştırdığınız URL'lerden oluşturur; hiçbir şey indirilmez, bu yüzden gizli veya test siteleri için de çalışır."
+        },
+        {
+          "q": "changefreq ve priority ayarlamalı mıyım?",
+          "a": "Google ikisini de yok sayar, lastmod'u ise yalnızca sürekli doğruysa kullanır. Bing ve Yandex bunları okur. Eklememek sorun değildir."
+        },
+        {
+          "q": "Bir site haritası kaç URL içerebilir?",
+          "a": "En fazla 50.000 URL ve sıkıştırılmamış 50 MB. Daha fazlası için birkaç site haritasına bölüp bir site haritası dizininde listeleyin."
+        },
+        {
+          "q": "Bir sunucuya bir şey gönderiliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda oluşturulur; girdiğiniz hiçbir şey yüklenmez, saklanmaz veya kaydedilmez ve yazdığınız URL'lere gidilmez."
+        }
+      ],
+      "ui": {
+        "urls": "Sayfa URL'leri, her satıra bir tane",
+        "urlsHint": "Dizine eklenmesini istediğiniz sayfaların tam URL'leri, hepsi aynı sitede.",
+        "lastmod": "Son değişiklik (tüm URL'ler)",
+        "none": "Yok",
+        "optionalNote": "Google lastmod'u doğruysa kullanır, changefreq ve priority'yi yok sayar; Bing bunları okur. Emin değilseniz boş bırakın.",
+        "count": {
+          "one": "{count} URL",
+          "other": "{count} URL"
+        },
+        "issues": {
+          "bad_url": "Satır {line}: “{url}” tam bir http(s) URL'si değil, bu yüzden dışarıda bırakıldı.",
+          "duplicate": "Satır {line}: {url} zaten listede.",
+          "other_host": "Satır {line}: {url}, {host} üzerinde değil; bir site haritası yalnızca kendi sitesinin URL'lerini içerebilir.",
+          "fragment": "Satır {line}: #bölüm kaldırıldı — ayrı bir sayfa oluşturmaz.",
+          "too_many": "{count} URL: bir site haritası en fazla {max} URL içerebilir; yalnızca ilk {max} URL eklendi. Listeyi birkaç site haritasına bölün.",
+          "bad_date": "Son değişiklik tarihi geçerli değil, bu yüzden eklenmedi.",
+          "bad_priority": "Priority 0.0 ile 1.0 arasında olmalıdır."
+        },
+        "download": "sitemap.xml indir",
+        "note": "Dosyayı sitenize yükleyin, ardından robots.txt'ye “Sitemap: https://…/sitemap.xml” satırını ekleyin veya Google Search Console'dan gönderin."
+      }
+    },
+    "html-meta-tag-generator": {
+      "name": "HTML meta etiket oluşturucu",
+      "short": "Başlık, açıklama, Open Graph ve X kart etiketlerini canlı önizleme ve uzunluk denetimiyle yazın.",
+      "metaTitle": "Meta etiket oluşturucu — SEO, Open Graph, Twitter kartları",
+      "metaDescription": "HTML head etiketleri oluşturun: başlık, meta açıklama, canonical, robots, Open Graph ve X (Twitter) kart etiketleri; arama ve paylaşım önizlemeleri ve uzunluk denetimiyle. Gizli, tarayıcınızda.",
+      "keywords": [
+        "meta etiket oluşturucu",
+        "open graph oluşturucu",
+        "twitter kart oluşturucu",
+        "seo meta etiketleri",
+        "og etiketleri"
+      ],
+      "howTo": [
+        "Başlığı, açıklamayı ve sayfa URL'sini girin.",
+        "Paylaşım görselini ve site bilgilerini ekleyin.",
+        "Önizlemeleri kontrol edip etiketleri sayfanızın <head> bölümüne kopyalayın."
+      ],
+      "faq": [
+        {
+          "q": "Başlık ve açıklama ne uzunlukta olmalı?",
+          "a": "Başlık için yaklaşık 60, açıklama için 70–160 karakter; daha uzunları genellikle kesilir. Arama motorları piksel ile ölçer, bu yüzden bunları yol gösterici sayın."
+        },
+        {
+          "q": "Neden twitter:title veya twitter:image yok?",
+          "a": "X, og:title, og:description ve og:image etiketlerine geri döner; bu yüzden yalnızca twitter:card (ve isteğe bağlı twitter:site) gerekir."
+        },
+        {
+          "q": "Önizlemeler birebir mi?",
+          "a": "Yakın tahminlerdir. Her platform sonuçları farklı biçimlendirir ve hiçbir şey indirilmesin diye görsel burada yüklenmez."
+        },
+        {
+          "q": "Bir sunucuya bir şey gönderiliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda oluşturulur; girdiğiniz hiçbir şey yüklenmez, saklanmaz veya kaydedilmez ve yazdığınız URL'lere gidilmez."
+        }
+      ],
+      "ui": {
+        "fields": {
+          "title": "Sayfa başlığı",
+          "description": "Meta açıklama",
+          "url": "Canonical URL",
+          "siteName": "Site adı",
+          "image": "Paylaşım görseli URL'si",
+          "imageAlt": "Görsel açıklaması",
+          "locale": "og:locale",
+          "twitter": "X (Twitter) kullanıcı adı"
+        },
+        "hints": {
+          "url": "Bu sayfanın tam adresi.",
+          "image": "Tam bir URL; 1200 × 630 piksel çoğu platformda çalışır."
+        },
+        "cards": {
+          "summary_large_image": "Büyük görsel",
+          "summary": "Küçük görsel"
+        },
+        "index": "Arama motorlarının dizine eklemesine izin ver",
+        "follow": "Bağlantıların izlenmesine izin ver",
+        "searchPreview": "Arama sonucu (yaklaşık)",
+        "sharePreview": "Bağlantı önizlemesi (yaklaşık)",
+        "noTitle": "(başlık yok)",
+        "noImage": "Görsel yok",
+        "issues": {
+          "no_title": "Bir başlık ekleyin: arama sonucunun başlığıdır.",
+          "title_long": "Başlık {title} karakteri aşıyor; arama sonuçları genellikle keser.",
+          "no_description": "Bir açıklama ekleyin; yoksa arama motorları sayfadan metin seçer.",
+          "description_short": "Açıklama {min} karakterden kısa; daha dolu bir açıklama daha iyi bir özet sağlar.",
+          "description_long": "Açıklama {max} karakteri aşıyor ve büyük olasılıkla kısaltılacak.",
+          "bad_url": "Canonical URL tam bir http(s) adresi olmalıdır.",
+          "relative_image": "Görselin tam URL'si gerekir (https://…); bağlantı önizlemeleri göreli yolları çözemez.",
+          "bad_image": "Görsel URL'si http:// veya https:// ile başlamalıdır.",
+          "bad_locale": "og:locale alt çizgi ve bölge kullanır, örneğin tr_TR veya en_US.",
+          "bad_twitter": "X kullanıcı adı en fazla 15 harf, rakam veya alt çizgiden oluşur.",
+          "noindex": "noindex açık: bu sayfa arama sonuçlarında görünmez."
+        },
+        "output": "<head> için etiketler",
+        "note": "Uzunluklar kesin sınır değil, yol göstericidir: arama motorları piksel ile ölçer ve başlıkları ve özetleri yeniden yazabilir."
+      }
+    },
+    "canonical-url-builder": {
+      "name": "Canonical URL oluşturucu",
+      "short": "URL'leri tek ve tutarlı bir canonical biçime çevirin, rel=canonical etiketlerini alın.",
+      "metaTitle": "Canonical URL oluşturucu — SEO için URL standartlaştırma",
+      "metaDescription": "URL'leri tek bir canonical biçime getirin: https, www'li veya www'siz, sondaki eğik çizgi, index.html, izleme parametreleri, sıralı sorgu, #bölümler ve nokta segmentleri — rel=canonical etiketleriyle. Gizli, tarayıcınızda.",
+      "keywords": [
+        "canonical url",
+        "canonical etiketi oluşturma",
+        "url standartlaştırma",
+        "url canonicalization",
+        "rel canonical"
+      ],
+      "howTo": [
+        "Bir veya daha fazla URL yapıştırın.",
+        "Tercih ettiğiniz alan adı, eğik çizgi ve sorgu kurallarını seçin.",
+        "Canonical URL'leri veya <link rel=\"canonical\"> etiketlerini kopyalayın."
+      ],
+      "faq": [
+        {
+          "q": "Canonical URL'ler neden önemli?",
+          "a": "Aynı sayfaya birden çok adresten ulaşılabilmesi sıralama sinyallerini böler ve taramayı boşa harcar. Canonical URL, arama motorlarına ana adresin hangisi olduğunu söyler."
+        },
+        {
+          "q": "Hangi sorgu parametreleri kaldırılıyor?",
+          "a": "Varsayılan olarak yalnızca utm_*, fbclid, gclid ve mc_eid gibi izleme parametreleri; içeriği değiştiren id veya page gibi parametreler korunur."
+        },
+        {
+          "q": "Alan adı küçük harfe çevriliyor mu?",
+          "a": "Evet, alan adları büyük/küçük harf duyarsızdır. Yollar ise siz seçmedikçe yazıldığı gibi kalır, çünkü çoğu sunucu /Sayfa ile /sayfa'yı farklı sayar."
+        },
+        {
+          "q": "Bir sunucuya bir şey gönderiliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda oluşturulur; girdiğiniz hiçbir şey yüklenmez, saklanmaz veya kaydedilmez ve yazdığınız URL'lere gidilmez."
+        }
+      ],
+      "ui": {
+        "urls": "URL'ler, her satıra bir tane",
+        "urlsHint": "Her adres tek ve tutarlı bir biçime çevrilir.",
+        "www": "www",
+        "wwwOptions": {
+          "keep": "Olduğu gibi",
+          "remove": "www'yi kaldır",
+          "add": "www ekle"
+        },
+        "slash": "Sondaki eğik çizgi",
+        "slashOptions": {
+          "keep": "Olduğu gibi",
+          "remove": "Kaldır",
+          "add": "Ekle (dosya adlarına değil)"
+        },
+        "query": "Sorgu parametreleri",
+        "queryOptions": {
+          "tracking": "İzleme parametrelerini kaldır (utm_, fbclid …)",
+          "keep": "Hepsini tut",
+          "all": "Hepsini kaldır"
+        },
+        "https": "https kullan",
+        "dropIndex": "index.html / index.php'yi kaldır",
+        "sortQuery": "Parametreleri sırala",
+        "lowerPath": "Yolu küçük harfe çevir",
+        "asTag": "<link> etiketi olarak ver",
+        "changes": {
+          "https": "http → https",
+          "www_removed": "www kaldırıldı",
+          "www_added": "www eklendi",
+          "port": "varsayılan port kaldırıldı",
+          "index": "index dosyası kaldırıldı",
+          "slash_removed": "sondaki eğik çizgi kaldırıldı",
+          "slash_added": "sona eğik çizgi eklendi",
+          "tracking": "izleme parametreleri kaldırıldı",
+          "query": "sorgu kaldırıldı",
+          "sorted": "parametreler sıralandı",
+          "fragment": "#bölüm kaldırıldı",
+          "lower": "yol küçük harfe çevrildi",
+          "dot_segments": "./ ve ../ çözüldü",
+          "encoding": "gereksiz %-kodlama çözüldü"
+        },
+        "unchanged": "Zaten canonical",
+        "invalid": "Tam bir http(s) URL'si değil",
+        "output": "Canonical URL'ler",
+        "note": "Tek bir biçim seçin ve her yerde kullanın: rel=canonical'da, iç bağlantılarda, site haritasında ve yönlendirmelerde. Yolu yalnızca sunucunuz /Sayfa ile /sayfa'yı aynı sayıyorsa küçük harfe çevirin."
+      }
     }
   }
 }
