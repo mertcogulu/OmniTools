@@ -314,3 +314,18 @@ chi-square unit test guards against bias.
   are separate entries. Teams differ in size by at most one, and which teams get the extra members
   is random.
 - Passphrases (T346) are left for later: they need a word list whose licence must be reviewed.
+
+## D-025 — Unit converters and the "values" input kind (2026-12-22)
+Eleven converters (length, area, volume, mass, temperature, speed, pressure, energy, power,
+angle, data size) share `tools/units/units.ts` and one screen. They introduce a fourth input kind,
+`{ type: "values" }`, for calculators: the page says "numbers you type", uses its own privacy
+text, and states the precision limit (double precision, about 15 digits) instead of size limits.
+
+- Every factor is the exact legal definition (international yard and pound of 1959, US gallon
+  = 231 in³, imperial gallon = 4.54609 L, IT BTU, thermochemical calorie, standard gravity for
+  psi, ft·lbf and hp). Conventional values are marked (mmHg, inHg). Temperature goes through
+  kelvin; values below absolute zero are refused.
+- Numbers may be typed with a comma or a point as the decimal mark: the last of the two is the
+  decimal separator. Results are shown to 12 significant digits (scientific notation beyond
+  10^15 or below 10^-6); copying gives plain digits.
+- Unit names live in `common.units` per locale; a unit test keeps them in step with the engine.

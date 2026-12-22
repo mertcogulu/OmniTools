@@ -16,7 +16,7 @@ test.describe("site", () => {
 
   test("home shows real counts and only released tools", async ({ page }) => {
     await page.goto("/en/");
-    await expect(page.getByText("53 tools ready to use · 447 more on the roadmap")).toBeVisible();
+    await expect(page.getByText("64 tools ready to use · 436 more on the roadmap")).toBeVisible();
     await expect(page.getByRole("link", { name: /Merge PDF/ }).first()).toBeVisible();
     // Planned tools are never links.
     await expect(page.locator('a[href*="/tools/crop-pdf-pages"]')).toHaveCount(0);
@@ -150,6 +150,17 @@ test.describe("site", () => {
     await page.goto("/en/tools/unix-timestamp-converter/");
     await page.getByTestId("time-input").fill("1700000000");
     await expect(page.getByTestId("time-iso")).toBeVisible();
+    await expectNoSeriousA11yViolations(page);
+  });
+
+  test("no serious accessibility violations in the unit converters", async ({ page }) => {
+    for (const path of ["/en/tools/volume-converter/", "/ru/tools/temperature-converter/"]) {
+      await page.goto(path);
+      await expect(page.getByTestId("unit-table")).toBeVisible();
+      await expectNoSeriousA11yViolations(page);
+    }
+    await page.getByTestId("unit-value").fill("x");
+    await expect(page.getByTestId("unit-error")).toBeVisible();
     await expectNoSeriousA11yViolations(page);
   });
 

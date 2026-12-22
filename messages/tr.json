@@ -45,7 +45,8 @@
       "free": "Ücretsiz, kayıt gerekmez",
       "noWatermark": "Filigran yok",
       "localDescriptionText": "Metniniz tarayıcınız tarafından işlenir ve hiçbir sunucuya gönderilmez.",
-      "localDescriptionGenerated": "Değerler tarayıcınızda oluşturulur ve hiçbir sunucuya gönderilmez."
+      "localDescriptionGenerated": "Değerler tarayıcınızda oluşturulur ve hiçbir sunucuya gönderilmez.",
+      "localDescriptionValues": "Değerleriniz tarayıcınızda hesaplanır ve asla bir sunucuya gönderilmez."
     },
     "status": {
       "released": "Kullanılabilir",
@@ -101,7 +102,8 @@
       "totalSize": "Toplamda en fazla {size}",
       "why": "Bunlar, tarayıcınızın belleğinin tükenmemesi için konulmuş teknik güvenlik sınırlarıdır. Kota değildir — aracı istediğiniz kadar kullanabilirsiniz.",
       "text": "En fazla {chars} karakter",
-      "count": "Tek seferde en fazla {count}"
+      "count": "Tek seferde en fazla {count}",
+      "values": "Sonuçlar yaklaşık 15 anlamlı basamağa kadar kesindir (standart çift duyarlık)."
     },
     "errors": {
       "not_pdf": "Bu dosya bir PDF değil. Dosya adı ne derse desin, içeriği bir PDF başlığıyla başlamıyor.",
@@ -152,7 +154,9 @@
       "textInput": "Yazdığınız veya yapıştırdığınız metin",
       "reportOutput": "Sayfada sayımlar",
       "privacyBodyGenerated": "Bu araç {engine} kullanarak tamamen tarayıcınızda çalışır. Hiçbir şey gönderilmez, saklanmaz veya kimse tarafından görülmez. Sayfa yüklendikten sonra internet bağlantınızı kesseniz bile çalışmaya devam eder.",
-      "noInput": "Yüklenecek bir şey yok: yalnızca ayarlar"
+      "noInput": "Yüklenecek bir şey yok: yalnızca ayarlar",
+      "valuesInput": "Yazdığınız sayılar",
+      "privacyBodyValues": "Bu araç tamamen tarayıcınızda {engine} ile çalışır. Yazdığınız sayılar asla gönderilmez, saklanmaz veya kimse tarafından görülmez. Sayfa yüklendikten sonra internet bağlantınızı kesebilirsiniz; araç çalışmaya devam eder."
     },
     "footer": {
       "tagline": "Tarayıcınızda çalışan ücretsiz, açık ve gizlilik odaklı araçlar.",
@@ -440,6 +444,146 @@
       "teamCount": "Takım",
       "teamSize": "Takım başına kişi",
       "team": "Takım {n}"
+    },
+    "unitConverter": {
+      "value": "Değer",
+      "from": "Şundan",
+      "to": "Şuna",
+      "swap": "Birimleri değiştir",
+      "copy": "Kopyala",
+      "copied": "Kopyalandı",
+      "allUnits": "Tüm birimlerde",
+      "badNumber": "12,5 veya 1.5 gibi bir sayı girin.",
+      "belowAbsoluteZero": "Bu, mutlak sıfırın (−273,15 °C) altında; mümkün değil."
+    },
+    "units": {
+      "length": {
+        "km": "kilometre (km)",
+        "m": "metre (m)",
+        "cm": "santimetre (cm)",
+        "mm": "milimetre (mm)",
+        "um": "mikrometre (µm)",
+        "nm": "nanometre (nm)",
+        "mi": "mil (mi)",
+        "yd": "yarda (yd)",
+        "ft": "fit (ft)",
+        "in": "inç (in)",
+        "nmi": "deniz mili (nmi)"
+      },
+      "area": {
+        "km2": "kilometrekare (km²)",
+        "ha": "hektar (ha)",
+        "daa": "dekar / dönüm (daa)",
+        "m2": "metrekare (m²)",
+        "cm2": "santimetrekare (cm²)",
+        "mm2": "milimetrekare (mm²)",
+        "mi2": "mil kare (mi²)",
+        "acre": "akre (ac)",
+        "yd2": "yarda kare (yd²)",
+        "ft2": "fit kare (ft²)",
+        "in2": "inç kare (in²)"
+      },
+      "volume": {
+        "m3": "metreküp (m³)",
+        "l": "litre (L)",
+        "ml": "mililitre (mL, cm³)",
+        "usgal": "ABD galonu (gal)",
+        "usqt": "ABD quart (qt)",
+        "uspt": "ABD pint (pt)",
+        "uscup": "ABD su bardağı (cup)",
+        "usfloz": "ABD sıvı onsu (fl oz)",
+        "tbsp": "ABD yemek kaşığı (tbsp)",
+        "tsp": "ABD çay kaşığı (tsp)",
+        "impgal": "İngiliz galonu",
+        "imppt": "İngiliz pint",
+        "impfloz": "İngiliz sıvı onsu",
+        "ft3": "fit küp (ft³)",
+        "in3": "inç küp (in³)"
+      },
+      "mass": {
+        "t": "ton (t)",
+        "kg": "kilogram (kg)",
+        "g": "gram (g)",
+        "mg": "miligram (mg)",
+        "ug": "mikrogram (µg)",
+        "lb": "libre (lb)",
+        "oz": "ons (oz)",
+        "st": "stone (st)",
+        "ston": "ABD kısa tonu",
+        "lton": "İngiliz uzun tonu",
+        "ct": "karat (ct)"
+      },
+      "temperature": {
+        "c": "Celsius (°C)",
+        "f": "Fahrenheit (°F)",
+        "k": "kelvin (K)",
+        "r": "Rankine (°R)"
+      },
+      "speed": {
+        "ms": "metre/saniye (m/s)",
+        "kmh": "kilometre/saat (km/sa)",
+        "mph": "mil/saat (mph)",
+        "kn": "knot / deniz mili/saat (kn)",
+        "fts": "fit/saniye (ft/s)"
+      },
+      "pressure": {
+        "pa": "pascal (Pa)",
+        "kpa": "kilopascal (kPa)",
+        "mpa": "megapascal (MPa)",
+        "bar": "bar",
+        "mbar": "milibar (mbar, hPa)",
+        "atm": "standart atmosfer (atm)",
+        "psi": "inç kare başına libre (psi)",
+        "mmhg": "milimetre cıva (mmHg)",
+        "torr": "torr (Torr)",
+        "inhg": "inç cıva (inHg)"
+      },
+      "energy": {
+        "j": "joule (J)",
+        "kj": "kilojoule (kJ)",
+        "mj": "megajoule (MJ)",
+        "wh": "watt-saat (Wh)",
+        "kwh": "kilowatt-saat (kWh)",
+        "cal": "kalori (cal)",
+        "kcal": "kilokalori (kcal)",
+        "btu": "İngiliz ısı birimi (BTU)",
+        "ev": "elektronvolt (eV)",
+        "ftlbf": "fit-libre (ft·lbf)"
+      },
+      "power": {
+        "w": "watt (W)",
+        "kw": "kilowatt (kW)",
+        "mw": "megawatt (MW)",
+        "hp": "beygir gücü (hp, mekanik)",
+        "ps": "metrik beygir gücü (PS)",
+        "btuh": "BTU/saat (BTU/h)"
+      },
+      "angle": {
+        "deg": "derece (°)",
+        "rad": "radyan (rad)",
+        "grad": "grad (gon)",
+        "arcmin": "açı dakikası (′)",
+        "arcsec": "açı saniyesi (″)",
+        "turn": "tam tur",
+        "mrad": "miliradyan (mrad)"
+      },
+      "data": {
+        "bit": "bit",
+        "kbit": "kilobit (kbit)",
+        "mbit": "megabit (Mbit)",
+        "gbit": "gigabit (Gbit)",
+        "byte": "bayt (B)",
+        "kb": "kilobayt (kB)",
+        "mb": "megabayt (MB)",
+        "gb": "gigabayt (GB)",
+        "tb": "terabayt (TB)",
+        "pb": "petabayt (PB)",
+        "kib": "kibibayt (KiB)",
+        "mib": "mebibayt (MiB)",
+        "gib": "gibibayt (GiB)",
+        "tib": "tebibayt (TiB)",
+        "pib": "pebibayt (PiB)"
+      }
     }
   },
   "home": {
@@ -3016,6 +3160,435 @@
         "action": "Takımları oluştur",
         "outputLabel": "Metin olarak takımlar",
         "fileName": "takimlar"
+      }
+    },
+    "length-converter": {
+      "name": "Uzunluk çevirici",
+      "short": "Km, mil, metre, fit, inç ve daha fazlasını çevirin.",
+      "metaTitle": "Uzunluk çevirici — km mil, metre fit, cm inç çevirme",
+      "metaDescription": "Uzunluğu metrik ve İngiliz birimleri arasında çevirin: kilometre, mil, metre, fit, inç, yarda, deniz mili ve daha fazlası; tüm birimler aynı anda. Kesin, gizli, tarayıcınızda.",
+      "keywords": [
+        "uzunluk çevirici",
+        "km mil çevirme",
+        "metre fit çevirme",
+        "cm inç çevirme",
+        "birim çevirici"
+      ],
+      "howTo": [
+        "Bir değer yazın (ondalık ayırıcı olarak virgül de nokta da olur).",
+        "Hangi birimden hangi birime çevrileceğini seçin.",
+        "Sonucu okuyun veya aşağıda tüm birimlerdeki değeri görün."
+      ],
+      "faq": [
+        {
+          "q": "Bir metrede kaç fit var?",
+          "a": "Yaklaşık 3,28084. Bir fit tam 0,3048 m'dir."
+        },
+        {
+          "q": "Deniz mili nedir?",
+          "a": "Denizde ve havacılıkta kullanılan tam 1.852 m. Kara milinden (1.609,344 m) farklıdır."
+        },
+        {
+          "q": "Sonuçlar ne kadar hassas?",
+          "a": "Çevirmeler kesin yasal tanımları kullanır ve 12 anlamlı basamakla gösterilir; çok büyük veya küçük sonuçlar bilimsel gösterime geçer. Kopyala düz rakamlar verir."
+        },
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Hesaplama tarayıcınızda yapılır; yazdığınız sayılar cihazınızdan çıkmaz."
+        }
+      ],
+      "ui": {
+        "note": "1 inç tam 2,54 cm, 1 mil tam 1,609344 km'dir (1959'dan beri uluslararası tanım)."
+      }
+    },
+    "area-converter": {
+      "name": "Alan çevirici",
+      "short": "m², hektar, dönüm, akre, fit kare ve daha fazlasını çevirin.",
+      "metaTitle": "Alan çevirici — m² fit kare, hektar dönüm, akre çevirme",
+      "metaDescription": "Alanı metrekare, hektar, dekar (dönüm), akre, fit kare, mil kare ve daha fazlası arasında çevirin; tüm birimler aynı anda. Kesin, gizli, tarayıcınızda.",
+      "keywords": [
+        "alan çevirici",
+        "metrekare fit kare",
+        "hektar dönüm",
+        "dönüm metrekare",
+        "akre çevirme"
+      ],
+      "howTo": [
+        "Bir değer yazın (ondalık ayırıcı olarak virgül de nokta da olur).",
+        "Hangi birimden hangi birime çevrileceğini seçin.",
+        "Sonucu okuyun veya aşağıda tüm birimlerdeki değeri görün."
+      ],
+      "faq": [
+        {
+          "q": "Bir metrekarede kaç fit kare var?",
+          "a": "Yaklaşık 10,7639. Bir fit kare tam 0,09290304 m²'dir."
+        },
+        {
+          "q": "Dönüm kaç metrekare?",
+          "a": "Bugün kullanılan dönüm (dekar) 1.000 m²'dir, yani hektarın onda biri. Eski bazı yerel dönümler farklı olabilir."
+        },
+        {
+          "q": "Sonuçlar ne kadar hassas?",
+          "a": "Çevirmeler kesin yasal tanımları kullanır ve 12 anlamlı basamakla gösterilir; çok büyük veya küçük sonuçlar bilimsel gösterime geçer. Kopyala düz rakamlar verir."
+        },
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Hesaplama tarayıcınızda yapılır; yazdığınız sayılar cihazınızdan çıkmaz."
+        }
+      ],
+      "ui": {
+        "note": "1 hektar = 10.000 m² = 10 dekar (dönüm). 1 akre tam 4.046,8564224 m²'dir."
+      }
+    },
+    "volume-converter": {
+      "name": "Hacim çevirici",
+      "short": "Litre, galon, su bardağı, metreküp ve daha fazlasını çevirin.",
+      "metaTitle": "Hacim çevirici — litre galon, mL cup ve fl oz çevirme",
+      "metaDescription": "Hacmi litre, mililitre, metreküp, ABD ve İngiliz galonu, pint, cup, sıvı ons ve kaşıklar arasında çevirin; tüm birimler aynı anda. Kesin, gizli, tarayıcınızda.",
+      "keywords": [
+        "hacim çevirici",
+        "litre galon çevirme",
+        "ml cup çevirme",
+        "fl oz ml",
+        "galon çevirici"
+      ],
+      "howTo": [
+        "Bir değer yazın (ondalık ayırıcı olarak virgül de nokta da olur).",
+        "Hangi birimden hangi birime çevrileceğini seçin.",
+        "Sonucu okuyun veya aşağıda tüm birimlerdeki değeri görün."
+      ],
+      "faq": [
+        {
+          "q": "Hangi galonu kullanmalıyım?",
+          "a": "ABD tarifleri ve ABD'deki yakıt ABD galonunu (3,785411784 L), Birleşik Krallık ve bazı ülkeler İngiliz galonunu (4,54609 L) kullanır."
+        },
+        {
+          "q": "Bir cup kaç mililitre?",
+          "a": "ABD geleneksel cup'ı yaklaşık 236,6 mL'dir. ABD besin etiketleri 240 mL, metrik cup 250 mL kullanır."
+        },
+        {
+          "q": "Sonuçlar ne kadar hassas?",
+          "a": "Çevirmeler kesin yasal tanımları kullanır ve 12 anlamlı basamakla gösterilir; çok büyük veya küçük sonuçlar bilimsel gösterime geçer. Kopyala düz rakamlar verir."
+        },
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Hesaplama tarayıcınızda yapılır; yazdığınız sayılar cihazınızdan çıkmaz."
+        }
+      ],
+      "ui": {
+        "note": "ABD ve İngiliz birimleri farklıdır: 1 ABD galonu = 3,785 L, 1 İngiliz galonu = 4,546 L. Buradaki ABD cup geleneksel cup'tır (236,6 mL); Türk su bardağı genellikle 200 mL alınır."
+      }
+    },
+    "mass-converter": {
+      "name": "Ağırlık çevirici",
+      "short": "Kg, libre, ons, gram, stone ve daha fazlasını çevirin.",
+      "metaTitle": "Ağırlık çevirici — kg libre (lbs), gram ons çevirme",
+      "metaDescription": "Ağırlığı kilogram, libre, ons, gram, ton, stone, kısa ve uzun ton ile karat arasında çevirin; tüm birimler aynı anda. Kesin, gizli, tarayıcınızda.",
+      "keywords": [
+        "ağırlık çevirici",
+        "kg libre çevirme",
+        "lbs kg çevirme",
+        "gram ons",
+        "kütle çevirici"
+      ],
+      "howTo": [
+        "Bir değer yazın (ondalık ayırıcı olarak virgül de nokta da olur).",
+        "Hangi birimden hangi birime çevrileceğini seçin.",
+        "Sonucu okuyun veya aşağıda tüm birimlerdeki değeri görün."
+      ],
+      "faq": [
+        {
+          "q": "Bir kilogramda kaç libre var?",
+          "a": "Yaklaşık 2,20462. Bir libre tam 0,45359237 kg'dır."
+        },
+        {
+          "q": "Bu, altında kullanılan troy ons mu?",
+          "a": "Hayır. Bunlar 28,35 g'lık sıradan (avoirdupois) onslardır; troy ons 31,1 g'dır."
+        },
+        {
+          "q": "Sonuçlar ne kadar hassas?",
+          "a": "Çevirmeler kesin yasal tanımları kullanır ve 12 anlamlı basamakla gösterilir; çok büyük veya küçük sonuçlar bilimsel gösterime geçer. Kopyala düz rakamlar verir."
+        },
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Hesaplama tarayıcınızda yapılır; yazdığınız sayılar cihazınızdan çıkmaz."
+        }
+      ],
+      "ui": {
+        "note": "1 libre tam 0,45359237 kg'dır. ABD (kısa) tonu 2.000 lb, uzun ton 2.240 lb, metrik ton 1.000 kg'dır."
+      }
+    },
+    "temperature-converter": {
+      "name": "Sıcaklık çevirici",
+      "short": "Celsius, Fahrenheit, kelvin ve Rankine çevirin.",
+      "metaTitle": "Sıcaklık çevirici — Celsius Fahrenheit ve kelvin çevirme",
+      "metaDescription": "Sıcaklığı Celsius, Fahrenheit, kelvin ve Rankine arasında çevirin; tüm ölçekler aynı anda. Mutlak sıfırın altındaki değerler belirtilir. Gizli, tarayıcınızda.",
+      "keywords": [
+        "sıcaklık çevirici",
+        "celsius fahrenheit",
+        "fahrenheit celsius",
+        "celsius kelvin",
+        "derece çevirme"
+      ],
+      "howTo": [
+        "Bir değer yazın (ondalık ayırıcı olarak virgül de nokta da olur).",
+        "Hangi birimden hangi birime çevrileceğini seçin.",
+        "Sonucu okuyun veya aşağıda tüm birimlerdeki değeri görün."
+      ],
+      "faq": [
+        {
+          "q": "Celsius'u elle Fahrenheit'a nasıl çeviririm?",
+          "a": "9/5 (veya 1,8) ile çarpıp 32 ekleyin. Örneğin 20 °C × 1,8 + 32 = 68 °F."
+        },
+        {
+          "q": "Celsius ve Fahrenheit hangi sıcaklıkta eşittir?",
+          "a": "−40'ta: −40 °C tam olarak −40 °F'dir."
+        },
+        {
+          "q": "Sonuçlar ne kadar hassas?",
+          "a": "Çevirmeler kesin yasal tanımları kullanır ve 12 anlamlı basamakla gösterilir; çok büyük veya küçük sonuçlar bilimsel gösterime geçer. Kopyala düz rakamlar verir."
+        },
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Hesaplama tarayıcınızda yapılır; yazdığınız sayılar cihazınızdan çıkmaz."
+        }
+      ],
+      "ui": {
+        "note": "°F = °C × 9/5 + 32 ve K = °C + 273,15. Su deniz seviyesinde 0 °C'de (32 °F) donar, yaklaşık 100 °C'de (212 °F) kaynar."
+      }
+    },
+    "speed-converter": {
+      "name": "Hız çevirici",
+      "short": "Km/sa, mph, m/s, knot ve ft/s çevirin.",
+      "metaTitle": "Hız çevirici — km/sa mph, m/s km/sa, knot çevirme",
+      "metaDescription": "Hızı kilometre/saat, mil/saat, metre/saniye, knot ve fit/saniye arasında çevirin; tüm birimler aynı anda. Kesin, gizli, tarayıcınızda.",
+      "keywords": [
+        "hız çevirici",
+        "km/h mph",
+        "mph km/h",
+        "m/s km/h",
+        "knot km/h"
+      ],
+      "howTo": [
+        "Bir değer yazın (ondalık ayırıcı olarak virgül de nokta da olur).",
+        "Hangi birimden hangi birime çevrileceğini seçin.",
+        "Sonucu okuyun veya aşağıda tüm birimlerdeki değeri görün."
+      ],
+      "faq": [
+        {
+          "q": "Km/sa'i m/s'ye nasıl çeviririm?",
+          "a": "3,6'ya bölün. Örneğin 90 km/sa 25 m/s'dir."
+        },
+        {
+          "q": "Denizde hız neden knot ile ölçülür?",
+          "a": "Çünkü bir deniz mili bir enlem dakikasına denk gelir; bu da haritada seyri kolaylaştırır."
+        },
+        {
+          "q": "Sonuçlar ne kadar hassas?",
+          "a": "Çevirmeler kesin yasal tanımları kullanır ve 12 anlamlı basamakla gösterilir; çok büyük veya küçük sonuçlar bilimsel gösterime geçer. Kopyala düz rakamlar verir."
+        },
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Hesaplama tarayıcınızda yapılır; yazdığınız sayılar cihazınızdan çıkmaz."
+        }
+      ],
+      "ui": {
+        "note": "1 m/s tam 3,6 km/sa'tir. 1 knot saatte bir deniz milidir, tam 1,852 km/sa."
+      }
+    },
+    "pressure-converter": {
+      "name": "Basınç çevirici",
+      "short": "Bar, psi, Pa, atm, mmHg ve daha fazlasını çevirin.",
+      "metaTitle": "Basınç çevirici — bar psi, kPa, atm, mmHg çevirme",
+      "metaDescription": "Basıncı pascal, kilopascal, bar, milibar, psi, atmosfer, mmHg, torr ve inHg arasında çevirin; tüm birimler aynı anda. Kesin, gizli, tarayıcınızda.",
+      "keywords": [
+        "basınç çevirici",
+        "bar psi çevirme",
+        "psi bar",
+        "kpa psi",
+        "mmhg kpa"
+      ],
+      "howTo": [
+        "Bir değer yazın (ondalık ayırıcı olarak virgül de nokta da olur).",
+        "Hangi birimden hangi birime çevrileceğini seçin.",
+        "Sonucu okuyun veya aşağıda tüm birimlerdeki değeri görün."
+      ],
+      "faq": [
+        {
+          "q": "1 bar kaç psi?",
+          "a": "Yaklaşık 14,5038 psi. Bir psi yaklaşık 6,895 kPa'dır."
+        },
+        {
+          "q": "mmHg ile torr aynı mı?",
+          "a": "Neredeyse: 1 torr tam 1/760 atm, 1 mmHg ise 133,322387415 Pa'dır; fark yedi milyonda birden azdır."
+        },
+        {
+          "q": "Sonuçlar ne kadar hassas?",
+          "a": "Çevirmeler kesin yasal tanımları kullanır ve 12 anlamlı basamakla gösterilir; çok büyük veya küçük sonuçlar bilimsel gösterime geçer. Kopyala düz rakamlar verir."
+        },
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Hesaplama tarayıcınızda yapılır; yazdığınız sayılar cihazınızdan çıkmaz."
+        }
+      ],
+      "ui": {
+        "note": "1 bar = 100 kPa; 1 standart atmosfer = 101,325 kPa ≈ 14,696 psi. Lastik manometreleri genellikle çevre havasının üzerindeki basıncı gösterir."
+      }
+    },
+    "energy-converter": {
+      "name": "Enerji çevirici",
+      "short": "Joule, kalori, kWh, BTU ve daha fazlasını çevirin.",
+      "metaTitle": "Enerji çevirici — kcal kJ, kWh MJ, BTU joule çevirme",
+      "metaDescription": "Enerjiyi joule, kilojoule, kilokalori, kalori, watt-saat, kilowatt-saat, BTU, elektronvolt ve fit-libre arasında çevirin; tüm birimler aynı anda. Kesin, gizli, tarayıcınızda.",
+      "keywords": [
+        "enerji çevirici",
+        "kcal kj çevirme",
+        "kwh mj",
+        "btu kwh",
+        "joule kalori"
+      ],
+      "howTo": [
+        "Bir değer yazın (ondalık ayırıcı olarak virgül de nokta da olur).",
+        "Hangi birimden hangi birime çevrileceğini seçin.",
+        "Sonucu okuyun veya aşağıda tüm birimlerdeki değeri görün."
+      ],
+      "faq": [
+        {
+          "q": "Besin kalorisi kcal ile aynı mı?",
+          "a": "Evet. Etiketteki “kalori” bir kilokaloridir. kJ veren etiketlerde kcal için 4,184'e bölün."
+        },
+        {
+          "q": "Hangi BTU kullanılıyor?",
+          "a": "Isıtma ve soğutma değerlerinde olağan olan Uluslararası Tablo BTU'su, 1.055,05585262 J."
+        },
+        {
+          "q": "Sonuçlar ne kadar hassas?",
+          "a": "Çevirmeler kesin yasal tanımları kullanır ve 12 anlamlı basamakla gösterilir; çok büyük veya küçük sonuçlar bilimsel gösterime geçer. Kopyala düz rakamlar verir."
+        },
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Hesaplama tarayıcınızda yapılır; yazdığınız sayılar cihazınızdan çıkmaz."
+        }
+      ],
+      "ui": {
+        "note": "Besinlerdeki “kalori” kilokaloridir: 1 kcal = 4,184 kJ (termokimyasal kalori). 1 kWh tam 3,6 MJ'dir."
+      }
+    },
+    "power-converter": {
+      "name": "Güç çevirici",
+      "short": "Watt, kW, beygir gücü, PS ve BTU/sa çevirin.",
+      "metaTitle": "Güç çevirici — kW hp, beygir gücü watt, BTU/h çevirme",
+      "metaDescription": "Gücü watt, kilowatt, megawatt, mekanik ve metrik beygir gücü ile BTU/saat arasında çevirin; tüm birimler aynı anda. Kesin, gizli, tarayıcınızda.",
+      "keywords": [
+        "güç çevirici",
+        "kw hp çevirme",
+        "beygir gücü kw",
+        "watt beygir",
+        "btu watt"
+      ],
+      "howTo": [
+        "Bir değer yazın (ondalık ayırıcı olarak virgül de nokta da olur).",
+        "Hangi birimden hangi birime çevrileceğini seçin.",
+        "Sonucu okuyun veya aşağıda tüm birimlerdeki değeri görün."
+      ],
+      "faq": [
+        {
+          "q": "Otomobil verileri hangi beygir gücünü kullanır?",
+          "a": "Avrupa ve Türkiye verileri genellikle PS (metrik, 735,5 W), ABD verileri hp (mekanik, 745,7 W) kullanır. Fark yaklaşık %1,4'tür."
+        },
+        {
+          "q": "Klima kapasitesini BTU/sa olarak nasıl bulurum?",
+          "a": "Watt'ı yaklaşık 0,293'e bölün. Örneğin 3,5 kW'lık bir cihaz yaklaşık 12.000 BTU/sa'tir."
+        },
+        {
+          "q": "Sonuçlar ne kadar hassas?",
+          "a": "Çevirmeler kesin yasal tanımları kullanır ve 12 anlamlı basamakla gösterilir; çok büyük veya küçük sonuçlar bilimsel gösterime geçer. Kopyala düz rakamlar verir."
+        },
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Hesaplama tarayıcınızda yapılır; yazdığınız sayılar cihazınızdan çıkmaz."
+        }
+      ],
+      "ui": {
+        "note": "Mekanik beygir gücü (hp) yaklaşık 745,7 W, Avrupa'da otomobillerde kullanılan metrik beygir gücü (PS) 735,49875 W'tır."
+      }
+    },
+    "angle-converter": {
+      "name": "Açı çevirici",
+      "short": "Derece, radyan, grad ve daha fazlasını çevirin.",
+      "metaTitle": "Açı çevirici — derece radyan, grad, açı dakikası çevirme",
+      "metaDescription": "Açıları derece, radyan, grad, açı dakikası ve saniyesi, tur ve miliradyan arasında çevirin; tüm birimler aynı anda. Gizli, tarayıcınızda.",
+      "keywords": [
+        "açı çevirici",
+        "derece radyan çevirme",
+        "radyan derece",
+        "grad çevirme",
+        "açı dakikası"
+      ],
+      "howTo": [
+        "Bir değer yazın (ondalık ayırıcı olarak virgül de nokta da olur).",
+        "Hangi birimden hangi birime çevrileceğini seçin.",
+        "Sonucu okuyun veya aşağıda tüm birimlerdeki değeri görün."
+      ],
+      "faq": [
+        {
+          "q": "Dereceyi radyana nasıl çeviririm?",
+          "a": "π/180 ile çarpın. Örneğin 90° π/2, yaklaşık 1,5708 rad'dır."
+        },
+        {
+          "q": "Miliradyan nedir?",
+          "a": "Bir radyanın binde biri, yaklaşık 0,0573°. Optikte ve dürbünlerde kullanılır (bazı ordular tur başına 6.400 mil kullanır, bu biraz farklıdır)."
+        },
+        {
+          "q": "Sonuçlar ne kadar hassas?",
+          "a": "Çevirmeler kesin yasal tanımları kullanır ve 12 anlamlı basamakla gösterilir; çok büyük veya küçük sonuçlar bilimsel gösterime geçer. Kopyala düz rakamlar verir."
+        },
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Hesaplama tarayıcınızda yapılır; yazdığınız sayılar cihazınızdan çıkmaz."
+        }
+      ],
+      "ui": {
+        "note": "Tam tur 360° = 2π rad = 400 grad'dır. Çoğu programlama dilinin matematik işlevleri radyan bekler."
+      }
+    },
+    "digital-storage-converter": {
+      "name": "Veri boyutu çevirici",
+      "short": "Bayt, KB, MB, GB, TB ve KiB, MiB, GiB çevirin.",
+      "metaTitle": "Veri boyutu çevirici — GB GiB, MB MiB, bit bayt çevirme",
+      "metaDescription": "Veri boyutlarını bit ve bayt, ondalık birimler (kB, MB, GB, TB) ve ikili birimler (KiB, MiB, GiB, TiB) arasında çevirin; tüm birimler aynı anda. Kesin, gizli, tarayıcınızda.",
+      "keywords": [
+        "veri boyutu çevirici",
+        "gb gib",
+        "mb mib",
+        "bayt çevirici",
+        "bit bayt"
+      ],
+      "howTo": [
+        "Bir değer yazın (ondalık ayırıcı olarak virgül de nokta da olur).",
+        "Hangi birimden hangi birime çevrileceğini seçin.",
+        "Sonucu okuyun veya aşağıda tüm birimlerdeki değeri görün."
+      ],
+      "faq": [
+        {
+          "q": "1 TB diskim neden yaklaşık 931 GB görünüyor?",
+          "a": "Disk ondalık TB (10¹² bayt) olarak satılır; bazı sistemler ikili birimlerle sayıp GB diye gösterir: 10¹² bayt yaklaşık 931 GiB'dir."
+        },
+        {
+          "q": "100 Mbit/s hatta 1 GB ne kadar sürer?",
+          "a": "1 GB 8.000 Mbit'tir; tam hızda yaklaşık 80 saniye."
+        },
+        {
+          "q": "Sonuçlar ne kadar hassas?",
+          "a": "Çevirmeler kesin yasal tanımları kullanır ve 12 anlamlı basamakla gösterilir; çok büyük veya küçük sonuçlar bilimsel gösterime geçer. Kopyala düz rakamlar verir."
+        },
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Hesaplama tarayıcınızda yapılır; yazdığınız sayılar cihazınızdan çıkmaz."
+        }
+      ],
+      "ui": {
+        "note": "Ondalık birimler 1.000'er artar (1 GB = 10⁹ bayt); ikili birimler 1.024'er artar (1 GiB = 2³⁰ bayt). İnternet hızları bit cinsindendir: 8 bit = 1 bayt."
       }
     }
   }

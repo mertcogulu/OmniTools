@@ -28,10 +28,11 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **Base64, URL and HTML entity encoders and decoders** | ✅ released |
 | **SHA-256, SHA-512, SHA-1 and MD5 hashes of text and files** | ✅ released |
 | **Password, random number, random name picker, random team generators** | ✅ released |
+| **Unit converters: length, area, volume, mass, temperature, speed, pressure, energy, power, angle, data size** | ✅ released |
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **53** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security). Planned (backlog, not available): **447**.
+Released tools: **64** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units). Planned (backlog, not available): **436**.
 
 | Tool | What it does |
 |---|---|
@@ -67,6 +68,7 @@ Released tools: **53** (PDF, PDF conversion, images, archives, text, developer, 
 | Password generator | 4–128 characters, chosen sets (one of each guaranteed), look-alike filter, up to 100 at once, entropy meter |
 | Random number generator | Any safe-integer range, up to 10,000, no repeats, sorted, choice of separator |
 | Random name picker, random team generator | Names by line or comma; fair picks; teams by count or size, balanced |
+| 11 unit converters | Exact SI/NIST factors, US and imperial units, comma or point decimals, value shown in every unit |
 | JSON validator, JSON minifier | Same strict parser as the formatter: exact errors, structure summary, size before/after |
 | UUID generator | Version 4 (random) or 7 (time-ordered), up to 10,000 at once, upper case / no hyphens |
 | Unix timestamp converter | Seconds to nanoseconds (auto-detected) ⇄ ISO 8601; any time zone; exact BigInt arithmetic |
@@ -125,6 +127,7 @@ tools/pdf/convert/          render sizing and text assembly for the PDF conversi
 tools/image/                image engine (Canvas in a worker), geometry and shared UI for the image tools
 tools/archive/              ZIP reader (own, defensive) and streaming writer (fflate), worker and UI
 tools/text/                 word counter, text transforms (case, lines, whitespace), text-file reader
+tools/units/                unit tables and converter (exact definitions)
 tools/random/               crypto random engine (passwords, numbers, picks, teams)
 tools/security/             hashes (Web Crypto SHA, own RFC 1321 MD5) and hash worker
 tools/dev/                  strict JSON parser (formatter, validator, minifier), UUIDs, timestamps

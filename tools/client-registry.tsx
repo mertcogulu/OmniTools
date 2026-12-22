@@ -65,6 +65,17 @@ const loaders = {
   "random-number-generator": dynamic(() => import("./random/tools").then((m) => m.RandomNumberTool), { ssr: false, loading: () => <ToolLoading /> }),
   "random-name-picker": dynamic(() => import("./random/tools").then((m) => m.RandomNamePickerTool), { ssr: false, loading: () => <ToolLoading /> }),
   "random-team-generator": dynamic(() => import("./random/tools").then((m) => m.RandomTeamGeneratorTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "length-converter": dynamic(() => import("./units/tools").then((m) => m.LengthConverterTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "area-converter": dynamic(() => import("./units/tools").then((m) => m.AreaConverterTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "volume-converter": dynamic(() => import("./units/tools").then((m) => m.VolumeConverterTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "mass-converter": dynamic(() => import("./units/tools").then((m) => m.MassConverterTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "temperature-converter": dynamic(() => import("./units/tools").then((m) => m.TemperatureConverterTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "speed-converter": dynamic(() => import("./units/tools").then((m) => m.SpeedConverterTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "pressure-converter": dynamic(() => import("./units/tools").then((m) => m.PressureConverterTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "energy-converter": dynamic(() => import("./units/tools").then((m) => m.EnergyConverterTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "power-converter": dynamic(() => import("./units/tools").then((m) => m.PowerConverterTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "angle-converter": dynamic(() => import("./units/tools").then((m) => m.AngleConverterTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "digital-storage-converter": dynamic(() => import("./units/tools").then((m) => m.DigitalStorageConverterTool), { ssr: false, loading: () => <ToolLoading /> }),
   "qr-code-generator": dynamic(() => import("./qr/QrTool").then((m) => m.QrTool), { ssr: false, loading: () => <ToolLoading /> }),
 } as unknown as Record<string, ComponentType<ToolUiProps<InputSpec>>>;
 
