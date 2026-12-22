@@ -41,13 +41,17 @@ export function SearchDialog({ items }: { items: SearchItem[] }) {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="btn btn-secondary text-muted h-10 min-h-10 w-10 justify-start px-2.5 font-normal sm:w-56 sm:px-3"
+        className="btn btn-secondary text-muted h-10 min-h-10 w-10 justify-start px-2.5 font-normal sm:w-56 sm:px-3 lg:w-10 lg:px-2.5 xl:w-56 xl:px-3"
         aria-haspopup="dialog"
         aria-keyshortcuts="/ Control+K Meta+K"
       >
         <Search size={18} aria-hidden="true" className="shrink-0" />
-        <span className="sr-only truncate sm:not-sr-only">{common.search.label}</span>
-        <kbd aria-hidden="true" className="border-border ml-auto hidden rounded border px-1.5 text-xs sm:inline">/</kbd>
+        {/* Between lg and xl the navigation links need the room, so the field shrinks to an icon. */}
+        <span className="sr-only min-w-0 sm:not-sr-only lg:sr-only xl:not-sr-only">
+          {/* not-sr-only resets white-space, so the inner span does the truncating. */}
+          <span className="block truncate">{common.search.label}</span>
+        </span>
+        <kbd aria-hidden="true" className="border-border ml-auto hidden rounded border px-1.5 text-xs sm:inline lg:hidden xl:inline">/</kbd>
       </button>
       <dialog
         ref={ref}
