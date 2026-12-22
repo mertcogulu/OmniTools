@@ -120,6 +120,10 @@ const loaders = {
   "ipv6-subnet-calculator": dynamic(() => import("./net/tools").then((m) => m.Ipv6SubnetTool), { ssr: false, loading: () => <ToolLoading /> }),
   "cidr-range-calculator": dynamic(() => import("./net/tools").then((m) => m.CidrRangeTool), { ssr: false, loading: () => <ToolLoading /> }),
   "ip-address-validator": dynamic(() => import("./net/tools").then((m) => m.IpValidatorTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "hmac-generator": dynamic(() => import("./security/tools").then((m) => m.HmacGeneratorTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "hmac-verifier": dynamic(() => import("./security/tools").then((m) => m.HmacVerifierTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "jwt-inspector": dynamic(() => import("./security/tools").then((m) => m.JwtInspectorTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "jwt-signature-verifier": dynamic(() => import("./security/tools").then((m) => m.JwtVerifierTool), { ssr: false, loading: () => <ToolLoading /> }),
   "qr-code-generator": dynamic(() => import("./qr/QrTool").then((m) => m.QrTool), { ssr: false, loading: () => <ToolLoading /> }),
 } as unknown as Record<string, ComponentType<ToolUiProps<InputSpec>>>;
 

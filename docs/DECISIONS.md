@@ -478,3 +478,16 @@ removed the `dark` class set by the inline theme script: the page fell back to t
 the system preference when nothing is saved) whenever it goes missing. If storage is
 unavailable it does nothing. The cause of the rare mismatch is not yet identified (it did not
 reproduce in five manual dark-mode reloads); this keeps users' theme correct whatever its cause.
+
+## D-038 — HMAC and JWT tools use Web Crypto only (2026-12-22)
+HMAC and JWT signature checks use the browser's Web Crypto API; no JWT or crypto library is
+added. Web Crypto refuses an empty HMAC key, so an empty key is replaced by one block of zero
+bytes, which RFC 2104 padding makes identical. An expected HMAC may be hex or Base64(url); a hex
+string of the right length is read as hex first, and bytes are compared without stopping early.
+The JWT verifier supports HS256/384/512, RS*, PS* (salt length = hash length), ES* (raw r||s
+signatures, as JWS requires) and EdDSA (Ed25519, where the browser supports it). Public keys are
+read from PEM (SPKI, or PKCS#1 wrapped into SPKI), a JWK or a JWK Set (chosen by `kid`).
+Private keys and certificates are refused with an explanation, `alg: none` is never reported
+as valid, and `jku`/`x5u` key URLs are shown as a warning but never fetched. The inspector says
+plainly that decoding is not verification. Expected values in tests come from Node's crypto and
+RFC 4231.

@@ -693,6 +693,79 @@
         "unique-local": "Benzersiz yerel (özel)",
         "global": "Genel (global unicast)"
       }
+    },
+    "hmac": {
+      "message": "Mesaj",
+      "messagePlaceholder": "Mesajı yazın veya yapıştırın…",
+      "utf8Note": "Mesaj, tam yazıldığı gibi UTF-8 baytları olarak kullanılır (boşluklar ve satır sonları da sayılır).",
+      "key": "Gizli anahtar",
+      "keyFormat": "Anahtar biçimi",
+      "formats": {
+        "text": "Metin (UTF-8)",
+        "hex": "Hex",
+        "base64": "Base64"
+      },
+      "base64url": "Base64url",
+      "algorithm": "Algoritma",
+      "keyInvalid": {
+        "hex": "Bu geçerli bir hex değil: 0–9 ve a–f karakterlerinden oluşan çiftler kullanın.",
+        "base64": "Bu geçerli bir Base64 veya Base64url değil."
+      },
+      "keyEmpty": "Anahtar boş. HMAC yine çalışır ama sonucu herkes hesaplayabilir.",
+      "keyLength": "Anahtar uzunluğu: {size}",
+      "sha1Note": "HMAC-SHA-1 hâlâ güvenli kabul edilir, ancak yeni sistemlerde SHA-256 veya daha güçlüsünü tercih edin.",
+      "expected": "Beklenen HMAC",
+      "expectedPlaceholder": "Size verilen HMAC'i yapıştırın (hex veya Base64)",
+      "match": "Eşleşiyor: HMAC doğru ({format}).",
+      "mismatch": "Eşleşmiyor: mesaj, anahtar veya algoritma farklı.",
+      "wrongLength": "Uzunluk yanlış: bu değer {got} bayt, seçilen algoritma ise {want} bayt üretir.",
+      "unreadable": "Bu değer ne hex ne de Base64.",
+      "resultTitle": "{algorithm} sonucu"
+    },
+    "jwt": {
+      "token": "JSON Web Token",
+      "tokenHint": "Token'ı tek başına veya “Bearer ” ile yapıştırın. Satır sonları yok sayılır.",
+      "exampleNote": "Bu, “tulyra-example-secret” gizli anahtarıyla imzalanmış örnek bir token. Yerine kendi token'ınızı yapıştırın.",
+      "errors": {
+        "empty": "Bir token yapıştırın.",
+        "parts": "Bir JWT noktalarla ayrılmış üç bölümden oluşur (şifreli JWE'de beş).",
+        "header_b64": "Başlık (ilk bölüm) geçerli bir Base64url değil.",
+        "header_json": "Başlık bir JSON nesnesi değil.",
+        "payload_b64": "Yük veya imza geçerli bir Base64url değil."
+      },
+      "validity": {
+        "valid": "Geçerlilik süresi içinde: {when} sona eriyor.",
+        "expired": "Süresi {when} doldu.",
+        "not_yet": "Henüz geçerli değil: {when} başlıyor.",
+        "no_exp": "Bitiş (exp) talebi yok: bu token kendiliğinden hiç sona ermez."
+      },
+      "summary": "{alg} ile imzalanmış; imza {size}.",
+      "jweSummary": "Şifreli token (JWE): şifre çözme anahtarı olmadan yalnızca başlık okunabilir.",
+      "warnings": {
+        "alg_none": "alg değeri “none”: token imzalı değil, yani herkes yazmış olabilir.",
+        "no_alg": "Başlıkta alg değeri yok.",
+        "jwe": "Şifreli token'ların şifresi burada çözülmez.",
+        "external_key": "Başlık bir anahtar adresine (jku veya x5u) işaret ediyor. Bu adres açılmaz; token'ın kendi seçtiği bir anahtara asla güvenmeyin.",
+        "crit": "Başlıkta alıcının anlaması gereken kritik uzantılar (crit) var.",
+        "payload_not_json": "Yük JSON değil; bu bir JWS ama JWT değil.",
+        "bad_time": "Bir zaman talebi saniye cinsinden bir sayı değil."
+      },
+      "header": "Başlık",
+      "payload": "Yük",
+      "claims": "Kayıtlı talepler",
+      "claim": "Talep",
+      "value": "Değer",
+      "meaning": "Anlamı",
+      "registered": {
+        "iss": "Veren: token'ı kim oluşturdu",
+        "sub": "Konu: token kimin hakkında",
+        "aud": "Hedef kitle: token kimin için",
+        "exp": "Bitiş zamanı",
+        "nbf": "Bu zamandan önce geçersiz",
+        "iat": "Veriliş zamanı",
+        "jti": "Token kimliği"
+      },
+      "noRegistered": "Yükte kayıtlı taleplerden hiçbiri yok."
     }
   },
   "home": {
@@ -6114,6 +6187,190 @@
           "format": "IPv4 veya IPv6 adresi değil"
         },
         "note": "IPv6 standart kısa biçimde (RFC 5952) gösterilir. Ana makine adları sorgulanmaz."
+      }
+    },
+    "hmac-generator": {
+      "name": "HMAC oluşturucu",
+      "short": "Bir mesaj ve gizli anahtardan HMAC-SHA-256, SHA-384, SHA-512 veya SHA-1 imzası oluşturun.",
+      "metaTitle": "HMAC oluşturucu — çevrimiçi HMAC-SHA-256, SHA-512",
+      "metaDescription": "Metin, hex veya Base64 gizli anahtarla herhangi bir mesaj için HMAC oluşturun. HMAC-SHA-256, SHA-384, SHA-512 ve SHA-1; hex, Base64 ve Base64url çıktı. Gizli, tarayıcınızda.",
+      "keywords": [
+        "hmac oluşturucu",
+        "hmac sha256",
+        "hmac sha512",
+        "hmac hesaplama",
+        "hmac imzası oluşturma"
+      ],
+      "howTo": [
+        "Mesajı yazın veya yapıştırın.",
+        "Gizli anahtarı girin ve biçimini seçin.",
+        "Algoritmayı seçin ve HMAC'i hex veya Base64 olarak kopyalayın."
+      ],
+      "faq": [
+        {
+          "q": "HMAC nedir?",
+          "a": "Anahtarlı bir sağlama değeridir (RFC 2104): yalnızca aynı gizli anahtara sahip olan kişi onu üretebilir veya doğrulayabilir; böylece mesajın değişmediğini ve anahtar sahibinden geldiğini kanıtlar."
+        },
+        {
+          "q": "Sonucum webhook imzasıyla neden eşleşmiyor?",
+          "a": "Mesajın ham gövdenin birebir aynısı olduğunu (yeniden biçimlendirme yok, satır sonları aynı), anahtar biçiminin doğru olduğunu (metin, hex veya Base64) ve sağlayıcının zaman damgası gibi ek veriler imzalamadığını kontrol edin."
+        },
+        {
+          "q": "HMAC bir şifreleme mi?",
+          "a": "Hayır. Mesaj okunabilir kalır; HMAC yalnızca onun kimliğini doğrular."
+        },
+        {
+          "q": "Verilerim bir yere gönderiliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızın yerleşik Web Crypto API'siyle çalışır; mesajlar, anahtarlar ve token'lar hiçbir zaman gönderilmez, saklanmaz veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "intro": "HMAC, bir mesajın değişmediğini ve gizli anahtarı bilen biri tarafından oluşturulduğunu kanıtlar. Mesajı gizlemez."
+      }
+    },
+    "hmac-verifier": {
+      "name": "HMAC doğrulayıcı",
+      "short": "Aldığınız bir HMAC'in mesaj ve gizli anahtarla eşleşip eşleşmediğini kontrol edin.",
+      "metaTitle": "HMAC doğrulayıcı — HMAC-SHA-256 imzasını kontrol edin",
+      "metaDescription": "Bir HMAC imzasını doğrulayın: mesajı, gizli anahtarı ve beklenen HMAC'i hex veya Base64 olarak yapıştırın, eşleşip eşleşmediğini hemen görün. SHA-256, SHA-384, SHA-512, SHA-1. Gizli, tarayıcınızda.",
+      "keywords": [
+        "hmac doğrulama",
+        "hmac kontrol",
+        "hmac imzası doğrulama",
+        "hmac sha256 doğrulama",
+        "webhook imzası kontrolü"
+      ],
+      "howTo": [
+        "Mesajı tam aldığınız gibi yapıştırın.",
+        "Gizli anahtarı girin ve biçimini seçin.",
+        "Beklenen HMAC'i yapıştırın ve sonucu okuyun."
+      ],
+      "faq": [
+        {
+          "q": "Beklenen HMAC hangi biçimlerde olabilir?",
+          "a": "Hex (büyük veya küçük harf, boşluklu veya iki noktalı olabilir) ya da dolgulu veya dolgusuz Base64 ve Base64url. Önce “sha256=” gibi önekleri kaldırın."
+        },
+        {
+          "q": "Neden uzunluk yanlış diyor?",
+          "a": "Her algoritma sabit boyut üretir: SHA-1 için 20, SHA-256 için 32, SHA-384 için 48 ve SHA-512 için 64 bayt. Farklı bir uzunluk başka bir algoritma veya kısaltılmış bir değer demektir."
+        },
+        {
+          "q": "Karşılaştırma güvenli mi?",
+          "a": "Erken durmadan her baytı karşılaştırır. Sunucuda da her zaman sabit süreli bir karşılaştırma kullanın."
+        },
+        {
+          "q": "Verilerim bir yere gönderiliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızın yerleşik Web Crypto API'siyle çalışır; mesajlar, anahtarlar ve token'lar hiçbir zaman gönderilmez, saklanmaz veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "intro": "Mesajı, anahtarı ve size verilen HMAC'i yapıştırın. HMAC burada hesaplanır ve bayt bayt karşılaştırılır."
+      }
+    },
+    "jwt-inspector": {
+      "name": "JWT inceleyici",
+      "short": "Bir JSON Web Token'ı çözün; başlığını, yükünü ve bitiş tarihlerini okuyun.",
+      "metaTitle": "JWT inceleyici — JSON Web Token çözme",
+      "metaDescription": "Herhangi bir JWT'yi çözün: başlığı ve yükü biçimlendirilmiş JSON olarak, exp, iat ve nbf'yi okunabilir tarihler olarak, süresinin dolup dolmadığını ve alg none gibi uyarıları görün. Gizli, tarayıcınızda.",
+      "keywords": [
+        "jwt çözücü",
+        "jwt çözme",
+        "jwt inceleyici",
+        "json web token görüntüleyici",
+        "jwt süre kontrolü"
+      ],
+      "howTo": [
+        "Token'ı yapıştırın.",
+        "Başlığı, yükü ve kayıtlı talepleri okuyun.",
+        "Bitiş durumunu ve uyarıları kontrol edin."
+      ],
+      "faq": [
+        {
+          "q": "Çözmek token'ın gerçek olduğunu kanıtlar mı?",
+          "a": "Hayır. Başlığı ve yükü herkes okuyabilir ve yazabilir; bunu yalnızca doğru anahtarla yapılan imza kontrolü kanıtlar. Bunun için JWT imza doğrulayıcıyı kullanın."
+        },
+        {
+          "q": "exp, iat ve nbf nasıl gösteriliyor?",
+          "a": "Bunlar 1 Ocak 1970 UTC'den bu yana geçen saniyelerdir. Saat diliminizde, UTC olarak ve şu ana göre gösterilir."
+        },
+        {
+          "q": "Şifreli token'ları (JWE) okuyabilir mi?",
+          "a": "Yalnızca başlıklarını. İçerik, burada kapsam dışında olan şifre çözme anahtarını gerektirir."
+        },
+        {
+          "q": "Verilerim bir yere gönderiliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızın yerleşik Web Crypto API'siyle çalışır; mesajlar, anahtarlar ve token'lar hiçbir zaman gönderilmez, saklanmaz veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "notVerified": "Çözme işlemi imzayı kontrol etmez.",
+        "verifyLink": "İmzayı doğrulayın"
+      }
+    },
+    "jwt-signature-verifier": {
+      "name": "JWT imza doğrulayıcı",
+      "short": "Bir JWT imzasını ortak bir gizli anahtar veya açık anahtarla kontrol edin (HS, RS, PS, ES, EdDSA).",
+      "metaTitle": "JWT imza doğrulayıcı — HS256, RS256, ES256 ve fazlası",
+      "metaDescription": "Bir JSON Web Token imzasını HS256/384/512 için gizli anahtarla, RS, PS, ES ve EdDSA için açık anahtarla (PEM veya JWK, kid ile JWK kümeleri) doğrulayın. Özel anahtarlar kabul edilmez. Gizli, tarayıcınızda.",
+      "keywords": [
+        "jwt imza doğrulama",
+        "jwt doğrulama",
+        "jwt imza kontrolü",
+        "rs256 doğrulama",
+        "hs256 doğrulama"
+      ],
+      "howTo": [
+        "Token'ı yapıştırın.",
+        "Gizli anahtarı girin veya açık anahtarı PEM ya da JWK olarak yapıştırın.",
+        "İmzanın geçerli olup olmadığını ve token'ın süresinin dolup dolmadığını okuyun."
+      ],
+      "faq": [
+        {
+          "q": "Hangi anahtar biçimleri çalışır?",
+          "a": "HS* için metin, Base64 veya hex olarak bir gizli anahtar. Diğerleri için PEM açık anahtar (“PUBLIC KEY” veya “RSA PUBLIC KEY”) ya da anahtarın kid ile seçildiği JWK kümesi dahil bir JWK. Sertifikalar okunmaz: önce açık anahtarı dışa aktarın."
+        },
+        {
+          "q": "alg “none” neden reddediliyor?",
+          "a": "İmzasız bir token hiçbir şey kanıtlamaz. Kabul edilmesi bilinen bir güvenlik açığıdır; bu yüzden her zaman doğrulanamaz olarak bildirilir."
+        },
+        {
+          "q": "Özel anahtarım neden reddediliyor?",
+          "a": "Doğrulama için yalnızca açık anahtar gerekir. Özel anahtarları, vermek zorunda olmadığınız hiçbir araca girmeyin."
+        },
+        {
+          "q": "Verilerim bir yere gönderiliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızın yerleşik Web Crypto API'siyle çalışır; mesajlar, anahtarlar ve token'lar hiçbir zaman gönderilmez, saklanmaz veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "algorithm": "Algoritma: {alg}",
+        "families": {
+          "HS": "(ortak gizli anahtarla HMAC)",
+          "RS": "(RSA PKCS#1 v1.5)",
+          "PS": "(RSA-PSS)",
+          "ES": "(ECDSA)",
+          "EdDSA": "(Ed25519)"
+        },
+        "secret": "Gizli anahtar",
+        "publicKey": "Açık anahtar (PEM veya JWK)",
+        "secretHint": "Token'ı veren tarafın imzalarken kullandığı gizli anahtarın aynısı.",
+        "keyHint": "Bir PEM açık anahtar, JWK veya JWK kümesi yapıştırın. Hiçbir şey indirilmez: jku ve x5u adresleri izlenmez.",
+        "valid": "İmza geçerli ({alg}).",
+        "invalid": "İmza geçersiz: token değiştirilmiş veya anahtar yanlış.",
+        "note": "Geçerli bir imza, token'ın anahtar sahibi tarafından oluşturulduğu ve değiştirilmediği anlamına gelir. Sunucunuz yine de exp, iss ve aud değerlerini kontrol etmelidir.",
+        "errors": {
+          "not_jws": "Şifreli token'ların (JWE) burada kontrol edilecek bir imzası yok.",
+          "alg_none": "Doğrulanamaz: alg değeri “none”, yani token imzasız. Böyle bir token'ı asla kabul etmeyin.",
+          "unsupported_alg": "Bu algoritma desteklenmiyor. Desteklenenler: HS256/384/512, RS256/384/512, PS256/384/512, ES256/384/512 ve EdDSA.",
+          "no_key": "Gizli anahtarı veya açık anahtarı girin.",
+          "bad_secret": "Gizli anahtar seçilen biçimde geçerli değil.",
+          "key_unreadable": "Anahtar okunamadı. Bir PEM açık anahtar, JWK veya JWK kümesi yapıştırın.",
+          "private_key": "Bu bir özel anahtar. Bunun yerine açık anahtarı yapıştırın: doğrulama için yalnızca o gerekir.",
+          "certificate": "Sertifikalar okunmaz. Açık anahtarı (“BEGIN PUBLIC KEY”) dışa aktarıp onu yapıştırın.",
+          "key_mismatch": "Bu anahtar token'ın algoritmasına uymuyor (örneğin ES256 token'ı için bir RSA anahtarı).",
+          "no_matching_jwk": "JWK kümesinde token'ın kid değerine sahip bir anahtar yok.",
+          "unsupported_in_browser": "Bu tarayıcı henüz Ed25519'u desteklemiyor."
+        }
       }
     }
   }
