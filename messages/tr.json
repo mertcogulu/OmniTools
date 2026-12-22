@@ -8542,6 +8542,184 @@
         "inputLabel": "JSON",
         "placeholder": "JSON yapıştırın veya bir dosya açın…"
       }
+    },
+    "csv-merge": {
+      "name": "CSV birleştirme",
+      "short": "Birkaç CSV dosyasını sütunları ada göre eşleştirerek tek dosyada birleştirin.",
+      "metaTitle": "CSV dosyalarını birleştirme — ücretsiz ve gizli",
+      "metaDescription": "Birkaç CSV dosyasını tek dosyada birleştirin: sütunları başlık adına veya sıraya göre eşleştirin, eksik sütunları doldurun, kaynak dosya adını ekleyin, virgüllü, noktalı virgüllü ve sekmeli dosyaları karıştırın. Gizli, tarayıcınızda.",
+      "keywords": [
+        "csv birleştirme",
+        "csv dosyalarını birleştir",
+        "csv birleştirici",
+        "csv ekleme",
+        "birden fazla csv"
+      ],
+      "howTo": [
+        "CSV dosyalarını ekleyin veya yapıştırın.",
+        "Sütunların nasıl eşleşeceğini ve kaynak adı eklenip eklenmeyeceğini seçin.",
+        "Önizlemeyi kontrol edip merged.csv dosyasını indirin."
+      ],
+      "faq": [
+        {
+          "q": "Dosyaların sütunları farklıysa ne olur?",
+          "a": "Ada göre eşleştirmede her dosyadaki her sütun korunur; bir sütunu olmayan dosyanın satırları o sütunda boş hücre alır ve araç hangi dosyada neyin eksik olduğunu listeler."
+        },
+        {
+          "q": "Dosyalar farklı ayırıcı kullanabilir mi?",
+          "a": "Evet. Her dosyanın ayırıcısı ayrı algılanır; birleşik dosyanın ayırıcısını siz seçersiniz."
+        },
+        {
+          "q": "Bu bir anahtar sütuna göre birleştirme (join) mi?",
+          "a": "Hayır, satırları alt alta ekler. Dosyalar arasında satırları bir kimliğe göre eşleştirmez."
+        },
+        {
+          "q": "Dosyalarım yükleniyor mu?",
+          "a": "Hayır. Dosyalar tarayıcınızda okunur ve işlenir; hiçbir şey yüklenmez, saklanmaz veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "sources": {
+          "one": "Birleştirilecek {count} CSV",
+          "other": "Birleştirilecek {count} CSV"
+        },
+        "addFiles": "CSV dosyası ekle",
+        "addEmpty": "Bir tane daha yapıştır",
+        "pasted": "Yapıştırılan CSV {n}",
+        "remove": "{name} kaldır",
+        "matchBy": "Sütunları eşleştir",
+        "byName": "Başlık adına göre",
+        "byPosition": "Sıraya göre",
+        "addSource": "Kaynak adını içeren bir sütun ekle",
+        "sourceTitle": "kaynak",
+        "summary": "Birleştirildi: {rows}, {columns}",
+        "missing": "{source} dosyasında {columns} yok; bu hücreler boş bırakıldı.",
+        "note": "Başlık adları büyük/küçük harf ve baştaki/sondaki boşluklar yok sayılarak eşleştirilir; her dosyanın ayırıcısı ayrı algılanır. İndirilen dosya Excel için UTF-8 işaretiyle başlar."
+      }
+    },
+    "csv-split": {
+      "name": "CSV bölme",
+      "short": "Bir CSV'yi satır sayısına veya bir sütunun değerlerine göre küçük dosyalara bölün.",
+      "metaTitle": "CSV dosyası bölme — satıra veya sütun değerine göre",
+      "metaDescription": "Büyük bir CSV'yi her N satırda, N eşit parçaya veya bir sütunun her değeri için ayrı dosyaya bölün. Başlık her dosyada yinelenir; dosyaları tek tek veya ZIP olarak indirin. Gizli, tarayıcınızda.",
+      "keywords": [
+        "csv bölme",
+        "csv ayırıcı",
+        "csv satıra göre bölme",
+        "csv sütuna göre bölme",
+        "büyük csv bölme"
+      ],
+      "howTo": [
+        "CSV'yi yapıştırın veya bir dosya açın.",
+        "Dosya başına satır, dosya sayısı veya bir sütun seçin.",
+        "Dosyaları tek tek veya ZIP olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Her dosya başlığı koruyor mu?",
+          "a": "Evet; “İlk satır başlık” açıkken her parça başlık satırıyla başlar, böylece tek başına açılabilir."
+        },
+        {
+          "q": "Sütuna göre bölerken dosyalar nasıl adlandırılıyor?",
+          "a": "Değere göre, örneğin split-Kuzey.csv; dosya adında izin verilmeyen karakterler alt çizgi olur, boş değerler için “boş” kullanılır."
+        },
+        {
+          "q": "Bir sınır var mı?",
+          "a": "Bölme başına en fazla 1.000 dosya ve sayfada gösterilen girdi boyutu sınırı."
+        },
+        {
+          "q": "Dosyalarım yükleniyor mu?",
+          "a": "Hayır. Dosyalar tarayıcınızda okunur ve işlenir; hiçbir şey yüklenmez, saklanmaz veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "splitBy": "Böl",
+        "modes": {
+          "rows": "Her N satırda",
+          "parts": "N dosyaya",
+          "column": "Sütun değerine göre"
+        },
+        "rowsPerFile": "Dosya başına satır",
+        "numberOfFiles": "Dosya sayısı",
+        "column": "Sütun",
+        "files": {
+          "one": "{count} dosya",
+          "other": "{count} dosya"
+        },
+        "downloadZip": "Tümünü indir (ZIP)",
+        "downloadOne": "{name} indir",
+        "empty": "boş",
+        "showing": "{total} dosyanın ilk {n} tanesi gösteriliyor; ZIP hepsini içerir.",
+        "tooMany": "Bu {count} dosya oluşturur; sınır {max}. Daha büyük bir boyut veya başka bir sütun seçin.",
+        "note": "Her dosya başlık satırını yineler. Sütuna göre bölmede aynı değere sahip satırlar (boşluklar yok sayılır), değerlerin ilk görüldüğü sırayla aynı dosyaya konur.",
+        "inputLabel": "CSV",
+        "placeholder": "CSV yapıştırın veya bir dosya açın…"
+      }
+    },
+    "csv-header-editor": {
+      "name": "CSV başlık düzenleyici",
+      "short": "CSV sütun başlıklarını yeniden adlandırın ve snake_case, camelCase gibi biçimlere çevirin.",
+      "metaTitle": "CSV başlık düzenleyici — sütun adlarını değiştirme ve temizleme",
+      "metaDescription": "CSV başlıklarını tek tek yeniden adlandırın veya hepsini snake_case, camelCase, PascalCase, kebab-case ya da Baş Harfler Büyük biçimine çevirin; ASCII'ye dönüştürün, yinelenen ve boş adları düzeltin veya başlık satırı ekleyin. Gizli, tarayıcınızda.",
+      "keywords": [
+        "csv başlık düzenleme",
+        "csv sütun adı değiştirme",
+        "csv sütun adları",
+        "csv başlık temizleme",
+        "snake case başlık"
+      ],
+      "howTo": [
+        "CSV'yi yapıştırın veya bir dosya açın.",
+        "Bir ad biçimi seçin ve gereken yerlere yeni adlar yazın.",
+        "Yeni başlıklı CSV'yi kopyalayın veya indirin."
+      ],
+      "faq": [
+        {
+          "q": "Verilerim değişir mi?",
+          "a": "Hayır. Yalnızca ilk satır yeniden yazılır; tüm veri satırları olduğu gibi kalır."
+        },
+        {
+          "q": "Başlıkları neden ASCII ve snake_case'e çevireyim?",
+          "a": "Veritabanları, pandas, SQL ve birçok içe aktarma aracı siparis_tarihi gibi boşluksuz, aksansız ve yinelenmeyen adlarla en iyi çalışır."
+        },
+        {
+          "q": "CSV'mde başlık satırı yok. Ekleyebilir miyim?",
+          "a": "Evet. “İlk satır başlık” işaretini kaldırın ve adları yazın; boş olanlar column_1, column_2 gibi adlandırılır."
+        },
+        {
+          "q": "Dosyalarım yükleniyor mu?",
+          "a": "Hayır. Dosyalar tarayıcınızda okunur ve işlenir; hiçbir şey yüklenmez, saklanmaz veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "hasHeader": "İlk satır başlık (başlık eklemek için işareti kaldırın)",
+        "style": "Ad biçimi",
+        "cases": {
+          "keep": "Yazıldığı gibi",
+          "snake": "snake_case",
+          "camel": "camelCase",
+          "pascal": "PascalCase",
+          "kebab": "kebab-case",
+          "title": "Baş Harfler Büyük",
+          "lower": "küçük harf",
+          "upper": "BÜYÜK HARF"
+        },
+        "ascii": "Harfleri ASCII'ye çevir (ş → s, ж → zh)",
+        "unique": "Adları benzersiz ve dolu yap",
+        "columns": "Sütunlar",
+        "current": "Şu anki",
+        "rename": "Yeni ad (isteğe bağlı)",
+        "result": "Sonuç",
+        "renameColumn": "{n}. sütun için yeni ad",
+        "changed": {
+          "one": "{count} başlık değişti",
+          "other": "{count} başlık değişti"
+        },
+        "output": "Yeni başlıklı CSV",
+        "note": "Yalnızca başlık satırı değişir; veri satırları aynen korunur. Yazdığınız yeni ad da seçilen biçime çevrilir.",
+        "inputLabel": "CSV",
+        "placeholder": "CSV yapıştırın veya bir dosya açın…"
+      }
     }
   }
 }

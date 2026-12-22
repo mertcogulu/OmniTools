@@ -50,10 +50,11 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **Sitemap XML generator, HTML meta tag generator, canonical URL builder** | ✅ released |
 | **Character, sentence and paragraph counters, reading time estimator, email / URL / phone extractors** | ✅ released |
 | **XML formatter, XML validator, XML to JSON, JSON to XML** | ✅ released |
+| **CSV merge, CSV split, CSV header editor** | ✅ released |
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **149** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **351**.
+Released tools: **152** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **348**.
 
 | Tool | What it does |
 |---|---|
@@ -102,6 +103,7 @@ Released tools: **149** (PDF, PDF conversion, images, archives, text, developer,
 | Sitemap, meta tags, canonical URLs | Sitemap from a URL list with host, duplicate and 50,000-URL checks; head tags with search and share previews (image never loaded) and length checks; URL normalisation (https, www, slash, index file, tracking parameters) with rel=canonical tags |
 | Counters and extractors | Character limits, SMS segments (GSM-7 / UCS-2) and byte lengths; sentences and paragraphs listed with their length and long ones flagged; reading time at a chosen speed; email, URL and phone-number candidates found, de-duplicated and normalised |
 | XML tools | Own XML 1.0 well-formedness parser with line/column errors; formatting that never changes text, entities or mixed content; JSON conversion with attribute prefix, arrays and exact numbers |
+| CSV merge, split, headers | Stack several CSVs matching columns by name or position (missing columns reported); split by rows, into N files or by column value with ZIP download; rename headers or convert them to snake_case, camelCase and more, with ASCII transliteration |
 | Password generator | 4–128 characters, chosen sets (one of each guaranteed), look-alike filter, up to 100 at once, entropy meter |
 | Random number generator | Any safe-integer range, up to 10,000, no repeats, sorted, choice of separator |
 | Random name picker, random team generator | Names by line or comma; fair picks; teams by count or size, balanced |

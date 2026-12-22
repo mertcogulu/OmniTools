@@ -161,6 +161,9 @@ const loaders = {
   "xml-validator": dynamic(() => import("./dev/XmlTools").then((m) => m.XmlValidatorTool), { ssr: false, loading: () => <ToolLoading /> }),
   "xml-to-json": dynamic(() => import("./dev/XmlTools").then((m) => m.XmlToJsonTool), { ssr: false, loading: () => <ToolLoading /> }),
   "json-to-xml": dynamic(() => import("./dev/XmlTools").then((m) => m.JsonToXmlTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "csv-merge": dynamic(() => import("./data/CsvMergeTools").then((m) => m.CsvMergeTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "csv-split": dynamic(() => import("./data/CsvMergeTools").then((m) => m.CsvSplitTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "csv-header-editor": dynamic(() => import("./data/CsvMergeTools").then((m) => m.CsvHeaderEditorTool), { ssr: false, loading: () => <ToolLoading /> }),
   "qr-code-generator": dynamic(() => import("./qr/QrTool").then((m) => m.QrTool), { ssr: false, loading: () => <ToolLoading /> }),
 } as unknown as Record<string, ComponentType<ToolUiProps<InputSpec>>>;
 

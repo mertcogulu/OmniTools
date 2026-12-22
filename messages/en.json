@@ -8542,6 +8542,184 @@
         "inputLabel": "JSON",
         "placeholder": "Paste JSON or open a file…"
       }
+    },
+    "csv-merge": {
+      "name": "CSV merge",
+      "short": "Combine several CSV files into one, matching columns by name.",
+      "metaTitle": "Merge CSV files online — combine CSVs free and private",
+      "metaDescription": "Combine several CSV files into one: match columns by header name or position, fill missing columns, add the source file name, mix comma, semicolon and tab files. Private, in your browser.",
+      "keywords": [
+        "merge csv",
+        "combine csv files",
+        "csv merger",
+        "join csv files",
+        "append csv"
+      ],
+      "howTo": [
+        "Add CSV files or paste them.",
+        "Choose how to match columns and whether to add the source name.",
+        "Check the preview and download merged.csv."
+      ],
+      "faq": [
+        {
+          "q": "What if the files have different columns?",
+          "a": "With matching by name, every column from every file is kept; rows from a file without a column get an empty cell there, and the tool lists which file lacks what."
+        },
+        {
+          "q": "Can the files use different delimiters?",
+          "a": "Yes. Each file's delimiter is detected separately; choose the delimiter for the merged file."
+        },
+        {
+          "q": "Is this a join on a key column?",
+          "a": "No, it stacks rows (append). It doesn't match rows by an ID across files."
+        },
+        {
+          "q": "Are my files uploaded?",
+          "a": "No. Files are read and processed in your browser; nothing is uploaded, stored or logged."
+        }
+      ],
+      "ui": {
+        "sources": {
+          "one": "{count} CSV to merge",
+          "other": "{count} CSVs to merge"
+        },
+        "addFiles": "Add CSV files",
+        "addEmpty": "Paste another",
+        "pasted": "Pasted CSV {n}",
+        "remove": "Remove {name}",
+        "matchBy": "Match columns",
+        "byName": "By header name",
+        "byPosition": "By position",
+        "addSource": "Add a column with the source name",
+        "sourceTitle": "source",
+        "summary": "Merged: {rows}, {columns}",
+        "missing": "{source} has no {columns}; those cells are left empty.",
+        "note": "Header names are matched ignoring case and surrounding spaces; each file's delimiter is detected on its own. The download starts with a UTF-8 marker for Excel."
+      }
+    },
+    "csv-split": {
+      "name": "CSV split",
+      "short": "Split a CSV into smaller files by row count or by a column's values.",
+      "metaTitle": "Split CSV files online — by rows or column value",
+      "metaDescription": "Split a large CSV into smaller files every N rows, into N equal parts, or one file per value of a column. The header repeats in every file; download each file or all as ZIP. Private, in your browser.",
+      "keywords": [
+        "split csv",
+        "csv splitter",
+        "split csv by rows",
+        "split csv by column",
+        "break up large csv"
+      ],
+      "howTo": [
+        "Paste the CSV or open a file.",
+        "Choose rows per file, number of files or a column.",
+        "Download single files or all of them as a ZIP."
+      ],
+      "faq": [
+        {
+          "q": "Does every file keep the header?",
+          "a": "Yes, when “First row is the header” is on, each part starts with the header row so it opens on its own."
+        },
+        {
+          "q": "How are files named when splitting by column?",
+          "a": "After the value, such as split-North.csv; characters not allowed in file names become underscores, and empty values use “empty”."
+        },
+        {
+          "q": "Is there a limit?",
+          "a": "Up to 1,000 files per split, and the input size limit shown on the page."
+        },
+        {
+          "q": "Are my files uploaded?",
+          "a": "No. Files are read and processed in your browser; nothing is uploaded, stored or logged."
+        }
+      ],
+      "ui": {
+        "splitBy": "Split",
+        "modes": {
+          "rows": "Every N rows",
+          "parts": "Into N files",
+          "column": "By column value"
+        },
+        "rowsPerFile": "Rows per file",
+        "numberOfFiles": "Number of files",
+        "column": "Column",
+        "files": {
+          "one": "{count} file",
+          "other": "{count} files"
+        },
+        "downloadZip": "Download all (ZIP)",
+        "downloadOne": "Download {name}",
+        "empty": "empty",
+        "showing": "Showing the first {n} of {total} files; the ZIP contains all of them.",
+        "tooMany": "That would make {count} files; the limit is {max}. Choose a larger size or another column.",
+        "note": "Each file repeats the header row. Splitting by column puts rows with the same value (spaces ignored) in one file, in the order the values first appear.",
+        "inputLabel": "CSV",
+        "placeholder": "Paste CSV or open a file…"
+      }
+    },
+    "csv-header-editor": {
+      "name": "CSV header editor",
+      "short": "Rename CSV column headers and convert them to snake_case, camelCase and more.",
+      "metaTitle": "CSV header editor — rename and clean column names",
+      "metaDescription": "Rename CSV headers one by one or convert all to snake_case, camelCase, PascalCase, kebab-case or Title Case, transliterate to ASCII, fix duplicates and empty names, or add a header row. Private, in your browser.",
+      "keywords": [
+        "csv header editor",
+        "rename csv columns",
+        "csv column names",
+        "clean csv headers",
+        "snake case csv headers"
+      ],
+      "howTo": [
+        "Paste the CSV or open a file.",
+        "Pick a name style and type new names where needed.",
+        "Copy or download the CSV with new headers."
+      ],
+      "faq": [
+        {
+          "q": "Will my data change?",
+          "a": "No. Only the first row is rewritten; every data row stays exactly as it was."
+        },
+        {
+          "q": "Why convert headers to ASCII and snake_case?",
+          "a": "Databases, pandas, SQL and many import tools work best with names like order_date: no spaces, accents or duplicates."
+        },
+        {
+          "q": "My CSV has no header row. Can I add one?",
+          "a": "Yes. Uncheck “First row is the header” and type names; empty ones become column_1, column_2 and so on."
+        },
+        {
+          "q": "Are my files uploaded?",
+          "a": "No. Files are read and processed in your browser; nothing is uploaded, stored or logged."
+        }
+      ],
+      "ui": {
+        "hasHeader": "First row is the header (uncheck to add one)",
+        "style": "Name style",
+        "cases": {
+          "keep": "Keep as written",
+          "snake": "snake_case",
+          "camel": "camelCase",
+          "pascal": "PascalCase",
+          "kebab": "kebab-case",
+          "title": "Title Case",
+          "lower": "lower case",
+          "upper": "UPPER CASE"
+        },
+        "ascii": "Convert letters to ASCII (ş → s, ж → zh)",
+        "unique": "Make names unique and non-empty",
+        "columns": "Columns",
+        "current": "Current",
+        "rename": "New name (optional)",
+        "result": "Result",
+        "renameColumn": "New name for column {n}",
+        "changed": {
+          "one": "{count} header changed",
+          "other": "{count} headers changed"
+        },
+        "output": "CSV with new headers",
+        "note": "Only the header row changes; data rows are kept exactly. A new name you type is also converted to the chosen style.",
+        "inputLabel": "CSV",
+        "placeholder": "Paste CSV or open a file…"
+      }
     }
   }
 }

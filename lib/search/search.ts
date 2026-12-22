@@ -14,13 +14,14 @@ export interface SearchItem {
 
 /**
  * Rank items for a query. Every query token must appear in the item's terms
- * (prefix match on a word boundary or substring); title matches rank highest.
+ * (prefix match on a word boundary or substring); title matches rank highest,
+ * and equal scores keep the order of `items`.
  */
 export function searchItems(items: readonly SearchItem[], query: string, limit = 12): SearchItem[] {
   const tokens = tokenize(query);
   if (tokens.length === 0) return [];
-  const scored: { item: SearchItem; score: number }[] = [];
-  for (const item of items) {
+  const scored: { item: SearchItem; score: number; order: number }[] = [];
+  for (const [order, item] of items.entries()) {
     let score = 0;
     let ok = true;
     for (const tok of tokens) {
@@ -36,9 +37,11 @@ export function searchItems(items: readonly SearchItem[], query: string, limit =
     }
     if (!ok) continue;
     if (item.kind === "tool") score += 1;
-    scored.push({ item, score });
+    scored.push({ item, score, order });
   }
-  scored.sort((a, b) => b.score - a.score || a.item.title.localeCompare(b.item.title));
+  // Ties keep index order (registry order), so long-established core tools such as Merge PDF
+  // stay ahead of newer tools that share a word, instead of whichever title sorts first.
+  scored.sort((a, b) => b.score - a.score || a.order - b.order);
   return scored.slice(0, limit).map((s) => s.item);
 }
 
