@@ -5274,6 +5274,226 @@
         },
         "hint": "Gerçek hız sunucuya, Wi-Fi'ye ve diğer trafiğe göre değişir."
       }
+    },
+    "statistics-calculator": {
+      "name": "İstatistik hesaplama",
+      "short": "Bir sayı listesinin ortalaması, ortancası, modu, çeyrekleri ve yayılımı.",
+      "metaTitle": "İstatistik hesaplama — ortalama, medyan, mod, çeyrekler",
+      "metaDescription": "Bir sayı listesi yapıştırın; adet, toplam, ortalama, medyan, mod, açıklık, çeyrekler, çeyrekler açıklığı, standart sapma, varyans ve daha fazlasını doğru biçimde hesaplayın. Gizli, tarayıcınızda.",
+      "keywords": [
+        "istatistik hesaplama",
+        "ortalama medyan mod hesaplama",
+        "betimsel istatistik",
+        "çeyrek hesaplama",
+        "ortalama hesaplama"
+      ],
+      "howTo": [
+        "Sayılarınızı yapıştırın veya yazın.",
+        "Üstte ortalama, medyan ve standart sapmayı okuyun.",
+        "Diğer istatistikleri aşağıda bulun ve hepsini birden kopyalayın."
+      ],
+      "faq": [
+        {
+          "q": "Hangi çeyrek yöntemi kullanılıyor?",
+          "a": "Sıralı değerler arasında doğrusal ara değerleme; Excel'in QUARTILE.INC işleviyle ve R ile NumPy'nin varsayılanıyla aynı. Başka yöntemler biraz farklı çeyrekler verebilir."
+        },
+        {
+          "q": "Sonuçlar ne kadar doğru?",
+          "a": "Toplamlar telafili toplamayla, varyans iki geçişli yöntemle hesaplanır; büyük ortak kaymalı değerler bile (1.000.000.004 gibi) kesin sonuç verir."
+        },
+        {
+          "q": "Hiçbir değer tekrarlanmıyorsa?",
+          "a": "O zaman mod yoktur; birden çok değer en çok tekrarda eşitse hepsi gösterilir."
+        },
+        {
+          "q": "Sayılarım bir yere gönderiliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda hesaplanır; sayılar cihazınızdan çıkmaz."
+        }
+      ],
+      "ui": {
+        "numbers": "Sayılar",
+        "hint": "Sayıları boşluk, yeni satır veya noktalı virgülle ayırın (virgül ondalık ayırıcıdır). Binlik ayırıcı kullanmayın.",
+        "ignored": "Yok sayıldı (sayı değil): {items}",
+        "tooMany": "Yalnızca ilk {n} sayı kullanılır.",
+        "prompt": "İstatistikleri görmek için sayı girin.",
+        "kind": "Verileriniz",
+        "kinds": {
+          "sample": "Bir örneklem (n − 1'e böl)",
+          "population": "Tüm kitle (n'ye böl)"
+        },
+        "stats": {
+          "count": "Adet",
+          "sum": "Toplam",
+          "mean": "Ortalama",
+          "median": "Ortanca (medyan)",
+          "min": "En küçük",
+          "max": "En büyük",
+          "range": "Açıklık",
+          "q1": "Birinci çeyrek (Ç1)",
+          "q3": "Üçüncü çeyrek (Ç3)",
+          "iqr": "Çeyrekler açıklığı",
+          "sampleSD": "Örneklem standart sapması",
+          "populationSD": "Kitle standart sapması",
+          "sampleVariance": "Örneklem varyansı",
+          "populationVariance": "Kitle varyansı",
+          "standardError": "Ortalamanın standart hatası",
+          "cv": "Değişim katsayısı",
+          "geometricMean": "Geometrik ortalama"
+        },
+        "mode": "Mod (tepe değer)",
+        "noMode": "yok (tekrar eden değer yok)",
+        "timesEach": "her biri {n} kez",
+        "copyAll": "Tüm sonuçları kopyala",
+        "quartileNote": "Çeyrekler doğrusal ara değerlemeyle hesaplanır (Excel'in QUARTILE.INC/ÇEYREKLİK.DAHİL işleviyle aynı). Geometrik ortalama için tüm sayılar sıfırdan büyük olmalıdır.",
+        "steps": "Adım adım",
+        "formulaSample": "Varyans = sapma karelerinin toplamı ÷ (n − 1); standart sapma = √varyans.",
+        "formulaPopulation": "Varyans = sapma karelerinin toplamı ÷ n; standart sapma = √varyans.",
+        "columns": {
+          "value": "Değer",
+          "deviation": "Değer − ortalama",
+          "squared": "Karesi",
+          "total": "Toplam ({n} değer)"
+        }
+      }
+    },
+    "standard-deviation-calculator": {
+      "name": "Standart sapma hesaplama",
+      "short": "Örneklem veya kitle standart sapması ve varyansı, adım adım.",
+      "metaTitle": "Standart sapma hesaplama — örneklem ve kitle",
+      "metaDescription": "Bir sayı listesinin örneklem veya kitle standart sapmasını ve varyansını, ortalama, standart hata ve adım adım tabloyla hesaplayın. Gizli, tarayıcınızda.",
+      "keywords": [
+        "standart sapma hesaplama",
+        "varyans hesaplama",
+        "örneklem standart sapması",
+        "kitle standart sapması",
+        "standart sapma nasıl hesaplanır"
+      ],
+      "howTo": [
+        "Sayılarınızı yapıştırın veya yazın.",
+        "Örneklem mi tüm kitle mi olduklarını seçin.",
+        "Standart sapmayı okuyun ve tablodaki adımları izleyin."
+      ],
+      "faq": [
+        {
+          "q": "Örneklem mi kitle mi?",
+          "a": "Sayılarınız daha büyük bir gruptan seçilmişse (genellikle öyledir) örneklem (n − 1); grubun tüm değerleri elinizdeyse kitle (n) kullanın."
+        },
+        {
+          "q": "Neden n − 1?",
+          "a": "Örneklemin kendi ortalaması değerlerine gerçek ortalamadan daha yakındır; n'ye bölmek yayılımı düşük gösterir. n − 1 (Bessel düzeltmesi) bunu giderir."
+        },
+        {
+          "q": "Standart hata nedir?",
+          "a": "Standart sapmanın √n'ye bölümü: bu büyüklükteki bir örneklemin ortalamasının tipik olarak ne kadar değiştiği."
+        },
+        {
+          "q": "Sayılarım bir yere gönderiliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda hesaplanır; sayılar cihazınızdan çıkmaz."
+        }
+      ],
+      "ui": {
+        "numbers": "Sayılar",
+        "hint": "Sayıları boşluk, yeni satır veya noktalı virgülle ayırın (virgül ondalık ayırıcıdır). Binlik ayırıcı kullanmayın.",
+        "ignored": "Yok sayıldı (sayı değil): {items}",
+        "tooMany": "Yalnızca ilk {n} sayı kullanılır.",
+        "prompt": "İstatistikleri görmek için sayı girin.",
+        "kind": "Verileriniz",
+        "kinds": {
+          "sample": "Bir örneklem (n − 1'e böl)",
+          "population": "Tüm kitle (n'ye böl)"
+        },
+        "stats": {
+          "count": "Adet",
+          "sum": "Toplam",
+          "mean": "Ortalama",
+          "median": "Ortanca (medyan)",
+          "min": "En küçük",
+          "max": "En büyük",
+          "range": "Açıklık",
+          "q1": "Birinci çeyrek (Ç1)",
+          "q3": "Üçüncü çeyrek (Ç3)",
+          "iqr": "Çeyrekler açıklığı",
+          "sampleSD": "Örneklem standart sapması",
+          "populationSD": "Kitle standart sapması",
+          "sampleVariance": "Örneklem varyansı",
+          "populationVariance": "Kitle varyansı",
+          "standardError": "Ortalamanın standart hatası",
+          "cv": "Değişim katsayısı",
+          "geometricMean": "Geometrik ortalama"
+        },
+        "mode": "Mod (tepe değer)",
+        "noMode": "yok (tekrar eden değer yok)",
+        "timesEach": "her biri {n} kez",
+        "copyAll": "Tüm sonuçları kopyala",
+        "quartileNote": "Çeyrekler doğrusal ara değerlemeyle hesaplanır (Excel'in QUARTILE.INC/ÇEYREKLİK.DAHİL işleviyle aynı). Geometrik ortalama için tüm sayılar sıfırdan büyük olmalıdır.",
+        "steps": "Adım adım",
+        "formulaSample": "Varyans = sapma karelerinin toplamı ÷ (n − 1); standart sapma = √varyans.",
+        "formulaPopulation": "Varyans = sapma karelerinin toplamı ÷ n; standart sapma = √varyans.",
+        "columns": {
+          "value": "Değer",
+          "deviation": "Değer − ortalama",
+          "squared": "Karesi",
+          "total": "Toplam ({n} değer)"
+        }
+      }
+    },
+    "probability-combination-calculator": {
+      "name": "Kombinasyon ve permütasyon hesaplama",
+      "short": "Kombinasyon ve permütasyonları tekrarlı veya tekrarsız, kesin olarak sayın.",
+      "metaTitle": "Kombinasyon ve permütasyon hesaplama — C(n,r), P(n,r)",
+      "metaDescription": "Kombinasyon (nCr) ve permütasyonları (nPr) tekrarlı ve tekrarsız olarak n = 1.000'e kadar kesin tam sayılarla ve belirli bir kombinasyonun olasılığıyla hesaplayın. Gizli, tarayıcınızda.",
+      "keywords": [
+        "kombinasyon hesaplama",
+        "permütasyon hesaplama",
+        "ncr hesaplama",
+        "npr hesaplama",
+        "şans oyunu olasılığı"
+      ],
+      "howTo": [
+        "Kaç öğe olduğunu girin (n).",
+        "Kaçının seçildiğini girin (k).",
+        "Dört sayıyı okuyun; uzun sonuçlar onluk üs olarak da gösterilir."
+      ],
+      "faq": [
+        {
+          "q": "Kombinasyon ile permütasyon arasındaki fark ne?",
+          "a": "Permütasyon farklı sıralamaları ayrı sayar (ABC ve CBA iki tanedir); kombinasyon saymaz (bir tanedir)."
+        },
+        {
+          "q": "Sayılar ne kadar büyük olabilir?",
+          "a": "n ve k 1.000'e kadar. Sonuçlar yüzlerce basamaklı olsa bile kesin tam sayıdır."
+        },
+        {
+          "q": "Piyango şansım nedir?",
+          "a": "49'dan 6 sayı için 13.983.816 kombinasyon vardır; tek bir kuponun büyük ikramiye şansı 13.983.816'da 1'dir."
+        },
+        {
+          "q": "Sayılarım bir yere gönderiliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda hesaplanır; sayılar cihazınızdan çıkmaz."
+        }
+      ],
+      "ui": {
+        "fields": {
+          "n": "Seçilecek öğe sayısı (n)",
+          "k": "Seçilen öğe sayısı (k)"
+        },
+        "range": "0 ile {max} arasında tam sayı girin.",
+        "kAboveN": "k, n'den büyük; tekrarsız seçim yoktur.",
+        "results": {
+          "nCr": "Kombinasyon",
+          "nPr": "Permütasyon",
+          "power": "Tekrarlı permütasyon",
+          "multichoose": "Tekrarlı kombinasyon"
+        },
+        "explain": {
+          "nCr": "Sıra önemsiz, tekrar yok (bir piyango çekilişi, bir el kart).",
+          "nPr": "Sıra önemli, tekrar yok (1., 2. ve 3. sıra).",
+          "power": "Sıra önemli, tekrar serbest (bir PIN kodu).",
+          "multichoose": "Sıra önemsiz, tekrar serbest (dondurma topları)."
+        },
+        "digits": "{n} basamak",
+        "odds": "Belirli bir kombinasyonun çıkma olasılığı {n}'de 1."
+      }
     }
   }
 }
