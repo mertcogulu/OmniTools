@@ -4451,6 +4451,235 @@
         "offDays": "Weekend days and holidays",
         "inclusiveNote": "Both the start and the end date are counted when they are working days."
       }
+    },
+    "regex-tester": {
+      "name": "Regex tester",
+      "short": "Test regular expressions with live matches, groups and replace.",
+      "metaTitle": "Regex tester — test JavaScript regular expressions online",
+      "metaDescription": "Test a regular expression against your text with live highlighting, every match and captured group, flags and a replacement preview. Slow patterns are stopped safely. Private, in your browser.",
+      "keywords": [
+        "regex tester",
+        "regular expression tester",
+        "regex online",
+        "test regex javascript",
+        "regex replace"
+      ],
+      "howTo": [
+        "Type the pattern and pick the flags.",
+        "Paste the text to test it on.",
+        "See the matches highlighted, the groups in the table and, optionally, the replacement."
+      ],
+      "faq": [
+        {
+          "q": "Which regex flavour is this?",
+          "a": "JavaScript (ECMAScript), using your browser's own engine. Most syntax matches PCRE, Python and Java, but some features (such as possessive quantifiers) differ."
+        },
+        {
+          "q": "What happens with a pattern that hangs?",
+          "a": "Patterns run in a background thread that is stopped after 2 seconds, so a runaway pattern can't freeze the page."
+        },
+        {
+          "q": "How do I use groups in the replacement?",
+          "a": "Write $1, $2 for numbered groups and $<name> for named ones, exactly as in JavaScript's replace."
+        },
+        {
+          "q": "Is my text uploaded?",
+          "a": "No. Everything runs in your browser, in a background thread on your device; nothing you type or open is sent anywhere."
+        }
+      ],
+      "ui": {
+        "pattern": "Pattern",
+        "flags": "Flags",
+        "flagNames": {
+          "g": "all matches",
+          "i": "ignore case",
+          "m": "multiline ^ $",
+          "s": "dot matches newline",
+          "u": "Unicode",
+          "y": "sticky"
+        },
+        "text": "Test text",
+        "useReplace": "Also test a replacement",
+        "replacement": "Replacement",
+        "replacementHint": "Use $1, $2… for groups, $<name> for named groups, $& for the whole match and $$ for a dollar sign.",
+        "invalid": "Invalid pattern:",
+        "running": "Testing…",
+        "timeout": "Stopped: the pattern took more than 2 seconds. It probably backtracks catastrophically (nested repeats such as (a+)+); try a more specific pattern.",
+        "noMatch": "No match",
+        "matches": {
+          "one": "{count} match",
+          "other": "{count} matches"
+        },
+        "truncated": "(stopped at {n})",
+        "firstOnly": "Without the g flag only the first match is found, as in JavaScript.",
+        "tableCaption": "Matches and captured groups",
+        "position": "Position",
+        "match": "Match",
+        "group": "Group {n}",
+        "empty": "(empty)",
+        "tableLimit": "The table shows the first {n} matches.",
+        "namedGroups": "Named groups: {names}",
+        "replaced": "Result after replacement",
+        "engineNote": "Uses your browser's JavaScript regular-expression engine (ECMAScript), so results match what the same pattern does in JavaScript. Other languages' regex flavours differ in places."
+      }
+    },
+    "text-diff": {
+      "name": "Text diff",
+      "short": "Compare two texts and see what changed, word by word.",
+      "metaTitle": "Text compare — find the difference between two texts",
+      "metaDescription": "Compare two texts line by line with changed words highlighted, inline or side by side, ignoring case or spacing if you like. Download the result as a patch. Private, in your browser.",
+      "keywords": [
+        "text compare",
+        "diff checker",
+        "compare two texts",
+        "find differences",
+        "text difference"
+      ],
+      "howTo": [
+        "Paste or open the original text and the changed one.",
+        "Pick the options: ignore case or spacing.",
+        "Read the highlighted differences, inline or side by side, or download the patch."
+      ],
+      "faq": [
+        {
+          "q": "How are differences found?",
+          "a": "With the Myers algorithm, which finds the smallest set of added and removed lines; changed words inside a line are highlighted too."
+        },
+        {
+          "q": "Can I ignore spaces and capital letters?",
+          "a": "Yes. Spaces at line ends or all spacing can be ignored, and so can letter case."
+        },
+        {
+          "q": "What is the .diff file?",
+          "a": "A standard unified patch, as made by diff -u, that tools such as patch and Git can apply."
+        },
+        {
+          "q": "Is my text uploaded?",
+          "a": "No. Everything runs in your browser, in a background thread on your device; nothing you type or open is sent anywhere."
+        }
+      ],
+      "ui": {
+        "original": "Original",
+        "changed": "Changed",
+        "swap": "Swap",
+        "ignoreCase": "Ignore case",
+        "whitespace": "Spaces",
+        "whitespaceModes": {
+          "exact": "Compare exactly",
+          "trailing": "Ignore at line ends",
+          "all": "Ignore all spacing"
+        },
+        "prompt": "Paste or open two texts to compare them.",
+        "comparing": "Comparing…",
+        "identical": "No differences",
+        "newlineOnly": "The only difference is the newline at the end of the text.",
+        "added": {
+          "one": "{count} line added",
+          "other": "{count} lines added"
+        },
+        "removed": {
+          "one": "{count} line removed",
+          "other": "{count} lines removed"
+        },
+        "view": "View",
+        "views": {
+          "inline": "Inline",
+          "split": "Side by side"
+        },
+        "onlyChanges": "Only changes",
+        "skipped": {
+          "one": "{count} unchanged line",
+          "other": "{count} unchanged lines"
+        },
+        "removedLine": "removed",
+        "addedLine": "added",
+        "tableCaption": "Differences, line by line",
+        "rowLimit": "Showing the first {n} lines; the downloaded patch has every change.",
+        "downloadPatch": "Download patch (.diff)",
+        "copyPatch": "Copy patch",
+        "fileA": "original",
+        "fileB": "changed",
+        "fileName": "text-diff"
+      }
+    },
+    "code-diff": {
+      "name": "Code diff",
+      "short": "Compare two versions of code side by side and get a patch.",
+      "metaTitle": "Code diff — compare code side by side, get a unified patch",
+      "metaDescription": "Compare two versions of source code side by side with line numbers and changed words highlighted, fold unchanged lines, and download a unified .diff patch. Private, in your browser.",
+      "keywords": [
+        "code diff",
+        "compare code",
+        "diff online",
+        "side by side diff",
+        "unified diff patch"
+      ],
+      "howTo": [
+        "Paste or open the old and the new version of the file.",
+        "Choose side by side or inline, and whether to show only the changes.",
+        "Download or copy the unified patch."
+      ],
+      "faq": [
+        {
+          "q": "Does it understand my programming language?",
+          "a": "It compares lines and words, which works for any language and any plain-text format (code, JSON, CSV, config files)."
+        },
+        {
+          "q": "Can I apply the patch?",
+          "a": "Yes. The .diff file is a standard unified diff that patch or git apply can use; the file names in it are generic, so you may need -p0 or to edit them."
+        },
+        {
+          "q": "Can it ignore indentation changes?",
+          "a": "Choose “Ignore all spacing” to treat lines that differ only in spaces and tabs as the same."
+        },
+        {
+          "q": "Is my text uploaded?",
+          "a": "No. Everything runs in your browser, in a background thread on your device; nothing you type or open is sent anywhere."
+        }
+      ],
+      "ui": {
+        "original": "Original",
+        "changed": "Changed",
+        "swap": "Swap",
+        "ignoreCase": "Ignore case",
+        "whitespace": "Spaces",
+        "whitespaceModes": {
+          "exact": "Compare exactly",
+          "trailing": "Ignore at line ends",
+          "all": "Ignore all spacing"
+        },
+        "prompt": "Paste or open two texts to compare them.",
+        "comparing": "Comparing…",
+        "identical": "No differences",
+        "newlineOnly": "The only difference is the newline at the end of the text.",
+        "added": {
+          "one": "{count} line added",
+          "other": "{count} lines added"
+        },
+        "removed": {
+          "one": "{count} line removed",
+          "other": "{count} lines removed"
+        },
+        "view": "View",
+        "views": {
+          "inline": "Inline",
+          "split": "Side by side"
+        },
+        "onlyChanges": "Only changes",
+        "skipped": {
+          "one": "{count} unchanged line",
+          "other": "{count} unchanged lines"
+        },
+        "removedLine": "removed",
+        "addedLine": "added",
+        "tableCaption": "Differences, line by line",
+        "rowLimit": "Showing the first {n} lines; the downloaded patch has every change.",
+        "downloadPatch": "Download patch (.diff)",
+        "copyPatch": "Copy patch",
+        "fileA": "original",
+        "fileB": "changed",
+        "fileName": "code-diff"
+      }
     }
   }
 }

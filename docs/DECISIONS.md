@@ -373,3 +373,20 @@ shift a result by a day; "today" is read from the user's own clock. Years 1 to 9
   (for religious holidays) move every year, so shipping a list would go stale or mislead.
 - A third `values` precision, "calendar", gives date tools their own limits text.
 - Expected values in tests were cross-checked with Python's datetime.
+
+## D-029 — Regex tester and diff tools (2026-12-22)
+**Regex tester** runs patterns with the browser's own JavaScript engine, so results are exactly
+what the pattern does in JavaScript (the page says other flavours differ). Patterns are compiled
+on the page (syntax errors shown at once) and run in a worker; after 2 seconds the worker is
+terminated, so catastrophic backtracking such as `^(a+)+$` cannot freeze the page, and the next
+run starts a fresh worker. Empty matches advance by a whole code point in Unicode mode. At most
+10,000 matches are collected and 500 are listed.
+
+**Text diff and code diff** share one engine and one screen (different defaults). The engine
+is our own implementation of Myers' O(ND) algorithm in linear space (middle-snake divide and
+conquer). Lines that occur on only one side are dropped before the search, as GNU diff does: it
+keeps the result minimal and makes very different inputs cheap. Changed line pairs get a word
+diff. Output includes a unified patch (`diff -u` format, 3 lines of context, "No newline at end
+of file" markers); a line's newline counts as part of it, so a shared last line that ends only
+one side without a newline is written as removed and added. Tests: minimality against
+brute-force LCS on 3,000 random cases, and 400 random patches applied with `patch`.

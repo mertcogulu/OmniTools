@@ -92,6 +92,7 @@ describe("tool registry", () => {
       ["json-formatter", "json-validator", "json-minifier"],
       // Text transforms (TextTransformTool).
       ["uppercase-converter", "lowercase-converter", "title-case-converter", "sentence-case-converter", "remove-duplicate-lines", "sort-lines-alphabetically", "reverse-lines", "shuffle-lines", "remove-empty-lines", "normalize-whitespace", "find-and-replace-text", "remove-html-tags", "strip-accents", "unicode-normalizer", "text-line-numbering", "base64-encoder", "base64-decoder", "url-encoder", "url-decoder", "html-entity-encoder", "html-entity-decoder"],
+      ["text-diff", "code-diff"],
     ];
     for (const slugs of groups)
       for (const l of LOCALES) {

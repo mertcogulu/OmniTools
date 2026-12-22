@@ -32,10 +32,11 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **Percentage, percentage change, GCD, LCM, prime checker, prime factorization** | ✅ released |
 | **Discount, VAT, tip, bill splitter, loan payment, compound interest** | ✅ released |
 | **Age, date difference, add to a date, business days** | ✅ released |
+| **Regex tester, text diff, code diff** | ✅ released |
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **80** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance). Planned (backlog, not available): **420**.
+Released tools: **83** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance). Planned (backlog, not available): **417**.
 
 | Tool | What it does |
 |---|---|
@@ -79,6 +80,8 @@ Released tools: **80** (PDF, PDF conversion, images, archives, text, developer, 
 | Loan payment, compound interest | Annuity payment and month-by-month schedule; growth with monthly deposits; CSV download |
 | Age, date difference, add to a date | Exact years/months/days, totals, next birthday; inclusive option; month-end clamping |
 | Business days | Count or add working days, choice of weekend, your own holiday list |
+| Regex tester | JavaScript engine in a worker stopped after 2 s; matches, groups, replacement |
+| Text diff, code diff | Minimal Myers diff with word highlights, inline or side by side, unified .diff patch |
 | JSON validator, JSON minifier | Same strict parser as the formatter: exact errors, structure summary, size before/after |
 | UUID generator | Version 4 (random) or 7 (time-ordered), up to 10,000 at once, upper case / no hyphens |
 | Unix timestamp converter | Seconds to nanoseconds (auto-detected) ⇄ ISO 8601; any time zone; exact BigInt arithmetic |
@@ -138,6 +141,8 @@ tools/image/                image engine (Canvas in a worker), geometry and shar
 tools/archive/              ZIP reader (own, defensive) and streaming writer (fflate), worker and UI
 tools/text/                 word counter, text transforms (case, lines, whitespace), text-file reader
 tools/dates/                calendar-date maths (UTC day numbers)
+tools/diff/                 Myers diff (linear space), word diff, unified patches, worker
+tools/regex/                regex runner and its time-limited worker
 tools/finance/              money maths and a declarative calculator screen
 tools/math/                 percentages and exact integer maths (BigInt)
 tools/units/                unit tables and converter (exact definitions)
