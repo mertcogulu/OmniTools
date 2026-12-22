@@ -663,3 +663,16 @@ size and SHA-256; groups are sorted by space that could be freed. Nothing is del
 **Sizes** reads names and sizes only (no content), so it is instant; it totals by extension and by
 first-level folder (one level below a single picked folder), lists the 20 largest files and offers
 a CSV of every file, with spreadsheet formula characters quoted.
+
+## D-051 — CSS formatter and minifier (2026-12-23)
+Our own tokenizer keeps strings, comments and unquoted `url()` intact (data URIs contain `;` and
+`//`), and a statement parser builds rules, at-rule blocks, nested rules (native CSS nesting) and
+declarations; a statement is a rule when `{` comes before `;` or `}`. Unclosed comments, strings
+and blocks and stray `}` are reported with a line number instead of producing output. **Format**
+indents by 2, 4 or a tab, puts each declaration on its own line with `prop: value;` (a missing last
+semicolon is added), optionally splits selector lists one per line, normalises spaces after commas
+and in at-rule conditions, keeps comments (attached to the rule that follows) and leaves custom
+property values untouched. **Minify** removes comments (keeping `/*!` licence comments by default),
+whitespace around selector combinators and commas, after `(` and before `)`, and the last semicolon
+in each block; optionally empty rules. It never rewrites values (no colour shortening or rule
+merging), so spaces that matter — `calc(1px + 2px)`, descendant selectors, `0 auto` — stay.

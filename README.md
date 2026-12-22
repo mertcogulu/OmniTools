@@ -53,10 +53,11 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **CSV merge, CSV split, CSV header editor** | ✅ released |
 | **Cron expression builder, Lorem ipsum generator** | ✅ released |
 | **File checksum (SHA-256), Verify file checksum, Find duplicate files, File size analyzer** | ✅ released |
+| **CSS formatter, CSS minifier** | ✅ released |
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **158** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **342**.
+Released tools: **160** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **340**.
 
 | Tool | What it does |
 |---|---|
@@ -108,6 +109,7 @@ Released tools: **158** (PDF, PDF conversion, images, archives, text, developer,
 | CSV merge, split, headers | Stack several CSVs matching columns by name or position (missing columns reported); split by rows, into N files or by column value with ZIP download; rename headers or convert them to snake_case, camelCase and more, with ASCII transliteration |
 | Cron builder, lorem ipsum | Build or paste five-field cron expressions (ranges, steps, names, macros), read every field in words and see the next 10 runs in local time or UTC; placeholder text by paragraphs, sentences or words, optionally as HTML |
 | File checksums, duplicates, sizes | SHA-256 (or SHA-512, SHA-1, MD5) lists for files and folders in sha256sum or BSD format; verify downloads against a hash or a checksum list; find identical files by content; folder size by file type and subfolder with a CSV of every file |
+| CSS formatter, minifier | Indent CSS with nested rules and media queries, one selector per line; minify by removing only whitespace, comments and unneeded semicolons, keeping /*! licences; syntax errors reported by line |
 | Password generator | 4–128 characters, chosen sets (one of each guaranteed), look-alike filter, up to 100 at once, entropy meter |
 | Random number generator | Any safe-integer range, up to 10,000, no repeats, sorted, choice of separator |
 | Random name picker, random team generator | Names by line or comma; fair picks; teams by count or size, balanced |

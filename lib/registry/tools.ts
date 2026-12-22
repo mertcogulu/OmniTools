@@ -2286,4 +2286,32 @@ export const TOOLS: readonly ToolDefinition[] = [
     related: ["find-duplicate-files", "create-zip", "file-sha-256-checksum"],
     tests: ["tests/unit/file-report.test.ts", "tests/e2e/file-reports.spec.ts"],
   },
+  {
+    id: "T238",
+    slug: "css-formatter",
+    category: "developer",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/css-tools.spec.ts
+    icon: "Paintbrush",
+    input: { type: "text", maxChars: 5_000_000 },
+    output: { type: "file", mimeType: "text/css", extension: ".css" },
+    engine: { library: "Tulyra CSS tokenizer", license: "Own code (project license)", worker: false },
+    related: ["css-minifier", "json-formatter", "xml-formatter"],
+    tests: ["tests/unit/css.test.ts", "tests/e2e/css-tools.spec.ts"],
+  },
+  {
+    id: "T242",
+    slug: "css-minifier",
+    category: "developer",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/css-tools.spec.ts
+    icon: "Brackets",
+    input: { type: "text", maxChars: 5_000_000 },
+    output: { type: "file", mimeType: "text/css", extension: ".css" },
+    engine: { library: "Tulyra CSS tokenizer", license: "Own code (project license)", worker: false },
+    related: ["css-formatter", "json-formatter", "xml-formatter"],
+    tests: ["tests/unit/css.test.ts", "tests/e2e/css-tools.spec.ts"],
+  },
 ];
