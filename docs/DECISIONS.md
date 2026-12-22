@@ -612,3 +612,19 @@ elements for arrays, unwraps a single top-level key as the root so conversions r
 renames keys that aren't valid XML names (listing every rename).
 The generic "report" output label now reads "Result shown on the page" instead of "Counts on the
 page", which fits validators and references as well as counters.
+
+## D-048 — CSV merge, split and header editor (2026-12-23)
+**Merge** stacks rows (append), never joins on a key. It matches columns by header name by
+default, ignoring case and surrounding spaces; columns appear in first-seen order, and the tool
+lists which file lacks which column (those cells stay empty). Positional matching and headerless
+input are also supported. Each source's delimiter is detected on its own, and an optional first
+column records the source name. **Split** works every N rows, into N near-equal files, or one file
+per column value (trimmed, in first-appearance order). The header repeats in every part. The
+limit is 1,000 parts; file names are sanitised, and parts download singly or as one ZIP (fflate,
+stored). **Header editor** rewrites only the first row. Manual renames come first, then a style
+(snake, camel, Pascal, kebab, Title, lower, upper or kept), optional ASCII transliteration (the
+slug generator's rules, D-043), and de-duplication / naming of empty headers; it can also add a
+header row to headerless data. All CSV downloads keep the UTF-8 BOM for Excel (D-041).
+Search ties now keep registry order instead of alphabetical order: with "CSV merge" added, the
+query "combine" scored Merge PDF and CSV merge equally and the alphabetical tie-break put the newer,
+narrower tool first.
