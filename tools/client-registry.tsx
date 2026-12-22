@@ -106,6 +106,9 @@ const loaders = {
   "hourly-to-annual-salary-calculator": dynamic(() => import("./finance/tools").then((m) => m.SalaryTool), { ssr: false, loading: () => <ToolLoading /> }),
   "fuel-cost-calculator": dynamic(() => import("./finance/tools").then((m) => m.FuelCostTool), { ssr: false, loading: () => <ToolLoading /> }),
   "download-time-calculator": dynamic(() => import("./finance/tools").then((m) => m.DownloadTimeTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "statistics-calculator": dynamic(() => import("./math/tools").then((m) => m.StatisticsTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "standard-deviation-calculator": dynamic(() => import("./math/tools").then((m) => m.StandardDeviationTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "probability-combination-calculator": dynamic(() => import("./math/tools").then((m) => m.CombinationsTool), { ssr: false, loading: () => <ToolLoading /> }),
   "qr-code-generator": dynamic(() => import("./qr/QrTool").then((m) => m.QrTool), { ssr: false, loading: () => <ToolLoading /> }),
 } as unknown as Record<string, ComponentType<ToolUiProps<InputSpec>>>;
 

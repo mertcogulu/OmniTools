@@ -424,3 +424,15 @@ in closed form (rounded up) or for the deposit. Fuel supports L/100 km, km/L and
 (gallon sizes differ). Download time keeps decimal (GB) and binary (GiB) units apart, converts
 bytes to bits, and applies a user-set overhead (default 10%). The catalog's sales-tax calculator
 is left out: the VAT calculator already adds or removes a percentage tax.
+
+## D-033 — Statistics, standard deviation and combinations (2026-12-22)
+Statistics and standard deviation share one screen and `tools/math/stats.ts`. Accuracy matters
+more than speed here: sums use Neumaier's compensated addition and the variance a two-pass
+method with the correction term, so data with a large common offset (1,000,000,004 …) gives
+exact results where the textbook one-pass formula fails. Quartiles use linear interpolation
+(Excel QUARTILE.INC, R type 7, NumPy default), stated on the page. Lists are split on spaces,
+new lines and semicolons, and on commas only where the decimal separator is a dot. Expected
+values are checked against Python's `statistics` module.
+
+Combinations and permutations are exact BigInt results (n, k ≤ 1,000, up to about 3,000 digits),
+with a powers-of-ten approximation for long numbers and the "1 in N" odds of one combination.

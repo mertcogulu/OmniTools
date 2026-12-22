@@ -5274,6 +5274,226 @@
         },
         "hint": "Real speeds vary with the server, Wi-Fi and other traffic."
       }
+    },
+    "statistics-calculator": {
+      "name": "Statistics calculator",
+      "short": "Mean, median, mode, quartiles and spread of a list of numbers.",
+      "metaTitle": "Statistics calculator — mean, median, mode, quartiles",
+      "metaDescription": "Paste a list of numbers to get the count, sum, mean, median, mode, range, quartiles, IQR, standard deviation, variance and more, computed accurately. Private, in your browser.",
+      "keywords": [
+        "statistics calculator",
+        "mean median mode calculator",
+        "descriptive statistics",
+        "quartile calculator",
+        "average calculator"
+      ],
+      "howTo": [
+        "Paste or type your numbers.",
+        "Read the mean, median and standard deviation at the top.",
+        "Find the other statistics below, and copy them all at once."
+      ],
+      "faq": [
+        {
+          "q": "Which quartile method is used?",
+          "a": "Linear interpolation between ordered values, the same as Excel's QUARTILE.INC and the default in R and NumPy. Other methods can give slightly different quartiles."
+        },
+        {
+          "q": "How accurate are the results?",
+          "a": "Sums use compensated addition and the variance a two-pass method, so even values with a large common offset (like 1,000,000,004) give exact answers."
+        },
+        {
+          "q": "What if no value repeats?",
+          "a": "Then there is no mode; when several values tie for the most repeats, all of them are shown."
+        },
+        {
+          "q": "Are my numbers sent anywhere?",
+          "a": "No. Everything is calculated in your browser; the numbers never leave your device."
+        }
+      ],
+      "ui": {
+        "numbers": "Numbers",
+        "hint": "Separate the numbers with spaces, new lines, commas or semicolons. Don't use thousands separators.",
+        "ignored": "Ignored (not numbers): {items}",
+        "tooMany": "Only the first {n} numbers are used.",
+        "prompt": "Enter some numbers to see the statistics.",
+        "kind": "Your data is",
+        "kinds": {
+          "sample": "A sample (divide by n − 1)",
+          "population": "The whole population (divide by n)"
+        },
+        "stats": {
+          "count": "Count",
+          "sum": "Sum",
+          "mean": "Mean (average)",
+          "median": "Median",
+          "min": "Minimum",
+          "max": "Maximum",
+          "range": "Range",
+          "q1": "First quartile (Q1)",
+          "q3": "Third quartile (Q3)",
+          "iqr": "Interquartile range",
+          "sampleSD": "Sample standard deviation",
+          "populationSD": "Population standard deviation",
+          "sampleVariance": "Sample variance",
+          "populationVariance": "Population variance",
+          "standardError": "Standard error of the mean",
+          "cv": "Coefficient of variation",
+          "geometricMean": "Geometric mean"
+        },
+        "mode": "Mode",
+        "noMode": "none (no value repeats)",
+        "timesEach": "{n}× each",
+        "copyAll": "Copy all results",
+        "quartileNote": "Quartiles use linear interpolation (the same as Excel's QUARTILE.INC). The geometric mean needs all numbers above zero.",
+        "steps": "Step by step",
+        "formulaSample": "Variance = sum of squared deviations ÷ (n − 1); standard deviation = √variance.",
+        "formulaPopulation": "Variance = sum of squared deviations ÷ n; standard deviation = √variance.",
+        "columns": {
+          "value": "Value",
+          "deviation": "Value − mean",
+          "squared": "Squared",
+          "total": "Total ({n} values)"
+        }
+      }
+    },
+    "standard-deviation-calculator": {
+      "name": "Standard deviation calculator",
+      "short": "Sample or population standard deviation and variance, step by step.",
+      "metaTitle": "Standard deviation calculator — sample and population",
+      "metaDescription": "Calculate the sample or population standard deviation and variance of a list of numbers, with the mean, standard error and a step-by-step table. Private, in your browser.",
+      "keywords": [
+        "standard deviation calculator",
+        "variance calculator",
+        "sample standard deviation",
+        "population standard deviation",
+        "std dev"
+      ],
+      "howTo": [
+        "Paste or type your numbers.",
+        "Choose whether they are a sample or the whole population.",
+        "Read the standard deviation, and follow the steps in the table."
+      ],
+      "faq": [
+        {
+          "q": "Sample or population?",
+          "a": "Use sample (n − 1) when your numbers are a selection from a bigger group, which is usual; use population (n) when you have every value of the group."
+        },
+        {
+          "q": "Why n − 1?",
+          "a": "A sample's own mean sits closer to its values than the true mean does, so dividing by n would underestimate the spread. n − 1 (Bessel's correction) fixes that."
+        },
+        {
+          "q": "What is the standard error?",
+          "a": "The standard deviation divided by √n: how much the mean of a sample of this size typically varies."
+        },
+        {
+          "q": "Are my numbers sent anywhere?",
+          "a": "No. Everything is calculated in your browser; the numbers never leave your device."
+        }
+      ],
+      "ui": {
+        "numbers": "Numbers",
+        "hint": "Separate the numbers with spaces, new lines, commas or semicolons. Don't use thousands separators.",
+        "ignored": "Ignored (not numbers): {items}",
+        "tooMany": "Only the first {n} numbers are used.",
+        "prompt": "Enter some numbers to see the statistics.",
+        "kind": "Your data is",
+        "kinds": {
+          "sample": "A sample (divide by n − 1)",
+          "population": "The whole population (divide by n)"
+        },
+        "stats": {
+          "count": "Count",
+          "sum": "Sum",
+          "mean": "Mean (average)",
+          "median": "Median",
+          "min": "Minimum",
+          "max": "Maximum",
+          "range": "Range",
+          "q1": "First quartile (Q1)",
+          "q3": "Third quartile (Q3)",
+          "iqr": "Interquartile range",
+          "sampleSD": "Sample standard deviation",
+          "populationSD": "Population standard deviation",
+          "sampleVariance": "Sample variance",
+          "populationVariance": "Population variance",
+          "standardError": "Standard error of the mean",
+          "cv": "Coefficient of variation",
+          "geometricMean": "Geometric mean"
+        },
+        "mode": "Mode",
+        "noMode": "none (no value repeats)",
+        "timesEach": "{n}× each",
+        "copyAll": "Copy all results",
+        "quartileNote": "Quartiles use linear interpolation (the same as Excel's QUARTILE.INC). The geometric mean needs all numbers above zero.",
+        "steps": "Step by step",
+        "formulaSample": "Variance = sum of squared deviations ÷ (n − 1); standard deviation = √variance.",
+        "formulaPopulation": "Variance = sum of squared deviations ÷ n; standard deviation = √variance.",
+        "columns": {
+          "value": "Value",
+          "deviation": "Value − mean",
+          "squared": "Squared",
+          "total": "Total ({n} values)"
+        }
+      }
+    },
+    "probability-combination-calculator": {
+      "name": "Combinations and permutations calculator",
+      "short": "Count combinations and permutations exactly, with or without repetition.",
+      "metaTitle": "Combinations and permutations calculator — nCr, nPr",
+      "metaDescription": "Count combinations (nCr) and permutations (nPr), with and without repetition, as exact whole numbers up to n = 1,000, with the odds of one particular combination. Private, in your browser.",
+      "keywords": [
+        "combination calculator",
+        "permutation calculator",
+        "ncr calculator",
+        "npr calculator",
+        "lottery odds"
+      ],
+      "howTo": [
+        "Enter how many items there are (n).",
+        "Enter how many are chosen (k).",
+        "Read the four counts; long results also show their size in powers of ten."
+      ],
+      "faq": [
+        {
+          "q": "What is the difference between combinations and permutations?",
+          "a": "Permutations count different orders separately (ABC and CBA are two); combinations don't (they are one)."
+        },
+        {
+          "q": "How big can the numbers be?",
+          "a": "n and k up to 1,000. Results are exact whole numbers, even with hundreds of digits."
+        },
+        {
+          "q": "What are my lottery odds?",
+          "a": "For 6 numbers from 49, there are 13,983,816 combinations, so one ticket has a 1 in 13,983,816 chance of the jackpot."
+        },
+        {
+          "q": "Are my numbers sent anywhere?",
+          "a": "No. Everything is calculated in your browser; the numbers never leave your device."
+        }
+      ],
+      "ui": {
+        "fields": {
+          "n": "Items to choose from (n)",
+          "k": "Items chosen (k)"
+        },
+        "range": "Enter whole numbers from 0 to {max}.",
+        "kAboveN": "k is larger than n, so there are no selections without repetition.",
+        "results": {
+          "nCr": "Combinations",
+          "nPr": "Permutations",
+          "power": "Permutations with repetition",
+          "multichoose": "Combinations with repetition"
+        },
+        "explain": {
+          "nCr": "Order doesn't matter, no repeats (a lottery draw, a hand of cards).",
+          "nPr": "Order matters, no repeats (1st, 2nd and 3rd place).",
+          "power": "Order matters, repeats allowed (a PIN code).",
+          "multichoose": "Order doesn't matter, repeats allowed (scoops of ice cream)."
+        },
+        "digits": "{n} digits",
+        "odds": "The chance of one particular combination is 1 in {n}."
+      }
     }
   }
 }
