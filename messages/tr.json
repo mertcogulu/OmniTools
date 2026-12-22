@@ -425,6 +425,21 @@
       "comparePlaceholder": "Size verilen özeti yapıştırın",
       "match": "Eşleşiyor: özetler aynı.",
       "noMatch": "Eşleşmiyor: özetler farklı."
+    },
+    "randomTool": {
+      "copy": "Kopyala",
+      "copied": "Kopyalandı",
+      "cryptoNote": "Tarayıcınızın kriptografik rastgele sayı üreteciyle (crypto.getRandomValues) cihazınızda üretilir. Hiçbir şey gönderilmez veya kaydedilmez.",
+      "namesLabel": "İsimler",
+      "namesPlaceholder": "Her satıra bir isim (veya tek satırda virgülle ayırarak)",
+      "namesCount": "Listedeki isim: {count}",
+      "splitBy": "Bölme şekli",
+      "byTeams": "Takım sayısı",
+      "bySize": "Takım başına kişi",
+      "pickCount": "Kaç kişi seçilsin",
+      "teamCount": "Takım",
+      "teamSize": "Takım başına kişi",
+      "team": "Takım {n}"
     }
   },
   "home": {
@@ -2800,6 +2815,207 @@
       ],
       "ui": {
         "note": "MD5 güvenlik açısından kırılmıştır. Yalnızca mevcut bir MD5 sağlama toplamıyla karşılaştırmak için kullanın; diğer her şey için SHA-256 kullanın."
+      }
+    },
+    "password-generator": {
+      "name": "Şifre oluşturucu",
+      "short": "Cihazınızda güçlü rastgele şifreler oluşturun.",
+      "metaTitle": "Şifre oluşturucu — güçlü rastgele şifreler, ücretsiz ve gizli",
+      "metaDescription": "Harf, rakam ve sembollerle güçlü rastgele şifreler (4–128 karakter) oluşturun; tek seferde 100'e kadar, entropi göstergesiyle. Web Crypto ile cihazınızda üretilir; asla gönderilmez veya saklanmaz.",
+      "keywords": [
+        "şifre oluşturucu",
+        "rastgele şifre",
+        "güçlü şifre oluşturma",
+        "parola oluşturucu",
+        "güvenli şifre"
+      ],
+      "howTo": [
+        "Uzunluğu ve hangi karakterlerin kullanılacağını seçin.",
+        "Şifreyi kopyalayın veya kaç tane gerektiğini belirleyin.",
+        "Yeni bir set için istediğiniz zaman Oluştur'a tıklayın."
+      ],
+      "faq": [
+        {
+          "q": "Bu şifreler ne kadar rastgele?",
+          "a": "Tarayıcının kriptografik üreteci crypto.getRandomValues'tan gelirler ve karakterler arasında yanlılık yoktur. Math.random hiç kullanılmaz."
+        },
+        {
+          "q": "Bir şifre ne kadar uzun olmalı?",
+          "a": "Önemli hesaplar için en az 16 karakter. Uzunluk, sembollerden daha fazla güç katar; gösterge entropiyi bit olarak gösterir."
+        },
+        {
+          "q": "Bir site bazı sembolleri kabul etmiyor. Ne yapmalıyım?",
+          "a": "Sembolleri kapatın ve onun yerine birkaç karakter uzunluk ekleyin: 20 harf ve rakam, sembollü 12 karakterden daha güçlüdür."
+        },
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda üretilir ve sayfayı kapattığınızda kaybolur."
+        }
+      ],
+      "ui": {
+        "length": "Uzunluk",
+        "include": "Kullanılacak karakterler",
+        "sets": {
+          "lower": "Küçük harf (a–z)",
+          "upper": "Büyük harf (A–Z)",
+          "digits": "Rakam (0–9)",
+          "symbols": "Sembol (!#$%…)"
+        },
+        "excludeAmbiguous": "Birbirine benzeyen karakterleri kullanma (I l 1 O 0 o |)",
+        "count": "Kaç tane",
+        "action": "Oluştur",
+        "noSets": "En az bir karakter türü seçin.",
+        "strength": {
+          "weak": "Zayıf",
+          "fair": "Orta",
+          "strong": "Güçlü",
+          "veryStrong": "Çok güçlü"
+        },
+        "entropy": "{bits} bit entropi",
+        "entropyNote": "Entropi, bir şifrenin tüm olasılıklar denenerek tahmin edilmesinin ne kadar zor olduğunu ölçer; 80 bit ve üzeri çok güçlüdür.",
+        "outputOne": "Şifreniz",
+        "outputMany": "Şifreleriniz",
+        "fileName": "sifreler"
+      }
+    },
+    "random-number-generator": {
+      "name": "Rastgele sayı üretici",
+      "short": "Herhangi bir aralıkta rastgele tam sayılar çekin.",
+      "metaTitle": "Rastgele sayı üretici — adil rastgele sayılar, ücretsiz ve gizli",
+      "metaDescription": "Herhangi bir aralıkta rastgele tam sayılar çekin; tek bir tane veya tek seferde 10.000'e kadar, isterseniz tekrarsız ve sıralı. Adil ve öngörülemez; Web Crypto ile cihazınızda üretilir.",
+      "keywords": [
+        "rastgele sayı üretici",
+        "rastgele sayı",
+        "sayı seçici",
+        "random sayı",
+        "kura çekme sayı"
+      ],
+      "howTo": [
+        "En küçük ve en büyük sayıyı girin.",
+        "Kaç tane istediğinizi ve tekrara izin verilip verilmeyeceğini seçin.",
+        "Yeni bir çekiliş için Oluştur'a tıklayın."
+      ],
+      "faq": [
+        {
+          "q": "Gerçekten rastgele mi?",
+          "a": "Tarayıcının kriptografik üretecini reddetme örneklemesiyle kullanır; aralıktaki her sayının olasılığı eşittir ve bir sonraki çekiliş tahmin edilemez."
+        },
+        {
+          "q": "Piyango numarası çekebilir miyim?",
+          "a": "Evet: aralığı, adedi ve Tekrarsız seçeneğini ayarlayın, sıralamayı açın. Araç hiçbir piyangonun kurallarını veya sonuçlarını bilmez."
+        },
+        {
+          "q": "Uç değerler dahil mi?",
+          "a": "Evet. 1'den 6'ya, 1 ve 6 dahil aradaki her sayıyı verebilir."
+        },
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda üretilir ve sayfayı kapattığınızda kaybolur."
+        }
+      ],
+      "ui": {
+        "min": "En küçük",
+        "max": "En büyük",
+        "count": "Kaç tane",
+        "unique": "Tekrarsız",
+        "sort": "Küçükten büyüğe sırala",
+        "separator": "Ayırıcı",
+        "separators": {
+          "newline": "Yeni satır",
+          "comma": "Virgül",
+          "space": "Boşluk"
+        },
+        "action": "Oluştur",
+        "errors": {
+          "bad_number": "En küçük ve en büyük için tam sayı girin.",
+          "bad_range": "En küçük, en büyükten büyük olamaz.",
+          "range_too_large": "Aralık çok büyük; yaklaşık 9 katrilyon sayının içinde tutun.",
+          "too_many_unique": "Bu aralıkta tekrarsız bu kadar sayı için yeterince farklı sayı yok."
+        },
+        "outputLabel": "Sayılar",
+        "fileName": "rastgele-sayilar"
+      }
+    },
+    "random-name-picker": {
+      "name": "Rastgele isim seçici",
+      "short": "Bir listeden adil şekilde bir veya daha fazla isim seçin.",
+      "metaTitle": "Rastgele isim seçici — listeden kazanan seçin, ücretsiz ve gizli",
+      "metaDescription": "Bir isim listesi yapıştırın ve rastgele bir veya daha fazla isim seçin: çekilişler, kuralar, sıralar veya sınıf soruları için. Adil, öngörülemez; liste cihazınızdan çıkmaz.",
+      "keywords": [
+        "rastgele isim seçici",
+        "isim çekme",
+        "çekiliş yapma",
+        "kura çekme",
+        "kazanan seçici"
+      ],
+      "howTo": [
+        "İsimleri her satıra bir tane olacak şekilde yapıştırın veya yazın.",
+        "Kaç isim seçileceğini belirleyin.",
+        "Seç'e tıklayın; yeni bir çekiliş için tekrar tıklayın."
+      ],
+      "faq": [
+        {
+          "q": "Çekiliş adil mi?",
+          "a": "Evet. Her kaydın şansı eşittir; liste tarayıcının kriptografik üreteciyle karıştırılır."
+        },
+        {
+          "q": "Bir isim iki kez geçerse ne olur?",
+          "a": "Her satır ayrı bir kayıttır; iki kez yazılan bir ismin şansı iki katıdır. İstemiyorsanız önce tekrarları kaldırın."
+        },
+        {
+          "q": "Birden fazla kazanan seçebilir miyim?",
+          "a": "Evet, adedi ayarlayın. Bir çekilişte aynı kayıt asla iki kez seçilmez."
+        },
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda üretilir ve sayfayı kapattığınızda kaybolur."
+        }
+      ],
+      "ui": {
+        "action": "Seç",
+        "outputLabel": "Seçilenler",
+        "fileName": "secilen-isimler"
+      }
+    },
+    "random-team-generator": {
+      "name": "Rastgele takım oluşturucu",
+      "short": "Bir isim listesini adil rastgele takımlara bölün.",
+      "metaTitle": "Rastgele takım oluşturucu — isimleri takımlara bölün, ücretsiz ve gizli",
+      "metaDescription": "Bir isim listesi yapıştırın ve takım sayısına veya takım başına kişi sayısına göre rastgele takımlara bölün. Boyutlar dengelidir; liste cihazınızdan çıkmaz.",
+      "keywords": [
+        "rastgele takım oluşturucu",
+        "takım seçici",
+        "gruplara ayırma",
+        "rastgele grup",
+        "grup oluşturucu"
+      ],
+      "howTo": [
+        "İsimleri her satıra bir tane olacak şekilde yapıştırın veya yazın.",
+        "Takım sayısını veya takım başına kişi sayısını seçin.",
+        "Takımları oluştur'a tıklayın; yeniden karıştırmak için tekrar tıklayın."
+      ],
+      "faq": [
+        {
+          "q": "Takımlar dengeli mi?",
+          "a": "Evet. Takım boyutları en fazla bir kişi farklıdır ve fazladan kişinin hangi takıma gideceği de rastgeledir."
+        },
+        {
+          "q": "Takım sayısı ile takım başına kişi arasındaki fark ne?",
+          "a": "Takım sayısı tam o kadar takım oluşturur; takım başına kişi ise hiçbiri o sayıdan büyük olmayacak kadar takım oluşturur."
+        },
+        {
+          "q": "Takımları kaydedebilir miyim?",
+          "a": "Kopyalayın veya metin dosyası olarak indirin. Hiçbir sunucuda bir şey saklanmaz."
+        },
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda üretilir ve sayfayı kapattığınızda kaybolur."
+        }
+      ],
+      "ui": {
+        "action": "Takımları oluştur",
+        "outputLabel": "Metin olarak takımlar",
+        "fileName": "takimlar"
       }
     }
   }

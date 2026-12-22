@@ -78,6 +78,8 @@ describe("tool registry", () => {
       ["jpg-to-pdf", "png-to-pdf"],
       // Image tools (ImageTool).
       ["jpg-to-png", "png-to-jpg", "resize-image", "crop-image", "compress-jpg"],
+      // Name list tools (NameListTool).
+      ["random-name-picker", "random-team-generator"],
       // Hash tools (HashTool).
       ["sha-256-text-hash", "sha-512-text-hash", "sha-1-legacy-checksum", "md5-legacy-checksum"],
       // JSON tools (JsonFormatterTool modes).

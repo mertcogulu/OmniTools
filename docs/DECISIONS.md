@@ -298,3 +298,19 @@ expected hash as hex (any case, spaces, a `sha256:` prefix) or Base64.
   changing the file or source cancels the work by terminating the worker.
 - The MD5 and SHA-1 pages carry a prominent warning that they are broken for security and should
   only be used to compare with existing checksums.
+
+## D-024 — Random generators use only crypto.getRandomValues (2026-12-22)
+Password generator, random number generator, random name picker and random team generator share
+`tools/random/random.ts`. Every draw comes from `crypto.getRandomValues` with rejection sampling
+(`randomBelow`, up to 2^53), never `Math.random`, so results are uniform and unpredictable; a
+chi-square unit test guards against bias.
+
+- Passwords include at least one character from every chosen set (then a shuffle), with an
+  optional look-alike filter (`I l 1 O 0 o |`). The entropy shown is length × log2(pool), a slight
+  upper bound because of the guarantee; strength labels at 40/60/80 bits.
+- Unique numbers use a partial Fisher–Yates when the draw covers over half the range, otherwise a
+  set; ranges are limited to safe integers.
+- Names are one per line, or comma-separated when the list is a single line. Duplicated lines
+  are separate entries. Teams differ in size by at most one, and which teams get the extra members
+  is random.
+- Passphrases (T346) are left for later: they need a word list whose licence must be reviewed.

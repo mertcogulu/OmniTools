@@ -425,6 +425,21 @@
       "comparePlaceholder": "Paste the hash you were given",
       "match": "Match: the hashes are identical.",
       "noMatch": "No match: the hashes differ."
+    },
+    "randomTool": {
+      "copy": "Copy",
+      "copied": "Copied",
+      "cryptoNote": "Made with your browser's cryptographic random generator (crypto.getRandomValues), on your device. Nothing is sent or saved.",
+      "namesLabel": "Names",
+      "namesPlaceholder": "One name per line (or separated by commas on one line)",
+      "namesCount": "Names in the list: {count}",
+      "splitBy": "Split by",
+      "byTeams": "Number of teams",
+      "bySize": "People per team",
+      "pickCount": "How many to pick",
+      "teamCount": "Teams",
+      "teamSize": "People per team",
+      "team": "Team {n}"
     }
   },
   "home": {
@@ -2800,6 +2815,207 @@
       ],
       "ui": {
         "note": "MD5 is broken for security. Use it only to compare with an existing MD5 checksum; for anything else, use SHA-256."
+      }
+    },
+    "password-generator": {
+      "name": "Password generator",
+      "short": "Create strong random passwords on your device.",
+      "metaTitle": "Password generator — strong random passwords, free and private",
+      "metaDescription": "Generate strong random passwords (4–128 characters) with letters, digits and symbols, up to 100 at once, with an entropy meter. Made on your device with Web Crypto; never sent or stored.",
+      "keywords": [
+        "password generator",
+        "random password",
+        "strong password generator",
+        "secure password",
+        "generate password"
+      ],
+      "howTo": [
+        "Choose the length and which characters to include.",
+        "Copy the password, or set how many you need.",
+        "Click Generate for a new set at any time."
+      ],
+      "faq": [
+        {
+          "q": "How random are these passwords?",
+          "a": "They come from crypto.getRandomValues, the browser's cryptographic generator, with no bias between characters. Math.random is never used."
+        },
+        {
+          "q": "How long should a password be?",
+          "a": "At least 16 characters for accounts that matter. Length adds more strength than symbols; the meter shows the entropy in bits."
+        },
+        {
+          "q": "A site rejects some symbols. What now?",
+          "a": "Turn symbols off and add a few characters of length instead: 20 letters and digits are stronger than 12 characters with symbols."
+        },
+        {
+          "q": "Is anything sent or saved?",
+          "a": "No. Everything is generated in your browser and disappears when you close the page."
+        }
+      ],
+      "ui": {
+        "length": "Length",
+        "include": "Include",
+        "sets": {
+          "lower": "Lower case (a–z)",
+          "upper": "Upper case (A–Z)",
+          "digits": "Digits (0–9)",
+          "symbols": "Symbols (!#$%…)"
+        },
+        "excludeAmbiguous": "Avoid look-alike characters (I l 1 O 0 o |)",
+        "count": "How many",
+        "action": "Generate",
+        "noSets": "Choose at least one kind of character.",
+        "strength": {
+          "weak": "Weak",
+          "fair": "Fair",
+          "strong": "Strong",
+          "veryStrong": "Very strong"
+        },
+        "entropy": "{bits} bits of entropy",
+        "entropyNote": "Entropy measures how hard a password is to guess by trying every possibility; 80 bits or more is very strong.",
+        "outputOne": "Your password",
+        "outputMany": "Your passwords",
+        "fileName": "passwords"
+      }
+    },
+    "random-number-generator": {
+      "name": "Random number generator",
+      "short": "Draw random whole numbers in any range.",
+      "metaTitle": "Random number generator — fair random numbers, free and private",
+      "metaDescription": "Draw random integers in any range, one or up to 10,000 at once, with no repeats and sorting if you like. Fair and unpredictable, made on your device with Web Crypto.",
+      "keywords": [
+        "random number generator",
+        "random number",
+        "number picker",
+        "rng online",
+        "pick a random number"
+      ],
+      "howTo": [
+        "Enter the lowest and highest number.",
+        "Choose how many, and whether repeats are allowed.",
+        "Click Generate for a new draw."
+      ],
+      "faq": [
+        {
+          "q": "Is it truly random?",
+          "a": "It uses the browser's cryptographic generator with rejection sampling, so every number in the range is equally likely and the next draw can't be predicted."
+        },
+        {
+          "q": "Can I draw lottery numbers?",
+          "a": "Yes: set the range, the count and No repeats, and turn on sorting. The tool doesn't know any lottery's rules or results."
+        },
+        {
+          "q": "Are both ends included?",
+          "a": "Yes. From 1 to 6 can give 1, 6 and everything in between."
+        },
+        {
+          "q": "Is anything sent or saved?",
+          "a": "No. Everything is generated in your browser and disappears when you close the page."
+        }
+      ],
+      "ui": {
+        "min": "From",
+        "max": "To",
+        "count": "How many",
+        "unique": "No repeats",
+        "sort": "Sort ascending",
+        "separator": "Separate with",
+        "separators": {
+          "newline": "New lines",
+          "comma": "Commas",
+          "space": "Spaces"
+        },
+        "action": "Generate",
+        "errors": {
+          "bad_number": "Enter whole numbers for From and To.",
+          "bad_range": "From must not be larger than To.",
+          "range_too_large": "The range is too large; keep it within about 9 quadrillion numbers.",
+          "too_many_unique": "There aren't enough different numbers in this range for that many without repeats."
+        },
+        "outputLabel": "Numbers",
+        "fileName": "random-numbers"
+      }
+    },
+    "random-name-picker": {
+      "name": "Random name picker",
+      "short": "Pick one or more names from a list, fairly.",
+      "metaTitle": "Random name picker — pick a winner from a list, free and private",
+      "metaDescription": "Paste a list of names and pick one or more at random: giveaways, raffles, turns or classroom questions. Fair, unpredictable, and the list never leaves your device.",
+      "keywords": [
+        "random name picker",
+        "pick a name",
+        "random winner picker",
+        "name draw",
+        "raffle picker"
+      ],
+      "howTo": [
+        "Paste or type names, one per line.",
+        "Choose how many to pick.",
+        "Click Pick; click again for a new draw."
+      ],
+      "faq": [
+        {
+          "q": "Is the draw fair?",
+          "a": "Yes. Every entry has the same chance; the list is shuffled with the browser's cryptographic generator."
+        },
+        {
+          "q": "What if a name appears twice?",
+          "a": "Each line is a separate entry, so a name listed twice has twice the chance. Remove duplicates first if that isn't what you want."
+        },
+        {
+          "q": "Can I pick several winners?",
+          "a": "Yes: set how many. The same entry is never picked twice in one draw."
+        },
+        {
+          "q": "Is anything sent or saved?",
+          "a": "No. Everything is generated in your browser and disappears when you close the page."
+        }
+      ],
+      "ui": {
+        "action": "Pick",
+        "outputLabel": "Picked",
+        "fileName": "picked-names"
+      }
+    },
+    "random-team-generator": {
+      "name": "Random team generator",
+      "short": "Split a list of names into fair random teams.",
+      "metaTitle": "Random team generator — split names into teams, free and private",
+      "metaDescription": "Paste a list of names and split them into random teams by number of teams or people per team. Sizes are balanced; the list never leaves your device.",
+      "keywords": [
+        "random team generator",
+        "team picker",
+        "split into groups",
+        "random groups",
+        "group generator"
+      ],
+      "howTo": [
+        "Paste or type names, one per line.",
+        "Choose the number of teams or people per team.",
+        "Click Make teams; click again to reshuffle."
+      ],
+      "faq": [
+        {
+          "q": "Are the teams balanced?",
+          "a": "Yes. Team sizes differ by at most one person, and which teams get the extra people is random too."
+        },
+        {
+          "q": "Teams or people per team: what's the difference?",
+          "a": "Number of teams makes exactly that many teams; people per team makes as many teams as needed so none is larger than that."
+        },
+        {
+          "q": "Can I save the teams?",
+          "a": "Copy them or download them as a text file. Nothing is stored on any server."
+        },
+        {
+          "q": "Is anything sent or saved?",
+          "a": "No. Everything is generated in your browser and disappears when you close the page."
+        }
+      ],
+      "ui": {
+        "action": "Make teams",
+        "outputLabel": "Teams as text",
+        "fileName": "teams"
       }
     }
   }
