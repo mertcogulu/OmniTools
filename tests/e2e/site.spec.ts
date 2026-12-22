@@ -163,7 +163,8 @@ test.describe("site", () => {
 
   test("no serious accessibility violations in the time tools", async ({ page }) => {
     for (const [path, id] of [
-      ["/en/tools/time-zone-converter/", "tz-row-UTC"],
+      // The results list depends on the machine's zone; the add-zone field is always there.
+      ["/en/tools/time-zone-converter/", "tz-add"],
       ["/tr/tools/countdown-timer/", "cd-display"],
       ["/ru/tools/stopwatch/", "sw-display"],
     ]) {

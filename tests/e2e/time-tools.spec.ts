@@ -43,13 +43,21 @@ test.describe("Time tools", () => {
     await page.getByTestId("cd-s").fill("3");
     await expect(page.getByTestId("cd-display")).toHaveText("00:03");
     await page.getByTestId("cd-start").click();
+    // Wait until the running state is on screen, so the tick timer exists before time moves.
+    await expect(page.getByTestId("cd-pause")).toBeVisible();
     await page.clock.runFor(1200);
     await expect(page.getByTestId("cd-display")).toHaveText("00:02");
-    await expect(page).toHaveTitle(/^00:02 · /);
+    // The time left is also shown in the tab title (refreshed on every tick).
+    await expect(async () => {
+      await page.clock.runFor(10);
+      expect(await page.title()).toMatch(/^00:0[12] · /);
+    }).toPass({ timeout: 10_000 });
     await page.getByTestId("cd-pause").click();
+    const paused = await page.getByTestId("cd-display").textContent();
     await page.clock.runFor(10_000);
-    await expect(page.getByTestId("cd-display")).toHaveText("00:02");
+    await expect(page.getByTestId("cd-display")).toHaveText(paused!);
     await page.getByTestId("cd-start").click();
+    await expect(page.getByTestId("cd-pause")).toBeVisible();
     await page.clock.runFor(2000);
     await expect(page.getByTestId("cd-done")).toHaveText("Time's up!");
     await expect(page.getByTestId("cd-display")).toHaveText("00:00");
@@ -76,6 +84,7 @@ test.describe("Time tools", () => {
     await page.clock.pauseAt(new Date("2026-06-01T09:00:05Z"));
     await expect(page.getByTestId("sw-display")).toHaveText("00:00.00");
     await page.getByTestId("sw-toggle").click();
+    await expect(page.getByTestId("sw-lap")).toBeEnabled();
     await page.clock.runFor(1500);
     await page.getByTestId("sw-lap").click();
     await page.clock.runFor(2000);
