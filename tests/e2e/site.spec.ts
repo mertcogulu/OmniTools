@@ -37,10 +37,13 @@ test.describe("site", () => {
 
   test("search finds tools across languages and navigates", async ({ page, isMobile }) => {
     await page.goto("/en/");
-    if (isMobile) await page.getByRole("button", { name: "Search tools" }).click();
-    else await page.keyboard.press("/");
     const box = page.getByRole("dialog").getByRole("combobox");
-    await expect(box).toBeFocused();
+    // The shortcut works once the page is interactive; on slow machines keep trying until then.
+    await expect(async () => {
+      if (isMobile) await page.getByRole("button", { name: "Search tools" }).click();
+      else await page.keyboard.press("/");
+      await expect(box).toBeFocused({ timeout: 1000 });
+    }).toPass({ timeout: 15000 });
     await box.fill("birleştir");
     await expect(page.getByRole("option", { name: /Merge PDF/ })).toBeVisible();
     await box.press("Enter");
