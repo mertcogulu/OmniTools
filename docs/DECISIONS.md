@@ -359,3 +359,17 @@ Discount, VAT, tip, bill splitter, loan payment and compound interest are descri
   in Turkish, "1,180" is 1180 in English); otherwise it is the decimal mark. Applies to the unit
   converters and percentage tools too.
 - The dark-theme e2e test now retries the click until hydration, like the search shortcut test.
+
+## D-028 — Date calculators on plain calendar days (2026-12-22)
+Age, date difference, add to a date and business days use `tools/dates/dates.ts`, which treats
+dates as whole days counted from 1970-01-01 in UTC. No time zone or daylight-saving change can
+shift a result by a day; "today" is read from the user's own clock. Years 1 to 9999, Gregorian.
+
+- Years/months/days are counted the way people count ages: whole months while they fit, then
+  days. Adding months clamps to the month's end (31 January + 1 month = 28/29 February), and the
+  UI says so; a 29 February birthday is reached on 28 February in common years.
+- Business days: three weekend patterns (Saturday–Sunday, Friday–Saturday, Sunday) and a holiday
+  list the user types. No public holidays are built in: they differ by country and year and
+  (for religious holidays) move every year, so shipping a list would go stale or mislead.
+- A third `values` precision, "calendar", gives date tools their own limits text.
+- Expected values in tests were cross-checked with Python's datetime.

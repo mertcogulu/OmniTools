@@ -16,7 +16,7 @@ test.describe("site", () => {
 
   test("home shows real counts and only released tools", async ({ page }) => {
     await page.goto("/en/");
-    await expect(page.getByText("76 tools ready to use · 424 more on the roadmap")).toBeVisible();
+    await expect(page.getByText("80 tools ready to use · 420 more on the roadmap")).toBeVisible();
     await expect(page.getByRole("link", { name: /Merge PDF/ }).first()).toBeVisible();
     // Planned tools are never links.
     await expect(page.locator('a[href*="/tools/crop-pdf-pages"]')).toHaveCount(0);
@@ -153,6 +153,17 @@ test.describe("site", () => {
     await page.goto("/en/tools/unix-timestamp-converter/");
     await page.getByTestId("time-input").fill("1700000000");
     await expect(page.getByTestId("time-iso")).toBeVisible();
+    await expectNoSeriousA11yViolations(page);
+  });
+
+  test("no serious accessibility violations in the date calculators", async ({ page }) => {
+    await page.goto("/en/tools/age-calculator/");
+    await page.getByTestId("date-a").fill("1990-06-15");
+    await expect(page.getByTestId("date-main")).toBeVisible();
+    await expectNoSeriousA11yViolations(page);
+    await page.goto("/tr/tools/business-days-calculator/");
+    await page.getByTestId("date-holidays").fill("bad");
+    await expect(page.getByTestId("date-main")).toBeVisible();
     await expectNoSeriousA11yViolations(page);
   });
 

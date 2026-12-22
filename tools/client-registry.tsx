@@ -88,6 +88,10 @@ const loaders = {
   "bill-splitter": dynamic(() => import("./finance/tools").then((m) => m.BillSplitterTool), { ssr: false, loading: () => <ToolLoading /> }),
   "loan-payment-calculator": dynamic(() => import("./finance/tools").then((m) => m.LoanTool), { ssr: false, loading: () => <ToolLoading /> }),
   "compound-interest-calculator": dynamic(() => import("./finance/tools").then((m) => m.CompoundInterestTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "age-calculator": dynamic(() => import("./dates/DateTools").then((m) => m.AgeTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "date-difference-calculator": dynamic(() => import("./dates/DateTools").then((m) => m.DateDifferenceTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "add-days-to-date": dynamic(() => import("./dates/DateTools").then((m) => m.AddToDateTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "business-days-calculator": dynamic(() => import("./dates/DateTools").then((m) => m.BusinessDaysTool), { ssr: false, loading: () => <ToolLoading /> }),
   "qr-code-generator": dynamic(() => import("./qr/QrTool").then((m) => m.QrTool), { ssr: false, loading: () => <ToolLoading /> }),
 } as unknown as Record<string, ComponentType<ToolUiProps<InputSpec>>>;
 

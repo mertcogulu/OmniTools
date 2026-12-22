@@ -31,10 +31,11 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **Unit converters: length, area, volume, mass, temperature, speed, pressure, energy, power, angle, data size** | ✅ released |
 | **Percentage, percentage change, GCD, LCM, prime checker, prime factorization** | ✅ released |
 | **Discount, VAT, tip, bill splitter, loan payment, compound interest** | ✅ released |
+| **Age, date difference, add to a date, business days** | ✅ released |
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **76** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance). Planned (backlog, not available): **424**.
+Released tools: **80** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance). Planned (backlog, not available): **420**.
 
 | Tool | What it does |
 |---|---|
@@ -76,6 +77,8 @@ Released tools: **76** (PDF, PDF conversion, images, archives, text, developer, 
 | Prime checker, prime factorization | Exact below 10^24 (deterministic Miller–Rabin, Pollard–Brent), divisors, nearest primes |
 | Discount, VAT, tip, bill splitter | Any currency, no tax rates assumed; stacked discounts; VAT add/remove; shares exact to the cent |
 | Loan payment, compound interest | Annuity payment and month-by-month schedule; growth with monthly deposits; CSV download |
+| Age, date difference, add to a date | Exact years/months/days, totals, next birthday; inclusive option; month-end clamping |
+| Business days | Count or add working days, choice of weekend, your own holiday list |
 | JSON validator, JSON minifier | Same strict parser as the formatter: exact errors, structure summary, size before/after |
 | UUID generator | Version 4 (random) or 7 (time-ordered), up to 10,000 at once, upper case / no hyphens |
 | Unix timestamp converter | Seconds to nanoseconds (auto-detected) ⇄ ISO 8601; any time zone; exact BigInt arithmetic |
@@ -134,6 +137,7 @@ tools/pdf/convert/          render sizing and text assembly for the PDF conversi
 tools/image/                image engine (Canvas in a worker), geometry and shared UI for the image tools
 tools/archive/              ZIP reader (own, defensive) and streaming writer (fflate), worker and UI
 tools/text/                 word counter, text transforms (case, lines, whitespace), text-file reader
+tools/dates/                calendar-date maths (UTC day numbers)
 tools/finance/              money maths and a declarative calculator screen
 tools/math/                 percentages and exact integer maths (BigInt)
 tools/units/                unit tables and converter (exact definitions)
