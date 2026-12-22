@@ -643,3 +643,23 @@ skips are left out and a repeated hour runs once. The run list refreshes every 3
 **Lorem ipsum** uses the classic word list from Cicero's De finibus (public domain), with an
 optional standard opening sentence, random 6–14-word sentences and 3–7-sentence paragraphs from
 `crypto.getRandomValues`. One limit for all units, 1,000, matches the registry's `maxCount`.
+
+## D-050 — File checksums, verification, duplicates and sizes (2026-12-23)
+Four Archive & Files tools take any files or whole folders (paths kept) and are offered for every
+file dropped on the home page. **Hashing** reuses the hash worker, one file at a time with byte
+progress and cancel. Web Crypto only hashes a whole buffer, so SHA-256 now streams files over
+64 MB through our own incremental SHA-256 (FIPS 180-4, checked against Node and Web Crypto in unit
+tests), like MD5 already did; SHA-256 and MD5 therefore handle files of any size, while SHA-1 and
+SHA-512 keep the 1 GB in-memory limit and the page says so before running. The per-file limit is
+64 GB and the total 512 GB, enforced on the page. **Checksum lists** use the sha256sum format by
+default (so `sha256sum -c` works) or the BSD format; MD5 and SHA-1 are labelled legacy.
+**Verify** accepts a bare hash, sha256sum/md5sum lines (with or without the binary marker) and BSD
+lines; the algorithm comes from the hash length. Entries pair with files by exact path, then by a
+path ending (a list made inside a folder against a picked folder), then by a unique file name. Each
+result shows matches, mismatches (with both digests), listed files not chosen and chosen files not
+listed. The FAQ notes that a match only helps if the hash came from a trusted source.
+**Duplicates** hashes only files that share a size with another (non-empty) file, then groups by
+size and SHA-256; groups are sorted by space that could be freed. Nothing is deleted: a page can't.
+**Sizes** reads names and sizes only (no content), so it is instant; it totals by extension and by
+first-level folder (one level below a single picked folder), lists the 20 largest files and offers
+a CSV of every file, with spreadsheet formula characters quoted.

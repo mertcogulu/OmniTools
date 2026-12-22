@@ -10,7 +10,7 @@ import {
   Percent, TrendingUp, Divide, Asterisk, SquareFunction, Atom,
   Tag, Receipt, HandCoins, Split, Landmark, PiggyBank,
   Cake, CalendarRange, CalendarPlus, CalendarCheck,
-  Regex, Diff, FileDiff, Coins, Dice5, Pipette, SwatchBook, Contrast, Goal, BriefcaseBusiness, Fuel, CloudDownload, ChartColumn, Sigma, Scale, Radical, SearchCode, ListPlus, Megaphone, Unlink, Network, Router, Waypoints, ListChecks, ScanEye, BadgeCheck, MailX, PhoneOff, Radar, Earth, Hourglass, Timer, FileBraces, Sheet, ArrowRightLeft, Columns3, Columns3Cog, ListFilter, CopyMinus, ArrowDownWideNarrow, TableProperties, Cable, TextCursorInput, ListTree, Cookie, AlarmClock, BotOff, Flag, Map, Tags, Anchor, Baseline, TextQuote, Pilcrow, BookOpenText, AtSign, ExternalLink, Phone, FileCode, FileBadge, FileInput, FileSymlink, TableCellsMerge, TableCellsSplit, Heading1, CalendarClock, ScrollText, type LucideIcon,
+  Regex, Diff, FileDiff, Coins, Dice5, Pipette, SwatchBook, Contrast, Goal, BriefcaseBusiness, Fuel, CloudDownload, ChartColumn, Sigma, Scale, Radical, SearchCode, ListPlus, Megaphone, Unlink, Network, Router, Waypoints, ListChecks, ScanEye, BadgeCheck, MailX, PhoneOff, Radar, Earth, Hourglass, Timer, FileBraces, Sheet, ArrowRightLeft, Columns3, Columns3Cog, ListFilter, CopyMinus, ArrowDownWideNarrow, TableProperties, Cable, TextCursorInput, ListTree, Cookie, AlarmClock, BotOff, Flag, Map, Tags, Anchor, Baseline, TextQuote, Pilcrow, BookOpenText, AtSign, ExternalLink, Phone, FileCode, FileBadge, FileInput, FileSymlink, TableCellsMerge, TableCellsSplit, Heading1, CalendarClock, ScrollText, FileDigit, FileSearch, CopyCheck, ChartPie, type LucideIcon,
 } from "lucide-react";
 import type { IconName } from "./icon-names";
 
@@ -26,7 +26,7 @@ const ICONS: Record<IconName, LucideIcon> = {
   Percent, TrendingUp, Divide, Asterisk, SquareFunction, Atom,
   Tag, Receipt, HandCoins, Split, Landmark, PiggyBank,
   Cake, CalendarRange, CalendarPlus, CalendarCheck,
-  Regex, Diff, FileDiff, Coins, Dice5, Pipette, SwatchBook, Contrast, Goal, BriefcaseBusiness, Fuel, CloudDownload, ChartColumn, Sigma, Scale, Radical, SearchCode, ListPlus, Megaphone, Unlink, Network, Router, Waypoints, ListChecks, ScanEye, BadgeCheck, MailX, PhoneOff, Radar, Earth, Hourglass, Timer, FileBraces, Sheet, ArrowRightLeft, Columns3, Columns3Cog, ListFilter, CopyMinus, ArrowDownWideNarrow, TableProperties, Cable, TextCursorInput, ListTree, Cookie, AlarmClock, BotOff, Flag, Map, Tags, Anchor, Baseline, TextQuote, Pilcrow, BookOpenText, AtSign, ExternalLink, Phone, FileCode, FileBadge, FileInput, FileSymlink, TableCellsMerge, TableCellsSplit, Heading1, CalendarClock, ScrollText,
+  Regex, Diff, FileDiff, Coins, Dice5, Pipette, SwatchBook, Contrast, Goal, BriefcaseBusiness, Fuel, CloudDownload, ChartColumn, Sigma, Scale, Radical, SearchCode, ListPlus, Megaphone, Unlink, Network, Router, Waypoints, ListChecks, ScanEye, BadgeCheck, MailX, PhoneOff, Radar, Earth, Hourglass, Timer, FileBraces, Sheet, ArrowRightLeft, Columns3, Columns3Cog, ListFilter, CopyMinus, ArrowDownWideNarrow, TableProperties, Cable, TextCursorInput, ListTree, Cookie, AlarmClock, BotOff, Flag, Map, Tags, Anchor, Baseline, TextQuote, Pilcrow, BookOpenText, AtSign, ExternalLink, Phone, FileCode, FileBadge, FileInput, FileSymlink, TableCellsMerge, TableCellsSplit, Heading1, CalendarClock, ScrollText, FileDigit, FileSearch, CopyCheck, ChartPie,
 };
 
 export function Icon({ name, className, size = 20 }: { name: IconName; className?: string; size?: number }) {
