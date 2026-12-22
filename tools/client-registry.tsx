@@ -124,6 +124,9 @@ const loaders = {
   "hmac-verifier": dynamic(() => import("./security/tools").then((m) => m.HmacVerifierTool), { ssr: false, loading: () => <ToolLoading /> }),
   "jwt-inspector": dynamic(() => import("./security/tools").then((m) => m.JwtInspectorTool), { ssr: false, loading: () => <ToolLoading /> }),
   "jwt-signature-verifier": dynamic(() => import("./security/tools").then((m) => m.JwtVerifierTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "mask-email-addresses": dynamic(() => import("./privacy/tools").then((m) => m.MaskEmailsTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "mask-phone-numbers": dynamic(() => import("./privacy/tools").then((m) => m.MaskPhonesTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "inspect-url-tracking-parameters": dynamic(() => import("./url/tools").then((m) => m.TrackingInspectorTool), { ssr: false, loading: () => <ToolLoading /> }),
   "qr-code-generator": dynamic(() => import("./qr/QrTool").then((m) => m.QrTool), { ssr: false, loading: () => <ToolLoading /> }),
 } as unknown as Record<string, ComponentType<ToolUiProps<InputSpec>>>;
 

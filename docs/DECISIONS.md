@@ -491,3 +491,15 @@ Private keys and certificates are refused with an explanation, `alg: none` is ne
 as valid, and `jku`/`x5u` key URLs are shown as a warning but never fetched. The inspector says
 plainly that decoding is not verification. Expected values in tests come from Node's crypto and
 RFC 4231.
+
+## D-039 — Masking and tracking inspection are heuristics that say so (2026-12-22)
+Email addresses are found with a Unicode-aware pattern for name@domain.tld; anything without a
+top-level domain is left alone. Phone numbers are found by shape: 7–15 digits (the E.164
+maximum), optionally after "+" or "00", with single spaces, dots, hyphens or bracketed groups.
+To avoid masking things that are not phone numbers, dates, IPv4 addresses, single-dot decimals,
+ISBN-13 numbers and bare digit runs under 10 digits are skipped. Masking replaces digits only,
+so the original layout stays. The calling code is found with the E.164 prefix-free rule
+(1 and 7 have one digit, a fixed list has two, the rest three). Both tools show how many items
+were masked and tell the user to review the result. The tracking inspector reuses the remover's
+conservative list (D-035) and adds a kind (campaign tag, ad click ID, recipient ID, analytics
+ID) and the defining service; unknown parameters are never flagged as tracking.

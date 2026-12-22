@@ -766,6 +766,9 @@
         "jti": "Token kimliği"
       },
       "noRegistered": "Yükte kayıtlı taleplerden hiçbiri yok."
+    },
+    "mask": {
+      "maskChar": "Maske karakteri"
     }
   },
   "home": {
@@ -6371,6 +6374,183 @@
           "no_matching_jwk": "JWK kümesinde token'ın kid değerine sahip bir anahtar yok.",
           "unsupported_in_browser": "Bu tarayıcı henüz Ed25519'u desteklemiyor."
         }
+      }
+    },
+    "mask-email-addresses": {
+      "name": "E-posta adreslerini maskele",
+      "short": "Bir metindeki e-posta adreslerini, seçtiğiniz kadarını bırakarak gizleyin.",
+      "metaTitle": "E-posta adreslerini maskele — metindeki e-postaları gizleyin",
+      "metaDescription": "Bir metindeki tüm e-posta adreslerini bulup maskeleyin: ilk harfleri ve alan adını, yalnızca uzantıyı veya hiçbirini bırakın; isterseniz uzunluğu da gizleyin. Gizli, tarayıcınızda.",
+      "keywords": [
+        "e-posta maskeleme",
+        "e-posta gizleme",
+        "metindeki e-postaları gizle",
+        "e-posta anonimleştirme",
+        "e-posta adresi sansürleme"
+      ],
+      "howTo": [
+        "Metni yapıştırın.",
+        "Her adresin ne kadarının kalacağını seçin.",
+        "Maskelenmiş metni kopyalayın."
+      ],
+      "faq": [
+        {
+          "q": "Hangi adresler bulunur?",
+          "a": "ad@alanadi.uzanti biçimindeki adresler; ayşe@örnek.com.tr gibi uluslararası harfler dahil. ad@localhost gibi bir adresin üst düzey alan adı olmadığından dokunulmaz."
+        },
+        {
+          "q": "Uzunluk neden gizlenir?",
+          "a": "Maske karakterlerinin sayısı asıl adı ele verebilir. “Hepsi aynı uzunlukta” seçeneğiyle gizlenen her bölüm üç karakter olur."
+        },
+        {
+          "q": "Sonuç tamamen anonim mi?",
+          "a": "Yalnızca adresler gizlenir. Metindeki isimler, imzalar ve diğer ayrıntılar kalır; paylaşmadan önce sonucu gözden geçirin."
+        },
+        {
+          "q": "Metnim bir yere gönderiliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda çalışır; metin ve bağlantılar hiçbir zaman gönderilmez, saklanmaz veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "input": "Metin",
+        "placeholder": "E-posta adresi içeren metni yapıştırın…",
+        "result": "Maskelenmiş metin",
+        "found": {
+          "one": "{count} e-posta adresi maskelendi.",
+          "other": "{count} e-posta adresi maskelendi."
+        },
+        "none": "E-posta adresi bulunamadı.",
+        "note": "Tespit, bilinen ad@alanadi.uzanti biçimine göre yapılır. Paylaşmadan önce sonucu gözden geçirin.",
+        "keepStart": "Bırakılacak harf",
+        "domain": "Alan adı",
+        "domains": {
+          "full": "Alan adını bırak",
+          "tld": "Yalnızca uzantıyı bırak (.com)",
+          "none": "Alan adını gizle"
+        },
+        "fixedLength": "Hepsi aynı uzunlukta (uzunluğu gizler)"
+      }
+    },
+    "mask-phone-numbers": {
+      "name": "Telefon numaralarını maskele",
+      "short": "Bir metindeki telefon numaralarını, isterseniz ülke kodunu ve son haneleri bırakarak gizleyin.",
+      "metaTitle": "Telefon numaralarını maskele — metindeki numaraları gizleyin",
+      "metaDescription": "Bir metindeki telefon numaralarını bulun ve rakamlarını özgün boşlukları koruyarak maskeleyin. İsterseniz ülke kodunu ve son haneleri bırakın. Tarihler, IP adresleri ve ondalık sayılar atlanır. Gizli, tarayıcınızda.",
+      "keywords": [
+        "telefon numarası maskeleme",
+        "telefon numarası gizleme",
+        "numara sansürleme",
+        "telefon numaralarını anonimleştirme",
+        "metinde telefon gizle"
+      ],
+      "howTo": [
+        "Metni yapıştırın.",
+        "Kaç son hanenin kalacağını ve ülke kodunun bırakılıp bırakılmayacağını seçin.",
+        "Maskelenmiş metni kopyalayın."
+      ],
+      "faq": [
+        {
+          "q": "Telefon numaraları nasıl tanınıyor?",
+          "a": "İsteğe bağlı olarak + veya 00 ile başlayan, gruplar arasında tek boşluk, nokta, tire veya parantez bulunan 7–15 haneli diziler. Ayraçsız bir rakam dizisi ancak 10 haneden itibaren sayılır; böylece kısa numaralar ve kimlikler dokunulmadan kalır."
+        },
+        {
+          "q": "Neler atlanıyor?",
+          "a": "2024-01-15 veya 15.01.2024 gibi tarihler, IPv4 adresleri, 3.14159 gibi ondalık sayılar ve ISBN-13 numaraları."
+        },
+        {
+          "q": "Ülke kodu nasıl bulunuyor?",
+          "a": "+ veya 00'dan sonra, E.164 kuralına göre: ülke kodları 1 hanelidir (1 ve 7), belirli bir liste için 2 hanelidir, diğerlerinde 3 hanelidir."
+        },
+        {
+          "q": "Metnim bir yere gönderiliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda çalışır; metin ve bağlantılar hiçbir zaman gönderilmez, saklanmaz veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "input": "Metin",
+        "placeholder": "Telefon numarası içeren metni yapıştırın…",
+        "result": "Maskelenmiş metin",
+        "found": {
+          "one": "{count} telefon numarası maskelendi.",
+          "other": "{count} telefon numarası maskelendi."
+        },
+        "none": "Telefon numarası bulunamadı.",
+        "note": "Telefon numaraları biçimlerine göre tanınır; bu bir tahmindir. Paylaşmadan önce sonucu kontrol edin.",
+        "keepLast": "Bırakılacak son hane",
+        "keepCountryCode": "Ülke kodunu bırak (+ veya 00'dan sonra)"
+      }
+    },
+    "inspect-url-tracking-parameters": {
+      "name": "URL izleme parametrelerini incele",
+      "short": "Bir bağlantıdaki hangi parametrelerin sizi izlediğini, kimin eklediğini ve bağlantının onlarsız halini görün.",
+      "metaTitle": "URL izleme parametrelerini incele — utm, fbclid, gclid açıklaması",
+      "metaDescription": "Bağlantıları yapıştırın ve her sorgu parametresinin açıklamasını görün: UTM kampanya etiketleri, fbclid ve gclid gibi reklam tıklama kimlikleri, e-posta alıcı kimlikleri ve analiz kimlikleri; ekleyen hizmet ve temiz bağlantıyla. Gizli, tarayıcınızda.",
+      "keywords": [
+        "url izleme parametreleri",
+        "fbclid nedir",
+        "gclid nedir",
+        "utm parametreleri nedir",
+        "bağlantı izleme kontrolü"
+      ],
+      "howTo": [
+        "Bir veya daha fazla bağlantıyı her satıra bir tane gelecek şekilde yapıştırın.",
+        "Her parametrenin ne olduğunu ve kimin eklediğini okuyun.",
+        "İzleyicisiz temiz bağlantıyı kopyalayın."
+      ],
+      "faq": [
+        {
+          "q": "Hangi parametreler beni tanımlar?",
+          "a": "mc_eid veya mkt_tok gibi e-posta alıcı kimlikleri, gönderene kimin tıkladığını söyler. fbclid veya gclid gibi reklam tıklama kimlikleri ziyaretinizi reklam platformunun kaydettiği tıklamaya bağlar. UTM etiketleri yalnızca kampanyayı adlandırır."
+        },
+        {
+          "q": "Bilinmeyen her parametre güvenli mi?",
+          "a": "Her zaman değil: bazı siteler izleme için kendi adlarını kullanır. Yalnızca iyi bilinen izleyiciler işaretlenir; böylece diğer parametreler asla yanlışlıkla kaldırılmaz."
+        },
+        {
+          "q": "Temiz bağlantı yine çalışır mı?",
+          "a": "Genellikle evet: sayfanın açılması için izleme parametreleri gerekmez. Diğer parametreler olduğu gibi korunur."
+        },
+        {
+          "q": "Metnim bir yere gönderiliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda çalışır; metin ve bağlantılar hiçbir zaman gönderilmez, saklanmaz veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "urls": "Bağlantılar",
+        "hint": "Her satıra bir bağlantı. Bağlantı olmayan satırlar atlanır.",
+        "noUrls": "Bağlantı bulunamadı.",
+        "skipped": {
+          "one": "Bağlantı olmayan {count} satır atlandı.",
+          "other": "Bağlantı olmayan {count} satır atlandı."
+        },
+        "truncated": "Yalnızca ilk {n} bağlantı gösteriliyor.",
+        "linkTitle": "Bağlantı {n}: {host}",
+        "found": {
+          "one": "{count} izleme parametresi.",
+          "other": "{count} izleme parametresi."
+        },
+        "clean": "Bilinen izleme parametresi yok.",
+        "columns": {
+          "parameter": "Parametre",
+          "value": "Değer",
+          "what": "Nedir"
+        },
+        "kinds": {
+          "campaign": "Kampanya etiketi",
+          "click": "Reklam tıklama kimliği",
+          "recipient": "Alıcı kimliği",
+          "analytics": "Analiz kimliği"
+        },
+        "explain": {
+          "campaign": "Bağlantının kampanyasını veya kaynağını adlandırır, sizi değil.",
+          "click": "Bu ziyareti reklam platformunun kaydettiği tıklamaya bağlar.",
+          "recipient": "E-posta alıcısını gönderene tanıtır.",
+          "analytics": "Başka bir siteden gelen analiz ziyaretçi kimliğini taşır."
+        },
+        "unknownSource": "Çeşitli hizmetler",
+        "notTracking": "Bilinen bir izleyici değil",
+        "cleaned": "İzleyicisiz bağlantı",
+        "note": "Yalnızca iyi bilinen izleme parametreleri işaretlenir. Hiçbir şey açılmaz veya sorgulanmaz."
       }
     }
   }
