@@ -78,6 +78,10 @@ describe("tool registry", () => {
       ["jpg-to-pdf", "png-to-pdf"],
       // Image tools (ImageTool).
       ["jpg-to-png", "png-to-jpg", "resize-image", "crop-image", "compress-jpg"],
+      // GCD and LCM (GcdLcmTool).
+      ["gcd-calculator", "lcm-calculator"],
+      // Primes (PrimeTool).
+      ["prime-number-checker", "prime-factorization"],
       // Unit converters (UnitConverterTool).
       ["length-converter", "area-converter", "volume-converter", "mass-converter", "temperature-converter", "speed-converter", "pressure-converter", "energy-converter", "power-converter", "angle-converter", "digital-storage-converter"],
       // Name list tools (NameListTool).

@@ -329,3 +329,16 @@ text, and states the precision limit (double precision, about 15 digits) instead
   decimal separator. Results are shown to 12 significant digits (scientific notation beyond
   10^15 or below 10^-6); copying gives plain digits.
 - Unit names live in `common.units` per locale; a unit test keeps them in step with the engine.
+
+## D-026 — Math calculators: exact integers on BigInt (2026-12-22)
+Percentage, percentage change, GCD, LCM, prime checker and prime factorization. The `values`
+input kind now carries `precision`: "double" for ordinary numbers (about 15 significant digits),
+"exact" for whole-number tools, so the tool page states the right limit.
+
+- Whole-number tools use BigInt and accept grouping spaces, `_` and `'`. GCD and LCM take up to
+  1,000 numbers of up to 1,000 digits; Euclid's steps are shown for two numbers.
+- Primality is deterministic Miller–Rabin with the first 13 prime bases, proven exact below
+  3.3 × 10^24; inputs are limited to below 10^24 so every answer is certain. Factorization uses
+  trial division by primes up to 10,000 and Pollard–Brent; the worst case (two 12-digit primes)
+  takes about 0.3 s, so results are computed live with a deferred value.
+- Test expectations for large values were checked independently in Python.

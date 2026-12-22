@@ -103,7 +103,8 @@
       "why": "These are technical safety limits so your browser doesn't run out of memory. They are not quotas — you can run the tool as often as you like.",
       "text": "Up to {chars} characters",
       "count": "Up to {count} at a time",
-      "values": "Results are exact to about 15 significant digits (standard double precision)."
+      "values": "Results are exact to about 15 significant digits (standard double precision).",
+      "valuesExact": "Whole numbers are calculated exactly, with no rounding; each tool states the largest number it accepts."
     },
     "errors": {
       "not_pdf": "This file isn't a PDF. Its content doesn't start with a PDF header, whatever the file name says.",
@@ -584,6 +585,18 @@
         "tib": "tebibyte (TiB)",
         "pib": "pebibyte (PiB)"
       }
+    },
+    "calculator": {
+      "copy": "Copy",
+      "numbersLabel": "Numbers",
+      "numbersHint": "Whole numbers of any size, separated by commas, spaces or new lines.",
+      "notWhole": "Not whole numbers: {items}",
+      "needTwo": "Enter at least two numbers.",
+      "tooMany": "Use at most {max} numbers.",
+      "wholeNumber": "Whole number",
+      "notWholeOne": "Enter a whole number, such as 97 or 1 000 003.",
+      "tooLarge": "Enter a number below {max}.",
+      "primeLimit": "Any whole number below {max}; the answer is exact, not a guess."
     }
   },
   "home": {
@@ -3589,6 +3602,293 @@
       ],
       "ui": {
         "note": "Decimal units step by 1,000 (1 GB = 10⁹ bytes); binary units step by 1,024 (1 GiB = 2³⁰ bytes). Network speeds are in bits: 8 bits = 1 byte."
+      }
+    },
+    "percentage-calculator": {
+      "name": "Percentage calculator",
+      "short": "Work out X% of Y, what percent X is of Y, and add or subtract a percentage.",
+      "metaTitle": "Percentage calculator — % of a number, what percent, add VAT",
+      "metaDescription": "Answer the everyday percentage questions instantly: what is X% of Y, X is what percent of Y, and Y plus or minus X%. Commas or points as decimals. Private, in your browser.",
+      "keywords": [
+        "percentage calculator",
+        "percent of a number",
+        "what percent is",
+        "add percentage",
+        "calculate percent"
+      ],
+      "howTo": [
+        "Type numbers into the question you need; answers update as you type.",
+        "Use a comma or a point as the decimal mark.",
+        "Copy any answer with its copy button."
+      ],
+      "faq": [
+        {
+          "q": "How do I calculate a percentage of a number?",
+          "a": "Multiply the number by the percentage and divide by 100: 15% of 200 = 200 × 15 ÷ 100 = 30."
+        },
+        {
+          "q": "How do I find what percent one number is of another?",
+          "a": "Divide the part by the whole and multiply by 100: 30 out of 200 is 15%."
+        },
+        {
+          "q": "Why isn't adding 10% then subtracting 10% the same number?",
+          "a": "The second 10% is taken from a bigger number: 100 + 10% = 110, and 110 − 10% = 99."
+        },
+        {
+          "q": "Is anything sent or saved?",
+          "a": "No. Everything is calculated in your browser; the numbers you type never leave your device."
+        }
+      ],
+      "ui": {
+        "whatIs": "What is {a} % of {b}?",
+        "isWhatPercent": "{a} is what percent of {b}?",
+        "plusMinus": "{a} plus or minus {b} %",
+        "percentLabel": "Percent",
+        "valueLabel": "Value",
+        "partLabel": "Part",
+        "wholeLabel": "Whole",
+        "plus": "Plus:",
+        "minus": "Minus:",
+        "questions": {
+          "of": "Percent of a number",
+          "what": "What percent",
+          "apply": "Add or subtract a percentage"
+        }
+      }
+    },
+    "percentage-change-calculator": {
+      "name": "Percentage change calculator",
+      "short": "Find the percentage increase or decrease between two values.",
+      "metaTitle": "Percentage change calculator — increase and decrease in %",
+      "metaDescription": "Find the percentage increase or decrease from an old value to a new one, plus the difference, the symmetric percentage difference and the ratio. Private, in your browser.",
+      "keywords": [
+        "percentage change",
+        "percent increase",
+        "percent decrease",
+        "percentage difference",
+        "growth rate calculator"
+      ],
+      "howTo": [
+        "Enter the old value in From and the new value in To.",
+        "Read the change: green for an increase, red for a decrease.",
+        "See the difference, percentage difference and ratio below."
+      ],
+      "faq": [
+        {
+          "q": "How is percentage change calculated?",
+          "a": "(new − old) ÷ |old| × 100. From 80 to 100: 20 ÷ 80 × 100 = +25%."
+        },
+        {
+          "q": "Why can't I calculate a change from 0?",
+          "a": "Any change from zero is an infinite percentage, so the result is shown as —. The plain difference is still given."
+        },
+        {
+          "q": "What is the percentage difference?",
+          "a": "A symmetric comparison that divides the gap by the average of both values. It is the same whichever value comes first, unlike percentage change."
+        },
+        {
+          "q": "Is anything sent or saved?",
+          "a": "No. Everything is calculated in your browser; the numbers you type never leave your device."
+        }
+      ],
+      "ui": {
+        "from": "From (old value)",
+        "to": "To (new value)",
+        "badNumber": "Enter numbers, such as 80 or 1,5.",
+        "fromZero": "A change from 0 can't be expressed as a percentage.",
+        "change": "Change",
+        "direction": {
+          "increase": "Increase",
+          "decrease": "Decrease",
+          "same": "No change"
+        },
+        "difference": "Difference",
+        "symmetric": "Percentage difference",
+        "ratio": "Ratio (new ÷ old)",
+        "times": "{n}×",
+        "symmetricNote": "Percentage difference compares two values without a direction: |a − b| divided by their average."
+      }
+    },
+    "gcd-calculator": {
+      "name": "GCD calculator",
+      "short": "Find the greatest common divisor of two or more numbers.",
+      "metaTitle": "GCD calculator — greatest common divisor with steps",
+      "metaDescription": "Find the greatest common divisor (GCD, also HCF) of two or more whole numbers of any size, exactly, with Euclid's algorithm shown step by step. Private, in your browser.",
+      "keywords": [
+        "gcd calculator",
+        "greatest common divisor",
+        "hcf calculator",
+        "gcf calculator",
+        "euclidean algorithm"
+      ],
+      "howTo": [
+        "Enter two or more whole numbers.",
+        "Read the GCD (and the LCM below it).",
+        "For two numbers, follow Euclid's steps."
+      ],
+      "faq": [
+        {
+          "q": "What is the GCD used for?",
+          "a": "Simplifying fractions (divide top and bottom by their GCD), splitting things into equal groups, and in number theory and cryptography."
+        },
+        {
+          "q": "How does Euclid's algorithm work?",
+          "a": "Divide the larger number by the smaller and keep the remainder; repeat with the smaller number and the remainder. The last non-zero remainder is the GCD."
+        },
+        {
+          "q": "How large can the numbers be?",
+          "a": "Up to 1,000 digits each. The calculation is exact, with no rounding."
+        },
+        {
+          "q": "Is anything sent or saved?",
+          "a": "No. Everything is calculated in your browser; the numbers you type never leave your device."
+        }
+      ],
+      "ui": {
+        "resultLabel": "Greatest common divisor (GCD)",
+        "otherLabel": "Least common multiple (LCM)",
+        "formula": "Formula",
+        "stepsTitle": "Euclid's algorithm"
+      }
+    },
+    "lcm-calculator": {
+      "name": "LCM calculator",
+      "short": "Find the least common multiple of two or more numbers.",
+      "metaTitle": "LCM calculator — least common multiple of several numbers",
+      "metaDescription": "Find the least common multiple (LCM) of two or more whole numbers of any size, exactly, with the formula from the GCD. Private, in your browser.",
+      "keywords": [
+        "lcm calculator",
+        "least common multiple",
+        "lowest common multiple",
+        "common denominator",
+        "lcm of numbers"
+      ],
+      "howTo": [
+        "Enter two or more whole numbers.",
+        "Read the LCM (and the GCD below it).",
+        "For two numbers, see how it follows from the GCD."
+      ],
+      "faq": [
+        {
+          "q": "What is the LCM used for?",
+          "a": "Finding a common denominator to add fractions, and working out when repeating events line up again (for example, buses every 12 and 18 minutes meet every 36)."
+        },
+        {
+          "q": "How is the LCM calculated?",
+          "a": "For two numbers, lcm(a, b) = |a × b| ÷ gcd(a, b); for more numbers, combine them one at a time."
+        },
+        {
+          "q": "What if one of the numbers is 0?",
+          "a": "The LCM is 0, since 0 is the only common multiple."
+        },
+        {
+          "q": "Is anything sent or saved?",
+          "a": "No. Everything is calculated in your browser; the numbers you type never leave your device."
+        }
+      ],
+      "ui": {
+        "resultLabel": "Least common multiple (LCM)",
+        "otherLabel": "Greatest common divisor (GCD)",
+        "formula": "Formula",
+        "stepsTitle": "Euclid's algorithm"
+      }
+    },
+    "prime-number-checker": {
+      "name": "Prime number checker",
+      "short": "Check whether a number is prime, exactly.",
+      "metaTitle": "Prime number checker — is it prime? Exact answer",
+      "metaDescription": "Check whether any whole number below 10²⁴ is prime, with an exact answer, its smallest factor and the previous and next primes. Private, in your browser.",
+      "keywords": [
+        "prime number checker",
+        "is it prime",
+        "prime test",
+        "prime calculator",
+        "check prime number"
+      ],
+      "howTo": [
+        "Enter a whole number.",
+        "See instantly whether it is prime.",
+        "If it isn't, see its factors; see the nearest primes either way."
+      ],
+      "faq": [
+        {
+          "q": "What is a prime number?",
+          "a": "A whole number greater than 1 whose only divisors are 1 and itself: 2, 3, 5, 7, 11 and so on. 1 is not prime."
+        },
+        {
+          "q": "Is the answer certain?",
+          "a": "Yes. The Miller–Rabin test with the first 13 primes as bases is proven exact for every number below 3.3 × 10²⁴."
+        },
+        {
+          "q": "Why is 2 the only even prime?",
+          "a": "Every other even number is divisible by 2, so it has a divisor besides 1 and itself."
+        },
+        {
+          "q": "Is anything sent or saved?",
+          "a": "No. Everything is calculated in your browser; the numbers you type never leave your device."
+        }
+      ],
+      "ui": {
+        "belowTwo": "{n} is not prime: primes start at 2.",
+        "isPrime": "{n} is a prime number.",
+        "notPrime": "{n} is not a prime number.",
+        "smallestFactor": "Smallest prime factor",
+        "factors": "Prime factors",
+        "isItPrime": "Prime",
+        "yes": "Yes",
+        "no": "No",
+        "divisors": "Number of divisors",
+        "previous": "Previous prime",
+        "next": "Next prime"
+      }
+    },
+    "prime-factorization": {
+      "name": "Prime factorization",
+      "short": "Break a number into its prime factors.",
+      "metaTitle": "Prime factorization calculator — prime factors of a number",
+      "metaDescription": "Break any whole number below 10²⁴ into prime factors (for example 360 = 2³ × 3² × 5), with the number of divisors and the nearest primes. Exact and private, in your browser.",
+      "keywords": [
+        "prime factorization",
+        "prime factors",
+        "factor a number",
+        "factorization calculator",
+        "factor tree"
+      ],
+      "howTo": [
+        "Enter a whole number of 2 or more.",
+        "Read its prime factors with exponents.",
+        "Copy the result or see how many divisors it has."
+      ],
+      "faq": [
+        {
+          "q": "What is prime factorization?",
+          "a": "Writing a number as a product of primes. Every whole number above 1 has exactly one such factorization."
+        },
+        {
+          "q": "How are large numbers factored so quickly?",
+          "a": "Small factors are found by trial division and larger ones with Pollard's rho method; each factor is proved prime."
+        },
+        {
+          "q": "How is the number of divisors found?",
+          "a": "Add 1 to each exponent and multiply: 360 = 2³ × 3² × 5 has 4 × 3 × 2 = 24 divisors."
+        },
+        {
+          "q": "Is anything sent or saved?",
+          "a": "No. Everything is calculated in your browser; the numbers you type never leave your device."
+        }
+      ],
+      "ui": {
+        "belowTwo": "{n} has no prime factorization: enter 2 or more.",
+        "isPrime": "{n} is a prime number.",
+        "notPrime": "{n} is not a prime number.",
+        "smallestFactor": "Smallest prime factor",
+        "factors": "Prime factors",
+        "isItPrime": "Prime",
+        "yes": "Yes",
+        "no": "No",
+        "divisors": "Number of divisors",
+        "previous": "Previous prime",
+        "next": "Next prime"
       }
     }
   }

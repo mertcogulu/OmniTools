@@ -103,7 +103,8 @@
       "why": "Bunlar, tarayıcınızın belleğinin tükenmemesi için konulmuş teknik güvenlik sınırlarıdır. Kota değildir — aracı istediğiniz kadar kullanabilirsiniz.",
       "text": "En fazla {chars} karakter",
       "count": "Tek seferde en fazla {count}",
-      "values": "Sonuçlar yaklaşık 15 anlamlı basamağa kadar kesindir (standart çift duyarlık)."
+      "values": "Sonuçlar yaklaşık 15 anlamlı basamağa kadar kesindir (standart çift duyarlık).",
+      "valuesExact": "Tam sayılar yuvarlama olmadan kesin olarak hesaplanır; her araç kabul ettiği en büyük sayıyı belirtir."
     },
     "errors": {
       "not_pdf": "Bu dosya bir PDF değil. Dosya adı ne derse desin, içeriği bir PDF başlığıyla başlamıyor.",
@@ -584,6 +585,18 @@
         "tib": "tebibayt (TiB)",
         "pib": "pebibayt (PiB)"
       }
+    },
+    "calculator": {
+      "copy": "Kopyala",
+      "numbersLabel": "Sayılar",
+      "numbersHint": "Her büyüklükte tam sayı; virgül, boşluk veya yeni satırla ayırın.",
+      "notWhole": "Tam sayı değil: {items}",
+      "needTwo": "En az iki sayı girin.",
+      "tooMany": "En fazla {max} sayı kullanın.",
+      "wholeNumber": "Tam sayı",
+      "notWholeOne": "97 veya 1 000 003 gibi bir tam sayı girin.",
+      "tooLarge": "{max} değerinden küçük bir sayı girin.",
+      "primeLimit": "{max} değerinden küçük her tam sayı; sonuç tahmin değil, kesindir."
     }
   },
   "home": {
@@ -3589,6 +3602,293 @@
       ],
       "ui": {
         "note": "Ondalık birimler 1.000'er artar (1 GB = 10⁹ bayt); ikili birimler 1.024'er artar (1 GiB = 2³⁰ bayt). İnternet hızları bit cinsindendir: 8 bit = 1 bayt."
+      }
+    },
+    "percentage-calculator": {
+      "name": "Yüzde hesaplama",
+      "short": "Bir sayının yüzdesini, bir sayının diğerinin yüzde kaçı olduğunu ve yüzde ekleyip çıkarmayı hesaplayın.",
+      "metaTitle": "Yüzde hesaplama — sayının yüzdesi, yüzde kaç, KDV ekleme",
+      "metaDescription": "Günlük yüzde sorularını anında yanıtlayın: Y'nin yüzde X'i kaç, X Y'nin yüzde kaçı, Y'ye yüzde X ekle veya çıkar. Ondalık için virgül veya nokta. Gizli, tarayıcınızda.",
+      "keywords": [
+        "yüzde hesaplama",
+        "bir sayının yüzdesi",
+        "yüzde kaç",
+        "yüzde ekleme",
+        "yüzde hesaplayıcı"
+      ],
+      "howTo": [
+        "İhtiyacınız olan soruya sayıları yazın; yanıtlar yazdıkça güncellenir.",
+        "Ondalık ayırıcı olarak virgül veya nokta kullanın.",
+        "Herhangi bir yanıtı kopyala düğmesiyle kopyalayın."
+      ],
+      "faq": [
+        {
+          "q": "Bir sayının yüzdesi nasıl hesaplanır?",
+          "a": "Sayıyı yüzdeyle çarpıp 100'e bölün: 200'ün yüzde 15'i = 200 × 15 ÷ 100 = 30."
+        },
+        {
+          "q": "Bir sayının diğerinin yüzde kaçı olduğunu nasıl bulurum?",
+          "a": "Parçayı bütüne bölüp 100 ile çarpın: 30, 200'ün yüzde 15'idir."
+        },
+        {
+          "q": "Neden %10 ekleyip %10 çıkarınca aynı sayı çıkmıyor?",
+          "a": "İkinci %10 daha büyük bir sayıdan alınır: 100 + %10 = 110, 110 − %10 = 99."
+        },
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda hesaplanır; yazdığınız sayılar cihazınızdan çıkmaz."
+        }
+      ],
+      "ui": {
+        "whatIs": "{b} sayısının yüzde {a} kadarı kaçtır?",
+        "isWhatPercent": "{a}, {b} sayısının yüzde kaçıdır?",
+        "plusMinus": "{a} sayısına yüzde {b} ekle ve çıkar",
+        "percentLabel": "Yüzde",
+        "valueLabel": "Değer",
+        "partLabel": "Parça",
+        "wholeLabel": "Bütün",
+        "plus": "Ekleyince:",
+        "minus": "Çıkarınca:",
+        "questions": {
+          "of": "Bir sayının yüzdesi",
+          "what": "Yüzde kaç",
+          "apply": "Yüzde ekleme ve çıkarma"
+        }
+      }
+    },
+    "percentage-change-calculator": {
+      "name": "Yüzde değişim hesaplama",
+      "short": "İki değer arasındaki yüzde artışı veya azalışı bulun.",
+      "metaTitle": "Yüzde değişim hesaplama — yüzde artış ve azalış",
+      "metaDescription": "Eski değerden yeni değere yüzde artışı veya azalışı, farkı, simetrik yüzde farkını ve oranı bulun. Gizli, tarayıcınızda.",
+      "keywords": [
+        "yüzde değişim",
+        "yüzde artış hesaplama",
+        "yüzde azalış",
+        "yüzde fark",
+        "büyüme oranı hesaplama"
+      ],
+      "howTo": [
+        "Eski değeri ve yeni değeri girin.",
+        "Değişimi okuyun: artış yeşil, azalış kırmızı.",
+        "Aşağıda farkı, yüzde farkı ve oranı görün."
+      ],
+      "faq": [
+        {
+          "q": "Yüzde değişim nasıl hesaplanır?",
+          "a": "(yeni − eski) ÷ |eski| × 100. 80'den 100'e: 20 ÷ 80 × 100 = +%25."
+        },
+        {
+          "q": "Neden 0'dan değişim hesaplanamıyor?",
+          "a": "Sıfırdan her değişim sonsuz bir yüzdedir; bu yüzden sonuç — olarak gösterilir. Düz fark yine verilir."
+        },
+        {
+          "q": "Yüzde fark nedir?",
+          "a": "Aradaki farkı iki değerin ortalamasına bölen simetrik bir karşılaştırma. Yüzde değişimin aksine hangi değerin önce geldiğine bağlı değildir."
+        },
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda hesaplanır; yazdığınız sayılar cihazınızdan çıkmaz."
+        }
+      ],
+      "ui": {
+        "from": "Eski değer",
+        "to": "Yeni değer",
+        "badNumber": "80 veya 1,5 gibi sayılar girin.",
+        "fromZero": "0'dan bir değişim yüzde olarak ifade edilemez.",
+        "change": "Değişim",
+        "direction": {
+          "increase": "Artış",
+          "decrease": "Azalış",
+          "same": "Değişim yok"
+        },
+        "difference": "Fark",
+        "symmetric": "Yüzde fark",
+        "ratio": "Oran (yeni ÷ eski)",
+        "times": "{n} kat",
+        "symmetricNote": "Yüzde fark, iki değeri yön olmadan karşılaştırır: |a − b| bölü ortalamaları."
+      }
+    },
+    "gcd-calculator": {
+      "name": "EBOB hesaplama",
+      "short": "İki veya daha fazla sayının en büyük ortak bölenini bulun.",
+      "metaTitle": "EBOB hesaplama — en büyük ortak bölen, adım adım",
+      "metaDescription": "İki veya daha fazla tam sayının, her büyüklükte, en büyük ortak bölenini (EBOB) kesin olarak bulun; Öklid algoritması adım adım gösterilir. Gizli, tarayıcınızda.",
+      "keywords": [
+        "ebob hesaplama",
+        "en büyük ortak bölen",
+        "ebob bulma",
+        "öklid algoritması",
+        "ebob ekok"
+      ],
+      "howTo": [
+        "İki veya daha fazla tam sayı girin.",
+        "EBOB'u (ve altında EKOK'u) okuyun.",
+        "İki sayı için Öklid'in adımlarını izleyin."
+      ],
+      "faq": [
+        {
+          "q": "EBOB ne işe yarar?",
+          "a": "Kesirleri sadeleştirmeye (pay ve paydayı EBOB'a bölün), bir şeyi eşit gruplara ayırmaya ve sayılar kuramı ile kriptografide kullanılır."
+        },
+        {
+          "q": "Öklid algoritması nasıl çalışır?",
+          "a": "Büyük sayıyı küçüğe bölüp kalanı alın; küçük sayı ve kalanla tekrarlayın. Sıfırdan farklı son kalan EBOB'dur."
+        },
+        {
+          "q": "Sayılar ne kadar büyük olabilir?",
+          "a": "Her biri 1.000 basamağa kadar. Hesap yuvarlamasız ve kesindir."
+        },
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda hesaplanır; yazdığınız sayılar cihazınızdan çıkmaz."
+        }
+      ],
+      "ui": {
+        "resultLabel": "En büyük ortak bölen (EBOB)",
+        "otherLabel": "En küçük ortak kat (EKOK)",
+        "formula": "Formül",
+        "stepsTitle": "Öklid algoritması"
+      }
+    },
+    "lcm-calculator": {
+      "name": "EKOK hesaplama",
+      "short": "İki veya daha fazla sayının en küçük ortak katını bulun.",
+      "metaTitle": "EKOK hesaplama — birden çok sayının en küçük ortak katı",
+      "metaDescription": "İki veya daha fazla tam sayının, her büyüklükte, en küçük ortak katını (EKOK) EBOB'dan gelen formülle kesin olarak bulun. Gizli, tarayıcınızda.",
+      "keywords": [
+        "ekok hesaplama",
+        "en küçük ortak kat",
+        "ekok bulma",
+        "ortak payda",
+        "ebob ekok"
+      ],
+      "howTo": [
+        "İki veya daha fazla tam sayı girin.",
+        "EKOK'u (ve altında EBOB'u) okuyun.",
+        "İki sayı için EBOB'dan nasıl çıktığını görün."
+      ],
+      "faq": [
+        {
+          "q": "EKOK ne işe yarar?",
+          "a": "Kesirleri toplamak için ortak payda bulmaya ve tekrarlayan olayların ne zaman yeniden çakışacağını hesaplamaya (örneğin 12 ve 18 dakikada bir gelen otobüsler 36 dakikada bir buluşur)."
+        },
+        {
+          "q": "EKOK nasıl hesaplanır?",
+          "a": "İki sayı için ekok(a, b) = |a × b| ÷ ebob(a, b); daha fazla sayı için teker teker birleştirilir."
+        },
+        {
+          "q": "Sayılardan biri 0 ise ne olur?",
+          "a": "EKOK 0'dır, çünkü tek ortak kat 0'dır."
+        },
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda hesaplanır; yazdığınız sayılar cihazınızdan çıkmaz."
+        }
+      ],
+      "ui": {
+        "resultLabel": "En küçük ortak kat (EKOK)",
+        "otherLabel": "En büyük ortak bölen (EBOB)",
+        "formula": "Formül",
+        "stepsTitle": "Öklid algoritması"
+      }
+    },
+    "prime-number-checker": {
+      "name": "Asal sayı kontrolü",
+      "short": "Bir sayının asal olup olmadığını kesin olarak kontrol edin.",
+      "metaTitle": "Asal sayı kontrolü — asal mı? Kesin yanıt",
+      "metaDescription": "10²⁴'ten küçük her tam sayının asal olup olmadığını kesin olarak kontrol edin; en küçük çarpanı ve önceki ile sonraki asalları da görün. Gizli, tarayıcınızda.",
+      "keywords": [
+        "asal sayı kontrolü",
+        "asal mı",
+        "asal sayı bulma",
+        "asal sayı hesaplama",
+        "asal sayı testi"
+      ],
+      "howTo": [
+        "Bir tam sayı girin.",
+        "Asal olup olmadığını anında görün.",
+        "Asal değilse çarpanlarını, her durumda en yakın asalları görün."
+      ],
+      "faq": [
+        {
+          "q": "Asal sayı nedir?",
+          "a": "Yalnızca 1'e ve kendisine bölünebilen, 1'den büyük tam sayı: 2, 3, 5, 7, 11 gibi. 1 asal değildir."
+        },
+        {
+          "q": "Yanıt kesin mi?",
+          "a": "Evet. İlk 13 asalı taban olarak kullanan Miller–Rabin testinin 3,3 × 10²⁴'ten küçük tüm sayılar için kesin olduğu kanıtlanmıştır."
+        },
+        {
+          "q": "Neden tek çift asal 2?",
+          "a": "Diğer tüm çift sayılar 2'ye bölünür; yani 1 ve kendisi dışında bir böleni vardır."
+        },
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda hesaplanır; yazdığınız sayılar cihazınızdan çıkmaz."
+        }
+      ],
+      "ui": {
+        "belowTwo": "{n} asal değildir: asal sayılar 2'den başlar.",
+        "isPrime": "{n} bir asal sayıdır.",
+        "notPrime": "{n} asal sayı değildir.",
+        "smallestFactor": "En küçük asal çarpan",
+        "factors": "Asal çarpanlar",
+        "isItPrime": "Asal",
+        "yes": "Evet",
+        "no": "Hayır",
+        "divisors": "Bölen sayısı",
+        "previous": "Önceki asal",
+        "next": "Sonraki asal"
+      }
+    },
+    "prime-factorization": {
+      "name": "Asal çarpanlara ayırma",
+      "short": "Bir sayıyı asal çarpanlarına ayırın.",
+      "metaTitle": "Asal çarpanlara ayırma — bir sayının asal çarpanları",
+      "metaDescription": "10²⁴'ten küçük her tam sayıyı asal çarpanlarına ayırın (örneğin 360 = 2³ × 3² × 5); bölen sayısını ve en yakın asalları da görün. Kesin ve gizli, tarayıcınızda.",
+      "keywords": [
+        "asal çarpanlara ayırma",
+        "asal çarpanlar",
+        "çarpanlara ayırma",
+        "asal çarpan bulma",
+        "çarpan ağacı"
+      ],
+      "howTo": [
+        "2 veya daha büyük bir tam sayı girin.",
+        "Asal çarpanlarını üsleriyle okuyun.",
+        "Sonucu kopyalayın veya kaç böleni olduğunu görün."
+      ],
+      "faq": [
+        {
+          "q": "Asal çarpanlara ayırma nedir?",
+          "a": "Bir sayıyı asal sayıların çarpımı olarak yazmak. 1'den büyük her tam sayının tam olarak bir böyle ayrışımı vardır."
+        },
+        {
+          "q": "Büyük sayılar nasıl bu kadar hızlı ayrılıyor?",
+          "a": "Küçük çarpanlar deneme bölmesiyle, büyükler Pollard'ın rho yöntemiyle bulunur; her çarpanın asal olduğu kanıtlanır."
+        },
+        {
+          "q": "Bölen sayısı nasıl bulunur?",
+          "a": "Her üsse 1 ekleyip çarpın: 360 = 2³ × 3² × 5'in 4 × 3 × 2 = 24 böleni vardır."
+        },
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda hesaplanır; yazdığınız sayılar cihazınızdan çıkmaz."
+        }
+      ],
+      "ui": {
+        "belowTwo": "{n} asal çarpanlara ayrılamaz: 2 veya daha büyük bir sayı girin.",
+        "isPrime": "{n} bir asal sayıdır.",
+        "notPrime": "{n} asal sayı değildir.",
+        "smallestFactor": "En küçük asal çarpan",
+        "factors": "Asal çarpanlar",
+        "isItPrime": "Asal",
+        "yes": "Evet",
+        "no": "Hayır",
+        "divisors": "Bölen sayısı",
+        "previous": "Önceki asal",
+        "next": "Sonraki asal"
       }
     }
   }

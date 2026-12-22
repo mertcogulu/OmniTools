@@ -76,6 +76,12 @@ const loaders = {
   "power-converter": dynamic(() => import("./units/tools").then((m) => m.PowerConverterTool), { ssr: false, loading: () => <ToolLoading /> }),
   "angle-converter": dynamic(() => import("./units/tools").then((m) => m.AngleConverterTool), { ssr: false, loading: () => <ToolLoading /> }),
   "digital-storage-converter": dynamic(() => import("./units/tools").then((m) => m.DigitalStorageConverterTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "percentage-calculator": dynamic(() => import("./math/tools").then((m) => m.PercentageTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "percentage-change-calculator": dynamic(() => import("./math/tools").then((m) => m.PercentageChangeTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "gcd-calculator": dynamic(() => import("./math/tools").then((m) => m.GcdTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "lcm-calculator": dynamic(() => import("./math/tools").then((m) => m.LcmTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "prime-number-checker": dynamic(() => import("./math/tools").then((m) => m.PrimeCheckerTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "prime-factorization": dynamic(() => import("./math/tools").then((m) => m.PrimeFactorizationTool), { ssr: false, loading: () => <ToolLoading /> }),
   "qr-code-generator": dynamic(() => import("./qr/QrTool").then((m) => m.QrTool), { ssr: false, loading: () => <ToolLoading /> }),
 } as unknown as Record<string, ComponentType<ToolUiProps<InputSpec>>>;
 

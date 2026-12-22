@@ -16,7 +16,7 @@ test.describe("site", () => {
 
   test("home shows real counts and only released tools", async ({ page }) => {
     await page.goto("/en/");
-    await expect(page.getByText("64 tools ready to use · 436 more on the roadmap")).toBeVisible();
+    await expect(page.getByText("70 tools ready to use · 430 more on the roadmap")).toBeVisible();
     await expect(page.getByRole("link", { name: /Merge PDF/ }).first()).toBeVisible();
     // Planned tools are never links.
     await expect(page.locator('a[href*="/tools/crop-pdf-pages"]')).toHaveCount(0);
@@ -150,6 +150,23 @@ test.describe("site", () => {
     await page.goto("/en/tools/unix-timestamp-converter/");
     await page.getByTestId("time-input").fill("1700000000");
     await expect(page.getByTestId("time-iso")).toBeVisible();
+    await expectNoSeriousA11yViolations(page);
+  });
+
+  test("no serious accessibility violations in the math calculators", async ({ page }) => {
+    await page.goto("/en/tools/percentage-calculator/");
+    await expect(page.getByTestId("pct-of")).toHaveText("30");
+    await expectNoSeriousA11yViolations(page);
+    await page.goto("/en/tools/percentage-change-calculator/");
+    await expect(page.getByTestId("change-result")).toBeVisible();
+    await expectNoSeriousA11yViolations(page);
+    await page.goto("/en/tools/gcd-calculator/");
+    await page.getByTestId("int-list").fill("48 18");
+    await expect(page.getByTestId("int-steps")).toBeVisible();
+    await expectNoSeriousA11yViolations(page);
+    await page.goto("/en/tools/prime-number-checker/");
+    await page.getByTestId("prime-input").fill("91");
+    await expect(page.getByTestId("prime-factors")).toBeVisible();
     await expectNoSeriousA11yViolations(page);
   });
 
