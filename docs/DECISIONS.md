@@ -565,3 +565,16 @@ ordinary search crawling alone. The hreflang generator canonicalises codes with
 Intl.getCanonicalLocales, checks the language against the browser's locale data, and catches
 the frequent mistakes that aren't languages themselves (jp, gr, cn, dk, cz, ua, en-UK, en_US);
 codes that are real languages, such as kr (Kanuri) or br (Breton), are not second-guessed.
+
+## D-045 — SEO builders work only from what the user types (2026-12-23)
+The sitemap generator builds sitemap.xml from a pasted URL list instead of crawling, so nothing
+is fetched and private or staging sites work; it escapes XML, drops fragments and duplicates,
+flags other hosts and the 50,000-URL limit, and offers lastmod, changefreq and priority while
+noting that Google ignores the latter two. The meta tag generator writes title, description,
+canonical, robots (only when restricting), Open Graph and twitter:card/twitter:site (X falls
+back to the og: tags). Its previews are approximations and the share image is never loaded, so
+no request leaves the page. Length guides are ~60 characters for titles and 70–160 for
+descriptions, shown as warnings. The canonical URL builder relies on the WHATWG URL parser
+(host case, default ports, dot segments), then applies the chosen rules; by default it upgrades
+to https, drops index files, tracking parameters (the tracking inspector's list) and fragments,
+and keeps the path's case because most servers are case-sensitive.
