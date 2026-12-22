@@ -4451,6 +4451,235 @@
         "offDays": "Hafta sonu ve tatil günleri",
         "inclusiveNote": "Başlangıç ve bitiş tarihleri, iş günüyse sayıya dahildir."
       }
+    },
+    "regex-tester": {
+      "name": "Regex test aracı",
+      "short": "Düzenli ifadeleri canlı eşleşme, grup ve değiştirme ile deneyin.",
+      "metaTitle": "Regex test aracı — JavaScript düzenli ifadelerini çevrimiçi deneyin",
+      "metaDescription": "Bir düzenli ifadeyi metninizde canlı vurgulama, tüm eşleşmeler ve yakalanan gruplar, bayraklar ve değiştirme önizlemesiyle deneyin. Yavaş desenler güvenle durdurulur. Gizli, tarayıcınızda.",
+      "keywords": [
+        "regex test",
+        "düzenli ifade test",
+        "regex online",
+        "javascript regex deneme",
+        "regex değiştirme"
+      ],
+      "howTo": [
+        "Deseni yazın ve bayrakları seçin.",
+        "Denenecek metni yapıştırın.",
+        "Vurgulanan eşleşmeleri, tablodaki grupları ve isterseniz değiştirme sonucunu görün."
+      ],
+      "faq": [
+        {
+          "q": "Bu hangi regex türü?",
+          "a": "JavaScript (ECMAScript), tarayıcınızın kendi motoruyla. Söz dizimi çoğunlukla PCRE, Python ve Java ile aynıdır, ama bazı özellikler (sahiplenici niceleyiciler gibi) farklıdır."
+        },
+        {
+          "q": "Takılan bir desende ne olur?",
+          "a": "Desenler 2 saniye sonra durdurulan bir arka plan iş parçacığında çalışır; kontrolden çıkan bir desen sayfayı donduramaz."
+        },
+        {
+          "q": "Değiştirmede grupları nasıl kullanırım?",
+          "a": "Numaralı gruplar için $1, $2, adlandırılmış gruplar için $<ad> yazın; tam olarak JavaScript'in replace'indeki gibi."
+        },
+        {
+          "q": "Metnim yükleniyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda, cihazınızdaki bir arka plan iş parçacığında çalışır; yazdığınız veya açtığınız hiçbir şey bir yere gönderilmez."
+        }
+      ],
+      "ui": {
+        "pattern": "Desen",
+        "flags": "Bayraklar",
+        "flagNames": {
+          "g": "tüm eşleşmeler",
+          "i": "büyük/küçük harf yok say",
+          "m": "çok satırlı ^ $",
+          "s": "nokta satır sonunu da eşler",
+          "u": "Unicode",
+          "y": "yapışkan"
+        },
+        "text": "Test metni",
+        "useReplace": "Bir değiştirmeyi de dene",
+        "replacement": "Değiştirme",
+        "replacementHint": "Gruplar için $1, $2…, adlandırılmış gruplar için $<ad>, eşleşmenin tamamı için $& ve dolar işareti için $$ kullanın.",
+        "invalid": "Geçersiz desen:",
+        "running": "Deneniyor…",
+        "timeout": "Durduruldu: desen 2 saniyeden uzun sürdü. Muhtemelen aşırı geri izleme yapıyor ((a+)+ gibi iç içe tekrarlar); daha belirgin bir desen deneyin.",
+        "noMatch": "Eşleşme yok",
+        "matches": {
+          "one": "{count} eşleşme",
+          "other": "{count} eşleşme"
+        },
+        "truncated": "({n} sonrasında durdu)",
+        "firstOnly": "g bayrağı olmadan, JavaScript'te olduğu gibi yalnızca ilk eşleşme bulunur.",
+        "tableCaption": "Eşleşmeler ve yakalanan gruplar",
+        "position": "Konum",
+        "match": "Eşleşme",
+        "group": "Grup {n}",
+        "empty": "(boş)",
+        "tableLimit": "Tablo ilk {n} eşleşmeyi gösterir.",
+        "namedGroups": "Adlandırılmış gruplar: {names}",
+        "replaced": "Değiştirme sonrası sonuç",
+        "engineNote": "Tarayıcınızın JavaScript düzenli ifade motorunu (ECMAScript) kullanır; sonuçlar aynı desenin JavaScript'te yaptığıyla aynıdır. Diğer dillerin regex türleri bazı yerlerde farklıdır."
+      }
+    },
+    "text-diff": {
+      "name": "Metin karşılaştırma",
+      "short": "İki metni karşılaştırın, değişenleri kelime kelime görün.",
+      "metaTitle": "Metin karşılaştırma — iki metin arasındaki farkı bulun",
+      "metaDescription": "İki metni satır satır karşılaştırın; değişen kelimeler vurgulanır, satır içi veya yan yana, isterseniz büyük/küçük harf ya da boşluklar yok sayılır. Sonucu yama olarak indirin. Gizli, tarayıcınızda.",
+      "keywords": [
+        "metin karşılaştırma",
+        "iki metni karşılaştır",
+        "fark bulma",
+        "diff aracı",
+        "metin farkı"
+      ],
+      "howTo": [
+        "Orijinal ve değiştirilmiş metni yapıştırın veya açın.",
+        "Seçenekleri belirleyin: büyük/küçük harf veya boşlukları yok say.",
+        "Vurgulanan farkları satır içi veya yan yana okuyun ya da yamayı indirin."
+      ],
+      "faq": [
+        {
+          "q": "Farklar nasıl bulunuyor?",
+          "a": "Eklenen ve silinen satırların en küçük kümesini bulan Myers algoritmasıyla; satır içindeki değişen kelimeler de vurgulanır."
+        },
+        {
+          "q": "Boşlukları ve büyük harfleri yok sayabilir miyim?",
+          "a": "Evet. Satır sonundaki veya tüm boşluklar ve harf büyüklüğü yok sayılabilir."
+        },
+        {
+          "q": ".diff dosyası nedir?",
+          "a": "diff -u'nun ürettiği gibi standart birleşik yama; patch ve Git gibi araçlar uygulayabilir."
+        },
+        {
+          "q": "Metnim yükleniyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda, cihazınızdaki bir arka plan iş parçacığında çalışır; yazdığınız veya açtığınız hiçbir şey bir yere gönderilmez."
+        }
+      ],
+      "ui": {
+        "original": "Orijinal",
+        "changed": "Değiştirilmiş",
+        "swap": "Yer değiştir",
+        "ignoreCase": "Büyük/küçük harfi yok say",
+        "whitespace": "Boşluklar",
+        "whitespaceModes": {
+          "exact": "Tam karşılaştır",
+          "trailing": "Satır sonlarında yok say",
+          "all": "Tüm boşlukları yok say"
+        },
+        "prompt": "Karşılaştırmak için iki metni yapıştırın veya açın.",
+        "comparing": "Karşılaştırılıyor…",
+        "identical": "Fark yok",
+        "newlineOnly": "Tek fark, metnin sonundaki satır sonu.",
+        "added": {
+          "one": "{count} satır eklendi",
+          "other": "{count} satır eklendi"
+        },
+        "removed": {
+          "one": "{count} satır silindi",
+          "other": "{count} satır silindi"
+        },
+        "view": "Görünüm",
+        "views": {
+          "inline": "Satır içi",
+          "split": "Yan yana"
+        },
+        "onlyChanges": "Yalnızca değişiklikler",
+        "skipped": {
+          "one": "{count} değişmeyen satır",
+          "other": "{count} değişmeyen satır"
+        },
+        "removedLine": "silindi",
+        "addedLine": "eklendi",
+        "tableCaption": "Satır satır farklar",
+        "rowLimit": "İlk {n} satır gösteriliyor; indirilen yama tüm değişiklikleri içerir.",
+        "downloadPatch": "Yamayı indir (.diff)",
+        "copyPatch": "Yamayı kopyala",
+        "fileA": "orijinal",
+        "fileB": "degistirilmis",
+        "fileName": "metin-farki"
+      }
+    },
+    "code-diff": {
+      "name": "Kod karşılaştırma",
+      "short": "Kodun iki sürümünü yan yana karşılaştırın, yama alın.",
+      "metaTitle": "Kod karşılaştırma — kodu yan yana karşılaştırın, birleşik yama alın",
+      "metaDescription": "Kaynak kodun iki sürümünü satır numaraları ve vurgulanan değişen kelimelerle yan yana karşılaştırın, değişmeyen satırları katlayın ve birleşik .diff yamasını indirin. Gizli, tarayıcınızda.",
+      "keywords": [
+        "kod karşılaştırma",
+        "kod farkı",
+        "diff online",
+        "yan yana karşılaştırma",
+        "unified diff yama"
+      ],
+      "howTo": [
+        "Dosyanın eski ve yeni sürümünü yapıştırın veya açın.",
+        "Yan yana veya satır içi görünümü ve yalnızca değişikliklerin gösterilip gösterilmeyeceğini seçin.",
+        "Birleşik yamayı indirin veya kopyalayın."
+      ],
+      "faq": [
+        {
+          "q": "Programlama dilimi anlıyor mu?",
+          "a": "Satırları ve kelimeleri karşılaştırır; bu her dilde ve her düz metin biçiminde (kod, JSON, CSV, yapılandırma dosyaları) çalışır."
+        },
+        {
+          "q": "Yamayı uygulayabilir miyim?",
+          "a": "Evet. .diff dosyası patch veya git apply'ın kullanabileceği standart bir birleşik farktır; içindeki dosya adları geneldir, bu yüzden -p0 kullanmanız veya adları düzenlemeniz gerekebilir."
+        },
+        {
+          "q": "Girinti değişikliklerini yok sayabilir mi?",
+          "a": "Yalnızca boşluk ve sekmelerde farklı olan satırları aynı saymak için “Tüm boşlukları yok say”ı seçin."
+        },
+        {
+          "q": "Metnim yükleniyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda, cihazınızdaki bir arka plan iş parçacığında çalışır; yazdığınız veya açtığınız hiçbir şey bir yere gönderilmez."
+        }
+      ],
+      "ui": {
+        "original": "Orijinal",
+        "changed": "Değiştirilmiş",
+        "swap": "Yer değiştir",
+        "ignoreCase": "Büyük/küçük harfi yok say",
+        "whitespace": "Boşluklar",
+        "whitespaceModes": {
+          "exact": "Tam karşılaştır",
+          "trailing": "Satır sonlarında yok say",
+          "all": "Tüm boşlukları yok say"
+        },
+        "prompt": "Karşılaştırmak için iki metni yapıştırın veya açın.",
+        "comparing": "Karşılaştırılıyor…",
+        "identical": "Fark yok",
+        "newlineOnly": "Tek fark, metnin sonundaki satır sonu.",
+        "added": {
+          "one": "{count} satır eklendi",
+          "other": "{count} satır eklendi"
+        },
+        "removed": {
+          "one": "{count} satır silindi",
+          "other": "{count} satır silindi"
+        },
+        "view": "Görünüm",
+        "views": {
+          "inline": "Satır içi",
+          "split": "Yan yana"
+        },
+        "onlyChanges": "Yalnızca değişiklikler",
+        "skipped": {
+          "one": "{count} değişmeyen satır",
+          "other": "{count} değişmeyen satır"
+        },
+        "removedLine": "silindi",
+        "addedLine": "eklendi",
+        "tableCaption": "Satır satır farklar",
+        "rowLimit": "İlk {n} satır gösteriliyor; indirilen yama tüm değişiklikleri içerir.",
+        "downloadPatch": "Yamayı indir (.diff)",
+        "copyPatch": "Yamayı kopyala",
+        "fileA": "orijinal",
+        "fileB": "degistirilmis",
+        "fileName": "kod-farki"
+      }
     }
   }
 }

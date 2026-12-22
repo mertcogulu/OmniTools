@@ -16,7 +16,7 @@ test.describe("site", () => {
 
   test("home shows real counts and only released tools", async ({ page }) => {
     await page.goto("/en/");
-    await expect(page.getByText("80 tools ready to use · 420 more on the roadmap")).toBeVisible();
+    await expect(page.getByText("83 tools ready to use · 417 more on the roadmap")).toBeVisible();
     await expect(page.getByRole("link", { name: /Merge PDF/ }).first()).toBeVisible();
     // Planned tools are never links.
     await expect(page.locator('a[href*="/tools/crop-pdf-pages"]')).toHaveCount(0);
@@ -153,6 +153,20 @@ test.describe("site", () => {
     await page.goto("/en/tools/unix-timestamp-converter/");
     await page.getByTestId("time-input").fill("1700000000");
     await expect(page.getByTestId("time-iso")).toBeVisible();
+    await expectNoSeriousA11yViolations(page);
+  });
+
+  test("no serious accessibility violations in the regex tester and diff tools", async ({ page }) => {
+    await page.goto("/en/tools/regex-tester/");
+    await page.getByTestId("regex-use-replace").check();
+    await expect(page.getByTestId("regex-replaced")).toBeVisible();
+    await expectNoSeriousA11yViolations(page);
+    await page.goto("/tr/tools/code-diff/");
+    await page.getByTestId("diff-a").fill("a\nb\nc");
+    await page.getByTestId("diff-b").fill("a\nB\nc\nd");
+    await expect(page.getByTestId("diff-table")).toBeVisible();
+    await expectNoSeriousA11yViolations(page);
+    await page.getByRole("button", { name: "Satır içi" }).click();
     await expectNoSeriousA11yViolations(page);
   });
 

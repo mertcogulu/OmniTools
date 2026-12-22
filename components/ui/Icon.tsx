@@ -9,7 +9,8 @@ import {
   Ruler, Grid2x2, Beaker, Weight, Thermometer, Gauge, Wind, Zap, Plug, TriangleRight, HardDrive,
   Percent, TrendingUp, Divide, Asterisk, SquareFunction, Atom,
   Tag, Receipt, HandCoins, Split, Landmark, PiggyBank,
-  Cake, CalendarRange, CalendarPlus, CalendarCheck, type LucideIcon,
+  Cake, CalendarRange, CalendarPlus, CalendarCheck,
+  Regex, Diff, FileDiff, type LucideIcon,
 } from "lucide-react";
 import type { IconName } from "./icon-names";
 
@@ -25,6 +26,7 @@ const ICONS: Record<IconName, LucideIcon> = {
   Percent, TrendingUp, Divide, Asterisk, SquareFunction, Atom,
   Tag, Receipt, HandCoins, Split, Landmark, PiggyBank,
   Cake, CalendarRange, CalendarPlus, CalendarCheck,
+  Regex, Diff, FileDiff,
 };
 
 export function Icon({ name, className, size = 20 }: { name: IconName; className?: string; size?: number }) {

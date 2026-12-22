@@ -92,6 +92,9 @@ const loaders = {
   "date-difference-calculator": dynamic(() => import("./dates/DateTools").then((m) => m.DateDifferenceTool), { ssr: false, loading: () => <ToolLoading /> }),
   "add-days-to-date": dynamic(() => import("./dates/DateTools").then((m) => m.AddToDateTool), { ssr: false, loading: () => <ToolLoading /> }),
   "business-days-calculator": dynamic(() => import("./dates/DateTools").then((m) => m.BusinessDaysTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "regex-tester": dynamic(() => import("./regex/RegexTool").then((m) => m.RegexTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "text-diff": dynamic(() => import("./diff/DiffTool").then((m) => m.TextDiffTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "code-diff": dynamic(() => import("./diff/DiffTool").then((m) => m.CodeDiffTool), { ssr: false, loading: () => <ToolLoading /> }),
   "qr-code-generator": dynamic(() => import("./qr/QrTool").then((m) => m.QrTool), { ssr: false, loading: () => <ToolLoading /> }),
 } as unknown as Record<string, ComponentType<ToolUiProps<InputSpec>>>;
 
