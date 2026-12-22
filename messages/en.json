@@ -103,7 +103,7 @@
       "not_pdf": "This file isn't a PDF. Its content doesn't start with a PDF header, whatever the file name says.",
       "wrong_format": "This file isn't a {formats} image. Its content says otherwise, whatever the file name says.",
       "corrupt_image": "This image appears to be damaged and couldn't be read.",
-      "image_too_large": "This PNG has more than {pixels} megapixels, too many to process safely in your browser. Scale it down first.",
+      "image_too_large": "This image has more than {pixels} megapixels, too many to process safely in your browser. Scale it down first.",
       "encrypted": "This PDF is password-protected. Remove the password in the program that created it, then try again.",
       "corrupt": "This PDF appears to be damaged and couldn't be read.",
       "empty_file": "This file is empty.",
@@ -116,7 +116,9 @@
       "aborted": "Cancelled. Nothing was saved.",
       "worker_unavailable": "Your browser blocked background processing. Try a current version of Chrome, Firefox, Safari or Edge.",
       "out_of_memory": "Your device ran out of memory. Try fewer or smaller files.",
-      "unknown": "Something went wrong while processing. Your files never left your device."
+      "unknown": "Something went wrong while processing. Your files never left your device.",
+      "output_too_large": "The result would be larger than browsers can draw ({pixels} megapixels or 16,384 pixels per side). Choose a smaller size.",
+      "unsupported_output": "Your browser can't save images in this format. Try a current version of Chrome, Firefox, Safari or Edge."
     },
     "favorites": {
       "add": "Add to favorites",
@@ -254,6 +256,49 @@
       },
       "fitNote": "Images are scaled down to fit the page and centred. They are never enlarged, and photos are turned upright as your camera recorded.",
       "naturalNote": "Each page takes the size of its image (at 96 pixels per inch). Photos are turned upright as your camera recorded."
+    },
+    "imageTool": {
+      "checking": "Checking…",
+      "fileError": "Can't be used",
+      "removeInvalid": "Remove the images marked “Can't be used” to continue.",
+      "invalidSize": "Enter a size to continue.",
+      "tooBig": "A result would be too large to draw (over {pixels} megapixels). Choose a smaller size.",
+      "progress": "Processing image {done} of {total}…",
+      "resultSummary": "{files} · {before} → {after}",
+      "saved": "{percent}% smaller",
+      "metadataNote": "Only the pixels are saved: camera details and location (EXIF) are not copied.",
+      "downloadAll": "Download all as ZIP ({size})",
+      "kept": "original kept, it was already smaller",
+      "pngNote": "PNG is lossless: the picture stays exactly as it is, but the file is usually larger than the JPG.",
+      "resizeBy": "Resize by",
+      "resizeModes": {
+        "percent": "Percentage",
+        "width": "Width",
+        "height": "Height",
+        "fit": "Fit inside a box",
+        "exact": "Exact size"
+      },
+      "percent": "Scale",
+      "width": "Width",
+      "height": "Height",
+      "ratioNote": "The aspect ratio is kept, so the picture isn't stretched.",
+      "exactNote": "The picture is stretched if the new shape differs from the original.",
+      "maxSide": "Longest side",
+      "keepSize": "Keep the size",
+      "quality": "Quality",
+      "qualityHint": "Higher keeps more detail; lower makes a smaller file. 85–92 looks like the original for most photos.",
+      "compressHint": "Around 70–80 is usually hard to tell from the original and much smaller. If a photo can't get smaller, the original is kept.",
+      "background": "Background",
+      "backgroundHint": "JPG has no transparency: transparent parts are filled with this colour.",
+      "changeImage": "Use another image",
+      "cropFrame": "Crop area: {width} × {height} pixels at {x}, {y}",
+      "cropHelp": "Drag the frame or its corners. With the frame focused, the arrow keys move it (Shift moves 10 pixels).",
+      "aspect": "Aspect ratio",
+      "aspectFree": "Free",
+      "aspectOriginal": "Original",
+      "cropNumbers": "Crop area in pixels",
+      "x": "Left",
+      "y": "Top"
     }
   },
   "home": {
@@ -875,6 +920,226 @@
         "dropTitle": "Drop PNG images here",
         "action": "Create PDF",
         "resultTitle": "Your PDF is ready"
+      }
+    },
+    "jpg-to-png": {
+      "name": "JPG to PNG",
+      "short": "Convert JPG images to lossless PNG files.",
+      "metaTitle": "JPG to PNG — convert images online, free and private",
+      "metaDescription": "Convert JPG photos to PNG in your browser. Batch conversion, phone photos turned upright. No upload, no sign-up, no watermark.",
+      "keywords": [
+        "jpg to png",
+        "convert jpg to png",
+        "jpeg to png",
+        "jpg to png converter",
+        "image converter"
+      ],
+      "howTo": [
+        "Add one or more JPG images.",
+        "Choose “Convert to PNG”.",
+        "Download the PNG, or all of them as one ZIP."
+      ],
+      "faq": [
+        {
+          "q": "Are my images uploaded?",
+          "a": "No. Your browser converts them on your device; nothing is sent to a server."
+        },
+        {
+          "q": "Will the quality change?",
+          "a": "No further loss: PNG stores the pixels exactly. It can't restore detail the JPG already lost, and the file is usually larger."
+        },
+        {
+          "q": "Does PNG make the background transparent?",
+          "a": "No. A JPG has no transparency, so the PNG keeps the same opaque picture."
+        },
+        {
+          "q": "What happens to camera data?",
+          "a": "Phone photos are turned upright, then only the pixels are saved. Camera details and location aren't copied."
+        }
+      ],
+      "ui": {
+        "addFiles": "Add JPG images",
+        "dropTitle": "Drop JPG images here",
+        "action": "Convert to PNG",
+        "resultTitle": "Your PNG images are ready",
+        "suffix": "png",
+        "zipName": "png-images"
+      }
+    },
+    "png-to-jpg": {
+      "name": "PNG to JPG",
+      "short": "Convert PNG images to smaller JPG files.",
+      "metaTitle": "PNG to JPG — convert images online, free and private",
+      "metaDescription": "Convert PNG images to JPG in your browser. Choose the quality and the colour behind transparent areas. No upload, no sign-up, no watermark.",
+      "keywords": [
+        "png to jpg",
+        "convert png to jpg",
+        "png to jpeg",
+        "png to jpg converter",
+        "image converter"
+      ],
+      "howTo": [
+        "Add one or more PNG images.",
+        "Choose the quality and, for transparent images, a background colour.",
+        "Choose “Convert to JPG” and download."
+      ],
+      "faq": [
+        {
+          "q": "Are my images uploaded?",
+          "a": "No. Your browser converts them on your device; nothing is sent to a server."
+        },
+        {
+          "q": "What happens to transparent parts?",
+          "a": "JPG has no transparency, so they are filled with the background colour you choose, white by default."
+        },
+        {
+          "q": "Which quality should I pick?",
+          "a": "90 is a good default for photos and screenshots. Lower values make smaller files with more visible artefacts."
+        },
+        {
+          "q": "Why is text in my screenshot a little blurry?",
+          "a": "JPG is made for photos. For sharp text and graphics, keep PNG."
+        }
+      ],
+      "ui": {
+        "addFiles": "Add PNG images",
+        "dropTitle": "Drop PNG images here",
+        "action": "Convert to JPG",
+        "resultTitle": "Your JPG images are ready",
+        "suffix": "jpg",
+        "zipName": "jpg-images"
+      }
+    },
+    "resize-image": {
+      "name": "Resize image",
+      "short": "Change the size of JPG, PNG and WebP images in pixels or percent.",
+      "metaTitle": "Resize image — change image size online, free and private",
+      "metaDescription": "Resize JPG, PNG and WebP images by percentage, width, height or an exact size, one or many at once. Runs in your browser: no upload, no watermark.",
+      "keywords": [
+        "resize image",
+        "image resizer",
+        "resize photo",
+        "change image size",
+        "resize jpg"
+      ],
+      "howTo": [
+        "Add one or more images.",
+        "Choose how to resize: percentage, width, height, a box or an exact size.",
+        "Choose “Resize” and download the result."
+      ],
+      "faq": [
+        {
+          "q": "Are my images uploaded?",
+          "a": "No. They are resized by your browser on your device."
+        },
+        {
+          "q": "Will my image be stretched?",
+          "a": "Not unless you pick “Exact size” with a different shape. All other options keep the aspect ratio."
+        },
+        {
+          "q": "Can I make an image bigger?",
+          "a": "Yes, but enlarging can't add detail: the result looks softer."
+        },
+        {
+          "q": "Which format do I get?",
+          "a": "The same as the original: JPG stays JPG, PNG stays PNG, WebP stays WebP."
+        }
+      ],
+      "ui": {
+        "addFiles": "Add images",
+        "dropTitle": "Drop images here",
+        "action": "Resize",
+        "resultTitle": "Your resized images are ready",
+        "suffix": "resized",
+        "zipName": "resized-images"
+      }
+    },
+    "crop-image": {
+      "name": "Crop image",
+      "short": "Cut an image to the area you want, freely or to a set aspect ratio.",
+      "metaTitle": "Crop image — crop photos online, free and private",
+      "metaDescription": "Crop JPG, PNG and WebP images with a draggable frame or exact pixels. Presets for 1:1, 4:3, 16:9 and more. Runs in your browser: no upload.",
+      "keywords": [
+        "crop image",
+        "crop photo",
+        "image cropper",
+        "crop picture",
+        "crop jpg"
+      ],
+      "howTo": [
+        "Add an image.",
+        "Drag the frame, pick an aspect ratio or type exact pixels.",
+        "Choose “Crop” and download the result."
+      ],
+      "faq": [
+        {
+          "q": "Is my image uploaded?",
+          "a": "No. It is cropped by your browser on your device."
+        },
+        {
+          "q": "Does cropping reduce quality?",
+          "a": "The kept area keeps its pixels. JPG and WebP images are saved again at high quality, PNG stays lossless."
+        },
+        {
+          "q": "Can I use the keyboard?",
+          "a": "Yes. Focus the frame and move it with the arrow keys, or type the position and size in pixels."
+        },
+        {
+          "q": "Which format do I get?",
+          "a": "The same as the original."
+        }
+      ],
+      "ui": {
+        "addFiles": "Add an image",
+        "dropTitle": "Drop an image here",
+        "action": "Crop",
+        "resultTitle": "Your cropped image is ready",
+        "suffix": "cropped",
+        "zipName": "cropped-images"
+      }
+    },
+    "compress-jpg": {
+      "name": "Compress JPG",
+      "short": "Make JPG photos smaller while keeping them looking good.",
+      "metaTitle": "Compress JPG — reduce JPEG file size online, free and private",
+      "metaDescription": "Compress JPG photos in your browser: choose the quality and, if you like, a maximum size. Batch compression, no upload, no sign-up, no watermark.",
+      "keywords": [
+        "compress jpg",
+        "compress jpeg",
+        "reduce jpg size",
+        "jpg compressor",
+        "compress photo"
+      ],
+      "howTo": [
+        "Add one or more JPG photos.",
+        "Choose the quality and, optionally, a maximum longest side.",
+        "Choose “Compress” and download the smaller files."
+      ],
+      "faq": [
+        {
+          "q": "Are my photos uploaded?",
+          "a": "No. Your browser compresses them on your device."
+        },
+        {
+          "q": "How much smaller will they get?",
+          "a": "It depends on the photo. Phone photos often shrink by half or more at quality 75; reducing the size saves even more. The result shows the exact saving."
+        },
+        {
+          "q": "Can a file get bigger?",
+          "a": "No. If a photo is already more compressed than your setting, the original is kept."
+        },
+        {
+          "q": "Is the location removed?",
+          "a": "Yes. Only the pixels are saved, so camera details and GPS location are not in the compressed file."
+        }
+      ],
+      "ui": {
+        "addFiles": "Add JPG photos",
+        "dropTitle": "Drop JPG photos here",
+        "action": "Compress",
+        "resultTitle": "Your compressed photos are ready",
+        "suffix": "compressed",
+        "zipName": "compressed-photos"
       }
     }
   }

@@ -70,6 +70,8 @@ describe("tool registry", () => {
       ["split-pdf", "extract-pdf-pages", "delete-pdf-pages", "reorder-pdf-pages", "rotate-pdf-pages", "pdf-to-png", "pdf-to-text"],
       // Images to PDF (ImagesToPdfTool).
       ["jpg-to-pdf", "png-to-pdf"],
+      // Image tools (ImageTool).
+      ["jpg-to-png", "png-to-jpg", "resize-image", "crop-image", "compress-jpg"],
     ];
     for (const slugs of groups)
       for (const l of LOCALES) {

@@ -132,7 +132,7 @@ export default async function ToolPage({ params }: Props) {
               </div>
               <div className="flex gap-2">
                 <dt className="text-muted flex items-center gap-1.5"><FileOutput size={16} aria-hidden="true" />{m.common.tool.output}:</dt>
-                <dd className="font-medium">{tool.output.extension.replace(".", "").toUpperCase()}</dd>
+                <dd className="font-medium">{tool.output.extension.replace(/\./g, "").toUpperCase()}</dd>
               </div>
             </dl>
           </div>

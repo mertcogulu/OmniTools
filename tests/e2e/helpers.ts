@@ -59,3 +59,38 @@ export async function downloadResult(page: Page, file: string): Promise<{ path: 
   await download.saveAs(path);
   return { path, name: download.suggestedFilename() };
 }
+
+/** Width and height stored in a PNG or JPEG file's header. */
+export function imageSize(bytes: Uint8Array): { width: number; height: number } {
+  if (bytes[0] === 0x89) {
+    const v = new DataView(bytes.buffer, bytes.byteOffset);
+    return { width: v.getUint32(16), height: v.getUint32(20) };
+  }
+  for (let i = 2; i + 9 < bytes.length; ) {
+    if (bytes[i] !== 0xff) throw new Error("Not a JPEG");
+    const marker = bytes[i + 1];
+    const length = (bytes[i + 2] << 8) | bytes[i + 3];
+    if (marker >= 0xc0 && marker <= 0xc3) return { height: (bytes[i + 5] << 8) | bytes[i + 6], width: (bytes[i + 7] << 8) | bytes[i + 8] };
+    i += 2 + length;
+  }
+  throw new Error("No JPEG frame header");
+}
+
+/** Decode an image in the browser and read the RGBA value of pixels. */
+export async function pixels(page: Page, bytes: Uint8Array, points: [number, number][]): Promise<number[][]> {
+  return page.evaluate(
+    async ({ data, points }) => {
+      const bitmap = await createImageBitmap(new Blob([new Uint8Array(data)]));
+      const canvas = new OffscreenCanvas(bitmap.width, bitmap.height);
+      const ctx = canvas.getContext("2d")!;
+      ctx.drawImage(bitmap, 0, 0);
+      return points.map(([x, y]) => Array.from(ctx.getImageData(x, y, 1, 1).data));
+    },
+    { data: Array.from(bytes), points },
+  );
+}
+
+/** True when two colours are within `tolerance` per channel (lossy formats). */
+export function near(actual: number[], expected: number[], tolerance = 40): boolean {
+  return expected.every((v, i) => Math.abs(actual[i] - v) <= tolerance);
+}

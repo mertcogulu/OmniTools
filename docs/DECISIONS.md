@@ -148,3 +148,17 @@ They are fetched only when a document needs them and only from this origin (CSP 
 and Foxit fonts (BSD-style) are listed in THIRD_PARTY_NOTICES.md. **Pending the owner's review:**
 the Liberation Sans fonts (GPL-2.0 with font exception) are *not* copied, so PDF.js uses system
 fonts for non-embedded Helvetica/Arial, as before.
+
+## D-016 — Image tools on the browser's own codecs (2026-12-22)
+JPG to PNG, PNG to JPG, Resize, Crop and Compress JPG share one engine (`tools/image/shared`)
+that decodes with `createImageBitmap` (EXIF orientation applied) and encodes with
+`OffscreenCanvas.convertToBlob` in a worker, falling back to the main thread where workers can't
+draw. No codec library is added: browsers already ship well-tested JPEG/PNG/WebP codecs, which
+keeps the download small. Consequences, all disclosed in the UI: output contains only pixels
+(EXIF, including GPS, is not copied — a privacy plus, but camera details are lost); JPEG output
+quality follows the browser's encoder, so byte sizes differ between browsers; transparent areas
+become a chosen background colour in JPEG. Compress JPG keeps the original when re-encoding
+would not make it smaller. Large downscales halve in steps to avoid aliasing. Limits: input up to
+100 MP, output up to 16.7 MP and 16 384 px per side (iOS Safari canvas limits); larger targets
+are blocked before running. A WASM encoder (e.g. MozJPEG) could compress further and is a
+candidate for later; it would need a CSP change (`wasm-unsafe-eval`) and its own decision.

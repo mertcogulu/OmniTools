@@ -20,6 +20,11 @@ const loaders: Record<string, ComponentType<ToolUiProps>> = {
   "pdf-to-text": dynamic(() => import("./pdf/page-ops/tools").then((m) => m.PdfToTextTool), { ssr: false, loading: () => <ToolLoading /> }),
   "jpg-to-pdf": dynamic(() => import("./pdf/images-to-pdf/ImagesToPdfTool").then((m) => m.ImagesToPdfTool), { ssr: false, loading: () => <ToolLoading /> }),
   "png-to-pdf": dynamic(() => import("./pdf/images-to-pdf/ImagesToPdfTool").then((m) => m.ImagesToPdfTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "jpg-to-png": dynamic(() => import("./image/tools").then((m) => m.JpgToPngTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "png-to-jpg": dynamic(() => import("./image/tools").then((m) => m.PngToJpgTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "resize-image": dynamic(() => import("./image/tools").then((m) => m.ResizeImageTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "crop-image": dynamic(() => import("./image/tools").then((m) => m.CropImageTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "compress-jpg": dynamic(() => import("./image/tools").then((m) => m.CompressJpgTool), { ssr: false, loading: () => <ToolLoading /> }),
 };
 
 export function ToolRenderer(props: ToolUiProps) {
