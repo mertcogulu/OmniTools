@@ -16,7 +16,7 @@ test.describe("site", () => {
 
   test("home shows real counts and only released tools", async ({ page }) => {
     await page.goto("/en/");
-    await expect(page.getByText("132 tools ready to use · 368 more on the roadmap")).toBeVisible();
+    await expect(page.getByText("135 tools ready to use · 365 more on the roadmap")).toBeVisible();
     await expect(page.getByRole("link", { name: /Merge PDF/ }).first()).toBeVisible();
     // Planned tools are never links.
     await expect(page.locator('a[href*="/tools/crop-pdf-pages"]')).toHaveCount(0);
@@ -159,6 +159,18 @@ test.describe("site", () => {
     await page.getByTestId("time-input").fill("1700000000");
     await expect(page.getByTestId("time-iso")).toBeVisible();
     await expectNoSeriousA11yViolations(page);
+  });
+
+  test("no serious accessibility violations in the Pomodoro and SEO tools", async ({ page }) => {
+    for (const [path, id] of [
+      ["/en/tools/pomodoro-timer/", "pomo-display"],
+      ["/tr/tools/robots-txt-generator/", "robots-output"],
+      ["/ru/tools/hreflang-tag-generator/", "hl-output"],
+    ]) {
+      await page.goto(path);
+      await expect(page.getByTestId(id)).toBeVisible();
+      await expectNoSeriousA11yViolations(page);
+    }
   });
 
   test("no serious accessibility violations in the web developer tools", async ({ page }) => {

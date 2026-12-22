@@ -144,6 +144,9 @@ const loaders = {
   "url-slug-generator": dynamic(() => import("./web/tools").then((m) => m.SlugGeneratorTool), { ssr: false, loading: () => <ToolLoading /> }),
   "http-header-formatter": dynamic(() => import("./web/tools").then((m) => m.HeaderFormatterTool), { ssr: false, loading: () => <ToolLoading /> }),
   "cookie-attribute-inspector": dynamic(() => import("./web/tools").then((m) => m.CookieInspectorTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "pomodoro-timer": dynamic(() => import("./dates/TimeTools").then((m) => m.PomodoroTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "robots-txt-generator": dynamic(() => import("./web/tools").then((m) => m.RobotsGeneratorTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "hreflang-tag-generator": dynamic(() => import("./web/tools").then((m) => m.HreflangGeneratorTool), { ssr: false, loading: () => <ToolLoading /> }),
   "qr-code-generator": dynamic(() => import("./qr/QrTool").then((m) => m.QrTool), { ssr: false, loading: () => <ToolLoading /> }),
 } as unknown as Record<string, ComponentType<ToolUiProps<InputSpec>>>;
 

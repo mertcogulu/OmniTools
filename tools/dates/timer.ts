@@ -73,3 +73,23 @@ export function parseDuration(h: string, m: string, s: string): number | null {
   const ms = ((vals[0] * 60 + vals[1]) * 60 + vals[2]) * 1000;
   return ms > 0 && ms <= 100 * 3_600_000 ? ms : null;
 }
+
+export type PomodoroPhase = "focus" | "short" | "long";
+
+/**
+ * What follows a finished phase. A finished focus session counts towards the cycle; every
+ * `longEvery`-th one is followed by a long break, the others by a short break.
+ */
+export function nextPomodoro(phase: PomodoroPhase, completed: number, longEvery: number): { phase: PomodoroPhase; completed: number } {
+  if (phase !== "focus") return { phase: "focus", completed };
+  const done = completed + 1;
+  return { phase: longEvery > 0 && done % longEvery === 0 ? "long" : "short", completed: done };
+}
+
+/** Reads a whole number of minutes between 1 and 180; null if it isn't one. */
+export function parseMinutes(s: string): number | null {
+  const t = s.trim();
+  if (!/^\d{1,3}$/.test(t)) return null;
+  const n = Number(t);
+  return n >= 1 && n <= 180 ? n : null;
+}
