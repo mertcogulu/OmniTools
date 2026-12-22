@@ -540,3 +540,16 @@ direction; "Detect" sorts numerically only when every non-empty cell is a number
 deduplicator compares whole rows or chosen columns, trims spaces, and keeps the first or last
 copy in the original order. Transpose pads short rows first so values never shift. Results keep
 the input's delimiter.
+
+## D-043 — Web developer tools follow the standards plus current browser rules (2026-12-22)
+The MAC validator accepts the four common EUI-48 notations, rejects mixed separators and reports
+the multicast and locally-administered bits; it shows the OUI but no vendor name, because that
+needs the IEEE registry (a large download we don't ship). Slugs transliterate Turkish letters,
+Cyrillic (a simplified BGN/PCGN scheme: щ → shch, ю → yu, the form most sites use) and Latin
+letters Unicode can't decompose (ß, æ, ø, ł …); characters with no Latin form are dropped and
+counted, or kept on request. The header formatter parses HTTP/1.1 blocks, HTTP/2 pseudo-headers
+and folded lines, flags names that aren't RFC 9110 tokens and headers that shouldn't repeat, and
+only reports whether common security headers are present, not whether their values are strict.
+The cookie inspector parses Set-Cookie per RFC 6265 and applies what browsers do today: SameSite
+defaults to Lax, SameSite=None and Partitioned need Secure, the __Secure-/__Host- prefix rules,
+Max-Age over Expires, and the 400-day lifetime cap.

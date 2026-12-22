@@ -7204,6 +7204,311 @@
       "ui": {
         "outputLabel": "Transposed CSV"
       }
+    },
+    "mac-address-validator": {
+      "name": "MAC address validator",
+      "short": "Check MAC addresses, convert their notation and see what kind of address each is.",
+      "metaTitle": "MAC address validator and formatter",
+      "metaDescription": "Validate MAC addresses in any notation, convert them to colons, hyphens or Cisco dots, and see unicast/multicast and universal/local (randomized) bits. Private, in your browser.",
+      "keywords": [
+        "mac address validator",
+        "mac address format converter",
+        "check mac address",
+        "mac address lookup format",
+        "random mac address check"
+      ],
+      "howTo": [
+        "Paste one or more MAC addresses, one per line.",
+        "Choose the output notation.",
+        "Read the type of each address and copy the normalized list."
+      ],
+      "faq": [
+        {
+          "q": "Which notations are accepted?",
+          "a": "Colons (00:1A:2B:3C:4D:5E), hyphens (00-1A-…), Cisco dots (001a.2b3c.4d5e) and plain hex (001A2B3C4D5E), in upper or lower case."
+        },
+        {
+          "q": "What does “locally administered” mean?",
+          "a": "The second-lowest bit of the first byte is set: the address was assigned by software, not burned in by the vendor. Phones and laptops use such random addresses on Wi-Fi for privacy."
+        },
+        {
+          "q": "Can it show the manufacturer?",
+          "a": "It shows the OUI (the vendor prefix) but not the vendor name, which would need downloading the IEEE registry."
+        },
+        {
+          "q": "Is my data uploaded?",
+          "a": "No. Everything is checked in your browser; nothing you paste is uploaded, stored or logged."
+        }
+      ],
+      "ui": {
+        "input": "MAC addresses, one per line",
+        "hint": "Accepts 00:1A:2B:3C:4D:5E, 00-1A-2B-3C-4D-5E, 001A.2B3C.4D5E and 001A2B3C4D5E.",
+        "notation": "Output notation",
+        "notations": {
+          "colon": "Colons (00:1A:2B:…)",
+          "hyphen": "Hyphens (00-1A-2B-…)",
+          "dot": "Cisco dots (001a.2b3c.…)",
+          "bare": "No separators"
+        },
+        "summary": "{valid}, {invalid}",
+        "validCount": {
+          "one": "{count} valid",
+          "other": "{count} valid"
+        },
+        "invalidCount": {
+          "one": "{count} invalid",
+          "other": "{count} invalid"
+        },
+        "columns": {
+          "input": "Input",
+          "result": "Result",
+          "type": "Type",
+          "admin": "Administered",
+          "oui": "OUI (vendor prefix)"
+        },
+        "valid": "Valid:",
+        "types": {
+          "unicast": "Unicast",
+          "multicast": "Multicast",
+          "broadcast": "Broadcast",
+          "zero": "All zeros (unset)"
+        },
+        "admin": {
+          "universal": "Universally (by the vendor)",
+          "local": "Locally (set by software)"
+        },
+        "randomHint": "Often a private, randomized address used by phones and laptops on Wi-Fi.",
+        "errors": {
+          "length": "Not 12 hexadecimal digits (6 bytes).",
+          "chars": "Contains characters other than 0–9 and A–F.",
+          "separators": "The separators are mixed or in the wrong places."
+        },
+        "output": "Valid addresses, normalized",
+        "note": "The OUI is the vendor's registered prefix; vendor names aren't looked up because that would need a database download."
+      }
+    },
+    "url-slug-generator": {
+      "name": "URL slug generator",
+      "short": "Turn titles into clean URL slugs, with Turkish and Cyrillic letters transliterated.",
+      "metaTitle": "URL slug generator — SEO-friendly slugs",
+      "metaDescription": "Turn titles into clean, SEO-friendly URL slugs: lowercase, hyphens, accents removed, Turkish and Cyrillic letters transliterated, optional length limit. Many lines at once. Private, in your browser.",
+      "keywords": [
+        "url slug generator",
+        "slugify",
+        "seo friendly url",
+        "title to slug",
+        "permalink generator"
+      ],
+      "howTo": [
+        "Paste one or more titles, one per line.",
+        "Choose the separator, case and maximum length.",
+        "Copy the slugs."
+      ],
+      "faq": [
+        {
+          "q": "How are Turkish and Russian letters handled?",
+          "a": "ç→c, ğ→g, ı and İ→i, ö→o, ş→s, ü→u; Cyrillic follows a simplified BGN/PCGN scheme (ж→zh, щ→shch, ю→yu, я→ya), the form most sites use."
+        },
+        {
+          "q": "How does the length limit work?",
+          "a": "The slug is cut at the last separator before the limit, so no word is split; a single long word is cut at the limit."
+        },
+        {
+          "q": "Can I keep letters like Привет in the URL?",
+          "a": "Yes: turn on “Keep non-Latin letters”. Browsers show them, but they are percent-encoded when copied, so ASCII slugs are easier to share."
+        },
+        {
+          "q": "Is my data uploaded?",
+          "a": "No. Everything is checked in your browser; nothing you paste is uploaded, stored or logged."
+        }
+      ],
+      "ui": {
+        "input": "Titles, one per line",
+        "hint": "Each line becomes one slug.",
+        "separator": "Separator",
+        "separators": {
+          "hyphen": "Hyphen (-)",
+          "underscore": "Underscore (_)"
+        },
+        "maxLength": "Max length",
+        "lowercase": "Lowercase",
+        "unicode": "Keep non-Latin letters",
+        "output": "Slugs",
+        "dropped": {
+          "one": "{count} character had no Latin form and was left out. Turn on “Keep non-Latin letters” to keep it.",
+          "other": "{count} characters had no Latin form and were left out. Turn on “Keep non-Latin letters” to keep them."
+        },
+        "note": "Turkish letters (ç, ğ, ı, İ, ö, ş, ü), Cyrillic and accented Latin letters are converted to plain ASCII; apostrophes are dropped without a gap."
+      }
+    },
+    "http-header-formatter": {
+      "name": "HTTP header formatter",
+      "short": "Clean up raw HTTP headers and turn them into JSON, curl or fetch() code.",
+      "metaTitle": "HTTP header formatter — headers to JSON, curl, fetch",
+      "metaDescription": "Paste raw HTTP request or response headers to clean them up, normalize name case, sort them, and convert to JSON, curl -H arguments or fetch() headers. Checks common security headers. Private, in your browser.",
+      "keywords": [
+        "http header formatter",
+        "headers to json",
+        "headers to curl",
+        "parse http headers",
+        "security headers check"
+      ],
+      "howTo": [
+        "Paste headers from developer tools, curl -i or a log.",
+        "Choose the output format and name case.",
+        "Copy the result and review the security header checklist."
+      ],
+      "faq": [
+        {
+          "q": "Which inputs work?",
+          "a": "HTTP/1.1 blocks with a status or request line, HTTP/2 headers as shown by developer tools (including :status and other pseudo-headers), and folded multi-line values."
+        },
+        {
+          "q": "How are repeated headers handled?",
+          "a": "JSON keeps them as an array; fetch() joins them with a comma, as browsers do. Headers that shouldn't repeat, such as Content-Type, are flagged."
+        },
+        {
+          "q": "What does the security check look at?",
+          "a": "Whether a response sets HSTS, Content-Security-Policy, X-Content-Type-Options: nosniff, clickjacking protection, Referrer-Policy and Permissions-Policy. It doesn't judge each value."
+        },
+        {
+          "q": "Is my data uploaded?",
+          "a": "No. Everything is checked in your browser; nothing you paste is uploaded, stored or logged."
+        }
+      ],
+      "ui": {
+        "input": "Raw HTTP headers",
+        "hint": "Paste headers from the browser's developer tools, curl -i or a log. A status or request line at the top is kept.",
+        "outputFormat": "Output",
+        "outputs": {
+          "text": "Clean text",
+          "json": "JSON",
+          "curl": "curl -H arguments",
+          "fetch": "fetch() headers"
+        },
+        "nameCase": "Header names",
+        "cases": {
+          "canonical": "Title-Case (Content-Type)",
+          "lower": "lowercase (HTTP/2 style)",
+          "keep": "As written"
+        },
+        "sort": "Sort by name",
+        "dropPseudo": "Leave out HTTP/2 pseudo-headers (:status …)",
+        "count": {
+          "one": "{count} header",
+          "other": "{count} headers"
+        },
+        "kinds": {
+          "request": "request",
+          "response": "response",
+          "unknown": "request or response"
+        },
+        "problems": {
+          "no_colon": "Line {line}: no “Name: value” colon, so it was skipped.",
+          "bad_name": "Line {line}: “{name}” has characters not allowed in a header name.",
+          "duplicate": "Line {line}: {name} appears more than once; it normally shouldn't."
+        },
+        "output": "Formatted headers",
+        "securityTitle": "Security headers in this response",
+        "present": "Present",
+        "missing": "Missing",
+        "security": {
+          "strict-transport-security": "Strict-Transport-Security (HTTPS only)",
+          "content-security-policy": "Content-Security-Policy",
+          "x-content-type-options": "X-Content-Type-Options: nosniff",
+          "frame-protection": "Clickjacking protection (X-Frame-Options or frame-ancestors)",
+          "referrer-policy": "Referrer-Policy",
+          "permissions-policy": "Permissions-Policy"
+        },
+        "securityNote": "Only presence is checked, not whether each value is strict enough."
+      }
+    },
+    "cookie-attribute-inspector": {
+      "name": "Cookie attribute inspector",
+      "short": "Explain Set-Cookie headers and find what browsers reject, restrict or change.",
+      "metaTitle": "Set-Cookie inspector — SameSite, Secure, expiry checks",
+      "metaDescription": "Paste Set-Cookie headers to see each cookie's expiry, domain, path, Secure, HttpOnly and SameSite, and find problems: SameSite=None without Secure, __Host- rules, the 400-day cap. Private, in your browser.",
+      "keywords": [
+        "set-cookie inspector",
+        "cookie attribute checker",
+        "samesite cookie check",
+        "cookie expiry calculator",
+        "parse cookie header"
+      ],
+      "howTo": [
+        "Paste one or more Set-Cookie headers, or one Cookie request header.",
+        "Read each cookie's attributes and when it expires.",
+        "Fix the problems flagged in red and amber."
+      ],
+      "faq": [
+        {
+          "q": "Why does SameSite=None need Secure?",
+          "a": "Browsers only allow cross-site cookies over HTTPS; a SameSite=None cookie without Secure is rejected outright."
+        },
+        {
+          "q": "What happens without SameSite?",
+          "a": "Chrome, Edge and other Chromium browsers treat it as Lax: the cookie is sent on top-level navigation but not on most cross-site requests such as iframes or fetch."
+        },
+        {
+          "q": "Why is a long expiry shortened?",
+          "a": "Current browsers cap cookie lifetimes at 400 days from when the cookie is set, whatever Max-Age or Expires says."
+        },
+        {
+          "q": "Is my data uploaded?",
+          "a": "No. Everything is checked in your browser; nothing you paste is uploaded, stored or logged."
+        }
+      ],
+      "ui": {
+        "input": "Set-Cookie headers (one per line) or one Cookie header",
+        "hint": "The “Set-Cookie:” prefix is optional. A line starting with “Cookie:” is read as a request header.",
+        "count": {
+          "one": "{count} cookie",
+          "other": "{count} cookies"
+        },
+        "noName": "(no name)",
+        "attrs": {
+          "name": "Name",
+          "value": "Value",
+          "expires": "Expires",
+          "domain": "Domain",
+          "path": "Path",
+          "unknown": "Unknown attributes"
+        },
+        "session": "When the browser session ends",
+        "deleted": "Immediately — this deletes the cookie",
+        "hostOnly": "This host only (no subdomains)",
+        "defaultPath": "The current path's directory",
+        "sameSiteDefault": "Not set — browsers treat it as Lax",
+        "yes": "Yes",
+        "no": "No",
+        "levels": {
+          "error": "Rejected",
+          "warn": "Warning",
+          "info": "Note"
+        },
+        "issues": {
+          "samesite_none_insecure": "SameSite=None without Secure: browsers reject this cookie.",
+          "secure_prefix": "Names starting with __Secure- must have Secure, or the cookie is rejected.",
+          "host_prefix": "Names starting with __Host- need Secure, Path=/ and no Domain, or the cookie is rejected.",
+          "partitioned_insecure": "Partitioned requires Secure; without it the cookie is rejected.",
+          "empty_name": "The cookie has no name.",
+          "bad_name": "The name contains characters (such as spaces) that aren't allowed.",
+          "samesite_missing": "No SameSite: Chrome, Edge and others treat it as Lax, so it isn't sent on most cross-site requests.",
+          "samesite_invalid": "The SameSite value isn't Strict, Lax or None, so it is ignored.",
+          "not_secure": "No Secure: the cookie is also sent over unencrypted HTTP.",
+          "bad_expires": "The Expires date can't be read, so it is ignored.",
+          "bad_max_age": "Max-Age must be a whole number of seconds, so it is ignored.",
+          "not_httponly": "No HttpOnly: page scripts can read this cookie (fine for preferences, not for session tokens).",
+          "deletes": "The expiry is in the past, so this deletes the cookie.",
+          "capped": "Expiry is more than {days} days away; browsers shorten it to {days} days.",
+          "both_expiry": "Both Max-Age and Expires are set; Max-Age wins.",
+          "domain_dot": "The leading dot in Domain is ignored; the cookie is sent to the domain and all its subdomains."
+        },
+        "requestHeader": "request Cookie header",
+        "duplicate": "Same name sent more than once (different paths or domains)",
+        "requestNote": "A Cookie header carries only names and values; the attributes were set by the server's Set-Cookie headers.",
+        "note": "Rules follow RFC 6265 and current browser behaviour (SameSite default, cookie prefixes, the 400-day limit). Expiry times are shown in your time zone."
+      }
     }
   }
 }

@@ -16,7 +16,7 @@ test.describe("site", () => {
 
   test("home shows real counts and only released tools", async ({ page }) => {
     await page.goto("/en/");
-    await expect(page.getByText("128 tools ready to use · 372 more on the roadmap")).toBeVisible();
+    await expect(page.getByText("132 tools ready to use · 368 more on the roadmap")).toBeVisible();
     await expect(page.getByRole("link", { name: /Merge PDF/ }).first()).toBeVisible();
     // Planned tools are never links.
     await expect(page.locator('a[href*="/tools/crop-pdf-pages"]')).toHaveCount(0);
@@ -159,6 +159,19 @@ test.describe("site", () => {
     await page.getByTestId("time-input").fill("1700000000");
     await expect(page.getByTestId("time-iso")).toBeVisible();
     await expectNoSeriousA11yViolations(page);
+  });
+
+  test("no serious accessibility violations in the web developer tools", async ({ page }) => {
+    for (const [path, id] of [
+      ["/en/tools/mac-address-validator/", "mac-output"],
+      ["/tr/tools/url-slug-generator/", "slug-output"],
+      ["/ru/tools/http-header-formatter/", "hdr-security"],
+      ["/en/tools/cookie-attribute-inspector/", "ck-card"],
+    ]) {
+      await page.goto(path);
+      await expect(page.getByTestId(id).first()).toBeVisible();
+      await expectNoSeriousA11yViolations(page);
+    }
   });
 
   test("no serious accessibility violations in the CSV table tools", async ({ page }) => {
