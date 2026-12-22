@@ -448,3 +448,13 @@ the other from c/q), so tiny roots are not lost to cancellation when b² ≫ 4ac
 coefficients up to 10⁶ it also gives the exact form (p ± q√r)/s with r square-free, or two
 fractions when the roots are rational. a = 0 is solved as a linear equation. The graph is a plain
 inline SVG (decorative; the values are in the text).
+
+## D-035 — URL tools: parser, query builder, UTM builder and remover (2026-12-22)
+The first Internet & Network tools. All four use the browser's WHATWG URL parser and never fetch
+the link (tested). A bare "example.com/x" gets https:// with a visible note. Query strings are
+handled as raw "&"-separated pieces, so parameters that are kept stay exactly as they were
+(their original encoding included); only removed or added ones change. New names and values are
+encoded with encodeURIComponent (spaces as %20), and a parameter with the same name replaces the
+old one. "Tracking" means utm_* plus a short, conservative list of well-known click and mailing
+identifiers (fbclid, gclid, msclkid, …); the remover strips only utm_* unless that wider option is
+ticked. Lines that are not links are left unchanged.

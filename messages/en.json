@@ -5649,6 +5649,231 @@
         "plotCaption": "Graph of y = ax² + bx + c; the dots are the real roots.",
         "formula": "x = (−b ± √(b² − 4ac)) / 2a. Roots are computed in a way that stays accurate when b² is much larger than 4ac."
       }
+    },
+    "url-parser": {
+      "name": "URL parser",
+      "short": "Split a URL into scheme, host, port, path, query parameters and fragment.",
+      "metaTitle": "URL parser — split a link into its parts",
+      "metaDescription": "Paste a URL to see its scheme, host, port, path, decoded query parameters and fragment, with tracking parameters flagged. Uses the browser's standard URL parser. Private, in your browser.",
+      "keywords": [
+        "url parser",
+        "parse url online",
+        "query string parser",
+        "url decoder",
+        "url components"
+      ],
+      "howTo": [
+        "Paste a link.",
+        "Read its parts and copy any one of them.",
+        "Check the query parameters, decoded, with tracking ones flagged."
+      ],
+      "faq": [
+        {
+          "q": "Why is the host in a strange xn-- form?",
+          "a": "Domain names with non-Latin letters are stored in Punycode (xn--…); that is the form browsers actually use."
+        },
+        {
+          "q": "Which parameters are marked as tracking?",
+          "a": "utm_* parameters and well-known click identifiers such as fbclid, gclid and msclkid."
+        },
+        {
+          "q": "Does it open the link?",
+          "a": "No. The text is only parsed; nothing is fetched."
+        },
+        {
+          "q": "Is my link sent anywhere?",
+          "a": "No. Links are taken apart and rebuilt in your browser; nothing is sent, opened or logged."
+        }
+      ],
+      "ui": {
+        "url": "URL",
+        "invalid": "This doesn't look like a valid URL.",
+        "addedScheme": "No scheme was given, so https:// is assumed.",
+        "parts": {
+          "protocol": "Scheme",
+          "username": "User name",
+          "password": "Password",
+          "hostname": "Host",
+          "port": "Port",
+          "origin": "Origin",
+          "path": "Path",
+          "hash": "Fragment (#)"
+        },
+        "defaultPort": "{port} (default)",
+        "segments": "Path segments",
+        "paramCount": {
+          "one": "{count} query parameter",
+          "other": "{count} query parameters"
+        },
+        "key": "Name",
+        "value": "Value",
+        "tracking": "tracking",
+        "decodedNote": "Names and values are shown decoded (%20 and + as spaces). Parameters marked “tracking” are used by analytics and ad platforms."
+      }
+    },
+    "url-query-builder": {
+      "name": "URL query string builder",
+      "short": "Build a URL with correctly encoded query parameters.",
+      "metaTitle": "URL query string builder — add parameters to a link",
+      "metaDescription": "Add name and value pairs to a URL and get a correctly percent-encoded link, keeping the parameters it already has. Private, in your browser.",
+      "keywords": [
+        "query string builder",
+        "url builder",
+        "add parameters to url",
+        "url parameter encoder",
+        "build query string"
+      ],
+      "howTo": [
+        "Enter the base URL (optional).",
+        "Add the parameter names and values.",
+        "Copy the finished URL."
+      ],
+      "faq": [
+        {
+          "q": "How are special characters handled?",
+          "a": "Names and values are percent-encoded, so spaces, &, = and non-Latin letters are safe."
+        },
+        {
+          "q": "What about parameters already in the URL?",
+          "a": "They are kept as they are, unless you add one with the same name, which replaces them."
+        },
+        {
+          "q": "Can I make just the query string?",
+          "a": "Yes. Leave the base URL empty to get ?name=value&…."
+        },
+        {
+          "q": "Is my link sent anywhere?",
+          "a": "No. Links are taken apart and rebuilt in your browser; nothing is sent, opened or logged."
+        }
+      ],
+      "ui": {
+        "base": "Base URL",
+        "baseHint": "Optional. Leave empty to build just the query string.",
+        "params": "Parameters",
+        "keyN": "Name {n}",
+        "valueN": "Value {n}",
+        "removeN": "Remove parameter {n}",
+        "add": "Add parameter",
+        "invalidBase": "The base URL isn't valid.",
+        "result": "Your URL",
+        "encodingNote": "Names and values are percent-encoded (spaces become %20). Parameters already in the base URL are kept, unless you set one with the same name."
+      }
+    },
+    "utm-link-builder": {
+      "name": "UTM link builder",
+      "short": "Create campaign links with utm_source, utm_medium and utm_campaign.",
+      "metaTitle": "UTM link builder — campaign URL generator",
+      "metaDescription": "Build campaign tracking links with utm_source, utm_medium, utm_campaign, utm_term, utm_content and utm_id, correctly encoded. Private, in your browser.",
+      "keywords": [
+        "utm builder",
+        "utm link generator",
+        "campaign url builder",
+        "utm parameters",
+        "google analytics utm"
+      ],
+      "howTo": [
+        "Enter your website URL.",
+        "Fill in source, medium and campaign (and the optional fields).",
+        "Copy the campaign URL."
+      ],
+      "faq": [
+        {
+          "q": "Which fields do I need?",
+          "a": "Source, medium and campaign are the ones analytics tools rely on; term, content and ID are optional."
+        },
+        {
+          "q": "What if the URL already has UTM parameters?",
+          "a": "They are replaced by the new ones; other parameters are kept."
+        },
+        {
+          "q": "Should I use lower case?",
+          "a": "Usually yes: analytics treats “Email” and “email” as different values."
+        },
+        {
+          "q": "Is my link sent anywhere?",
+          "a": "No. Links are taken apart and rebuilt in your browser; nothing is sent, opened or logged."
+        }
+      ],
+      "ui": {
+        "base": "Website URL",
+        "fields": {
+          "source": {
+            "label": "Campaign source",
+            "example": "newsletter, google"
+          },
+          "medium": {
+            "label": "Campaign medium",
+            "example": "email, cpc, social"
+          },
+          "campaign": {
+            "label": "Campaign name",
+            "example": "spring_sale"
+          },
+          "term": {
+            "label": "Campaign term",
+            "example": "running+shoes"
+          },
+          "content": {
+            "label": "Campaign content",
+            "example": "header_link"
+          },
+          "id": {
+            "label": "Campaign ID",
+            "example": "abc.123"
+          }
+        },
+        "invalidBase": "The website URL isn't valid.",
+        "missing": "Recommended: {fields}.",
+        "caseNote": "Analytics tools treat “Email” and “email” as different values, so lower case is usually safest.",
+        "result": "Campaign URL"
+      }
+    },
+    "remove-utm-parameters": {
+      "name": "Remove UTM parameters",
+      "short": "Strip utm_* and other tracking parameters from links.",
+      "metaTitle": "Remove UTM parameters — clean tracking from links",
+      "metaDescription": "Remove utm_source, utm_medium and other UTM parameters, and optionally fbclid, gclid and other click identifiers, from one link or a whole list. Private, in your browser.",
+      "keywords": [
+        "remove utm parameters",
+        "clean url",
+        "strip tracking parameters",
+        "remove fbclid",
+        "link cleaner"
+      ],
+      "howTo": [
+        "Paste one or more links, one per line.",
+        "Choose whether to also remove click identifiers.",
+        "Copy the clean links."
+      ],
+      "faq": [
+        {
+          "q": "Will the link still work?",
+          "a": "Yes. Only tracking parameters are removed; the rest of the link stays exactly as it was."
+        },
+        {
+          "q": "What else can it remove?",
+          "a": "With the option on: click identifiers such as fbclid, gclid, msclkid, yclid, mc_eid and _ga."
+        },
+        {
+          "q": "Can I clean many links at once?",
+          "a": "Yes, one per line; lines that are not links are left untouched."
+        },
+        {
+          "q": "Is my link sent anywhere?",
+          "a": "No. Links are taken apart and rebuilt in your browser; nothing is sent, opened or logged."
+        }
+      ],
+      "ui": {
+        "urls": "Links",
+        "hint": "One link per line. Other lines are left as they are.",
+        "alsoTrackers": "Also remove click identifiers such as fbclid, gclid and msclkid",
+        "noUrls": "No links found.",
+        "summary": {
+          "one": "Removed {count} parameter from {changed} of {urls} links.",
+          "other": "Removed {count} parameters from {changed} of {urls} links."
+        },
+        "result": "Clean links"
+      }
     }
   }
 }

@@ -12,8 +12,10 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
-  // Heavy pages (PDF, image) can take longer than the default 5 s under a fully parallel run.
+  // Heavy pages (PDF, image) can take longer than the defaults (5 s per expectation, 30 s per
+  // test) when ~300 tests run fully parallel on one machine; nothing waits longer than needed.
   expect: { timeout: 10_000 },
+  timeout: 60_000,
   reporter: process.env.CI ? [["list"], ["html", { open: "never" }]] : "list",
   use: {
     baseURL: `http://localhost:${PORT}`,
