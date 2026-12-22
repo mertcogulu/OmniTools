@@ -13,3 +13,4 @@ export const PrimeFactorizationTool = makePrimeTool("factor");
 export { CombinationsTool } from "./CombinationsTool";
 export const StatisticsTool = makeStatsTool("stats");
 export const StandardDeviationTool = makeStatsTool("sd");
+export { FractionTool, QuadraticTool, RatioTool } from "./AlgebraTools";

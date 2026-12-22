@@ -10,7 +10,7 @@ import {
   Percent, TrendingUp, Divide, Asterisk, SquareFunction, Atom,
   Tag, Receipt, HandCoins, Split, Landmark, PiggyBank,
   Cake, CalendarRange, CalendarPlus, CalendarCheck,
-  Regex, Diff, FileDiff, Coins, Dice5, Pipette, SwatchBook, Contrast, Goal, BriefcaseBusiness, Fuel, CloudDownload, ChartColumn, Sigma, type LucideIcon,
+  Regex, Diff, FileDiff, Coins, Dice5, Pipette, SwatchBook, Contrast, Goal, BriefcaseBusiness, Fuel, CloudDownload, ChartColumn, Sigma, Scale, Radical, type LucideIcon,
 } from "lucide-react";
 import type { IconName } from "./icon-names";
 
@@ -26,7 +26,7 @@ const ICONS: Record<IconName, LucideIcon> = {
   Percent, TrendingUp, Divide, Asterisk, SquareFunction, Atom,
   Tag, Receipt, HandCoins, Split, Landmark, PiggyBank,
   Cake, CalendarRange, CalendarPlus, CalendarCheck,
-  Regex, Diff, FileDiff, Coins, Dice5, Pipette, SwatchBook, Contrast, Goal, BriefcaseBusiness, Fuel, CloudDownload, ChartColumn, Sigma,
+  Regex, Diff, FileDiff, Coins, Dice5, Pipette, SwatchBook, Contrast, Goal, BriefcaseBusiness, Fuel, CloudDownload, ChartColumn, Sigma, Scale, Radical,
 };
 
 export function Icon({ name, className, size = 20 }: { name: IconName; className?: string; size?: number }) {

@@ -109,6 +109,9 @@ const loaders = {
   "statistics-calculator": dynamic(() => import("./math/tools").then((m) => m.StatisticsTool), { ssr: false, loading: () => <ToolLoading /> }),
   "standard-deviation-calculator": dynamic(() => import("./math/tools").then((m) => m.StandardDeviationTool), { ssr: false, loading: () => <ToolLoading /> }),
   "probability-combination-calculator": dynamic(() => import("./math/tools").then((m) => m.CombinationsTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "fraction-calculator": dynamic(() => import("./math/tools").then((m) => m.FractionTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "ratio-calculator": dynamic(() => import("./math/tools").then((m) => m.RatioTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "quadratic-equation-solver": dynamic(() => import("./math/tools").then((m) => m.QuadraticTool), { ssr: false, loading: () => <ToolLoading /> }),
   "qr-code-generator": dynamic(() => import("./qr/QrTool").then((m) => m.QrTool), { ssr: false, loading: () => <ToolLoading /> }),
 } as unknown as Record<string, ComponentType<ToolUiProps<InputSpec>>>;
 
