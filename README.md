@@ -45,10 +45,11 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **Time zone converter, countdown timer, stopwatch** | ✅ released |
 | **CSV to JSON, JSON to CSV, TSV to CSV, CSV to TSV, CSV delimiter converter** | ✅ released |
 | **CSV column selector, row filter, deduplicator, sorter, transpose** | ✅ released |
+| **MAC address validator, URL slug generator, HTTP header formatter, cookie attribute inspector** | ✅ released |
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **128** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **372**.
+Released tools: **132** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **368**.
 
 | Tool | What it does |
 |---|---|
@@ -92,6 +93,7 @@ Released tools: **128** (PDF, PDF conversion, images, archives, text, developer,
 | Stopwatch | Hundredths of a second on a monotonic clock; laps with best and worst marked; copy or download as CSV |
 | CSV ↔ JSON, TSV ↔ CSV, delimiter converter | RFC 4180 parsing (quotes, line breaks in values), delimiter detection, unique headers, type detection that keeps big integers exact, nested JSON flattened, optional formula protection; preview and download |
 | CSV columns, filter, dedupe, sort, transpose | Pick and reorder columns; filter rows by text, number (1,234.5 / 1.234,5 / 12%) or regex; remove duplicates by chosen columns; stable multi-column natural sort with empties last; transpose with padding |
+| MAC, slug, HTTP headers, cookies | MAC notations and unicast/multicast/local bits; slugs with Turkish and Cyrillic transliteration; raw headers to text/JSON/curl/fetch with a security-header checklist; Set-Cookie checks for SameSite, Secure, prefixes and the 400-day cap |
 | Password generator | 4–128 characters, chosen sets (one of each guaranteed), look-alike filter, up to 100 at once, entropy meter |
 | Random number generator | Any safe-integer range, up to 10,000, no repeats, sorted, choice of separator |
 | Random name picker, random team generator | Names by line or comma; fair picks; teams by count or size, balanced |

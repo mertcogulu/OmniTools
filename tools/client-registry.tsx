@@ -140,6 +140,10 @@ const loaders = {
   "csv-deduplicator": dynamic(() => import("./data/tools").then((m) => m.CsvDeduplicatorTool), { ssr: false, loading: () => <ToolLoading /> }),
   "csv-sorter": dynamic(() => import("./data/tools").then((m) => m.CsvSorterTool), { ssr: false, loading: () => <ToolLoading /> }),
   "csv-transpose": dynamic(() => import("./data/tools").then((m) => m.CsvTransposeTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "mac-address-validator": dynamic(() => import("./web/tools").then((m) => m.MacValidatorTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "url-slug-generator": dynamic(() => import("./web/tools").then((m) => m.SlugGeneratorTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "http-header-formatter": dynamic(() => import("./web/tools").then((m) => m.HeaderFormatterTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "cookie-attribute-inspector": dynamic(() => import("./web/tools").then((m) => m.CookieInspectorTool), { ssr: false, loading: () => <ToolLoading /> }),
   "qr-code-generator": dynamic(() => import("./qr/QrTool").then((m) => m.QrTool), { ssr: false, loading: () => <ToolLoading /> }),
 } as unknown as Record<string, ComponentType<ToolUiProps<InputSpec>>>;
 

@@ -7204,6 +7204,311 @@
       "ui": {
         "outputLabel": "Transpoze edilmiş CSV"
       }
+    },
+    "mac-address-validator": {
+      "name": "MAC adresi doğrulayıcı",
+      "short": "MAC adreslerini denetleyin, yazım biçimini dönüştürün ve her birinin türünü görün.",
+      "metaTitle": "MAC adresi doğrulayıcı ve biçimlendirici",
+      "metaDescription": "Her biçimdeki MAC adreslerini doğrulayın; iki nokta, tire veya Cisco noktalı biçime dönüştürün; unicast/multicast ve evrensel/yerel (rastgele) bitlerini görün. Gizli, tarayıcınızda.",
+      "keywords": [
+        "mac adresi doğrulama",
+        "mac adresi biçim dönüştürücü",
+        "mac adresi kontrol",
+        "mac adresi formatı",
+        "rastgele mac adresi kontrol"
+      ],
+      "howTo": [
+        "Bir veya daha fazla MAC adresini, her satıra bir tane gelecek şekilde yapıştırın.",
+        "Çıkış biçimini seçin.",
+        "Her adresin türünü okuyun ve standart listeyi kopyalayın."
+      ],
+      "faq": [
+        {
+          "q": "Hangi biçimler kabul ediliyor?",
+          "a": "İki nokta (00:1A:2B:3C:4D:5E), tire (00-1A-…), Cisco noktalı (001a.2b3c.4d5e) ve düz onaltılık (001A2B3C4D5E); büyük veya küçük harfle."
+        },
+        {
+          "q": "“Yerel yönetimli” ne demek?",
+          "a": "İlk baytın sondan ikinci biti 1'dir: adres üretici tarafından değil, yazılım tarafından atanmıştır. Telefonlar ve dizüstü bilgisayarlar gizlilik için Wi-Fi'da bu tür rastgele adresler kullanır."
+        },
+        {
+          "q": "Üreticiyi gösterebilir mi?",
+          "a": "OUI'yi (üretici önekini) gösterir ama üretici adını göstermez; bunun için IEEE kaydını indirmek gerekirdi."
+        },
+        {
+          "q": "Verilerim yükleniyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda denetlenir; yapıştırdığınız hiçbir şey yüklenmez, saklanmaz veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "input": "MAC adresleri, her satıra bir tane",
+        "hint": "00:1A:2B:3C:4D:5E, 00-1A-2B-3C-4D-5E, 001A.2B3C.4D5E ve 001A2B3C4D5E biçimleri kabul edilir.",
+        "notation": "Çıkış biçimi",
+        "notations": {
+          "colon": "İki nokta (00:1A:2B:…)",
+          "hyphen": "Tire (00-1A-2B-…)",
+          "dot": "Cisco noktalı (001a.2b3c.…)",
+          "bare": "Ayraçsız"
+        },
+        "summary": "{valid}, {invalid}",
+        "validCount": {
+          "one": "{count} geçerli",
+          "other": "{count} geçerli"
+        },
+        "invalidCount": {
+          "one": "{count} geçersiz",
+          "other": "{count} geçersiz"
+        },
+        "columns": {
+          "input": "Girdi",
+          "result": "Sonuç",
+          "type": "Tür",
+          "admin": "Yönetim",
+          "oui": "OUI (üretici öneki)"
+        },
+        "valid": "Geçerli:",
+        "types": {
+          "unicast": "Tekil yayın (unicast)",
+          "multicast": "Çoklu yayın (multicast)",
+          "broadcast": "Genel yayın (broadcast)",
+          "zero": "Tümü sıfır (atanmamış)"
+        },
+        "admin": {
+          "universal": "Evrensel (üretici tarafından)",
+          "local": "Yerel (yazılımla atanmış)"
+        },
+        "randomHint": "Genellikle telefon ve dizüstü bilgisayarların Wi-Fi'da kullandığı gizli, rastgele bir adrestir.",
+        "errors": {
+          "length": "12 onaltılık haneden (6 bayt) oluşmuyor.",
+          "chars": "0–9 ve A–F dışında karakter içeriyor.",
+          "separators": "Ayraçlar karışık veya yanlış yerde."
+        },
+        "output": "Geçerli adresler, standart biçimde",
+        "note": "OUI, üreticinin kayıtlı önekidir; üretici adları bir veritabanı indirmeyi gerektireceği için aranmaz."
+      }
+    },
+    "url-slug-generator": {
+      "name": "URL slug üretici",
+      "short": "Başlıkları temiz URL slug'larına dönüştürün; Türkçe ve Kiril harfleri çevrilir.",
+      "metaTitle": "URL slug üretici — SEO dostu bağlantılar",
+      "metaDescription": "Başlıkları temiz, SEO dostu URL slug'larına dönüştürün: küçük harf, tire, aksanlar kaldırılır, Türkçe ve Kiril harfleri çevrilir, isteğe bağlı uzunluk sınırı. Birden çok satır aynı anda. Gizli, tarayıcınızda.",
+      "keywords": [
+        "url slug oluşturucu",
+        "slugify",
+        "seo uyumlu url",
+        "başlıktan slug",
+        "kalıcı bağlantı oluşturucu"
+      ],
+      "howTo": [
+        "Bir veya daha fazla başlığı, her satıra bir tane gelecek şekilde yapıştırın.",
+        "Ayracı, harf durumunu ve en fazla uzunluğu seçin.",
+        "Slug'ları kopyalayın."
+      ],
+      "faq": [
+        {
+          "q": "Türkçe ve Rusça harfler nasıl işleniyor?",
+          "a": "ç→c, ğ→g, ı ve İ→i, ö→o, ş→s, ü→u; Kiril harfleri çoğu sitenin kullandığı basitleştirilmiş BGN/PCGN düzenini izler (ж→zh, щ→shch, ю→yu, я→ya)."
+        },
+        {
+          "q": "Uzunluk sınırı nasıl çalışıyor?",
+          "a": "Slug, sınırdan önceki son ayraçta kesilir, böylece hiçbir kelime bölünmez; tek ve uzun bir kelime sınırda kesilir."
+        },
+        {
+          "q": "Привет gibi harfleri URL'de tutabilir miyim?",
+          "a": "Evet: “Latin olmayan harfleri koru”yu açın. Tarayıcılar bunları gösterir ama kopyalanınca yüzde kodlamasına dönüşür; bu yüzden ASCII slug'lar daha kolay paylaşılır."
+        },
+        {
+          "q": "Verilerim yükleniyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda denetlenir; yapıştırdığınız hiçbir şey yüklenmez, saklanmaz veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "input": "Başlıklar, her satıra bir tane",
+        "hint": "Her satır bir slug olur.",
+        "separator": "Ayraç",
+        "separators": {
+          "hyphen": "Tire (-)",
+          "underscore": "Alt çizgi (_)"
+        },
+        "maxLength": "En fazla uzunluk",
+        "lowercase": "Küçük harf",
+        "unicode": "Latin olmayan harfleri koru",
+        "output": "Slug'lar",
+        "dropped": {
+          "one": "{count} karakterin Latin karşılığı olmadığı için çıkarıldı. Korumak için “Latin olmayan harfleri koru”yu açın.",
+          "other": "{count} karakterin Latin karşılığı olmadığı için çıkarıldı. Korumak için “Latin olmayan harfleri koru”yu açın."
+        },
+        "note": "Türkçe harfler (ç, ğ, ı, İ, ö, ş, ü), Kiril ve aksanlı Latin harfleri düz ASCII'ye çevrilir; kesme işaretleri boşluk bırakılmadan kaldırılır."
+      }
+    },
+    "http-header-formatter": {
+      "name": "HTTP başlık biçimlendirici",
+      "short": "Ham HTTP başlıklarını düzenleyin; JSON, curl veya fetch() koduna dönüştürün.",
+      "metaTitle": "HTTP başlık biçimlendirici — JSON, curl, fetch",
+      "metaDescription": "Ham HTTP istek veya yanıt başlıklarını yapıştırıp düzenleyin, ad harf durumunu standartlaştırın, sıralayın; JSON'a, curl -H argümanlarına veya fetch() başlıklarına dönüştürün. Yaygın güvenlik başlıklarını denetler. Gizli, tarayıcınızda.",
+      "keywords": [
+        "http başlık biçimlendirici",
+        "başlıkları json'a çevir",
+        "başlıkları curl'e çevir",
+        "http başlık ayrıştırma",
+        "güvenlik başlıkları kontrolü"
+      ],
+      "howTo": [
+        "Başlıkları geliştirici araçlarından, curl -i çıktısından veya bir günlükten yapıştırın.",
+        "Çıktı biçimini ve ad harf durumunu seçin.",
+        "Sonucu kopyalayın ve güvenlik başlıkları listesini inceleyin."
+      ],
+      "faq": [
+        {
+          "q": "Hangi girdiler çalışır?",
+          "a": "Durum veya istek satırı olan HTTP/1.1 blokları, geliştirici araçlarının gösterdiği HTTP/2 başlıkları (:status ve diğer sözde başlıklar dahil) ve birden çok satıra bölünmüş değerler."
+        },
+        {
+          "q": "Tekrarlanan başlıklar nasıl işleniyor?",
+          "a": "JSON'da dizi olarak tutulur; fetch()'te tarayıcıların yaptığı gibi virgülle birleştirilir. Content-Type gibi tekrarlanmaması gereken başlıklar işaretlenir."
+        },
+        {
+          "q": "Güvenlik denetimi neye bakıyor?",
+          "a": "Yanıtın HSTS, Content-Security-Policy, X-Content-Type-Options: nosniff, clickjacking koruması, Referrer-Policy ve Permissions-Policy içerip içermediğine. Değerlerin kendisini değerlendirmez."
+        },
+        {
+          "q": "Verilerim yükleniyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda denetlenir; yapıştırdığınız hiçbir şey yüklenmez, saklanmaz veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "input": "Ham HTTP başlıkları",
+        "hint": "Başlıkları tarayıcının geliştirici araçlarından, curl -i çıktısından veya bir günlükten yapıştırın. En üstteki durum veya istek satırı korunur.",
+        "outputFormat": "Çıktı",
+        "outputs": {
+          "text": "Temiz metin",
+          "json": "JSON",
+          "curl": "curl -H argümanları",
+          "fetch": "fetch() başlıkları"
+        },
+        "nameCase": "Başlık adları",
+        "cases": {
+          "canonical": "Baş Harfler Büyük (Content-Type)",
+          "lower": "küçük harf (HTTP/2 biçimi)",
+          "keep": "Yazıldığı gibi"
+        },
+        "sort": "Ada göre sırala",
+        "dropPseudo": "HTTP/2 sözde başlıklarını çıkar (:status …)",
+        "count": {
+          "one": "{count} başlık",
+          "other": "{count} başlık"
+        },
+        "kinds": {
+          "request": "istek",
+          "response": "yanıt",
+          "unknown": "istek veya yanıt"
+        },
+        "problems": {
+          "no_colon": "Satır {line}: “Ad: değer” biçiminde iki nokta yok, bu yüzden atlandı.",
+          "bad_name": "Satır {line}: “{name}” başlık adında izin verilmeyen karakterler içeriyor.",
+          "duplicate": "Satır {line}: {name} birden fazla kez geçiyor; normalde geçmemeli."
+        },
+        "output": "Biçimlendirilmiş başlıklar",
+        "securityTitle": "Bu yanıttaki güvenlik başlıkları",
+        "present": "Var",
+        "missing": "Yok",
+        "security": {
+          "strict-transport-security": "Strict-Transport-Security (yalnızca HTTPS)",
+          "content-security-policy": "Content-Security-Policy",
+          "x-content-type-options": "X-Content-Type-Options: nosniff",
+          "frame-protection": "Clickjacking koruması (X-Frame-Options veya frame-ancestors)",
+          "referrer-policy": "Referrer-Policy",
+          "permissions-policy": "Permissions-Policy"
+        },
+        "securityNote": "Yalnızca varlıkları denetlenir; değerlerin yeterince sıkı olup olmadığı denetlenmez."
+      }
+    },
+    "cookie-attribute-inspector": {
+      "name": "Çerez öznitelik denetleyici",
+      "short": "Set-Cookie başlıklarını açıklayın; tarayıcıların neyi reddettiğini, kısıtladığını veya değiştirdiğini bulun.",
+      "metaTitle": "Set-Cookie denetleyici — SameSite, Secure, süre kontrolü",
+      "metaDescription": "Set-Cookie başlıklarını yapıştırarak her çerezin bitişini, alan adını, yolunu, Secure, HttpOnly ve SameSite değerlerini görün ve sorunları bulun: Secure olmadan SameSite=None, __Host- kuralları, 400 günlük sınır. Gizli, tarayıcınızda.",
+      "keywords": [
+        "set-cookie denetleyici",
+        "çerez öznitelik kontrolü",
+        "samesite çerez kontrolü",
+        "çerez süresi hesaplama",
+        "cookie başlığı ayrıştırma"
+      ],
+      "howTo": [
+        "Bir veya daha fazla Set-Cookie başlığı ya da tek bir Cookie istek başlığı yapıştırın.",
+        "Her çerezin özniteliklerini ve ne zaman sona erdiğini okuyun.",
+        "Kırmızı ve sarı ile işaretlenen sorunları düzeltin."
+      ],
+      "faq": [
+        {
+          "q": "SameSite=None neden Secure gerektiriyor?",
+          "a": "Tarayıcılar siteler arası çerezlere yalnızca HTTPS üzerinden izin verir; Secure olmayan SameSite=None çerezi doğrudan reddedilir."
+        },
+        {
+          "q": "SameSite olmazsa ne olur?",
+          "a": "Chrome, Edge ve diğer Chromium tarayıcıları Lax kabul eder: çerez üst düzey gezinmede gönderilir ama iframe veya fetch gibi siteler arası isteklerin çoğunda gönderilmez."
+        },
+        {
+          "q": "Uzun bir süre neden kısalıyor?",
+          "a": "Güncel tarayıcılar, Max-Age veya Expires ne derse desin, çerez ömrünü ayarlandığı andan itibaren 400 günle sınırlar."
+        },
+        {
+          "q": "Verilerim yükleniyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda denetlenir; yapıştırdığınız hiçbir şey yüklenmez, saklanmaz veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "input": "Set-Cookie başlıkları (her satıra bir tane) veya tek bir Cookie başlığı",
+        "hint": "“Set-Cookie:” öneki isteğe bağlıdır. “Cookie:” ile başlayan satır istek başlığı olarak okunur.",
+        "count": {
+          "one": "{count} çerez",
+          "other": "{count} çerez"
+        },
+        "noName": "(adsız)",
+        "attrs": {
+          "name": "Ad",
+          "value": "Değer",
+          "expires": "Bitiş",
+          "domain": "Alan adı",
+          "path": "Yol",
+          "unknown": "Bilinmeyen öznitelikler"
+        },
+        "session": "Tarayıcı oturumu kapanınca",
+        "deleted": "Hemen — bu, çerezi siler",
+        "hostOnly": "Yalnızca bu ana bilgisayar (alt alan adları hariç)",
+        "defaultPath": "Geçerli yolun dizini",
+        "sameSiteDefault": "Belirtilmemiş — tarayıcılar Lax kabul eder",
+        "yes": "Evet",
+        "no": "Hayır",
+        "levels": {
+          "error": "Reddedilir",
+          "warn": "Uyarı",
+          "info": "Not"
+        },
+        "issues": {
+          "samesite_none_insecure": "Secure olmadan SameSite=None: tarayıcılar bu çerezi reddeder.",
+          "secure_prefix": "__Secure- ile başlayan adlarda Secure zorunludur; yoksa çerez reddedilir.",
+          "host_prefix": "__Host- ile başlayan adlar Secure, Path=/ ister ve Domain içeremez; yoksa çerez reddedilir.",
+          "partitioned_insecure": "Partitioned, Secure gerektirir; Secure olmadan çerez reddedilir.",
+          "empty_name": "Çerezin adı yok.",
+          "bad_name": "Ad, izin verilmeyen karakterler (örneğin boşluk) içeriyor.",
+          "samesite_missing": "SameSite yok: Chrome, Edge ve diğerleri Lax kabul eder; bu yüzden siteler arası isteklerin çoğunda gönderilmez.",
+          "samesite_invalid": "SameSite değeri Strict, Lax veya None değil, bu yüzden yok sayılır.",
+          "not_secure": "Secure yok: çerez şifrelenmemiş HTTP üzerinden de gönderilir.",
+          "bad_expires": "Expires tarihi okunamıyor, bu yüzden yok sayılır.",
+          "bad_max_age": "Max-Age tam sayı olarak saniye olmalıdır, bu yüzden yok sayılır.",
+          "not_httponly": "HttpOnly yok: sayfa betikleri bu çerezi okuyabilir (tercihler için sorun değil, oturum belirteçleri için sorun).",
+          "deletes": "Bitiş zamanı geçmişte, bu yüzden bu satır çerezi siler.",
+          "capped": "Bitiş {days} günden daha uzakta; tarayıcılar bunu {days} güne kısaltır.",
+          "both_expiry": "Hem Max-Age hem Expires var; Max-Age geçerli olur.",
+          "domain_dot": "Domain'deki baştaki nokta yok sayılır; çerez alan adına ve tüm alt alan adlarına gönderilir."
+        },
+        "requestHeader": "istek Cookie başlığı",
+        "duplicate": "Aynı ad birden fazla kez gönderilmiş (farklı yol veya alan adları)",
+        "requestNote": "Cookie başlığı yalnızca adları ve değerleri taşır; öznitelikler sunucunun Set-Cookie başlıklarıyla belirlenmiştir.",
+        "note": "Kurallar RFC 6265'e ve güncel tarayıcı davranışına (SameSite varsayılanı, çerez önekleri, 400 günlük sınır) dayanır. Bitiş zamanları sizin saat diliminizde gösterilir."
+      }
     }
   }
 }
