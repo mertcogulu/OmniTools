@@ -104,7 +104,8 @@
       "text": "Up to {chars} characters",
       "count": "Up to {count} at a time",
       "values": "Results are exact to about 15 significant digits (standard double precision).",
-      "valuesExact": "Whole numbers are calculated exactly, with no rounding; each tool states the largest number it accepts."
+      "valuesExact": "Whole numbers are calculated exactly, with no rounding; each tool states the largest number it accepts.",
+      "valuesCalendar": "Dates from year 1 to 9999 in the Gregorian calendar; results count whole days, so time zones and daylight saving can't shift them."
     },
     "errors": {
       "not_pdf": "This file isn't a PDF. Its content doesn't start with a PDF header, whatever the file name says.",
@@ -602,6 +603,39 @@
       "between": "Enter a value from {min} to {max}.",
       "person": "Person {n}",
       "downloadCsv": "Download CSV"
+    },
+    "dates": {
+      "today": "Today",
+      "calendarNote": "Counts calendar days in the Gregorian calendar; time zones and daylight saving don't affect the result.",
+      "pickDates": "Choose the dates to see the result.",
+      "units": {
+        "years": {
+          "one": "{count} year",
+          "other": "{count} years"
+        },
+        "months": {
+          "one": "{count} month",
+          "other": "{count} months"
+        },
+        "weeks": {
+          "one": "{count} week",
+          "other": "{count} weeks"
+        },
+        "days": {
+          "one": "{count} day",
+          "other": "{count} days"
+        },
+        "workdays": {
+          "one": "{count} working day",
+          "other": "{count} working days"
+        }
+      },
+      "unitNames": {
+        "days": "Days",
+        "weeks": "Weeks",
+        "months": "Months",
+        "years": "Years"
+      }
     }
   },
   "home": {
@@ -4211,6 +4245,211 @@
           "interest": "Interest",
           "balance": "Balance"
         }
+      }
+    },
+    "age-calculator": {
+      "name": "Age calculator",
+      "short": "Find your exact age in years, months and days.",
+      "metaTitle": "Age calculator — exact age in years, months and days",
+      "metaDescription": "Calculate exact age in years, months and days from a date of birth, plus total months, weeks and days, the days until the next birthday and the weekday you were born. Private, in your browser.",
+      "keywords": [
+        "age calculator",
+        "how old am i",
+        "calculate age",
+        "age in days",
+        "birthday calculator"
+      ],
+      "howTo": [
+        "Enter the date of birth.",
+        "Change “Age on” to calculate the age on another date.",
+        "Read the exact age and the totals below."
+      ],
+      "faq": [
+        {
+          "q": "How is the exact age calculated?",
+          "a": "Whole years and months are counted first, then the remaining days, just as people count ages. For example, from 15 June 1990 to 22 December 2026 is 36 years, 6 months and 7 days."
+        },
+        {
+          "q": "What if I was born on 29 February?",
+          "a": "In common years the birthday is counted as reached on 28 February, which is how most legal systems treat it."
+        },
+        {
+          "q": "Can I find someone's age on a past or future date?",
+          "a": "Yes: set “Age on” to any date after the birth date."
+        },
+        {
+          "q": "Is anything sent or saved?",
+          "a": "No. Everything is calculated in your browser; the dates you enter never leave your device."
+        }
+      ],
+      "ui": {
+        "birth": "Date of birth",
+        "on": "Age on",
+        "prompt": "Enter a date of birth to see the age.",
+        "future": "The date of birth is after the “Age on” date.",
+        "ageLabel": "Age",
+        "inMonths": "In months",
+        "inWeeks": "In weeks",
+        "inDays": "In days",
+        "nextBirthday": "Next birthday",
+        "birthdayToday": "Today! Happy birthday",
+        "inN": "in {n}",
+        "bornOn": "Born on a"
+      }
+    },
+    "date-difference-calculator": {
+      "name": "Date difference calculator",
+      "short": "Count the days, weeks, months and years between two dates.",
+      "metaTitle": "Days between dates — date difference calculator",
+      "metaDescription": "Count the days between two dates, and the same span in weeks and in years, months and days, with an option to include the end date. Private, in your browser.",
+      "keywords": [
+        "days between dates",
+        "date difference",
+        "date duration calculator",
+        "how many days until",
+        "count days"
+      ],
+      "howTo": [
+        "Choose the start and end dates.",
+        "Tick “Include the end date” to count both days.",
+        "Read the number of days and the other forms below."
+      ],
+      "faq": [
+        {
+          "q": "Is the end date included?",
+          "a": "Not by default: from Monday to Tuesday is 1 day. Tick the option to count both days (2 days), as for holidays or rentals."
+        },
+        {
+          "q": "What if the end date is earlier?",
+          "a": "The dates are swapped and the result is the same span; a note says so."
+        },
+        {
+          "q": "Do leap years count?",
+          "a": "Yes. Every real calendar day is counted, including 29 February."
+        },
+        {
+          "q": "Is anything sent or saved?",
+          "a": "No. Everything is calculated in your browser; the dates you enter never leave your device."
+        }
+      ],
+      "ui": {
+        "start": "Start date",
+        "end": "End date",
+        "inclusive": "Include the end date (count both days)",
+        "between": "Between the dates",
+        "asYmd": "In years, months and days",
+        "asWeeks": "In weeks and days",
+        "from": "From",
+        "to": "To",
+        "swapped": "The end date was earlier, so the dates were swapped."
+      }
+    },
+    "add-days-to-date": {
+      "name": "Add days to a date",
+      "short": "Add or subtract days, weeks, months or years from a date.",
+      "metaTitle": "Add days to a date — date calculator, plus or minus",
+      "metaDescription": "Add or subtract days, weeks, months or years from any date and get the result with its weekday. Month ends are handled correctly. Private, in your browser.",
+      "keywords": [
+        "add days to date",
+        "date calculator",
+        "days from today",
+        "subtract days from date",
+        "date plus days"
+      ],
+      "howTo": [
+        "Choose the start date.",
+        "Choose Add or Subtract, the amount and the unit.",
+        "Read the resulting date and its weekday."
+      ],
+      "faq": [
+        {
+          "q": "What is 30 days from today?",
+          "a": "Leave the start date as today, add 30 days, and the result shows the date and weekday."
+        },
+        {
+          "q": "What happens when adding a month to 31 January?",
+          "a": "There is no 31 February, so the result is the last day of February (28 or 29). The tool notes when this happens."
+        },
+        {
+          "q": "Are business days supported?",
+          "a": "For working days, use the business days calculator, which skips weekends and holidays."
+        },
+        {
+          "q": "Is anything sent or saved?",
+          "a": "No. Everything is calculated in your browser; the dates you enter never leave your device."
+        }
+      ],
+      "ui": {
+        "start": "Start date",
+        "direction": "Direction",
+        "add": "Add",
+        "subtract": "Subtract",
+        "amount": "Amount",
+        "unit": "Unit",
+        "badAmount": "Enter a whole number of 0 or more.",
+        "result": "Result",
+        "clamped": "The day was moved to the last day of the month, since the month is shorter.",
+        "outOfRange": "The result is outside years 1 to 9999."
+      }
+    },
+    "business-days-calculator": {
+      "name": "Business days calculator",
+      "short": "Count working days between dates or add working days.",
+      "metaTitle": "Business days calculator — working days between dates",
+      "metaDescription": "Count working days between two dates or find the date a number of working days away, skipping weekends and your own list of holidays. Choose which days are the weekend. Private, in your browser.",
+      "keywords": [
+        "business days calculator",
+        "working days calculator",
+        "workdays between dates",
+        "add business days",
+        "working days count"
+      ],
+      "howTo": [
+        "Choose Count or Add.",
+        "Enter the dates (or the number of working days), and pick the weekend.",
+        "Add holidays as YYYY-MM-DD, one per line, to skip them too."
+      ],
+      "faq": [
+        {
+          "q": "Are public holidays included?",
+          "a": "Only the ones you list. Holidays differ by country, region and year, so add yours as dates (for example 2026-12-25)."
+        },
+        {
+          "q": "Are the start and end dates counted?",
+          "a": "Yes, when counting: both dates are included if they are working days."
+        },
+        {
+          "q": "My weekend isn't Saturday and Sunday. What can I do?",
+          "a": "Choose Friday and Saturday, or Sunday only, in the Weekend list."
+        },
+        {
+          "q": "Is anything sent or saved?",
+          "a": "No. Everything is calculated in your browser; the dates you enter never leave your device."
+        }
+      ],
+      "ui": {
+        "modeLabel": "Calculation",
+        "modes": {
+          "count": "Count working days",
+          "add": "Add working days"
+        },
+        "start": "Start date",
+        "end": "End date",
+        "workdaysToAdd": "Working days to add",
+        "weekend": "Weekend",
+        "weekends": {
+          "sat-sun": "Saturday and Sunday",
+          "fri-sat": "Friday and Saturday",
+          "sun": "Sunday only"
+        },
+        "holidays": "Holidays (optional)",
+        "holidaysHint": "One date per line, as YYYY-MM-DD. Holidays on a weekend change nothing.",
+        "badHolidays": "Not dates in YYYY-MM-DD form: {items}",
+        "countResult": "Working days",
+        "addResult": "Date",
+        "calendarDays": "Calendar days",
+        "offDays": "Weekend days and holidays",
+        "inclusiveNote": "Both the start and the end date are counted when they are working days."
       }
     }
   }

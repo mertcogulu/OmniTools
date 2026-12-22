@@ -161,7 +161,7 @@ export default async function ToolPage({ params }: Props) {
             </h2>
             <ul className="mt-2 space-y-1">
               {input.type === "values" ? (
-                <li>{input.precision === "exact" ? m.common.limits.valuesExact : m.common.limits.values}</li>
+                <li>{input.precision === "calendar" ? m.common.limits.valuesCalendar : input.precision === "exact" ? m.common.limits.valuesExact : m.common.limits.values}</li>
               ) : input.type === "none" ? (
                 <li>{format(m.common.limits.count, { count: input.maxCount.toLocaleString(locale) })}</li>
               ) : input.type === "text" ? (

@@ -104,7 +104,8 @@
       "text": "En fazla {chars} karakter",
       "count": "Tek seferde en fazla {count}",
       "values": "Sonuçlar yaklaşık 15 anlamlı basamağa kadar kesindir (standart çift duyarlık).",
-      "valuesExact": "Tam sayılar yuvarlama olmadan kesin olarak hesaplanır; her araç kabul ettiği en büyük sayıyı belirtir."
+      "valuesExact": "Tam sayılar yuvarlama olmadan kesin olarak hesaplanır; her araç kabul ettiği en büyük sayıyı belirtir.",
+      "valuesCalendar": "Gregoryen takviminde 1 ile 9999 yılları arasındaki tarihler; sonuçlar tam gün sayar, bu yüzden saat dilimleri ve yaz saati onları kaydıramaz."
     },
     "errors": {
       "not_pdf": "Bu dosya bir PDF değil. Dosya adı ne derse desin, içeriği bir PDF başlığıyla başlamıyor.",
@@ -602,6 +603,39 @@
       "between": "{min} ile {max} arasında bir değer girin.",
       "person": "{n}. kişi",
       "downloadCsv": "CSV indir"
+    },
+    "dates": {
+      "today": "Bugün",
+      "calendarNote": "Gregoryen takviminde takvim günlerini sayar; saat dilimleri ve yaz saati sonucu etkilemez.",
+      "pickDates": "Sonucu görmek için tarihleri seçin.",
+      "units": {
+        "years": {
+          "one": "{count} yıl",
+          "other": "{count} yıl"
+        },
+        "months": {
+          "one": "{count} ay",
+          "other": "{count} ay"
+        },
+        "weeks": {
+          "one": "{count} hafta",
+          "other": "{count} hafta"
+        },
+        "days": {
+          "one": "{count} gün",
+          "other": "{count} gün"
+        },
+        "workdays": {
+          "one": "{count} iş günü",
+          "other": "{count} iş günü"
+        }
+      },
+      "unitNames": {
+        "days": "Gün",
+        "weeks": "Hafta",
+        "months": "Ay",
+        "years": "Yıl"
+      }
     }
   },
   "home": {
@@ -4211,6 +4245,211 @@
           "interest": "Faiz",
           "balance": "Bakiye"
         }
+      }
+    },
+    "age-calculator": {
+      "name": "Yaş hesaplama",
+      "short": "Tam yaşınızı yıl, ay ve gün olarak bulun.",
+      "metaTitle": "Yaş hesaplama — yıl, ay ve gün olarak tam yaş",
+      "metaDescription": "Doğum tarihinden tam yaşı yıl, ay ve gün olarak hesaplayın; toplam ay, hafta ve gün, bir sonraki doğum gününe kalan gün ve doğduğunuz günü de görün. Gizli, tarayıcınızda.",
+      "keywords": [
+        "yaş hesaplama",
+        "kaç yaşındayım",
+        "doğum tarihinden yaş hesaplama",
+        "gün olarak yaş",
+        "doğum günü hesaplama"
+      ],
+      "howTo": [
+        "Doğum tarihini girin.",
+        "Başka bir tarihteki yaşı hesaplamak için “Şu tarihte”yi değiştirin.",
+        "Tam yaşı ve aşağıdaki toplamları okuyun."
+      ],
+      "faq": [
+        {
+          "q": "Tam yaş nasıl hesaplanır?",
+          "a": "Önce tam yıllar ve aylar, sonra kalan günler sayılır; insanların yaş saydığı gibi. Örneğin 15 Haziran 1990'dan 22 Aralık 2026'ya 36 yıl, 6 ay, 7 gündür."
+        },
+        {
+          "q": "29 Şubat'ta doğduysam ne olur?",
+          "a": "Artık olmayan yıllarda doğum günü 28 Şubat'ta dolmuş sayılır; çoğu hukuk sistemi de böyle kabul eder."
+        },
+        {
+          "q": "Birinin geçmiş veya gelecek bir tarihteki yaşını bulabilir miyim?",
+          "a": "Evet: “Şu tarihte”yi doğum tarihinden sonraki herhangi bir güne ayarlayın."
+        },
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda hesaplanır; girdiğiniz tarihler cihazınızdan çıkmaz."
+        }
+      ],
+      "ui": {
+        "birth": "Doğum tarihi",
+        "on": "Şu tarihte",
+        "prompt": "Yaşı görmek için doğum tarihini girin.",
+        "future": "Doğum tarihi, “Şu tarihte” tarihinden sonra.",
+        "ageLabel": "Yaş",
+        "inMonths": "Ay olarak",
+        "inWeeks": "Hafta olarak",
+        "inDays": "Gün olarak",
+        "nextBirthday": "Sonraki doğum günü",
+        "birthdayToday": "Bugün! İyi ki doğdunuz",
+        "inN": "{n} sonra",
+        "bornOn": "Doğduğunuz gün"
+      }
+    },
+    "date-difference-calculator": {
+      "name": "İki tarih arası gün hesaplama",
+      "short": "İki tarih arasındaki gün, hafta, ay ve yılı sayın.",
+      "metaTitle": "İki tarih arası gün hesaplama — tarih farkı",
+      "metaDescription": "İki tarih arasındaki gün sayısını, aynı süreyi hafta ve yıl, ay, gün olarak hesaplayın; bitiş tarihini dahil etme seçeneğiyle. Gizli, tarayıcınızda.",
+      "keywords": [
+        "iki tarih arası gün hesaplama",
+        "tarih farkı hesaplama",
+        "gün sayma",
+        "kaç gün kaldı",
+        "tarih aralığı hesaplama"
+      ],
+      "howTo": [
+        "Başlangıç ve bitiş tarihlerini seçin.",
+        "İki günü de saymak için “Bitiş tarihini dahil et”i işaretleyin.",
+        "Gün sayısını ve aşağıdaki diğer biçimleri okuyun."
+      ],
+      "faq": [
+        {
+          "q": "Bitiş tarihi dahil mi?",
+          "a": "Varsayılan olarak hayır: pazartesiden salıya 1 gündür. İzin veya kiralama gibi durumlarda iki günü de saymak için seçeneği işaretleyin (2 gün)."
+        },
+        {
+          "q": "Bitiş tarihi daha önceyse ne olur?",
+          "a": "Tarihler yer değiştirir ve aynı süre verilir; bir not bunu belirtir."
+        },
+        {
+          "q": "Artık yıllar hesaba katılıyor mu?",
+          "a": "Evet. 29 Şubat dahil her gerçek takvim günü sayılır."
+        },
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda hesaplanır; girdiğiniz tarihler cihazınızdan çıkmaz."
+        }
+      ],
+      "ui": {
+        "start": "Başlangıç tarihi",
+        "end": "Bitiş tarihi",
+        "inclusive": "Bitiş tarihini dahil et (iki günü de say)",
+        "between": "Tarihler arası",
+        "asYmd": "Yıl, ay ve gün olarak",
+        "asWeeks": "Hafta ve gün olarak",
+        "from": "Başlangıç",
+        "to": "Bitiş",
+        "swapped": "Bitiş tarihi daha önce olduğu için tarihler yer değiştirdi."
+      }
+    },
+    "add-days-to-date": {
+      "name": "Tarihe gün ekleme",
+      "short": "Bir tarihe gün, hafta, ay veya yıl ekleyin ya da çıkarın.",
+      "metaTitle": "Tarihe gün ekleme — tarih hesaplama, ileri ve geri",
+      "metaDescription": "Herhangi bir tarihe gün, hafta, ay veya yıl ekleyin ya da çıkarın; sonucu haftanın günüyle görün. Ay sonları doğru işlenir. Gizli, tarayıcınızda.",
+      "keywords": [
+        "tarihe gün ekleme",
+        "tarih hesaplama",
+        "bugünden itibaren gün",
+        "tarihten gün çıkarma",
+        "gün sonrası hangi tarih"
+      ],
+      "howTo": [
+        "Başlangıç tarihini seçin.",
+        "Ekle veya Çıkar'ı, miktarı ve birimi seçin.",
+        "Ortaya çıkan tarihi ve günü okuyun."
+      ],
+      "faq": [
+        {
+          "q": "Bugünden 30 gün sonrası hangi tarih?",
+          "a": "Başlangıç tarihini bugün bırakın, 30 gün ekleyin; sonuç tarihi ve günü gösterir."
+        },
+        {
+          "q": "31 Ocak'a bir ay eklenince ne olur?",
+          "a": "31 Şubat olmadığı için sonuç şubatın son günüdür (28 veya 29). Araç bu durumda not düşer."
+        },
+        {
+          "q": "İş günleri destekleniyor mu?",
+          "a": "İş günleri için hafta sonlarını ve tatilleri atlayan iş günü hesaplama aracını kullanın."
+        },
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda hesaplanır; girdiğiniz tarihler cihazınızdan çıkmaz."
+        }
+      ],
+      "ui": {
+        "start": "Başlangıç tarihi",
+        "direction": "Yön",
+        "add": "Ekle",
+        "subtract": "Çıkar",
+        "amount": "Miktar",
+        "unit": "Birim",
+        "badAmount": "0 veya daha büyük bir tam sayı girin.",
+        "result": "Sonuç",
+        "clamped": "Ay daha kısa olduğu için gün, ayın son gününe kaydırıldı.",
+        "outOfRange": "Sonuç 1 ile 9999 yılları dışında."
+      }
+    },
+    "business-days-calculator": {
+      "name": "İş günü hesaplama",
+      "short": "Tarihler arasındaki iş günlerini sayın veya iş günü ekleyin.",
+      "metaTitle": "İş günü hesaplama — iki tarih arası iş günü",
+      "metaDescription": "İki tarih arasındaki iş günlerini sayın veya belirli sayıda iş günü sonraki tarihi bulun; hafta sonlarını ve kendi tatil listenizi atlayarak. Hafta sonunu seçin. Gizli, tarayıcınızda.",
+      "keywords": [
+        "iş günü hesaplama",
+        "iki tarih arası iş günü",
+        "iş günü ekleme",
+        "çalışma günü hesaplama",
+        "resmi tatil hariç gün"
+      ],
+      "howTo": [
+        "Say veya Ekle'yi seçin.",
+        "Tarihleri (veya iş günü sayısını) girin ve hafta sonunu seçin.",
+        "Tatilleri de atlamak için her satıra bir tane olacak şekilde YYYY-AA-GG olarak ekleyin."
+      ],
+      "faq": [
+        {
+          "q": "Resmî tatiller dahil mi?",
+          "a": "Yalnızca listelediğiniz tatiller. Tatiller ülkeye, bölgeye ve yıla göre değişir (dini bayramlar her yıl kayar); kendi tatillerinizi tarih olarak ekleyin (örneğin 2026-10-29)."
+        },
+        {
+          "q": "Başlangıç ve bitiş tarihleri sayılıyor mu?",
+          "a": "Evet, sayarken: iş günüyse iki tarih de dahil edilir."
+        },
+        {
+          "q": "Hafta sonum cumartesi-pazar değil. Ne yapabilirim?",
+          "a": "Hafta sonu listesinden cuma-cumartesi veya yalnızca pazar seçin."
+        },
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda hesaplanır; girdiğiniz tarihler cihazınızdan çıkmaz."
+        }
+      ],
+      "ui": {
+        "modeLabel": "Hesaplama",
+        "modes": {
+          "count": "İş günlerini say",
+          "add": "İş günü ekle"
+        },
+        "start": "Başlangıç tarihi",
+        "end": "Bitiş tarihi",
+        "workdaysToAdd": "Eklenecek iş günü",
+        "weekend": "Hafta sonu",
+        "weekends": {
+          "sat-sun": "Cumartesi ve pazar",
+          "fri-sat": "Cuma ve cumartesi",
+          "sun": "Yalnızca pazar"
+        },
+        "holidays": "Tatiller (isteğe bağlı)",
+        "holidaysHint": "Her satıra bir tarih, YYYY-AA-GG biçiminde. Hafta sonuna denk gelen tatiller bir şey değiştirmez.",
+        "badHolidays": "YYYY-AA-GG biçiminde tarih değil: {items}",
+        "countResult": "İş günü",
+        "addResult": "Tarih",
+        "calendarDays": "Takvim günü",
+        "offDays": "Hafta sonu ve tatil günleri",
+        "inclusiveNote": "Başlangıç ve bitiş tarihleri, iş günüyse sayıya dahildir."
       }
     }
   }
