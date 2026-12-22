@@ -29,10 +29,11 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **SHA-256, SHA-512, SHA-1 and MD5 hashes of text and files** | ✅ released |
 | **Password, random number, random name picker, random team generators** | ✅ released |
 | **Unit converters: length, area, volume, mass, temperature, speed, pressure, energy, power, angle, data size** | ✅ released |
+| **Percentage, percentage change, GCD, LCM, prime checker, prime factorization** | ✅ released |
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **64** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units). Planned (backlog, not available): **436**.
+Released tools: **70** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units). Planned (backlog, not available): **430**.
 
 | Tool | What it does |
 |---|---|
@@ -69,6 +70,9 @@ Released tools: **64** (PDF, PDF conversion, images, archives, text, developer, 
 | Random number generator | Any safe-integer range, up to 10,000, no repeats, sorted, choice of separator |
 | Random name picker, random team generator | Names by line or comma; fair picks; teams by count or size, balanced |
 | 11 unit converters | Exact SI/NIST factors, US and imperial units, comma or point decimals, value shown in every unit |
+| Percentage, percentage change | Three everyday questions live; change, difference, symmetric difference, ratio |
+| GCD, LCM | Any number of integers up to 1,000 digits, exact (BigInt), Euclid's steps |
+| Prime checker, prime factorization | Exact below 10^24 (deterministic Miller–Rabin, Pollard–Brent), divisors, nearest primes |
 | JSON validator, JSON minifier | Same strict parser as the formatter: exact errors, structure summary, size before/after |
 | UUID generator | Version 4 (random) or 7 (time-ordered), up to 10,000 at once, upper case / no hyphens |
 | Unix timestamp converter | Seconds to nanoseconds (auto-detected) ⇄ ISO 8601; any time zone; exact BigInt arithmetic |
@@ -127,6 +131,7 @@ tools/pdf/convert/          render sizing and text assembly for the PDF conversi
 tools/image/                image engine (Canvas in a worker), geometry and shared UI for the image tools
 tools/archive/              ZIP reader (own, defensive) and streaming writer (fflate), worker and UI
 tools/text/                 word counter, text transforms (case, lines, whitespace), text-file reader
+tools/math/                 percentages and exact integer maths (BigInt)
 tools/units/                unit tables and converter (exact definitions)
 tools/random/               crypto random engine (passwords, numbers, picks, teams)
 tools/security/             hashes (Web Crypto SHA, own RFC 1321 MD5) and hash worker

@@ -60,6 +60,8 @@ export interface NoInputSpec {
 /** Calculators and converters: numbers typed on the page, nothing else. */
 export interface ValuesInputSpec {
   type: "values";
+  /** "double": ordinary numbers (about 15 significant digits); "exact": whole-number arithmetic without rounding. */
+  precision: "double" | "exact";
 }
 
 export type InputSpec = FileInputSpec | TextInputSpec | NoInputSpec | ValuesInputSpec;

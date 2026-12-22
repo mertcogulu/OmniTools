@@ -6,7 +6,8 @@ import {
   FileCheck, Minimize2, Fingerprint, Clock,
   Replace, CodeXml, RemoveFormatting, Languages, ListOrdered,
   Binary, Link, Code, Hash, KeyRound, Dices, UserRoundCheck, UsersRound,
-  Ruler, Grid2x2, Beaker, Weight, Thermometer, Gauge, Wind, Zap, Plug, TriangleRight, HardDrive, type LucideIcon,
+  Ruler, Grid2x2, Beaker, Weight, Thermometer, Gauge, Wind, Zap, Plug, TriangleRight, HardDrive,
+  Percent, TrendingUp, Divide, Asterisk, SquareFunction, Atom, type LucideIcon,
 } from "lucide-react";
 import type { IconName } from "./icon-names";
 
@@ -19,6 +20,7 @@ const ICONS: Record<IconName, LucideIcon> = {
   Replace, CodeXml, RemoveFormatting, Languages, ListOrdered,
   Binary, Link, Code, Hash, KeyRound, Dices, UserRoundCheck, UsersRound,
   Ruler, Grid2x2, Beaker, Weight, Thermometer, Gauge, Wind, Zap, Plug, TriangleRight, HardDrive,
+  Percent, TrendingUp, Divide, Asterisk, SquareFunction, Atom,
 };
 
 export function Icon({ name, className, size = 20 }: { name: IconName; className?: string; size?: number }) {
