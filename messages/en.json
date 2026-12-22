@@ -810,6 +810,59 @@
       "truncatedOutput": "The result ({size}) is too long to show in full here; copy or download it to get all of it.",
       "noteJson": "Values stay text unless detection is on; very large integers stay text so no digit is lost.",
       "noteCsv": "Fields are quoted only when needed. The download starts with a UTF-8 marker so Excel reads accented letters correctly."
+    },
+    "csvOps": {
+      "column": "Column {n}",
+      "columnsToKeep": "Columns to keep, in order",
+      "removed": "Removed:",
+      "moveUp": "Move {name} up",
+      "moveDown": "Move {name} down",
+      "removeColumn": "Remove {name}",
+      "condition": "Condition",
+      "value": "Value",
+      "caseSensitive": "Match case",
+      "ops": {
+        "contains": "contains",
+        "not_contains": "does not contain",
+        "equals": "is",
+        "not_equals": "is not",
+        "starts": "starts with",
+        "ends": "ends with",
+        "empty": "is empty",
+        "not_empty": "is not empty",
+        "gt": "is greater than",
+        "lt": "is less than",
+        "regex": "matches regex"
+      },
+      "compareBy": "Compare by",
+      "compareHint": "Tick the columns that make two rows the same. With none ticked, the whole row is compared.",
+      "keep": "Keep",
+      "keepFirst": "the first one",
+      "keepLast": "the last one",
+      "ignoreCase": "Ignore upper/lower case",
+      "sortBy": "Sort by",
+      "thenBy": "Then by",
+      "order": "Order",
+      "asc": "Ascending (A→Z, 1→9)",
+      "desc": "Descending (Z→A, 9→1)",
+      "sortAs": "Compare as",
+      "types": {
+        "auto": "Detect",
+        "text": "Text",
+        "number": "Numbers"
+      },
+      "addKey": "Add a sort column",
+      "removeKey": "Remove this sort column",
+      "summary": "{from} in, {to} out",
+      "removedRows": {
+        "one": "{count} row removed",
+        "other": "{count} rows removed"
+      },
+      "errors": {
+        "bad_regex": "This regular expression is not valid.",
+        "not_number": "Enter a number to compare with, such as 10 or 2.5."
+      },
+      "note": "The header row stays at the top. The output uses the input's delimiter; the download starts with a UTF-8 marker for Excel."
     }
   },
   "home": {
@@ -6955,6 +7008,201 @@
       "ui": {
         "inputLabel": "CSV",
         "outputLabel": "Result"
+      }
+    },
+    "csv-column-selector": {
+      "name": "CSV column selector",
+      "short": "Keep, remove and reorder the columns of a CSV.",
+      "metaTitle": "CSV column selector — remove and reorder columns",
+      "metaDescription": "Pick which columns of a CSV to keep, drop the rest and change their order. Quoted values stay intact. Private, in your browser — nothing is uploaded.",
+      "keywords": [
+        "csv column selector",
+        "remove columns from csv",
+        "reorder csv columns",
+        "extract columns csv",
+        "delete csv column"
+      ],
+      "howTo": [
+        "Paste CSV or open a file.",
+        "Remove the columns you don't need and move the others into order.",
+        "Copy or download the new CSV."
+      ],
+      "faq": [
+        {
+          "q": "Can I change the column order?",
+          "a": "Yes: move each column up or down; the output follows the list from top to bottom."
+        },
+        {
+          "q": "Can I get a removed column back?",
+          "a": "Yes: removed columns are listed under the list; click one to add it back at the end."
+        },
+        {
+          "q": "Does it work with semicolons or tabs?",
+          "a": "Yes. The delimiter is detected (comma, semicolon, tab or pipe) and the result keeps it; you can also set it by hand."
+        },
+        {
+          "q": "Is my data uploaded?",
+          "a": "No. The file or text is read and processed in your browser; nothing is uploaded, stored or logged."
+        }
+      ],
+      "ui": {
+        "outputLabel": "Result"
+      }
+    },
+    "csv-row-filter": {
+      "name": "CSV row filter",
+      "short": "Keep only the CSV rows that match a condition on a column.",
+      "metaTitle": "CSV row filter — filter rows by column value",
+      "metaDescription": "Filter the rows of a CSV by a column: contains, is, starts with, empty, greater or less than, or a regular expression. The header stays. Private, in your browser.",
+      "keywords": [
+        "csv filter",
+        "filter csv rows",
+        "csv where column equals",
+        "filter csv by value",
+        "csv grep"
+      ],
+      "howTo": [
+        "Paste CSV or open a file.",
+        "Choose a column, a condition and a value.",
+        "Copy or download the matching rows."
+      ],
+      "faq": [
+        {
+          "q": "How are numbers compared?",
+          "a": "“Greater than” and “less than” read numbers such as 1,234.5, 1.234,5 or 12%; rows whose cell isn't a number are left out."
+        },
+        {
+          "q": "Does “is” ignore spaces?",
+          "a": "Spaces at the start and end of the cell are ignored; the rest must match exactly, with or without case as you choose."
+        },
+        {
+          "q": "Does it work with semicolons or tabs?",
+          "a": "Yes. The delimiter is detected (comma, semicolon, tab or pipe) and the result keeps it; you can also set it by hand."
+        },
+        {
+          "q": "Is my data uploaded?",
+          "a": "No. The file or text is read and processed in your browser; nothing is uploaded, stored or logged."
+        }
+      ],
+      "ui": {
+        "outputLabel": "Matching rows"
+      }
+    },
+    "csv-deduplicator": {
+      "name": "CSV deduplicator",
+      "short": "Remove duplicate rows from a CSV, by all columns or by the ones you choose.",
+      "metaTitle": "Remove duplicate rows from CSV — online, private",
+      "metaDescription": "Remove duplicate rows from a CSV by comparing whole rows or chosen columns (such as email), keeping the first or last copy, with or without case. Private, in your browser.",
+      "keywords": [
+        "remove duplicates csv",
+        "csv deduplicate",
+        "csv unique rows",
+        "dedupe csv by column",
+        "delete duplicate rows csv"
+      ],
+      "howTo": [
+        "Paste CSV or open a file.",
+        "Choose the columns to compare and which copy to keep.",
+        "Copy or download the CSV without duplicates."
+      ],
+      "faq": [
+        {
+          "q": "Can I remove duplicates by one column, like email?",
+          "a": "Yes: tick only that column. Rows with the same email are treated as duplicates even if the other cells differ."
+        },
+        {
+          "q": "Which copy is kept?",
+          "a": "The first one by default, or the last one if you choose; the kept rows stay in their original order."
+        },
+        {
+          "q": "Does it work with semicolons or tabs?",
+          "a": "Yes. The delimiter is detected (comma, semicolon, tab or pipe) and the result keeps it; you can also set it by hand."
+        },
+        {
+          "q": "Is my data uploaded?",
+          "a": "No. The file or text is read and processed in your browser; nothing is uploaded, stored or logged."
+        }
+      ],
+      "ui": {
+        "outputLabel": "Result"
+      }
+    },
+    "csv-sorter": {
+      "name": "CSV sorter",
+      "short": "Sort CSV rows by one or more columns, as text or numbers.",
+      "metaTitle": "CSV sorter — sort rows by column",
+      "metaDescription": "Sort the rows of a CSV by up to three columns, ascending or descending, with numbers and dates-as-text sorted naturally. The header stays on top. Private, in your browser.",
+      "keywords": [
+        "sort csv",
+        "csv sorter",
+        "sort csv by column",
+        "csv sort multiple columns",
+        "order csv rows"
+      ],
+      "howTo": [
+        "Paste CSV or open a file.",
+        "Choose the sort column, the order and how to compare.",
+        "Copy or download the sorted CSV."
+      ],
+      "faq": [
+        {
+          "q": "How does “Detect” decide?",
+          "a": "If every non-empty cell in the column is a number (1,234.5, 1.234,5 or 12% included) it sorts numerically; otherwise as text, with “item 2” before “item 10”."
+        },
+        {
+          "q": "Where do empty cells go?",
+          "a": "Always last, whether the order is ascending or descending. Rows that compare equal keep their original order."
+        },
+        {
+          "q": "Does it work with semicolons or tabs?",
+          "a": "Yes. The delimiter is detected (comma, semicolon, tab or pipe) and the result keeps it; you can also set it by hand."
+        },
+        {
+          "q": "Is my data uploaded?",
+          "a": "No. The file or text is read and processed in your browser; nothing is uploaded, stored or logged."
+        }
+      ],
+      "ui": {
+        "outputLabel": "Sorted CSV"
+      }
+    },
+    "csv-transpose": {
+      "name": "CSV transpose",
+      "short": "Swap the rows and columns of a CSV.",
+      "metaTitle": "CSV transpose — swap rows and columns",
+      "metaDescription": "Transpose a CSV so rows become columns and columns become rows; short rows are padded so nothing shifts. Private, in your browser — nothing is uploaded.",
+      "keywords": [
+        "transpose csv",
+        "csv rows to columns",
+        "swap rows and columns",
+        "pivot csv",
+        "flip csv"
+      ],
+      "howTo": [
+        "Paste CSV or open a file.",
+        "Check the result in the preview.",
+        "Copy or download the transposed CSV."
+      ],
+      "faq": [
+        {
+          "q": "What happens to rows of different lengths?",
+          "a": "Short rows are padded with empty cells first, so every value lands in the right place."
+        },
+        {
+          "q": "Is the header kept?",
+          "a": "The first row becomes the first column, so the column names now label the rows."
+        },
+        {
+          "q": "Does it work with semicolons or tabs?",
+          "a": "Yes. The delimiter is detected (comma, semicolon, tab or pipe) and the result keeps it; you can also set it by hand."
+        },
+        {
+          "q": "Is my data uploaded?",
+          "a": "No. The file or text is read and processed in your browser; nothing is uploaded, stored or logged."
+        }
+      ],
+      "ui": {
+        "outputLabel": "Transposed CSV"
       }
     }
   }

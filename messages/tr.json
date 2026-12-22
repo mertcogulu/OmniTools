@@ -810,6 +810,59 @@
       "truncatedOutput": "Sonuç ({size}) burada tamamen gösterilemeyecek kadar uzun; tamamı için kopyalayın veya indirin.",
       "noteJson": "Algılama açık değilse değerler metin olarak kalır; çok büyük tam sayılar hiçbir hane kaybolmasın diye metin kalır.",
       "noteCsv": "Alanlar yalnızca gerektiğinde tırnak içine alınır. İndirilen dosya, Excel'in Türkçe karakterleri doğru okuması için UTF-8 işaretiyle başlar."
+    },
+    "csvOps": {
+      "column": "Sütun {n}",
+      "columnsToKeep": "Tutulacak sütunlar, sırasıyla",
+      "removed": "Çıkarılanlar:",
+      "moveUp": "{name} sütununu yukarı taşı",
+      "moveDown": "{name} sütununu aşağı taşı",
+      "removeColumn": "{name} sütununu çıkar",
+      "condition": "Koşul",
+      "value": "Değer",
+      "caseSensitive": "Büyük/küçük harf duyarlı",
+      "ops": {
+        "contains": "içerir",
+        "not_contains": "içermez",
+        "equals": "eşittir",
+        "not_equals": "eşit değildir",
+        "starts": "ile başlar",
+        "ends": "ile biter",
+        "empty": "boştur",
+        "not_empty": "boş değildir",
+        "gt": "büyüktür",
+        "lt": "küçüktür",
+        "regex": "düzenli ifadeyle eşleşir"
+      },
+      "compareBy": "Karşılaştırma ölçütü",
+      "compareHint": "İki satırı aynı sayacak sütunları işaretleyin. Hiçbiri işaretli değilse satırın tamamı karşılaştırılır.",
+      "keep": "Tutulacak",
+      "keepFirst": "ilki",
+      "keepLast": "sonuncusu",
+      "ignoreCase": "Büyük/küçük harfi yok say",
+      "sortBy": "Sıralama ölçütü",
+      "thenBy": "Ardından",
+      "order": "Yön",
+      "asc": "Artan (A→Z, 1→9)",
+      "desc": "Azalan (Z→A, 9→1)",
+      "sortAs": "Karşılaştırma türü",
+      "types": {
+        "auto": "Algıla",
+        "text": "Metin",
+        "number": "Sayı"
+      },
+      "addKey": "Sıralama sütunu ekle",
+      "removeKey": "Bu sıralama sütununu kaldır",
+      "summary": "Giriş {from}, çıkış {to}",
+      "removedRows": {
+        "one": "{count} satır çıkarıldı",
+        "other": "{count} satır çıkarıldı"
+      },
+      "errors": {
+        "bad_regex": "Bu düzenli ifade geçerli değil.",
+        "not_number": "Karşılaştırılacak bir sayı girin, örneğin 10 veya 2,5."
+      },
+      "note": "Başlık satırı en üstte kalır. Çıktı, girişin ayracını kullanır; indirilen dosya Excel için UTF-8 işaretiyle başlar."
     }
   },
   "home": {
@@ -6955,6 +7008,201 @@
       "ui": {
         "inputLabel": "CSV",
         "outputLabel": "Sonuç"
+      }
+    },
+    "csv-column-selector": {
+      "name": "CSV sütun seçici",
+      "short": "Bir CSV'nin sütunlarını tutun, çıkarın ve yeniden sıralayın.",
+      "metaTitle": "CSV sütun seçici — sütun çıkarma ve sıralama",
+      "metaDescription": "Bir CSV'de hangi sütunların kalacağını seçin, gerisini çıkarın ve sıralarını değiştirin. Tırnaklı değerler bozulmaz. Gizli, tarayıcınızda — hiçbir şey yüklenmez.",
+      "keywords": [
+        "csv sütun seçici",
+        "csv'den sütun silme",
+        "csv sütun sıralama",
+        "csv sütun ayıklama",
+        "csv sütun kaldırma"
+      ],
+      "howTo": [
+        "CSV yapıştırın veya bir dosya açın.",
+        "Gerekmeyen sütunları çıkarın, diğerlerini sıraya koyun.",
+        "Yeni CSV'yi kopyalayın veya indirin."
+      ],
+      "faq": [
+        {
+          "q": "Sütun sırasını değiştirebilir miyim?",
+          "a": "Evet: her sütunu yukarı veya aşağı taşıyın; çıktı listeyi yukarıdan aşağıya izler."
+        },
+        {
+          "q": "Çıkardığım bir sütunu geri alabilir miyim?",
+          "a": "Evet: çıkarılan sütunlar listenin altında gösterilir; birine tıklayınca sona geri eklenir."
+        },
+        {
+          "q": "Noktalı virgül veya sekmeyle çalışır mı?",
+          "a": "Evet. Ayraç algılanır (virgül, noktalı virgül, sekme veya dikey çizgi) ve sonuçta korunur; elle de seçebilirsiniz."
+        },
+        {
+          "q": "Verilerim yükleniyor mu?",
+          "a": "Hayır. Dosya veya metin tarayıcınızda okunur ve işlenir; hiçbir şey yüklenmez, saklanmaz veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "outputLabel": "Sonuç"
+      }
+    },
+    "csv-row-filter": {
+      "name": "CSV satır filtresi",
+      "short": "Bir sütundaki koşula uyan CSV satırlarını tutun.",
+      "metaTitle": "CSV satır filtresi — sütun değerine göre filtreleme",
+      "metaDescription": "Bir CSV'nin satırlarını bir sütuna göre filtreleyin: içerir, eşittir, ile başlar, boş, büyük veya küçük ya da düzenli ifade. Başlık korunur. Gizli, tarayıcınızda.",
+      "keywords": [
+        "csv filtreleme",
+        "csv satır filtreleme",
+        "csv sütun değerine göre",
+        "csv değere göre filtrele",
+        "csv arama"
+      ],
+      "howTo": [
+        "CSV yapıştırın veya bir dosya açın.",
+        "Bir sütun, koşul ve değer seçin.",
+        "Eşleşen satırları kopyalayın veya indirin."
+      ],
+      "faq": [
+        {
+          "q": "Sayılar nasıl karşılaştırılıyor?",
+          "a": "“Büyüktür” ve “küçüktür”, 1.234,5, 1,234.5 veya %12 gibi sayıları okur; hücresi sayı olmayan satırlar dışarıda kalır."
+        },
+        {
+          "q": "“Eşittir” boşlukları yok sayar mı?",
+          "a": "Hücrenin başındaki ve sonundaki boşluklar yok sayılır; gerisi, seçiminize göre harf duyarlı veya duyarsız olarak birebir eşleşmelidir."
+        },
+        {
+          "q": "Noktalı virgül veya sekmeyle çalışır mı?",
+          "a": "Evet. Ayraç algılanır (virgül, noktalı virgül, sekme veya dikey çizgi) ve sonuçta korunur; elle de seçebilirsiniz."
+        },
+        {
+          "q": "Verilerim yükleniyor mu?",
+          "a": "Hayır. Dosya veya metin tarayıcınızda okunur ve işlenir; hiçbir şey yüklenmez, saklanmaz veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "outputLabel": "Eşleşen satırlar"
+      }
+    },
+    "csv-deduplicator": {
+      "name": "CSV yinelenen satır temizleyici",
+      "short": "Bir CSV'deki yinelenen satırları tüm sütunlara veya seçtiklerinize göre kaldırın.",
+      "metaTitle": "CSV'den yinelenen satırları kaldırma — çevrimiçi, gizli",
+      "metaDescription": "Bir CSV'deki yinelenen satırları, satırların tamamını veya seçilen sütunları (örneğin e-posta) karşılaştırarak kaldırın; ilk veya son kopyayı tutun, harf duyarlı veya duyarsız. Gizli, tarayıcınızda.",
+      "keywords": [
+        "csv yinelenenleri kaldır",
+        "csv tekrar eden satırlar",
+        "csv benzersiz satırlar",
+        "sütuna göre tekrar silme",
+        "csv mükerrer kayıt"
+      ],
+      "howTo": [
+        "CSV yapıştırın veya bir dosya açın.",
+        "Karşılaştırılacak sütunları ve tutulacak kopyayı seçin.",
+        "Yinelenensiz CSV'yi kopyalayın veya indirin."
+      ],
+      "faq": [
+        {
+          "q": "Tek bir sütuna, örneğin e-postaya göre temizleyebilir miyim?",
+          "a": "Evet: yalnızca o sütunu işaretleyin. Aynı e-postaya sahip satırlar, diğer hücreler farklı olsa da yinelenen sayılır."
+        },
+        {
+          "q": "Hangi kopya tutuluyor?",
+          "a": "Varsayılan olarak ilki, isterseniz sonuncusu; tutulan satırlar özgün sıralarını korur."
+        },
+        {
+          "q": "Noktalı virgül veya sekmeyle çalışır mı?",
+          "a": "Evet. Ayraç algılanır (virgül, noktalı virgül, sekme veya dikey çizgi) ve sonuçta korunur; elle de seçebilirsiniz."
+        },
+        {
+          "q": "Verilerim yükleniyor mu?",
+          "a": "Hayır. Dosya veya metin tarayıcınızda okunur ve işlenir; hiçbir şey yüklenmez, saklanmaz veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "outputLabel": "Sonuç"
+      }
+    },
+    "csv-sorter": {
+      "name": "CSV sıralayıcı",
+      "short": "CSV satırlarını bir veya daha fazla sütuna göre, metin veya sayı olarak sıralayın.",
+      "metaTitle": "CSV sıralayıcı — sütuna göre satır sıralama",
+      "metaDescription": "Bir CSV'nin satırlarını en fazla üç sütuna göre artan veya azalan sırada sıralayın; sayılar ve metin içindeki sayılar doğal sırayla dizilir. Başlık en üstte kalır. Gizli, tarayıcınızda.",
+      "keywords": [
+        "csv sıralama",
+        "csv sıralayıcı",
+        "csv sütuna göre sırala",
+        "csv çoklu sütun sıralama",
+        "csv satırları sırala"
+      ],
+      "howTo": [
+        "CSV yapıştırın veya bir dosya açın.",
+        "Sıralama sütununu, yönü ve karşılaştırma türünü seçin.",
+        "Sıralanmış CSV'yi kopyalayın veya indirin."
+      ],
+      "faq": [
+        {
+          "q": "“Algıla” nasıl karar veriyor?",
+          "a": "Sütundaki boş olmayan her hücre sayıysa (1.234,5, 1,234.5 veya %12 dahil) sayısal sıralar; değilse metin olarak, “ürün 2” “ürün 10”dan önce gelecek şekilde sıralar."
+        },
+        {
+          "q": "Boş hücreler nereye gidiyor?",
+          "a": "Yön artan da azalan da olsa her zaman sona. Eşit sayılan satırlar özgün sıralarını korur."
+        },
+        {
+          "q": "Noktalı virgül veya sekmeyle çalışır mı?",
+          "a": "Evet. Ayraç algılanır (virgül, noktalı virgül, sekme veya dikey çizgi) ve sonuçta korunur; elle de seçebilirsiniz."
+        },
+        {
+          "q": "Verilerim yükleniyor mu?",
+          "a": "Hayır. Dosya veya metin tarayıcınızda okunur ve işlenir; hiçbir şey yüklenmez, saklanmaz veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "outputLabel": "Sıralanmış CSV"
+      }
+    },
+    "csv-transpose": {
+      "name": "CSV transpoze",
+      "short": "Bir CSV'nin satırlarıyla sütunlarının yerini değiştirin.",
+      "metaTitle": "CSV transpoze — satır ve sütunların yerini değiştirme",
+      "metaDescription": "Bir CSV'yi transpoze edin: satırlar sütun, sütunlar satır olur; kısa satırlar hiçbir şey kaymasın diye doldurulur. Gizli, tarayıcınızda — hiçbir şey yüklenmez.",
+      "keywords": [
+        "csv transpoze",
+        "csv satırları sütuna çevir",
+        "satır sütun değiştir",
+        "csv döndür",
+        "csv çevir"
+      ],
+      "howTo": [
+        "CSV yapıştırın veya bir dosya açın.",
+        "Sonucu önizlemede kontrol edin.",
+        "Transpoze edilmiş CSV'yi kopyalayın veya indirin."
+      ],
+      "faq": [
+        {
+          "q": "Farklı uzunluktaki satırlara ne olur?",
+          "a": "Kısa satırlar önce boş hücrelerle doldurulur; böylece her değer doğru yere düşer."
+        },
+        {
+          "q": "Başlık korunuyor mu?",
+          "a": "İlk satır ilk sütun olur; yani sütun adları artık satırları etiketler."
+        },
+        {
+          "q": "Noktalı virgül veya sekmeyle çalışır mı?",
+          "a": "Evet. Ayraç algılanır (virgül, noktalı virgül, sekme veya dikey çizgi) ve sonuçta korunur; elle de seçebilirsiniz."
+        },
+        {
+          "q": "Verilerim yükleniyor mu?",
+          "a": "Hayır. Dosya veya metin tarayıcınızda okunur ve işlenir; hiçbir şey yüklenmez, saklanmaz veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "outputLabel": "Transpoze edilmiş CSV"
       }
     }
   }

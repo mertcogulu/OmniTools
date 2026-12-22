@@ -528,3 +528,15 @@ of arrays, one object or an object wrapping one array, and can flatten nested ob
 option prefixes cells starting with = + - @ with an apostrophe against CSV injection; it is off
 by default so data is not changed silently. Downloads of CSV/TSV start with a UTF-8 BOM so
 Excel reads non-ASCII letters correctly.
+
+## D-042 — CSV table operations keep the header and read numbers in common formats (2026-12-22)
+The column selector, row filter, deduplicator and sorter treat the first row as the header by
+default and never filter, deduplicate or move it. Numbers in cells are read in the forms people
+actually type: 1234.5, 1,234.5, 1.234,5, 1 234,5 and 12%. A single comma followed by exactly three
+digits is a thousands separator (1,500 = 1500), any other single comma is a decimal comma
+(15,5 = 15.5), and a single dot is always a decimal point. Sorting is stable, uses natural text
+order (item 2 before item 10) with the page's locale, and puts empty cells last in either
+direction; "Detect" sorts numerically only when every non-empty cell is a number. The
+deduplicator compares whole rows or chosen columns, trims spaces, and keeps the first or last
+copy in the original order. Transpose pads short rows first so values never shift. Results keep
+the input's delimiter.
