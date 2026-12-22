@@ -61,6 +61,10 @@ const loaders = {
   "sha-512-text-hash": dynamic(() => import("./security/tools").then((m) => m.Sha512Tool), { ssr: false, loading: () => <ToolLoading /> }),
   "sha-1-legacy-checksum": dynamic(() => import("./security/tools").then((m) => m.Sha1Tool), { ssr: false, loading: () => <ToolLoading /> }),
   "md5-legacy-checksum": dynamic(() => import("./security/tools").then((m) => m.Md5Tool), { ssr: false, loading: () => <ToolLoading /> }),
+  "password-generator": dynamic(() => import("./random/tools").then((m) => m.PasswordTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "random-number-generator": dynamic(() => import("./random/tools").then((m) => m.RandomNumberTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "random-name-picker": dynamic(() => import("./random/tools").then((m) => m.RandomNamePickerTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "random-team-generator": dynamic(() => import("./random/tools").then((m) => m.RandomTeamGeneratorTool), { ssr: false, loading: () => <ToolLoading /> }),
   "qr-code-generator": dynamic(() => import("./qr/QrTool").then((m) => m.QrTool), { ssr: false, loading: () => <ToolLoading /> }),
 } as unknown as Record<string, ComponentType<ToolUiProps<InputSpec>>>;
 

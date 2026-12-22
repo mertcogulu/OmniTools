@@ -16,7 +16,7 @@ test.describe("site", () => {
 
   test("home shows real counts and only released tools", async ({ page }) => {
     await page.goto("/en/");
-    await expect(page.getByText("49 tools ready to use · 451 more on the roadmap")).toBeVisible();
+    await expect(page.getByText("53 tools ready to use · 447 more on the roadmap")).toBeVisible();
     await expect(page.getByRole("link", { name: /Merge PDF/ }).first()).toBeVisible();
     // Planned tools are never links.
     await expect(page.locator('a[href*="/tools/crop-pdf-pages"]')).toHaveCount(0);
@@ -150,6 +150,20 @@ test.describe("site", () => {
     await page.goto("/en/tools/unix-timestamp-converter/");
     await page.getByTestId("time-input").fill("1700000000");
     await expect(page.getByTestId("time-iso")).toBeVisible();
+    await expectNoSeriousA11yViolations(page);
+  });
+
+  test("no serious accessibility violations in the random generators", async ({ page }) => {
+    await page.goto("/en/tools/password-generator/");
+    await expect(page.getByTestId("password-strength")).toBeVisible();
+    await expectNoSeriousA11yViolations(page);
+    await page.goto("/en/tools/random-number-generator/");
+    await expect(page.getByTestId("number-big")).toBeVisible();
+    await expectNoSeriousA11yViolations(page);
+    await page.goto("/en/tools/random-team-generator/");
+    await page.getByTestId("names-input").fill("a\nb\nc\nd");
+    await page.getByRole("button", { name: "Make teams" }).click();
+    await expect(page.getByTestId("teams-result")).toBeVisible();
     await expectNoSeriousA11yViolations(page);
   });
 

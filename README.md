@@ -27,10 +27,11 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **Find and replace, Remove HTML tags, Remove accents, Unicode normalizer, Add line numbers** | ✅ released |
 | **Base64, URL and HTML entity encoders and decoders** | ✅ released |
 | **SHA-256, SHA-512, SHA-1 and MD5 hashes of text and files** | ✅ released |
+| **Password, random number, random name picker, random team generators** | ✅ released |
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **49** (PDF, PDF conversion, images, archives, text, developer, QR, security). Planned (backlog, not available): **451**.
+Released tools: **53** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security). Planned (backlog, not available): **447**.
 
 | Tool | What it does |
 |---|---|
@@ -63,6 +64,9 @@ Released tools: **49** (PDF, PDF conversion, images, archives, text, developer, 
 | URL encoder / decoder | One value or a whole address, + for spaces, strict decoding with clear errors |
 | HTML entity encoder / decoder | Escapes the five HTML characters; decodes every named entity with the browser's own inert decoder |
 | SHA-256, SHA-512, SHA-1, MD5 | Text or any file up to 1 GB (hashed in a worker), hex/Base64, compare with an expected hash; MD5/SHA-1 marked insecure |
+| Password generator | 4–128 characters, chosen sets (one of each guaranteed), look-alike filter, up to 100 at once, entropy meter |
+| Random number generator | Any safe-integer range, up to 10,000, no repeats, sorted, choice of separator |
+| Random name picker, random team generator | Names by line or comma; fair picks; teams by count or size, balanced |
 | JSON validator, JSON minifier | Same strict parser as the formatter: exact errors, structure summary, size before/after |
 | UUID generator | Version 4 (random) or 7 (time-ordered), up to 10,000 at once, upper case / no hyphens |
 | Unix timestamp converter | Seconds to nanoseconds (auto-detected) ⇄ ISO 8601; any time zone; exact BigInt arithmetic |
@@ -121,6 +125,7 @@ tools/pdf/convert/          render sizing and text assembly for the PDF conversi
 tools/image/                image engine (Canvas in a worker), geometry and shared UI for the image tools
 tools/archive/              ZIP reader (own, defensive) and streaming writer (fflate), worker and UI
 tools/text/                 word counter, text transforms (case, lines, whitespace), text-file reader
+tools/random/               crypto random engine (passwords, numbers, picks, teams)
 tools/security/             hashes (Web Crypto SHA, own RFC 1321 MD5) and hash worker
 tools/dev/                  strict JSON parser (formatter, validator, minifier), UUIDs, timestamps
 tools/qr/                   QR code engine (qrcode-generator, UTF-8), SVG/PNG output and UI
