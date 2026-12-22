@@ -671,6 +671,28 @@
         "hslLegacy": "HSL (legacy, commas)"
       },
       "alphaNote": "The colour is partly transparent; the preview shows it over a checkerboard."
+    },
+    "ip": {
+      "kinds": {
+        "unspecified": "Unspecified address",
+        "this-network": "“This network” (0.0.0.0/8)",
+        "private": "Private (RFC 1918)",
+        "shared": "Shared address space (carrier-grade NAT)",
+        "loopback": "Loopback",
+        "link-local": "Link-local",
+        "ietf": "IETF protocol assignments",
+        "documentation": "Documentation (examples only)",
+        "benchmarking": "Benchmarking",
+        "multicast": "Multicast",
+        "reserved": "Reserved",
+        "broadcast": "Limited broadcast",
+        "ipv4-mapped": "IPv4-mapped IPv6",
+        "nat64": "NAT64 (IPv4 translation)",
+        "teredo": "Teredo tunnelling",
+        "6to4": "6to4 tunnelling",
+        "unique-local": "Unique local (private)",
+        "global": "Public (global unicast)"
+      }
     }
   },
   "home": {
@@ -5873,6 +5895,225 @@
           "other": "Removed {count} parameters from {changed} of {urls} links."
         },
         "result": "Clean links"
+      }
+    },
+    "ipv4-subnet-calculator": {
+      "name": "IPv4 subnet calculator",
+      "short": "Network, broadcast, host range, mask and wildcard of any IPv4 subnet.",
+      "metaTitle": "IPv4 subnet calculator — CIDR, netmask, host range",
+      "metaDescription": "Calculate the network and broadcast address, usable host range, number of hosts, subnet and wildcard masks of an IPv4 subnet, in binary too, and split it into smaller subnets. Private, in your browser.",
+      "keywords": [
+        "subnet calculator",
+        "ipv4 subnet calculator",
+        "cidr calculator",
+        "netmask calculator",
+        "wildcard mask"
+      ],
+      "howTo": [
+        "Enter an IP address with a prefix (/24) or a mask (255.255.255.0).",
+        "Read the network, broadcast, host range and masks.",
+        "Optionally divide the network into smaller subnets."
+      ],
+      "faq": [
+        {
+          "q": "Why are there 2 fewer usable hosts?",
+          "a": "In IPv4 the first address names the network and the last is the broadcast address; neither can be given to a device. /31 and /32 are the exceptions."
+        },
+        {
+          "q": "What is a wildcard mask?",
+          "a": "The inverse of the subnet mask, used by router access lists and OSPF: 0.0.0.255 for a /24."
+        },
+        {
+          "q": "What does the address type mean?",
+          "a": "Whether the address is public or in a special range: private (10/8, 172.16/12, 192.168/16), loopback, link-local, carrier-grade NAT, documentation and so on."
+        },
+        {
+          "q": "Are my addresses sent anywhere?",
+          "a": "No. All calculations run in your browser; addresses are never sent, looked up or logged."
+        }
+      ],
+      "ui": {
+        "address": "IP address with prefix or mask",
+        "prefix": "Prefix",
+        "hint": "For example 192.168.1.10/24, 10.0.0.1 255.255.255.0 or 2001:db8::/48.",
+        "invalid": "Enter a valid address and prefix.",
+        "network": "Network",
+        "broadcast": "Broadcast address",
+        "hostRange": "Usable host range",
+        "totalAddresses": "Total addresses",
+        "usableHosts": "Usable hosts",
+        "mask": "Subnet mask",
+        "wildcard": "Wildcard mask",
+        "binaryMask": "Mask in binary",
+        "binaryAddress": "Address in binary",
+        "integer": "As integer and hex",
+        "ipClass": "Historical class",
+        "type": "Address type",
+        "note31": "A /31 is a point-to-point link: both addresses are usable (RFC 3021).",
+        "note32": "A /32 is a single host.",
+        "split": "Divide into smaller subnets",
+        "splitInto": "Subnet size",
+        "splitLimit": "Showing the first {n} of {total} subnets."
+      }
+    },
+    "ipv6-subnet-calculator": {
+      "name": "IPv6 subnet calculator",
+      "short": "Network, range and size of any IPv6 prefix, compressed and expanded.",
+      "metaTitle": "IPv6 subnet calculator — prefix, range, /64 count",
+      "metaDescription": "Calculate the network, first and last address, exact number of addresses and /64 subnets of an IPv6 prefix, in short and full notation, and split it into smaller prefixes. Private, in your browser.",
+      "keywords": [
+        "ipv6 subnet calculator",
+        "ipv6 cidr calculator",
+        "ipv6 prefix calculator",
+        "ipv6 range",
+        "ipv6 expand"
+      ],
+      "howTo": [
+        "Enter an IPv6 address with its prefix, such as 2001:db8::/48.",
+        "Read the network, range and size.",
+        "Optionally divide the prefix into smaller ones."
+      ],
+      "faq": [
+        {
+          "q": "Why are there no broadcast addresses?",
+          "a": "IPv6 has no broadcast; every address in the prefix is usable, and multicast replaces broadcast."
+        },
+        {
+          "q": "Why /64?",
+          "a": "Most IPv6 LANs use /64 so that devices can configure their own addresses (SLAAC)."
+        },
+        {
+          "q": "How is the address written?",
+          "a": "In the standard short form (RFC 5952): lower case, leading zeros dropped, the longest run of zero groups written as ::. The full form is shown too."
+        },
+        {
+          "q": "Are my addresses sent anywhere?",
+          "a": "No. All calculations run in your browser; addresses are never sent, looked up or logged."
+        }
+      ],
+      "ui": {
+        "address": "IP address with prefix or mask",
+        "prefix": "Prefix",
+        "hint": "For example 192.168.1.10/24, 10.0.0.1 255.255.255.0 or 2001:db8::/48.",
+        "invalid": "Enter a valid address and prefix.",
+        "network": "Network",
+        "hostRange": "Usable host range",
+        "totalAddresses": "Total addresses",
+        "usableHosts": "Usable hosts",
+        "mask": "Subnet mask",
+        "type": "Address type",
+        "expanded": "Network, fully expanded",
+        "lastExpanded": "Last address, fully expanded",
+        "subnets64": "Number of /64 subnets",
+        "split": "Divide into smaller subnets",
+        "splitInto": "Subnet size",
+        "splitLimit": "Showing the first {n} of {total} subnets."
+      }
+    },
+    "cidr-range-calculator": {
+      "name": "CIDR range calculator",
+      "short": "Turn a CIDR block into an address range, or a range into CIDR blocks.",
+      "metaTitle": "CIDR range calculator — CIDR to range and range to CIDR",
+      "metaDescription": "Convert a CIDR block to its first and last address, or an IP address range to the fewest CIDR blocks that cover it exactly, for IPv4 and IPv6. Private, in your browser.",
+      "keywords": [
+        "cidr to ip range",
+        "ip range to cidr",
+        "cidr range calculator",
+        "cidr converter",
+        "summarize ip range"
+      ],
+      "howTo": [
+        "Enter a CIDR block or a range of two addresses.",
+        "Read the first and last address, or the list of blocks.",
+        "Copy the result for your firewall or configuration."
+      ],
+      "faq": [
+        {
+          "q": "Why does a range need several blocks?",
+          "a": "A CIDR block always starts on a boundary of its size, so most ranges need a few blocks of different sizes; the list is the smallest possible."
+        },
+        {
+          "q": "Does it work with IPv6?",
+          "a": "Yes, with the same notation: 2001:db8::/120 or 2001:db8::1 - 2001:db8::ff."
+        },
+        {
+          "q": "Can I write the range the other way round?",
+          "a": "Yes; the lower address is taken as the start."
+        },
+        {
+          "q": "Are my addresses sent anywhere?",
+          "a": "No. All calculations run in your browser; addresses are never sent, looked up or logged."
+        }
+      ],
+      "ui": {
+        "input": "CIDR block or address range",
+        "hint": "Enter a block such as 10.0.0.0/22 to get its range, or a range such as 10.0.0.5 - 10.0.0.20 to get the CIDR blocks that cover it. IPv6 works too.",
+        "invalid": "Enter a CIDR block or two addresses separated by a dash.",
+        "mixed": "Both ends of the range must be the same IP version.",
+        "addresses": "{n} addresses",
+        "first": "First address",
+        "last": "Last address",
+        "asRange": "As a range",
+        "blocks": {
+          "one": "{count} CIDR block",
+          "other": "{count} CIDR blocks"
+        },
+        "truncated": "Showing the first {n} blocks."
+      }
+    },
+    "ip-address-validator": {
+      "name": "IP address validator",
+      "short": "Check a list of IPv4 and IPv6 addresses and see what kind they are.",
+      "metaTitle": "IP address validator — check IPv4 and IPv6 addresses",
+      "metaDescription": "Validate many IPv4 and IPv6 addresses at once, see the normalized form and whether each is public, private, loopback, link-local and so on, with the reason when one is invalid. Private, in your browser.",
+      "keywords": [
+        "ip address validator",
+        "validate ipv4",
+        "validate ipv6",
+        "check ip address",
+        "ip address checker"
+      ],
+      "howTo": [
+        "Paste addresses, one per line.",
+        "See which are valid and their IP version.",
+        "Read the normalized form and the address type."
+      ],
+      "faq": [
+        {
+          "q": "Why is 10.01.0.1 rejected?",
+          "a": "Numbers with leading zeros are ambiguous: some software reads them as octal, so 010 can mean 8. They are best avoided."
+        },
+        {
+          "q": "Are IPv6 zone IDs accepted?",
+          "a": "Yes, such as fe80::1%eth0; the zone is kept."
+        },
+        {
+          "q": "Does it check whether the address is online?",
+          "a": "No. It checks the format and the address type only; nothing is sent over the network."
+        },
+        {
+          "q": "Are my addresses sent anywhere?",
+          "a": "No. All calculations run in your browser; addresses are never sent, looked up or logged."
+        }
+      ],
+      "ui": {
+        "input": "IP addresses",
+        "hint": "One address per line, IPv4 or IPv6.",
+        "summary": "{valid} of {total} valid",
+        "columns": {
+          "input": "Input",
+          "result": "Result",
+          "normalized": "Normalized",
+          "type": "Type or problem"
+        },
+        "invalidLabel": "invalid",
+        "reasons": {
+          "empty": "Empty",
+          "leading-zero": "Leading zero in a number (ambiguous: some systems read it as octal)",
+          "octet-range": "A number is above 255",
+          "format": "Not an IPv4 or IPv6 address"
+        },
+        "note": "IPv6 is shown in the standard short form (RFC 5952). Host names are not looked up."
       }
     }
   }

@@ -1,7 +1,7 @@
 "use client";
 
 import { Moon, Sun } from "lucide-react";
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { useI18n } from "./I18nProvider";
 
 export const THEME_KEY = "tulyra:theme";
@@ -15,8 +15,31 @@ function subscribe(cb: () => void) {
   return () => obs.disconnect();
 }
 
+/** The saved theme, or the system preference when nothing is saved; null if storage is unavailable. */
+function preferredDark(): boolean | null {
+  try {
+    const t = localStorage.getItem(THEME_KEY);
+    return t ? t === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+  } catch {
+    return null;
+  }
+}
+
 export function ThemeToggle() {
   const { common } = useI18n();
+  // If React ever re-renders <html> on the client (it does after a hydration error), it resets
+  // the element's attributes and drops the class set by THEME_INIT_SCRIPT. Put it back.
+  useEffect(() => {
+    const html = document.documentElement;
+    const restore = () => {
+      const dark = preferredDark();
+      if (dark !== null && dark !== html.classList.contains("dark")) html.classList.toggle("dark", dark);
+    };
+    restore();
+    const obs = new MutationObserver(restore);
+    obs.observe(html, { attributes: true, attributeFilter: ["class"] });
+    return () => obs.disconnect();
+  }, []);
   const isDark = useSyncExternalStore(
     subscribe,
     () => document.documentElement.classList.contains("dark"),

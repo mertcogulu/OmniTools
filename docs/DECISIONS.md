@@ -458,3 +458,23 @@ encoded with encodeURIComponent (spaces as %20), and a parameter with the same n
 old one. "Tracking" means utm_* plus a short, conservative list of well-known click and mailing
 identifiers (fbclid, gclid, msclkid, …); the remover strips only utm_* unless that wider option is
 ticked. Lines that are not links are left unchanged.
+
+## D-036 — IP tools: subnets, CIDR ranges and validation (2026-12-22)
+IPv4 and IPv6 share one BigInt engine (`tools/net/ip.ts`), so the same code computes a /26 and a
+/48. Parsing is strict: dotted-decimal IPv4 rejects leading zeros (octal in some software) and
+values over 255, with the reason shown; IPv6 accepts "::", an embedded IPv4 tail and a zone ID.
+Output follows RFC 5952 (checked against Python's `ipaddress` on 3,000 random addresses), with
+IPv4-mapped addresses keeping their dotted tail. IPv4 subnets reserve the network and broadcast
+addresses except /31 (RFC 3021) and /32. Range-to-CIDR returns the minimal block list (same as
+`ipaddress.summarize_address_range`), capped at 256 blocks; subnet splitting lists up to 256.
+Address types come from the IANA special-purpose registries (RFC 6890 and successors), most
+specific first. Nothing is looked up on the network.
+
+## D-037 — The theme survives a client re-render of `<html>` (2026-12-22)
+Under heavy parallel test load, a page reload occasionally hit React error #418 (a hydration
+mismatch). React then re-renders the root on the client and resets `<html>`'s attributes, which
+removed the `dark` class set by the inline theme script: the page fell back to the light theme.
+`ThemeToggle` (on every page) now watches `<html>`'s class and re-applies the saved theme (or
+the system preference when nothing is saved) whenever it goes missing. If storage is
+unavailable it does nothing. The cause of the rare mismatch is not yet identified (it did not
+reproduce in five manual dark-mode reloads); this keeps users' theme correct whatever its cause.

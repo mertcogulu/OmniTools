@@ -116,6 +116,10 @@ const loaders = {
   "url-query-builder": dynamic(() => import("./url/tools").then((m) => m.QueryBuilderTool), { ssr: false, loading: () => <ToolLoading /> }),
   "utm-link-builder": dynamic(() => import("./url/tools").then((m) => m.UtmBuilderTool), { ssr: false, loading: () => <ToolLoading /> }),
   "remove-utm-parameters": dynamic(() => import("./url/tools").then((m) => m.RemoveUtmTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "ipv4-subnet-calculator": dynamic(() => import("./net/tools").then((m) => m.Ipv4SubnetTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "ipv6-subnet-calculator": dynamic(() => import("./net/tools").then((m) => m.Ipv6SubnetTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "cidr-range-calculator": dynamic(() => import("./net/tools").then((m) => m.CidrRangeTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "ip-address-validator": dynamic(() => import("./net/tools").then((m) => m.IpValidatorTool), { ssr: false, loading: () => <ToolLoading /> }),
   "qr-code-generator": dynamic(() => import("./qr/QrTool").then((m) => m.QrTool), { ssr: false, loading: () => <ToolLoading /> }),
 } as unknown as Record<string, ComponentType<ToolUiProps<InputSpec>>>;
 

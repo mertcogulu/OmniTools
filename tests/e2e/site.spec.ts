@@ -16,7 +16,7 @@ test.describe("site", () => {
 
   test("home shows real counts and only released tools", async ({ page }) => {
     await page.goto("/en/");
-    await expect(page.getByText("104 tools ready to use · 396 more on the roadmap")).toBeVisible();
+    await expect(page.getByText("108 tools ready to use · 392 more on the roadmap")).toBeVisible();
     await expect(page.getByRole("link", { name: /Merge PDF/ }).first()).toBeVisible();
     // Planned tools are never links.
     await expect(page.locator('a[href*="/tools/crop-pdf-pages"]')).toHaveCount(0);
@@ -78,17 +78,16 @@ test.describe("site", () => {
 
   test("dark theme toggles and persists", async ({ page }) => {
     await page.goto("/en/about/");
-    // React replays clicks made before hydration, so retrying a click can toggle twice.
-    // Wait until the button is hydrated (React has attached its props), then click once.
+    // A click can land before hydration (ignored, or replayed later), so click only while the
+    // theme is light and require the dark theme to be both applied and saved, and to stay so.
     const toggle = page.getByRole("button", { name: "Dark theme" });
-    await expect(page.locator("html")).not.toHaveClass(/dark/);
-    await toggle.evaluate((el) => new Promise<void>((resolve) => {
-      const ready = () => Object.keys(el).some((k) => k.startsWith("__reactProps"));
-      const tick = () => (ready() ? resolve() : setTimeout(tick, 25));
-      tick();
-    }));
-    await toggle.click();
-    await expect(page.locator("html")).toHaveClass(/dark/);
+    const darkAndSaved = () =>
+      page.evaluate(() => document.documentElement.classList.contains("dark") && localStorage.getItem("tulyra:theme") === "dark");
+    await expect(async () => {
+      if (!(await darkAndSaved())) await toggle.click({ timeout: 2000 });
+      await page.waitForTimeout(400);
+      expect(await darkAndSaved()).toBe(true);
+    }).toPass({ timeout: 30_000 });
     await page.reload();
     await expect(page.locator("html")).toHaveClass(/dark/);
   });
@@ -160,6 +159,19 @@ test.describe("site", () => {
     await page.getByTestId("time-input").fill("1700000000");
     await expect(page.getByTestId("time-iso")).toBeVisible();
     await expectNoSeriousA11yViolations(page);
+  });
+
+  test("no serious accessibility violations in the IP tools", async ({ page }) => {
+    for (const [path, id] of [
+      ["/en/tools/ipv4-subnet-calculator/", "ip-network"],
+      ["/ru/tools/ipv6-subnet-calculator/", "ip-network"],
+      ["/tr/tools/cidr-range-calculator/", "cidr-blocks"],
+      ["/en/tools/ip-address-validator/", "ipv-table"],
+    ]) {
+      await page.goto(path);
+      await expect(page.getByTestId(id)).toBeVisible();
+      await expectNoSeriousA11yViolations(page);
+    }
   });
 
   test("no serious accessibility violations in the URL tools", async ({ page }) => {
