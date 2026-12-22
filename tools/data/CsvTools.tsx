@@ -31,11 +31,11 @@ type Result =
   | { ok: true; text: string; rows: string[][]; problems: CsvProblem[]; delimiterUsed?: Delimiter; ext: string; mime: string }
   | { ok: false; error: JsonToCsvError };
 
-function delimiterLabel(d: Delimiter, c: C) {
+export function delimiterLabel(d: Delimiter, c: C) {
   return d === "," ? c.delimiters.comma : d === ";" ? c.delimiters.semicolon : d === "\t" ? c.delimiters.tab : c.delimiters.pipe;
 }
 
-function DelimiterSelect({ label, value, onChange, auto, testId }: { label: string; value: Delimiter | "auto"; onChange: (d: Delimiter | "auto") => void; auto?: string; testId: string }) {
+export function DelimiterSelect({ label, value, onChange, auto, testId }: { label: string; value: Delimiter | "auto"; onChange: (d: Delimiter | "auto") => void; auto?: string; testId: string }) {
   const { common } = useI18n();
   const id = useId();
   return (
@@ -55,7 +55,7 @@ function DelimiterSelect({ label, value, onChange, auto, testId }: { label: stri
   );
 }
 
-function Check({ label, checked, onChange, testId }: { label: string; checked: boolean; onChange: (v: boolean) => void; testId: string }) {
+export function Check({ label, checked, onChange, testId }: { label: string; checked: boolean; onChange: (v: boolean) => void; testId: string }) {
   return (
     <label className="flex min-h-10 items-center gap-2 text-sm">
       <input type="checkbox" className="size-4 accent-[var(--color-accent)]" checked={checked} onChange={(e) => onChange(e.target.checked)} data-testid={testId} />
@@ -64,7 +64,7 @@ function Check({ label, checked, onChange, testId }: { label: string; checked: b
   );
 }
 
-function Preview({ rows, c, header }: { rows: string[][]; c: C; header: boolean }) {
+export function Preview({ rows, c, header }: { rows: string[][]; c: C; header: boolean }) {
   const id = useId();
   if (!rows.length) return null;
   const width = Math.max(...rows.slice(0, PREVIEW_ROWS + 1).map((r) => r.length));
