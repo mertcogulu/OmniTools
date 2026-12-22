@@ -1,6 +1,7 @@
 import type { ToolDefinition } from "./types";
 
 const MB = 1024 * 1024;
+const GB = 1024 * MB;
 
 /** Shared spec of the single-file PDF page tools (Split, Extract, Delete, Reorder, Rotate). */
 const SINGLE_PDF: ToolDefinition["input"] = {
@@ -280,5 +281,34 @@ export const TOOLS: readonly ToolDefinition[] = [
     engine: IMAGE_CODEC_ENGINE,
     related: ["resize-image", "png-to-jpg", "crop-image", "jpg-to-pdf"],
     tests: imageToolTests("compress-jpg"),
+  },
+  {
+    id: "T101",
+    slug: "create-zip",
+    category: "archive-files",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/create-zip.spec.ts
+    icon: "FileArchive",
+    // fflate writes no ZIP64: stay well under 4 GB and 65 535 entries.
+    input: { type: "files", kinds: ["any"], extensions: [], mimeTypes: [], minFiles: 1, maxFiles: 10_000, maxFileBytes: 2 * GB, maxTotalBytes: 2 * GB },
+    output: { type: "file", mimeType: "application/zip", extension: ".zip" },
+    engine: { library: "fflate 0.8.4", license: "MIT", worker: true },
+    related: ["extract-zip", "compress-jpg", "merge-pdf", "resize-image"],
+    tests: ["tests/unit/zip.test.ts", "tests/e2e/create-zip.spec.ts"],
+  },
+  {
+    id: "T102",
+    slug: "extract-zip",
+    category: "archive-files",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/extract-zip.spec.ts
+    icon: "PackageOpen",
+    input: { type: "files", kinds: ["zip"], extensions: [".zip"], mimeTypes: ["application/zip", "application/x-zip-compressed"], minFiles: 1, maxFiles: 1, maxFileBytes: 1 * GB, maxTotalBytes: 1 * GB },
+    output: { type: "file", mimeType: "application/octet-stream", extension: "*" },
+    engine: { library: "fflate 0.8.4 (inflate)", license: "MIT", worker: true },
+    related: ["create-zip", "jpg-to-png", "merge-pdf", "pdf-to-png"],
+    tests: ["tests/unit/zip.test.ts", "tests/e2e/extract-zip.spec.ts"],
   },
 ];

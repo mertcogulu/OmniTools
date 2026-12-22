@@ -37,8 +37,8 @@ test.describe("JPG to PNG", () => {
     await page.goto(TOOL);
     await page.getByTestId("file-input").setInputFiles([fixture("graphic.png"), fixture("pdf-named-as.jpg"), fixture("corrupt.jpg")]);
     const items = page.getByTestId("image-item");
-    await expect(items.nth(0)).toContainText("isn't a JPG image");
-    await expect(items.nth(1)).toContainText("isn't a JPG image");
+    await expect(items.nth(0)).toContainText("isn't a JPG file");
+    await expect(items.nth(1)).toContainText("isn't a JPG file");
     await expect(items.nth(2)).toContainText("damaged");
     await expect(page.getByRole("button", { name: /Convert to PNG/ })).toBeDisabled();
   });

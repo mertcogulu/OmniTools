@@ -25,6 +25,8 @@ const loaders: Record<string, ComponentType<ToolUiProps>> = {
   "resize-image": dynamic(() => import("./image/tools").then((m) => m.ResizeImageTool), { ssr: false, loading: () => <ToolLoading /> }),
   "crop-image": dynamic(() => import("./image/tools").then((m) => m.CropImageTool), { ssr: false, loading: () => <ToolLoading /> }),
   "compress-jpg": dynamic(() => import("./image/tools").then((m) => m.CompressJpgTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "create-zip": dynamic(() => import("./archive/CreateZipTool").then((m) => m.CreateZipTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "extract-zip": dynamic(() => import("./archive/ExtractZipTool").then((m) => m.ExtractZipTool), { ssr: false, loading: () => <ToolLoading /> }),
 };
 
 export function ToolRenderer(props: ToolUiProps) {

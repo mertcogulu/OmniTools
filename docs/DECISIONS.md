@@ -162,3 +162,22 @@ would not make it smaller. Large downscales halve in steps to avoid aliasing. Li
 100 MP, output up to 16.7 MP and 16 384 px per side (iOS Safari canvas limits); larger targets
 are blocked before running. A WASM encoder (e.g. MozJPEG) could compress further and is a
 candidate for later; it would need a CSP change (`wasm-unsafe-eval`) and its own decision.
+
+## D-017 — ZIP tools: own reader, fflate writer, any-file input (2026-12-22)
+**Create ZIP** streams files through fflate's `Zip` in the archive worker (1 MB chunks, one file
+at a time), keeps folder paths (folder button via `webkitdirectory`, dropped folders via
+`webkitGetAsEntry`) and modification dates, and stores already-compressed formats (photos,
+video, archives, Office files) instead of deflating them. fflate writes no ZIP64, so input is
+capped at 2 GB and 10 000 files. The registry gains an input kind `"any"`; the home-page drop
+offers such tools for every file, after the tools for the detected kinds.
+**Extract ZIP** uses our own central-directory reader (`tools/archive/zip-reader.ts`) instead
+of fflate's `unzip`, because archives come from strangers and we need checks fflate doesn't
+expose: entries are listed without inflating; inflation stops as soon as an entry exceeds its
+declared size (zip bombs); every CRC-32 is verified; paths are sanitised so `../`, absolute and
+drive paths can't escape; encrypted entries and methods other than store/deflate are reported,
+not attempted; non-UTF-8 names are read as code page 437 like Windows Explorer; ZIP64 and
+prepended data (self-extractors) are handled. fflate still does the inflating. The archive stays
+in the worker (≤ 1 GB) and files are extracted one at a time (≤ 1 GB each). "Save all to a
+folder" uses the File System Access API where it exists (Chromium); elsewhere files are
+downloaded one by one, and the page says so. Password-protected ZIPs are not offered when
+creating: classic ZipCrypto is weak, and AES needs a separate decision.

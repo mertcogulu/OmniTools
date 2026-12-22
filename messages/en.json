@@ -101,7 +101,7 @@
     },
     "errors": {
       "not_pdf": "This file isn't a PDF. Its content doesn't start with a PDF header, whatever the file name says.",
-      "wrong_format": "This file isn't a {formats} image. Its content says otherwise, whatever the file name says.",
+      "wrong_format": "This file isn't a {formats} file. Its content says otherwise, whatever the file name says.",
       "corrupt_image": "This image appears to be damaged and couldn't be read.",
       "image_too_large": "This image has more than {pixels} megapixels, too many to process safely in your browser. Scale it down first.",
       "encrypted": "This PDF is password-protected. Remove the password in the program that created it, then try again.",
@@ -118,7 +118,11 @@
       "out_of_memory": "Your device ran out of memory. Try fewer or smaller files.",
       "unknown": "Something went wrong while processing. Your files never left your device.",
       "output_too_large": "The result would be larger than browsers can draw ({pixels} megapixels or 16,384 pixels per side). Choose a smaller size.",
-      "unsupported_output": "Your browser can't save images in this format. Try a current version of Chrome, Firefox, Safari or Edge."
+      "unsupported_output": "Your browser can't save images in this format. Try a current version of Chrome, Firefox, Safari or Edge.",
+      "corrupt_archive": "This ZIP archive appears to be damaged and couldn't be read.",
+      "too_many_entries": "This archive has more than {max} entries, too many to list safely in your browser.",
+      "encrypted_entry": "This file is password-protected inside the archive. Password-protected ZIP files aren't supported yet.",
+      "unsupported_method": "This file uses a compression method that isn't supported (only the standard ZIP method is)."
     },
     "favorites": {
       "add": "Add to favorites",
@@ -136,7 +140,9 @@
       "formats": "Formats",
       "input": "Input",
       "output": "Output",
-      "noscript": "This tool needs JavaScript, because all processing happens in your browser."
+      "noscript": "This tool needs JavaScript, because all processing happens in your browser.",
+      "anyFile": "Any file",
+      "archiveContents": "Files from the archive"
     },
     "footer": {
       "tagline": "Free, open, privacy-first tools that run in your browser.",
@@ -299,6 +305,34 @@
       "cropNumbers": "Crop area in pixels",
       "x": "Left",
       "y": "Top"
+    },
+    "zipTool": {
+      "addFolder": "Add a folder",
+      "anyFile": "Any files and folders. Folder structure is kept.",
+      "smaller": "{percent}% smaller",
+      "moreFiles": "…and {count} more files.",
+      "compression": "Compression",
+      "levels": {
+        "normal": "Normal",
+        "max": "Maximum (slower)",
+        "store": "None (fastest)"
+      },
+      "compressionHint": "Photos, videos and other already-compressed files are always stored as they are: compressing them again only costs time.",
+      "outputName": "File name",
+      "progress": "Packing {done} of {total}…",
+      "opening": "Reading {name}…",
+      "uncompressed": "when extracted",
+      "hiddenMac": "{count} macOS system files hidden",
+      "otherArchive": "Open another archive",
+      "saveAll": "Save all to a folder…",
+      "noFolderSupport": "Your browser can't save into a folder, so download the files you need one by one. Chrome and Edge can save everything at once.",
+      "savingProgress": "Saving {done} of {total}…",
+      "saved": "Saved {files} to “{folder}”.",
+      "savedWithErrors": "Saved {files} to “{folder}”; {failed} couldn't be saved.",
+      "emptyArchive": "This archive contains no files.",
+      "entryTooBig": "Larger than the {size} limit for extracting in your browser.",
+      "downloadEntry": "Download {name}",
+      "moreEntries": "…and {count} more. Use “Save all to a folder” to get every file."
     }
   },
   "home": {
@@ -1140,6 +1174,89 @@
         "resultTitle": "Your compressed photos are ready",
         "suffix": "compressed",
         "zipName": "compressed-photos"
+      }
+    },
+    "create-zip": {
+      "name": "Create ZIP",
+      "short": "Pack files and folders into one ZIP archive.",
+      "metaTitle": "Create ZIP — compress files into a ZIP online, free and private",
+      "metaDescription": "Put files and whole folders into a ZIP archive in your browser. Folder structure and dates kept. No upload, no sign-up, works offline.",
+      "keywords": [
+        "create zip",
+        "zip files",
+        "compress files to zip",
+        "zip folder online",
+        "make zip file"
+      ],
+      "howTo": [
+        "Add files, or a whole folder with “Add a folder”.",
+        "Choose the compression and the archive name.",
+        "Choose “Create ZIP” and download the archive."
+      ],
+      "faq": [
+        {
+          "q": "Are my files uploaded?",
+          "a": "No. The archive is created in your browser with the open-source fflate library. Your files stay on your device."
+        },
+        {
+          "q": "Is the folder structure kept?",
+          "a": "Yes. Files added from a folder keep their paths inside the archive, along with their modification dates."
+        },
+        {
+          "q": "Why didn't my photos get smaller?",
+          "a": "Photos, videos and Office files are already compressed. They are stored as they are, which is faster and never makes them bigger."
+        },
+        {
+          "q": "Can I protect the ZIP with a password?",
+          "a": "Not yet. Classic ZIP passwords are weak, so we'd rather not offer them; a secure option is on the roadmap."
+        }
+      ],
+      "ui": {
+        "addFiles": "Add files",
+        "dropTitle": "Drop files or folders here",
+        "action": "Create ZIP",
+        "resultTitle": "Your ZIP is ready",
+        "defaultName": "archive"
+      }
+    },
+    "extract-zip": {
+      "name": "Extract ZIP",
+      "short": "Open a ZIP archive and get the files inside.",
+      "metaTitle": "Extract ZIP — unzip files online, free and private",
+      "metaDescription": "Open ZIP archives in your browser: see what's inside, download single files or save everything to a folder. No upload, no sign-up.",
+      "keywords": [
+        "extract zip",
+        "unzip",
+        "unzip files online",
+        "open zip file",
+        "zip extractor"
+      ],
+      "howTo": [
+        "Add a ZIP archive.",
+        "Look through its contents.",
+        "Download single files, or choose “Save all to a folder”."
+      ],
+      "faq": [
+        {
+          "q": "Is my archive uploaded?",
+          "a": "No. It is read in your browser; nothing is sent to a server."
+        },
+        {
+          "q": "Is it safe to open archives from others?",
+          "a": "Files are never run, only read. Paths that try to leave the folder (“../”) are cleaned, and archives that claim one size but unpack to more are stopped."
+        },
+        {
+          "q": "Why can't I open some files?",
+          "a": "Password-protected entries and rare compression methods (such as LZMA or BZIP2) aren't supported yet. They are marked in the list."
+        },
+        {
+          "q": "Why are file names garbled?",
+          "a": "Some older programs store names in a local character set without saying which. We read them like Windows does, which is right for most archives."
+        }
+      ],
+      "ui": {
+        "addFiles": "Add a ZIP archive",
+        "dropTitle": "Drop a ZIP archive here"
       }
     }
   }

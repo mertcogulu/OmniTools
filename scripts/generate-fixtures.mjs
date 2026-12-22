@@ -10,6 +10,7 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { beginText, endText, moveText, PDFDocument, PDFHexString, PDFName, PDFString, setFontAndSize, showText, StandardFonts } from "pdf-lib";
+import { strToU8, zipSync } from "fflate";
 import { encodeJpeg, encodePng } from "./lib/image-encoders.mjs";
 
 const OUT = fileURLToPath(new URL("../tests/fixtures/", import.meta.url));
@@ -141,6 +142,42 @@ const files = {
   "corrupt.jpg": Uint8Array.from([0xff, 0xd8, 0xff, 0xe0, 0x00, 0x04, 0x00, 0x00, 0xff, 0xd9]),
   "pdf-named-as.jpg": a,
 };
+/**
+ * An archive with the awkward cases Extract ZIP must handle: folders, a
+ * Turkish UTF-8 name, macOS metadata, a path that tries to leave the folder
+ * and a password-protected entry (marked encrypted after writing).
+ */
+function testArchive() {
+  const mtime = new Date(2024, 4, 1, 12, 0, 0);
+  const zip = zipSync(
+    {
+      "report.txt": strToU8("Quarterly report\n".repeat(50)),
+      "Notes/Türkçe not.txt": strToU8("Merhaba dünya"),
+      "Notes/empty/": new Uint8Array(0),
+      "__MACOSX/._report.txt": strToU8("mac resource fork"),
+      "../escape.txt": strToU8("stays inside"),
+      "secret.txt": [strToU8("locked"), { level: 0 }],
+    },
+    { mtime },
+  );
+  // Set the "encrypted" flag on the last entry, in both of its headers.
+  const v = new DataView(zip.buffer);
+  for (let i = zip.length - 22; i >= 0; i--) {
+    const sig = v.getUint32(i, true);
+    const nameAt = sig === 0x02014b50 ? i + 46 : sig === 0x04034b50 ? i + 30 : -1;
+    if (nameAt > 0 && new TextDecoder().decode(zip.subarray(nameAt, nameAt + 10)) === "secret.txt") {
+      const flags = sig === 0x02014b50 ? i + 8 : i + 6;
+      v.setUint16(flags, v.getUint16(flags, true) | 1, true);
+    }
+  }
+  return zip;
+}
+files["archive.zip"] = testArchive();
+// A small folder for Create ZIP's "Add a folder".
+await mkdir(OUT + "folder/Sub", { recursive: true });
+files["folder/a.txt"] = strToU8("alpha\n");
+files["folder/Sub/b.txt"] = strToU8("beta ".repeat(100));
+
 for (const [name, bytes] of Object.entries(files)) {
   await writeFile(OUT + name, bytes);
   console.log(`${name.padEnd(24)} ${bytes.length} bytes`);

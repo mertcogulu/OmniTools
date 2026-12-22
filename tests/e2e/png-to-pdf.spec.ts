@@ -31,6 +31,6 @@ test.describe("PNG to PDF", () => {
   test("rejects JPEGs by content, whatever their name", async ({ page }) => {
     await page.goto(TOOL);
     await page.getByTestId("file-input").setInputFiles(fixture("photo-landscape.jpg"));
-    await expect(page.getByTestId("image-item")).toContainText("isn't a PNG image");
+    await expect(page.getByTestId("image-item")).toContainText("isn't a PNG file");
   });
 });

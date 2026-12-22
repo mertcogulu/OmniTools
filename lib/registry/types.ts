@@ -28,8 +28,11 @@ export type FileKind = "pdf" | "png" | "jpeg" | "gif" | "webp" | "zip";
 
 export interface FileInputSpec {
   type: "files";
-  /** Kinds verified by signature; extension/MIME are only a first hint. */
-  kinds: FileKind[];
+  /**
+   * Kinds verified by signature; extension/MIME are only a first hint.
+   * "any" accepts every file (e.g. Create ZIP).
+   */
+  kinds: (FileKind | "any")[];
   extensions: string[];
   mimeTypes: string[];
   minFiles: number;
