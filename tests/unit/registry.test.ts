@@ -64,7 +64,7 @@ describe("tool registry", () => {
         expect(t.input.kinds.length).toBeGreaterThan(0);
       } else if (t.input.type === "text") {
         expect(t.input.maxChars).toBeGreaterThan(0);
-      } else {
+      } else if (t.input.type === "none") {
         expect(t.input.maxCount).toBeGreaterThan(0);
       }
     }
@@ -78,6 +78,8 @@ describe("tool registry", () => {
       ["jpg-to-pdf", "png-to-pdf"],
       // Image tools (ImageTool).
       ["jpg-to-png", "png-to-jpg", "resize-image", "crop-image", "compress-jpg"],
+      // Unit converters (UnitConverterTool).
+      ["length-converter", "area-converter", "volume-converter", "mass-converter", "temperature-converter", "speed-converter", "pressure-converter", "energy-converter", "power-converter", "angle-converter", "digital-storage-converter"],
       // Name list tools (NameListTool).
       ["random-name-picker", "random-team-generator"],
       // Hash tools (HashTool).

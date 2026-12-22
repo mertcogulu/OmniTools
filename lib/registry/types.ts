@@ -57,7 +57,12 @@ export interface NoInputSpec {
   maxCount: number;
 }
 
-export type InputSpec = FileInputSpec | TextInputSpec | NoInputSpec;
+/** Calculators and converters: numbers typed on the page, nothing else. */
+export interface ValuesInputSpec {
+  type: "values";
+}
+
+export type InputSpec = FileInputSpec | TextInputSpec | NoInputSpec | ValuesInputSpec;
 
 /** Results shown on the page (e.g. counts) rather than a file to download. */
 export interface ReportOutputSpec {
