@@ -166,6 +166,10 @@ const loaders = {
   "csv-header-editor": dynamic(() => import("./data/CsvMergeTools").then((m) => m.CsvHeaderEditorTool), { ssr: false, loading: () => <ToolLoading /> }),
   "cron-expression-builder": dynamic(() => import("./dev/CronTool").then((m) => m.CronBuilderTool), { ssr: false, loading: () => <ToolLoading /> }),
   "lorem-ipsum-generator": dynamic(() => import("./text/LoremTool").then((m) => m.LoremIpsumTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "file-sha-256-checksum": dynamic(() => import("./archive/FileReportTools").then((m) => m.FileChecksumTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "verify-file-checksum": dynamic(() => import("./archive/FileReportTools").then((m) => m.VerifyChecksumTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "find-duplicate-files": dynamic(() => import("./archive/FileReportTools").then((m) => m.DuplicateFilesTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "file-size-analyzer": dynamic(() => import("./archive/FileReportTools").then((m) => m.FileSizeTool), { ssr: false, loading: () => <ToolLoading /> }),
   "qr-code-generator": dynamic(() => import("./qr/QrTool").then((m) => m.QrTool), { ssr: false, loading: () => <ToolLoading /> }),
 } as unknown as Record<string, ComponentType<ToolUiProps<InputSpec>>>;
 

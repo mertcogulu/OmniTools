@@ -924,6 +924,15 @@
         "xml2json": "Attributes get the prefix, repeated elements become arrays, mixed text goes in “#text”. Comments and processing instructions are dropped.",
         "json2xml": "Keys with the prefix become attributes and “#text” becomes element text. Arrays repeat the element; numbers are written exactly as in the JSON."
       }
+    },
+    "fileReport": {
+      "addFolder": "Add a folder",
+      "anyFile": "Any files and folders, of any size.",
+      "algorithm": "Algorithm",
+      "legacy": "{name} (legacy, not for security)",
+      "hashing": "Reading {done} of {total}",
+      "tooBig": "{name}: {algorithm} can only check files up to {size} in the browser. Use SHA-256 or MD5, which read files of any size.",
+      "failed": "A file couldn't be read. It may have been moved or changed; choose it again."
     }
   },
   "home": {
@@ -8862,6 +8871,232 @@
         "output": "Placeholder text",
         "download": "Download",
         "note": "Scrambled Latin from Cicero's “De finibus” (public domain). Replace it with real content before publishing."
+      }
+    },
+    "file-sha-256-checksum": {
+      "name": "File checksum (SHA-256)",
+      "short": "Calculate SHA-256 checksums for files and folders and save a SHA256SUMS list.",
+      "metaTitle": "File SHA-256 checksum — hash files and folders online, privately",
+      "metaDescription": "Calculate SHA-256 (or SHA-512, SHA-1, MD5) checksums for many files or whole folders, of any size, and download a sha256sum-compatible list. Runs in your browser; files are never uploaded.",
+      "keywords": [
+        "sha256 checksum file",
+        "file hash calculator",
+        "sha256sum online",
+        "folder checksum",
+        "checksum list"
+      ],
+      "howTo": [
+        "Add files or a whole folder.",
+        "Choose the algorithm and the list style.",
+        "Calculate, then copy or download the checksum list."
+      ],
+      "faq": [
+        {
+          "q": "Can I check the list later with sha256sum?",
+          "a": "Yes. The default style is the one sha256sum and md5sum write, so “sha256sum -c SHA256SUMS.txt” checks it in the same folder. The BSD style matches macOS “shasum” and “openssl”."
+        },
+        {
+          "q": "How big can the files be?",
+          "a": "SHA-256 and MD5 read files in 8 MB pieces, so size is limited only by your device. SHA-1 and SHA-512 use the browser's built-in hashing, which needs the whole file in memory, so they stop at 1 GB."
+        },
+        {
+          "q": "How are paths written?",
+          "a": "Files from a folder keep their path inside it, for example “photos/2024/a.jpg”; files picked one by one use their name."
+        },
+        {
+          "q": "Are my files uploaded?",
+          "a": "No. Files are read only by your browser, on your device. Nothing is uploaded, stored or logged, and it keeps working offline once the page has loaded."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Drop files or folders to checksum",
+        "style": "List style",
+        "styles": {
+          "gnu": "sha256sum (hash  file)",
+          "bsd": "BSD (SHA256 (file) = hash)"
+        },
+        "action": "Calculate checksums",
+        "output": "Checksum list",
+        "note": "Lists are text with one line per file. Keep the list with the files to check them later."
+      }
+    },
+    "verify-file-checksum": {
+      "name": "Verify file checksum",
+      "short": "Check downloaded files against a SHA-256, SHA-1, SHA-512 or MD5 checksum or a SHA256SUMS list.",
+      "metaTitle": "Verify file checksum — check SHA-256 or MD5 of a download",
+      "metaDescription": "Check that a downloaded file is intact: paste the published hash or open a SHA256SUMS list, add the files, and see which match. Detects MD5, SHA-1, SHA-256 and SHA-512. Private, in your browser.",
+      "keywords": [
+        "verify checksum",
+        "check sha256 of file",
+        "compare file hash",
+        "verify download integrity",
+        "sha256sum check"
+      ],
+      "howTo": [
+        "Paste the checksum from the download page, or open the checksum file.",
+        "Add the downloaded file (or several, or a folder).",
+        "Choose Verify and read the result for each file."
+      ],
+      "faq": [
+        {
+          "q": "What does a mismatch mean?",
+          "a": "The file is not byte-for-byte the one the checksum was made for: the download may be incomplete or corrupted, or it may be a different version. Download it again from the official source."
+        },
+        {
+          "q": "Does a match prove the file is safe?",
+          "a": "It proves the file is the one the checksum describes. That only helps if you got the checksum from a source you trust, such as the publisher's own site over HTTPS or a signed list."
+        },
+        {
+          "q": "How are files matched to list lines?",
+          "a": "By the path in the list, then by file name when only one chosen file has it. A single pasted hash is compared with a single chosen file."
+        },
+        {
+          "q": "Are my files uploaded?",
+          "a": "No. Files are read only by your browser, on your device. Nothing is uploaded, stored or logged, and it keeps working offline once the page has loaded."
+        }
+      ],
+      "ui": {
+        "expected": "Expected checksum or checksum list",
+        "openList": "Open a checksum file",
+        "placeholder": "Paste a hash, or lines like “e3b0c442…  file.iso”",
+        "formats": "Accepts a bare hash, sha256sum/md5sum lines and BSD lines. The algorithm is detected from the hash length (MD5, SHA-1, SHA-256, SHA-512).",
+        "parsed": {
+          "one": "{count} checksum found ({algorithms})",
+          "other": "{count} checksums found ({algorithms})"
+        },
+        "invalid": {
+          "one": "{count} line not understood",
+          "other": "{count} lines not understood"
+        },
+        "dropTitle": "Drop the files to verify",
+        "action": "Verify",
+        "noMatch": "None of the chosen files is named in the list. Check the file names, or paste a single hash for a single file.",
+        "allOk": {
+          "one": "The file matches.",
+          "other": "All {count} files match."
+        },
+        "someBad": {
+          "one": "{count} file does NOT match.",
+          "other": "{count} files do NOT match."
+        },
+        "missing": {
+          "one": "{count} listed file wasn't chosen.",
+          "other": "{count} listed files weren't chosen."
+        },
+        "states": {
+          "ok": "Matches",
+          "bad": "Doesn't match: the file differs from the one the checksum was made for",
+          "missing": "Not chosen"
+        },
+        "expectedShort": "Expected",
+        "actualShort": "Actual",
+        "unnamed": "(single hash)",
+        "extra": "Not in the list: {files}"
+      }
+    },
+    "find-duplicate-files": {
+      "name": "Find duplicate files",
+      "short": "Find identical files in folders by content, whatever their names, and see how much space they waste.",
+      "metaTitle": "Find duplicate files — compare folders by content, privately",
+      "metaDescription": "Add folders or files and find exact duplicates by content (size plus SHA-256), even with different names. See groups and wasted space and download a report. Nothing is deleted or uploaded.",
+      "keywords": [
+        "find duplicate files",
+        "duplicate file finder",
+        "identical files",
+        "duplicate photos",
+        "compare folders"
+      ],
+      "howTo": [
+        "Add one or more folders, or files.",
+        "Choose Find duplicates.",
+        "Review the groups and download the report if you like."
+      ],
+      "faq": [
+        {
+          "q": "How are duplicates detected?",
+          "a": "Only files with exactly the same size can be identical, so just those are read and compared by SHA-256. Files in a group are byte-for-byte the same, whatever their names or dates."
+        },
+        {
+          "q": "Does it delete anything?",
+          "a": "No. A web page can't delete or move your files. Use the report to decide what to remove in your file manager."
+        },
+        {
+          "q": "Are similar photos found?",
+          "a": "No. Only exact copies are found; a resized or re-saved photo is a different file. Empty files are ignored."
+        },
+        {
+          "q": "Are my files uploaded?",
+          "a": "No. Files are read only by your browser, on your device. Nothing is uploaded, stored or logged, and it keeps working offline once the page has loaded."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Drop folders or files to search",
+        "action": "Find duplicates",
+        "found": "{groups}, {size} could be freed",
+        "groups": {
+          "one": "{count} group of duplicates",
+          "other": "{count} groups of duplicates"
+        },
+        "none": "No duplicates: every file is unique.",
+        "method": "{hashed} with a matching size were compared by SHA-256.",
+        "groupTitle": "{count} identical files · {size} each",
+        "report": "Report",
+        "note": "Keep one file of each group. Nothing has been changed on your device."
+      }
+    },
+    "file-size-analyzer": {
+      "name": "File size analyzer",
+      "short": "See what takes up space in a folder: totals by file type and subfolder, and the largest files.",
+      "metaTitle": "File size analyzer — folder size by type and subfolder, privately",
+      "metaDescription": "Add a folder and see its total size, a breakdown by file type and by subfolder, and the 20 largest files, with a CSV of every file. Only names and sizes are read; nothing is uploaded.",
+      "keywords": [
+        "folder size analyzer",
+        "disk usage by file type",
+        "largest files in folder",
+        "file size report",
+        "what takes up space"
+      ],
+      "howTo": [
+        "Add a folder or some files.",
+        "Read the totals by type and by subfolder.",
+        "Check the largest files or download the CSV."
+      ],
+      "faq": [
+        {
+          "q": "Are file contents read?",
+          "a": "No. Only each file's name, path and size are used, so even very large folders are summarised instantly."
+        },
+        {
+          "q": "Why is the total different from my file manager?",
+          "a": "File managers often show space used on disk, which rounds each file up to the disk's block size and may count hidden files. This shows the exact bytes of the files you added."
+        },
+        {
+          "q": "Is there a limit?",
+          "a": "Up to 100,000 files at once. The tables show the top 50 rows; the CSV has every file."
+        },
+        {
+          "q": "Are my files uploaded?",
+          "a": "No. Files are read only by your browser, on your device. Nothing is uploaded, stored or logged, and it keeps working offline once the page has loaded."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Drop a folder or files to analyze",
+        "total": "{files} · {size}",
+        "empty": {
+          "one": "{count} empty file",
+          "other": "{count} empty files"
+        },
+        "byType": "By file type",
+        "byFolder": "By folder",
+        "name": "Name",
+        "files": "Files",
+        "size": "Size",
+        "share": "Share of total",
+        "noExtension": "(no extension)",
+        "topLevel": "(files at the top level)",
+        "largest": "Largest files",
+        "csv": "Every file (CSV)",
+        "note": "Sizes are exact file sizes, not space used on disk."
       }
     }
   }

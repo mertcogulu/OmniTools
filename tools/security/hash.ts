@@ -3,6 +3,8 @@
  * in Web Crypto (it is broken for security use), so it is implemented here
  * from RFC 1321 for checksums only.
  */
+import { Sha256 } from "./sha256";
+
 export type HashAlgorithm = "MD5" | "SHA-1" | "SHA-256" | "SHA-512";
 
 // Per-round shift amounts and constants. K[i] = floor(abs(sin(i + 1)) * 2^32), written out
@@ -97,12 +99,28 @@ export function md5(data: Uint8Array): Uint8Array {
   return new Md5().update(data).digest();
 }
 
-/** Largest file hashed: SHA needs the whole file in memory at once. */
+/** Largest file hashed with SHA-1 or SHA-512: Web Crypto needs the whole file in memory at once. */
 export const MAX_HASH_FILE_BYTES = 1024 * 1024 * 1024;
 const SLICE = 8 * 1024 * 1024;
+/** SHA-256 files above this size are streamed through our own implementation. */
+const STREAM_SHA256_ABOVE = 64 * 1024 * 1024;
 
-/** Hash a file; MD5 streams it in slices, SHA reads it whole (Web Crypto has no streaming). */
+/** Hashes that work on files of any size, read in slices with constant memory. */
+export const STREAMING_ALGORITHMS: readonly HashAlgorithm[] = ["MD5", "SHA-256"];
+
+/**
+ * Hash a file. MD5 and large SHA-256 files stream in slices; SHA-1, SHA-512 and
+ * small SHA-256 files are read whole into Web Crypto, which is faster.
+ */
 export async function hashBlob(algorithm: HashAlgorithm, blob: Blob, progress?: (done: number, total: number) => void): Promise<Uint8Array> {
+  if (algorithm === "SHA-256" && blob.size > STREAM_SHA256_ABOVE) {
+    const h = new Sha256();
+    for (let off = 0; off < blob.size; off += SLICE) {
+      h.update(new Uint8Array(await blob.slice(off, off + SLICE).arrayBuffer()));
+      progress?.(Math.min(off + SLICE, blob.size), blob.size);
+    }
+    return h.digest();
+  }
   if (algorithm !== "MD5") {
     const bytes = new Uint8Array(await blob.arrayBuffer());
     progress?.(blob.size, blob.size);

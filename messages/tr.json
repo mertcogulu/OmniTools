@@ -924,6 +924,15 @@
         "xml2json": "Özniteliklere ön ek eklenir, yinelenen öğeler dizi olur, karışık metin “#text” içine konur. Yorumlar ve işleme talimatları atılır.",
         "json2xml": "Ön ekli anahtarlar öznitelik, “#text” öğe metni olur. Diziler öğeyi yineler; sayılar JSON'daki gibi aynen yazılır."
       }
+    },
+    "fileReport": {
+      "addFolder": "Klasör ekle",
+      "anyFile": "Her boyutta dosya ve klasör.",
+      "algorithm": "Algoritma",
+      "legacy": "{name} (eski, güvenlik için değil)",
+      "hashing": "{total} içinden {done} okundu",
+      "tooBig": "{name}: {algorithm} tarayıcıda en fazla {size} boyutundaki dosyaları denetleyebilir. Her boyutta dosyayı okuyabilen SHA-256 veya MD5'i kullanın.",
+      "failed": "Bir dosya okunamadı. Taşınmış veya değişmiş olabilir; yeniden seçin."
     }
   },
   "home": {
@@ -8862,6 +8871,232 @@
         "output": "Yer tutucu metin",
         "download": "İndir",
         "note": "Cicero'nun “De finibus” eserinden karıştırılmış Latince (kamu malı). Yayımlamadan önce gerçek içerikle değiştirin."
+      }
+    },
+    "file-sha-256-checksum": {
+      "name": "Dosya sağlama toplamı (SHA-256)",
+      "short": "Dosya ve klasörlerin SHA-256 sağlama toplamlarını hesaplayın, SHA256SUMS listesi kaydedin.",
+      "metaTitle": "Dosya SHA-256 sağlama toplamı — dosya ve klasör özeti, gizli",
+      "metaDescription": "Birçok dosyanın veya tüm klasörlerin, her boyutta, SHA-256 (veya SHA-512, SHA-1, MD5) sağlama toplamını hesaplayın ve sha256sum uyumlu bir liste indirin. Tarayıcınızda çalışır; dosyalar asla yüklenmez.",
+      "keywords": [
+        "sha256 dosya özeti",
+        "dosya hash hesaplama",
+        "sha256sum çevrimiçi",
+        "klasör sağlama toplamı",
+        "checksum listesi"
+      ],
+      "howTo": [
+        "Dosyaları veya bir klasörün tamamını ekleyin.",
+        "Algoritmayı ve liste biçimini seçin.",
+        "Hesaplayın, sonra listeyi kopyalayın veya indirin."
+      ],
+      "faq": [
+        {
+          "q": "Listeyi daha sonra sha256sum ile denetleyebilir miyim?",
+          "a": "Evet. Varsayılan biçim sha256sum ve md5sum'ın yazdığı biçimdir; aynı klasörde “sha256sum -c SHA256SUMS.txt” listeyi denetler. BSD biçimi macOS'taki “shasum” ve “openssl” ile uyumludur."
+        },
+        {
+          "q": "Dosyalar ne kadar büyük olabilir?",
+          "a": "SHA-256 ve MD5 dosyaları 8 MB'lık parçalar hâlinde okur; boyutu yalnızca cihazınız sınırlar. SHA-1 ve SHA-512 tarayıcının yerleşik özetleme işlevini kullanır; bu işlev dosyanın tamamını bellekte tuttuğundan 1 GB'ta durur."
+        },
+        {
+          "q": "Yollar nasıl yazılır?",
+          "a": "Klasörden gelen dosyalar klasör içindeki yollarını korur, örneğin “photos/2024/a.jpg”; tek tek seçilen dosyalar yalnızca adlarıyla yazılır."
+        },
+        {
+          "q": "Dosyalarım yükleniyor mu?",
+          "a": "Hayır. Dosyalar yalnızca cihazınızda, tarayıcınız tarafından okunur. Hiçbir şey yüklenmez, saklanmaz veya kaydedilmez; sayfa yüklendikten sonra çevrimdışı da çalışır."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Sağlama toplamı için dosya veya klasör bırakın",
+        "style": "Liste biçimi",
+        "styles": {
+          "gnu": "sha256sum (özet  dosya)",
+          "bsd": "BSD (SHA256 (dosya) = özet)"
+        },
+        "action": "Sağlama toplamlarını hesapla",
+        "output": "Sağlama toplamı listesi",
+        "note": "Listeler her dosya için bir satır içeren metinlerdir. Daha sonra denetlemek için listeyi dosyalarla birlikte saklayın."
+      }
+    },
+    "verify-file-checksum": {
+      "name": "Dosya sağlama toplamını doğrula",
+      "short": "İndirilen dosyaları SHA-256, SHA-1, SHA-512 veya MD5 özetine ya da bir SHA256SUMS listesine göre denetleyin.",
+      "metaTitle": "Dosya sağlama toplamı doğrulama — indirmenin SHA-256 veya MD5 denetimi",
+      "metaDescription": "İndirilen dosyanın sağlam olduğunu denetleyin: yayımlanan özeti yapıştırın veya bir SHA256SUMS listesi açın, dosyaları ekleyin ve hangilerinin eşleştiğini görün. MD5, SHA-1, SHA-256 ve SHA-512'yi tanır. Gizli, tarayıcınızda.",
+      "keywords": [
+        "sağlama toplamı doğrulama",
+        "dosya sha256 kontrolü",
+        "dosya özeti karşılaştırma",
+        "indirme bütünlüğü doğrulama",
+        "sha256sum kontrol"
+      ],
+      "howTo": [
+        "İndirme sayfasındaki özeti yapıştırın veya sağlama toplamı dosyasını açın.",
+        "İndirilen dosyayı (veya birkaç dosyayı ya da bir klasörü) ekleyin.",
+        "Doğrula'yı seçin ve her dosyanın sonucunu okuyun."
+      ],
+      "faq": [
+        {
+          "q": "Eşleşmeme ne anlama gelir?",
+          "a": "Dosya, sağlama toplamının hesaplandığı dosyayla bayt bayt aynı değildir: indirme yarım kalmış veya bozulmuş olabilir ya da farklı bir sürüm olabilir. Resmî kaynaktan yeniden indirin."
+        },
+        {
+          "q": "Eşleşme dosyanın güvenli olduğunu kanıtlar mı?",
+          "a": "Dosyanın, özetin tarif ettiği dosya olduğunu kanıtlar. Bu yalnızca özeti güvendiğiniz bir kaynaktan, örneğin yayıncının HTTPS üzerinden kendi sitesinden veya imzalı bir listeden aldıysanız işe yarar."
+        },
+        {
+          "q": "Dosyalar liste satırlarıyla nasıl eşleştirilir?",
+          "a": "Önce listedeki yola, sonra yalnızca bir seçili dosya o adı taşıyorsa dosya adına göre. Yapıştırılan tek bir özet, seçilen tek bir dosyayla karşılaştırılır."
+        },
+        {
+          "q": "Dosyalarım yükleniyor mu?",
+          "a": "Hayır. Dosyalar yalnızca cihazınızda, tarayıcınız tarafından okunur. Hiçbir şey yüklenmez, saklanmaz veya kaydedilmez; sayfa yüklendikten sonra çevrimdışı da çalışır."
+        }
+      ],
+      "ui": {
+        "expected": "Beklenen sağlama toplamı veya liste",
+        "openList": "Sağlama toplamı dosyası aç",
+        "placeholder": "Bir özet yapıştırın veya “e3b0c442…  dosya.iso” gibi satırlar",
+        "formats": "Tek bir özeti, sha256sum/md5sum satırlarını ve BSD satırlarını kabul eder. Algoritma özetin uzunluğundan anlaşılır (MD5, SHA-1, SHA-256, SHA-512).",
+        "parsed": {
+          "one": "{count} sağlama toplamı bulundu ({algorithms})",
+          "other": "{count} sağlama toplamı bulundu ({algorithms})"
+        },
+        "invalid": {
+          "one": "{count} satır anlaşılamadı",
+          "other": "{count} satır anlaşılamadı"
+        },
+        "dropTitle": "Doğrulanacak dosyaları bırakın",
+        "action": "Doğrula",
+        "noMatch": "Seçilen dosyaların hiçbiri listede geçmiyor. Dosya adlarını kontrol edin veya tek dosya için tek bir özet yapıştırın.",
+        "allOk": {
+          "one": "Dosya eşleşiyor.",
+          "other": "{count} dosyanın tümü eşleşiyor."
+        },
+        "someBad": {
+          "one": "{count} dosya EŞLEŞMİYOR.",
+          "other": "{count} dosya EŞLEŞMİYOR."
+        },
+        "missing": {
+          "one": "Listedeki {count} dosya seçilmedi.",
+          "other": "Listedeki {count} dosya seçilmedi."
+        },
+        "states": {
+          "ok": "Eşleşiyor",
+          "bad": "Eşleşmiyor: dosya, sağlama toplamının hesaplandığı dosyadan farklı",
+          "missing": "Seçilmedi"
+        },
+        "expectedShort": "Beklenen",
+        "actualShort": "Gerçek",
+        "unnamed": "(tek özet)",
+        "extra": "Listede yok: {files}"
+      }
+    },
+    "find-duplicate-files": {
+      "name": "Yinelenen dosyaları bul",
+      "short": "Klasörlerdeki aynı dosyaları, adları ne olursa olsun, içeriğe göre bulun ve ne kadar yer kapladıklarını görün.",
+      "metaTitle": "Yinelenen dosyaları bul — klasörleri içeriğe göre karşılaştırın, gizli",
+      "metaDescription": "Klasör veya dosya ekleyin, farklı adlarda olsalar bile birebir kopyaları içeriğe göre (boyut ve SHA-256) bulun. Grupları ve boşa harcanan alanı görün, bir rapor indirin. Hiçbir şey silinmez veya yüklenmez.",
+      "keywords": [
+        "yinelenen dosyaları bul",
+        "kopya dosya bulucu",
+        "aynı dosyalar",
+        "kopya fotoğraflar",
+        "klasör karşılaştırma"
+      ],
+      "howTo": [
+        "Bir veya daha fazla klasör ya da dosya ekleyin.",
+        "Yinelenenleri bul'u seçin.",
+        "Grupları inceleyin, isterseniz raporu indirin."
+      ],
+      "faq": [
+        {
+          "q": "Yinelenenler nasıl bulunur?",
+          "a": "Yalnızca tam olarak aynı boyuttaki dosyalar aynı olabilir; bu yüzden yalnızca bunlar okunur ve SHA-256 ile karşılaştırılır. Bir gruptaki dosyalar, adları veya tarihleri ne olursa olsun bayt bayt aynıdır."
+        },
+        {
+          "q": "Bir şey siliyor mu?",
+          "a": "Hayır. Bir web sayfası dosyalarınızı silemez veya taşıyamaz. Neyi kaldıracağınıza dosya yöneticinizde karar vermek için raporu kullanın."
+        },
+        {
+          "q": "Benzer fotoğraflar bulunur mu?",
+          "a": "Hayır. Yalnızca birebir kopyalar bulunur; yeniden boyutlandırılmış veya yeniden kaydedilmiş bir fotoğraf farklı bir dosyadır. Boş dosyalar yok sayılır."
+        },
+        {
+          "q": "Dosyalarım yükleniyor mu?",
+          "a": "Hayır. Dosyalar yalnızca cihazınızda, tarayıcınız tarafından okunur. Hiçbir şey yüklenmez, saklanmaz veya kaydedilmez; sayfa yüklendikten sonra çevrimdışı da çalışır."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Aranacak klasör veya dosyaları bırakın",
+        "action": "Yinelenenleri bul",
+        "found": "{groups}, {size} boşaltılabilir",
+        "groups": {
+          "one": "{count} yinelenen grubu",
+          "other": "{count} yinelenen grubu"
+        },
+        "none": "Yinelenen yok: her dosya benzersiz.",
+        "method": "Boyutu eşleşen {hashed} SHA-256 ile karşılaştırıldı.",
+        "groupTitle": "{count} aynı dosya · her biri {size}",
+        "report": "Rapor",
+        "note": "Her gruptan bir dosya saklayın. Cihazınızda hiçbir şey değiştirilmedi."
+      }
+    },
+    "file-size-analyzer": {
+      "name": "Dosya boyutu çözümleyici",
+      "short": "Bir klasörde yeri neyin kapladığını görün: dosya türüne ve alt klasöre göre toplamlar ve en büyük dosyalar.",
+      "metaTitle": "Dosya boyutu çözümleyici — türe ve alt klasöre göre klasör boyutu, gizli",
+      "metaDescription": "Bir klasör ekleyin; toplam boyutunu, dosya türüne ve alt klasöre göre dağılımını ve en büyük 20 dosyayı görün, her dosyanın yer aldığı bir CSV alın. Yalnızca adlar ve boyutlar okunur; hiçbir şey yüklenmez.",
+      "keywords": [
+        "klasör boyutu analizi",
+        "dosya türüne göre disk kullanımı",
+        "klasördeki en büyük dosyalar",
+        "dosya boyutu raporu",
+        "yeri ne kaplıyor"
+      ],
+      "howTo": [
+        "Bir klasör veya birkaç dosya ekleyin.",
+        "Türe ve alt klasöre göre toplamları okuyun.",
+        "En büyük dosyalara bakın veya CSV'yi indirin."
+      ],
+      "faq": [
+        {
+          "q": "Dosya içerikleri okunuyor mu?",
+          "a": "Hayır. Yalnızca her dosyanın adı, yolu ve boyutu kullanılır; bu yüzden çok büyük klasörler bile anında özetlenir."
+        },
+        {
+          "q": "Toplam neden dosya yöneticimden farklı?",
+          "a": "Dosya yöneticileri genellikle diskte kullanılan alanı gösterir; bu, her dosyayı diskin blok boyutuna yuvarlar ve gizli dosyaları sayabilir. Burada eklediğiniz dosyaların tam bayt boyutu gösterilir."
+        },
+        {
+          "q": "Bir sınır var mı?",
+          "a": "Tek seferde en fazla 100.000 dosya. Tablolar ilk 50 satırı gösterir; CSV'de her dosya bulunur."
+        },
+        {
+          "q": "Dosyalarım yükleniyor mu?",
+          "a": "Hayır. Dosyalar yalnızca cihazınızda, tarayıcınız tarafından okunur. Hiçbir şey yüklenmez, saklanmaz veya kaydedilmez; sayfa yüklendikten sonra çevrimdışı da çalışır."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Çözümlenecek klasör veya dosyaları bırakın",
+        "total": "{files} · {size}",
+        "empty": {
+          "one": "{count} boş dosya",
+          "other": "{count} boş dosya"
+        },
+        "byType": "Dosya türüne göre",
+        "byFolder": "Klasöre göre",
+        "name": "Ad",
+        "files": "Dosya",
+        "size": "Boyut",
+        "share": "Toplamdaki payı",
+        "noExtension": "(uzantısız)",
+        "topLevel": "(en üst düzeydeki dosyalar)",
+        "largest": "En büyük dosyalar",
+        "csv": "Tüm dosyalar (CSV)",
+        "note": "Boyutlar diskte kullanılan alan değil, tam dosya boyutlarıdır."
       }
     }
   }
