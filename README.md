@@ -40,10 +40,11 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **Fraction calculator, ratio calculator, quadratic equation solver** | ✅ released |
 | **URL parser, query string builder, UTM link builder, remove UTM parameters** | ✅ released |
 | **IPv4 and IPv6 subnet calculators, CIDR range calculator, IP address validator** | ✅ released |
+| **HMAC generator and verifier, JWT inspector, JWT signature verifier** | ✅ released |
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **108** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance). Planned (backlog, not available): **392**.
+Released tools: **112** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance). Planned (backlog, not available): **388**.
 
 | Tool | What it does |
 |---|---|
@@ -76,6 +77,9 @@ Released tools: **108** (PDF, PDF conversion, images, archives, text, developer,
 | URL encoder / decoder | One value or a whole address, + for spaces, strict decoding with clear errors |
 | HTML entity encoder / decoder | Escapes the five HTML characters; decodes every named entity with the browser's own inert decoder |
 | SHA-256, SHA-512, SHA-1, MD5 | Text or any file up to 1 GB (hashed in a worker), hex/Base64, compare with an expected hash; MD5/SHA-1 marked insecure |
+| HMAC generator and verifier | HMAC-SHA-256/384/512 and SHA-1 with a text, hex or Base64 key; hex, Base64 and Base64url output; constant-time check of an expected HMAC |
+| JWT inspector | Header and payload as JSON, exp/iat/nbf as dates with expiry status, warnings such as alg none or key URLs |
+| JWT signature verifier | HS256/384/512 with a secret; RS, PS, ES and EdDSA with a PEM or JWK public key (JWK Sets by kid); refuses alg none and private keys |
 | Password generator | 4–128 characters, chosen sets (one of each guaranteed), look-alike filter, up to 100 at once, entropy meter |
 | Random number generator | Any safe-integer range, up to 10,000, no repeats, sorted, choice of separator |
 | Random name picker, random team generator | Names by line or comma; fair picks; teams by count or size, balanced |
@@ -165,7 +169,7 @@ tools/finance/              money maths and a declarative calculator screen
 tools/math/                 percentages and exact integer maths (BigInt)
 tools/units/                unit tables and converter (exact definitions)
 tools/random/               crypto random engine (passwords, numbers, picks, teams)
-tools/security/             hashes (Web Crypto SHA, own RFC 1321 MD5) and hash worker
+tools/security/             hashes (Web Crypto SHA, own RFC 1321 MD5), hash worker, HMAC and JWT
 tools/dev/                  strict JSON parser (formatter, validator, minifier), UUIDs, timestamps
 tools/qr/                   QR code engine (qrcode-generator, UTF-8), SVG/PNG output and UI
 tools/pdf/shared/           PDF loading, PDF.js document (thumbnails, PNG, text), ZIP packaging

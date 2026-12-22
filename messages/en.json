@@ -693,6 +693,79 @@
         "unique-local": "Unique local (private)",
         "global": "Public (global unicast)"
       }
+    },
+    "hmac": {
+      "message": "Message",
+      "messagePlaceholder": "Type or paste the message…",
+      "utf8Note": "The message is used as UTF-8 bytes, exactly as typed (spaces and line breaks count).",
+      "key": "Secret key",
+      "keyFormat": "Key format",
+      "formats": {
+        "text": "Text (UTF-8)",
+        "hex": "Hex",
+        "base64": "Base64"
+      },
+      "base64url": "Base64url",
+      "algorithm": "Algorithm",
+      "keyInvalid": {
+        "hex": "This is not valid hex: use pairs of 0–9 and a–f.",
+        "base64": "This is not valid Base64 or Base64url."
+      },
+      "keyEmpty": "The key is empty. HMAC still works, but anyone can compute the result.",
+      "keyLength": "Key length: {size}",
+      "sha1Note": "HMAC-SHA-1 is still considered safe, but prefer SHA-256 or stronger for new systems.",
+      "expected": "Expected HMAC",
+      "expectedPlaceholder": "Paste the HMAC you received (hex or Base64)",
+      "match": "Match: the HMAC is correct ({format}).",
+      "mismatch": "No match: the message, key or algorithm is different.",
+      "wrongLength": "Wrong length: this value has {got} bytes, but the selected algorithm gives {want}.",
+      "unreadable": "This value is neither hex nor Base64.",
+      "resultTitle": "{algorithm} result"
+    },
+    "jwt": {
+      "token": "JSON Web Token",
+      "tokenHint": "Paste the token alone or with “Bearer ”. Line breaks are ignored.",
+      "exampleNote": "This is an example token, signed with the secret “tulyra-example-secret”. Paste your own to replace it.",
+      "errors": {
+        "empty": "Paste a token.",
+        "parts": "A JWT has three parts separated by dots (five for an encrypted JWE).",
+        "header_b64": "The header (first part) is not valid Base64url.",
+        "header_json": "The header is not a JSON object.",
+        "payload_b64": "The payload or signature is not valid Base64url."
+      },
+      "validity": {
+        "valid": "Within its validity window: expires {when}.",
+        "expired": "Expired {when}.",
+        "not_yet": "Not valid yet: starts {when}.",
+        "no_exp": "No expiry (exp) claim: this token never expires by itself."
+      },
+      "summary": "Signed with {alg}; signature {size}.",
+      "jweSummary": "Encrypted token (JWE): only the header can be read without the decryption key.",
+      "warnings": {
+        "alg_none": "alg is “none”: the token is not signed, so anyone could have written it.",
+        "no_alg": "The header has no alg value.",
+        "jwe": "Encrypted tokens are not decrypted here.",
+        "external_key": "The header points to a key URL (jku or x5u). It is not opened; never trust a key chosen by the token itself.",
+        "crit": "The header has critical extensions (crit) that the receiver must understand.",
+        "payload_not_json": "The payload is not JSON, so this is a JWS but not a JWT.",
+        "bad_time": "A time claim is not a number of seconds."
+      },
+      "header": "Header",
+      "payload": "Payload",
+      "claims": "Registered claims",
+      "claim": "Claim",
+      "value": "Value",
+      "meaning": "Meaning",
+      "registered": {
+        "iss": "Issuer: who created the token",
+        "sub": "Subject: whom the token is about",
+        "aud": "Audience: who the token is meant for",
+        "exp": "Expiration time",
+        "nbf": "Not valid before",
+        "iat": "Issued at",
+        "jti": "Token ID"
+      },
+      "noRegistered": "The payload has none of the registered claims."
     }
   },
   "home": {
@@ -6114,6 +6187,190 @@
           "format": "Not an IPv4 or IPv6 address"
         },
         "note": "IPv6 is shown in the standard short form (RFC 5952). Host names are not looked up."
+      }
+    },
+    "hmac-generator": {
+      "name": "HMAC generator",
+      "short": "Create an HMAC-SHA-256, SHA-384, SHA-512 or SHA-1 signature from a message and a secret key.",
+      "metaTitle": "HMAC generator — HMAC-SHA-256, SHA-512 online",
+      "metaDescription": "Generate an HMAC for any message with a text, hex or Base64 secret key. HMAC-SHA-256, SHA-384, SHA-512 and SHA-1, output in hex, Base64 and Base64url. Private, in your browser.",
+      "keywords": [
+        "hmac generator",
+        "hmac sha256",
+        "hmac sha512",
+        "hmac online",
+        "generate hmac signature"
+      ],
+      "howTo": [
+        "Type or paste the message.",
+        "Enter the secret key and pick its format.",
+        "Choose the algorithm and copy the HMAC in hex or Base64."
+      ],
+      "faq": [
+        {
+          "q": "What is an HMAC?",
+          "a": "A keyed checksum (RFC 2104): only someone with the same secret key can produce or check it, so it proves the message wasn't changed and came from a key holder."
+        },
+        {
+          "q": "Why doesn't my result match a webhook signature?",
+          "a": "Check that the message is exactly the raw body (no reformatting, same line breaks), the key format is right (text vs hex vs Base64) and the provider doesn't sign extra data such as a timestamp."
+        },
+        {
+          "q": "Is HMAC encryption?",
+          "a": "No. The message stays readable; HMAC only authenticates it."
+        },
+        {
+          "q": "Is my data sent anywhere?",
+          "a": "No. Everything runs in your browser with the built-in Web Crypto API; messages, keys and tokens are never sent, stored or logged."
+        }
+      ],
+      "ui": {
+        "intro": "HMAC proves that a message was not changed and was made by someone who knows the secret key. It does not hide the message."
+      }
+    },
+    "hmac-verifier": {
+      "name": "HMAC verifier",
+      "short": "Check whether an HMAC you received matches a message and secret key.",
+      "metaTitle": "HMAC verifier — check an HMAC-SHA-256 signature",
+      "metaDescription": "Verify an HMAC signature: paste the message, the secret key and the expected HMAC in hex or Base64 and see at once whether it matches. SHA-256, SHA-384, SHA-512, SHA-1. Private, in your browser.",
+      "keywords": [
+        "hmac verifier",
+        "verify hmac",
+        "check hmac signature",
+        "hmac sha256 verify",
+        "webhook signature check"
+      ],
+      "howTo": [
+        "Paste the message exactly as received.",
+        "Enter the secret key and choose its format.",
+        "Paste the expected HMAC and read the result."
+      ],
+      "faq": [
+        {
+          "q": "Which formats can the expected HMAC be in?",
+          "a": "Hex (any case, with or without spaces or colons) or Base64 and Base64url, with or without padding. Strip prefixes such as “sha256=” first."
+        },
+        {
+          "q": "Why does it say wrong length?",
+          "a": "Each algorithm gives a fixed size: 20 bytes for SHA-1, 32 for SHA-256, 48 for SHA-384 and 64 for SHA-512. A different length means another algorithm or a truncated value."
+        },
+        {
+          "q": "Is the comparison safe?",
+          "a": "It compares every byte without stopping early. For a server, always use a constant-time comparison too."
+        },
+        {
+          "q": "Is my data sent anywhere?",
+          "a": "No. Everything runs in your browser with the built-in Web Crypto API; messages, keys and tokens are never sent, stored or logged."
+        }
+      ],
+      "ui": {
+        "intro": "Paste the message, the key and the HMAC you were given. The HMAC is computed here and compared byte for byte."
+      }
+    },
+    "jwt-inspector": {
+      "name": "JWT inspector",
+      "short": "Decode a JSON Web Token and read its header, payload and expiry dates.",
+      "metaTitle": "JWT inspector — decode a JSON Web Token",
+      "metaDescription": "Decode any JWT: see the header and payload as formatted JSON, exp, iat and nbf as readable dates, whether it has expired, and warnings such as alg none. Private, in your browser.",
+      "keywords": [
+        "jwt decoder",
+        "decode jwt",
+        "jwt inspector",
+        "json web token viewer",
+        "jwt expiry check"
+      ],
+      "howTo": [
+        "Paste the token.",
+        "Read the header, payload and registered claims.",
+        "Check the expiry status and any warnings."
+      ],
+      "faq": [
+        {
+          "q": "Does decoding prove the token is genuine?",
+          "a": "No. Anyone can read and write the header and payload; only a signature check with the right key proves it. Use the JWT signature verifier for that."
+        },
+        {
+          "q": "How are exp, iat and nbf shown?",
+          "a": "They are seconds since 1 January 1970 UTC. They are shown as dates in your time zone, in UTC and relative to now."
+        },
+        {
+          "q": "Can it read encrypted tokens (JWE)?",
+          "a": "Only their header. The content needs the decryption key, which is out of scope here."
+        },
+        {
+          "q": "Is my data sent anywhere?",
+          "a": "No. Everything runs in your browser with the built-in Web Crypto API; messages, keys and tokens are never sent, stored or logged."
+        }
+      ],
+      "ui": {
+        "notVerified": "Decoding does not check the signature.",
+        "verifyLink": "Verify the signature"
+      }
+    },
+    "jwt-signature-verifier": {
+      "name": "JWT signature verifier",
+      "short": "Check a JWT signature with a shared secret or a public key (HS, RS, PS, ES, EdDSA).",
+      "metaTitle": "JWT signature verifier — HS256, RS256, ES256 and more",
+      "metaDescription": "Verify a JSON Web Token signature with a secret for HS256/384/512 or a public key (PEM or JWK, JWK Sets by kid) for RS, PS, ES and EdDSA. Private keys stay out. Private, in your browser.",
+      "keywords": [
+        "jwt signature verifier",
+        "verify jwt",
+        "jwt validate signature",
+        "rs256 verify",
+        "hs256 verify"
+      ],
+      "howTo": [
+        "Paste the token.",
+        "Enter the secret, or paste the public key as PEM or JWK.",
+        "Read whether the signature is valid and the token is still in date."
+      ],
+      "faq": [
+        {
+          "q": "Which key formats work?",
+          "a": "For HS* a secret as text, Base64 or hex. For the others a PEM public key (“PUBLIC KEY” or “RSA PUBLIC KEY”) or a JWK, including a JWK Set where the key is chosen by kid. Certificates are not read: export the public key first."
+        },
+        {
+          "q": "Why is alg “none” rejected?",
+          "a": "An unsigned token proves nothing. Accepting it is a well-known security flaw, so it is always reported as unverifiable."
+        },
+        {
+          "q": "Why is my private key refused?",
+          "a": "Only the public key is needed to verify. Keep private keys out of any tool you don't have to give them to."
+        },
+        {
+          "q": "Is my data sent anywhere?",
+          "a": "No. Everything runs in your browser with the built-in Web Crypto API; messages, keys and tokens are never sent, stored or logged."
+        }
+      ],
+      "ui": {
+        "algorithm": "Algorithm: {alg}",
+        "families": {
+          "HS": "(HMAC with a shared secret)",
+          "RS": "(RSA PKCS#1 v1.5)",
+          "PS": "(RSA-PSS)",
+          "ES": "(ECDSA)",
+          "EdDSA": "(Ed25519)"
+        },
+        "secret": "Secret",
+        "publicKey": "Public key (PEM or JWK)",
+        "secretHint": "The same secret the issuer used to sign the token.",
+        "keyHint": "Paste a PEM public key, a JWK or a JWK Set. Nothing is downloaded: jku and x5u URLs are not followed.",
+        "valid": "Signature valid ({alg}).",
+        "invalid": "Signature invalid: the token was changed or the key is wrong.",
+        "note": "A valid signature means the token was made by the key holder and not changed. Your server must still check exp, iss and aud.",
+        "errors": {
+          "not_jws": "Encrypted tokens (JWE) have no signature to check here.",
+          "alg_none": "Not verifiable: alg is “none”, so the token is unsigned. Never accept such a token.",
+          "unsupported_alg": "This algorithm is not supported. Supported: HS256/384/512, RS256/384/512, PS256/384/512, ES256/384/512 and EdDSA.",
+          "no_key": "Enter the secret or public key.",
+          "bad_secret": "The secret is not valid in the chosen format.",
+          "key_unreadable": "The key could not be read. Paste a PEM public key, a JWK or a JWK Set.",
+          "private_key": "This is a private key. Paste the public key instead: it is all that is needed to verify.",
+          "certificate": "Certificates are not read. Export the public key (“BEGIN PUBLIC KEY”) and paste that.",
+          "key_mismatch": "This key does not fit the token's algorithm (for example an RSA key for an ES256 token).",
+          "no_matching_jwk": "No key in the JWK Set has the token's kid.",
+          "unsupported_in_browser": "This browser does not support Ed25519 yet."
+        }
       }
     }
   }
