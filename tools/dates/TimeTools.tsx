@@ -1,7 +1,7 @@
 "use client";
 
-/** Time zone converter, countdown timer and stopwatch. */
-import { Pause, Play, Plus, RotateCcw, Timer, X } from "lucide-react";
+/** Time zone converter, countdown timer, stopwatch and Pomodoro timer. */
+import { Pause, Play, Plus, RotateCcw, SkipForward, Timer, X } from "lucide-react";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useI18n } from "@/components/layout/I18nProvider";
 import { format, plural } from "@/lib/i18n/format";
@@ -10,7 +10,7 @@ import type { ValuesInputSpec } from "@/lib/registry/types";
 import { recordRecent } from "@/lib/storage/local-prefs";
 import { CopyButton } from "@/tools/math/fields";
 import type { ToolUiProps } from "@/tools/types";
-import { extremes, formatClock, laps, lapsCsv, parseDuration, split } from "./timer";
+import { extremes, formatClock, laps, lapsCsv, nextPomodoro, parseDuration, parseMinutes, split, type PomodoroPhase } from "./timer";
 import { allZones, dayShift, formatOffset, isValidZone, localZone, offsetMinutes, parseWall, utcToWall, wallToInput, wallToUtc, zoneCity } from "./timezone";
 
 type Tools = Messages["tools"];
@@ -474,6 +474,119 @@ export function StopwatchTool({ slug, messages }: ToolUiProps<ValuesInputSpec>) 
           </div>
         </section>
       )}
+    </div>
+  );
+}
+
+// --------------------------------------------------------------- pomodoro
+
+type Pomo = { phase: PomodoroPhase; completed: number } & ({ status: "idle" } | { status: "running"; end: number } | { status: "paused"; left: number });
+
+export function PomodoroTool({ slug, messages }: ToolUiProps<ValuesInputSpec>) {
+  const ui = (messages as Tools["pomodoro-timer"]).ui;
+  const { locale } = useI18n();
+  const [len, setLen] = useState<Record<PomodoroPhase | "every", string>>({ focus: "25", short: "5", long: "15", every: "4" });
+  const [auto, setAuto] = useState(false);
+  const [sound, setSound] = useState(true);
+  const [p, setP] = useState<Pomo>({ phase: "focus", completed: 0, status: "idle" });
+  const now = useClock(p.status === "running", 200, wallNow);
+  useRecentOnce(slug, p.status !== "idle" || p.completed > 0);
+
+  const minutes = { focus: parseMinutes(len.focus), short: parseMinutes(len.short), long: parseMinutes(len.long) };
+  const every = parseMinutes(len.every);
+  const invalid = Object.values(minutes).some((v) => v === null) || every === null || every > 12;
+  const phaseMs = (ph: PomodoroPhase) => (minutes[ph] ?? 0) * 60_000;
+  const left = p.status === "running" ? Math.max(0, p.end - now) : p.status === "paused" ? p.left : phaseMs(p.phase);
+
+  // Move to the next phase when the current one ends.
+  useEffect(() => {
+    if (p.status !== "running") return;
+    const t = setTimeout(() => {
+      if (sound) beep();
+      const next = nextPomodoro(p.phase, p.completed, every ?? 4);
+      setP(auto ? { ...next, status: "running", end: Date.now() + phaseMs(next.phase) } : { ...next, status: "idle" });
+    }, Math.max(0, p.end - Date.now()));
+    return () => clearTimeout(t);
+    // phaseMs only depends on the lengths, which can't change while running.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [p, sound, auto, every]);
+
+  const clock = formatClock(left, { roundUp: true });
+  useEffect(() => {
+    if (p.status === "idle") return;
+    const original = document.title;
+    document.title = `${clock} · ${ui.phases[p.phase]}`;
+    return () => {
+      document.title = original;
+    };
+  }, [p.status, p.phase, clock, ui.phases]);
+
+  function start() {
+    if (p.status === "paused") setP({ phase: p.phase, completed: p.completed, status: "running", end: Date.now() + p.left });
+    else if (!invalid) setP({ phase: p.phase, completed: p.completed, status: "running", end: Date.now() + phaseMs(p.phase) });
+  }
+  // Skipping doesn't count a focus session as done.
+  const skip = () => setP({ phase: p.phase === "focus" ? "short" : "focus", completed: p.completed, status: "idle" });
+  const total = phaseMs(p.phase);
+  const progress = total ? Math.min(1, Math.max(0, 1 - left / total)) : 0;
+  const inCycle = every ? p.completed % every : 0;
+
+  return (
+    <div className="space-y-4">
+      <div className="card space-y-4 p-4 text-center sm:p-6">
+        <p className={`text-lg font-semibold ${p.phase === "focus" ? "" : "text-success"}`} data-testid="pomo-phase">
+          {ui.phases[p.phase]}
+        </p>
+        <p className="font-mono text-6xl font-bold tabular-nums sm:text-8xl" role="timer" aria-live="off" data-testid="pomo-display">
+          {clock}
+        </p>
+        <div className="bg-surface-2 h-2 overflow-hidden rounded-full" aria-hidden="true">
+          <div className={`h-full transition-[width] ${p.phase === "focus" ? "bg-[var(--color-accent)]" : "bg-success"}`} style={{ width: `${progress * 100}%` }} />
+        </div>
+        <p className="text-sm" data-testid="pomo-count" aria-live="polite">
+          {plural(locale, p.completed, ui.completed)}
+          {every ? <span className="text-muted"> · {format(ui.untilLong, { n: inCycle, every })}</span> : null}
+        </p>
+        <div className="flex flex-wrap justify-center gap-2">
+          {p.status === "running" ? (
+            <button type="button" className="btn btn-secondary" onClick={() => setP({ phase: p.phase, completed: p.completed, status: "paused", left: Math.max(0, p.end - Date.now()) })} data-testid="pomo-pause">
+              <Pause size={16} aria-hidden="true" /> {ui.pause}
+            </button>
+          ) : (
+            <button type="button" className="btn btn-primary" onClick={start} disabled={p.status === "idle" && invalid} data-testid="pomo-start">
+              <Play size={16} aria-hidden="true" /> {p.status === "paused" ? ui.resume : ui.start}
+            </button>
+          )}
+          <button type="button" className="btn btn-ghost" onClick={skip} data-testid="pomo-skip">
+            <SkipForward size={16} aria-hidden="true" /> {ui.skip}
+          </button>
+          <button type="button" className="btn btn-ghost" onClick={() => setP({ phase: "focus", completed: 0, status: "idle" })} data-testid="pomo-reset">
+            <RotateCcw size={16} aria-hidden="true" /> {ui.reset}
+          </button>
+        </div>
+      </div>
+
+      <div className="card space-y-3 p-4 sm:p-5">
+        <fieldset disabled={p.status !== "idle"} className="flex flex-wrap items-end gap-3">
+          <legend className="mb-1 text-sm font-semibold">{ui.settings}</legend>
+          <NumberField label={ui.lengths.focus} value={len.focus} onChange={(v) => setLen({ ...len, focus: v })} testId="pomo-focus" max={180} />
+          <NumberField label={ui.lengths.short} value={len.short} onChange={(v) => setLen({ ...len, short: v })} testId="pomo-short" max={180} />
+          <NumberField label={ui.lengths.long} value={len.long} onChange={(v) => setLen({ ...len, long: v })} testId="pomo-long" max={180} />
+          <NumberField label={ui.every} value={len.every} onChange={(v) => setLen({ ...len, every: v })} testId="pomo-every" max={12} />
+        </fieldset>
+        {invalid && <p className="text-danger text-sm">{ui.invalid}</p>}
+        <div className="flex flex-wrap gap-x-5">
+          <label className="flex min-h-10 items-center gap-2 text-sm">
+            <input type="checkbox" className="size-4 accent-[var(--color-accent)]" checked={auto} onChange={(e) => setAuto(e.target.checked)} data-testid="pomo-auto" />
+            {ui.auto}
+          </label>
+          <label className="flex min-h-10 items-center gap-2 text-sm">
+            <input type="checkbox" className="size-4 accent-[var(--color-accent)]" checked={sound} onChange={(e) => setSound(e.target.checked)} data-testid="pomo-sound" />
+            {ui.sound}
+          </label>
+        </div>
+        <p className="text-muted text-xs">{ui.note}</p>
+      </div>
     </div>
   );
 }

@@ -7509,6 +7509,198 @@
         "requestNote": "Cookie başlığı yalnızca adları ve değerleri taşır; öznitelikler sunucunun Set-Cookie başlıklarıyla belirlenmiştir.",
         "note": "Kurallar RFC 6265'e ve güncel tarayıcı davranışına (SameSite varsayılanı, çerez önekleri, 400 günlük sınır) dayanır. Bitiş zamanları sizin saat diliminizde gösterilir."
       }
+    },
+    "pomodoro-timer": {
+      "name": "Pomodoro zamanlayıcı",
+      "short": "Kısa ve uzun molalarla odaklı oturumlarda çalışın; ses ve otomatik başlatma ile.",
+      "metaTitle": "Pomodoro zamanlayıcı — çevrimiçi odak sayacı",
+      "metaDescription": "Ücretsiz çevrimiçi Pomodoro zamanlayıcı: 25 dakikalık odak oturumları, kısa molalar ve her dört oturumda bir uzun mola; hepsi ayarlanabilir, sesli, otomatik başlatmalı ve kalan süre sekme başlığında. Kayıt gerekmez.",
+      "keywords": [
+        "pomodoro zamanlayıcı",
+        "online pomodoro",
+        "odak sayacı",
+        "ders çalışma sayacı",
+        "pomodoro tekniği"
+      ],
+      "howTo": [
+        "Bir odak oturumu başlatmak için Başlat'a basın.",
+        "Ses çalınca molanızı verin.",
+        "Dört oturumdan sonra uzun mola verin; dilerseniz süreleri ayarlayın."
+      ],
+      "faq": [
+        {
+          "q": "Pomodoro tekniği nedir?",
+          "a": "Belirli bir süre (klasik olarak 25 dakika) çalışır, kısa bir mola (5 dakika) verir ve dört oturumdan sonra daha uzun bir mola (15–30 dakika) verirsiniz."
+        },
+        {
+          "q": "Atlamak tamamlanmış oturum sayılır mı?",
+          "a": "Hayır. Bir odak oturumunu atlamak onu saymadan kısa molaya geçer; yalnızca sonuna kadar süren oturumlar sayılır."
+        },
+        {
+          "q": "Arka plandaki sekmede süreyi tutar mı?",
+          "a": "Evet. Kalan süre saate göre hesaplanır, bu yüzden geri döndüğünüzde doğrudur; sekme başlığı da kalan süreyi gösterir."
+        },
+        {
+          "q": "Bir sunucuya bir şey gönderiliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda çalışır; girdiğiniz hiçbir şey yüklenmez, saklanmaz veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "phases": {
+          "focus": "Odak",
+          "short": "Kısa mola",
+          "long": "Uzun mola"
+        },
+        "completed": {
+          "one": "{count} odak oturumu tamamlandı",
+          "other": "{count} odak oturumu tamamlandı"
+        },
+        "untilLong": "Uzun molaya {n}/{every}",
+        "start": "Başlat",
+        "pause": "Duraklat",
+        "resume": "Devam et",
+        "skip": "Atla",
+        "reset": "Sıfırla",
+        "settings": "Ayarlar (dakika)",
+        "lengths": {
+          "focus": "Odak",
+          "short": "Kısa mola",
+          "long": "Uzun mola"
+        },
+        "every": "Uzun mola sıklığı",
+        "invalid": "1 ile 180 arasında tam dakika ve 1 ile 12 oturumda bir uzun mola kullanın.",
+        "auto": "Sonraki aşamayı otomatik başlat",
+        "sound": "Aşama bitince ses çal",
+        "note": "Bu sekmeyi açık tutun: zamanlayıcı saate göre sayar, bu yüzden tarayıcı arka plandaki sekmeyi yavaşlatsa da doğru kalır; ancak sekmeyi kapatmak onu durdurur."
+      }
+    },
+    "robots-txt-generator": {
+      "name": "Robots.txt oluşturucu",
+      "short": "Kural grupları, yapay zekâ tarayıcısı engelleme ve site haritalarıyla hatalara karşı denetlenmiş bir robots.txt oluşturun.",
+      "metaTitle": "Robots.txt oluşturucu — yapay zekâ tarayıcı engelleme",
+      "metaDescription": "Geçerli bir robots.txt oluşturun: kullanıcı aracıları için kural grupları, Allow ve Disallow yolları, Crawl-delay ve site haritası URL'leri; yapay zekâ eğitim tarayıcılarını engelleyen şablonlar ve yaygın hatalar için denetimler. Gizli, tarayıcınızda.",
+      "keywords": [
+        "robots.txt oluşturucu",
+        "robots.txt hazırlama",
+        "yapay zeka botlarını engelleme",
+        "robots.txt disallow",
+        "robots.txt site haritası"
+      ],
+      "howTo": [
+        "Bir şablonla başlayın veya kural gruplarını düzenleyin.",
+        "Site haritası URL'lerinizi ekleyin.",
+        "robots.txt'yi kopyalayın veya indirip sitenizin köküne yükleyin."
+      ],
+      "faq": [
+        {
+          "q": "Şablon hangi yapay zekâ tarayıcılarını engelliyor?",
+          "a": "GPTBot (OpenAI), ClaudeBot (Anthropic), Google-Extended, Applebot-Extended, CCBot (Common Crawl), PerplexityBot, Bytespider ve meta-externalagent — yayımlanmış kullanıcı aracısı adlarıyla. Normal arama taraması etkilenmez."
+        },
+        {
+          "q": "robots.txt sayfaları arama sonuçlarından gizler mi?",
+          "a": "Hayır. Tarayıcılardan sayfaları çekmemelerini ister, ancak başka siteler bağlantı verirse engellenen bir URL yine de listelenebilir. Bir sayfayı dışarıda tutmak için noindex etiketi veya parola kullanın."
+        },
+        {
+          "q": "Allow ve Disallow birlikte nasıl çalışır?",
+          "a": "Googlebot gibi RFC 9309'a uyan tarayıcılar en özel (en uzun) eşleşen kuralı kullanır; bu yüzden Allow: /admin/public/, Disallow: /admin/ kuralına üstün gelir."
+        },
+        {
+          "q": "Bir sunucuya bir şey gönderiliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda çalışır; girdiğiniz hiçbir şey yüklenmez, saklanmaz veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "presets": "Başlangıç şablonu",
+        "presetNames": {
+          "allow_all": "Her şeye izin ver",
+          "block_all": "Her şeyi engelle",
+          "block_ai": "Yapay zekâ eğitim tarayıcılarını engelle",
+          "block_private": "Özel alanları engelle"
+        },
+        "group": "Kural grubu {n}",
+        "removeGroup": "{n}. kural grubunu kaldır",
+        "agents": "Kullanıcı aracıları",
+        "agentsHint": "Her satıra bir tane; * tüm tarayıcılar demektir.",
+        "disallow": "Engellenen yollar (Disallow)",
+        "allow": "İzin verilen yollar (Allow)",
+        "crawlDelay": "Crawl-delay (saniye)",
+        "addGroup": "Kural grubu ekle",
+        "sitemaps": "Site haritası URL'leri",
+        "sitemapsHint": "Tam URL'ler, her satıra bir tane.",
+        "issues": {
+          "no_agent": "{n}. grupta kullanıcı aracısı yok, bu yüzden dışarıda bırakıldı.",
+          "bad_path": "{n}. grup: “{path}” / (veya *) ile başlamalı.",
+          "bad_sitemap": "“{url}” tam bir http(s) URL'si değil; site haritaları mutlak olmalıdır.",
+          "crawl_delay": "{n}. grup: Google Crawl-delay'i yok sayar; Bing ve Yandex uyar.",
+          "blocks_all": "{n}. grup tüm siteyi tüm tarayıcılara kapatıyor — arama motorları siteyi taramayı bırakır.",
+          "empty_group": "{n}. grupta kural yok, bu yüzden bu tarayıcılar her şeyi tarayabilir."
+        },
+        "badDelay": "Crawl-delay 0 ile 3600 arasında saniye cinsinden bir sayı olmalıdır.",
+        "download": "robots.txt indir",
+        "note": "Dosyayı sitenizin köküne yükleyin (https://example.com/robots.txt). robots.txt tarayıcılardan kibarca rica eder; sayfaları gizlemez, bunun için parola veya noindex kullanın."
+      }
+    },
+    "hreflang-tag-generator": {
+      "name": "Hreflang etiket oluşturucu",
+      "short": "Dil sürümleriniz için hreflang etiketleri oluşturun; kodlar denetlenir ve düzeltilir.",
+      "metaTitle": "Hreflang etiket oluşturucu — HTML, HTTP başlığı, site haritası",
+      "metaDescription": "Çok dilli siteler için hreflang işaretlemelerini HTML link etiketleri, HTTP Link başlığı veya XML site haritası olarak oluşturun; dil kodları denetlenir (jp → ja, en-UK → en-GB), x-default eklenir. Gizli, tarayıcınızda.",
+      "keywords": [
+        "hreflang oluşturucu",
+        "hreflang etiketleri",
+        "hreflang kontrol",
+        "x-default hreflang",
+        "çok dilli seo"
+      ],
+      "howTo": [
+        "Her dil sürümünü kod ve tam URL ile listeleyin.",
+        "Varsa bir x-default sayfası ekleyin.",
+        "HTML, HTTP başlığı veya site haritası seçip sonucu kopyalayın."
+      ],
+      "faq": [
+        {
+          "q": "Hangi kodlar geçerli?",
+          "a": "ISO 639-1 dil kodu (en, tr, ru); isteğe bağlı olarak yazı sistemi (zh-Hant) ve ISO 3166-1 bölge kodu (en-GB, es-419). jp, en-UK veya en_US gibi yaygın hatalar doğru kodla birlikte işaretlenir."
+        },
+        {
+          "q": "x-default nedir?",
+          "a": "Dili veya bölgesi listede olmayan kişilere gösterilen sayfa — genellikle bir dil seçici veya ana diliniz."
+        },
+        {
+          "q": "Hangi biçimi kullanmalıyım?",
+          "a": "Sayfa başlığındaki HTML etiketleri en yaygın olanıdır; HTTP başlığı PDF ve HTML olmayan diğer dosyalar için çalışır; site haritası işaretlemeyi sayfalarınızın dışında tutar."
+        },
+        {
+          "q": "Bir sunucuya bir şey gönderiliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda çalışır; girdiğiniz hiçbir şey yüklenmez, saklanmaz veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "versions": "Dil sürümleri",
+        "versionsHint": "Her satıra bir tane: önce dil kodu, sonra tam URL — örneğin “tr https://example.com/tr/”.",
+        "xDefault": "x-default URL'si (isteğe bağlı)",
+        "xDefaultHint": "Dili listede olmayan ziyaretçiler için sayfa; genellikle bir dil seçici veya İngilizce sayfa.",
+        "format": "Çıktı",
+        "formats": {
+          "html": "HTML <link> etiketleri",
+          "header": "HTTP Link başlığı",
+          "sitemap": "XML site haritası"
+        },
+        "issues": {
+          "bad_line": "Satır {line}: bir dil kodu ve bir URL bekleniyordu.",
+          "bad_code": "Satır {line}: “{code}” geçerli bir hreflang kodu değil; {hint} mi demek istediniz?",
+          "bad_code_nohint": "Satır {line}: “{code}” geçerli bir dil kodu değil (en, tr, ru gibi ISO 639-1 kodları kullanın).",
+          "region_only": "Satır {line}: “{code}” bir ülkeye benziyor; hreflang önce dil ister, örneğin en-{code}.",
+          "bad_url": "Satır {line}: “{url}” tam bir http(s) URL'si olmalıdır.",
+          "bad_default": "x-default URL'si tam bir http(s) URL'si olmalıdır.",
+          "duplicate_code": "Satır {line}: {code} iki kez listelenmiş.",
+          "duplicate_url": "Satır {line}: {url} başka bir dil için zaten kullanılıyor.",
+          "no_default": "x-default yok: isteğe bağlıdır ama dili listede olmayan ziyaretçiler için önerilir.",
+          "single": "Yalnızca bir dil sürümü var: hreflang birbirini gösteren en az iki sayfa ister."
+        },
+        "output": "Etiketler",
+        "note": "Aynı tam listeyi, kendisine bağlantı dahil her dil sürümüne koyun; arama motorları diğer sayfaların karşılık vermediği işaretlemeleri yok sayar."
+      }
     }
   }
 }

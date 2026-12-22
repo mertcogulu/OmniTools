@@ -553,3 +553,15 @@ only reports whether common security headers are present, not whether their valu
 The cookie inspector parses Set-Cookie per RFC 6265 and applies what browsers do today: SameSite
 defaults to Lax, SameSite=None and Partitioned need Secure, the __Secure-/__Host- prefix rules,
 Max-Age over Expires, and the 400-day lifetime cap.
+
+## D-044 — Pomodoro counts from the clock; SEO generators check against the specs (2026-12-22)
+The Pomodoro timer stores when the current phase ends and derives the time left from the clock,
+so a throttled background tab stays correct; only phases that run to the end count, and every
+n-th finished focus session (default 4) is followed by the long break. The robots.txt generator
+writes RFC 9309 groups, flags paths that don't start with / or *, relative sitemap URLs, groups
+without a user agent, and a site-wide block for every crawler; it notes that Google ignores
+Crawl-delay. Its AI preset lists crawlers by their published user-agent tokens and leaves
+ordinary search crawling alone. The hreflang generator canonicalises codes with
+Intl.getCanonicalLocales, checks the language against the browser's locale data, and catches
+the frequent mistakes that aren't languages themselves (jp, gr, cn, dk, cz, ua, en-UK, en_US);
+codes that are real languages, such as kr (Kanuri) or br (Breton), are not second-guessed.

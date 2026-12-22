@@ -7509,6 +7509,198 @@
         "requestNote": "A Cookie header carries only names and values; the attributes were set by the server's Set-Cookie headers.",
         "note": "Rules follow RFC 6265 and current browser behaviour (SameSite default, cookie prefixes, the 400-day limit). Expiry times are shown in your time zone."
       }
+    },
+    "pomodoro-timer": {
+      "name": "Pomodoro timer",
+      "short": "Work in focused sessions with short and long breaks, with sound and auto-start.",
+      "metaTitle": "Pomodoro timer — online focus timer",
+      "metaDescription": "A free online Pomodoro timer: 25-minute focus sessions, short breaks and a long break every four sessions, all adjustable, with a sound, auto-start and the time in the tab title. No sign-up.",
+      "keywords": [
+        "pomodoro timer",
+        "online pomodoro",
+        "focus timer",
+        "tomato timer",
+        "study timer"
+      ],
+      "howTo": [
+        "Press Start to begin a focus session.",
+        "Take the break when the sound plays.",
+        "After four sessions, take the long break; adjust the lengths if you like."
+      ],
+      "faq": [
+        {
+          "q": "What is the Pomodoro technique?",
+          "a": "You work for a fixed time (classically 25 minutes), take a short break (5 minutes), and after four sessions take a longer one (15–30 minutes)."
+        },
+        {
+          "q": "Does skipping count as a finished session?",
+          "a": "No. Skipping a focus session moves to a short break without counting it; only sessions that run to the end are counted."
+        },
+        {
+          "q": "Does it keep time in a background tab?",
+          "a": "Yes. The remaining time is worked out from the clock, so it is right when you come back, and the tab title shows the time left."
+        },
+        {
+          "q": "Is anything sent to a server?",
+          "a": "No. Everything runs in your browser; nothing you enter is uploaded, stored or logged."
+        }
+      ],
+      "ui": {
+        "phases": {
+          "focus": "Focus",
+          "short": "Short break",
+          "long": "Long break"
+        },
+        "completed": {
+          "one": "{count} focus session done",
+          "other": "{count} focus sessions done"
+        },
+        "untilLong": "{n} of {every} before the long break",
+        "start": "Start",
+        "pause": "Pause",
+        "resume": "Resume",
+        "skip": "Skip",
+        "reset": "Reset",
+        "settings": "Settings (minutes)",
+        "lengths": {
+          "focus": "Focus",
+          "short": "Short break",
+          "long": "Long break"
+        },
+        "every": "Long break after",
+        "invalid": "Use whole minutes from 1 to 180, and a long break after 1 to 12 sessions.",
+        "auto": "Start the next phase automatically",
+        "sound": "Play a sound when a phase ends",
+        "note": "Keep this tab open: the timer counts from the clock, so it stays right even if the browser slows a background tab, but closing the tab stops it."
+      }
+    },
+    "robots-txt-generator": {
+      "name": "Robots.txt generator",
+      "short": "Build a robots.txt with rule groups, AI-crawler blocking and sitemaps, checked for mistakes.",
+      "metaTitle": "Robots.txt generator — with AI crawler blocking",
+      "metaDescription": "Create a valid robots.txt: rule groups for user agents, Allow and Disallow paths, Crawl-delay and sitemap URLs, with presets to block AI training crawlers and checks for common mistakes. Private, in your browser.",
+      "keywords": [
+        "robots.txt generator",
+        "create robots.txt",
+        "block ai crawlers robots.txt",
+        "robots.txt disallow",
+        "robots.txt sitemap"
+      ],
+      "howTo": [
+        "Start from a preset or edit the rule groups.",
+        "Add your sitemap URLs.",
+        "Copy or download robots.txt and upload it to your site's root."
+      ],
+      "faq": [
+        {
+          "q": "Which AI crawlers does the preset block?",
+          "a": "GPTBot (OpenAI), ClaudeBot (Anthropic), Google-Extended, Applebot-Extended, CCBot (Common Crawl), PerplexityBot, Bytespider and meta-externalagent — by their published user-agent tokens. Ordinary search crawling is not affected."
+        },
+        {
+          "q": "Does robots.txt hide pages from search results?",
+          "a": "No. It asks crawlers not to fetch pages, but a blocked URL can still be listed if other sites link to it. Use a noindex tag or a password to keep a page out."
+        },
+        {
+          "q": "How do Allow and Disallow interact?",
+          "a": "Crawlers that follow RFC 9309, such as Googlebot, use the most specific (longest) matching rule, so Allow: /admin/public/ wins over Disallow: /admin/."
+        },
+        {
+          "q": "Is anything sent to a server?",
+          "a": "No. Everything runs in your browser; nothing you enter is uploaded, stored or logged."
+        }
+      ],
+      "ui": {
+        "presets": "Start from",
+        "presetNames": {
+          "allow_all": "Allow everything",
+          "block_all": "Block everything",
+          "block_ai": "Block AI training crawlers",
+          "block_private": "Block private areas"
+        },
+        "group": "Rule group {n}",
+        "removeGroup": "Remove rule group {n}",
+        "agents": "User agents",
+        "agentsHint": "One per line; * means every crawler.",
+        "disallow": "Disallow paths",
+        "allow": "Allow paths",
+        "crawlDelay": "Crawl-delay (seconds)",
+        "addGroup": "Add a rule group",
+        "sitemaps": "Sitemap URLs",
+        "sitemapsHint": "Full URLs, one per line.",
+        "issues": {
+          "no_agent": "Group {n} has no user agent, so it was left out.",
+          "bad_path": "Group {n}: “{path}” should start with / (or *).",
+          "bad_sitemap": "“{url}” isn't a full http(s) URL; sitemaps must be absolute.",
+          "crawl_delay": "Group {n}: Google ignores Crawl-delay; Bing and Yandex respect it.",
+          "blocks_all": "Group {n} blocks the whole site for every crawler — search engines will stop crawling it.",
+          "empty_group": "Group {n} has no rules, so those crawlers may crawl everything."
+        },
+        "badDelay": "Crawl-delay must be a number of seconds from 0 to 3600.",
+        "download": "Download robots.txt",
+        "note": "Upload the file to the root of your site (https://example.com/robots.txt). robots.txt asks crawlers politely; it doesn't hide pages, so use passwords or noindex for that."
+      }
+    },
+    "hreflang-tag-generator": {
+      "name": "Hreflang tag generator",
+      "short": "Create hreflang tags for your language versions, with codes checked and fixed.",
+      "metaTitle": "Hreflang tag generator — HTML, HTTP header, sitemap",
+      "metaDescription": "Generate hreflang annotations for multilingual sites as HTML link tags, an HTTP Link header or XML sitemap entries, with language codes checked (jp → ja, en-UK → en-GB) and x-default. Private, in your browser.",
+      "keywords": [
+        "hreflang generator",
+        "hreflang tags",
+        "hreflang checker",
+        "x-default hreflang",
+        "multilingual seo"
+      ],
+      "howTo": [
+        "List each language version: code and full URL.",
+        "Add an x-default page if you have one.",
+        "Choose HTML, HTTP header or sitemap and copy the result."
+      ],
+      "faq": [
+        {
+          "q": "Which codes are valid?",
+          "a": "A language in ISO 639-1 (en, tr, ru), optionally with a script (zh-Hant) and a region in ISO 3166-1 (en-GB, es-419). Common mistakes such as jp, en-UK or en_US are flagged with the right code."
+        },
+        {
+          "q": "What is x-default?",
+          "a": "The page shown to people whose language or region isn't in the list — typically a language selector or your main language."
+        },
+        {
+          "q": "Which format should I use?",
+          "a": "HTML tags in the page head are the most common; the HTTP header works for PDFs and other non-HTML files; the sitemap keeps the markup out of your pages."
+        },
+        {
+          "q": "Is anything sent to a server?",
+          "a": "No. Everything runs in your browser; nothing you enter is uploaded, stored or logged."
+        }
+      ],
+      "ui": {
+        "versions": "Language versions",
+        "versionsHint": "One per line: a language code, then the full URL — for example “tr https://example.com/tr/”.",
+        "xDefault": "x-default URL (optional)",
+        "xDefaultHint": "The page for visitors whose language isn't listed, often a language picker or the English page.",
+        "format": "Output",
+        "formats": {
+          "html": "HTML <link> tags",
+          "header": "HTTP Link header",
+          "sitemap": "XML sitemap"
+        },
+        "issues": {
+          "bad_line": "Line {line}: expected a language code and a URL.",
+          "bad_code": "Line {line}: “{code}” isn't a valid hreflang code; did you mean {hint}?",
+          "bad_code_nohint": "Line {line}: “{code}” isn't a valid language code (use ISO 639-1, such as en, tr, ru).",
+          "region_only": "Line {line}: “{code}” looks like a country; hreflang needs a language first, such as en-{code}.",
+          "bad_url": "Line {line}: “{url}” must be a full http(s) URL.",
+          "bad_default": "The x-default URL must be a full http(s) URL.",
+          "duplicate_code": "Line {line}: {code} is listed twice.",
+          "duplicate_url": "Line {line}: {url} is already used for another language.",
+          "no_default": "No x-default: optional, but recommended for visitors whose language isn't listed.",
+          "single": "Only one language version: hreflang needs at least two pages that point to each other."
+        },
+        "output": "Tags",
+        "note": "Put the same full set on every language version, including a link to itself; search engines ignore annotations that aren't returned by the other pages."
+      }
     }
   }
 }
