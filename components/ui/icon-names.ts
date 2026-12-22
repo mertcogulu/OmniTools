@@ -8,6 +8,7 @@ export const ICON_NAMES = [
   "CaseUpper", "CaseLower", "Heading", "CaseSensitive", "ListX", "ArrowDownAZ", "Shuffle", "ListMinus", "Space",
   "FileCheck", "Minimize2", "Fingerprint", "Clock",
   "Replace", "CodeXml", "RemoveFormatting", "Languages", "ListOrdered",
+  "Binary", "Link", "Code",
 ] as const;
 
 export type IconName = (typeof ICON_NAMES)[number];

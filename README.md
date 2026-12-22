@@ -25,10 +25,11 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **Case converters (UPPER, lower, Title, Sentence) and line tools (dedupe, sort, reverse, shuffle, remove empty, normalize whitespace)** | ✅ released |
 | **JSON validator, JSON minifier, UUID generator, Unix timestamp converter** | ✅ released |
 | **Find and replace, Remove HTML tags, Remove accents, Unicode normalizer, Add line numbers** | ✅ released |
+| **Base64, URL and HTML entity encoders and decoders** | ✅ released |
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **39** (PDF, PDF conversion, images, archives, text, developer, QR). Planned (backlog, not available): **461**.
+Released tools: **45** (PDF, PDF conversion, images, archives, text, developer, QR, security). Planned (backlog, not available): **455**.
 
 | Tool | What it does |
 |---|---|
@@ -57,6 +58,9 @@ Released tools: **39** (PDF, PDF conversion, images, archives, text, developer, 
 | Remove HTML tags | HTML to readable text with string rules only: nothing runs or loads; paragraphs, lists, entities |
 | Remove accents | Latin and Greek accents (ç → c, ş → s); ı/ß/ø/ł optional; Cyrillic й and ё untouched |
 | Unicode normalizer, Add line numbers | NFC/NFD/NFKC/NFKD; numbering with start, style, zero padding, skip empty lines |
+| Base64 encoder / decoder | UTF-8, URL-safe alphabet, tolerant decoding (padding, line breaks, data: URLs), clear errors |
+| URL encoder / decoder | One value or a whole address, + for spaces, strict decoding with clear errors |
+| HTML entity encoder / decoder | Escapes the five HTML characters; decodes every named entity with the browser's own inert decoder |
 | JSON validator, JSON minifier | Same strict parser as the formatter: exact errors, structure summary, size before/after |
 | UUID generator | Version 4 (random) or 7 (time-ordered), up to 10,000 at once, upper case / no hyphens |
 | Unix timestamp converter | Seconds to nanoseconds (auto-detected) ⇄ ISO 8601; any time zone; exact BigInt arithmetic |

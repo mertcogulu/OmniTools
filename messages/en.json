@@ -391,7 +391,18 @@
       "tab": "Tab",
       "space": "Space",
       "numberSkipEmpty": "Don't number empty lines",
-      "numberPad": "Pad with zeros (01, 02 …)"
+      "numberPad": "Pad with zeros (01, 02 …)",
+      "base64UrlSafe": "URL-safe alphabet (- and _, no = padding)",
+      "urlWhole": "Encode a whole web address (keep : / ? & = #)",
+      "urlForm": "Spaces as + (form encoding)",
+      "urlPlusIsSpace": "Read + as a space (query strings)",
+      "htmlEncodeAll": "Also encode every non-ASCII character (é → &#xE9;)",
+      "errors": {
+        "bad_base64": "This isn't valid Base64: only A–Z, a–z, 0–9, + / (or - _) and = padding are allowed.",
+        "not_utf8": "This decodes to binary data, not text, so it can't be shown here.",
+        "bad_percent": "This contains a % that isn't followed by a valid code, such as %20.",
+        "bad_text": "The text contains a broken character (an unpaired surrogate) that can't be encoded."
+      }
     }
   },
   "home": {
@@ -2371,6 +2382,246 @@
       "ui": {
         "outputLabel": "Numbered text",
         "fileName": "numbered"
+      }
+    },
+    "base64-encoder": {
+      "name": "Base64 encoder",
+      "short": "Encode text to Base64, as UTF-8.",
+      "metaTitle": "Base64 encode — text to Base64 online, free and private",
+      "metaDescription": "Encode any text to Base64 using UTF-8, with an optional URL-safe alphabet. Works for Turkish, Cyrillic and emoji. Your text never leaves your device.",
+      "keywords": [
+        "base64 encode",
+        "text to base64",
+        "base64 encoder",
+        "encode base64 online",
+        "base64 converter"
+      ],
+      "howTo": [
+        "Paste or type your text, or open a text file.",
+        "Choose the URL-safe alphabet if the result goes into a web address or token.",
+        "Copy the Base64 text or download it."
+      ],
+      "faq": [
+        {
+          "q": "Is Base64 encryption?",
+          "a": "No. Base64 only rewrites data in letters and digits so it survives systems that expect text. Anyone can decode it."
+        },
+        {
+          "q": "Why does my result differ from another tool?",
+          "a": "Text has to become bytes first. We use UTF-8, the web standard; tools that use another encoding give different results for non-English letters."
+        },
+        {
+          "q": "What is the URL-safe alphabet?",
+          "a": "It uses - and _ instead of + and / and drops the = padding, so the result can go into web addresses and tokens such as JWTs."
+        },
+        {
+          "q": "Is my text sent anywhere?",
+          "a": "No. Encoding and decoding happen in your browser; nothing is sent or saved."
+        }
+      ],
+      "ui": {
+        "outputLabel": "Base64",
+        "fileName": "base64"
+      }
+    },
+    "base64-decoder": {
+      "name": "Base64 decoder",
+      "short": "Decode Base64 back to readable text.",
+      "metaTitle": "Base64 decode — Base64 to text online, free and private",
+      "metaDescription": "Decode Base64 (standard or URL-safe, with or without padding or line breaks) back to UTF-8 text. Clear messages for invalid input. Your data never leaves your device.",
+      "keywords": [
+        "base64 decode",
+        "base64 to text",
+        "base64 decoder",
+        "decode base64 online",
+        "base64 converter"
+      ],
+      "howTo": [
+        "Paste the Base64 text.",
+        "The decoded text appears as you type.",
+        "Copy it or download it as a .txt file."
+      ],
+      "faq": [
+        {
+          "q": "Which variants are accepted?",
+          "a": "Standard and URL-safe Base64, with or without = padding, with spaces or line breaks, and data: URLs such as data:text/plain;base64,…"
+        },
+        {
+          "q": "Why does it say the result is binary?",
+          "a": "The Base64 holds something that isn't UTF-8 text, such as an image or a compressed file, so it can't be shown as text."
+        },
+        {
+          "q": "Is decoding Base64 safe?",
+          "a": "Yes. The result is only shown as text; nothing in it is run or opened."
+        },
+        {
+          "q": "Is my text sent anywhere?",
+          "a": "No. Encoding and decoding happen in your browser; nothing is sent or saved."
+        }
+      ],
+      "ui": {
+        "outputLabel": "Decoded text",
+        "fileName": "decoded"
+      }
+    },
+    "url-encoder": {
+      "name": "URL encoder",
+      "short": "Percent-encode text for use in web addresses.",
+      "metaTitle": "URL encode — percent-encode text online, free and private",
+      "metaDescription": "Percent-encode text for web addresses: a single value (query parameter) or a whole URL, with optional + for spaces. UTF-8, so every language works. Your text never leaves your device.",
+      "keywords": [
+        "url encode",
+        "percent encoding",
+        "urlencode online",
+        "encode url",
+        "url encoder"
+      ],
+      "howTo": [
+        "Paste or type the text.",
+        "Choose whether it is one value or a whole web address.",
+        "Copy the encoded result."
+      ],
+      "faq": [
+        {
+          "q": "Value or whole address: which do I need?",
+          "a": "Encoding a value (the default) also encodes / ? & = so they can't break the address; use it for one query parameter. A whole address keeps those characters so the link still works."
+        },
+        {
+          "q": "When should spaces become +?",
+          "a": "Only for HTML form data (application/x-www-form-urlencoded). Elsewhere %20 is the safe choice."
+        },
+        {
+          "q": "Which character encoding is used?",
+          "a": "UTF-8, as web standards require: ş becomes %C5%9F."
+        },
+        {
+          "q": "Is my text sent anywhere?",
+          "a": "No. Encoding and decoding happen in your browser; nothing is sent or saved."
+        }
+      ],
+      "ui": {
+        "outputLabel": "Encoded text",
+        "fileName": "url-encoded"
+      }
+    },
+    "url-decoder": {
+      "name": "URL decoder",
+      "short": "Turn %20-style codes back into readable text.",
+      "metaTitle": "URL decode — decode percent-encoding online, free and private",
+      "metaDescription": "Decode percent-encoded text and web addresses (%20, %C5%9F) back to readable UTF-8 text, with + read as a space if you like. Your text never leaves your device.",
+      "keywords": [
+        "url decode",
+        "decode url",
+        "percent decoding",
+        "urldecode online",
+        "url decoder"
+      ],
+      "howTo": [
+        "Paste the encoded text or address.",
+        "Choose whether + should be read as a space.",
+        "Copy the decoded result."
+      ],
+      "faq": [
+        {
+          "q": "Should + be read as a space?",
+          "a": "In query strings and form data, yes (the default). In other parts of an address a + is a real plus sign, so turn the option off there."
+        },
+        {
+          "q": "Why do I get an error?",
+          "a": "The text has a % that isn't followed by two hexadecimal digits, or the codes don't form valid UTF-8 text."
+        },
+        {
+          "q": "Is it safe to decode unknown links?",
+          "a": "Yes. The result is only shown as text; the link isn't opened."
+        },
+        {
+          "q": "Is my text sent anywhere?",
+          "a": "No. Encoding and decoding happen in your browser; nothing is sent or saved."
+        }
+      ],
+      "ui": {
+        "outputLabel": "Decoded text",
+        "fileName": "url-decoded"
+      }
+    },
+    "html-entity-encoder": {
+      "name": "HTML entity encoder",
+      "short": "Escape < > & \" ' so text shows safely in HTML.",
+      "metaTitle": "HTML entity encoder — escape HTML online, free and private",
+      "metaDescription": "Escape the characters that have meaning in HTML (< > & \" ') so text displays as written, with optional numeric codes for all non-ASCII characters. Your text never leaves your device.",
+      "keywords": [
+        "html encode",
+        "html entity encoder",
+        "escape html",
+        "html escape online",
+        "encode html entities"
+      ],
+      "howTo": [
+        "Paste or type the text.",
+        "Choose whether non-ASCII characters should become numeric codes too.",
+        "Copy the escaped result."
+      ],
+      "faq": [
+        {
+          "q": "Which characters are escaped?",
+          "a": "The five with a meaning in HTML: & < > \" and '. That is enough for text inside elements and quoted attributes."
+        },
+        {
+          "q": "When do I need the non-ASCII option?",
+          "a": "Rarely: only for systems that can't store UTF-8. Pages saved as UTF-8 show é and emoji directly."
+        },
+        {
+          "q": "Is this enough to stop XSS?",
+          "a": "For text placed inside HTML elements or quoted attributes, yes. Text going into scripts, styles or URLs needs escaping for that context."
+        },
+        {
+          "q": "Is my text sent anywhere?",
+          "a": "No. Encoding and decoding happen in your browser; nothing is sent or saved."
+        }
+      ],
+      "ui": {
+        "outputLabel": "Escaped HTML",
+        "fileName": "html-escaped"
+      }
+    },
+    "html-entity-decoder": {
+      "name": "HTML entity decoder",
+      "short": "Turn &amp;, &eacute; and &#233; back into characters.",
+      "metaTitle": "HTML entity decoder — unescape HTML online, free and private",
+      "metaDescription": "Decode every HTML character reference, named or numeric (&amp; &eacute; &hearts; &#x1F600;), back to plain characters, exactly as browsers do. Tags are not interpreted. Your text never leaves your device.",
+      "keywords": [
+        "html decode",
+        "html entity decoder",
+        "unescape html",
+        "decode html entities",
+        "html unescape online"
+      ],
+      "howTo": [
+        "Paste text with HTML codes.",
+        "The decoded text appears as you type.",
+        "Copy it or download it as a .txt file."
+      ],
+      "faq": [
+        {
+          "q": "Which entities are supported?",
+          "a": "All of them: the browser's own decoder knows every named reference in the HTML standard (more than 2,000) and all numeric ones."
+        },
+        {
+          "q": "Are tags removed or run?",
+          "a": "Neither. Only character codes are decoded; tags stay as text and nothing in them runs or loads. To remove tags, use Remove HTML tags."
+        },
+        {
+          "q": "Why is &not decoded without a semicolon?",
+          "a": "Browsers accept some old names without a semicolon for compatibility, and this tool decodes exactly as a browser would."
+        },
+        {
+          "q": "Is my text sent anywhere?",
+          "a": "No. Encoding and decoding happen in your browser; nothing is sent or saved."
+        }
+      ],
+      "ui": {
+        "outputLabel": "Decoded text",
+        "fileName": "html-decoded"
       }
     }
   }
