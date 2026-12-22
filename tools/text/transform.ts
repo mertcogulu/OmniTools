@@ -5,7 +5,9 @@
 
 export type CaseMode = "upper" | "lower" | "title" | "sentence";
 export type LineMode = "dedupe" | "sort" | "reverse" | "shuffle" | "remove-empty" | "normalize";
-export type TransformMode = CaseMode | LineMode;
+export type CleanMode = "strip-html" | "strip-accents" | "unicode-normalize" | "number-lines" | "find-replace";
+export type TransformMode = CaseMode | LineMode | CleanMode;
+export type NormalForm = "NFC" | "NFD" | "NFKC" | "NFKD";
 
 export interface TransformOptions {
   /** Language rules for letter case and sorting, e.g. "tr" turns i into İ. */
@@ -24,6 +26,23 @@ export interface TransformOptions {
   whitespaceIsEmpty: boolean;
   /** Normalize: keep at most this many blank lines in a row. */
   maxBlankLines: number;
+  /** Remove HTML: start a new line after paragraphs, list items, <br> and similar. */
+  htmlBreaks: boolean;
+  /** Remove HTML: turn &amp; and &#233; into & and é. */
+  decodeEntities: boolean;
+  /** Strip accents: also replace letters that have no accent to remove (ı → i, ß → ss). */
+  specialLetters: boolean;
+  normalForm: NormalForm;
+  numberStart: number;
+  numberSeparator: string;
+  /** Number lines: leave empty lines without a number. */
+  numberSkipEmpty: boolean;
+  /** Number lines: pad numbers with zeros to the same width. */
+  numberPad: boolean;
+  find: string;
+  replace: string;
+  matchCase: boolean;
+  wholeWord: boolean;
   /** Shuffle: random source; tests pass a fixed one. */
   random?: (n: number) => number;
 }
@@ -37,12 +56,26 @@ export const DEFAULT_OPTIONS: TransformOptions = {
   numeric: true,
   whitespaceIsEmpty: true,
   maxBlankLines: 1,
+  htmlBreaks: true,
+  decodeEntities: true,
+  specialLetters: true,
+  normalForm: "NFC",
+  numberStart: 1,
+  numberSeparator: ". ",
+  numberSkipEmpty: false,
+  numberPad: false,
+  find: "",
+  replace: "",
+  matchCase: false,
+  wholeWord: false,
 };
 
 export interface TransformResult {
   text: string;
   linesBefore: number;
   linesAfter: number;
+  /** Find and replace: how many matches were replaced. */
+  replacements?: number;
 }
 
 interface Lines {
@@ -207,6 +240,109 @@ function transformLines(mode: LineMode, lines: string[], o: TransformOptions): s
   }
 }
 
+// ---- HTML to text -------------------------------------------------------
+
+// The entities people meet in practice; others are left as written.
+const ENTITIES: Record<string, string> = {
+  amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: "\u00a0", copy: "©", reg: "®", trade: "™",
+  hellip: "…", mdash: "—", ndash: "–", lsquo: "‘", rsquo: "’", ldquo: "“", rdquo: "”", laquo: "«", raquo: "»",
+  euro: "€", pound: "£", yen: "¥", cent: "¢", sect: "§", para: "¶", deg: "°", plusmn: "±", times: "×", divide: "÷",
+  middot: "·", bull: "•", shy: "\u00ad", iexcl: "¡", iquest: "¿", zwj: "\u200d", zwnj: "\u200c",
+};
+
+function decodeEntities(s: string): string {
+  return s.replace(/&(#x[0-9a-f]{1,6}|#\d{1,7}|[a-z][a-z0-9]{1,31});/gi, (m, e: string) => {
+    if (e[0] === "#") {
+      const cp = e[1] === "x" || e[1] === "X" ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10);
+      return cp > 0 && cp <= 0x10ffff && !(cp >= 0xd800 && cp <= 0xdfff) ? String.fromCodePoint(cp) : m;
+    }
+    return ENTITIES[e] ?? ENTITIES[e.toLowerCase()] ?? m;
+  });
+}
+
+const BLOCK = "address|article|aside|blockquote|dd|div|dl|dt|fieldset|figcaption|figure|footer|form|h[1-6]|header|hr|li|main|nav|ol|p|pre|section|table|tbody|td|tfoot|th|thead|tr|ul";
+
+/**
+ * Turn HTML into plain text with string rules only: nothing is parsed into a
+ * document, so no script runs and nothing is loaded.
+ */
+function stripHtml(html: string, o: TransformOptions): string {
+  let s = html
+    .replace(/<!--[\s\S]*?(?:-->|$)/g, "")
+    .replace(/<(script|style|template|noscript|head)\b[\s\S]*?(?:<\/\1\s*>|$)/gi, "")
+    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
+    .replace(/<!doctype[^>]*>/gi, "");
+  if (o.htmlBreaks) {
+    // Source line breaks are just spaces in HTML. Then mark breaks: \u0001 for a
+    // paragraph end, \u0002 for <br>, \u0003 for other block edges.
+    s = s.replace(/[ \t]*\r?\n[ \t]*/g, " ");
+    s = s
+      .replace(/<\/(?:p|h[1-6]|blockquote|pre|table|ul|ol|dl)\s*>|<hr\b[^>]*>/gi, "\u0001")
+      .replace(/<br\b[^>]*>/gi, "\u0002")
+      .replace(new RegExp(`</?(?:${BLOCK})\\b[^>]*>`, "gi"), "\u0003");
+  }
+  s = s.replace(/<\/?[a-z][^>]*>/gi, "");
+  if (o.htmlBreaks) {
+    // A run of marks becomes one break, or a blank line after a paragraph or two <br>.
+    s = s.replace(/[ \t]*[\u0001-\u0003][\u0001-\u0003 \t]*/g, (run) =>
+      run.includes("\u0001") || (run.match(/\u0002/g)?.length ?? 0) >= 2 ? "\n\n" : "\n",
+    );
+  }
+  if (o.decodeEntities) s = decodeEntities(s);
+  if (o.htmlBreaks) {
+    s = s
+      .split("\n")
+      .map((l) => l.replace(/ {2,}/g, " ").trim())
+      .join("\n")
+      .replace(/\n{3,}/g, "\n\n")
+      .replace(/^\n+|\n+$/g, "");
+  }
+  return s;
+}
+
+// ---- accents --------------------------------------------------------------
+
+// Letters with no combining mark to remove, written the plain Latin way.
+const SPECIAL: Record<string, string> = {
+  ı: "i", ß: "ss", ẞ: "SS", ø: "o", Ø: "O", ł: "l", Ł: "L", đ: "d", Đ: "D", ð: "d", Ð: "D", þ: "th", Þ: "Th",
+  æ: "ae", Æ: "AE", œ: "oe", Œ: "OE", ħ: "h", Ħ: "H", ŧ: "t", Ŧ: "T", ŀ: "l", Ŀ: "L",
+};
+
+/**
+ * Remove accents from Latin and Greek letters only: in Cyrillic, й and ё are
+ * letters of their own, so they stay.
+ */
+function stripAccents(text: string, o: TransformOptions): string {
+  const out = text
+    .normalize("NFD")
+    .replace(/([\p{Script=Latin}\p{Script=Greek}])\p{M}+/gu, "$1")
+    .normalize("NFC");
+  return o.specialLetters ? out.replace(/[ıßẞøØłŁđĐðÐþÞæÆœŒħĦŧŦŀĿ]/g, (c) => SPECIAL[c]) : out;
+}
+
+// ---- find and replace -----------------------------------------------------
+
+const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/**
+ * Plain-text find and replace. The search text is escaped, so the pattern has
+ * no backtracking that could freeze the page; whole words use Unicode-aware
+ * boundaries (letters, digits, underscore).
+ */
+function findReplace(text: string, o: TransformOptions): { text: string; count: number } {
+  if (!o.find) return { text, count: 0 };
+  let source = escapeRegExp(o.find);
+  if (o.wholeWord) source = `(?<![\\p{L}\\p{N}_])${source}(?![\\p{L}\\p{N}_])`;
+  const re = new RegExp(source, o.matchCase ? "gu" : "giu");
+  let count = 0;
+  // A function replacement, so "$&" in the replacement text is inserted literally.
+  const out = text.replace(re, () => {
+    count++;
+    return o.replace;
+  });
+  return { text: out, count };
+}
+
 export function transformText(text: string, mode: TransformMode, options: Partial<TransformOptions> = {}): TransformResult {
   const o = { ...DEFAULT_OPTIONS, ...options };
   const parts = splitLines(text);
@@ -215,6 +351,23 @@ export function transformText(text: string, mode: TransformMode, options: Partia
     const out =
       mode === "upper" ? text.toLocaleUpperCase(o.locale) : mode === "lower" ? text.toLocaleLowerCase(o.locale) : mode === "title" ? titleCase(text, o) : sentenceCase(text, o);
     return { text: out, linesBefore: before, linesAfter: before };
+  }
+  if (mode === "strip-html") {
+    const out = stripHtml(text, o);
+    return { text: out, linesBefore: before, linesAfter: splitLines(out).lines.length };
+  }
+  if (mode === "strip-accents") return { text: stripAccents(text, o), linesBefore: before, linesAfter: before };
+  if (mode === "unicode-normalize") return { text: text.normalize(o.normalForm), linesBefore: before, linesAfter: before };
+  if (mode === "find-replace") {
+    const r = findReplace(text, o);
+    return { text: r.text, linesBefore: before, linesAfter: splitLines(r.text).lines.length, replacements: r.count };
+  }
+  if (mode === "number-lines") {
+    const counted = o.numberSkipEmpty ? parts.lines.filter((l) => !isBlank(l)).length : parts.lines.length;
+    const width = o.numberPad ? String(o.numberStart + Math.max(0, counted - 1)).length : 0;
+    let n = o.numberStart;
+    const lines = parts.lines.map((l) => (o.numberSkipEmpty && isBlank(l) ? l : String(n++).padStart(width, "0") + o.numberSeparator + l));
+    return { text: joinLines({ ...parts, lines }), linesBefore: before, linesAfter: before };
   }
   const lines = transformLines(mode, parts.lines, o);
   return { text: joinLines({ ...parts, lines }), linesBefore: before, linesAfter: lines.length };

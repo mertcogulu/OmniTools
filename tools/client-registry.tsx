@@ -46,6 +46,11 @@ const loaders = {
   "shuffle-lines": dynamic(() => import("./text/transform-tools").then((m) => m.ShuffleLinesTool), { ssr: false, loading: () => <ToolLoading /> }),
   "remove-empty-lines": dynamic(() => import("./text/transform-tools").then((m) => m.RemoveEmptyLinesTool), { ssr: false, loading: () => <ToolLoading /> }),
   "normalize-whitespace": dynamic(() => import("./text/transform-tools").then((m) => m.NormalizeWhitespaceTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "find-and-replace-text": dynamic(() => import("./text/transform-tools").then((m) => m.FindReplaceTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "remove-html-tags": dynamic(() => import("./text/transform-tools").then((m) => m.RemoveHtmlTagsTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "strip-accents": dynamic(() => import("./text/transform-tools").then((m) => m.StripAccentsTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "unicode-normalizer": dynamic(() => import("./text/transform-tools").then((m) => m.UnicodeNormalizerTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "text-line-numbering": dynamic(() => import("./text/transform-tools").then((m) => m.LineNumberingTool), { ssr: false, loading: () => <ToolLoading /> }),
   "qr-code-generator": dynamic(() => import("./qr/QrTool").then((m) => m.QrTool), { ssr: false, loading: () => <ToolLoading /> }),
 } as unknown as Record<string, ComponentType<ToolUiProps<InputSpec>>>;
 

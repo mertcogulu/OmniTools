@@ -10,10 +10,12 @@ import type { TextInputSpec } from "@/lib/registry/types";
 import { recordRecent } from "@/lib/storage/local-prefs";
 import type { ToolUiProps } from "@/tools/types";
 import { readTextFile, TEXT_FILE_LIMIT } from "./read-text-file";
-import { transformText, type TransformMode } from "./transform";
+import { transformText, type NormalForm, type TransformMode } from "./transform";
 
 const LOCALE_RULES: TransformMode[] = ["upper", "lower", "title", "sentence", "sort", "dedupe"];
-const LINE_MODES: TransformMode[] = ["dedupe", "sort", "reverse", "shuffle", "remove-empty", "normalize"];
+const LINE_MODES: TransformMode[] = ["dedupe", "sort", "reverse", "shuffle", "remove-empty", "normalize", "strip-html"];
+const FORMS: NormalForm[] = ["NFC", "NFD", "NFKC", "NFKD"];
+const SEPARATORS = [". ", ") ", ": ", " - ", "\t", " "];
 
 export function makeTextTransformTool(mode: TransformMode) {
   return function TextTransformTool({ slug, input, messages: toolMessages }: ToolUiProps<TextInputSpec>) {
@@ -31,6 +33,24 @@ export function makeTextTransformTool(mode: TransformMode) {
     const [whitespaceIsEmpty, setWhitespaceIsEmpty] = useState(true);
     const [maxBlankLines, setMaxBlankLines] = useState(1);
     const [shuffles, setShuffles] = useState(0);
+    const [htmlBreaks, setHtmlBreaks] = useState(true);
+    const [decodeEntities, setDecodeEntities] = useState(true);
+    const [specialLetters, setSpecialLetters] = useState(true);
+    const [normalForm, setNormalForm] = useState<NormalForm>("NFC");
+    const [numberStartText, setNumberStartText] = useState("1");
+    const [numberSeparator, setNumberSeparator] = useState(". ");
+    const [numberSkipEmpty, setNumberSkipEmpty] = useState(false);
+    const [numberPad, setNumberPad] = useState(false);
+    const [find, setFind] = useState("");
+    const [replace, setReplace] = useState("");
+    const [matchCase, setMatchCase] = useState(false);
+    const [wholeWord, setWholeWord] = useState(false);
+    const findId = useId();
+    const replaceId = useId();
+    const startId = useId();
+    const sepId = useId();
+    const formId = useId();
+    const numberStart = Math.max(0, Math.min(1_000_000_000, Math.floor(Number(numberStartText)) || 0));
     const [copiedText, setCopiedText] = useState<string | null>(null);
     const deferred = useDeferredValue(text);
     const fileRef = useRef<HTMLInputElement>(null);
@@ -44,11 +64,32 @@ export function makeTextTransformTool(mode: TransformMode) {
     const result = useMemo(
       () =>
         deferred
-          ? transformText(deferred, mode, { locale: rulesLocale, keepCapitals, ignoreCase, trimCompare, descending, numeric, whitespaceIsEmpty, maxBlankLines })
+          ? transformText(deferred, mode, {
+              locale: rulesLocale,
+              keepCapitals,
+              ignoreCase,
+              trimCompare,
+              descending,
+              numeric,
+              whitespaceIsEmpty,
+              maxBlankLines,
+              htmlBreaks,
+              decodeEntities,
+              specialLetters,
+              normalForm,
+              numberStart,
+              numberSeparator,
+              numberSkipEmpty,
+              numberPad,
+              find,
+              replace,
+              matchCase,
+              wholeWord,
+            })
           : null,
       // `shuffles` re-runs the shuffle on request.
       // eslint-disable-next-line react-hooks/exhaustive-deps
-      [deferred, rulesLocale, keepCapitals, ignoreCase, trimCompare, descending, numeric, whitespaceIsEmpty, maxBlankLines, shuffles],
+      [deferred, rulesLocale, keepCapitals, ignoreCase, trimCompare, descending, numeric, whitespaceIsEmpty, maxBlankLines, shuffles, htmlBreaks, decodeEntities, specialLetters, normalForm, numberStart, numberSeparator, numberSkipEmpty, numberPad, find, replace, matchCase, wholeWord],
     );
     const downloadUrl = useMemo(() => (result ? URL.createObjectURL(new Blob([result.text], { type: "text/plain;charset=utf-8" })) : null), [result]);
     useEffect(() => {
@@ -107,6 +148,68 @@ export function makeTextTransformTool(mode: TransformMode) {
           </select>
         </label>
       ),
+      mode === "find-replace" && (
+        <div className="grid w-full gap-3 sm:grid-cols-2">
+          <div>
+            <label htmlFor={findId} className="text-sm font-medium">
+              {c.find}
+            </label>
+            <input id={findId} className="input mt-1" value={find} onChange={(e) => setFind(e.target.value)} spellCheck={false} autoComplete="off" data-testid="find-input" />
+          </div>
+          <div>
+            <label htmlFor={replaceId} className="text-sm font-medium">
+              {c.replaceWith}
+            </label>
+            <input id={replaceId} className="input mt-1" value={replace} onChange={(e) => setReplace(e.target.value)} spellCheck={false} autoComplete="off" data-testid="replace-input" />
+          </div>
+        </div>
+      ),
+      mode === "find-replace" && check(c.matchCase, matchCase, setMatchCase),
+      mode === "find-replace" && check(c.wholeWord, wholeWord, setWholeWord),
+      mode === "strip-html" && check(c.htmlBreaks, htmlBreaks, setHtmlBreaks),
+      mode === "strip-html" && check(c.decodeEntities, decodeEntities, setDecodeEntities),
+      mode === "strip-accents" && check(c.specialLetters, specialLetters, setSpecialLetters),
+      mode === "unicode-normalize" && (
+        <label htmlFor={formId} className="flex flex-wrap items-center gap-2 text-sm">
+          {c.normalForm}
+          <select id={formId} className="input min-h-9 w-auto py-1" value={normalForm} onChange={(e) => setNormalForm(e.target.value as NormalForm)}>
+            {FORMS.map((f) => (
+              <option key={f} value={f}>
+                {c.forms[f]}
+              </option>
+            ))}
+          </select>
+        </label>
+      ),
+      mode === "number-lines" && (
+        <div className="flex flex-wrap items-center gap-4">
+          <label htmlFor={startId} className="flex items-center gap-2 text-sm">
+            {c.numberStart}
+            <input
+              id={startId}
+              type="number"
+              inputMode="numeric"
+              min={0}
+              className="input min-h-9 w-24 py-1"
+              value={numberStartText}
+              onChange={(e) => setNumberStartText(e.target.value)}
+              onBlur={() => setNumberStartText(String(numberStart))}
+            />
+          </label>
+          <label htmlFor={sepId} className="flex items-center gap-2 text-sm">
+            {c.numberSeparator}
+            <select id={sepId} className="input min-h-9 w-auto py-1 font-mono" value={numberSeparator} onChange={(e) => setNumberSeparator(e.target.value)}>
+              {SEPARATORS.map((s) => (
+                <option key={s} value={s}>
+                  {s === "\t" ? c.tab : s === " " ? c.space : `1${s.trimEnd()}`}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+      ),
+      mode === "number-lines" && check(c.numberSkipEmpty, numberSkipEmpty, setNumberSkipEmpty),
+      mode === "number-lines" && check(c.numberPad, numberPad, setNumberPad),
     ].filter(Boolean);
 
     return (
@@ -156,7 +259,11 @@ export function makeTextTransformTool(mode: TransformMode) {
           {options.length > 0 && (
             <fieldset className="mt-3">
               <legend className="sr-only">{c.options}</legend>
-              <div className="flex flex-wrap gap-x-6 gap-y-2">{options.map((o, i) => <span key={i}>{o}</span>)}</div>
+              <div className="flex flex-wrap gap-x-6 gap-y-2">{options.map((o, i) => (
+                <div key={i} className="contents">
+                  {o}
+                </div>
+              ))}</div>
             </fieldset>
           )}
         </div>
@@ -166,6 +273,11 @@ export function makeTextTransformTool(mode: TransformMode) {
             <label htmlFor={outputId} className="text-sm font-semibold">
               {ui.outputLabel}
             </label>
+            {result && mode === "find-replace" && (
+              <span className="text-muted text-sm" role="status" data-testid="replace-summary">
+                {format(c.replacements, { count: nf.format(result.replacements ?? 0) })}
+              </span>
+            )}
             {result && LINE_MODES.includes(mode) && (
               <span className="text-muted text-sm" role="status" data-testid="line-summary">
                 {format(c.lineSummary, { before: nf.format(result.linesBefore), after: nf.format(result.linesAfter) })}
