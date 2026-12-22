@@ -16,7 +16,7 @@ test.describe("site", () => {
 
   test("home shows real counts and only released tools", async ({ page }) => {
     await page.goto("/en/");
-    await expect(page.getByText("100 tools ready to use · 400 more on the roadmap")).toBeVisible();
+    await expect(page.getByText("104 tools ready to use · 396 more on the roadmap")).toBeVisible();
     await expect(page.getByRole("link", { name: /Merge PDF/ }).first()).toBeVisible();
     // Planned tools are never links.
     await expect(page.locator('a[href*="/tools/crop-pdf-pages"]')).toHaveCount(0);
@@ -78,11 +78,17 @@ test.describe("site", () => {
 
   test("dark theme toggles and persists", async ({ page }) => {
     await page.goto("/en/about/");
-    // A click before hydration does nothing, so retry until the page responds.
-    await expect(async () => {
-      if (!/dark/.test((await page.locator("html").getAttribute("class")) ?? "")) await page.getByRole("button", { name: "Dark theme" }).click();
-      await expect(page.locator("html")).toHaveClass(/dark/, { timeout: 1000 });
-    }).toPass({ timeout: 15_000 });
+    // React replays clicks made before hydration, so retrying a click can toggle twice.
+    // Wait until the button is hydrated (React has attached its props), then click once.
+    const toggle = page.getByRole("button", { name: "Dark theme" });
+    await expect(page.locator("html")).not.toHaveClass(/dark/);
+    await toggle.evaluate((el) => new Promise<void>((resolve) => {
+      const ready = () => Object.keys(el).some((k) => k.startsWith("__reactProps"));
+      const tick = () => (ready() ? resolve() : setTimeout(tick, 25));
+      tick();
+    }));
+    await toggle.click();
+    await expect(page.locator("html")).toHaveClass(/dark/);
     await page.reload();
     await expect(page.locator("html")).toHaveClass(/dark/);
   });
@@ -154,6 +160,19 @@ test.describe("site", () => {
     await page.getByTestId("time-input").fill("1700000000");
     await expect(page.getByTestId("time-iso")).toBeVisible();
     await expectNoSeriousA11yViolations(page);
+  });
+
+  test("no serious accessibility violations in the URL tools", async ({ page }) => {
+    for (const [path, id] of [
+      ["/en/tools/url-parser/", "url-params"],
+      ["/tr/tools/url-query-builder/", "qb-result"],
+      ["/ru/tools/utm-link-builder/", "utm-result"],
+      ["/en/tools/remove-utm-parameters/", "rm-result"],
+    ]) {
+      await page.goto(path);
+      await expect(page.getByTestId(id)).toBeVisible();
+      await expectNoSeriousA11yViolations(page);
+    }
   });
 
   test("no serious accessibility violations in the fraction, ratio and quadratic tools", async ({ page }) => {

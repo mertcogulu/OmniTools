@@ -38,10 +38,11 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **Savings goal, salary converter, fuel cost, download time** | ✅ released |
 | **Statistics, standard deviation, combinations and permutations** | ✅ released |
 | **Fraction calculator, ratio calculator, quadratic equation solver** | ✅ released |
+| **URL parser, query string builder, UTM link builder, remove UTM parameters** | ✅ released |
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **100** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance). Planned (backlog, not available): **400**.
+Released tools: **104** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance). Planned (backlog, not available): **396**.
 
 | Tool | What it does |
 |---|---|
@@ -95,6 +96,7 @@ Released tools: **100** (PDF, PDF conversion, images, archives, text, developer,
 | Combinations and permutations | Exact BigInt results for n, k ≤ 1,000, with and without repetition |
 | Fractions, ratios | Exact BigInt fractions; mixed numbers; repeating decimals marked; proportions solved exactly |
 | Quadratic equations | Stable root formula; exact surd form for integer coefficients; vertex and graph |
+| URL tools | WHATWG URL parser; kept parameters untouched byte for byte; utm_* and known click IDs; up to 200,000 characters |
 | JSON validator, JSON minifier | Same strict parser as the formatter: exact errors, structure summary, size before/after |
 | UUID generator | Version 4 (random) or 7 (time-ordered), up to 10,000 at once, upper case / no hyphens |
 | Unix timestamp converter | Seconds to nanoseconds (auto-detected) ⇄ ISO 8601; any time zone; exact BigInt arithmetic |

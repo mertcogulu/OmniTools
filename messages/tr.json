@@ -5649,6 +5649,231 @@
         "plotCaption": "y = ax² + bx + c grafiği; noktalar gerçek köklerdir.",
         "formula": "x = (−b ± √(b² − 4ac)) / 2a. Kökler, b² 4ac'den çok büyük olduğunda da doğru kalan bir yöntemle hesaplanır."
       }
+    },
+    "url-parser": {
+      "name": "URL ayrıştırıcı",
+      "short": "Bir URL'yi şema, ana makine, bağlantı noktası, yol, sorgu parametreleri ve parçaya ayırın.",
+      "metaTitle": "URL ayrıştırıcı — bağlantıyı parçalarına ayırın",
+      "metaDescription": "Bir URL yapıştırın; şemasını, ana makinesini, bağlantı noktasını, yolunu, çözülmüş sorgu parametrelerini ve parçasını görün; izleme parametreleri işaretlenir. Tarayıcının standart URL ayrıştırıcısını kullanır. Gizli, tarayıcınızda.",
+      "keywords": [
+        "url ayrıştırıcı",
+        "url parçalama",
+        "sorgu dizesi ayrıştırma",
+        "url çözme",
+        "url bileşenleri"
+      ],
+      "howTo": [
+        "Bir bağlantı yapıştırın.",
+        "Parçalarını okuyun ve istediğinizi kopyalayın.",
+        "Sorgu parametrelerini çözülmüş halde inceleyin; izleme parametreleri işaretlidir."
+      ],
+      "faq": [
+        {
+          "q": "Ana makine neden xn-- biçiminde?",
+          "a": "Latin dışı harf içeren alan adları Punycode (xn--…) olarak saklanır; tarayıcıların asıl kullandığı biçim budur."
+        },
+        {
+          "q": "Hangi parametreler izleme olarak işaretlenir?",
+          "a": "utm_* parametreleri ile fbclid, gclid ve msclkid gibi bilinen tıklama kimlikleri."
+        },
+        {
+          "q": "Bağlantıyı açıyor mu?",
+          "a": "Hayır. Metin yalnızca ayrıştırılır; hiçbir şey indirilmez."
+        },
+        {
+          "q": "Bağlantım bir yere gönderiliyor mu?",
+          "a": "Hayır. Bağlantılar tarayıcınızda ayrıştırılır ve yeniden oluşturulur; hiçbir şey gönderilmez, açılmaz veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "url": "URL",
+        "invalid": "Bu geçerli bir URL'ye benzemiyor.",
+        "addedScheme": "Şema belirtilmedi; https:// varsayıldı.",
+        "parts": {
+          "protocol": "Şema",
+          "username": "Kullanıcı adı",
+          "password": "Parola",
+          "hostname": "Ana makine",
+          "port": "Bağlantı noktası",
+          "origin": "Köken",
+          "path": "Yol",
+          "hash": "Parça (#)"
+        },
+        "defaultPort": "{port} (varsayılan)",
+        "segments": "Yol bölümleri",
+        "paramCount": {
+          "one": "{count} sorgu parametresi",
+          "other": "{count} sorgu parametresi"
+        },
+        "key": "Ad",
+        "value": "Değer",
+        "tracking": "izleme",
+        "decodedNote": "Adlar ve değerler çözülmüş gösterilir (%20 ve + boşluk olur). “izleme” işaretli parametreler analiz ve reklam platformlarınca kullanılır."
+      }
+    },
+    "url-query-builder": {
+      "name": "URL sorgu dizesi oluşturucu",
+      "short": "Doğru kodlanmış sorgu parametreleriyle URL oluşturun.",
+      "metaTitle": "URL sorgu dizesi oluşturucu — bağlantıya parametre ekleyin",
+      "metaDescription": "Bir URL'ye ad ve değer çiftleri ekleyin; mevcut parametreleri koruyarak doğru yüzde kodlamalı bağlantıyı alın. Gizli, tarayıcınızda.",
+      "keywords": [
+        "sorgu dizesi oluşturucu",
+        "url oluşturucu",
+        "url'ye parametre ekleme",
+        "url parametre kodlama",
+        "query string oluşturma"
+      ],
+      "howTo": [
+        "Temel URL'yi girin (isteğe bağlı).",
+        "Parametre adlarını ve değerlerini ekleyin.",
+        "Hazır URL'yi kopyalayın."
+      ],
+      "faq": [
+        {
+          "q": "Özel karakterler nasıl işleniyor?",
+          "a": "Adlar ve değerler yüzde kodlamasıyla kodlanır; boşluk, &, = ve Latin dışı harfler güvenle kullanılır."
+        },
+        {
+          "q": "URL'de zaten olan parametreler ne olur?",
+          "a": "Aynı adla yenisini eklemediğiniz sürece olduğu gibi kalır; eklerseniz yenisi yerine geçer."
+        },
+        {
+          "q": "Yalnızca sorgu dizesi oluşturabilir miyim?",
+          "a": "Evet. ?ad=değer&… elde etmek için temel URL'yi boş bırakın."
+        },
+        {
+          "q": "Bağlantım bir yere gönderiliyor mu?",
+          "a": "Hayır. Bağlantılar tarayıcınızda ayrıştırılır ve yeniden oluşturulur; hiçbir şey gönderilmez, açılmaz veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "base": "Temel URL",
+        "baseHint": "İsteğe bağlı. Yalnızca sorgu dizesi oluşturmak için boş bırakın.",
+        "params": "Parametreler",
+        "keyN": "Ad {n}",
+        "valueN": "Değer {n}",
+        "removeN": "{n}. parametreyi kaldır",
+        "add": "Parametre ekle",
+        "invalidBase": "Temel URL geçerli değil.",
+        "result": "URL'niz",
+        "encodingNote": "Adlar ve değerler yüzde kodlamasıyla kodlanır (boşluk %20 olur). Temel URL'deki parametreler, aynı adla yenisini girmediğiniz sürece korunur."
+      }
+    },
+    "utm-link-builder": {
+      "name": "UTM bağlantı oluşturucu",
+      "short": "utm_source, utm_medium ve utm_campaign ile kampanya bağlantıları oluşturun.",
+      "metaTitle": "UTM bağlantı oluşturucu — kampanya URL'si",
+      "metaDescription": "utm_source, utm_medium, utm_campaign, utm_term, utm_content ve utm_id ile doğru kodlanmış kampanya izleme bağlantıları oluşturun. Gizli, tarayıcınızda.",
+      "keywords": [
+        "utm oluşturucu",
+        "utm link oluşturma",
+        "kampanya url oluşturucu",
+        "utm parametreleri",
+        "google analytics utm"
+      ],
+      "howTo": [
+        "Web sitenizin URL'sini girin.",
+        "Kaynak, ortam ve kampanyayı (ve isteğe bağlı alanları) doldurun.",
+        "Kampanya URL'sini kopyalayın."
+      ],
+      "faq": [
+        {
+          "q": "Hangi alanlar gerekli?",
+          "a": "Analiz araçlarının dayandığı alanlar kaynak, ortam ve kampanyadır; terim, içerik ve kimlik isteğe bağlıdır."
+        },
+        {
+          "q": "URL'de zaten UTM parametreleri varsa?",
+          "a": "Yenileriyle değiştirilir; diğer parametreler korunur."
+        },
+        {
+          "q": "Küçük harf mi kullanmalıyım?",
+          "a": "Genellikle evet: analiz araçları “Email” ile “email”i farklı değer sayar."
+        },
+        {
+          "q": "Bağlantım bir yere gönderiliyor mu?",
+          "a": "Hayır. Bağlantılar tarayıcınızda ayrıştırılır ve yeniden oluşturulur; hiçbir şey gönderilmez, açılmaz veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "base": "Web sitesi URL'si",
+        "fields": {
+          "source": {
+            "label": "Kampanya kaynağı",
+            "example": "newsletter, google"
+          },
+          "medium": {
+            "label": "Kampanya ortamı",
+            "example": "email, cpc, social"
+          },
+          "campaign": {
+            "label": "Kampanya adı",
+            "example": "bahar_indirimi"
+          },
+          "term": {
+            "label": "Kampanya terimi",
+            "example": "kosu+ayakkabisi"
+          },
+          "content": {
+            "label": "Kampanya içeriği",
+            "example": "ust_baglanti"
+          },
+          "id": {
+            "label": "Kampanya kimliği",
+            "example": "abc.123"
+          }
+        },
+        "invalidBase": "Web sitesi URL'si geçerli değil.",
+        "missing": "Önerilen: {fields}.",
+        "caseNote": "Analiz araçları “Email” ile “email”i farklı değerler sayar; küçük harf genellikle en güvenlisidir.",
+        "result": "Kampanya URL'si"
+      }
+    },
+    "remove-utm-parameters": {
+      "name": "UTM parametrelerini kaldırma",
+      "short": "Bağlantılardan utm_* ve diğer izleme parametrelerini temizleyin.",
+      "metaTitle": "UTM parametrelerini kaldırma — bağlantı temizleyici",
+      "metaDescription": "Tek bir bağlantıdan veya bir listeden utm_source, utm_medium gibi UTM parametrelerini ve isterseniz fbclid, gclid gibi tıklama kimliklerini kaldırın. Gizli, tarayıcınızda.",
+      "keywords": [
+        "utm parametrelerini kaldırma",
+        "url temizleme",
+        "izleme parametrelerini silme",
+        "fbclid kaldırma",
+        "bağlantı temizleyici"
+      ],
+      "howTo": [
+        "Her satıra bir tane olmak üzere bağlantıları yapıştırın.",
+        "Tıklama kimliklerinin de kaldırılıp kaldırılmayacağını seçin.",
+        "Temiz bağlantıları kopyalayın."
+      ],
+      "faq": [
+        {
+          "q": "Bağlantı yine çalışır mı?",
+          "a": "Evet. Yalnızca izleme parametreleri kaldırılır; bağlantının geri kalanı aynen kalır."
+        },
+        {
+          "q": "Başka neleri kaldırabilir?",
+          "a": "Seçenek açıkken fbclid, gclid, msclkid, yclid, mc_eid ve _ga gibi tıklama kimliklerini."
+        },
+        {
+          "q": "Birçok bağlantıyı aynı anda temizleyebilir miyim?",
+          "a": "Evet, her satıra bir tane; bağlantı olmayan satırlara dokunulmaz."
+        },
+        {
+          "q": "Bağlantım bir yere gönderiliyor mu?",
+          "a": "Hayır. Bağlantılar tarayıcınızda ayrıştırılır ve yeniden oluşturulur; hiçbir şey gönderilmez, açılmaz veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "urls": "Bağlantılar",
+        "hint": "Her satıra bir bağlantı. Diğer satırlar olduğu gibi bırakılır.",
+        "alsoTrackers": "fbclid, gclid ve msclkid gibi tıklama kimliklerini de kaldır",
+        "noUrls": "Bağlantı bulunamadı.",
+        "summary": {
+          "one": "{urls} bağlantının {changed} tanesinden {count} parametre kaldırıldı.",
+          "other": "{urls} bağlantının {changed} tanesinden {count} parametre kaldırıldı."
+        },
+        "result": "Temiz bağlantılar"
+      }
     }
   }
 }

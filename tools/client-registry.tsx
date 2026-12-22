@@ -112,6 +112,10 @@ const loaders = {
   "fraction-calculator": dynamic(() => import("./math/tools").then((m) => m.FractionTool), { ssr: false, loading: () => <ToolLoading /> }),
   "ratio-calculator": dynamic(() => import("./math/tools").then((m) => m.RatioTool), { ssr: false, loading: () => <ToolLoading /> }),
   "quadratic-equation-solver": dynamic(() => import("./math/tools").then((m) => m.QuadraticTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "url-parser": dynamic(() => import("./url/tools").then((m) => m.UrlParserTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "url-query-builder": dynamic(() => import("./url/tools").then((m) => m.QueryBuilderTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "utm-link-builder": dynamic(() => import("./url/tools").then((m) => m.UtmBuilderTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "remove-utm-parameters": dynamic(() => import("./url/tools").then((m) => m.RemoveUtmTool), { ssr: false, loading: () => <ToolLoading /> }),
   "qr-code-generator": dynamic(() => import("./qr/QrTool").then((m) => m.QrTool), { ssr: false, loading: () => <ToolLoading /> }),
 } as unknown as Record<string, ComponentType<ToolUiProps<InputSpec>>>;
 

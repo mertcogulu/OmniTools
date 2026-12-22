@@ -13,7 +13,7 @@ export const ICON_NAMES = [
   "Percent", "TrendingUp", "Divide", "Asterisk", "SquareFunction", "Atom",
   "Tag", "Receipt", "HandCoins", "Split", "Landmark", "PiggyBank",
   "Cake", "CalendarRange", "CalendarPlus", "CalendarCheck",
-  "Regex", "Diff", "FileDiff", "Coins", "Dice5", "Pipette", "SwatchBook", "Contrast", "Goal", "BriefcaseBusiness", "Fuel", "CloudDownload", "ChartColumn", "Sigma", "Scale", "Radical",
+  "Regex", "Diff", "FileDiff", "Coins", "Dice5", "Pipette", "SwatchBook", "Contrast", "Goal", "BriefcaseBusiness", "Fuel", "CloudDownload", "ChartColumn", "Sigma", "Scale", "Radical", "SearchCode", "ListPlus", "Megaphone", "Unlink",
 ] as const;
 
 export type IconName = (typeof ICON_NAMES)[number];
