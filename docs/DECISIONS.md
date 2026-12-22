@@ -514,3 +514,17 @@ including half-hour DST (Lord Howe). The countdown fixes its end time when start
 exact when background tabs are throttled; the beep is generated with Web Audio (no sound file).
 The stopwatch uses `performance.now()`, which does not jump when the system clock changes.
 Nothing is stored between visits.
+
+## D-041 — CSV tools use our own RFC 4180 parser (2026-12-22)
+CSV and TSV are read by a small own parser rather than a library: quoted fields may hold the
+delimiter, line breaks and doubled quotes; CRLF, LF and CR endings and a UTF-8 BOM are accepted;
+blank lines are not records. Malformed input is never rejected outright: a quote inside an
+unquoted field is kept as text and an unclosed quote runs to the end, and both are reported with
+their line. The delimiter is detected from the first lines (most columns, most consistent).
+Writing quotes a field only when it needs it. CSV to JSON makes header names unique and keeps
+extra cells; type detection turns only unambiguous values into numbers and keeps integers beyond
+2^53 as text so no digit is lost. JSON to CSV accepts arrays of objects (union of keys), arrays
+of arrays, one object or an object wrapping one array, and can flatten nested objects. An opt-in
+option prefixes cells starting with = + - @ with an apostrophe against CSV injection; it is off
+by default so data is not changed silently. Downloads of CSV/TSV start with a UTF-8 BOM so
+Excel reads non-ASCII letters correctly.

@@ -43,10 +43,11 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **HMAC generator and verifier, JWT inspector, JWT signature verifier** | ✅ released |
 | **Mask email addresses, mask phone numbers, inspect URL tracking parameters** | ✅ released |
 | **Time zone converter, countdown timer, stopwatch** | ✅ released |
+| **CSV to JSON, JSON to CSV, TSV to CSV, CSV to TSV, CSV delimiter converter** | ✅ released |
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **118** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance). Planned (backlog, not available): **382**.
+Released tools: **123** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance). Planned (backlog, not available): **377**.
 
 | Tool | What it does |
 |---|---|
@@ -88,6 +89,7 @@ Released tools: **118** (PDF, PDF conversion, images, archives, text, developer,
 | Time zone converter | One time to many zones with the browser's IANA data; warns when a time is skipped or happens twice at a DST change |
 | Countdown timer | A duration or a date and time; pause, resume, beep at zero, time left in the tab title |
 | Stopwatch | Hundredths of a second on a monotonic clock; laps with best and worst marked; copy or download as CSV |
+| CSV ↔ JSON, TSV ↔ CSV, delimiter converter | RFC 4180 parsing (quotes, line breaks in values), delimiter detection, unique headers, type detection that keeps big integers exact, nested JSON flattened, optional formula protection; preview and download |
 | Password generator | 4–128 characters, chosen sets (one of each guaranteed), look-alike filter, up to 100 at once, entropy meter |
 | Random number generator | Any safe-integer range, up to 10,000, no repeats, sorted, choice of separator |
 | Random name picker, random team generator | Names by line or comma; fair picks; teams by count or size, balanced |

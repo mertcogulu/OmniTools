@@ -770,6 +770,46 @@
     },
     "mask": {
       "maskChar": "Mask character"
+    },
+    "csv": {
+      "inputDelimiter": "Input delimiter",
+      "outputDelimiter": "Output delimiter",
+      "auto": "Detect automatically",
+      "delimiters": {
+        "comma": "Comma (,)",
+        "semicolon": "Semicolon (;)",
+        "tab": "Tab",
+        "pipe": "Pipe (|)"
+      },
+      "header": "First row is the header",
+      "infer": "Detect numbers, true/false and empty values",
+      "pretty": "Indent the JSON",
+      "flatten": "Flatten nested objects (address.city)",
+      "protect": "Protect against spreadsheet formulas",
+      "crlf": "Windows line endings (CRLF)",
+      "records": {
+        "one": "{count} row",
+        "other": "{count} rows"
+      },
+      "columns": {
+        "one": "{count} column",
+        "other": "{count} columns"
+      },
+      "detected": "delimiter: {delimiter}",
+      "preview": "Preview (first rows)",
+      "problems": {
+        "unclosed_quote": "Line {line}: a quoted field is never closed, so it runs to the end of the text.",
+        "stray_quote": "Line {line}: a quote inside an unquoted field was kept as text."
+      },
+      "jsonErrors": {
+        "not_json": "This is not valid JSON. Check it with the JSON validator.",
+        "not_table": "This JSON is not a table: use an array of objects, an array of arrays or a single object.",
+        "empty": "The array is empty."
+      },
+      "download": "Download {ext}",
+      "truncatedOutput": "The result ({size}) is too long to show in full here; copy or download it to get all of it.",
+      "noteJson": "Values stay text unless detection is on; very large integers stay text so no digit is lost.",
+      "noteCsv": "Fields are quoted only when needed. The download starts with a UTF-8 marker so Excel reads accented letters correctly."
     }
   },
   "home": {
@@ -6715,6 +6755,206 @@
         "copyCsv": "Copy laps as CSV",
         "downloadCsv": "Download CSV",
         "note": "The time is kept only on this page; it is lost if you reload or close it."
+      }
+    },
+    "csv-to-json": {
+      "name": "CSV to JSON",
+      "short": "Convert CSV to JSON objects, with the delimiter detected and numbers recognized.",
+      "metaTitle": "CSV to JSON converter — online, private",
+      "metaDescription": "Convert CSV or TSV to a JSON array of objects (or arrays). Quoted fields, line breaks in values, duplicate headers and big numbers are handled; the delimiter is detected. Private, in your browser.",
+      "keywords": [
+        "csv to json",
+        "convert csv to json",
+        "csv to json array",
+        "csv json converter",
+        "tsv to json"
+      ],
+      "howTo": [
+        "Paste CSV or open a file.",
+        "Check the delimiter and choose the options.",
+        "Copy or download the JSON."
+      ],
+      "faq": [
+        {
+          "q": "How are commas and line breaks inside values handled?",
+          "a": "Values in double quotes may contain the delimiter, line breaks and doubled quotes (\"\"), as in RFC 4180. Output values are quoted only when needed."
+        },
+        {
+          "q": "What happens to duplicate or empty headers?",
+          "a": "They are made unique: an empty header becomes column_3, a second “name” becomes name_2. Extra cells beyond the header are kept as column_N."
+        },
+        {
+          "q": "Which values become numbers?",
+          "a": "With detection on, plain numbers such as 42, -0.5 or 1e3 become numbers; 007, +1 and integers too large to be exact stay text. true and false become booleans and empty cells null."
+        },
+        {
+          "q": "Is my data uploaded?",
+          "a": "No. The file or text is read and converted in your browser; nothing is uploaded, stored or logged."
+        }
+      ],
+      "ui": {
+        "inputLabel": "CSV",
+        "outputLabel": "JSON"
+      }
+    },
+    "json-to-csv": {
+      "name": "JSON to CSV",
+      "short": "Convert a JSON array to CSV, with nested objects flattened into columns.",
+      "metaTitle": "JSON to CSV converter — online, private",
+      "metaDescription": "Convert a JSON array of objects to CSV with every key as a column, nested objects flattened (address.city) and values quoted only when needed. Choose the delimiter. Private, in your browser.",
+      "keywords": [
+        "json to csv",
+        "convert json to csv",
+        "json array to csv",
+        "json to excel csv",
+        "json csv converter"
+      ],
+      "howTo": [
+        "Paste JSON or open a file.",
+        "Choose the delimiter and options.",
+        "Copy or download the CSV."
+      ],
+      "faq": [
+        {
+          "q": "Which JSON shapes work?",
+          "a": "An array of objects (columns are every key, in order of first use), an array of arrays, a single object, or an object holding one array such as {\"data\": [...]}."
+        },
+        {
+          "q": "What happens to nested values?",
+          "a": "Nested objects become columns such as address.city when flattening is on; arrays are written as JSON text in one cell."
+        },
+        {
+          "q": "What does “protect against spreadsheet formulas” do?",
+          "a": "Cells that start with =, +, - or @ get an apostrophe in front, so Excel or LibreOffice shows them as text instead of running them as formulas (CSV injection). Leave it off to keep the data exactly."
+        },
+        {
+          "q": "Is my data uploaded?",
+          "a": "No. The file or text is read and converted in your browser; nothing is uploaded, stored or logged."
+        }
+      ],
+      "ui": {
+        "inputLabel": "JSON",
+        "outputLabel": "CSV"
+      }
+    },
+    "tsv-to-csv": {
+      "name": "TSV to CSV",
+      "short": "Convert tab-separated values to comma-separated CSV.",
+      "metaTitle": "TSV to CSV converter — tab to comma",
+      "metaDescription": "Convert TSV (tab-separated values, as copied from a spreadsheet) to CSV, quoting values that contain commas, quotes or line breaks. Private, in your browser.",
+      "keywords": [
+        "tsv to csv",
+        "tab separated to csv",
+        "convert tsv",
+        "tab to comma",
+        "tsv converter"
+      ],
+      "howTo": [
+        "Paste TSV (for example cells copied from a spreadsheet) or open a file.",
+        "Choose the options.",
+        "Copy or download the CSV."
+      ],
+      "faq": [
+        {
+          "q": "Can I paste cells from Excel or Google Sheets?",
+          "a": "Yes: copied cells are tab-separated, so they convert directly."
+        },
+        {
+          "q": "How are commas and line breaks inside values handled?",
+          "a": "Values in double quotes may contain the delimiter, line breaks and doubled quotes (\"\"), as in RFC 4180. Output values are quoted only when needed."
+        },
+        {
+          "q": "What does “protect against spreadsheet formulas” do?",
+          "a": "Cells that start with =, +, - or @ get an apostrophe in front, so Excel or LibreOffice shows them as text instead of running them as formulas (CSV injection). Leave it off to keep the data exactly."
+        },
+        {
+          "q": "Is my data uploaded?",
+          "a": "No. The file or text is read and converted in your browser; nothing is uploaded, stored or logged."
+        }
+      ],
+      "ui": {
+        "inputLabel": "TSV",
+        "outputLabel": "CSV"
+      }
+    },
+    "csv-to-tsv": {
+      "name": "CSV to TSV",
+      "short": "Convert comma- or semicolon-separated CSV to tab-separated values.",
+      "metaTitle": "CSV to TSV converter — comma to tab",
+      "metaDescription": "Convert CSV to TSV (tab-separated values) that pastes cleanly into spreadsheets. The input delimiter is detected; quoted values are handled. Private, in your browser.",
+      "keywords": [
+        "csv to tsv",
+        "csv to tab separated",
+        "convert csv to tsv",
+        "comma to tab",
+        "csv tsv converter"
+      ],
+      "howTo": [
+        "Paste CSV or open a file.",
+        "Check the detected delimiter.",
+        "Copy or download the TSV."
+      ],
+      "faq": [
+        {
+          "q": "Why use TSV?",
+          "a": "Tabs rarely appear in data, so TSV needs fewer quotes, and it pastes into spreadsheets as separate cells."
+        },
+        {
+          "q": "How are commas and line breaks inside values handled?",
+          "a": "Values in double quotes may contain the delimiter, line breaks and doubled quotes (\"\"), as in RFC 4180. Output values are quoted only when needed."
+        },
+        {
+          "q": "What does “protect against spreadsheet formulas” do?",
+          "a": "Cells that start with =, +, - or @ get an apostrophe in front, so Excel or LibreOffice shows them as text instead of running them as formulas (CSV injection). Leave it off to keep the data exactly."
+        },
+        {
+          "q": "Is my data uploaded?",
+          "a": "No. The file or text is read and converted in your browser; nothing is uploaded, stored or logged."
+        }
+      ],
+      "ui": {
+        "inputLabel": "CSV",
+        "outputLabel": "TSV"
+      }
+    },
+    "csv-delimiter-converter": {
+      "name": "CSV delimiter converter",
+      "short": "Change a CSV's delimiter between comma, semicolon, tab and pipe.",
+      "metaTitle": "CSV delimiter converter — comma, semicolon, tab, pipe",
+      "metaDescription": "Change the delimiter of a CSV file: comma, semicolon (as used by Excel in many European locales), tab or pipe. Quoted values are kept intact. Private, in your browser.",
+      "keywords": [
+        "csv delimiter converter",
+        "change csv delimiter",
+        "comma to semicolon csv",
+        "semicolon to comma",
+        "csv separator"
+      ],
+      "howTo": [
+        "Paste CSV or open a file.",
+        "Choose the new delimiter.",
+        "Copy or download the result."
+      ],
+      "faq": [
+        {
+          "q": "Why does Excel put everything in one column?",
+          "a": "In many countries Excel expects semicolons because the comma is the decimal separator. Convert to semicolons for those, or to commas for others."
+        },
+        {
+          "q": "How are commas and line breaks inside values handled?",
+          "a": "Values in double quotes may contain the delimiter, line breaks and doubled quotes (\"\"), as in RFC 4180. Output values are quoted only when needed."
+        },
+        {
+          "q": "What does “protect against spreadsheet formulas” do?",
+          "a": "Cells that start with =, +, - or @ get an apostrophe in front, so Excel or LibreOffice shows them as text instead of running them as formulas (CSV injection). Leave it off to keep the data exactly."
+        },
+        {
+          "q": "Is my data uploaded?",
+          "a": "No. The file or text is read and converted in your browser; nothing is uploaded, stored or logged."
+        }
+      ],
+      "ui": {
+        "inputLabel": "CSV",
+        "outputLabel": "Result"
       }
     }
   }

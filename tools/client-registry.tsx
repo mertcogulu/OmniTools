@@ -130,6 +130,11 @@ const loaders = {
   "time-zone-converter": dynamic(() => import("./dates/TimeTools").then((m) => m.TimeZoneConverterTool), { ssr: false, loading: () => <ToolLoading /> }),
   "countdown-timer": dynamic(() => import("./dates/TimeTools").then((m) => m.CountdownTool), { ssr: false, loading: () => <ToolLoading /> }),
   "stopwatch": dynamic(() => import("./dates/TimeTools").then((m) => m.StopwatchTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "csv-to-json": dynamic(() => import("./data/tools").then((m) => m.CsvToJsonTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "json-to-csv": dynamic(() => import("./data/tools").then((m) => m.JsonToCsvTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "tsv-to-csv": dynamic(() => import("./data/tools").then((m) => m.TsvToCsvTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "csv-to-tsv": dynamic(() => import("./data/tools").then((m) => m.CsvToTsvTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "csv-delimiter-converter": dynamic(() => import("./data/tools").then((m) => m.CsvDelimiterTool), { ssr: false, loading: () => <ToolLoading /> }),
   "qr-code-generator": dynamic(() => import("./qr/QrTool").then((m) => m.QrTool), { ssr: false, loading: () => <ToolLoading /> }),
 } as unknown as Record<string, ComponentType<ToolUiProps<InputSpec>>>;
 
