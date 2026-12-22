@@ -15,6 +15,23 @@ const SINGLE_PDF: ToolDefinition["input"] = {
 };
 const PDF_OUT: ToolDefinition["output"] = { type: "file", mimeType: "application/pdf", extension: ".pdf" };
 const PAGE_ENGINE: ToolDefinition["engine"] = { library: "pdf-lib 1.17.1 · PDF.js 6.5 (previews)", license: "MIT · Apache-2.0", worker: true };
+const PDFJS_ENGINE: ToolDefinition["engine"] = { library: "PDF.js 6.5", license: "Apache-2.0", worker: true };
+const IMAGE_ENGINE: ToolDefinition["engine"] = { library: "pdf-lib 1.17.1", license: "MIT", worker: true };
+const imageInput = (kind: "jpeg" | "png"): ToolDefinition["input"] => ({
+  type: "files",
+  kinds: [kind],
+  extensions: kind === "jpeg" ? [".jpg", ".jpeg", ".jfif"] : [".png"],
+  mimeTypes: kind === "jpeg" ? ["image/jpeg"] : ["image/png"],
+  minFiles: 1,
+  maxFiles: 200,
+  maxFileBytes: 50 * MB,
+  maxTotalBytes: 500 * MB,
+});
+const imagesToPdfTests = (slug: string) => [
+  "tests/unit/images-to-pdf.engine.test.ts",
+  "tests/integration/images-to-pdf.fixtures.test.ts",
+  `tests/e2e/${slug}.spec.ts`,
+];
 const pageToolTests = (slug: string) => [
   "tests/unit/page-ops.engine.test.ts",
   "tests/unit/page-ranges.test.ts",
@@ -124,5 +141,61 @@ export const TOOLS: readonly ToolDefinition[] = [
     engine: PAGE_ENGINE,
     related: ["reorder-pdf-pages", "delete-pdf-pages", "merge-pdf", "split-pdf"],
     tests: pageToolTests("rotate-pdf-pages"),
+  },
+  {
+    id: "T026",
+    slug: "pdf-to-png",
+    category: "pdf-conversion",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/pdf-to-png.spec.ts
+    icon: "ImageDown",
+    input: SINGLE_PDF,
+    output: { type: "file", mimeType: "image/png", extension: ".png" },
+    engine: { ...PDFJS_ENGINE, library: "PDF.js 6.5 · pdf-lib 1.17.1 (checks) · fflate 0.8.4", license: "Apache-2.0 · MIT · MIT" },
+    related: ["pdf-to-text", "png-to-pdf", "extract-pdf-pages", "split-pdf"],
+    tests: ["tests/unit/pdf-convert.test.ts", "tests/e2e/pdf-to-png.spec.ts"],
+  },
+  {
+    id: "T028",
+    slug: "pdf-to-text",
+    category: "pdf-conversion",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/pdf-to-text.spec.ts
+    icon: "FileType",
+    input: SINGLE_PDF,
+    output: { type: "file", mimeType: "text/plain", extension: ".txt" },
+    engine: { ...PDFJS_ENGINE, library: "PDF.js 6.5 · pdf-lib 1.17.1 (checks)", license: "Apache-2.0 · MIT" },
+    related: ["pdf-to-png", "extract-pdf-pages", "split-pdf", "merge-pdf"],
+    tests: ["tests/unit/pdf-convert.test.ts", "tests/integration/pdf-to-text.fixtures.test.ts", "tests/e2e/pdf-to-text.spec.ts"],
+  },
+  {
+    id: "T034",
+    slug: "jpg-to-pdf",
+    category: "pdf-conversion",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/jpg-to-pdf.spec.ts
+    icon: "FileImage",
+    input: imageInput("jpeg"),
+    output: PDF_OUT,
+    engine: IMAGE_ENGINE,
+    related: ["png-to-pdf", "merge-pdf", "pdf-to-png", "rotate-pdf-pages"],
+    tests: imagesToPdfTests("jpg-to-pdf"),
+  },
+  {
+    id: "T035",
+    slug: "png-to-pdf",
+    category: "pdf-conversion",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/png-to-pdf.spec.ts
+    icon: "FileImage",
+    input: imageInput("png"),
+    output: PDF_OUT,
+    engine: IMAGE_ENGINE,
+    related: ["jpg-to-pdf", "merge-pdf", "pdf-to-png", "reorder-pdf-pages"],
+    tests: imagesToPdfTests("png-to-pdf"),
   },
 ];

@@ -5,6 +5,9 @@
  */
 export const TOOL_ERROR_CODES = [
   "not_pdf",
+  "wrong_format",
+  "corrupt_image",
+  "image_too_large",
   "encrypted",
   "corrupt",
   "empty_file",

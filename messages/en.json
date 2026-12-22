@@ -101,6 +101,9 @@
     },
     "errors": {
       "not_pdf": "This file isn't a PDF. Its content doesn't start with a PDF header, whatever the file name says.",
+      "wrong_format": "This file isn't a {formats} image. Its content says otherwise, whatever the file name says.",
+      "corrupt_image": "This image appears to be damaged and couldn't be read.",
+      "image_too_large": "This PNG has more than {pixels} megapixels, too many to process safely in your browser. Scale it down first.",
       "encrypted": "This PDF is password-protected. Remove the password in the program that created it, then try again.",
       "corrupt": "This PDF appears to be damaged and couldn't be read.",
       "empty_file": "This file is empty.",
@@ -201,9 +204,56 @@
       "notices": "Notes about the result",
       "warnings": {
         "forms_not_preserved": "Form fields remain visible but can no longer be filled in.",
-        "outline_not_preserved": "Bookmarks were not carried over."
+        "outline_not_preserved": "Bookmarks were not carried over.",
+        "no_text": "No text was found. If this PDF is a scan or a photo, its pages are images. Text recognition (OCR) isn't available yet.",
+        "downscaled": "Some pages are very large, so they were rendered at a lower resolution that your browser can handle."
       },
-      "previewUnavailable": "Page previews couldn't be shown for this file, but it can still be processed."
+      "previewUnavailable": "Page previews couldn't be shown for this file, but it can still be processed.",
+      "resolution": "Resolution",
+      "dpi": {
+        "72": "Screen — 72 DPI (smallest files)",
+        "150": "Standard — 150 DPI",
+        "300": "Print — 300 DPI (sharpest, largest files)"
+      },
+      "pageMarkers": "Start each page with a “Page N” line",
+      "pageMarker": "--- Page {page} ---",
+      "convertProgress": "Converting page {done} of {total}…",
+      "textPreview": "Text preview",
+      "previewTruncated": "The preview shows the first {count} characters. The download contains all the text.",
+      "copyText": "Copy text",
+      "copied": "Copied"
+    },
+    "imagesToPdf": {
+      "orderHint": "Each image becomes one page, from top to bottom.",
+      "checking": "Checking…",
+      "fileError": "Can't be used",
+      "removeInvalid": "Remove the images marked “Can't be used” to continue.",
+      "progress": "Adding image {done} of {total}…",
+      "writing": "Writing the PDF…",
+      "summary": "{files} · {size}",
+      "position": "Position {position} of {total}",
+      "resultSummary": "{pages} · {size}",
+      "outputName": "File name",
+      "pageSize": "Page size",
+      "sizes": {
+        "a4": "A4",
+        "letter": "US Letter",
+        "fit": "Same as the image"
+      },
+      "orientation": "Orientation",
+      "orientations": {
+        "auto": "Automatic",
+        "portrait": "Portrait",
+        "landscape": "Landscape"
+      },
+      "margin": "Margin",
+      "margins": {
+        "none": "None",
+        "small": "Small (10 mm)",
+        "large": "Large (20 mm)"
+      },
+      "fitNote": "Images are scaled down to fit the page and centred. They are never enlarged, and photos are turned upright as your camera recorded.",
+      "naturalNote": "Each page takes the size of its image (at 96 pixels per inch). Photos are turned upright as your camera recorded."
     }
   },
   "home": {
@@ -655,6 +705,176 @@
         "gridHint": "Use the buttons on each page to rotate it.",
         "blocked": "Rotate at least one page.",
         "suffix": "rotated"
+      }
+    },
+    "pdf-to-png": {
+      "name": "PDF to PNG",
+      "short": "Turn PDF pages into PNG images at the resolution you choose.",
+      "metaTitle": "PDF to PNG — convert PDF pages to images, free and private",
+      "metaDescription": "Convert every page of a PDF, or only the pages you pick, into sharp PNG images at 72, 150 or 300 DPI. Runs in your browser: no upload, no sign-up, no watermark.",
+      "keywords": [
+        "pdf to png",
+        "pdf to image",
+        "convert pdf to png",
+        "pdf page to image",
+        "export pdf as png"
+      ],
+      "howTo": [
+        "Add a PDF file with the button or by dragging it onto the page.",
+        "Keep all pages selected or pick the ones you need, and choose a resolution.",
+        "Choose “Convert to PNG” and download the image. Several pages come as one ZIP archive."
+      ],
+      "faq": [
+        {
+          "q": "Are my files uploaded?",
+          "a": "No. Pages are drawn in your browser with PDF.js, the open-source PDF renderer from Mozilla. Your file stays on your device."
+        },
+        {
+          "q": "Which resolution should I choose?",
+          "a": "72 DPI is enough for viewing on a screen, 150 DPI for documents and slides, and 300 DPI for printing. Higher resolutions make larger files."
+        },
+        {
+          "q": "Why do I get a ZIP file?",
+          "a": "When you convert more than one page, the images are packed into one ZIP archive so you can download them in a single step. Each file is named after its page number."
+        },
+        {
+          "q": "Does it look exactly like the PDF?",
+          "a": "Very close. A few PDFs use fonts that aren't included in the file; those pages are drawn with similar standard fonts."
+        }
+      ],
+      "ui": {
+        "action": "Convert to PNG",
+        "resultTitle": "Your images are ready",
+        "gridHint": "Selected pages are converted, each into one image.",
+        "blocked": "Select at least one page to convert.",
+        "suffix": "images"
+      }
+    },
+    "pdf-to-text": {
+      "name": "PDF to text",
+      "short": "Get the text out of a PDF as a plain .txt file you can copy or edit.",
+      "metaTitle": "PDF to text — extract text from PDF online, free and private",
+      "metaDescription": "Extract the text from a PDF into a plain-text file, with a preview and one-click copy. Runs in your browser: no upload, no sign-up, no watermark.",
+      "keywords": [
+        "pdf to text",
+        "pdf to txt",
+        "extract text from pdf",
+        "copy text from pdf",
+        "pdf text extractor"
+      ],
+      "howTo": [
+        "Add a PDF file with the button or by dragging it onto the page.",
+        "Keep all pages selected or pick the ones you need.",
+        "Choose “Extract text”, then copy the text or download it as a .txt file."
+      ],
+      "faq": [
+        {
+          "q": "Are my files uploaded?",
+          "a": "No. The text is read in your browser with PDF.js, the open-source PDF reader from Mozilla. Your file stays on your device."
+        },
+        {
+          "q": "Why is no text found in my PDF?",
+          "a": "Scanned documents and photos contain pictures of text, not text itself. Reading them needs text recognition (OCR), which this tool doesn't offer yet."
+        },
+        {
+          "q": "Is the layout kept?",
+          "a": "The text comes out line by line in reading order. Columns, tables and formatting aren't reproduced, because a .txt file holds only plain text."
+        },
+        {
+          "q": "Which languages work?",
+          "a": "Any language whose text is stored as text in the PDF, including scripts such as Chinese, Japanese, Korean, Arabic and Cyrillic."
+        }
+      ],
+      "ui": {
+        "action": "Extract text",
+        "resultTitle": "Your text is ready",
+        "gridHint": "Text is extracted from the selected pages, in page order.",
+        "blocked": "Select at least one page to extract text from.",
+        "suffix": "text"
+      }
+    },
+    "jpg-to-pdf": {
+      "name": "JPG to PDF",
+      "short": "Turn JPG images into one PDF, one page per image.",
+      "metaTitle": "JPG to PDF — convert images to PDF online, free and private",
+      "metaDescription": "Combine JPG images into a single PDF. Choose the order, page size and margins. Runs in your browser: no upload, no sign-up, no watermark.",
+      "keywords": [
+        "jpg to pdf",
+        "convert jpg to pdf",
+        "jpg to pdf converter",
+        "image to pdf",
+        "jpeg to pdf"
+      ],
+      "howTo": [
+        "Add one or more JPG images with the button or by dragging them onto the page.",
+        "Put them in order and choose the page size, orientation and margin.",
+        "Choose “Create PDF” and download the file."
+      ],
+      "faq": [
+        {
+          "q": "Are my images uploaded?",
+          "a": "No. The PDF is created in your browser with the open-source pdf-lib library. Your images stay on your device."
+        },
+        {
+          "q": "Will the image quality change?",
+          "a": "No. JPG images are placed in the PDF exactly as they are, without recompression."
+        },
+        {
+          "q": "Why are my phone photos the right way up?",
+          "a": "Phones often save photos sideways and record how to turn them. The tool reads that note and turns each page's image upright, like your photo viewer does."
+        },
+        {
+          "q": "Can I mix JPG and PNG?",
+          "a": "This page takes JPG images. For PNG images, use PNG to PDF, then join both PDFs with Merge PDF."
+        }
+      ],
+      "ui": {
+        "addFiles": "Add JPG images",
+        "dropTitle": "Drop JPG images here",
+        "action": "Create PDF",
+        "resultTitle": "Your PDF is ready"
+      }
+    },
+    "png-to-pdf": {
+      "name": "PNG to PDF",
+      "short": "Turn PNG images into one PDF, one page per image.",
+      "metaTitle": "PNG to PDF — convert images to PDF online, free and private",
+      "metaDescription": "Combine PNG images into a single PDF. Choose the order, page size and margins. Runs in your browser: no upload, no sign-up, no watermark.",
+      "keywords": [
+        "png to pdf",
+        "convert png to pdf",
+        "png to pdf converter",
+        "image to pdf",
+        "screenshot to pdf"
+      ],
+      "howTo": [
+        "Add one or more PNG images with the button or by dragging them onto the page.",
+        "Put them in order and choose the page size, orientation and margin.",
+        "Choose “Create PDF” and download the file."
+      ],
+      "faq": [
+        {
+          "q": "Are my images uploaded?",
+          "a": "No. The PDF is created in your browser with the open-source pdf-lib library. Your images stay on your device."
+        },
+        {
+          "q": "Will the image quality change?",
+          "a": "No. PNG images are stored losslessly, and transparent areas stay transparent."
+        },
+        {
+          "q": "Why are my phone photos the right way up?",
+          "a": "Phones often save photos sideways and record how to turn them. The tool reads that note and turns each page's image upright, like your photo viewer does."
+        },
+        {
+          "q": "Can I mix JPG and PNG?",
+          "a": "This page takes PNG images. For JPG images, use JPG to PDF, then join both PDFs with Merge PDF."
+        }
+      ],
+      "ui": {
+        "addFiles": "Add PNG images",
+        "dropTitle": "Drop PNG images here",
+        "action": "Create PDF",
+        "resultTitle": "Your PDF is ready"
       }
     }
   }

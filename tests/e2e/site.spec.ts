@@ -16,7 +16,7 @@ test.describe("site", () => {
 
   test("home shows real counts and only released tools", async ({ page }) => {
     await page.goto("/en/");
-    await expect(page.getByText("6 tools ready to use · 494 more on the roadmap")).toBeVisible();
+    await expect(page.getByText("10 tools ready to use · 490 more on the roadmap")).toBeVisible();
     await expect(page.getByRole("link", { name: /Merge PDF/ }).first()).toBeVisible();
     // Planned tools are never links.
     await expect(page.locator('a[href*="/tools/crop-pdf-pages"]')).toHaveCount(0);
@@ -93,6 +93,25 @@ test.describe("site", () => {
     await page.getByRole("button", { name: "Dark theme" }).click();
     await page.getByTestId("file-input").setInputFiles([fixture("a-2-pages.pdf"), fixture("encrypted.pdf")]);
     await expect(page.getByTestId("file-list")).toContainText("password-protected");
+    await expectNoSeriousA11yViolations(page);
+  });
+
+  test("no serious accessibility violations in JPG to PDF with images and options", async ({ page }) => {
+    await page.goto("/en/tools/jpg-to-pdf/");
+    await page.getByTestId("file-input").setInputFiles([fixture("photo-landscape.jpg"), fixture("graphic.png")]);
+    await expect(page.getByTestId("image-item").nth(1)).toContainText("isn't a JPG image");
+    await expectNoSeriousA11yViolations(page);
+  });
+
+  test("no serious accessibility violations in PDF to PNG options and PDF to text results", async ({ page }) => {
+    await page.goto("/en/tools/pdf-to-png/");
+    await page.getByTestId("file-input").setInputFiles(fixture("b-3-pages.pdf"));
+    await expect(page.getByTestId("page")).toHaveCount(3);
+    await expectNoSeriousA11yViolations(page);
+    await page.goto("/en/tools/pdf-to-text/");
+    await page.getByTestId("file-input").setInputFiles(fixture("text-3-pages.pdf"));
+    await page.getByRole("button", { name: /^Extract text/ }).click();
+    await expect(page.getByTestId("text-preview")).toBeVisible();
     await expectNoSeriousA11yViolations(page);
   });
 });

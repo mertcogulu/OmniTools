@@ -2,15 +2,17 @@
 
 /**
  * Shared UI for the single-file PDF page tools: Split, Extract, Delete,
- * Reorder and Rotate. One file is loaded, its pages are shown as thumbnails
- * (rendered locally with PDF.js), and the mode decides how pages can be
- * changed and which operation the page-operations worker runs.
+ * Reorder and Rotate, plus PDF to PNG and PDF to text. One file is loaded, its
+ * pages are shown as thumbnails (rendered locally with PDF.js), and the mode
+ * decides how pages can be changed and what runs: the page-operations worker
+ * (pdf-lib) or, for the conversions, PDF.js itself.
  */
 import {
   ArrowLeft,
   ArrowRight,
   Check,
   CircleAlert,
+  ClipboardCopy,
   CircleCheck,
   Download,
   FileText,
@@ -35,11 +37,25 @@ import { takeHandedOffFiles } from "@/lib/artifacts/handoff";
 import { format, formatBytes, plural } from "@/lib/i18n/format";
 import type { Messages } from "@/lib/i18n/messages";
 import { recordRecent } from "@/lib/storage/local-prefs";
-import { ToolError, type ToolErrorCode } from "@/lib/validation/errors";
+import {
+  ToolError,
+  throwIfAborted,
+  type ToolErrorCode,
+} from "@/lib/validation/errors";
 import { sanitizeFileName } from "@/lib/validation/files";
 import { sniffBlob } from "@/lib/validation/signatures";
 import { WorkerClient } from "@/lib/workers/client";
-import { PdfThumbnailer, type Thumbnail } from "@/tools/pdf/shared/thumbnails";
+import {
+  EXPORT_DPI,
+  pageFileName,
+  type ExportDpi,
+} from "@/tools/pdf/convert/render-scale";
+import { hasNoText, joinPages } from "@/tools/pdf/convert/text";
+import {
+  PdfJsDocument,
+  type Thumbnail,
+} from "@/tools/pdf/shared/pdfjs-document";
+import { zipFiles, type ZipEntry } from "@/tools/pdf/shared/zip";
 import type { ToolUiProps } from "@/tools/types";
 import {
   normalizeRotation,
@@ -57,9 +73,20 @@ import {
 import type { PageOpsOutput, PageOpsWorkerMethods } from "./worker-api";
 
 export type PageToolMode =
-  "split" | "extract" | "delete" | "reorder" | "rotate";
+  | "split"
+  | "extract"
+  | "delete"
+  | "reorder"
+  | "rotate"
+  | "to-png"
+  | "to-text";
 
-/** All five page tools share the same `ui` keys (checked by a unit test). */
+type ResultWarning = PageOpsWarningCode | "no_text" | "downscaled";
+
+/** Characters shown in the PDF to text preview; the download has everything. */
+const TEXT_PREVIEW_CHARS = 50_000;
+
+/** All page tools share the same `ui` keys (checked by a unit test). */
 type PageToolMessages = Messages["tools"]["extract-pdf-pages"];
 
 interface PageItem {
@@ -84,7 +111,9 @@ type Phase =
       size: number;
       pageCount: number;
       fileCount: number;
-      warnings: PageOpsWarningCode[];
+      warnings: ResultWarning[];
+      /** Extracted text (PDF to text only), for the preview and copy button. */
+      text?: string;
     }
   | { kind: "error"; code: ToolErrorCode };
 
@@ -103,15 +132,19 @@ function createClient() {
   );
 }
 
-const initialPages = (count: number): PageItem[] =>
+const initialPages = (count: number, selected = false): PageItem[] =>
   Array.from({ length: count }, (_, source) => ({
     source,
     rotation: 0,
-    selected: false,
+    selected,
   }));
 
 const fileStem = (name: string) =>
   name.replace(/\.pdf$/i, "").trim() || "document";
+
+/** Default output name, e.g. "report-split". */
+const outputBase = (fileName: string, suffix: string) =>
+  `${fileStem(fileName)}-${suffix}`;
 
 export function PdfPageTool({
   mode,
@@ -122,6 +155,8 @@ export function PdfPageTool({
   const { locale, common } = useI18n();
   const t = common.pageTool;
   const ui = (messages as PageToolMessages).ui;
+  /** PDF to PNG / text: pages are selected for conversion, all by default. */
+  const converts = mode === "to-png" || mode === "to-text";
 
   const [doc, setDoc] = useState<LoadedDoc | null>(null);
   const [loadState, setLoadState] = useState<
@@ -143,9 +178,14 @@ export function PdfPageTool({
   const [everyN, setEveryN] = useState("2");
   const [splitRanges, setSplitRanges] = useState("");
   const [dragSource, setDragSource] = useState<number | null>(null);
+  const [dpi, setDpi] = useState<ExportDpi>(150);
+  const [pageMarkers, setPageMarkers] = useState(true);
+  const [copied, setCopied] = useState(false);
 
   const clientRef = useRef<ReturnType<typeof createClient>>(null);
-  const thumbnailerRef = useRef<PdfThumbnailer | null>(null);
+  const thumbnailerRef = useRef<PdfJsDocument | null>(null);
+  /** The PDF.js document of the loaded file; the conversions need it to run. */
+  const pdfjsRef = useRef<Promise<PdfJsDocument> | null>(null);
   const requested = useRef(new Set<number>());
   const abortRef = useRef<AbortController | null>(null);
   const loadToken = useRef(0);
@@ -156,6 +196,7 @@ export function PdfPageTool({
   const rangeId = useId();
   const rangeHintId = useId();
   const everyId = useId();
+  const previewId = useId();
 
   useEffect(() => {
     const client = createClient();
@@ -189,6 +230,8 @@ export function PdfPageTool({
     loadToken.current++;
     void thumbnailerRef.current?.destroy();
     thumbnailerRef.current = null;
+    pdfjsRef.current?.then((d) => d.destroy()).catch(() => {});
+    pdfjsRef.current = null;
     requested.current.clear();
     setDoc(null);
     setPages([]);
@@ -206,7 +249,7 @@ export function PdfPageTool({
       clearDocument();
       const token = loadToken.current;
       const stale = () => token !== loadToken.current;
-      setOutputName(`${fileStem(file.name)}-${ui.suffix}`);
+      setOutputName(outputBase(file.name, ui.suffix));
       setPhase({ kind: "idle", notice });
       try {
         if (file.size === 0) throw new ToolError("empty_file");
@@ -221,17 +264,24 @@ export function PdfPageTool({
           : await (await import("./run")).inspect({ buffer: buffer.slice(0) });
         if (stale()) return;
         setDoc({ file, pageCount: info.pageCount });
-        setPages(initialPages(info.pageCount));
+        setPages(initialPages(info.pageCount, converts));
+        if (converts)
+          setRangeText(
+            formatPageRanges(Array.from({ length: info.pageCount }, (_, i) => i)),
+          );
         setLoadState({ kind: "none" });
         setAnnouncement(
           `${file.name}: ${plural(locale, info.pageCount, common.counts.pages)}`,
         );
-        // Previews are optional: the tool keeps working if PDF.js can't render.
-        PdfThumbnailer.open(buffer).then(
-          (thumbnailer) => {
-            if (stale()) void thumbnailer.destroy();
+        // Previews are optional for the page tools: they keep working if
+        // PDF.js can't render. The conversions report the failure when run.
+        const opening = PdfJsDocument.open(buffer);
+        pdfjsRef.current = opening;
+        opening.then(
+          (pdf) => {
+            if (stale()) void pdf.destroy();
             else {
-              thumbnailerRef.current = thumbnailer;
+              thumbnailerRef.current = pdf;
               setThumbsReady(true);
             }
           },
@@ -244,7 +294,7 @@ export function PdfPageTool({
         setLoadState({ kind: "error", code, name: file.name });
       }
     },
-    [clearDocument, common.counts.pages, input.maxFileBytes, locale, ui.suffix],
+    [clearDocument, common.counts.pages, converts, input.maxFileBytes, locale, ui.suffix],
   );
 
   const onFiles = useCallback(
@@ -311,7 +361,8 @@ export function PdfPageTool({
 
   const changed = pages.some((p, i) => p.source !== i || p.rotation !== 0);
   let blockedReason: string | null = null;
-  if (mode === "extract" && selected.length === 0) blockedReason = ui.blocked;
+  if ((mode === "extract" || converts) && selected.length === 0)
+    blockedReason = ui.blocked;
   if (mode === "delete")
     blockedReason =
       selected.length === 0
@@ -410,6 +461,7 @@ export function PdfPageTool({
   // ── Run ──────────────────────────────────────────────────────────────────
   async function run() {
     if (!canRun || !doc) return;
+    if (converts) return convert();
     const controller = new AbortController();
     abortRef.current = controller;
     setPhase({ kind: "working", done: 0, total: 1 });
@@ -485,6 +537,110 @@ export function PdfPageTool({
     }
   }
 
+  /** PDF to PNG / PDF to text: render or read the selected pages with PDF.js. */
+  async function convert() {
+    if (!doc || !pdfjsRef.current) return;
+    const controller = new AbortController();
+    const { signal } = controller;
+    abortRef.current = controller;
+    const chosen = selected.map((p) => p.source).sort((a, b) => a - b);
+    const total = chosen.length + 1; // one step per page, plus packaging
+    setPhase({ kind: "working", done: 0, total });
+    const ext = mode === "to-png" ? ".png" : ".txt";
+    const base = sanitizeFileName(
+      outputName.replace(/\.(zip|png|txt)$/i, ""),
+      ext,
+      outputBase(doc.file.name, ui.suffix),
+    ).slice(0, -ext.length);
+    try {
+      let pdf: PdfJsDocument;
+      try {
+        pdf = await pdfjsRef.current;
+      } catch (err) {
+        throw new ToolError("corrupt", { detail: String(err) });
+      }
+      const warnings: ResultWarning[] = [];
+      let blob: Blob;
+      let name: string;
+      let text: string | undefined;
+      if (mode === "to-png") {
+        const files: ZipEntry[] = [];
+        for (const [i, source] of chosen.entries()) {
+          throwIfAborted(signal);
+          const image = await pdf.renderPng(source, dpi);
+          if (!image) throw new ToolError("aborted");
+          if (image.downscaled && !warnings.includes("downscaled"))
+            warnings.push("downscaled");
+          files.push({
+            name: pageFileName(base, source + 1, pageCount, ".png"),
+            bytes: new Uint8Array(await image.blob.arrayBuffer()),
+          });
+          setPhase({ kind: "working", done: i + 1, total });
+        }
+        throwIfAborted(signal);
+        if (files.length === 1) {
+          blob = new Blob([files[0].bytes as Uint8Array<ArrayBuffer>], {
+            type: "image/png",
+          });
+          name = `${base}.png`;
+        } else {
+          blob = new Blob([zipFiles(files) as Uint8Array<ArrayBuffer>], {
+            type: "application/zip",
+          });
+          name = `${base}.zip`;
+        }
+      } else {
+        const entries = [];
+        for (const [i, source] of chosen.entries()) {
+          throwIfAborted(signal);
+          const pageText = await pdf.text(source);
+          if (pageText === null) throw new ToolError("aborted");
+          entries.push({ page: source + 1, text: pageText });
+          setPhase({ kind: "working", done: i + 1, total });
+        }
+        throwIfAborted(signal);
+        if (hasNoText(entries)) warnings.push("no_text");
+        text = joinPages(
+          entries,
+          pageMarkers ? (page) => format(t.pageMarker, { page }) : undefined,
+        );
+        blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+        name = `${base}.txt`;
+      }
+      setPhase({
+        kind: "done",
+        url: URL.createObjectURL(blob),
+        name,
+        size: blob.size,
+        pageCount: chosen.length,
+        fileCount: mode === "to-png" ? chosen.length : 1,
+        warnings,
+        text,
+      });
+      recordRecent(slug);
+    } catch (err) {
+      const e = ToolError.from(err);
+      if (e.code === "aborted")
+        setPhase({ kind: "idle", notice: common.errors.aborted });
+      else {
+        if (e.code === "unknown") console.error(`[${slug}]`, e.detail);
+        setPhase({ kind: "error", code: e.code });
+      }
+    } finally {
+      abortRef.current = null;
+    }
+  }
+
+  async function copyText(text: string) {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard access denied: the text stays selectable in the preview.
+    }
+  }
+
   const errorText = (code: ToolErrorCode) =>
     format(common.errors[code], {
       size: formatBytes(input.maxFileBytes, locale),
@@ -529,7 +685,7 @@ export function PdfPageTool({
                     size: formatBytes(phase.size, locale),
                   })}
             </p>
-            {phase.fileCount > 1 && (
+            {phase.name.endsWith(".zip") && (
               <p className="text-muted mt-1 text-sm">{t.zipNote}</p>
             )}
           </div>
@@ -543,6 +699,21 @@ export function PdfPageTool({
           >
             <Download size={18} aria-hidden="true" /> {common.actions.download}
           </a>
+          {phase.text !== undefined && (
+            <button
+              type="button"
+              className="btn btn-secondary"
+              onClick={() => copyText(phase.text!)}
+              aria-live="polite"
+            >
+              {copied ? (
+                <Check size={18} aria-hidden="true" />
+              ) : (
+                <ClipboardCopy size={18} aria-hidden="true" />
+              )}{" "}
+              {copied ? t.copied : t.copyText}
+            </button>
+          )}
           <button
             type="button"
             className="btn btn-secondary"
@@ -571,12 +742,33 @@ export function PdfPageTool({
             </ul>
           </div>
         )}
+        {phase.text !== undefined && phase.text.trim() !== "" && (
+          <div className="mt-6">
+            <label htmlFor={previewId} className="text-sm font-semibold">
+              {t.textPreview}
+            </label>
+            <textarea
+              id={previewId}
+              readOnly
+              className="input mt-1 h-72 font-mono text-sm leading-relaxed"
+              value={phase.text.slice(0, TEXT_PREVIEW_CHARS)}
+              data-testid="text-preview"
+            />
+            {phase.text.length > TEXT_PREVIEW_CHARS && (
+              <p className="text-muted mt-1 text-xs">
+                {format(t.previewTruncated, {
+                  count: TEXT_PREVIEW_CHARS.toLocaleString(locale),
+                })}
+              </p>
+            )}
+          </div>
+        )}
       </div>
     );
   }
 
   // ── Input / editing view ─────────────────────────────────────────────────
-  const selectable = mode === "extract" || mode === "delete";
+  const selectable = mode === "extract" || mode === "delete" || converts;
   return (
     <div className="space-y-5">
       <p className="sr-only" aria-live="polite" role="status">
@@ -748,6 +940,43 @@ export function PdfPageTool({
                 </p>
               )}
             </fieldset>
+          )}
+
+          {mode === "to-png" && (
+            <fieldset className="card space-y-3 p-4 sm:p-5" disabled={working}>
+              <legend className="sr-only">{t.resolution}</legend>
+              <p className="text-sm font-semibold" aria-hidden="true">
+                {t.resolution}
+              </p>
+              {EXPORT_DPI.map((d) => (
+                <label key={d} className="flex items-center gap-2 text-sm">
+                  <input
+                    type="radio"
+                    name="dpi"
+                    value={d}
+                    checked={dpi === d}
+                    onChange={() => setDpi(d)}
+                    className="accent-[var(--color-accent)] size-4"
+                  />
+                  {t.dpi[String(d) as "72" | "150" | "300"]}
+                </label>
+              ))}
+            </fieldset>
+          )}
+
+          {mode === "to-text" && (
+            <div className="card p-4 sm:p-5">
+              <label className="flex items-center gap-2 text-sm">
+                <input
+                  type="checkbox"
+                  checked={pageMarkers}
+                  disabled={working}
+                  onChange={(e) => setPageMarkers(e.target.checked)}
+                  className="accent-[var(--color-accent)] size-4"
+                />
+                {t.pageMarkers}
+              </label>
+            </div>
           )}
 
           <div className="card">
@@ -1095,12 +1324,18 @@ export function PdfPageTool({
                   onChange={(e) => setOutputName(e.target.value)}
                 />
                 <span className="text-muted text-sm">
-                  {mode === "split" &&
-                  splitPlan &&
-                  "parts" in splitPlan &&
-                  splitPlan.parts.length > 1
-                    ? ".zip"
-                    : ".pdf"}
+                  {mode === "to-text"
+                    ? ".txt"
+                    : mode === "to-png"
+                      ? selected.length > 1
+                        ? ".zip"
+                        : ".png"
+                      : mode === "split" &&
+                          splitPlan &&
+                          "parts" in splitPlan &&
+                          splitPlan.parts.length > 1
+                        ? ".zip"
+                        : ".pdf"}
                 </span>
               </div>
             </div>
@@ -1132,14 +1367,21 @@ export function PdfPageTool({
                       aria-hidden="true"
                       className="animate-spin"
                     />
-                    {mode === "split" && phase.total > 1
+                    {converts && phase.total > 1
                       ? phase.done < phase.total - 1
-                        ? format(t.progress, {
+                        ? format(t.convertProgress, {
                             done: phase.done + 1,
                             total: phase.total - 1,
                           })
                         : t.writing
-                      : t.working}
+                      : mode === "split" && phase.total > 1
+                        ? phase.done < phase.total - 1
+                          ? format(t.progress, {
+                              done: phase.done + 1,
+                              total: phase.total - 1,
+                            })
+                          : t.writing
+                        : t.working}
                   </p>
                   <button
                     type="button"
@@ -1159,7 +1401,7 @@ export function PdfPageTool({
                   disabled={!canRun}
                 >
                   {ui.action}
-                  {(mode === "extract" || mode === "delete") &&
+                  {selectable &&
                     selected.length > 0 &&
                     ` (${selected.length})`}
                 </button>

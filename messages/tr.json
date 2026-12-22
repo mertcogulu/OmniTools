@@ -101,6 +101,9 @@
     },
     "errors": {
       "not_pdf": "Bu dosya bir PDF değil. Dosya adı ne derse desin, içeriği bir PDF başlığıyla başlamıyor.",
+      "wrong_format": "Bu dosya bir {formats} görseli değil. Dosya adı ne derse desin, içeriği başka bir biçimde.",
+      "corrupt_image": "Bu görsel hasarlı görünüyor ve okunamadı.",
+      "image_too_large": "Bu PNG {pixels} megapikselden büyük; tarayıcınızda güvenle işlenemeyecek kadar çok piksel içeriyor. Önce küçültün.",
       "encrypted": "Bu PDF parola korumalı. Parolayı dosyayı oluşturan programda kaldırıp tekrar deneyin.",
       "corrupt": "Bu PDF hasarlı görünüyor ve okunamadı.",
       "empty_file": "Bu dosya boş.",
@@ -201,9 +204,56 @@
       "notices": "Sonuçla ilgili notlar",
       "warnings": {
         "forms_not_preserved": "Form alanları görünür kalır ancak artık doldurulamaz.",
-        "outline_not_preserved": "Yer imleri aktarılmadı."
+        "outline_not_preserved": "Yer imleri aktarılmadı.",
+        "no_text": "Hiç metin bulunamadı. Bu PDF bir tarama ya da fotoğrafsa sayfaları görsellerden oluşur. Metin tanıma (OCR) henüz kullanılamıyor.",
+        "downscaled": "Bazı sayfalar çok büyük olduğu için tarayıcınızın işleyebileceği daha düşük bir çözünürlükte oluşturuldu."
       },
-      "previewUnavailable": "Bu dosya için sayfa önizlemeleri gösterilemedi, ancak dosya yine de işlenebilir."
+      "previewUnavailable": "Bu dosya için sayfa önizlemeleri gösterilemedi, ancak dosya yine de işlenebilir.",
+      "resolution": "Çözünürlük",
+      "dpi": {
+        "72": "Ekran — 72 DPI (en küçük dosyalar)",
+        "150": "Standart — 150 DPI",
+        "300": "Baskı — 300 DPI (en net, en büyük dosyalar)"
+      },
+      "pageMarkers": "Her sayfanın başına “Sayfa N” satırı ekle",
+      "pageMarker": "--- Sayfa {page} ---",
+      "convertProgress": "Sayfa {done} / {total} dönüştürülüyor…",
+      "textPreview": "Metin önizlemesi",
+      "previewTruncated": "Önizlemede ilk {count} karakter gösteriliyor. İndirilen dosya metnin tamamını içerir.",
+      "copyText": "Metni kopyala",
+      "copied": "Kopyalandı"
+    },
+    "imagesToPdf": {
+      "orderHint": "Her görsel, yukarıdan aşağıya sırayla bir sayfa olur.",
+      "checking": "Kontrol ediliyor…",
+      "fileError": "Kullanılamıyor",
+      "removeInvalid": "Devam etmek için “Kullanılamıyor” olarak işaretlenen görselleri kaldırın.",
+      "progress": "Görsel {done} / {total} ekleniyor…",
+      "writing": "PDF yazılıyor…",
+      "summary": "{files} · {size}",
+      "position": "Sıra {position} / {total}",
+      "resultSummary": "{pages} · {size}",
+      "outputName": "Dosya adı",
+      "pageSize": "Sayfa boyutu",
+      "sizes": {
+        "a4": "A4",
+        "letter": "ABD Letter",
+        "fit": "Görselle aynı"
+      },
+      "orientation": "Yön",
+      "orientations": {
+        "auto": "Otomatik",
+        "portrait": "Dikey",
+        "landscape": "Yatay"
+      },
+      "margin": "Kenar boşluğu",
+      "margins": {
+        "none": "Yok",
+        "small": "Küçük (10 mm)",
+        "large": "Büyük (20 mm)"
+      },
+      "fitNote": "Görseller sayfaya sığacak şekilde küçültülür ve ortalanır. Hiçbir zaman büyütülmez; fotoğraflar, kameranızın kaydettiği yöne göre düz çevrilir.",
+      "naturalNote": "Her sayfa, görselinin boyutunu alır (inç başına 96 piksel). Fotoğraflar, kameranızın kaydettiği yöne göre düz çevrilir."
     }
   },
   "home": {
@@ -655,6 +705,176 @@
         "gridHint": "Bir sayfayı döndürmek için üzerindeki düğmeleri kullanın.",
         "blocked": "En az bir sayfayı döndürün.",
         "suffix": "dondurulmus"
+      }
+    },
+    "pdf-to-png": {
+      "name": "PDF'ten PNG'ye",
+      "short": "PDF sayfalarını seçtiğiniz çözünürlükte PNG görsellerine dönüştürün.",
+      "metaTitle": "PDF'ten PNG'ye — PDF sayfalarını görsele dönüştürün, ücretsiz ve gizli",
+      "metaDescription": "Bir PDF'in tüm sayfalarını ya da yalnızca seçtiklerinizi 72, 150 veya 300 DPI'da net PNG görsellerine dönüştürün. Tarayıcınızda çalışır: yükleme yok, kayıt yok, filigran yok.",
+      "keywords": [
+        "pdf png çevir",
+        "pdf'ten png'ye",
+        "pdf görsele çevir",
+        "pdf sayfasını resim yap",
+        "pdf'i png olarak kaydet"
+      ],
+      "howTo": [
+        "Düğmeyle ya da sayfaya sürükleyerek bir PDF dosyası ekleyin.",
+        "Tüm sayfaları seçili bırakın ya da gerekenleri seçin ve bir çözünürlük belirleyin.",
+        "“PNG'ye dönüştür”ü seçin ve görseli indirin. Birden fazla sayfa tek bir ZIP arşivi olarak iner."
+      ],
+      "faq": [
+        {
+          "q": "Dosyalarım yükleniyor mu?",
+          "a": "Hayır. Sayfalar, Mozilla'nın açık kaynaklı PDF görüntüleyicisi PDF.js ile tarayıcınızda çizilir. Dosyanız cihazınızda kalır."
+        },
+        {
+          "q": "Hangi çözünürlüğü seçmeliyim?",
+          "a": "Ekranda görüntülemek için 72 DPI, belgeler ve sunumlar için 150 DPI, baskı için 300 DPI yeterlidir. Daha yüksek çözünürlük daha büyük dosya demektir."
+        },
+        {
+          "q": "Neden ZIP dosyası alıyorum?",
+          "a": "Birden fazla sayfa dönüştürdüğünüzde görseller tek adımda indirebilmeniz için tek bir ZIP arşivinde toplanır. Her dosya sayfa numarasıyla adlandırılır."
+        },
+        {
+          "q": "Görünüm PDF'le birebir aynı mı?",
+          "a": "Çok yakın. Bazı PDF'ler dosyaya eklenmemiş fontlar kullanır; bu sayfalar benzer standart fontlarla çizilir."
+        }
+      ],
+      "ui": {
+        "action": "PNG'ye dönüştür",
+        "resultTitle": "Görselleriniz hazır",
+        "gridHint": "Seçili sayfaların her biri bir görsele dönüştürülür.",
+        "blocked": "Dönüştürmek için en az bir sayfa seçin.",
+        "suffix": "gorseller"
+      }
+    },
+    "pdf-to-text": {
+      "name": "PDF'ten metne",
+      "short": "PDF'teki metni kopyalayabileceğiniz ya da düzenleyebileceğiniz düz bir .txt dosyası olarak alın.",
+      "metaTitle": "PDF'ten metne — PDF'ten metin çıkarın, ücretsiz ve gizli",
+      "metaDescription": "Bir PDF'teki metni önizleme ve tek tıkla kopyalama seçeneğiyle düz metin dosyasına aktarın. Tarayıcınızda çalışır: yükleme yok, kayıt yok, filigran yok.",
+      "keywords": [
+        "pdf metne çevir",
+        "pdf txt çevir",
+        "pdf'ten metin çıkar",
+        "pdf'ten yazı kopyala",
+        "pdf metin çıkarıcı"
+      ],
+      "howTo": [
+        "Düğmeyle ya da sayfaya sürükleyerek bir PDF dosyası ekleyin.",
+        "Tüm sayfaları seçili bırakın ya da gerekenleri seçin.",
+        "“Metni çıkar”ı seçin, ardından metni kopyalayın ya da .txt dosyası olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Dosyalarım yükleniyor mu?",
+          "a": "Hayır. Metin, Mozilla'nın açık kaynaklı PDF okuyucusu PDF.js ile tarayıcınızda okunur. Dosyanız cihazınızda kalır."
+        },
+        {
+          "q": "PDF'imde neden metin bulunamıyor?",
+          "a": "Taranmış belgeler ve fotoğraflar metnin kendisini değil, resmini içerir. Bunları okumak için metin tanıma (OCR) gerekir; bu araç bunu henüz sunmuyor."
+        },
+        {
+          "q": "Sayfa düzeni korunuyor mu?",
+          "a": "Metin, okuma sırasına göre satır satır çıkar. Sütunlar, tablolar ve biçimlendirme korunmaz; .txt dosyası yalnızca düz metin içerir."
+        },
+        {
+          "q": "Hangi diller destekleniyor?",
+          "a": "Metni PDF'te metin olarak saklanan her dil; Çince, Japonca, Korece, Arapça ve Kiril gibi yazı sistemleri de dahil."
+        }
+      ],
+      "ui": {
+        "action": "Metni çıkar",
+        "resultTitle": "Metniniz hazır",
+        "gridHint": "Metin, seçili sayfalardan sayfa sırasıyla çıkarılır.",
+        "blocked": "Metin çıkarmak için en az bir sayfa seçin.",
+        "suffix": "metin"
+      }
+    },
+    "jpg-to-pdf": {
+      "name": "JPG'den PDF'e",
+      "short": "JPG görsellerini, her görsel bir sayfa olacak şekilde tek bir PDF'e dönüştürün.",
+      "metaTitle": "JPG'den PDF'e — görselleri PDF'e dönüştürün, ücretsiz ve gizli",
+      "metaDescription": "JPG görsellerini tek bir PDF'te birleştirin. Sırayı, sayfa boyutunu ve kenar boşluklarını seçin. Tarayıcınızda çalışır: yükleme yok, kayıt yok, filigran yok.",
+      "keywords": [
+        "jpg pdf çevir",
+        "jpg'den pdf'e",
+        "jpg to pdf",
+        "resmi pdf yap",
+        "jpeg pdf çevir"
+      ],
+      "howTo": [
+        "Düğmeyle ya da sayfaya sürükleyerek bir veya daha fazla JPG görseli ekleyin.",
+        "Sıralarını belirleyin; sayfa boyutunu, yönü ve kenar boşluğunu seçin.",
+        "“PDF oluştur”u seçin ve dosyayı indirin."
+      ],
+      "faq": [
+        {
+          "q": "Görsellerim yükleniyor mu?",
+          "a": "Hayır. PDF, açık kaynaklı pdf-lib kütüphanesiyle tarayıcınızda oluşturulur. Görselleriniz cihazınızda kalır."
+        },
+        {
+          "q": "Görsel kalitesi değişir mi?",
+          "a": "Hayır. JPG görselleri PDF'e yeniden sıkıştırılmadan, olduğu gibi yerleştirilir."
+        },
+        {
+          "q": "Telefon fotoğraflarım neden düz görünüyor?",
+          "a": "Telefonlar fotoğrafları çoğu zaman yan kaydeder ve nasıl çevrileceğini not eder. Araç bu notu okur ve her sayfadaki görseli, fotoğraf görüntüleyicinizin yaptığı gibi düz çevirir."
+        },
+        {
+          "q": "JPG ve PNG'yi karıştırabilir miyim?",
+          "a": "Bu sayfa JPG görselleri kabul eder. PNG görselleri için PNG'den PDF'e aracını kullanın, ardından iki PDF'i PDF Birleştir ile birleştirin."
+        }
+      ],
+      "ui": {
+        "addFiles": "JPG görselleri ekle",
+        "dropTitle": "JPG görsellerini buraya bırakın",
+        "action": "PDF oluştur",
+        "resultTitle": "PDF'iniz hazır"
+      }
+    },
+    "png-to-pdf": {
+      "name": "PNG'den PDF'e",
+      "short": "PNG görsellerini, her görsel bir sayfa olacak şekilde tek bir PDF'e dönüştürün.",
+      "metaTitle": "PNG'den PDF'e — görselleri PDF'e dönüştürün, ücretsiz ve gizli",
+      "metaDescription": "PNG görsellerini tek bir PDF'te birleştirin. Sırayı, sayfa boyutunu ve kenar boşluklarını seçin. Tarayıcınızda çalışır: yükleme yok, kayıt yok, filigran yok.",
+      "keywords": [
+        "png pdf çevir",
+        "png'den pdf'e",
+        "png to pdf",
+        "resmi pdf yap",
+        "ekran görüntüsünü pdf yap"
+      ],
+      "howTo": [
+        "Düğmeyle ya da sayfaya sürükleyerek bir veya daha fazla PNG görseli ekleyin.",
+        "Sıralarını belirleyin; sayfa boyutunu, yönü ve kenar boşluğunu seçin.",
+        "“PDF oluştur”u seçin ve dosyayı indirin."
+      ],
+      "faq": [
+        {
+          "q": "Görsellerim yükleniyor mu?",
+          "a": "Hayır. PDF, açık kaynaklı pdf-lib kütüphanesiyle tarayıcınızda oluşturulur. Görselleriniz cihazınızda kalır."
+        },
+        {
+          "q": "Görsel kalitesi değişir mi?",
+          "a": "Hayır. PNG görselleri kayıpsız saklanır ve saydam alanlar saydam kalır."
+        },
+        {
+          "q": "Telefon fotoğraflarım neden düz görünüyor?",
+          "a": "Telefonlar fotoğrafları çoğu zaman yan kaydeder ve nasıl çevrileceğini not eder. Araç bu notu okur ve her sayfadaki görseli, fotoğraf görüntüleyicinizin yaptığı gibi düz çevirir."
+        },
+        {
+          "q": "JPG ve PNG'yi karıştırabilir miyim?",
+          "a": "Bu sayfa PNG görselleri kabul eder. JPG görselleri için JPG'den PDF'e aracını kullanın, ardından iki PDF'i PDF Birleştir ile birleştirin."
+        }
+      ],
+      "ui": {
+        "addFiles": "PNG görselleri ekle",
+        "dropTitle": "PNG görsellerini buraya bırakın",
+        "action": "PDF oluştur",
+        "resultTitle": "PDF'iniz hazır"
       }
     }
   }

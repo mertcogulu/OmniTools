@@ -18,10 +18,11 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | English / Turkish / Russian | ✅ EN reviewed · ⚠️ TR/RU AI-translated, `noindex` until native review |
 | **Merge PDF** — real, in-browser, Web Worker, cancellable | ✅ released |
 | **Split, Extract, Delete, Reorder and Rotate PDF pages** — page thumbnails, range input, keyboard-accessible | ✅ released |
+| **JPG to PDF, PNG to PDF, PDF to PNG, PDF to text** | ✅ released |
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Remaining launch-gate tools | ⏳ next milestones |
 
-Released tools: **6** (all PDF). Planned (backlog, not available): **494**.
+Released tools: **10** (PDF and PDF conversion). Planned (backlog, not available): **490**.
 
 | Tool | What it does |
 |---|---|
@@ -31,6 +32,9 @@ Released tools: **6** (all PDF). Planned (backlog, not available): **494**.
 | Delete PDF pages | Remove selected pages |
 | Reorder PDF pages | Drag or use move buttons; reverse, reset |
 | Rotate PDF pages | Rotate single pages or all, saved into the file |
+| JPG to PDF, PNG to PDF | One page per image; A4, Letter or image size; margins; phone photos turned upright (EXIF) |
+| PDF to PNG | Chosen pages at 72, 150 or 300 DPI; several pages download as one ZIP |
+| PDF to text | Plain text of chosen pages, with preview and copy; Chinese, Japanese and Korean text included |
 
 ## Requirements
 
@@ -62,8 +66,9 @@ Set `NEXT_PUBLIC_SITE_URL` at build time for correct canonical URLs and sitemap 
 - **Static site.** `next build` produces plain files in `out/` for any static host/CDN. There is
   no application server, so no endpoint exists that could receive your files.
 - **Local processing.** The PDF tools run [pdf-lib](https://github.com/Hopding/pdf-lib) in a Web
-  Worker; page previews are rendered with [PDF.js](https://mozilla.github.io/pdf.js/) in its own
-  worker, and Split packs several files with [fflate](https://github.com/101arrowz/fflate).
+  Worker; page previews, PDF to PNG and PDF to text use [PDF.js](https://mozilla.github.io/pdf.js/),
+  and several output files are packed with [fflate](https://github.com/101arrowz/fflate). PDF.js's
+  character maps and fonts are served from the site itself (`public/vendor/pdfjs/`, generated).
   Cancelling terminates the worker. Files are identified by content, not file name.
 - **Privacy enforced, not just promised.** A Content Security Policy restricts network
   connections to the site's own origin; for every tool, an automated browser test records every
@@ -79,8 +84,10 @@ app/(root)/                 "/" language picker
 components/{layout,search,tool-ui,home,ui}/
 lib/{registry,i18n,search,validation,workers,storage,artifacts,privacy}/ · lib/brand.ts
 tools/pdf/merge-pdf/        engine.ts · merge-pdf.worker.ts · MergePdfTool.tsx
-tools/pdf/page-ops/         shared engine, worker and UI for the five page tools
-tools/pdf/shared/           PDF loading, PDF.js thumbnails, ZIP packaging
+tools/pdf/page-ops/         shared engine, worker and UI for the page tools and PDF to PNG/text
+tools/pdf/images-to-pdf/    JPG/PNG to PDF engine (EXIF-aware), worker and UI
+tools/pdf/convert/          render sizing and text assembly for the PDF conversions
+tools/pdf/shared/           PDF loading, PDF.js document (thumbnails, PNG, text), ZIP packaging
 messages/{en,tr,ru}.json
 catalog/tool-catalog.json   500 planned tools (backlog)
 tests/{unit,integration,e2e,fixtures,helpers}/

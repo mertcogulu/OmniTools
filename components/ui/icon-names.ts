@@ -3,7 +3,7 @@ export const ICON_NAMES = [
   "FileText", "FileOutput", "Images", "Crop", "FolderArchive", "Clapperboard",
   "AudioLines", "Briefcase", "Type", "Braces", "Table", "Calculator", "Wallet",
   "QrCode", "Palette", "ShieldCheck", "Globe", "GraduationCap", "ScanText", "Box",
-  "Combine", "Scissors", "FileMinus", "ArrowDownUp", "RotateCw",
+  "Combine", "Scissors", "FileMinus", "ArrowDownUp", "RotateCw", "FileImage", "ImageDown", "FileType",
 ] as const;
 
 export type IconName = (typeof ICON_NAMES)[number];

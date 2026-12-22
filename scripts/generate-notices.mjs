@@ -50,6 +50,17 @@ for (const p of unique) {
   if (p.repo) md += `Source: ${p.repo.replace(/^git\+/, "")}\n\n`;
   md += p.text ? "```text\n" + p.text.replace(/```/g, "ʼʼʼ") + "\n```\n" : "_No license file included in the package; license declared in package.json._\n";
 }
+// Data files from pdfjs-dist that the site serves from public/vendor/pdfjs/ (D-015).
+// They carry their own licenses, separate from PDF.js's Apache-2.0 code license.
+const PDFJS_ASSETS = [
+  ["PDF.js character maps (Adobe CMaps)", "node_modules/pdfjs-dist/cmaps/LICENSE"],
+  ["PDF.js standard fonts (Foxit)", "node_modules/pdfjs-dist/standard_fonts/LICENSE_FOXIT"],
+];
+md += "\n---\n\n# Data files served with the site\n\n";
+md += "Copied from pdfjs-dist by `scripts/copy-pdfjs-assets.mjs` and served from this site's own origin.\n";
+for (const [title, file] of PDFJS_ASSETS) {
+  md += `\n## ${title}\n\n` + "```text\n" + readFileSync(file, "utf8").replace(/\r\n?/g, "\n").trim().replace(/```/g, "ʼʼʼ") + "\n```\n";
+}
 writeFileSync("THIRD_PARTY_NOTICES.md", md);
 const missing = unique.filter((p) => !p.text).map((p) => p.name);
 console.log(`Wrote THIRD_PARTY_NOTICES.md (${unique.length} packages)${missing.length ? `; no license file: ${missing.join(", ")}` : ""}`);
