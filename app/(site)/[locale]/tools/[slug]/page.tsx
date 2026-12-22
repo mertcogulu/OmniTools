@@ -53,9 +53,20 @@ export default async function ToolPage({ params }: Props) {
   const category = m.categories[tool.category];
   const related = getRelatedReleasedTools(tool);
   const isLocal = tool.processing === "local" && tool.privacyVerified;
-  const formats = tool.input.kinds.includes("any")
-    ? m.common.tool.anyFile
-    : tool.input.extensions.map((e) => e.replace(".", "").toUpperCase()).join(", ");
+  const input = tool.input;
+  const isText = input.type === "text";
+  const formats =
+    input.type === "text"
+      ? m.common.tool.textInput
+      : input.kinds.includes("any")
+        ? m.common.tool.anyFile
+        : input.extensions.map((e) => e.replace(".", "").toUpperCase()).join(", ");
+  const output =
+    tool.output.type === "report"
+      ? m.common.tool.reportOutput
+      : tool.output.extension === "*"
+        ? m.common.tool.archiveContents
+        : tool.output.extension.replace(/\./g, "").toUpperCase();
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -98,7 +109,7 @@ export default async function ToolPage({ params }: Props) {
               <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{tm.name}</h1>
               <p className="text-muted mt-2 text-lg">{tm.short}</p>
               <div className="mt-4 flex flex-wrap gap-2">
-                {isLocal && <LocalBadge label={m.common.badges.local} description={m.common.badges.localDescription} />}
+                {isLocal && <LocalBadge label={m.common.badges.local} description={isText ? m.common.badges.localDescriptionText : m.common.badges.localDescription} />}
                 <Badge tone="accent">{m.common.badges.free}</Badge>
                 <Badge>{m.common.badges.noWatermark}</Badge>
               </div>
@@ -121,7 +132,7 @@ export default async function ToolPage({ params }: Props) {
             <h2 className="flex items-center gap-2 font-semibold">
               <ShieldCheck size={18} aria-hidden="true" className="text-success" /> {m.common.tool.privacy}
             </h2>
-            <p className="text-muted mt-2">{format(m.common.tool.privacyBody, { engine: tool.engine.library })}</p>
+            <p className="text-muted mt-2">{format(isText ? m.common.tool.privacyBodyText : m.common.tool.privacyBody, { engine: tool.engine.library })}</p>
           </div>
           <div className="card p-5">
             <h2 className="flex items-center gap-2 font-semibold">
@@ -134,7 +145,7 @@ export default async function ToolPage({ params }: Props) {
               </div>
               <div className="flex gap-2">
                 <dt className="text-muted flex items-center gap-1.5"><FileOutput size={16} aria-hidden="true" />{m.common.tool.output}:</dt>
-                <dd className="font-medium">{tool.output.extension === "*" ? m.common.tool.archiveContents : tool.output.extension.replace(/\./g, "").toUpperCase()}</dd>
+                <dd className="font-medium">{output}</dd>
               </div>
             </dl>
           </div>
@@ -143,13 +154,15 @@ export default async function ToolPage({ params }: Props) {
               <Gauge size={18} aria-hidden="true" /> {m.common.limits.title}
             </h2>
             <ul className="mt-2 space-y-1">
-              {tool.input.maxFiles === 1 ? (
-                <li>{format(m.common.limits.oneFile, { size: formatBytes(tool.input.maxFileBytes, locale) })}</li>
+              {input.type === "text" ? (
+                <li>{format(m.common.limits.text, { chars: input.maxChars.toLocaleString(locale) })}</li>
+              ) : input.maxFiles === 1 ? (
+                <li>{format(m.common.limits.oneFile, { size: formatBytes(input.maxFileBytes, locale) })}</li>
               ) : (
                 <>
-                  <li>{format(m.common.limits.files, { min: tool.input.minFiles, max: tool.input.maxFiles.toLocaleString(locale) })}</li>
-                  <li>{format(m.common.limits.fileSize, { size: formatBytes(tool.input.maxFileBytes, locale) })}</li>
-                  <li>{format(m.common.limits.totalSize, { size: formatBytes(tool.input.maxTotalBytes, locale) })}</li>
+                  <li>{format(m.common.limits.files, { min: input.minFiles, max: input.maxFiles.toLocaleString(locale) })}</li>
+                  <li>{format(m.common.limits.fileSize, { size: formatBytes(input.maxFileBytes, locale) })}</li>
+                  <li>{format(m.common.limits.totalSize, { size: formatBytes(input.maxTotalBytes, locale) })}</li>
                 </>
               )}
             </ul>

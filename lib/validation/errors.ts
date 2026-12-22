@@ -14,6 +14,7 @@ export const TOOL_ERROR_CODES = [
   "too_many_entries",
   "encrypted_entry",
   "unsupported_method",
+  "qr_too_long",
   "encrypted",
   "corrupt",
   "empty_file",

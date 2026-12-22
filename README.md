@@ -21,10 +21,11 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **JPG to PDF, PNG to PDF, PDF to PNG, PDF to text** | ✅ released |
 | **JPG to PNG, PNG to JPG, Resize, Crop, Compress JPG** | ✅ released |
 | **Create ZIP, Extract ZIP** | ✅ released |
+| **Word counter, JSON formatter, QR code generator** | ✅ released |
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
-| Remaining launch-gate tools | ⏳ next milestones |
+| Launch gate (20 tools) | ✅ complete |
 
-Released tools: **17** (PDF, PDF conversion, images, archives). Planned (backlog, not available): **483**.
+Released tools: **20** (PDF, PDF conversion, images, archives, text, developer, QR). Planned (backlog, not available): **480**.
 
 | Tool | What it does |
 |---|---|
@@ -43,6 +44,9 @@ Released tools: **17** (PDF, PDF conversion, images, archives). Planned (backlog
 | Compress JPG | Quality and optional longest side; never makes a file bigger |
 | Create ZIP | Any files or whole folders (paths and dates kept); photos and videos stored, not recompressed |
 | Extract ZIP | Lists contents safely, single-file downloads, "Save all to a folder" in Chrome/Edge |
+| Word counter | Words, characters, sentences, paragraphs and reading time, in any language |
+| JSON formatter | Format, minify, sort keys, validate; exact error line and column; numbers kept exactly |
+| QR code generator | Text, links, Wi-Fi, e-mail, phone; error correction, colours; PNG and SVG; static codes |
 
 ## Requirements
 
@@ -97,6 +101,9 @@ tools/pdf/images-to-pdf/    JPG/PNG to PDF engine (EXIF-aware), worker and UI
 tools/pdf/convert/          render sizing and text assembly for the PDF conversions
 tools/image/                image engine (Canvas in a worker), geometry and shared UI for the image tools
 tools/archive/              ZIP reader (own, defensive) and streaming writer (fflate), worker and UI
+tools/text/                 word counter, text-file reader
+tools/dev/                  strict JSON parser/formatter and UI
+tools/qr/                   QR code engine (qrcode-generator, UTF-8), SVG/PNG output and UI
 tools/pdf/shared/           PDF loading, PDF.js document (thumbnails, PNG, text), ZIP packaging
 messages/{en,tr,ru}.json
 catalog/tool-catalog.json   500 planned tools (backlog)

@@ -18,6 +18,41 @@ const dirs = [...new Set(out.split("\n").map((l) => l.trim()).filter((l) => l &&
 // does not use them (images.unoptimized), they never reach the browser, and they differ per OS.
 const EXCLUDED = [/^sharp$/, /^@img\//, /^@napi-rs\//];
 
+/**
+ * Packages that ship no license file but state their copyright and license
+ * in a source header. The header is quoted together with the license text so
+ * the copyright notice still travels with the code.
+ */
+const HEADER_LICENSES = {
+  "qrcode-generator": "dist/qrcode.mjs",
+};
+const MIT_TEXT = `Permission is hereby granted, free of charge, to any person obtaining a copy of this software
+and associated documentation files (the "Software"), to deal in the Software without restriction,
+including without limitation the rights to use, copy, modify, merge, publish, distribute,
+sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or
+substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT
+NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES
+OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.`;
+
+function headerLicense(dir, file, license) {
+  const lines = readFileSync(join(dir, file), "utf8").split(/\r?\n/);
+  const header = [];
+  for (const line of lines) {
+    if (!line.startsWith("//")) break;
+    const text = line.replace(/^\/\/ ?/, "");
+    if (!/^-+$/.test(text)) header.push(text);
+  }
+  const body = header.join("\n").trim();
+  return license === "MIT" ? `${body}\n\n${MIT_TEXT}` : body;
+}
+
 const pkgs = [];
 for (const dir of dirs) {
   const pj = join(dir, "package.json");
@@ -30,7 +65,11 @@ for (const dir of dirs) {
     version: meta.version,
     license: typeof meta.license === "string" ? meta.license : meta.license?.type ?? "UNKNOWN",
     repo: typeof meta.repository === "string" ? meta.repository : meta.repository?.url ?? "",
-    text: licenseFile ? readFileSync(join(dir, licenseFile), "utf8").replace(/\r\n?/g, "\n").trim() : null,
+    text: licenseFile
+      ? readFileSync(join(dir, licenseFile), "utf8").replace(/\r\n?/g, "\n").trim()
+      : HEADER_LICENSES[meta.name]
+        ? headerLicense(dir, HEADER_LICENSES[meta.name], meta.license)
+        : null,
   });
 }
 pkgs.sort((a, b) => a.name.localeCompare(b.name) || a.version.localeCompare(b.version));

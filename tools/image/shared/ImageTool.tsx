@@ -818,7 +818,7 @@ function CropEditor({
               type="button"
               aria-pressed={aspect === a.id}
               onClick={() => chooseAspect(a.id)}
-              className={`btn min-h-9 px-3 text-sm ${aspect === a.id ? "btn-primary" : "btn-secondary"}`}
+              className={`btn min-h-9 px-3 text-sm transition-none ${aspect === a.id ? "btn-primary" : "btn-secondary"}`}
             >
               {a.id === "free" ? t.aspectFree : a.id === "original" ? t.aspectOriginal : a.id}
             </button>

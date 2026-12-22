@@ -181,3 +181,27 @@ in the worker (≤ 1 GB) and files are extracted one at a time (≤ 1 GB each). 
 folder" uses the File System Access API where it exists (Chromium); elsewhere files are
 downloaded one by one, and the page says so. Password-protected ZIPs are not offered when
 creating: classic ZipCrypto is weak, and AES needs a separate decision.
+
+## D-018 — Text input tools: word counter, JSON formatter, QR code generator (2026-12-22)
+Tools whose input is typed text get a second input spec, `{ type: "text", maxChars }`, next to
+the file spec; a tool can also produce an on-page report (`{ type: "report" }`) instead of a file.
+The tool page shows "Text you type or paste" and a character limit for them, and the privacy text
+speaks of text, not files. Text files can still be opened (≤ 10 MB, UTF-8 or UTF-16 with BOM;
+binary files are refused).
+
+**Word counter** uses `Intl.Segmenter` (words, graphemes, sentences), so languages without spaces
+and emoji are counted correctly; reading time 230 wpm, speaking 140 wpm.
+
+**JSON formatter** uses its own strict RFC 8259 parser instead of `JSON.parse`, because
+`JSON.parse` rounds integers above 2^53, rewrites number spellings (`1.50` → `1.5`), silently
+drops duplicate keys and reports errors without reliable line and column. Scalars are kept as
+written; duplicate keys are kept and listed; nesting is limited to 1,000 levels.
+
+**QR code generator** uses qrcode-generator 2.0.4 (MIT, no dependencies) with its byte
+conversion replaced by UTF-8, so Turkish, Cyrillic and emoji scan correctly. It was chosen over
+`qrcode` (larger, Node-oriented dependencies). Output is a crisp SVG and a PNG with whole-pixel
+modules; contrast and inverted-colour warnings protect scannability. Codes are static: content is
+in the code, with no redirect or tracking. jsQR 1.4.0 (Apache-2.0) is a **dev dependency only**:
+tests decode every generated code with it, independently of the generator. The package ships no
+LICENSE file, so `generate-notices.mjs` takes the copyright from its source header and appends
+the MIT text.

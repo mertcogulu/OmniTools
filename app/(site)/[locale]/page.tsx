@@ -34,7 +34,7 @@ export default async function HomePage({ params }: Props) {
 
   const dropTargets = released.flatMap((t) => {
     const tm = getToolMessages(locale, t.slug);
-    return tm ? [{ slug: t.slug, name: tm.name, short: tm.short, href: routes.tool(locale, t.slug), kinds: t.input.kinds }] : [];
+    return tm ? [{ slug: t.slug, name: tm.name, short: tm.short, href: routes.tool(locale, t.slug), kinds: t.input.type === "files" ? t.input.kinds : [] }] : [];
   });
 
   return (

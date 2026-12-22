@@ -43,7 +43,8 @@
       "local": "Processed on your device",
       "localDescription": "Your files are processed by your browser and are never uploaded to a server.",
       "free": "Free, no sign-up",
-      "noWatermark": "No watermark"
+      "noWatermark": "No watermark",
+      "localDescriptionText": "Your text is processed by your browser and is never sent to a server."
     },
     "status": {
       "released": "Available",
@@ -97,7 +98,8 @@
       "oneFile": "One file per run, up to {size}",
       "fileSize": "Up to {size} per file",
       "totalSize": "Up to {size} in total",
-      "why": "These are technical safety limits so your browser doesn't run out of memory. They are not quotas — you can run the tool as often as you like."
+      "why": "These are technical safety limits so your browser doesn't run out of memory. They are not quotas — you can run the tool as often as you like.",
+      "text": "Up to {chars} characters"
     },
     "errors": {
       "not_pdf": "This file isn't a PDF. Its content doesn't start with a PDF header, whatever the file name says.",
@@ -122,7 +124,8 @@
       "corrupt_archive": "This ZIP archive appears to be damaged and couldn't be read.",
       "too_many_entries": "This archive has more than {max} entries, too many to list safely in your browser.",
       "encrypted_entry": "This file is password-protected inside the archive. Password-protected ZIP files aren't supported yet.",
-      "unsupported_method": "This file uses a compression method that isn't supported (only the standard ZIP method is)."
+      "unsupported_method": "This file uses a compression method that isn't supported (only the standard ZIP method is).",
+      "qr_too_long": "This is too much content for one QR code. Shorten it, or choose a lower error correction level."
     },
     "favorites": {
       "add": "Add to favorites",
@@ -142,7 +145,10 @@
       "output": "Output",
       "noscript": "This tool needs JavaScript, because all processing happens in your browser.",
       "anyFile": "Any file",
-      "archiveContents": "Files from the archive"
+      "archiveContents": "Files from the archive",
+      "privacyBodyText": "This tool runs entirely in your browser using {engine}. Your text is not sent, stored or seen by anyone. You can disconnect from the internet after the page loads and it still works.",
+      "textInput": "Text you type or paste",
+      "reportOutput": "Counts on the page"
     },
     "footer": {
       "tagline": "Free, open, privacy-first tools that run in your browser.",
@@ -333,6 +339,15 @@
       "entryTooBig": "Larger than the {size} limit for extracting in your browser.",
       "downloadEntry": "Download {name}",
       "moreEntries": "…and {count} more. Use “Save all to a folder” to get every file."
+    },
+    "textTool": {
+      "openFile": "Open a file",
+      "clear": "Clear",
+      "truncated": "Only the first {chars} characters are used.",
+      "fileTooLarge": "This file is larger than the {size} limit for text.",
+      "notText": "This file doesn't look like plain text.",
+      "minutes": "{n} min",
+      "underMinute": "under 1 min"
     }
   },
   "home": {
@@ -1257,6 +1272,193 @@
       "ui": {
         "addFiles": "Add a ZIP archive",
         "dropTitle": "Drop a ZIP archive here"
+      }
+    },
+    "word-counter": {
+      "name": "Word counter",
+      "short": "Count words, characters, sentences and paragraphs as you type.",
+      "metaTitle": "Word counter — count words and characters online, free and private",
+      "metaDescription": "Count words, characters (with and without spaces), sentences, paragraphs and reading time as you type. Works in every language. Your text never leaves your device.",
+      "keywords": [
+        "word counter",
+        "character counter",
+        "count words",
+        "letter count",
+        "word count tool"
+      ],
+      "howTo": [
+        "Type or paste your text, or open a text file.",
+        "The counts update as you type.",
+        "Use them for essays, posts and forms with a length limit."
+      ],
+      "faq": [
+        {
+          "q": "Is my text sent anywhere?",
+          "a": "No. Counting happens in your browser; nothing is sent or saved."
+        },
+        {
+          "q": "How are words counted?",
+          "a": "With your browser's language-aware word rules, so contractions, hyphens and languages without spaces (like Chinese or Japanese) are handled properly."
+        },
+        {
+          "q": "Why can the character count differ from other tools?",
+          "a": "We count characters as people see them: an accented letter or an emoji with a skin tone is one character, even if it's stored as several code units."
+        },
+        {
+          "q": "How is reading time estimated?",
+          "a": "At 230 words per minute for silent reading and 140 for reading aloud, typical adult averages."
+        }
+      ],
+      "ui": {
+        "inputLabel": "Your text",
+        "placeholder": "Type or paste text here…",
+        "statsLabel": "Counts",
+        "words": "Words",
+        "characters": "Characters",
+        "charactersNoSpaces": "Characters without spaces",
+        "sentences": "Sentences",
+        "paragraphs": "Paragraphs",
+        "lines": "Lines",
+        "readingTime": "Reading time",
+        "speakingTime": "Speaking time"
+      }
+    },
+    "json-formatter": {
+      "name": "JSON formatter",
+      "short": "Format, minify and validate JSON, with exact error positions.",
+      "metaTitle": "JSON formatter and validator — beautify JSON online, free and private",
+      "metaDescription": "Format, minify, sort and validate JSON in your browser. Exact line and column for errors, big numbers kept exactly. Your data never leaves your device.",
+      "keywords": [
+        "json formatter",
+        "json validator",
+        "json beautifier",
+        "format json",
+        "minify json"
+      ],
+      "howTo": [
+        "Paste JSON or open a .json file.",
+        "Choose indentation or minify, and whether to sort keys.",
+        "Choose “Format”, then copy or download the result."
+      ],
+      "faq": [
+        {
+          "q": "Is my JSON sent anywhere?",
+          "a": "No. It is checked and formatted in your browser, so API keys and personal data stay on your device."
+        },
+        {
+          "q": "Will formatting change my data?",
+          "a": "No. Numbers, text and escapes are kept exactly as written, including numbers too large for JavaScript, which many formatters silently round."
+        },
+        {
+          "q": "Does it accept comments or trailing commas?",
+          "a": "No. It follows the JSON standard strictly and shows the exact line and column of anything that isn't valid JSON."
+        },
+        {
+          "q": "What about duplicate keys?",
+          "a": "They are kept as written and listed, because different programs handle them differently."
+        }
+      ],
+      "ui": {
+        "inputLabel": "JSON",
+        "outputLabel": "Formatted JSON",
+        "style": "Style",
+        "indent2": "2 spaces",
+        "indent4": "4 spaces",
+        "indentTab": "Tabs",
+        "minify": "Minify",
+        "sortKeys": "Sort keys A–Z",
+        "action": "Format",
+        "errorAt": "Line {line}, column {column}:",
+        "reasons": {
+          "unexpected_end": "The JSON ends too early; something is missing, such as a closing bracket or quote.",
+          "unexpected_character": "“{found}” isn't allowed here. Check for a missing or extra comma, colon or quote.",
+          "bad_string": "This text value is invalid: control characters such as tabs and line breaks must be escaped (\\t, \\n), and only valid escapes are allowed.",
+          "bad_number": "This number isn't valid JSON (for example, no leading zeros or trailing dots).",
+          "trailing_content": "There is more after the end of the JSON value.",
+          "too_deep": "The JSON is nested more than 1,000 levels deep."
+        },
+        "showError": "Show in the text",
+        "valid": "Valid JSON",
+        "copy": "Copy",
+        "copied": "Copied",
+        "fileName": "formatted",
+        "duplicates": "Duplicate keys kept as written: {keys}."
+      }
+    },
+    "qr-code-generator": {
+      "name": "QR code generator",
+      "short": "Make QR codes for links, text, Wi-Fi, e-mail and phone numbers.",
+      "metaTitle": "QR code generator — free, no sign-up, no tracking",
+      "metaDescription": "Create QR codes for links, text, Wi-Fi networks, e-mail and phone numbers. Download PNG or SVG. Codes are static and never expire. Made in your browser.",
+      "keywords": [
+        "qr code generator",
+        "create qr code",
+        "qr code maker",
+        "wifi qr code",
+        "free qr code"
+      ],
+      "howTo": [
+        "Choose what the code should contain and fill in the fields.",
+        "Adjust error correction, size and colours if you like.",
+        "Download the code as PNG or SVG."
+      ],
+      "faq": [
+        {
+          "q": "Do the codes expire or track scans?",
+          "a": "No. The content is stored in the code itself; there is no redirect link, no tracking and nothing that can be switched off later."
+        },
+        {
+          "q": "Is my Wi-Fi password sent anywhere?",
+          "a": "No. The code is generated in your browser. Anyone who scans the code can read the password, so share it only with guests you trust."
+        },
+        {
+          "q": "Which error correction should I choose?",
+          "a": "Medium suits most uses. Higher levels keep codes readable when printed small, dirty or partly covered, but make them denser."
+        },
+        {
+          "q": "PNG or SVG?",
+          "a": "PNG works everywhere. SVG stays perfectly sharp at any size, which is best for print."
+        }
+      ],
+      "ui": {
+        "contentType": "Content",
+        "contentTypes": {
+          "text": "Text or link",
+          "wifi": "Wi-Fi",
+          "email": "E-mail",
+          "phone": "Phone"
+        },
+        "textLabel": "Text or link",
+        "ssid": "Network name (SSID)",
+        "password": "Password",
+        "security": "Security",
+        "noPassword": "No password",
+        "hidden": "Hidden network",
+        "wifiNote": "Phones that scan this code can join the network without typing the password.",
+        "emailTo": "To",
+        "emailSubject": "Subject (optional)",
+        "emailBody": "Message (optional)",
+        "phone": "Phone number",
+        "errorCorrection": "Error correction",
+        "ecc": {
+          "L": "Low",
+          "M": "Medium",
+          "Q": "High",
+          "H": "Highest"
+        },
+        "eccHint": "Higher levels survive damage better but make the code denser.",
+        "pngSize": "PNG size",
+        "foreground": "Code colour",
+        "background": "Background",
+        "colourWarnings": {
+          "inverted": "Many scanners can't read light codes on dark backgrounds. Use a dark code on a light background.",
+          "low_contrast": "The colours are too close; some scanners may fail. Increase the contrast."
+        },
+        "preview": "Preview",
+        "previewAlt": "QR code preview",
+        "empty": "Fill in the fields to see your QR code.",
+        "info": "{modules} × {modules} modules · {chars} characters",
+        "fileName": "qr-code"
       }
     }
   }

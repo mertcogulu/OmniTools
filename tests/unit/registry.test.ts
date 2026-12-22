@@ -57,10 +57,14 @@ describe("tool registry", () => {
       if (t.processing === "local") expect(t.privacyVerified).toBe(true);
       expect(ICON_NAMES).toContain(t.icon);
       // Sane limits.
-      expect(t.input.minFiles).toBeGreaterThanOrEqual(1);
-      expect(t.input.maxFiles).toBeGreaterThanOrEqual(t.input.minFiles);
-      expect(t.input.maxTotalBytes).toBeGreaterThanOrEqual(t.input.maxFileBytes);
-      expect(t.input.kinds.length).toBeGreaterThan(0);
+      if (t.input.type === "files") {
+        expect(t.input.minFiles).toBeGreaterThanOrEqual(1);
+        expect(t.input.maxFiles).toBeGreaterThanOrEqual(t.input.minFiles);
+        expect(t.input.maxTotalBytes).toBeGreaterThanOrEqual(t.input.maxFileBytes);
+        expect(t.input.kinds.length).toBeGreaterThan(0);
+      } else {
+        expect(t.input.maxChars).toBeGreaterThan(0);
+      }
     }
   });
 
