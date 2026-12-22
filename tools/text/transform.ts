@@ -6,7 +6,9 @@
 export type CaseMode = "upper" | "lower" | "title" | "sentence";
 export type LineMode = "dedupe" | "sort" | "reverse" | "shuffle" | "remove-empty" | "normalize";
 export type CleanMode = "strip-html" | "strip-accents" | "unicode-normalize" | "number-lines" | "find-replace";
-export type TransformMode = CaseMode | LineMode | CleanMode;
+export type CodecMode = "base64-encode" | "base64-decode" | "url-encode" | "url-decode" | "html-encode" | "html-decode";
+export type TransformMode = CaseMode | LineMode | CleanMode | CodecMode;
+export type TransformError = "bad_base64" | "not_utf8" | "bad_percent" | "bad_text";
 export type NormalForm = "NFC" | "NFD" | "NFKC" | "NFKD";
 
 export interface TransformOptions {
@@ -43,6 +45,18 @@ export interface TransformOptions {
   replace: string;
   matchCase: boolean;
   wholeWord: boolean;
+  /** Base64: URL-safe alphabet (- and _), no padding. */
+  base64UrlSafe: boolean;
+  /** URL encode: a whole address (keeps : / ? & = #) instead of one value. */
+  urlWhole: boolean;
+  /** URL encode: spaces as + (HTML form encoding). */
+  urlForm: boolean;
+  /** URL decode: + means a space, as in query strings. */
+  urlPlusIsSpace: boolean;
+  /** HTML encode: also write every non-ASCII character as &#x…; */
+  htmlEncodeAll: boolean;
+  /** HTML decode: the decoder; the app passes the browser's, which knows every named entity. */
+  htmlDecoder?: (s: string) => string;
   /** Shuffle: random source; tests pass a fixed one. */
   random?: (n: number) => number;
 }
@@ -68,6 +82,11 @@ export const DEFAULT_OPTIONS: TransformOptions = {
   replace: "",
   matchCase: false,
   wholeWord: false,
+  base64UrlSafe: false,
+  urlWhole: false,
+  urlForm: false,
+  urlPlusIsSpace: true,
+  htmlEncodeAll: false,
 };
 
 export interface TransformResult {
@@ -76,6 +95,8 @@ export interface TransformResult {
   linesAfter: number;
   /** Find and replace: how many matches were replaced. */
   replacements?: number;
+  /** The input could not be decoded; `text` is empty. */
+  error?: TransformError;
 }
 
 interface Lines {
@@ -343,6 +364,62 @@ function findReplace(text: string, o: TransformOptions): { text: string; count: 
   return { text: out, count };
 }
 
+// ---- encoders and decoders ---------------------------------------------------
+
+function bytesToBase64(bytes: Uint8Array): string {
+  let bin = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(bin);
+}
+
+type Codec = { ok: true; text: string } | { ok: false; error: TransformError };
+
+function base64Decode(input: string): Codec {
+  let s = input.trim().replace(/^data:[^,]*;base64,/i, "").replace(/\s+/g, "").replace(/-/g, "+").replace(/_/g, "/");
+  if (!/^[A-Za-z0-9+/]*={0,2}$/.test(s) || s.replace(/=+$/, "").length % 4 === 1) return { ok: false, error: "bad_base64" };
+  s = s.replace(/=+$/, "");
+  s += "=".repeat((4 - (s.length % 4)) % 4);
+  const bin = atob(s);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  try {
+    return { ok: true, text: new TextDecoder("utf-8", { fatal: true }).decode(bytes) };
+  } catch {
+    return { ok: false, error: "not_utf8" };
+  }
+}
+
+function codec(mode: CodecMode, text: string, o: TransformOptions): Codec {
+  try {
+    switch (mode) {
+      case "base64-encode": {
+        const b = bytesToBase64(new TextEncoder().encode(text));
+        return { ok: true, text: o.base64UrlSafe ? b.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "") : b };
+      }
+      case "base64-decode":
+        return base64Decode(text);
+      case "url-encode": {
+        if (text.isWellFormed && !text.isWellFormed()) return { ok: false, error: "bad_text" };
+        const out = o.urlWhole ? encodeURI(text) : encodeURIComponent(text);
+        return { ok: true, text: o.urlForm && !o.urlWhole ? out.replace(/%20/g, "+") : out };
+      }
+      case "url-decode":
+        return { ok: true, text: decodeURIComponent(o.urlPlusIsSpace ? text.replace(/\+/g, " ") : text) };
+      case "html-encode": {
+        const out = text.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
+        return { ok: true, text: o.htmlEncodeAll ? out.replace(/[^\x00-\x7e]/gu, (c) => `&#x${c.codePointAt(0)!.toString(16).toUpperCase()};`) : out };
+      }
+      case "html-decode":
+        return { ok: true, text: (o.htmlDecoder ?? decodeEntities)(text) };
+    }
+  } catch {
+    return { ok: false, error: mode === "url-decode" ? "bad_percent" : "bad_text" };
+  }
+}
+
+const CODECS = new Set<TransformMode>(["base64-encode", "base64-decode", "url-encode", "url-decode", "html-encode", "html-decode"]);
+const isCodec = (m: TransformMode): m is CodecMode => CODECS.has(m);
+
 export function transformText(text: string, mode: TransformMode, options: Partial<TransformOptions> = {}): TransformResult {
   const o = { ...DEFAULT_OPTIONS, ...options };
   const parts = splitLines(text);
@@ -351,6 +428,10 @@ export function transformText(text: string, mode: TransformMode, options: Partia
     const out =
       mode === "upper" ? text.toLocaleUpperCase(o.locale) : mode === "lower" ? text.toLocaleLowerCase(o.locale) : mode === "title" ? titleCase(text, o) : sentenceCase(text, o);
     return { text: out, linesBefore: before, linesAfter: before };
+  }
+  if (isCodec(mode)) {
+    const r = codec(mode, text, o);
+    return r.ok ? { text: r.text, linesBefore: before, linesAfter: splitLines(r.text).lines.length } : { text: "", linesBefore: before, linesAfter: 0, error: r.error };
   }
   if (mode === "strip-html") {
     const out = stripHtml(text, o);

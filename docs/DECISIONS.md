@@ -264,3 +264,21 @@ new modes of `transformText` and the shared `TextTransformTool` screen (D-019).
 - **Unicode normalizer** is `String.prototype.normalize` with the four forms explained in the UI.
 - **Add line numbers**: start, style (". ", ") ", ": ", " - ", tab, space), zero padding to the
   widest number, optional skipping of empty lines.
+
+## D-022 — Encoders and decoders (2026-12-22)
+Base64, URL and HTML entity encoders and decoders (Security & Privacy) are six more modes of the
+shared text transform engine and screen. The engine result gained an `error` code, shown as an
+alert with copy, download and "use as input" disabled.
+
+- **Base64** works on UTF-8 bytes (`TextEncoder`, `TextDecoder` with `fatal: true`), so text in
+  any language round-trips, and decoded binary data is reported instead of shown as garbage.
+  Decoding accepts standard and URL-safe alphabets, missing padding, whitespace and `data:` URLs.
+- **URL** encoding uses `encodeURIComponent` (one value) or `encodeURI` (whole address); `+` for
+  spaces only in form encoding. Decoding reads `+` as a space by default (query strings), with an
+  option to turn that off; malformed `%` sequences and lone surrogates are errors.
+- **HTML entity decoding** uses the browser's own decoder, which knows all 2,000+ named
+  references and the legacy no-semicolon forms, instead of shipping a table: the text is assigned
+  to a `<textarea>` created in an inert `DOMParser` document. Textarea content is parsed as RCDATA,
+  so no element is ever created, and the document has no browsing context, so nothing can run or
+  load either way (verified by an e2e test with an `<img onerror>` payload). Unit tests use the
+  built-in common-entity table through the same injectable `htmlDecoder` option.

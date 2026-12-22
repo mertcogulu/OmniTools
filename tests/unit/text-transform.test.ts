@@ -136,3 +136,39 @@ describe("cleaning tools", () => {
     expect(performance.now() - t0).toBeLessThan(2000);
   });
 });
+
+describe("encoders and decoders", () => {
+  const r = (text: string, mode: Parameters<typeof transformText>[1], o: Parameters<typeof transformText>[2] = {}) => transformText(text, mode, o);
+
+  it("encodes and decodes Base64 as UTF-8", () => {
+    expect(t("Merhaba dünya 👋", "base64-encode")).toBe("TWVyaGFiYSBkw7xueWEg8J+Riw==");
+    expect(t("Merhaba dünya 👋", "base64-encode", { base64UrlSafe: true })).toBe("TWVyaGFiYSBkw7xueWEg8J-Riw");
+    expect(t("TWVyaGFiYSBkw7xueWEg8J+Riw==", "base64-decode")).toBe("Merhaba dünya 👋");
+    expect(t("TWVyaGFiYSBkw7xueWEg8J-Riw", "base64-decode")).toBe("Merhaba dünya 👋");
+    expect(t("  TWVy\n aGFi YQ== ", "base64-decode")).toBe("Merhaba");
+    expect(t("data:text/plain;base64,aGk=", "base64-decode")).toBe("hi");
+    expect(r("not base64!", "base64-decode")).toMatchObject({ text: "", error: "bad_base64" });
+    expect(r("QUJDR", "base64-decode")).toMatchObject({ error: "bad_base64" });
+    expect(r("/w==", "base64-decode")).toMatchObject({ error: "not_utf8" });
+    const big = "ş".repeat(300_000);
+    expect(t(t(big, "base64-encode"), "base64-decode")).toBe(big);
+  });
+
+  it("encodes and decodes URLs", () => {
+    expect(t("a b&c=ş/?", "url-encode")).toBe("a%20b%26c%3D%C5%9F%2F%3F");
+    expect(t("a b&c", "url-encode", { urlForm: true })).toBe("a+b%26c");
+    expect(t("https://example.com/ş yol?q=a b&x=1", "url-encode", { urlWhole: true })).toBe("https://example.com/%C5%9F%20yol?q=a%20b&x=1");
+    expect(t("a+b%20c%C5%9F", "url-decode")).toBe("a b cş");
+    expect(t("a+b", "url-decode", { urlPlusIsSpace: false })).toBe("a+b");
+    expect(r("100%", "url-decode")).toMatchObject({ text: "", error: "bad_percent" });
+    expect(r("%C5", "url-decode")).toMatchObject({ error: "bad_percent" });
+    expect(r("\ud800", "url-encode")).toMatchObject({ error: "bad_text" });
+  });
+
+  it("encodes and decodes HTML entities", () => {
+    expect(t(`<a href="x">Tom & 'Jerry'</a>`, "html-encode")).toBe("&lt;a href=&quot;x&quot;&gt;Tom &amp; &#39;Jerry&#39;&lt;/a&gt;");
+    expect(t("Çay ☕ é", "html-encode", { htmlEncodeAll: true })).toBe("&#xC7;ay &#x2615; &#xE9;");
+    expect(t("&lt;b&gt; &amp;amp; &#x1F600; &copy;", "html-decode")).toBe("<b> &amp; 😀 ©");
+    expect(t("&hearts;", "html-decode", { htmlDecoder: (s) => s.replace("&hearts;", "♥") })).toBe("♥");
+  });
+});

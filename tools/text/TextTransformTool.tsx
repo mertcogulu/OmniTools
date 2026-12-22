@@ -15,6 +15,19 @@ import { transformText, type NormalForm, type TransformMode } from "./transform"
 const LOCALE_RULES: TransformMode[] = ["upper", "lower", "title", "sentence", "sort", "dedupe"];
 const LINE_MODES: TransformMode[] = ["dedupe", "sort", "reverse", "shuffle", "remove-empty", "normalize", "strip-html"];
 const FORMS: NormalForm[] = ["NFC", "NFD", "NFKC", "NFKD"];
+
+/**
+ * The browser's own HTML entity decoder, which knows all 2,000+ named entities.
+ * The text goes into a textarea, parsed as RCDATA (character references only,
+ * never tags), inside an inert DOMParser document: nothing can run or load.
+ */
+let decoderDoc: Document | null = null;
+function browserHtmlDecode(s: string): string {
+  decoderDoc ??= new DOMParser().parseFromString("", "text/html");
+  const ta = decoderDoc.createElement("textarea");
+  ta.innerHTML = s;
+  return ta.value;
+}
 const SEPARATORS = [". ", ") ", ": ", " - ", "\t", " "];
 
 export function makeTextTransformTool(mode: TransformMode) {
@@ -45,6 +58,11 @@ export function makeTextTransformTool(mode: TransformMode) {
     const [replace, setReplace] = useState("");
     const [matchCase, setMatchCase] = useState(false);
     const [wholeWord, setWholeWord] = useState(false);
+    const [base64UrlSafe, setBase64UrlSafe] = useState(false);
+    const [urlWhole, setUrlWhole] = useState(false);
+    const [urlForm, setUrlForm] = useState(false);
+    const [urlPlusIsSpace, setUrlPlusIsSpace] = useState(true);
+    const [htmlEncodeAll, setHtmlEncodeAll] = useState(false);
     const findId = useId();
     const replaceId = useId();
     const startId = useId();
@@ -85,13 +103,19 @@ export function makeTextTransformTool(mode: TransformMode) {
               replace,
               matchCase,
               wholeWord,
+              base64UrlSafe,
+              urlWhole,
+              urlForm,
+              urlPlusIsSpace,
+              htmlEncodeAll,
+              htmlDecoder: browserHtmlDecode,
             })
           : null,
       // `shuffles` re-runs the shuffle on request.
       // eslint-disable-next-line react-hooks/exhaustive-deps
-      [deferred, rulesLocale, keepCapitals, ignoreCase, trimCompare, descending, numeric, whitespaceIsEmpty, maxBlankLines, shuffles, htmlBreaks, decodeEntities, specialLetters, normalForm, numberStart, numberSeparator, numberSkipEmpty, numberPad, find, replace, matchCase, wholeWord],
+      [deferred, rulesLocale, keepCapitals, ignoreCase, trimCompare, descending, numeric, whitespaceIsEmpty, maxBlankLines, shuffles, htmlBreaks, decodeEntities, specialLetters, normalForm, numberStart, numberSeparator, numberSkipEmpty, numberPad, find, replace, matchCase, wholeWord, base64UrlSafe, urlWhole, urlForm, urlPlusIsSpace, htmlEncodeAll],
     );
-    const downloadUrl = useMemo(() => (result ? URL.createObjectURL(new Blob([result.text], { type: "text/plain;charset=utf-8" })) : null), [result]);
+    const downloadUrl = useMemo(() => (result && !result.error ? URL.createObjectURL(new Blob([result.text], { type: "text/plain;charset=utf-8" })) : null), [result]);
     useEffect(() => {
       if (!downloadUrl) return;
       return () => URL.revokeObjectURL(downloadUrl);
@@ -210,6 +234,11 @@ export function makeTextTransformTool(mode: TransformMode) {
       ),
       mode === "number-lines" && check(c.numberSkipEmpty, numberSkipEmpty, setNumberSkipEmpty),
       mode === "number-lines" && check(c.numberPad, numberPad, setNumberPad),
+      mode === "base64-encode" && check(c.base64UrlSafe, base64UrlSafe, setBase64UrlSafe),
+      mode === "url-encode" && check(c.urlWhole, urlWhole, setUrlWhole),
+      mode === "url-encode" && !urlWhole && check(c.urlForm, urlForm, setUrlForm),
+      mode === "url-decode" && check(c.urlPlusIsSpace, urlPlusIsSpace, setUrlPlusIsSpace),
+      mode === "html-encode" && check(c.htmlEncodeAll, htmlEncodeAll, setHtmlEncodeAll),
     ].filter(Boolean);
 
     return (
@@ -285,7 +314,7 @@ export function makeTextTransformTool(mode: TransformMode) {
             )}
             <div className="ml-auto flex flex-wrap gap-2">
               {mode === "shuffle" && (
-                <button type="button" className="btn btn-secondary min-h-9 px-3 text-sm" onClick={() => setShuffles((n) => n + 1)} disabled={!result}>
+                <button type="button" className="btn btn-secondary min-h-9 px-3 text-sm" onClick={() => setShuffles((n) => n + 1)} disabled={!result || !!result.error}>
                   <Shuffle size={16} aria-hidden="true" /> {c.shuffleAgain}
                 </button>
               )}
@@ -297,11 +326,11 @@ export function makeTextTransformTool(mode: TransformMode) {
                   change(result.text);
                   inputRef.current?.focus();
                 }}
-                disabled={!result}
+                disabled={!result || !!result.error}
               >
                 <ArrowUp size={16} aria-hidden="true" /> {c.useAsInput}
               </button>
-              <button type="button" className="btn btn-secondary min-h-9 px-3 text-sm" onClick={copy} disabled={!result}>
+              <button type="button" className="btn btn-secondary min-h-9 px-3 text-sm" onClick={copy} disabled={!result || !!result.error}>
                 {copied ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />} {copied ? c.copied : c.copy}
               </button>
               {downloadUrl ? (
@@ -315,6 +344,11 @@ export function makeTextTransformTool(mode: TransformMode) {
               )}
             </div>
           </div>
+          {result?.error && (
+            <p role="alert" className="bg-danger-soft text-danger mb-2 rounded-xl px-4 py-3 text-sm" data-testid="transform-error">
+              {c.errors[result.error]}
+            </p>
+          )}
           <textarea
             id={outputId}
             readOnly

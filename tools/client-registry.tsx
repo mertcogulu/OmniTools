@@ -51,6 +51,12 @@ const loaders = {
   "strip-accents": dynamic(() => import("./text/transform-tools").then((m) => m.StripAccentsTool), { ssr: false, loading: () => <ToolLoading /> }),
   "unicode-normalizer": dynamic(() => import("./text/transform-tools").then((m) => m.UnicodeNormalizerTool), { ssr: false, loading: () => <ToolLoading /> }),
   "text-line-numbering": dynamic(() => import("./text/transform-tools").then((m) => m.LineNumberingTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "base64-encoder": dynamic(() => import("./text/transform-tools").then((m) => m.Base64EncoderTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "base64-decoder": dynamic(() => import("./text/transform-tools").then((m) => m.Base64DecoderTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "url-encoder": dynamic(() => import("./text/transform-tools").then((m) => m.UrlEncoderTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "url-decoder": dynamic(() => import("./text/transform-tools").then((m) => m.UrlDecoderTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "html-entity-encoder": dynamic(() => import("./text/transform-tools").then((m) => m.HtmlEntityEncoderTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "html-entity-decoder": dynamic(() => import("./text/transform-tools").then((m) => m.HtmlEntityDecoderTool), { ssr: false, loading: () => <ToolLoading /> }),
   "qr-code-generator": dynamic(() => import("./qr/QrTool").then((m) => m.QrTool), { ssr: false, loading: () => <ToolLoading /> }),
 } as unknown as Record<string, ComponentType<ToolUiProps<InputSpec>>>;
 

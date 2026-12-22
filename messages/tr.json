@@ -391,7 +391,18 @@
       "tab": "Sekme",
       "space": "Boşluk",
       "numberSkipEmpty": "Boş satırları numaralandırma",
-      "numberPad": "Sıfırla doldur (01, 02 …)"
+      "numberPad": "Sıfırla doldur (01, 02 …)",
+      "base64UrlSafe": "URL için güvenli alfabe (- ve _, = dolgusu yok)",
+      "urlWhole": "Tüm web adresini kodla (: / ? & = # korunur)",
+      "urlForm": "Boşlukları + yap (form kodlaması)",
+      "urlPlusIsSpace": "+ işaretini boşluk olarak oku (sorgu dizeleri)",
+      "htmlEncodeAll": "ASCII dışındaki tüm karakterleri de kodla (é → &#xE9;)",
+      "errors": {
+        "bad_base64": "Bu geçerli Base64 değil: yalnızca A–Z, a–z, 0–9, + / (veya - _) ve = dolgusu kullanılabilir.",
+        "not_utf8": "Bu, metin değil ikili veri içeriyor; bu yüzden burada gösterilemez.",
+        "bad_percent": "Bu metinde ardından %20 gibi geçerli bir kod gelmeyen bir % var.",
+        "bad_text": "Metinde kodlanamayan bozuk bir karakter (eşleşmemiş vekil) var."
+      }
     }
   },
   "home": {
@@ -2371,6 +2382,246 @@
       "ui": {
         "outputLabel": "Numaralı metin",
         "fileName": "numarali"
+      }
+    },
+    "base64-encoder": {
+      "name": "Base64 kodlayıcı",
+      "short": "Metni UTF-8 olarak Base64'e kodlayın.",
+      "metaTitle": "Base64 kodlama — metni Base64'e çevirin, ücretsiz ve gizli",
+      "metaDescription": "Her metni UTF-8 ile Base64'e kodlayın; isteğe bağlı URL için güvenli alfabe. Türkçe, Kiril ve emojilerle çalışır. Metniniz cihazınızdan çıkmaz.",
+      "keywords": [
+        "base64 kodlama",
+        "metni base64'e çevirme",
+        "base64 encode",
+        "base64 dönüştürücü",
+        "base64 şifreleme"
+      ],
+      "howTo": [
+        "Metninizi yapıştırın veya yazın ya da bir metin dosyası açın.",
+        "Sonuç bir web adresine veya jetona girecekse URL için güvenli alfabeyi seçin.",
+        "Base64 metnini kopyalayın veya indirin."
+      ],
+      "faq": [
+        {
+          "q": "Base64 bir şifreleme mi?",
+          "a": "Hayır. Base64 veriyi yalnızca metin bekleyen sistemlerden geçebilsin diye harf ve rakamlarla yeniden yazar. Herkes çözebilir."
+        },
+        {
+          "q": "Sonucum neden başka bir araçtan farklı?",
+          "a": "Metnin önce baytlara çevrilmesi gerekir. Web standardı olan UTF-8'i kullanıyoruz; başka kodlama kullanan araçlar Türkçe harflerde farklı sonuç verir."
+        },
+        {
+          "q": "URL için güvenli alfabe nedir?",
+          "a": "+ ve / yerine - ve _ kullanır, = dolgusunu atar; böylece sonuç web adreslerine ve JWT gibi jetonlara girebilir."
+        },
+        {
+          "q": "Metnim bir yere gönderiliyor mu?",
+          "a": "Hayır. Kodlama ve çözme tarayıcınızda yapılır; hiçbir şey gönderilmez veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "outputLabel": "Base64",
+        "fileName": "base64"
+      }
+    },
+    "base64-decoder": {
+      "name": "Base64 çözücü",
+      "short": "Base64'ü yeniden okunur metne çevirin.",
+      "metaTitle": "Base64 çözme — Base64'ü metne çevirin, ücretsiz ve gizli",
+      "metaDescription": "Base64'ü (standart veya URL için güvenli, dolgulu ya da dolgusuz, satır sonlu) yeniden UTF-8 metne çözün. Geçersiz girdiler için açık mesajlar. Verileriniz cihazınızdan çıkmaz.",
+      "keywords": [
+        "base64 çözme",
+        "base64'ten metne",
+        "base64 decode",
+        "base64 çözücü",
+        "base64 dönüştürücü"
+      ],
+      "howTo": [
+        "Base64 metnini yapıştırın.",
+        "Çözülen metin siz yazdıkça görünür.",
+        "Kopyalayın veya .txt dosyası olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Hangi biçimler kabul ediliyor?",
+          "a": "Standart ve URL için güvenli Base64; = dolgulu veya dolgusuz, boşluklu veya satır sonlu; ayrıca data:text/plain;base64,… gibi data: adresleri."
+        },
+        {
+          "q": "Neden sonucun ikili veri olduğu söyleniyor?",
+          "a": "Base64, resim veya sıkıştırılmış dosya gibi UTF-8 metin olmayan bir şey içeriyor; bu yüzden metin olarak gösterilemez."
+        },
+        {
+          "q": "Base64 çözmek güvenli mi?",
+          "a": "Evet. Sonuç yalnızca metin olarak gösterilir; içindeki hiçbir şey çalıştırılmaz veya açılmaz."
+        },
+        {
+          "q": "Metnim bir yere gönderiliyor mu?",
+          "a": "Hayır. Kodlama ve çözme tarayıcınızda yapılır; hiçbir şey gönderilmez veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "outputLabel": "Çözülen metin",
+        "fileName": "cozulmus"
+      }
+    },
+    "url-encoder": {
+      "name": "URL kodlayıcı",
+      "short": "Metni web adreslerinde kullanmak için yüzde kodlamasıyla kodlayın.",
+      "metaTitle": "URL kodlama — yüzde kodlaması, ücretsiz ve gizli",
+      "metaDescription": "Metni web adresleri için yüzde kodlamasıyla kodlayın: tek bir değer (sorgu parametresi) veya tüm adres; isteğe bağlı boşluk yerine +. UTF-8 sayesinde her dil çalışır. Metniniz cihazınızdan çıkmaz.",
+      "keywords": [
+        "url kodlama",
+        "url encode",
+        "yüzde kodlama",
+        "urlencode",
+        "url şifreleme"
+      ],
+      "howTo": [
+        "Metni yapıştırın veya yazın.",
+        "Tek bir değer mi yoksa tüm web adresi mi olduğunu seçin.",
+        "Kodlanmış sonucu kopyalayın."
+      ],
+      "faq": [
+        {
+          "q": "Değer mi tüm adres mi, hangisi gerekli?",
+          "a": "Değer kodlama (varsayılan) / ? & = karakterlerini de kodlar, böylece adresi bozamazlar; tek bir sorgu parametresi için kullanın. Tüm adres bu karakterleri korur, bağlantı çalışmaya devam eder."
+        },
+        {
+          "q": "Boşluklar ne zaman + olmalı?",
+          "a": "Yalnızca HTML form verilerinde (application/x-www-form-urlencoded). Diğer yerlerde %20 güvenli seçimdir."
+        },
+        {
+          "q": "Hangi karakter kodlaması kullanılıyor?",
+          "a": "Web standartlarının gerektirdiği UTF-8: ş, %C5%9F olur."
+        },
+        {
+          "q": "Metnim bir yere gönderiliyor mu?",
+          "a": "Hayır. Kodlama ve çözme tarayıcınızda yapılır; hiçbir şey gönderilmez veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "outputLabel": "Kodlanmış metin",
+        "fileName": "url-kodlu"
+      }
+    },
+    "url-decoder": {
+      "name": "URL çözücü",
+      "short": "%20 benzeri kodları yeniden okunur metne çevirin.",
+      "metaTitle": "URL çözme — yüzde kodlamasını çözün, ücretsiz ve gizli",
+      "metaDescription": "Yüzde kodlamalı metinleri ve web adreslerini (%20, %C5%9F) okunur UTF-8 metne çözün; isterseniz + boşluk olarak okunur. Metniniz cihazınızdan çıkmaz.",
+      "keywords": [
+        "url çözme",
+        "url decode",
+        "yüzde kodlama çözme",
+        "urldecode",
+        "url çözücü"
+      ],
+      "howTo": [
+        "Kodlanmış metni veya adresi yapıştırın.",
+        "+ işaretinin boşluk olarak okunup okunmayacağını seçin.",
+        "Çözülmüş sonucu kopyalayın."
+      ],
+      "faq": [
+        {
+          "q": "+ boşluk olarak okunmalı mı?",
+          "a": "Sorgu dizelerinde ve form verilerinde evet (varsayılan). Adresin diğer bölümlerinde + gerçek artı işaretidir; orada seçeneği kapatın."
+        },
+        {
+          "q": "Neden hata alıyorum?",
+          "a": "Metinde ardından iki onaltılık rakam gelmeyen bir % var ya da kodlar geçerli bir UTF-8 metin oluşturmuyor."
+        },
+        {
+          "q": "Bilinmeyen bağlantıları çözmek güvenli mi?",
+          "a": "Evet. Sonuç yalnızca metin olarak gösterilir; bağlantı açılmaz."
+        },
+        {
+          "q": "Metnim bir yere gönderiliyor mu?",
+          "a": "Hayır. Kodlama ve çözme tarayıcınızda yapılır; hiçbir şey gönderilmez veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "outputLabel": "Çözülen metin",
+        "fileName": "url-cozulmus"
+      }
+    },
+    "html-entity-encoder": {
+      "name": "HTML karakter kodlayıcı",
+      "short": "< > & \" ' karakterlerini HTML'de güvenle görünecek biçimde kaçışlayın.",
+      "metaTitle": "HTML karakter kodlayıcı — HTML kaçışlama, ücretsiz ve gizli",
+      "metaDescription": "HTML'de anlamı olan karakterleri (< > & \" ') kaçışlayın, metin yazıldığı gibi görünsün; isteğe bağlı olarak ASCII dışı tüm karakterler sayısal koda çevrilir. Metniniz cihazınızdan çıkmaz.",
+      "keywords": [
+        "html kodlama",
+        "html entity",
+        "html kaçışlama",
+        "html encode",
+        "html özel karakter"
+      ],
+      "howTo": [
+        "Metni yapıştırın veya yazın.",
+        "ASCII dışındaki karakterlerin de sayısal koda çevrilip çevrilmeyeceğini seçin.",
+        "Kaçışlanmış sonucu kopyalayın."
+      ],
+      "faq": [
+        {
+          "q": "Hangi karakterler kaçışlanıyor?",
+          "a": "HTML'de anlamı olan beşi: & < > \" ve '. Öğelerin içindeki ve tırnaklı özniteliklerdeki metin için bu yeterlidir."
+        },
+        {
+          "q": "ASCII dışı seçeneğine ne zaman ihtiyacım olur?",
+          "a": "Nadiren: yalnızca UTF-8 saklayamayan sistemler için. UTF-8 kaydedilen sayfalar é ve emojileri doğrudan gösterir."
+        },
+        {
+          "q": "Bu XSS'i önlemeye yeter mi?",
+          "a": "HTML öğelerinin veya tırnaklı özniteliklerin içine giren metin için evet. Betiklere, stillere veya URL'lere giren metin o bağlama uygun kaçışlama gerektirir."
+        },
+        {
+          "q": "Metnim bir yere gönderiliyor mu?",
+          "a": "Hayır. Kodlama ve çözme tarayıcınızda yapılır; hiçbir şey gönderilmez veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "outputLabel": "Kaçışlanmış HTML",
+        "fileName": "html-kacisli"
+      }
+    },
+    "html-entity-decoder": {
+      "name": "HTML karakter çözücü",
+      "short": "&amp;, &eacute; ve &#233; kodlarını yeniden karaktere çevirin.",
+      "metaTitle": "HTML karakter çözücü — HTML kodlarını çözün, ücretsiz ve gizli",
+      "metaDescription": "Adlandırılmış veya sayısal tüm HTML karakter kodlarını (&amp; &eacute; &hearts; &#x1F600;) tarayıcıların yaptığı gibi düz karakterlere çözün. Etiketler yorumlanmaz. Metniniz cihazınızdan çıkmaz.",
+      "keywords": [
+        "html çözme",
+        "html entity çözücü",
+        "html decode",
+        "html kodlarını çözme",
+        "html karakter çevirme"
+      ],
+      "howTo": [
+        "HTML kodları içeren metni yapıştırın.",
+        "Çözülen metin siz yazdıkça görünür.",
+        "Kopyalayın veya .txt dosyası olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Hangi kodlar destekleniyor?",
+          "a": "Hepsi: tarayıcının kendi çözücüsü HTML standardındaki tüm adlandırılmış kodları (2.000'den fazla) ve tüm sayısal kodları bilir."
+        },
+        {
+          "q": "Etiketler kaldırılıyor veya çalıştırılıyor mu?",
+          "a": "Hiçbiri. Yalnızca karakter kodları çözülür; etiketler metin olarak kalır, içlerindeki hiçbir şey çalışmaz veya yüklenmez. Etiketleri kaldırmak için HTML etiketlerini kaldır aracını kullanın."
+        },
+        {
+          "q": "&not neden noktalı virgül olmadan çözülüyor?",
+          "a": "Tarayıcılar uyumluluk için bazı eski adları noktalı virgülsüz kabul eder; bu araç tam olarak bir tarayıcı gibi çözer."
+        },
+        {
+          "q": "Metnim bir yere gönderiliyor mu?",
+          "a": "Hayır. Kodlama ve çözme tarayıcınızda yapılır; hiçbir şey gönderilmez veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "outputLabel": "Çözülen metin",
+        "fileName": "html-cozulmus"
       }
     }
   }
