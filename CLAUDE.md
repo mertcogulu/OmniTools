@@ -3,8 +3,8 @@
 Read [AGENTS.md](AGENTS.md) first. It points to the full project specification in `docs/`
 and contains the per-tool checklist. Its rules apply to Claude in full.
 
-The brand is **Tulyra** (formerly OmniTools). The repository and remote keep the old name until
-the owner approves renaming them.
+The brand is **Tulyra** (formerly OmniTools). The GitHub repository is `mertcogulu/Tulyra`
+(renamed by the owner on 2026-12-22); the local folder keeps the old name.
 
 ## Git and authorship rules (owner-mandated, permanent)
 
@@ -29,6 +29,6 @@ These repeat the rules in AGENTS.md so they're never missed:
 - Only exception (approved by the owner on 2026-12-21): GitHub is the committer of the merge
   commit it creates when a pull request is merged; the owner stays its author.
 - Never force-push or rewrite history.
-- The only approved remote is `origin` = https://github.com/mertcogulu/OmniTools.git. Do not
+- The only approved remote is `origin` = https://github.com/mertcogulu/Tulyra.git. Do not
   add other remotes or push elsewhere without the owner's approval.
 - Preserve third-party copyright and license notices (`THIRD_PARTY_NOTICES.md`).

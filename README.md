@@ -4,8 +4,8 @@
 No sign-up, no ads, no watermarks, no uploads for local tools.
 
 > **Tulyra** is the official brand name (wordmark: **TULYRA**). The target domain, tulyra.com, has not been
-> purchased or verified yet, and no trademark search has been done. The GitHub repository is still named
-> `OmniTools`, the project's former name (see docs/DECISIONS.md, D-013).
+> purchased or verified yet, and no trademark search has been done. Tulyra was formerly called OmniTools; the GitHub
+> repository is [`mertcogulu/Tulyra`](https://github.com/mertcogulu/Tulyra) (see docs/DECISIONS.md, D-013 and D-014).
 
 ## Status
 

@@ -109,3 +109,13 @@ no real visitor has saved preferences. Generated PDFs now name Tulyra as produce
 (`mertcogulu/OmniTools`), the local folder name, and the original zip name in `.gitignore`.
 tulyra.com is the *intended* domain only: not purchased or verified, so canonical URLs still come
 from `NEXT_PUBLIC_SITE_URL`.
+
+## D-014 — GitHub repository renamed to Tulyra (2026-12-22)
+The owner renamed the GitHub repository from `mertcogulu/OmniTools` to `mertcogulu/Tulyra` and
+approved updating the remote. The only approved remote is now `origin` =
+https://github.com/mertcogulu/Tulyra.git (AGENTS.md, CLAUDE.md). GitHub redirects the old URL,
+but that redirect is not permanent, so every clone should point at the new URL:
+`git remote set-url origin https://github.com/mertcogulu/Tulyra.git`. Branch protection and the
+default branch (`develop`) carried over unchanged. This supersedes the repository part of D-013's
+"not changed" list; the local folder name and the original zip name in `.gitignore` still keep the
+old name.

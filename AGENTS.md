@@ -2,8 +2,8 @@
 
 The project's brand is **Tulyra** (wordmark TULYRA). Use that name in all user-facing text and
 docs; it lives in `lib/brand.ts` and `meta.siteName` in each message catalog. "OmniTools" is the
-former working name and survives only in the GitHub repository name and local folder, which the
-owner has not renamed. Never treat tulyra.com as a live or verified domain.
+former working name. The GitHub repository is now `mertcogulu/Tulyra`; only the local folder
+keeps the old name. Never treat tulyra.com as a live or verified domain.
 
 The full project rules live in [docs/AGENTS.md](docs/AGENTS.md) — read it, plus
 docs/PROJECT.md, docs/ARCHITECTURE.md, docs/ROADMAP.md, docs/DESIGN_SYSTEM.md,
@@ -68,7 +68,7 @@ to `THIRD_PARTY_NOTICES.md`.
 
 **History and remotes**
 - Never force-push, rebase published branches, amend pushed commits or otherwise rewrite history.
-- The only approved remote is `origin` = https://github.com/mertcogulu/OmniTools.git. Do not
+- The only approved remote is `origin` = https://github.com/mertcogulu/Tulyra.git. Do not
   create other repositories, add other remotes or push elsewhere without the owner's approval.
 
 **Licensing**
