@@ -348,6 +348,25 @@
       "notText": "Bu dosya düz metin gibi görünmüyor.",
       "minutes": "{n} dk",
       "underMinute": "1 dk'dan az"
+    },
+    "textTransform": {
+      "inputLabel": "Metniniz",
+      "placeholder": "Metni buraya yazın veya yapıştırın…",
+      "options": "Seçenekler",
+      "turkishRules": "Türkçe ve Azerice harfler (i ↔ İ, ı ↔ I)",
+      "keepCapitals": "Büyük harfle yazılmış kelimeleri koru (NASA, PDF)",
+      "ignoreCase": "Büyük/küçük harf farkını yok say",
+      "trimCompare": "Satır başı ve sonundaki boşlukları yok say",
+      "descending": "Ters sıra (Z → A)",
+      "numeric": "Sayıları değerine göre sırala (2, 10'dan önce)",
+      "whitespaceIsEmpty": "Yalnızca boşluk içeren satırlar boş sayılır",
+      "maxBlankLines": "Art arda izin verilen boş satır:",
+      "lineSummary": "{before} satır → {after} satır",
+      "shuffleAgain": "Yeniden karıştır",
+      "useAsInput": "Girdi olarak kullan",
+      "copy": "Kopyala",
+      "copied": "Kopyalandı",
+      "emptyOutput": "Sonuç siz yazdıkça burada görünür."
     }
   },
   "home": {
@@ -1459,6 +1478,406 @@
         "empty": "QR kodunuzu görmek için alanları doldurun.",
         "info": "{modules} × {modules} modül · {chars} karakter",
         "fileName": "qr-kod"
+      }
+    },
+    "uppercase-converter": {
+      "name": "BÜYÜK HARF dönüştürücü",
+      "short": "Metni BÜYÜK HARFE çevirin; Türkçe İ doğru yazılır.",
+      "metaTitle": "Büyük harf dönüştürücü — metni büyük harfe çevirin",
+      "metaDescription": "Her metni tarayıcınızda BÜYÜK HARFE çevirin; Türkçe ve Almanca harf kuralları doğru uygulanır. Sonucu kopyalayın veya indirin. Metniniz cihazınızdan çıkmaz.",
+      "keywords": [
+        "büyük harf dönüştürücü",
+        "büyük harfe çevir",
+        "büyük harf yapma",
+        "metni büyük harf yap",
+        "caps lock dönüştürücü"
+      ],
+      "howTo": [
+        "Metninizi yazın veya yapıştırın ya da bir metin dosyası açın.",
+        "Büyük harfli hâli siz yazdıkça görünür.",
+        "Kopyalayın veya .txt dosyası olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "ß ve diğer özel harflere ne olur?",
+          "a": "Unicode kurallarına uyulur: Almanca ß, SS olur; aksanlı harfler aksanını korur (é → É)."
+        },
+        {
+          "q": "Sayıları veya noktalamayı değiştirir mi?",
+          "a": "Hayır. Yalnızca harfler değişir; sayılar, simgeler, boşluklar ve emojiler aynen kalır."
+        },
+        {
+          "q": "Türkçe i harfini doğru işliyor mu?",
+          "a": "Evet. “Türkçe ve Azerice harfler” açıkken (Türkçe sitede varsayılan) i, İ olur; ı, I olur ve tersi de geçerlidir."
+        },
+        {
+          "q": "Metnim bir yere gönderiliyor mu?",
+          "a": "Hayır. Metin tarayıcınızda değiştirilir; hiçbir şey gönderilmez veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "outputLabel": "Büyük harfli metin",
+        "fileName": "buyuk-harf"
+      }
+    },
+    "lowercase-converter": {
+      "name": "küçük harf dönüştürücü",
+      "short": "Metni küçük harfe çevirin; Türkçe ı doğru yazılır.",
+      "metaTitle": "Küçük harf dönüştürücü — metni küçük harfe çevirin",
+      "metaDescription": "Her metni tarayıcınızda küçük harfe çevirin; Türkçe harf kuralları doğru uygulanır (I → ı, İ → i). Sonucu kopyalayın veya indirin. Metniniz cihazınızdan çıkmaz.",
+      "keywords": [
+        "küçük harf dönüştürücü",
+        "küçük harfe çevir",
+        "küçük harf yapma",
+        "metni küçük harf yap",
+        "caps lock düzeltme"
+      ],
+      "howTo": [
+        "Metninizi yazın veya yapıştırın ya da bir metin dosyası açın.",
+        "Küçük harfli hâli siz yazdıkça görünür.",
+        "Kopyalayın veya .txt dosyası olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Caps Lock açıkken yazdım. Bu düzeltebilir mi?",
+          "a": "Evet: küçük harfe çevirin, cümle başlarında büyük harf isterseniz ardından Cümle düzeni aracını kullanın."
+        },
+        {
+          "q": "Sayıları veya noktalamayı değiştirir mi?",
+          "a": "Hayır. Yalnızca harfler değişir; sayılar, simgeler, boşluklar ve emojiler aynen kalır."
+        },
+        {
+          "q": "Türkçe i harfini doğru işliyor mu?",
+          "a": "Evet. “Türkçe ve Azerice harfler” açıkken (Türkçe sitede varsayılan) i, İ olur; ı, I olur ve tersi de geçerlidir."
+        },
+        {
+          "q": "Metnim bir yere gönderiliyor mu?",
+          "a": "Hayır. Metin tarayıcınızda değiştirilir; hiçbir şey gönderilmez veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "outputLabel": "Küçük harfli metin",
+        "fileName": "kucuk-harf"
+      }
+    },
+    "title-case-converter": {
+      "name": "Her Kelimenin İlk Harfi Büyük",
+      "short": "Her Kelimenin İlk Harfini Büyük Yapın.",
+      "metaTitle": "Kelimelerin baş harfini büyük yapma — ücretsiz ve gizli",
+      "metaDescription": "Her kelimenin ilk harfini büyük yapın; NASA veya PDF gibi kısaltmalar korunur. Türkçe ve diğer dillerde çalışır. Metniniz cihazınızdan çıkmaz.",
+      "keywords": [
+        "baş harfleri büyük yapma",
+        "her kelimenin ilk harfi büyük",
+        "baş harf büyütme",
+        "başlık düzeni",
+        "title case"
+      ],
+      "howTo": [
+        "Metninizi yazın veya yapıştırın ya da bir metin dosyası açın.",
+        "Büyük harfle yazılmış kelimelerin (kısaltmalar) korunup korunmayacağını seçin.",
+        "Sonucu kopyalayın veya .txt dosyası olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "“ve”, “ile” gibi kısa kelimeler küçük kalıyor mu?",
+          "a": "Hayır. Her kelimenin ilk harfi büyütülür. Hangi kısa kelimelerin küçük kalacağı yazım kılavuzlarına göre değiştiği için tahmin yürütmüyoruz; gerekirse elle düzeltin."
+        },
+        {
+          "q": "Tire ve kesme işaretinde ne olur?",
+          "a": "Tireli kelimenin her parçası büyük harfle başlar (Üç-Parçalı). Kesme işaretinden sonra kelime devam eder; “İzmir'de” tek kelime olarak kalır."
+        },
+        {
+          "q": "Türkçe i harfini doğru işliyor mu?",
+          "a": "Evet. “Türkçe ve Azerice harfler” açıkken (Türkçe sitede varsayılan) i, İ olur; ı, I olur ve tersi de geçerlidir."
+        },
+        {
+          "q": "Metnim bir yere gönderiliyor mu?",
+          "a": "Hayır. Metin tarayıcınızda değiştirilir; hiçbir şey gönderilmez veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "outputLabel": "Baş harfleri büyük metin",
+        "fileName": "bas-harf-buyuk"
+      }
+    },
+    "sentence-case-converter": {
+      "name": "Cümle düzeni dönüştürücü",
+      "short": "Her cümleye büyük harfle başlayın, gerisini küçültün.",
+      "metaTitle": "Cümle düzeni dönüştürücü — büyük/küçük harfleri düzeltin",
+      "metaDescription": "TAMAMI BÜYÜK veya karışık metni cümle düzenine çevirin: her cümle büyük harfle başlar, gerisi küçük harftir. Kısaltmalar korunabilir. Metniniz cihazınızdan çıkmaz.",
+      "keywords": [
+        "cümle düzeni",
+        "cümle başı büyük harf",
+        "büyük harf düzeltme",
+        "büyük harften normal yazıya",
+        "harf düzeltme"
+      ],
+      "howTo": [
+        "Metninizi yazın veya yapıştırın ya da bir metin dosyası açın.",
+        "Büyük harfle yazılmış kelimelerin (kısaltmalar) korunup korunmayacağını seçin.",
+        "Sonucu kopyalayın veya .txt dosyası olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Yeni cümle nerede başlar?",
+          "a": "Metnin başında; . ! ? veya … ve ardından gelen boşluk ya da satır sonundan sonra; ve boş satırdan sonra. Tek başına satır sonu (bölünmüş metin) yeni cümle başlatmaz."
+        },
+        {
+          "q": "Özel isimler büyük harfle kalır mı?",
+          "a": "Araç özel ismi sıradan kelimeden ayıramadığı için isimler de küçültülür. Tamamı büyük harfle yazılmış kelimeler seçenekle korunabilir. Metnin çoğu büyük harfle yazılmışsa bağırma sayılır ve yine de değiştirilir."
+        },
+        {
+          "q": "Türkçe i harfini doğru işliyor mu?",
+          "a": "Evet. “Türkçe ve Azerice harfler” açıkken (Türkçe sitede varsayılan) i, İ olur; ı, I olur ve tersi de geçerlidir."
+        },
+        {
+          "q": "Metnim bir yere gönderiliyor mu?",
+          "a": "Hayır. Metin tarayıcınızda değiştirilir; hiçbir şey gönderilmez veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "outputLabel": "Cümle düzeninde metin",
+        "fileName": "cumle-duzeni"
+      }
+    },
+    "remove-duplicate-lines": {
+      "name": "Yinelenen satırları kaldır",
+      "short": "Tekrar eden satırları silin, her birinin ilkini koruyun.",
+      "metaTitle": "Yinelenen satırları kaldırma — ücretsiz ve gizli",
+      "metaDescription": "Bir listedeki veya metindeki tekrar eden satırları kaldırın; ilk geçen satır ve özgün sıra korunur. İsterseniz büyük/küçük harf ve boşlukları yok sayın. Metniniz cihazınızdan çıkmaz.",
+      "keywords": [
+        "yinelenen satırları kaldır",
+        "tekrar eden satırları silme",
+        "listedeki tekrarları silme",
+        "benzersiz satırlar",
+        "mükerrer kayıt silme"
+      ],
+      "howTo": [
+        "Listenizi veya metninizi yapıştırın ya da bir metin dosyası açın.",
+        "Büyük/küçük harfin ve kenar boşluklarının önemli olup olmadığını seçin.",
+        "Benzersiz satırları kopyalayın veya .txt dosyası olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Tekrarlardan hangisi korunur?",
+          "a": "İlki, kendi yerinde. Kalan satırların sırası değişmez."
+        },
+        {
+          "q": "Boş satırlar silinir mi?",
+          "a": "Hayır. Boş satırlar paragrafları ayırdığı için hiçbir zaman tekrar sayılmaz. Bunun için Boş satırları kaldır aracını kullanın."
+        },
+        {
+          "q": "Satır sonlarım korunuyor mu?",
+          "a": "Evet. Windows (CRLF) ve Unix (LF) satır sonları olduğu gibi korunur; metnin sonundaki satır sonu da."
+        },
+        {
+          "q": "Metnim bir yere gönderiliyor mu?",
+          "a": "Hayır. Metin tarayıcınızda değiştirilir; hiçbir şey gönderilmez veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "outputLabel": "Tekrarsız satırlar",
+        "fileName": "tekrarsiz-satirlar"
+      }
+    },
+    "sort-lines-alphabetically": {
+      "name": "Satırları alfabetik sırala",
+      "short": "Satırları A–Z veya Z–A, doğru dil kurallarıyla sıralayın.",
+      "metaTitle": "Satırları alfabetik sıralama — A'dan Z'ye, ücretsiz ve gizli",
+      "metaDescription": "Satırları A–Z veya Z–A sıralayın; gerçek alfabe kuralları (Türkçe Ç ve Ş doğru yerde) ve doğal sayı sırası (2, 10'dan önce) kullanılır. Metniniz cihazınızdan çıkmaz.",
+      "keywords": [
+        "alfabetik sıralama",
+        "satırları sıralama",
+        "a'dan z'ye sıralama",
+        "liste sıralama",
+        "alfabetik sıraya koyma"
+      ],
+      "howTo": [
+        "Listenizi veya metninizi yapıştırın ya da bir metin dosyası açın.",
+        "Sırayı ve büyük/küçük harfle sayıların önemini seçin.",
+        "Sıralanmış satırları kopyalayın veya .txt dosyası olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Türkçe harfler neden doğru sıralanıyor?",
+          "a": "Sıralama bilgisayar kodlarına göre değil, dilinizin alfabesine göre yapılır; Türkçe harfler açıkken Ç, C'den; Ş, S'den sonra gelir."
+        },
+        {
+          "q": "Boş satırlar nereye gider?",
+          "a": "Listenin başını doldurmasınlar diye sona. Eşit satırlar özgün sıralarını korur."
+        },
+        {
+          "q": "Satır sonlarım korunuyor mu?",
+          "a": "Evet. Windows (CRLF) ve Unix (LF) satır sonları olduğu gibi korunur; metnin sonundaki satır sonu da."
+        },
+        {
+          "q": "Metnim bir yere gönderiliyor mu?",
+          "a": "Hayır. Metin tarayıcınızda değiştirilir; hiçbir şey gönderilmez veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "outputLabel": "Sıralanmış satırlar",
+        "fileName": "siralanmis-satirlar"
+      }
+    },
+    "reverse-lines": {
+      "name": "Satırları ters çevir",
+      "short": "Satır sırasını tersine çevirin: son satır başa gelir.",
+      "metaTitle": "Satırları ters çevirme — ücretsiz ve gizli",
+      "metaDescription": "Bir listedeki veya metindeki satırların sırasını tersine çevirin; son satır başa gelir. Her satırın içeriği aynen kalır. Metniniz cihazınızdan çıkmaz.",
+      "keywords": [
+        "satırları ters çevir",
+        "satır sırasını tersine çevirme",
+        "listeyi ters çevirme",
+        "ters sıralama",
+        "liste tersine çevirme"
+      ],
+      "howTo": [
+        "Listenizi veya metninizi yapıştırın ya da bir metin dosyası açın.",
+        "Ters çevrilmiş liste siz yazdıkça görünür.",
+        "Kopyalayın veya .txt dosyası olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Harfleri de ters çevirir mi?",
+          "a": "Hayır. Yalnızca satırların sırası değişir; her satır eskisi gibi okunur."
+        },
+        {
+          "q": "Ne işe yarar?",
+          "a": "En yeniden eskiye sıralı kayıtları veya listeleri eskiden yeniye çevirmeye ya da tersine."
+        },
+        {
+          "q": "Satır sonlarım korunuyor mu?",
+          "a": "Evet. Windows (CRLF) ve Unix (LF) satır sonları olduğu gibi korunur; metnin sonundaki satır sonu da."
+        },
+        {
+          "q": "Metnim bir yere gönderiliyor mu?",
+          "a": "Hayır. Metin tarayıcınızda değiştirilir; hiçbir şey gönderilmez veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "outputLabel": "Ters çevrilmiş satırlar",
+        "fileName": "ters-satirlar"
+      }
+    },
+    "shuffle-lines": {
+      "name": "Satırları karıştır",
+      "short": "Satırları adil biçimde rastgele sıraya koyun.",
+      "metaTitle": "Satırları karıştırma — listeyi rastgele sıralama",
+      "metaDescription": "Bir listenin satırlarını kura, sınav soruları veya çalma listeleri için adil bir rastgele sıraya koyun. Tarayıcınızın kriptografik rastgeleliği kullanılır. Metniniz cihazınızdan çıkmaz.",
+      "keywords": [
+        "satırları karıştır",
+        "listeyi karıştırma",
+        "rastgele sıralama",
+        "liste karıştırıcı",
+        "rastgele liste"
+      ],
+      "howTo": [
+        "Listenizi yapıştırın veya bir metin dosyası açın.",
+        "Karıştırılmış hâli hemen görünür.",
+        "Başka bir sıra için “Yeniden karıştır”ı seçin, sonra kopyalayın veya indirin."
+      ],
+      "faq": [
+        {
+          "q": "Sıra gerçekten rastgele mi?",
+          "a": "Evet. Her sıranın olasılığı eşittir: tarayıcınızın kriptografik rastgele sayılarıyla Fisher–Yates karıştırması kullanılır."
+        },
+        {
+          "q": "Çekiliş için kullanabilir miyim?",
+          "a": "Adildir ama başkalarının denetleyebileceği bir kayıt tutmaz. Resmî çekilişlerde kurallarınızın kabul ettiği bir yöntem kullanın."
+        },
+        {
+          "q": "Satır sonlarım korunuyor mu?",
+          "a": "Evet. Windows (CRLF) ve Unix (LF) satır sonları olduğu gibi korunur; metnin sonundaki satır sonu da."
+        },
+        {
+          "q": "Metnim bir yere gönderiliyor mu?",
+          "a": "Hayır. Metin tarayıcınızda değiştirilir; hiçbir şey gönderilmez veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "outputLabel": "Karıştırılmış satırlar",
+        "fileName": "karistirilmis-satirlar"
+      }
+    },
+    "remove-empty-lines": {
+      "name": "Boş satırları kaldır",
+      "short": "Metinden veya listelerden boş satırları silin.",
+      "metaTitle": "Boş satırları kaldırma — ücretsiz ve gizli",
+      "metaDescription": "Metinlerden, listelerden ve koddan boş satırları silin; yalnızca boşluk içeren satırlar dahil. Metniniz cihazınızdan çıkmaz.",
+      "keywords": [
+        "boş satırları kaldır",
+        "boş satır silme",
+        "boşluk satırlarını silme",
+        "liste temizleme",
+        "metin temizleme"
+      ],
+      "howTo": [
+        "Metninizi yapıştırın veya bir metin dosyası açın.",
+        "Yalnızca boşluk içeren satırların boş sayılıp sayılmayacağını seçin.",
+        "Sonucu kopyalayın veya .txt dosyası olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Satırlarımı birleştirir mi?",
+          "a": "Hayır. Yalnızca boş satırlar silinir; diğer satırlar kendi satırlarında kalır."
+        },
+        {
+          "q": "Paragraflar arasında bir boş satır bırakabilir miyim?",
+          "a": "Evet: hepsini silmek yerine art arda boş satırları sınırlayan Boşlukları düzenle aracını kullanın."
+        },
+        {
+          "q": "Satır sonlarım korunuyor mu?",
+          "a": "Evet. Windows (CRLF) ve Unix (LF) satır sonları olduğu gibi korunur; metnin sonundaki satır sonu da."
+        },
+        {
+          "q": "Metnim bir yere gönderiliyor mu?",
+          "a": "Hayır. Metin tarayıcınızda değiştirilir; hiçbir şey gönderilmez veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "outputLabel": "Boş satırsız metin",
+        "fileName": "bos-satirsiz"
+      }
+    },
+    "normalize-whitespace": {
+      "name": "Boşlukları düzenle",
+      "short": "Fazla boşlukları, sekmeleri, boş satırları ve görünmez karakterleri temizleyin.",
+      "metaTitle": "Fazla boşlukları silme — boşlukları düzenleyin",
+      "metaDescription": "Kopyalanan metindeki çift boşlukları, sekmeleri, satır sonu boşluklarını, fazla boş satırları ve görünmez karakterleri kaldırın. Emojiler bozulmaz. Metniniz cihazınızdan çıkmaz.",
+      "keywords": [
+        "fazla boşlukları silme",
+        "çift boşluk silme",
+        "boşluk temizleme",
+        "metin temizleme",
+        "görünmez karakter silme"
+      ],
+      "howTo": [
+        "Kopyaladığınız metni yapıştırın veya bir metin dosyası açın.",
+        "Art arda kaç boş satıra izin verileceğini seçin.",
+        "Temiz metni kopyalayın veya .txt dosyası olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Tam olarak ne temizleniyor?",
+          "a": "Art arda boşluklar ve sekmeler tek boşluk olur; satır başı ve sonundaki boşluklar silinir; bölünmez ve diğer özel boşluklar normal boşluğa çevrilir; sıfır genişlikli boşluklar, bayt sırası işaretleri ve yumuşak tireler kaldırılır; boş satırlar sınırlanır."
+        },
+        {
+          "q": "Emojileri bozar mı?",
+          "a": "Hayır. 👨‍👩‍👧 gibi emojilerde kullanılan sıfır genişlikli birleştirici korunur."
+        },
+        {
+          "q": "Satır sonlarım korunuyor mu?",
+          "a": "Evet. Windows (CRLF) ve Unix (LF) satır sonları olduğu gibi korunur; metnin sonundaki satır sonu da."
+        },
+        {
+          "q": "Metnim bir yere gönderiliyor mu?",
+          "a": "Hayır. Metin tarayıcınızda değiştirilir; hiçbir şey gönderilmez veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "outputLabel": "Temiz metin",
+        "fileName": "temiz-metin"
       }
     }
   }

@@ -205,3 +205,22 @@ in the code, with no redirect or tracking. jsQR 1.4.0 (Apache-2.0) is a **dev de
 tests decode every generated code with it, independently of the generator. The package ships no
 LICENSE file, so `generate-notices.mjs` takes the copyright from its source header and appends
 the MIT text.
+
+## D-019 — Text transform tools share one engine and screen (2026-12-22)
+Stage 3 starts with ten text tools on one pure engine (`tools/text/transform.ts`) and one
+screen (`TextTransformTool`): UPPERCASE, lowercase, Title Case, Sentence case, remove duplicate
+lines, sort lines, reverse lines, shuffle lines, remove empty lines and normalize whitespace.
+Each keeps its own page because people look for each by name; options differ per page.
+
+- Letter case uses `toLocaleUpperCase`/`toLocaleLowerCase` with "tr" when Turkish letter rules
+  are on (default on the Turkish site), so i ↔ İ and ı ↔ I are correct.
+- "Keep words in capitals" protects acronyms, but not when most words are in capitals: that text
+  is shouting, and the tool exists to fix it.
+- Sentence starts are found with an explicit rule (start of text, after . ! ? … plus space, after
+  a blank line), not `Intl.Segmenter` sentences, which don't break before a lowercase word.
+- Sorting uses `Intl.Collator` (language alphabet, numeric option); blank lines go last; the sort
+  is stable. Shuffling is Fisher–Yates with rejection-sampled `crypto.getRandomValues`.
+- Line endings (CRLF/LF) and a final line break are kept. Normalization keeps U+200D so emoji
+  sequences survive.
+- Remaining Text backlog items (counters T202–T205) overlap the word counter; they will get
+  pages only with distinct intent and must not duplicate content.

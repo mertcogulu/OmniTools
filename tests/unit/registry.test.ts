@@ -76,6 +76,8 @@ describe("tool registry", () => {
       ["jpg-to-pdf", "png-to-pdf"],
       // Image tools (ImageTool).
       ["jpg-to-png", "png-to-jpg", "resize-image", "crop-image", "compress-jpg"],
+      // Text transforms (TextTransformTool).
+      ["uppercase-converter", "lowercase-converter", "title-case-converter", "sentence-case-converter", "remove-duplicate-lines", "sort-lines-alphabetically", "reverse-lines", "shuffle-lines", "remove-empty-lines", "normalize-whitespace"],
     ];
     for (const slugs of groups)
       for (const l of LOCALES) {

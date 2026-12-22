@@ -32,6 +32,16 @@ const loaders = {
   "extract-zip": dynamic(() => import("./archive/ExtractZipTool").then((m) => m.ExtractZipTool), { ssr: false, loading: () => <ToolLoading /> }),
   "word-counter": dynamic(() => import("./text/WordCounterTool").then((m) => m.WordCounterTool), { ssr: false, loading: () => <ToolLoading /> }),
   "json-formatter": dynamic(() => import("./dev/JsonFormatterTool").then((m) => m.JsonFormatterTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "uppercase-converter": dynamic(() => import("./text/transform-tools").then((m) => m.UppercaseTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "lowercase-converter": dynamic(() => import("./text/transform-tools").then((m) => m.LowercaseTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "title-case-converter": dynamic(() => import("./text/transform-tools").then((m) => m.TitleCaseTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "sentence-case-converter": dynamic(() => import("./text/transform-tools").then((m) => m.SentenceCaseTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "remove-duplicate-lines": dynamic(() => import("./text/transform-tools").then((m) => m.RemoveDuplicateLinesTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "sort-lines-alphabetically": dynamic(() => import("./text/transform-tools").then((m) => m.SortLinesTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "reverse-lines": dynamic(() => import("./text/transform-tools").then((m) => m.ReverseLinesTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "shuffle-lines": dynamic(() => import("./text/transform-tools").then((m) => m.ShuffleLinesTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "remove-empty-lines": dynamic(() => import("./text/transform-tools").then((m) => m.RemoveEmptyLinesTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "normalize-whitespace": dynamic(() => import("./text/transform-tools").then((m) => m.NormalizeWhitespaceTool), { ssr: false, loading: () => <ToolLoading /> }),
   "qr-code-generator": dynamic(() => import("./qr/QrTool").then((m) => m.QrTool), { ssr: false, loading: () => <ToolLoading /> }),
 } as unknown as Record<string, ComponentType<ToolUiProps<InputSpec>>>;
 
