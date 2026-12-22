@@ -53,7 +53,9 @@ export default async function ToolPage({ params }: Props) {
   const category = m.categories[tool.category];
   const related = getRelatedReleasedTools(tool);
   const isLocal = tool.processing === "local" && tool.privacyVerified;
-  const formats = tool.input.extensions.map((e) => e.replace(".", "").toUpperCase()).join(", ");
+  const formats = tool.input.kinds.includes("any")
+    ? m.common.tool.anyFile
+    : tool.input.extensions.map((e) => e.replace(".", "").toUpperCase()).join(", ");
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -132,7 +134,7 @@ export default async function ToolPage({ params }: Props) {
               </div>
               <div className="flex gap-2">
                 <dt className="text-muted flex items-center gap-1.5"><FileOutput size={16} aria-hidden="true" />{m.common.tool.output}:</dt>
-                <dd className="font-medium">{tool.output.extension.replace(/\./g, "").toUpperCase()}</dd>
+                <dd className="font-medium">{tool.output.extension === "*" ? m.common.tool.archiveContents : tool.output.extension.replace(/\./g, "").toUpperCase()}</dd>
               </div>
             </dl>
           </div>
@@ -145,7 +147,7 @@ export default async function ToolPage({ params }: Props) {
                 <li>{format(m.common.limits.oneFile, { size: formatBytes(tool.input.maxFileBytes, locale) })}</li>
               ) : (
                 <>
-                  <li>{format(m.common.limits.files, { min: tool.input.minFiles, max: tool.input.maxFiles })}</li>
+                  <li>{format(m.common.limits.files, { min: tool.input.minFiles, max: tool.input.maxFiles.toLocaleString(locale) })}</li>
                   <li>{format(m.common.limits.fileSize, { size: formatBytes(tool.input.maxFileBytes, locale) })}</li>
                   <li>{format(m.common.limits.totalSize, { size: formatBytes(tool.input.maxTotalBytes, locale) })}</li>
                 </>

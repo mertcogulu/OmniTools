@@ -101,7 +101,7 @@
     },
     "errors": {
       "not_pdf": "Bu dosya bir PDF değil. Dosya adı ne derse desin, içeriği bir PDF başlığıyla başlamıyor.",
-      "wrong_format": "Bu dosya bir {formats} görseli değil. Dosya adı ne derse desin, içeriği başka bir biçimde.",
+      "wrong_format": "Bu dosya bir {formats} dosyası değil. Dosya adı ne derse desin, içeriği başka bir biçimde.",
       "corrupt_image": "Bu görsel hasarlı görünüyor ve okunamadı.",
       "image_too_large": "Bu görsel {pixels} megapikselden büyük; tarayıcınızda güvenle işlenemeyecek kadar çok piksel içeriyor. Önce küçültün.",
       "encrypted": "Bu PDF parola korumalı. Parolayı dosyayı oluşturan programda kaldırıp tekrar deneyin.",
@@ -118,7 +118,11 @@
       "out_of_memory": "Cihazınızın belleği yetmedi. Daha az veya daha küçük dosyalarla deneyin.",
       "unknown": "İşlem sırasında bir sorun oluştu. Dosyalarınız cihazınızdan hiç çıkmadı.",
       "output_too_large": "Sonuç, tarayıcıların çizebileceğinden büyük olur ({pixels} megapiksel veya kenar başına 16.384 piksel). Daha küçük bir boyut seçin.",
-      "unsupported_output": "Tarayıcınız bu biçimde görsel kaydedemiyor. Chrome, Firefox, Safari veya Edge'in güncel bir sürümünü deneyin."
+      "unsupported_output": "Tarayıcınız bu biçimde görsel kaydedemiyor. Chrome, Firefox, Safari veya Edge'in güncel bir sürümünü deneyin.",
+      "corrupt_archive": "Bu ZIP arşivi hasarlı görünüyor ve okunamadı.",
+      "too_many_entries": "Bu arşivde {max} öğeden fazlası var; tarayıcınızda güvenle listelenemeyecek kadar çok.",
+      "encrypted_entry": "Bu dosya arşivin içinde parolayla korunuyor. Parolalı ZIP dosyaları henüz desteklenmiyor.",
+      "unsupported_method": "Bu dosya desteklenmeyen bir sıkıştırma yöntemi kullanıyor (yalnızca standart ZIP yöntemi destekleniyor)."
     },
     "favorites": {
       "add": "Favorilere ekle",
@@ -136,7 +140,9 @@
       "formats": "Biçimler",
       "input": "Girdi",
       "output": "Çıktı",
-      "noscript": "Tüm işlemler tarayıcınızda yapıldığı için bu araç JavaScript gerektirir."
+      "noscript": "Tüm işlemler tarayıcınızda yapıldığı için bu araç JavaScript gerektirir.",
+      "anyFile": "Her türlü dosya",
+      "archiveContents": "Arşivdeki dosyalar"
     },
     "footer": {
       "tagline": "Tarayıcınızda çalışan ücretsiz, açık ve gizlilik odaklı araçlar.",
@@ -299,6 +305,34 @@
       "cropNumbers": "Piksel cinsinden kırpma alanı",
       "x": "Sol",
       "y": "Üst"
+    },
+    "zipTool": {
+      "addFolder": "Klasör ekle",
+      "anyFile": "Her türlü dosya ve klasör. Klasör yapısı korunur.",
+      "smaller": "%{percent} daha küçük",
+      "moreFiles": "…ve {count} dosya daha.",
+      "compression": "Sıkıştırma",
+      "levels": {
+        "normal": "Normal",
+        "max": "En yüksek (daha yavaş)",
+        "store": "Yok (en hızlı)"
+      },
+      "compressionHint": "Fotoğraflar, videolar ve zaten sıkıştırılmış diğer dosyalar her zaman olduğu gibi saklanır: onları yeniden sıkıştırmak yalnızca zaman kaybettirir.",
+      "outputName": "Dosya adı",
+      "progress": "{total} içinden {done} paketleniyor…",
+      "opening": "{name} okunuyor…",
+      "uncompressed": "açıldığında",
+      "hiddenMac": "{count} macOS sistem dosyası gizlendi",
+      "otherArchive": "Başka bir arşiv aç",
+      "saveAll": "Tümünü bir klasöre kaydet…",
+      "noFolderSupport": "Tarayıcınız bir klasöre kaydedemiyor; ihtiyacınız olan dosyaları tek tek indirin. Chrome ve Edge hepsini birden kaydedebilir.",
+      "savingProgress": "{total} içinden {done} kaydediliyor…",
+      "saved": "{files} “{folder}” klasörüne kaydedildi.",
+      "savedWithErrors": "{files} “{folder}” klasörüne kaydedildi; {failed} dosya kaydedilemedi.",
+      "emptyArchive": "Bu arşivde dosya yok.",
+      "entryTooBig": "Tarayıcınızda açma sınırı olan {size} boyutundan büyük.",
+      "downloadEntry": "{name} dosyasını indir",
+      "moreEntries": "…ve {count} öğe daha. Tüm dosyalar için “Tümünü bir klasöre kaydet”i kullanın."
     }
   },
   "home": {
@@ -1140,6 +1174,89 @@
         "resultTitle": "Sıkıştırılmış fotoğraflarınız hazır",
         "suffix": "sikistirilmis",
         "zipName": "sikistirilmis-fotograflar"
+      }
+    },
+    "create-zip": {
+      "name": "ZIP oluşturma",
+      "short": "Dosyaları ve klasörleri tek bir ZIP arşivinde toplayın.",
+      "metaTitle": "ZIP oluşturma — dosyaları çevrimiçi ZIP'leyin, ücretsiz ve gizli",
+      "metaDescription": "Dosyaları ve klasörlerin tamamını tarayıcınızda bir ZIP arşivine koyun. Klasör yapısı ve tarihler korunur. Yükleme yok, kayıt yok, çevrimdışı çalışır.",
+      "keywords": [
+        "zip oluşturma",
+        "dosyaları zipleme",
+        "zip dosyası yapma",
+        "klasörü zip yapma",
+        "zip sıkıştırma"
+      ],
+      "howTo": [
+        "Dosyaları ekleyin veya “Klasör ekle” ile bir klasörün tamamını ekleyin.",
+        "Sıkıştırmayı ve arşiv adını seçin.",
+        "“ZIP oluştur”u seçip arşivi indirin."
+      ],
+      "faq": [
+        {
+          "q": "Dosyalarım yükleniyor mu?",
+          "a": "Hayır. Arşiv, açık kaynaklı fflate kütüphanesiyle tarayıcınızda oluşturulur. Dosyalarınız cihazınızda kalır."
+        },
+        {
+          "q": "Klasör yapısı korunur mu?",
+          "a": "Evet. Bir klasörden eklenen dosyalar arşivde yollarını ve değiştirilme tarihlerini korur."
+        },
+        {
+          "q": "Fotoğraflarım neden küçülmedi?",
+          "a": "Fotoğraflar, videolar ve Office dosyaları zaten sıkıştırılmıştır. Olduğu gibi saklanırlar; bu daha hızlıdır ve onları asla büyütmez."
+        },
+        {
+          "q": "ZIP'i parolayla koruyabilir miyim?",
+          "a": "Henüz değil. Klasik ZIP parolaları zayıf olduğu için sunmak istemiyoruz; güvenli bir seçenek yol haritasında."
+        }
+      ],
+      "ui": {
+        "addFiles": "Dosya ekle",
+        "dropTitle": "Dosyaları veya klasörleri buraya bırakın",
+        "action": "ZIP oluştur",
+        "resultTitle": "ZIP'iniz hazır",
+        "defaultName": "arsiv"
+      }
+    },
+    "extract-zip": {
+      "name": "ZIP açma",
+      "short": "Bir ZIP arşivini açıp içindeki dosyaları alın.",
+      "metaTitle": "ZIP açma — dosyaları çevrimiçi çıkarın, ücretsiz ve gizli",
+      "metaDescription": "ZIP arşivlerini tarayıcınızda açın: içinde ne olduğunu görün, tek tek dosya indirin veya hepsini bir klasöre kaydedin. Yükleme yok, kayıt yok.",
+      "keywords": [
+        "zip açma",
+        "zip çıkarma",
+        "zip dosyası açma",
+        "unzip",
+        "zip açıcı"
+      ],
+      "howTo": [
+        "Bir ZIP arşivi ekleyin.",
+        "İçeriğine göz atın.",
+        "Tek tek dosyaları indirin veya “Tümünü bir klasöre kaydet”i seçin."
+      ],
+      "faq": [
+        {
+          "q": "Arşivim yükleniyor mu?",
+          "a": "Hayır. Tarayıcınızda okunur; sunucuya hiçbir şey gönderilmez."
+        },
+        {
+          "q": "Başkalarından gelen arşivleri açmak güvenli mi?",
+          "a": "Dosyalar asla çalıştırılmaz, yalnızca okunur. Klasörün dışına çıkmaya çalışan yollar (“../”) temizlenir ve bildirdiğinden fazlasına açılan arşivler durdurulur."
+        },
+        {
+          "q": "Bazı dosyaları neden açamıyorum?",
+          "a": "Parolayla korunan öğeler ve nadir sıkıştırma yöntemleri (LZMA veya BZIP2 gibi) henüz desteklenmiyor. Listede işaretlenirler."
+        },
+        {
+          "q": "Dosya adları neden bozuk görünüyor?",
+          "a": "Bazı eski programlar adları hangi karakter kümesini kullandığını belirtmeden yerel bir kümede saklar. Bunları Windows gibi okuyoruz; çoğu arşiv için doğrusu budur."
+        }
+      ],
+      "ui": {
+        "addFiles": "ZIP arşivi ekle",
+        "dropTitle": "ZIP arşivini buraya bırakın"
       }
     }
   }

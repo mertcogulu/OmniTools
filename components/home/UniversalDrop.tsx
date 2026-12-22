@@ -15,7 +15,7 @@ export interface DropTarget {
   name: string;
   short: string;
   href: string;
-  kinds: FileKind[];
+  kinds: (FileKind | "any")[];
 }
 
 interface Props {
@@ -44,10 +44,17 @@ export function UniversalDrop({ targets, title, hint, detectedLabel, unknownLabe
   }
 
   const kinds = state ? Array.from(new Set(state.files.map((f) => f.kind).filter((k): k is FileKind => k !== null))) : [];
-  const matches = targets.filter((t) => t.kinds.some((k) => kinds.includes(k)));
+  const accepts = (t: DropTarget, kind: FileKind | null) => t.kinds.includes("any") || (kind !== null && t.kinds.includes(kind));
+  // Tools for the detected kinds first; tools that take any file after them.
+  const matches = state?.files.length
+    ? [
+        ...targets.filter((t) => !t.kinds.includes("any") && t.kinds.some((k) => kinds.includes(k as FileKind))),
+        ...targets.filter((t) => t.kinds.includes("any")),
+      ]
+    : [];
 
   function open(target: DropTarget) {
-    const files = (state?.files ?? []).filter((f) => f.kind && target.kinds.includes(f.kind)).map((f) => f.file);
+    const files = (state?.files ?? []).filter((f) => accepts(target, f.kind)).map((f) => f.file);
     handOffFiles(target.slug, files);
     router.push(target.href);
   }

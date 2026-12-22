@@ -4,7 +4,7 @@ export const ICON_NAMES = [
   "AudioLines", "Briefcase", "Type", "Braces", "Table", "Calculator", "Wallet",
   "QrCode", "Palette", "ShieldCheck", "Globe", "GraduationCap", "ScanText", "Box",
   "Combine", "Scissors", "FileMinus", "ArrowDownUp", "RotateCw", "FileImage", "ImageDown", "FileType",
-  "Scaling", "Shrink", "Repeat2",
+  "Scaling", "Shrink", "Repeat2", "FileArchive", "PackageOpen",
 ] as const;
 
 export type IconName = (typeof ICON_NAMES)[number];

@@ -20,10 +20,11 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **Split, Extract, Delete, Reorder and Rotate PDF pages** — page thumbnails, range input, keyboard-accessible | ✅ released |
 | **JPG to PDF, PNG to PDF, PDF to PNG, PDF to text** | ✅ released |
 | **JPG to PNG, PNG to JPG, Resize, Crop, Compress JPG** | ✅ released |
+| **Create ZIP, Extract ZIP** | ✅ released |
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Remaining launch-gate tools | ⏳ next milestones |
 
-Released tools: **15** (PDF, PDF conversion, images). Planned (backlog, not available): **485**.
+Released tools: **17** (PDF, PDF conversion, images, archives). Planned (backlog, not available): **483**.
 
 | Tool | What it does |
 |---|---|
@@ -40,6 +41,8 @@ Released tools: **15** (PDF, PDF conversion, images). Planned (backlog, not avai
 | Resize image | JPG/PNG/WebP by percent, width, height, box or exact size; batch, keeps format |
 | Crop image | Draggable frame, aspect presets, exact pixels, keyboard support |
 | Compress JPG | Quality and optional longest side; never makes a file bigger |
+| Create ZIP | Any files or whole folders (paths and dates kept); photos and videos stored, not recompressed |
+| Extract ZIP | Lists contents safely, single-file downloads, "Save all to a folder" in Chrome/Edge |
 
 ## Requirements
 
@@ -93,6 +96,7 @@ tools/pdf/page-ops/         shared engine, worker and UI for the page tools and 
 tools/pdf/images-to-pdf/    JPG/PNG to PDF engine (EXIF-aware), worker and UI
 tools/pdf/convert/          render sizing and text assembly for the PDF conversions
 tools/image/                image engine (Canvas in a worker), geometry and shared UI for the image tools
+tools/archive/              ZIP reader (own, defensive) and streaming writer (fflate), worker and UI
 tools/pdf/shared/           PDF loading, PDF.js document (thumbnails, PNG, text), ZIP packaging
 messages/{en,tr,ru}.json
 catalog/tool-catalog.json   500 planned tools (backlog)

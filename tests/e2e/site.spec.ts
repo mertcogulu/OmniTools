@@ -16,7 +16,7 @@ test.describe("site", () => {
 
   test("home shows real counts and only released tools", async ({ page }) => {
     await page.goto("/en/");
-    await expect(page.getByText("15 tools ready to use · 485 more on the roadmap")).toBeVisible();
+    await expect(page.getByText("17 tools ready to use · 483 more on the roadmap")).toBeVisible();
     await expect(page.getByRole("link", { name: /Merge PDF/ }).first()).toBeVisible();
     // Planned tools are never links.
     await expect(page.locator('a[href*="/tools/crop-pdf-pages"]')).toHaveCount(0);
@@ -99,7 +99,7 @@ test.describe("site", () => {
   test("no serious accessibility violations in JPG to PDF with images and options", async ({ page }) => {
     await page.goto("/en/tools/jpg-to-pdf/");
     await page.getByTestId("file-input").setInputFiles([fixture("photo-landscape.jpg"), fixture("graphic.png")]);
-    await expect(page.getByTestId("image-item").nth(1)).toContainText("isn't a JPG image");
+    await expect(page.getByTestId("image-item").nth(1)).toContainText("isn't a JPG file");
     await expectNoSeriousA11yViolations(page);
   });
 
@@ -112,6 +112,17 @@ test.describe("site", () => {
     await page.getByTestId("file-input").setInputFiles(fixture("text-3-pages.pdf"));
     await page.getByRole("button", { name: /^Extract text/ }).click();
     await expect(page.getByTestId("text-preview")).toBeVisible();
+    await expectNoSeriousA11yViolations(page);
+  });
+
+  test("no serious accessibility violations in Create ZIP and Extract ZIP", async ({ page }) => {
+    await page.goto("/en/tools/create-zip/");
+    await page.getByTestId("folder-input").setInputFiles(fixture("folder"));
+    await expect(page.getByTestId("zip-item")).toHaveCount(2);
+    await expectNoSeriousA11yViolations(page);
+    await page.goto("/en/tools/extract-zip/");
+    await page.getByTestId("file-input").setInputFiles(fixture("archive.zip"));
+    await expect(page.getByTestId("entry-list")).toBeVisible();
     await expectNoSeriousA11yViolations(page);
   });
 
