@@ -1,13 +1,13 @@
 import {
   ArrowDownUp, AudioLines, Box, Braces, Briefcase, Calculator, Clapperboard, Combine, Crop,
-  FileImage, FileMinus, FileOutput, FileText, FileType, FolderArchive, Globe, GraduationCap, ImageDown, Images, Palette,
+  FileImage, FileMinus, FileOutput, FileText, FileType, FolderArchive, Globe, GraduationCap, ImageDown, Images, Palette, Repeat2, Scaling, Shrink,
   QrCode, RotateCw, ScanText, Scissors, ShieldCheck, Table, Type, Wallet, type LucideIcon,
 } from "lucide-react";
 import type { IconName } from "./icon-names";
 
 const ICONS: Record<IconName, LucideIcon> = {
   ArrowDownUp, AudioLines, Box, Braces, Briefcase, Calculator, Clapperboard, Combine, Crop,
-  FileImage, FileMinus, FileOutput, FileText, FileType, FolderArchive, Globe, GraduationCap, ImageDown, Images, Palette,
+  FileImage, FileMinus, FileOutput, FileText, FileType, FolderArchive, Globe, GraduationCap, ImageDown, Images, Palette, Repeat2, Scaling, Shrink,
   QrCode, RotateCw, ScanText, Scissors, ShieldCheck, Table, Type, Wallet,
 };
 

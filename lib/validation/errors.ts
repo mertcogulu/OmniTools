@@ -8,6 +8,8 @@ export const TOOL_ERROR_CODES = [
   "wrong_format",
   "corrupt_image",
   "image_too_large",
+  "output_too_large",
+  "unsupported_output",
   "encrypted",
   "corrupt",
   "empty_file",

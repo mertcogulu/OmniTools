@@ -1,0 +1,132 @@
+/**
+ * Decode → (crop) → (resize) → encode, with the browser's own image codecs.
+ * Runs in the image worker (OffscreenCanvas) or, where workers can't draw,
+ * on the main thread with the same code. Never touches the network.
+ *
+ * - Decoding applies EXIF orientation (createImageBitmap "from-image"), so
+ *   phone photos are processed upright.
+ * - Re-encoding writes only pixels: camera data and GPS location are not
+ *   copied to the output.
+ * - Downscaling halves the image in steps when shrinking by more than 2×,
+ *   which avoids the aliasing a single large step causes in some browsers.
+ */
+import { ToolError } from "@/lib/validation/errors";
+import { fitsCanvas, MAX_INPUT_PIXELS, MIME, type OutputFormat, type Rect, type Size } from "./geometry";
+
+export interface ImageJob {
+  /** Encoded input file. */
+  buffer: ArrayBuffer;
+  mime: string;
+  format: OutputFormat;
+  /** 0–1 for JPEG and WebP. */
+  quality?: number;
+  /** Fill behind transparent pixels (JPEG has no transparency). CSS colour. */
+  background?: string;
+  /** Region of the upright image to keep. */
+  crop?: Rect;
+  /** Output size; defaults to the (cropped) image size. */
+  size?: Size;
+}
+
+export interface ImageResult {
+  buffer: ArrayBuffer;
+  width: number;
+  height: number;
+  mime: string;
+}
+
+type AnyCanvas = OffscreenCanvas | HTMLCanvasElement;
+type Ctx = OffscreenCanvasRenderingContext2D | CanvasRenderingContext2D;
+
+function makeCanvas(width: number, height: number): AnyCanvas {
+  if (typeof OffscreenCanvas !== "undefined") return new OffscreenCanvas(width, height);
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  return canvas;
+}
+
+function context(canvas: AnyCanvas): Ctx {
+  const ctx = canvas.getContext("2d") as Ctx | null;
+  if (!ctx) throw new ToolError("out_of_memory", { detail: "2d context unavailable" });
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
+  return ctx;
+}
+
+async function encode(canvas: AnyCanvas, format: OutputFormat, quality?: number): Promise<Blob> {
+  const type = MIME[format];
+  const blob =
+    "convertToBlob" in canvas
+      ? await canvas.convertToBlob({ type, quality })
+      : await new Promise<Blob | null>((resolve) => (canvas as HTMLCanvasElement).toBlob(resolve, type, quality));
+  // Browsers fall back to PNG for types they can't encode (e.g. WebP in old Safari).
+  if (!blob || blob.type !== type) throw new ToolError("unsupported_output", { detail: `${type} → ${blob?.type}` });
+  return blob;
+}
+
+/** Size of an image file after orientation, without keeping its pixels. */
+export async function probeImage(buffer: ArrayBuffer, mime: string): Promise<Size> {
+  let bitmap: ImageBitmap;
+  try {
+    bitmap = await createImageBitmap(new Blob([buffer], { type: mime }), { imageOrientation: "from-image" });
+  } catch (err) {
+    throw new ToolError("corrupt_image", { detail: String(err) });
+  }
+  const size = { width: bitmap.width, height: bitmap.height };
+  bitmap.close();
+  return size;
+}
+
+export async function processImage(job: ImageJob): Promise<ImageResult> {
+  let bitmap: ImageBitmap;
+  try {
+    bitmap = await createImageBitmap(new Blob([job.buffer], { type: job.mime }), { imageOrientation: "from-image" });
+  } catch (err) {
+    throw new ToolError("corrupt_image", { detail: String(err) });
+  }
+  try {
+    if (bitmap.width * bitmap.height > MAX_INPUT_PIXELS) throw new ToolError("image_too_large");
+    const crop = job.crop ?? { x: 0, y: 0, width: bitmap.width, height: bitmap.height };
+    const target = job.size ?? { width: crop.width, height: crop.height };
+    if (!fitsCanvas(target)) throw new ToolError("output_too_large");
+
+    // Step down by halves while the remaining factor is above 2.
+    let source: CanvasImageSource = bitmap;
+    let sx = crop.x;
+    let sy = crop.y;
+    let sw = crop.width;
+    let sh = crop.height;
+    let step: AnyCanvas | null = null;
+    while (sw / 2 >= target.width && sh / 2 >= target.height) {
+      const w = Math.max(target.width, Math.round(sw / 2));
+      const h = Math.max(target.height, Math.round(sh / 2));
+      const next = makeCanvas(w, h);
+      context(next).drawImage(source, sx, sy, sw, sh, 0, 0, w, h);
+      if (step) step.width = step.height = 0;
+      step = next;
+      source = next;
+      [sx, sy, sw, sh] = [0, 0, w, h];
+    }
+
+    const out = makeCanvas(target.width, target.height);
+    const ctx = context(out);
+    if (job.format === "jpeg" || job.background) {
+      ctx.fillStyle = job.background ?? "#ffffff";
+      ctx.fillRect(0, 0, target.width, target.height);
+    }
+    ctx.drawImage(source, sx, sy, sw, sh, 0, 0, target.width, target.height);
+    if (step) step.width = step.height = 0;
+
+    const blob = await encode(out, job.format, job.format === "png" ? undefined : job.quality);
+    out.width = out.height = 0;
+    return { buffer: await blob.arrayBuffer(), width: target.width, height: target.height, mime: blob.type };
+  } finally {
+    bitmap.close();
+  }
+}
+
+/** True when this context can decode and draw images off the main thread. */
+export function canProcessHere(): boolean {
+  return typeof createImageBitmap === "function" && typeof OffscreenCanvas !== "undefined" && "convertToBlob" in OffscreenCanvas.prototype;
+}

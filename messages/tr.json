@@ -103,7 +103,7 @@
       "not_pdf": "Bu dosya bir PDF değil. Dosya adı ne derse desin, içeriği bir PDF başlığıyla başlamıyor.",
       "wrong_format": "Bu dosya bir {formats} görseli değil. Dosya adı ne derse desin, içeriği başka bir biçimde.",
       "corrupt_image": "Bu görsel hasarlı görünüyor ve okunamadı.",
-      "image_too_large": "Bu PNG {pixels} megapikselden büyük; tarayıcınızda güvenle işlenemeyecek kadar çok piksel içeriyor. Önce küçültün.",
+      "image_too_large": "Bu görsel {pixels} megapikselden büyük; tarayıcınızda güvenle işlenemeyecek kadar çok piksel içeriyor. Önce küçültün.",
       "encrypted": "Bu PDF parola korumalı. Parolayı dosyayı oluşturan programda kaldırıp tekrar deneyin.",
       "corrupt": "Bu PDF hasarlı görünüyor ve okunamadı.",
       "empty_file": "Bu dosya boş.",
@@ -116,7 +116,9 @@
       "aborted": "İptal edildi. Hiçbir şey kaydedilmedi.",
       "worker_unavailable": "Tarayıcınız arka plan işlemeyi engelledi. Chrome, Firefox, Safari veya Edge'in güncel bir sürümünü deneyin.",
       "out_of_memory": "Cihazınızın belleği yetmedi. Daha az veya daha küçük dosyalarla deneyin.",
-      "unknown": "İşlem sırasında bir sorun oluştu. Dosyalarınız cihazınızdan hiç çıkmadı."
+      "unknown": "İşlem sırasında bir sorun oluştu. Dosyalarınız cihazınızdan hiç çıkmadı.",
+      "output_too_large": "Sonuç, tarayıcıların çizebileceğinden büyük olur ({pixels} megapiksel veya kenar başına 16.384 piksel). Daha küçük bir boyut seçin.",
+      "unsupported_output": "Tarayıcınız bu biçimde görsel kaydedemiyor. Chrome, Firefox, Safari veya Edge'in güncel bir sürümünü deneyin."
     },
     "favorites": {
       "add": "Favorilere ekle",
@@ -254,6 +256,49 @@
       },
       "fitNote": "Görseller sayfaya sığacak şekilde küçültülür ve ortalanır. Hiçbir zaman büyütülmez; fotoğraflar, kameranızın kaydettiği yöne göre düz çevrilir.",
       "naturalNote": "Her sayfa, görselinin boyutunu alır (inç başına 96 piksel). Fotoğraflar, kameranızın kaydettiği yöne göre düz çevrilir."
+    },
+    "imageTool": {
+      "checking": "Kontrol ediliyor…",
+      "fileError": "Kullanılamıyor",
+      "removeInvalid": "Devam etmek için “Kullanılamıyor” olarak işaretlenen görselleri kaldırın.",
+      "invalidSize": "Devam etmek için bir boyut girin.",
+      "tooBig": "Bir sonuç çizilemeyecek kadar büyük olur ({pixels} megapikselin üzerinde). Daha küçük bir boyut seçin.",
+      "progress": "{total} görselden {done}. işleniyor…",
+      "resultSummary": "{files} · {before} → {after}",
+      "saved": "%{percent} daha küçük",
+      "metadataNote": "Yalnızca pikseller kaydedilir: kamera bilgileri ve konum (EXIF) kopyalanmaz.",
+      "downloadAll": "Tümünü ZIP olarak indir ({size})",
+      "kept": "orijinal korundu, zaten daha küçüktü",
+      "pngNote": "PNG kayıpsızdır: görüntü olduğu gibi kalır, ancak dosya genellikle JPG'den büyüktür.",
+      "resizeBy": "Boyutlandırma ölçüsü",
+      "resizeModes": {
+        "percent": "Yüzde",
+        "width": "Genişlik",
+        "height": "Yükseklik",
+        "fit": "Bir kutuya sığdır",
+        "exact": "Tam boyut"
+      },
+      "percent": "Ölçek",
+      "width": "Genişlik",
+      "height": "Yükseklik",
+      "ratioNote": "En-boy oranı korunur, görüntü esnetilmez.",
+      "exactNote": "Yeni şekil orijinalden farklıysa görüntü esnetilir.",
+      "maxSide": "En uzun kenar",
+      "keepSize": "Boyutu koru",
+      "quality": "Kalite",
+      "qualityHint": "Yüksek değer daha çok ayrıntı korur; düşük değer daha küçük dosya verir. Çoğu fotoğraf için 85–92 orijinal gibi görünür.",
+      "compressHint": "70–80 civarı genellikle orijinalden zor ayırt edilir ve çok daha küçüktür. Bir fotoğraf küçülemiyorsa orijinali korunur.",
+      "background": "Arka plan",
+      "backgroundHint": "JPG'de saydamlık yoktur: saydam kısımlar bu renkle doldurulur.",
+      "changeImage": "Başka bir görsel kullan",
+      "cropFrame": "Kırpma alanı: {x}, {y} konumunda {width} × {height} piksel",
+      "cropHelp": "Çerçeveyi veya köşelerini sürükleyin. Çerçeve odaktayken ok tuşları onu taşır (Shift ile 10 piksel).",
+      "aspect": "En-boy oranı",
+      "aspectFree": "Serbest",
+      "aspectOriginal": "Orijinal",
+      "cropNumbers": "Piksel cinsinden kırpma alanı",
+      "x": "Sol",
+      "y": "Üst"
     }
   },
   "home": {
@@ -875,6 +920,226 @@
         "dropTitle": "PNG görsellerini buraya bırakın",
         "action": "PDF oluştur",
         "resultTitle": "PDF'iniz hazır"
+      }
+    },
+    "jpg-to-png": {
+      "name": "JPG'den PNG'ye",
+      "short": "JPG görsellerini kayıpsız PNG dosyalarına dönüştürün.",
+      "metaTitle": "JPG'den PNG'ye — görselleri çevrimiçi dönüştürün, ücretsiz ve gizli",
+      "metaDescription": "JPG fotoğrafları tarayıcınızda PNG'ye dönüştürün. Toplu dönüştürme, telefon fotoğrafları dik çevrilir. Yükleme yok, kayıt yok, filigran yok.",
+      "keywords": [
+        "jpg png çevir",
+        "jpg to png",
+        "jpeg png dönüştürme",
+        "jpg png dönüştürücü",
+        "görsel dönüştürücü"
+      ],
+      "howTo": [
+        "Bir veya daha fazla JPG görseli ekleyin.",
+        "“PNG'ye dönüştür”ü seçin.",
+        "PNG'yi veya hepsini tek bir ZIP olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Görsellerim yükleniyor mu?",
+          "a": "Hayır. Tarayıcınız onları cihazınızda dönüştürür; sunucuya hiçbir şey gönderilmez."
+        },
+        {
+          "q": "Kalite değişir mi?",
+          "a": "Ek kayıp olmaz: PNG pikselleri aynen saklar. JPG'nin zaten kaybettiği ayrıntıyı geri getiremez ve dosya genellikle daha büyüktür."
+        },
+        {
+          "q": "PNG arka planı saydam yapar mı?",
+          "a": "Hayır. JPG'de saydamlık yoktur, bu yüzden PNG aynı opak görüntüyü korur."
+        },
+        {
+          "q": "Kamera bilgilerine ne olur?",
+          "a": "Telefon fotoğrafları dik çevrilir, sonra yalnızca pikseller kaydedilir. Kamera bilgileri ve konum kopyalanmaz."
+        }
+      ],
+      "ui": {
+        "addFiles": "JPG görselleri ekle",
+        "dropTitle": "JPG görsellerini buraya bırakın",
+        "action": "PNG'ye dönüştür",
+        "resultTitle": "PNG görselleriniz hazır",
+        "suffix": "png",
+        "zipName": "png-gorseller"
+      }
+    },
+    "png-to-jpg": {
+      "name": "PNG'den JPG'ye",
+      "short": "PNG görsellerini daha küçük JPG dosyalarına dönüştürün.",
+      "metaTitle": "PNG'den JPG'ye — görselleri çevrimiçi dönüştürün, ücretsiz ve gizli",
+      "metaDescription": "PNG görsellerini tarayıcınızda JPG'ye dönüştürün. Kaliteyi ve saydam alanların arkasındaki rengi seçin. Yükleme yok, kayıt yok, filigran yok.",
+      "keywords": [
+        "png jpg çevir",
+        "png to jpg",
+        "png jpeg dönüştürme",
+        "png jpg dönüştürücü",
+        "görsel dönüştürücü"
+      ],
+      "howTo": [
+        "Bir veya daha fazla PNG görseli ekleyin.",
+        "Kaliteyi ve saydam görseller için bir arka plan rengini seçin.",
+        "“JPG'ye dönüştür”ü seçip indirin."
+      ],
+      "faq": [
+        {
+          "q": "Görsellerim yükleniyor mu?",
+          "a": "Hayır. Tarayıcınız onları cihazınızda dönüştürür; sunucuya hiçbir şey gönderilmez."
+        },
+        {
+          "q": "Saydam kısımlara ne olur?",
+          "a": "JPG'de saydamlık yoktur; bu kısımlar seçtiğiniz arka plan rengiyle, varsayılan olarak beyazla doldurulur."
+        },
+        {
+          "q": "Hangi kaliteyi seçmeliyim?",
+          "a": "Fotoğraflar ve ekran görüntüleri için 90 iyi bir varsayılandır. Düşük değerler daha küçük ama bozulmaları daha belirgin dosyalar verir."
+        },
+        {
+          "q": "Ekran görüntümdeki yazı neden biraz bulanık?",
+          "a": "JPG fotoğraflar için tasarlanmıştır. Keskin yazı ve grafikler için PNG'de kalın."
+        }
+      ],
+      "ui": {
+        "addFiles": "PNG görselleri ekle",
+        "dropTitle": "PNG görsellerini buraya bırakın",
+        "action": "JPG'ye dönüştür",
+        "resultTitle": "JPG görselleriniz hazır",
+        "suffix": "jpg",
+        "zipName": "jpg-gorseller"
+      }
+    },
+    "resize-image": {
+      "name": "Görsel boyutlandırma",
+      "short": "JPG, PNG ve WebP görsellerin boyutunu piksel veya yüzde olarak değiştirin.",
+      "metaTitle": "Görsel boyutlandırma — görsel boyutunu çevrimiçi değiştirin, ücretsiz ve gizli",
+      "metaDescription": "JPG, PNG ve WebP görselleri yüzde, genişlik, yükseklik veya tam boyuta göre, tek tek ya da toplu boyutlandırın. Tarayıcınızda çalışır: yükleme yok, filigran yok.",
+      "keywords": [
+        "görsel boyutlandırma",
+        "resim boyutu değiştirme",
+        "fotoğraf küçültme",
+        "resize image",
+        "jpg boyutlandırma"
+      ],
+      "howTo": [
+        "Bir veya daha fazla görsel ekleyin.",
+        "Boyutlandırma ölçüsünü seçin: yüzde, genişlik, yükseklik, kutu veya tam boyut.",
+        "“Boyutlandır”ı seçip sonucu indirin."
+      ],
+      "faq": [
+        {
+          "q": "Görsellerim yükleniyor mu?",
+          "a": "Hayır. Tarayıcınız onları cihazınızda boyutlandırır."
+        },
+        {
+          "q": "Görselim esner mi?",
+          "a": "Farklı bir şekille “Tam boyut” seçmediğiniz sürece hayır. Diğer tüm seçenekler en-boy oranını korur."
+        },
+        {
+          "q": "Görseli büyütebilir miyim?",
+          "a": "Evet, ama büyütme ayrıntı ekleyemez: sonuç daha yumuşak görünür."
+        },
+        {
+          "q": "Hangi biçimi alırım?",
+          "a": "Orijinaliyle aynı: JPG JPG, PNG PNG, WebP WebP olarak kalır."
+        }
+      ],
+      "ui": {
+        "addFiles": "Görsel ekle",
+        "dropTitle": "Görselleri buraya bırakın",
+        "action": "Boyutlandır",
+        "resultTitle": "Boyutlandırılmış görselleriniz hazır",
+        "suffix": "boyutlandirilmis",
+        "zipName": "boyutlandirilmis-gorseller"
+      }
+    },
+    "crop-image": {
+      "name": "Görsel kırpma",
+      "short": "Görseli istediğiniz alana, serbestçe veya belirli bir en-boy oranında kırpın.",
+      "metaTitle": "Görsel kırpma — fotoğrafları çevrimiçi kırpın, ücretsiz ve gizli",
+      "metaDescription": "JPG, PNG ve WebP görselleri sürüklenebilir bir çerçeveyle veya tam piksellerle kırpın. 1:1, 4:3, 16:9 ve diğer hazır oranlar. Tarayıcınızda çalışır: yükleme yok.",
+      "keywords": [
+        "görsel kırpma",
+        "fotoğraf kırpma",
+        "resim kırpma",
+        "crop image",
+        "jpg kırpma"
+      ],
+      "howTo": [
+        "Bir görsel ekleyin.",
+        "Çerçeveyi sürükleyin, bir en-boy oranı seçin veya tam pikselleri yazın.",
+        "“Kırp”ı seçip sonucu indirin."
+      ],
+      "faq": [
+        {
+          "q": "Görselim yükleniyor mu?",
+          "a": "Hayır. Tarayıcınız onu cihazınızda kırpar."
+        },
+        {
+          "q": "Kırpma kaliteyi düşürür mü?",
+          "a": "Kalan alan piksellerini korur. JPG ve WebP görseller yüksek kalitede yeniden kaydedilir, PNG kayıpsız kalır."
+        },
+        {
+          "q": "Klavyeyle kullanabilir miyim?",
+          "a": "Evet. Çerçeveye odaklanıp ok tuşlarıyla taşıyın veya konumu ve boyutu piksel olarak yazın."
+        },
+        {
+          "q": "Hangi biçimi alırım?",
+          "a": "Orijinaliyle aynı biçimi."
+        }
+      ],
+      "ui": {
+        "addFiles": "Görsel ekle",
+        "dropTitle": "Görseli buraya bırakın",
+        "action": "Kırp",
+        "resultTitle": "Kırpılmış görseliniz hazır",
+        "suffix": "kirpilmis",
+        "zipName": "kirpilmis-gorseller"
+      }
+    },
+    "compress-jpg": {
+      "name": "JPG sıkıştırma",
+      "short": "JPG fotoğrafları iyi görünmeye devam ederken küçültün.",
+      "metaTitle": "JPG sıkıştırma — JPEG dosya boyutunu çevrimiçi küçültün, ücretsiz ve gizli",
+      "metaDescription": "JPG fotoğrafları tarayıcınızda sıkıştırın: kaliteyi ve isterseniz en büyük boyutu seçin. Toplu sıkıştırma, yükleme yok, kayıt yok, filigran yok.",
+      "keywords": [
+        "jpg sıkıştırma",
+        "jpeg sıkıştırma",
+        "jpg boyutu küçültme",
+        "fotoğraf sıkıştırma",
+        "compress jpg"
+      ],
+      "howTo": [
+        "Bir veya daha fazla JPG fotoğraf ekleyin.",
+        "Kaliteyi ve isteğe bağlı olarak en uzun kenarı seçin.",
+        "“Sıkıştır”ı seçip küçülen dosyaları indirin."
+      ],
+      "faq": [
+        {
+          "q": "Fotoğraflarım yükleniyor mu?",
+          "a": "Hayır. Tarayıcınız onları cihazınızda sıkıştırır."
+        },
+        {
+          "q": "Ne kadar küçülürler?",
+          "a": "Fotoğrafa bağlıdır. Telefon fotoğrafları 75 kalitede çoğu zaman yarı yarıya veya daha fazla küçülür; boyutu düşürmek daha da fazla kazandırır. Sonuç tam kazancı gösterir."
+        },
+        {
+          "q": "Bir dosya büyüyebilir mi?",
+          "a": "Hayır. Bir fotoğraf ayarınızdan zaten daha sıkıştırılmışsa orijinali korunur."
+        },
+        {
+          "q": "Konum bilgisi silinir mi?",
+          "a": "Evet. Yalnızca pikseller kaydedildiği için kamera bilgileri ve GPS konumu sıkıştırılmış dosyada yer almaz."
+        }
+      ],
+      "ui": {
+        "addFiles": "JPG fotoğraf ekle",
+        "dropTitle": "JPG fotoğrafları buraya bırakın",
+        "action": "Sıkıştır",
+        "resultTitle": "Sıkıştırılmış fotoğraflarınız hazır",
+        "suffix": "sikistirilmis",
+        "zipName": "sikistirilmis-fotograflar"
       }
     }
   }

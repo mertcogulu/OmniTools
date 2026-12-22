@@ -131,6 +131,11 @@ const files = {
   "photo-portrait.jpg": encodeJpeg(48, 64, (bx, by) => quadrant(bx, by, 6, 8)),
   // Stored sideways (64×48) with EXIF orientation 6: upright it is 48×64.
   "photo-exif-rotated.jpg": encodeJpeg(64, 48, (bx, by) => quadrant(bx, by, 8, 6), { orientation: 6 }),
+  // A larger "photo" with varied colours, stored at maximum quality: Compress JPG must shrink it.
+  "photo-large.jpg": encodeJpeg(1600, 1200, (bx, by) => {
+    const n = (bx * 73856093) ^ (by * 19349663);
+    return [(n >>> 3) & 255, (n >>> 11) & 255, (n >>> 19) & 255];
+  }),
   "graphic.png": encodePng(50, 40, (x, y) => quadrant(x, y, 50, 40)),
   "graphic-alpha.png": encodePng(40, 40, (x, y) => [...quadrant(x, y, 40, 40), x < 20 ? 255 : 0], { alpha: true }),
   "corrupt.jpg": Uint8Array.from([0xff, 0xd8, 0xff, 0xe0, 0x00, 0x04, 0x00, 0x00, 0xff, 0xd9]),

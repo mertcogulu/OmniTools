@@ -19,10 +19,11 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **Merge PDF** — real, in-browser, Web Worker, cancellable | ✅ released |
 | **Split, Extract, Delete, Reorder and Rotate PDF pages** — page thumbnails, range input, keyboard-accessible | ✅ released |
 | **JPG to PDF, PNG to PDF, PDF to PNG, PDF to text** | ✅ released |
+| **JPG to PNG, PNG to JPG, Resize, Crop, Compress JPG** | ✅ released |
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Remaining launch-gate tools | ⏳ next milestones |
 
-Released tools: **10** (PDF and PDF conversion). Planned (backlog, not available): **490**.
+Released tools: **15** (PDF, PDF conversion, images). Planned (backlog, not available): **485**.
 
 | Tool | What it does |
 |---|---|
@@ -35,6 +36,10 @@ Released tools: **10** (PDF and PDF conversion). Planned (backlog, not available
 | JPG to PDF, PNG to PDF | One page per image; A4, Letter or image size; margins; phone photos turned upright (EXIF) |
 | PDF to PNG | Chosen pages at 72, 150 or 300 DPI; several pages download as one ZIP |
 | PDF to text | Plain text of chosen pages, with preview and copy; Chinese, Japanese and Korean text included |
+| JPG to PNG, PNG to JPG | Batch conversion; phone photos upright; background colour for transparency |
+| Resize image | JPG/PNG/WebP by percent, width, height, box or exact size; batch, keeps format |
+| Crop image | Draggable frame, aspect presets, exact pixels, keyboard support |
+| Compress JPG | Quality and optional longest side; never makes a file bigger |
 
 ## Requirements
 
@@ -87,6 +92,7 @@ tools/pdf/merge-pdf/        engine.ts · merge-pdf.worker.ts · MergePdfTool.tsx
 tools/pdf/page-ops/         shared engine, worker and UI for the page tools and PDF to PNG/text
 tools/pdf/images-to-pdf/    JPG/PNG to PDF engine (EXIF-aware), worker and UI
 tools/pdf/convert/          render sizing and text assembly for the PDF conversions
+tools/image/                image engine (Canvas in a worker), geometry and shared UI for the image tools
 tools/pdf/shared/           PDF loading, PDF.js document (thumbnails, PNG, text), ZIP packaging
 messages/{en,tr,ru}.json
 catalog/tool-catalog.json   500 planned tools (backlog)

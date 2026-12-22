@@ -32,6 +32,19 @@ const imagesToPdfTests = (slug: string) => [
   "tests/integration/images-to-pdf.fixtures.test.ts",
   `tests/e2e/${slug}.spec.ts`,
 ];
+const IMAGE_CODEC_ENGINE: ToolDefinition["engine"] = { library: "Canvas API · fflate 0.8.4", license: "Web standard · MIT", worker: true };
+const ANY_IMAGE = ["jpeg", "png", "webp"] as const;
+const imageFiles = (kinds: readonly ("jpeg" | "png" | "webp")[], maxFiles = 100): ToolDefinition["input"] => ({
+  type: "files",
+  kinds: [...kinds],
+  extensions: kinds.flatMap((k) => (k === "jpeg" ? [".jpg", ".jpeg", ".jfif"] : k === "png" ? [".png"] : [".webp"])),
+  mimeTypes: kinds.map((k) => `image/${k}`),
+  minFiles: 1,
+  maxFiles,
+  maxFileBytes: 50 * MB,
+  maxTotalBytes: maxFiles === 1 ? 50 * MB : 500 * MB,
+});
+const imageToolTests = (slug: string) => ["tests/unit/image-geometry.test.ts", `tests/e2e/${slug}.spec.ts`];
 const pageToolTests = (slug: string) => [
   "tests/unit/page-ops.engine.test.ts",
   "tests/unit/page-ranges.test.ts",
@@ -197,5 +210,75 @@ export const TOOLS: readonly ToolDefinition[] = [
     engine: IMAGE_ENGINE,
     related: ["jpg-to-pdf", "merge-pdf", "pdf-to-png", "reorder-pdf-pages"],
     tests: imagesToPdfTests("png-to-pdf"),
+  },
+  {
+    id: "T051",
+    slug: "jpg-to-png",
+    category: "image-conversion",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/jpg-to-png.spec.ts
+    icon: "Repeat2",
+    input: imageFiles(["jpeg"]),
+    output: { type: "file", mimeType: "image/png", extension: ".png" },
+    engine: IMAGE_CODEC_ENGINE,
+    related: ["png-to-jpg", "resize-image", "jpg-to-pdf", "compress-jpg"],
+    tests: imageToolTests("jpg-to-png"),
+  },
+  {
+    id: "T052",
+    slug: "png-to-jpg",
+    category: "image-conversion",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/png-to-jpg.spec.ts
+    icon: "Repeat2",
+    input: imageFiles(["png"]),
+    output: { type: "file", mimeType: "image/jpeg", extension: ".jpg" },
+    engine: IMAGE_CODEC_ENGINE,
+    related: ["jpg-to-png", "compress-jpg", "resize-image", "png-to-pdf"],
+    tests: imageToolTests("png-to-jpg"),
+  },
+  {
+    id: "T076",
+    slug: "resize-image",
+    category: "image-editing",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/resize-image.spec.ts
+    icon: "Scaling",
+    input: imageFiles(ANY_IMAGE),
+    output: { type: "file", mimeType: "image/*", extension: ".jpg/.png/.webp" },
+    engine: IMAGE_CODEC_ENGINE,
+    related: ["crop-image", "compress-jpg", "jpg-to-png", "png-to-jpg"],
+    tests: imageToolTests("resize-image"),
+  },
+  {
+    id: "T077",
+    slug: "crop-image",
+    category: "image-editing",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/crop-image.spec.ts
+    icon: "Crop",
+    input: imageFiles(ANY_IMAGE, 1),
+    output: { type: "file", mimeType: "image/*", extension: ".jpg/.png/.webp" },
+    engine: { ...IMAGE_CODEC_ENGINE, library: "Canvas API", license: "Web standard" },
+    related: ["resize-image", "compress-jpg", "jpg-to-png", "png-to-jpg"],
+    tests: imageToolTests("crop-image"),
+  },
+  {
+    id: "T080",
+    slug: "compress-jpg",
+    category: "image-editing",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/compress-jpg.spec.ts
+    icon: "Shrink",
+    input: imageFiles(["jpeg"]),
+    output: { type: "file", mimeType: "image/jpeg", extension: ".jpg" },
+    engine: IMAGE_CODEC_ENGINE,
+    related: ["resize-image", "png-to-jpg", "crop-image", "jpg-to-pdf"],
+    tests: imageToolTests("compress-jpg"),
   },
 ];

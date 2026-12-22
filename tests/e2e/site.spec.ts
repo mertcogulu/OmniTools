@@ -16,7 +16,7 @@ test.describe("site", () => {
 
   test("home shows real counts and only released tools", async ({ page }) => {
     await page.goto("/en/");
-    await expect(page.getByText("10 tools ready to use · 490 more on the roadmap")).toBeVisible();
+    await expect(page.getByText("15 tools ready to use · 485 more on the roadmap")).toBeVisible();
     await expect(page.getByRole("link", { name: /Merge PDF/ }).first()).toBeVisible();
     // Planned tools are never links.
     await expect(page.locator('a[href*="/tools/crop-pdf-pages"]')).toHaveCount(0);
@@ -112,6 +112,22 @@ test.describe("site", () => {
     await page.getByTestId("file-input").setInputFiles(fixture("text-3-pages.pdf"));
     await page.getByRole("button", { name: /^Extract text/ }).click();
     await expect(page.getByTestId("text-preview")).toBeVisible();
+    await expectNoSeriousA11yViolations(page);
+  });
+
+  test("no serious accessibility violations in the image tools (resize options, crop editor, results)", async ({ page }) => {
+    await page.goto("/en/tools/resize-image/");
+    await page.getByTestId("file-input").setInputFiles([fixture("photo-landscape.jpg"), fixture("pdf-named-as.jpg")]);
+    await expect(page.getByTestId("image-item").nth(1)).toContainText("isn't a");
+    await expectNoSeriousA11yViolations(page);
+    await page.goto("/en/tools/crop-image/");
+    await page.getByTestId("file-input").setInputFiles(fixture("photo-landscape.jpg"));
+    await expect(page.getByTestId("crop-frame")).toBeVisible();
+    await expectNoSeriousA11yViolations(page);
+    await page.goto("/en/tools/png-to-jpg/");
+    await page.getByTestId("file-input").setInputFiles(fixture("graphic.png"));
+    await page.getByRole("button", { name: "Convert to JPG" }).click();
+    await expect(page.getByTestId("result-list")).toBeVisible();
     await expectNoSeriousA11yViolations(page);
   });
 });
