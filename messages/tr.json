@@ -9199,6 +9199,127 @@
         "placeholder": "CSS yapıştırın veya bir dosya açın…",
         "output": "Küçültülmüş CSS"
       }
+    },
+    "http-status-code-reference": {
+      "name": "HTTP durum kodu başvurusu",
+      "short": "Kayıtlı her HTTP durum kodunu arayın: ne anlama geldiğini ve ne zaman kullanılacağını görün.",
+      "metaTitle": "HTTP durum kodları — anlamlarıyla tam liste",
+      "metaDescription": "Kayıtlı 62 HTTP durum kodunun tamamı, 100 Continue'dan 511'e açık açıklamalarla: numara veya kelimeyle arayın, sınıfa göre süzün, hangilerinin varsayılan olarak önbelleğe alınabildiğini ve hangilerinin kullanımdan kalktığını görün.",
+      "keywords": [
+        "http durum kodları",
+        "http durum kodu listesi",
+        "404 ne demek",
+        "http hata kodları",
+        "http yanıt kodları"
+      ],
+      "howTo": [
+        "Bir kod (404), sınıf (5xx) veya kelime (yönlendirme) yazın.",
+        "Ya da düğmelerle sınıfa göre süzün.",
+        "Anlamını okuyun, kodu ifadesiyle birlikte kopyalayın."
+      ],
+      "faq": [
+        {
+          "q": "Liste nereden geliyor?",
+          "a": "IANA HTTP Durum Kodu Kaydı'ndan; gerekçe ifadeleri ve tanımlayan belgeler kayıttaki gibidir. Temel kümeyi RFC 9110 tanımlar."
+        },
+        {
+          "q": "301 ile 308 (veya 302 ile 307) arasındaki fark ne?",
+          "a": "301 ve 302, yönlendirme izlenirken istemcilerin POST'u GET'e çevirmesine izin verir; 308 ve 307 aynı yöntemi ve gövdeyi gerektirir. 301 ve 308 kalıcı, 302 ve 307 geçicidir."
+        },
+        {
+          "q": "401 mi 403 mü?",
+          "a": "401, istekte geçerli kimlik doğrulaması olmadığı anlamına gelir; giriş yapmak işe yarayabilir. 403, sunucunun kim olduğunuzu bildiği (veya önemsemediği) hâlde reddettiği anlamına gelir."
+        },
+        {
+          "q": "Bir sunucuya bir şey gönderiliyor mu?",
+          "a": "Hayır. Başvurunun tamamı sayfanın içindedir ve arama tarayıcınızda yapılır; yazdığınız hiçbir şey bir yere gönderilmez."
+        }
+      ],
+      "ui": {
+        "search": "Ara",
+        "placeholder": "Kod veya kelime, örn. 404, 5xx, yönlendirme",
+        "classLabel": "Durum sınıfı",
+        "all": "Tümü",
+        "classes": {
+          "1": "Bilgi",
+          "2": "Başarılı",
+          "3": "Yönlendirme",
+          "4": "İstemci hatası",
+          "5": "Sunucu hatası"
+        },
+        "count": {
+          "one": "{count} durum kodu",
+          "other": "{count} durum kodu"
+        },
+        "retired": "yeni kullanım için değil",
+        "cacheable": "varsayılan olarak önbelleğe alınabilir",
+        "none": "Eşleşen durum kodu yok.",
+        "note": "Gerekçe ifadeleri ve belgeler IANA HTTP Durum Kodu Kaydı'ndaki gibidir. “Varsayılan olarak önbelleğe alınabilir”, önbelleklerin yanıtı açık tazelik başlıkları olmadan saklayabileceği anlamına gelir (RFC 9110).",
+        "codes": {
+          "100": "Sunucu istek başlıklarını aldı; istemci gövdeyi göndermelidir.",
+          "101": "Sunucu, Upgrade başlığında istenen protokole (örneğin WebSocket) geçiyor.",
+          "102": "WebDAV: istek hâlâ işleniyor. Güncel WebDAV'dan (RFC 4918) çıkarıldı; yeni kodda kullanmayın.",
+          "103": "Son yanıttan önce gönderilen ön başlıklar, genellikle Link ile ön yükleme.",
+          "200": "İstek başarılı oldu.",
+          "201": "İstek başarılı oldu ve yeni bir kaynak oluşturuldu; Location genellikle onu gösterir.",
+          "202": "İstek işlenmek üzere kabul edildi, işlem henüz bitmedi.",
+          "203": "Yanıt, içeriği dönüştüren bir vekil sunucudan geliyor ve kaynağınkinden farklı olabilir.",
+          "204": "Başarılı, döndürülecek gövde yok; DELETE veya kaydetme sonrasında yaygındır.",
+          "205": "Başarılı; istemci isteği gönderen formu veya görünümü sıfırlamalıdır.",
+          "206": "Range başlığıyla istendiği gibi kaynağın yalnızca bir kısmı gönderiliyor.",
+          "207": "WebDAV: gövde, birkaç kaynak için ayrı durumlar içerir.",
+          "208": "WebDAV: bu yanıtta daha önce listelenen üyeler tekrarlanmaz.",
+          "226": "Yanıt, kaynağa uygulanan örnek işlemlerinin (delta kodlama) sonucudur.",
+          "300": "Birden fazla gösterim var; istemci veya kullanıcı birini seçmelidir.",
+          "301": "Kaynağın Location'da verilen yeni ve kalıcı bir adresi var. İstemciler POST'u GET'e çevirebilir.",
+          "302": "Kaynak geçici olarak başka bir adreste. İstemciler POST'u GET'e çevirebilir.",
+          "303": "Sonucu Location'daki adresten GET ile alın; form POST'undan sonra yaygındır.",
+          "304": "Önbellekteki kopya hâlâ geçerli; gövde gönderilmez (koşullu istek).",
+          "305": "Güvenlik nedeniyle kullanımdan kaldırıldı; istemciler izlememelidir.",
+          "307": "Kaynak geçici olarak başka bir adreste; aynı yöntemi ve gövdeyi orada tekrarlayın.",
+          "308": "Kaynağın yeni ve kalıcı bir adresi var; aynı yöntemi ve gövdeyi orada tekrarlayın.",
+          "400": "Sunucu isteği hatalı biçimli olduğu için işleyemiyor.",
+          "401": "Kimlik doğrulama gerekli veya başarısız; WWW-Authenticate başlığı nasıl giriş yapılacağını söyler.",
+          "402": "Gelecekte kullanım için ayrıldı; bazı hizmetler ödeme gerektiğinde kullanır.",
+          "403": "Sunucu isteği anladı ama reddediyor; yeniden giriş yapmak işe yaramaz.",
+          "404": "Bu adreste hiçbir şey bulunamadı.",
+          "405": "Yöntem (örneğin POST) burada kullanılamaz; Allow izin verilen yöntemleri listeler.",
+          "406": "İsteğin Accept başlıklarına uyan bir gösterim yok.",
+          "407": "401 gibi, ancak istemcinin önce vekil sunucuda kimlik doğrulaması gerekir.",
+          "408": "Sunucu, istemcinin isteği göndermeyi bitirmesini beklemekten vazgeçti.",
+          "409": "İstek, kaynağın mevcut durumuyla çakışıyor; örneğin bir düzenleme çakışması.",
+          "410": "Kaynak bilerek kaldırıldı ve geri gelmeyecek.",
+          "411": "Sunucu bir Content-Length başlığı istiyor.",
+          "412": "İstek başlıklarındaki bir koşul (örneğin If-Match) sağlanmadı.",
+          "413": "İstek gövdesi sunucunun kabul ettiğinden büyük (eski adıyla “Payload Too Large”).",
+          "414": "Adres, sunucunun işleyeceğinden uzun.",
+          "415": "Gövdenin biçimi (Content-Type) bu kaynak için desteklenmiyor.",
+          "416": "İstenen Range karşılanamıyor; örneğin dosyanın sonunu aşıyor.",
+          "417": "Sunucu Expect istek başlığını karşılayamıyor.",
+          "418": "Ayrılmış: 1998'deki 1 Nisan şakası “I'm a teapot”tan (RFC 2324); HTTP'de kullanılmaz.",
+          "421": "İstek, bu ana makine adı için yanıt veremeyen bir sunucuya ulaştı.",
+          "422": "İstek doğru biçimli ama içeriği işlenemiyor; örneğin doğrulama başarısız.",
+          "423": "WebDAV: kaynak kilitli.",
+          "424": "WebDAV: işlem, bağlı olduğu başka bir işlem başarısız olduğu için başarısız oldu.",
+          "425": "Sunucu, yeniden oynatılabilecek bir isteği (TLS erken verisi) işleme riskini almıyor.",
+          "426": "İstemci, Upgrade başlığında belirtilen başka bir protokole geçmelidir.",
+          "428": "Sunucu, kaybolan güncellemeleri önlemek için koşullu istekler istiyor.",
+          "429": "İstemci belirli bir sürede çok fazla istek gönderdi; Retry-After ne zaman yeniden deneneceğini söyleyebilir.",
+          "431": "Bir başlık veya başlıkların tamamı çok büyük.",
+          "451": "Erişim, mahkeme kararı veya sansür gibi yasal nedenlerle engellendi.",
+          "500": "Sunucudaki beklenmeyen bir hata isteğin işlenmesini engelledi.",
+          "501": "Sunucu gereken işlevi desteklemiyor; örneğin bilinmeyen bir yöntem.",
+          "502": "Bir ağ geçidi veya vekil, arkasındaki sunucudan geçersiz bir yanıt aldı.",
+          "503": "Sunucu geçici olarak istekleri işleyemiyor (aşırı yük veya bakım).",
+          "504": "Bir ağ geçidi veya vekil, arkasındaki sunucudan zamanında yanıt alamadı.",
+          "505": "Sunucu isteğin HTTP sürümünü desteklemiyor.",
+          "506": "Sunucudaki içerik anlaşması yanlış yapılandırılmış ve döngüye giriyor.",
+          "507": "WebDAV: sunucu isteği tamamlamak için gerekeni saklayamıyor.",
+          "508": "WebDAV: sunucu isteği işlerken sonsuz bir döngü buldu.",
+          "510": "Eski: istek için ek uzantılar gerekiyor (RFC 2774, artık tarihî).",
+          "511": "Ağ önce giriş yapılmasını istiyor; genellikle Wi-Fi giriş sayfası."
+        }
+      }
     }
   }
 }

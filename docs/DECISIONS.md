@@ -676,3 +676,13 @@ property values untouched. **Minify** removes comments (keeping `/*!` licence co
 whitespace around selector combinators and commas, after `(` and before `)`, and the last semicolon
 in each block; optionally empty rules. It never rewrites values (no colour shortening or rule
 merging), so spaces that matter — `calc(1px + 2px)`, descendant selectors, `0 auto` — stay.
+
+## D-052 — HTTP status code reference (2026-12-23)
+The list is the IANA HTTP Status Code Registry: 62 codes with their registered reason phrases and
+defining documents (RFC 9110 for the core set); the unassigned 306 is left out. Each code has a
+short description written for this site in every language (in the message files, checked by a unit
+test to cover exactly the same codes). 102, 305, 418 and 510 are marked "not for new use" (removed
+from current WebDAV, deprecated, reserved and obsoleted respectively); codes that RFC 9110 lists as
+heuristically cacheable are marked. Search matches a number prefix ("40"), a class ("4xx") or all
+words in the phrase or the localised description, ignoring case and accents. The reference is
+static data in the page; nothing is fetched.

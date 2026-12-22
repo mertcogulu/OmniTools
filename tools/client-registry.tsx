@@ -172,6 +172,7 @@ const loaders = {
   "file-size-analyzer": dynamic(() => import("./archive/FileReportTools").then((m) => m.FileSizeTool), { ssr: false, loading: () => <ToolLoading /> }),
   "css-formatter": dynamic(() => import("./dev/CssTools").then((m) => m.CssFormatterTool), { ssr: false, loading: () => <ToolLoading /> }),
   "css-minifier": dynamic(() => import("./dev/CssTools").then((m) => m.CssMinifierTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "http-status-code-reference": dynamic(() => import("./web/HttpStatusTool").then((m) => m.HttpStatusTool), { ssr: false, loading: () => <ToolLoading /> }),
   "qr-code-generator": dynamic(() => import("./qr/QrTool").then((m) => m.QrTool), { ssr: false, loading: () => <ToolLoading /> }),
 } as unknown as Record<string, ComponentType<ToolUiProps<InputSpec>>>;
 
