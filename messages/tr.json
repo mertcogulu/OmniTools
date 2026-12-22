@@ -671,6 +671,28 @@
         "hslLegacy": "HSL (eski, virgüllü)"
       },
       "alphaNote": "Renk kısmen saydam; önizleme onu dama deseni üzerinde gösterir."
+    },
+    "ip": {
+      "kinds": {
+        "unspecified": "Belirtilmemiş adres",
+        "this-network": "“Bu ağ” (0.0.0.0/8)",
+        "private": "Özel (RFC 1918)",
+        "shared": "Paylaşılan adres alanı (operatör NAT'ı)",
+        "loopback": "Geri döngü (loopback)",
+        "link-local": "Bağlantı yerel (link-local)",
+        "ietf": "IETF protokol tahsisleri",
+        "documentation": "Belgeleme (yalnızca örnekler)",
+        "benchmarking": "Performans testi",
+        "multicast": "Çoklu yayın (multicast)",
+        "reserved": "Ayrılmış",
+        "broadcast": "Sınırlı yayın (broadcast)",
+        "ipv4-mapped": "IPv4 eşlemeli IPv6",
+        "nat64": "NAT64 (IPv4 çevirisi)",
+        "teredo": "Teredo tünelleme",
+        "6to4": "6to4 tünelleme",
+        "unique-local": "Benzersiz yerel (özel)",
+        "global": "Genel (global unicast)"
+      }
     }
   },
   "home": {
@@ -5873,6 +5895,225 @@
           "other": "{urls} bağlantının {changed} tanesinden {count} parametre kaldırıldı."
         },
         "result": "Temiz bağlantılar"
+      }
+    },
+    "ipv4-subnet-calculator": {
+      "name": "IPv4 alt ağ hesaplayıcı",
+      "short": "Herhangi bir IPv4 alt ağının ağ, yayın, ana makine aralığı, maske ve joker maskesi.",
+      "metaTitle": "IPv4 alt ağ hesaplayıcı — CIDR, ağ maskesi, ana makine aralığı",
+      "metaDescription": "Bir IPv4 alt ağının ağ ve yayın adresini, kullanılabilir ana makine aralığını ve sayısını, alt ağ ve joker maskelerini ikili olarak da hesaplayın; ağı daha küçük alt ağlara bölün. Gizli, tarayıcınızda.",
+      "keywords": [
+        "alt ağ hesaplama",
+        "subnet hesaplama",
+        "cidr hesaplama",
+        "ağ maskesi hesaplama",
+        "wildcard maske"
+      ],
+      "howTo": [
+        "Önekli (/24) veya maskeli (255.255.255.0) bir IP adresi girin.",
+        "Ağı, yayın adresini, ana makine aralığını ve maskeleri okuyun.",
+        "İsterseniz ağı daha küçük alt ağlara bölün."
+      ],
+      "faq": [
+        {
+          "q": "Neden kullanılabilir ana makine 2 eksik?",
+          "a": "IPv4'te ilk adres ağı, son adres yayını belirtir; ikisi de bir cihaza verilemez. /31 ve /32 istisnadır."
+        },
+        {
+          "q": "Joker maske nedir?",
+          "a": "Alt ağ maskesinin tersidir; yönlendirici erişim listelerinde ve OSPF'te kullanılır: /24 için 0.0.0.255."
+        },
+        {
+          "q": "Adres türü ne anlama geliyor?",
+          "a": "Adresin genel mi yoksa özel bir aralıkta mı olduğunu: özel (10/8, 172.16/12, 192.168/16), geri döngü, bağlantı yerel, operatör NAT'ı, belgeleme vb."
+        },
+        {
+          "q": "Adreslerim bir yere gönderiliyor mu?",
+          "a": "Hayır. Tüm hesaplamalar tarayıcınızda yapılır; adresler gönderilmez, sorgulanmaz veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "address": "Önek veya maskeyle IP adresi",
+        "prefix": "Önek",
+        "hint": "Örneğin 192.168.1.10/24, 10.0.0.1 255.255.255.0 veya 2001:db8::/48.",
+        "invalid": "Geçerli bir adres ve önek girin.",
+        "network": "Ağ",
+        "broadcast": "Yayın (broadcast) adresi",
+        "hostRange": "Kullanılabilir ana makine aralığı",
+        "totalAddresses": "Toplam adres",
+        "usableHosts": "Kullanılabilir ana makine",
+        "mask": "Alt ağ maskesi",
+        "wildcard": "Joker (wildcard) maske",
+        "binaryMask": "İkili maske",
+        "binaryAddress": "İkili adres",
+        "integer": "Tam sayı ve onaltılık",
+        "ipClass": "Tarihsel sınıf",
+        "type": "Adres türü",
+        "note31": "/31 noktadan noktaya bağlantıdır: iki adres de kullanılabilir (RFC 3021).",
+        "note32": "/32 tek bir ana makinedir.",
+        "split": "Daha küçük alt ağlara böl",
+        "splitInto": "Alt ağ boyutu",
+        "splitLimit": "{total} alt ağdan ilk {n} tanesi gösteriliyor."
+      }
+    },
+    "ipv6-subnet-calculator": {
+      "name": "IPv6 alt ağ hesaplayıcı",
+      "short": "Herhangi bir IPv6 önekinin ağı, aralığı ve boyutu; kısa ve açık yazımla.",
+      "metaTitle": "IPv6 alt ağ hesaplayıcı — önek, aralık, /64 sayısı",
+      "metaDescription": "Bir IPv6 önekinin ağını, ilk ve son adresini, kesin adres sayısını ve /64 alt ağ sayısını kısa ve tam yazımla hesaplayın; öneki daha küçüklerine bölün. Gizli, tarayıcınızda.",
+      "keywords": [
+        "ipv6 alt ağ hesaplama",
+        "ipv6 cidr hesaplama",
+        "ipv6 önek hesaplama",
+        "ipv6 aralık",
+        "ipv6 açma"
+      ],
+      "howTo": [
+        "2001:db8::/48 gibi önekli bir IPv6 adresi girin.",
+        "Ağı, aralığı ve boyutu okuyun.",
+        "İsterseniz öneki daha küçüklerine bölün."
+      ],
+      "faq": [
+        {
+          "q": "Neden yayın adresi yok?",
+          "a": "IPv6'da yayın yoktur; önekteki her adres kullanılabilir ve yayının yerini çoklu yayın alır."
+        },
+        {
+          "q": "Neden /64?",
+          "a": "IPv6 yerel ağlarının çoğu, cihazların kendi adreslerini oluşturabilmesi (SLAAC) için /64 kullanır."
+        },
+        {
+          "q": "Adres nasıl yazılıyor?",
+          "a": "Standart kısa biçimde (RFC 5952): küçük harf, baştaki sıfırlar atılır, en uzun sıfır grubu dizisi :: olur. Tam biçim de gösterilir."
+        },
+        {
+          "q": "Adreslerim bir yere gönderiliyor mu?",
+          "a": "Hayır. Tüm hesaplamalar tarayıcınızda yapılır; adresler gönderilmez, sorgulanmaz veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "address": "Önek veya maskeyle IP adresi",
+        "prefix": "Önek",
+        "hint": "Örneğin 192.168.1.10/24, 10.0.0.1 255.255.255.0 veya 2001:db8::/48.",
+        "invalid": "Geçerli bir adres ve önek girin.",
+        "network": "Ağ",
+        "hostRange": "Kullanılabilir ana makine aralığı",
+        "totalAddresses": "Toplam adres",
+        "usableHosts": "Kullanılabilir ana makine",
+        "mask": "Alt ağ maskesi",
+        "type": "Adres türü",
+        "expanded": "Ağ, tam açık yazım",
+        "lastExpanded": "Son adres, tam açık yazım",
+        "subnets64": "/64 alt ağ sayısı",
+        "split": "Daha küçük alt ağlara böl",
+        "splitInto": "Alt ağ boyutu",
+        "splitLimit": "{total} alt ağdan ilk {n} tanesi gösteriliyor."
+      }
+    },
+    "cidr-range-calculator": {
+      "name": "CIDR aralık hesaplayıcı",
+      "short": "Bir CIDR bloğunu adres aralığına, bir aralığı CIDR bloklarına çevirin.",
+      "metaTitle": "CIDR aralık hesaplayıcı — CIDR'dan aralığa, aralıktan CIDR'a",
+      "metaDescription": "Bir CIDR bloğunu ilk ve son adresine ya da bir IP adres aralığını onu tam kapsayan en az sayıda CIDR bloğuna çevirin; IPv4 ve IPv6 için. Gizli, tarayıcınızda.",
+      "keywords": [
+        "cidr ip aralığı",
+        "ip aralığını cidr'a çevirme",
+        "cidr aralık hesaplama",
+        "cidr dönüştürücü",
+        "ip aralığı özetleme"
+      ],
+      "howTo": [
+        "Bir CIDR bloğu veya iki adreslik bir aralık girin.",
+        "İlk ve son adresi ya da blok listesini okuyun.",
+        "Sonucu güvenlik duvarınız veya yapılandırmanız için kopyalayın."
+      ],
+      "faq": [
+        {
+          "q": "Bir aralık neden birkaç blok gerektiriyor?",
+          "a": "Bir CIDR bloğu her zaman kendi boyutunun sınırında başlar; bu yüzden çoğu aralık farklı boyutlarda birkaç blok gerektirir. Liste mümkün olan en kısadır."
+        },
+        {
+          "q": "IPv6 ile çalışıyor mu?",
+          "a": "Evet, aynı yazımla: 2001:db8::/120 veya 2001:db8::1 - 2001:db8::ff."
+        },
+        {
+          "q": "Aralığı ters yazabilir miyim?",
+          "a": "Evet; küçük adres başlangıç kabul edilir."
+        },
+        {
+          "q": "Adreslerim bir yere gönderiliyor mu?",
+          "a": "Hayır. Tüm hesaplamalar tarayıcınızda yapılır; adresler gönderilmez, sorgulanmaz veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "input": "CIDR bloğu veya adres aralığı",
+        "hint": "Aralığını görmek için 10.0.0.0/22 gibi bir blok, onu kapsayan CIDR bloklarını görmek için 10.0.0.5 - 10.0.0.20 gibi bir aralık girin. IPv6 da çalışır.",
+        "invalid": "Bir CIDR bloğu veya tireyle ayrılmış iki adres girin.",
+        "mixed": "Aralığın iki ucu aynı IP sürümünde olmalıdır.",
+        "addresses": "{n} adres",
+        "first": "İlk adres",
+        "last": "Son adres",
+        "asRange": "Aralık olarak",
+        "blocks": {
+          "one": "{count} CIDR bloğu",
+          "other": "{count} CIDR bloğu"
+        },
+        "truncated": "İlk {n} blok gösteriliyor."
+      }
+    },
+    "ip-address-validator": {
+      "name": "IP adresi doğrulayıcı",
+      "short": "IPv4 ve IPv6 adres listesini denetleyin ve türlerini görün.",
+      "metaTitle": "IP adresi doğrulayıcı — IPv4 ve IPv6 adresi kontrolü",
+      "metaDescription": "Birçok IPv4 ve IPv6 adresini aynı anda doğrulayın; normalleştirilmiş biçimi ve her birinin genel, özel, geri döngü, bağlantı yerel vb. olup olmadığını, geçersizse nedenini görün. Gizli, tarayıcınızda.",
+      "keywords": [
+        "ip adresi doğrulama",
+        "ipv4 doğrulama",
+        "ipv6 doğrulama",
+        "ip adresi kontrol",
+        "ip geçerlilik"
+      ],
+      "howTo": [
+        "Her satıra bir adres yapıştırın.",
+        "Hangilerinin geçerli olduğunu ve IP sürümlerini görün.",
+        "Normalleştirilmiş biçimi ve adres türünü okuyun."
+      ],
+      "faq": [
+        {
+          "q": "10.01.0.1 neden reddediliyor?",
+          "a": "Baştaki sıfırlı sayılar belirsizdir: bazı yazılımlar onları sekizli okur, yani 010, 8 anlamına gelebilir. Kaçınmak en iyisidir."
+        },
+        {
+          "q": "IPv6 bölge kimlikleri kabul ediliyor mu?",
+          "a": "Evet, fe80::1%eth0 gibi; bölge korunur."
+        },
+        {
+          "q": "Adresin çevrim içi olup olmadığını denetliyor mu?",
+          "a": "Hayır. Yalnızca biçimi ve adres türünü denetler; ağ üzerinden hiçbir şey gönderilmez."
+        },
+        {
+          "q": "Adreslerim bir yere gönderiliyor mu?",
+          "a": "Hayır. Tüm hesaplamalar tarayıcınızda yapılır; adresler gönderilmez, sorgulanmaz veya kaydedilmez."
+        }
+      ],
+      "ui": {
+        "input": "IP adresleri",
+        "hint": "Her satıra bir adres, IPv4 veya IPv6.",
+        "summary": "{total} adresten {valid} tanesi geçerli",
+        "columns": {
+          "input": "Girdi",
+          "result": "Sonuç",
+          "normalized": "Normalleştirilmiş",
+          "type": "Tür veya sorun"
+        },
+        "invalidLabel": "geçersiz",
+        "reasons": {
+          "empty": "Boş",
+          "leading-zero": "Bir sayıda baştaki sıfır (belirsiz: bazı sistemler sekizli okur)",
+          "octet-range": "Bir sayı 255'ten büyük",
+          "format": "IPv4 veya IPv6 adresi değil"
+        },
+        "note": "IPv6 standart kısa biçimde (RFC 5952) gösterilir. Ana makine adları sorgulanmaz."
       }
     }
   }
