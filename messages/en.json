@@ -998,6 +998,29 @@
         "unclosed_block": "a { opened here is never closed."
       },
       "note": "Selectors, values and their order are kept exactly as written; only whitespace, comments and punctuation that CSS ignores change."
+    },
+    "imageData": {
+      "notImage": "This isn't an image the tool recognises (PNG, JPG, GIF, WebP, BMP, ICO, AVIF or SVG).",
+      "accepted": "PNG, JPG, GIF, WebP, BMP, ICO, AVIF or SVG — checked by content.",
+      "rasterAccepted": "PNG, JPG, GIF, WebP or BMP — checked by content.",
+      "svgNoSize": "no fixed size",
+      "base64Size": "{size} as Base64",
+      "formatLabel": "Output",
+      "formats": {
+        "data-uri": "Data URI",
+        "base64": "Base64 only",
+        "html": "HTML <img>",
+        "css": "CSS background",
+        "markdown": "Markdown"
+      },
+      "alt": "Alternative text",
+      "largeNote": "Base64 is about a third larger than the file, and inlined images aren't cached separately: it suits small icons and logos best.",
+      "pasteHint": "Paste plain or URL-safe Base64, or a data URI — also inside an HTML src, CSS url() or Markdown image.",
+      "tooLong": "That's more than {count} characters.",
+      "invalid": "This isn't valid Base64. Check that nothing was cut off when copying.",
+      "mismatch": "The text says {declared}, but the data is a {actual} image; the download uses the real type.",
+      "damaged": "The image is damaged or cut off: your browser can't display it.",
+      "at": "Pixel {x}, {y}"
     }
   },
   "home": {
@@ -11241,6 +11264,120 @@
         "resultTitle": "Your images are ready",
         "suffix": "border",
         "zipName": "bordered-images"
+      }
+    },
+    "image-to-base64": {
+      "name": "Image to Base64",
+      "short": "Turn an image into Base64, a data URI or an HTML/CSS snippet.",
+      "metaTitle": "Image to Base64 — convert images to data URIs online, free",
+      "metaDescription": "Convert PNG, JPG, GIF, WebP, SVG and other images to Base64 in your browser: plain Base64, data URI, HTML <img>, CSS background or Markdown. No upload.",
+      "keywords": [
+        "image to base64",
+        "png to base64",
+        "convert image to data uri",
+        "base64 image encoder",
+        "svg to base64"
+      ],
+      "howTo": [
+        "Choose or drop an image.",
+        "Pick the output: data URI, plain Base64, HTML, CSS or Markdown.",
+        "Copy the result or download it as a text file."
+      ],
+      "faq": [
+        {
+          "q": "Is my image uploaded?",
+          "a": "No. Your browser reads it on your device; nothing is sent to a server."
+        },
+        {
+          "q": "When should I inline an image?",
+          "a": "For small icons and logos in emails, single-file pages or CSS, where one fewer request matters. Large photos are better as normal files: Base64 is about 33% bigger and isn't cached separately."
+        },
+        {
+          "q": "Is the type detected from the file name?",
+          "a": "No, from the content: a PNG named .jpg still gets image/png, so browsers show it correctly."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Drop an image here",
+        "addFile": "Choose an image",
+        "resultTitle": "Result"
+      }
+    },
+    "base64-to-image": {
+      "name": "Base64 to image",
+      "short": "Decode Base64 or a data URI back into an image file.",
+      "metaTitle": "Base64 to image — decode Base64 images online, free and private",
+      "metaDescription": "Paste Base64 or a data URI and see the image, its real type and size, then download it. Works with HTML, CSS and Markdown snippets. Nothing is uploaded.",
+      "keywords": [
+        "base64 to image",
+        "base64 to png",
+        "decode base64 image",
+        "data uri to image",
+        "base64 image viewer"
+      ],
+      "howTo": [
+        "Paste the Base64 text or data URI.",
+        "Check the preview, type and size.",
+        "Download the image."
+      ],
+      "faq": [
+        {
+          "q": "Is my text uploaded?",
+          "a": "No. Your browser decodes it on your device; nothing is sent to a server."
+        },
+        {
+          "q": "What if the data URI says the wrong type?",
+          "a": "The tool identifies the image from its bytes and tells you when the text disagrees; the download gets the real type and extension."
+        },
+        {
+          "q": "Is it safe to open an SVG this way?",
+          "a": "The preview shows the SVG as a picture, where browsers never run scripts. The downloaded file is the SVG exactly as pasted, so only open it in apps you trust."
+        }
+      ],
+      "ui": {
+        "inputLabel": "Base64 or data URI",
+        "previewAlt": "Decoded image",
+        "download": "Download {name}"
+      }
+    },
+    "image-color-picker": {
+      "name": "Image color picker",
+      "short": "Pick exact colors from any image as HEX, RGB and HSL.",
+      "metaTitle": "Image color picker — get HEX and RGB colors from a picture, free",
+      "metaDescription": "Pick colors from photos, screenshots and logos in your browser: hover to preview, click to pick, copy HEX, RGB or HSL. Keyboard friendly, nothing uploaded.",
+      "keywords": [
+        "image color picker",
+        "color picker from image",
+        "get color from image",
+        "hex color from picture",
+        "eyedropper online"
+      ],
+      "howTo": [
+        "Choose or drop an image.",
+        "Hover over it and click (or tap) where you want the color.",
+        "Copy the HEX, RGB or HSL value, or all picked colors at once."
+      ],
+      "faq": [
+        {
+          "q": "Is my image uploaded?",
+          "a": "No. Your browser reads it on your device; nothing is sent to a server."
+        },
+        {
+          "q": "Are the colors exact?",
+          "a": "Yes: each value is the pixel as stored in the file, at full size, not a scaled preview. Phone photos are turned upright first."
+        },
+        {
+          "q": "Does it work without a mouse?",
+          "a": "Yes. Focus the image, move with the arrow keys (Shift moves 10 pixels) and press Enter to pick."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Drop an image here",
+        "addFile": "Choose an image",
+        "canvasLabel": "Image: click or tap to pick a color",
+        "help": "Hover to preview, click or tap to pick. With the keyboard: arrow keys move (Shift for 10 px), Enter picks.",
+        "picked": "Picked colors",
+        "copyAll": "Copy all"
       }
     }
   }

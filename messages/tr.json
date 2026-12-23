@@ -998,6 +998,29 @@
         "unclosed_block": "burada açılan bir { hiç kapatılmamış."
       },
       "note": "Seçiciler, değerler ve sıraları tam yazıldığı gibi korunur; yalnızca CSS'in yok saydığı boşluklar, yorumlar ve noktalama değişir."
+    },
+    "imageData": {
+      "notImage": "Bu, aracın tanıdığı bir görsel değil (PNG, JPG, GIF, WebP, BMP, ICO, AVIF veya SVG).",
+      "accepted": "PNG, JPG, GIF, WebP, BMP, ICO, AVIF veya SVG — içeriğe göre kontrol edilir.",
+      "rasterAccepted": "PNG, JPG, GIF, WebP veya BMP — içeriğe göre kontrol edilir.",
+      "svgNoSize": "sabit boyutu yok",
+      "base64Size": "Base64 olarak {size}",
+      "formatLabel": "Çıktı",
+      "formats": {
+        "data-uri": "Data URI",
+        "base64": "Yalnızca Base64",
+        "html": "HTML <img>",
+        "css": "CSS arka planı",
+        "markdown": "Markdown"
+      },
+      "alt": "Alternatif metin",
+      "largeNote": "Base64 dosyadan yaklaşık üçte bir daha büyüktür ve satır içi görseller ayrıca önbelleğe alınmaz: en çok küçük simgeler ve logolar için uygundur.",
+      "pasteHint": "Düz veya URL güvenli Base64 ya da bir data URI yapıştırın — HTML src, CSS url() veya Markdown görseli içinde de olabilir.",
+      "tooLong": "Bu, {count} karakterden fazla.",
+      "invalid": "Bu geçerli bir Base64 değil. Kopyalarken bir kısmın kesilmediğini kontrol edin.",
+      "mismatch": "Metin {declared} diyor, ancak veri bir {actual} görseli; indirme gerçek türü kullanır.",
+      "damaged": "Görsel bozuk veya kesik: tarayıcınız gösteremiyor.",
+      "at": "Piksel {x}, {y}"
     }
   },
   "home": {
@@ -11241,6 +11264,120 @@
         "resultTitle": "Görselleriniz hazır",
         "suffix": "kenarlikli",
         "zipName": "kenarlikli-gorseller"
+      }
+    },
+    "image-to-base64": {
+      "name": "Görselden Base64'e",
+      "short": "Bir görseli Base64'e, data URI'ye veya HTML/CSS koduna dönüştürün.",
+      "metaTitle": "Görselden Base64'e — görselleri çevrimiçi data URI'ye dönüştürün, ücretsiz",
+      "metaDescription": "PNG, JPG, GIF, WebP, SVG ve diğer görselleri tarayıcınızda Base64'e dönüştürün: düz Base64, data URI, HTML <img>, CSS arka planı veya Markdown. Yükleme yok.",
+      "keywords": [
+        "görselden base64",
+        "png base64",
+        "görseli data uri yapma",
+        "base64 görsel kodlayıcı",
+        "svg base64"
+      ],
+      "howTo": [
+        "Bir görsel seçin veya bırakın.",
+        "Çıktıyı seçin: data URI, düz Base64, HTML, CSS veya Markdown.",
+        "Sonucu kopyalayın veya metin dosyası olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Görselim yükleniyor mu?",
+          "a": "Hayır. Tarayıcınız onu cihazınızda okur; hiçbir şey sunucuya gönderilmez."
+        },
+        {
+          "q": "Bir görseli ne zaman satır içine almalıyım?",
+          "a": "E-postalardaki, tek dosyalık sayfalardaki veya CSS'teki küçük simgeler ve logolar için; bir istek eksik olması önemli olduğunda. Büyük fotoğraflar normal dosya olarak daha iyidir: Base64 yaklaşık %33 daha büyüktür ve ayrıca önbelleğe alınmaz."
+        },
+        {
+          "q": "Tür dosya adından mı algılanıyor?",
+          "a": "Hayır, içerikten: .jpg adlı bir PNG yine image/png alır, böylece tarayıcılar onu doğru gösterir."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Bir görseli buraya bırakın",
+        "addFile": "Görsel seç",
+        "resultTitle": "Sonuç"
+      }
+    },
+    "base64-to-image": {
+      "name": "Base64'ten görsele",
+      "short": "Base64'ü veya bir data URI'yi yeniden görsel dosyasına çözün.",
+      "metaTitle": "Base64'ten görsele — Base64 görselleri çevrimiçi çözün, ücretsiz",
+      "metaDescription": "Base64 veya bir data URI yapıştırın; görseli, gerçek türünü ve boyutunu görün, sonra indirin. HTML, CSS ve Markdown kodlarıyla da çalışır. Hiçbir şey yüklenmez.",
+      "keywords": [
+        "base64 görsel",
+        "base64 png",
+        "base64 görsel çözme",
+        "data uri görsel",
+        "base64 görsel görüntüleyici"
+      ],
+      "howTo": [
+        "Base64 metnini veya data URI'yi yapıştırın.",
+        "Önizlemeyi, türü ve boyutu kontrol edin.",
+        "Görseli indirin."
+      ],
+      "faq": [
+        {
+          "q": "Metnim yükleniyor mu?",
+          "a": "Hayır. Tarayıcınız onu cihazınızda çözer; hiçbir şey sunucuya gönderilmez."
+        },
+        {
+          "q": "Data URI yanlış tür söylüyorsa ne olur?",
+          "a": "Araç görseli baytlarından tanır ve metin uyuşmadığında söyler; indirilen dosya gerçek türü ve uzantıyı alır."
+        },
+        {
+          "q": "SVG'yi bu şekilde açmak güvenli mi?",
+          "a": "Önizleme SVG'yi bir resim olarak gösterir; tarayıcılar orada betik çalıştırmaz. İndirilen dosya yapıştırıldığı haliyle SVG'dir, bu yüzden yalnızca güvendiğiniz uygulamalarda açın."
+        }
+      ],
+      "ui": {
+        "inputLabel": "Base64 veya data URI",
+        "previewAlt": "Çözülen görsel",
+        "download": "{name} indir"
+      }
+    },
+    "image-color-picker": {
+      "name": "Görsel renk seçici",
+      "short": "Herhangi bir görselden tam renkleri HEX, RGB ve HSL olarak alın.",
+      "metaTitle": "Görsel renk seçici — resimden HEX ve RGB renklerini alın, ücretsiz",
+      "metaDescription": "Fotoğraflardan, ekran görüntülerinden ve logolardan tarayıcınızda renk seçin: önizleme için üzerine gelin, seçmek için tıklayın, HEX, RGB veya HSL kopyalayın. Klavyeyle kullanılabilir, yükleme yok.",
+      "keywords": [
+        "görsel renk seçici",
+        "resimden renk seçme",
+        "görselden renk alma",
+        "resimden hex renk",
+        "çevrimiçi damlalık"
+      ],
+      "howTo": [
+        "Bir görsel seçin veya bırakın.",
+        "Üzerine gelin ve rengini istediğiniz yere tıklayın (veya dokunun).",
+        "HEX, RGB veya HSL değerini ya da seçilen tüm renkleri birden kopyalayın."
+      ],
+      "faq": [
+        {
+          "q": "Görselim yükleniyor mu?",
+          "a": "Hayır. Tarayıcınız onu cihazınızda okur; hiçbir şey sunucuya gönderilmez."
+        },
+        {
+          "q": "Renkler tam mı?",
+          "a": "Evet: her değer, küçültülmüş bir önizleme değil, dosyada saklandığı haliyle tam boyuttaki pikseldir. Telefon fotoğrafları önce dik konuma getirilir."
+        },
+        {
+          "q": "Fare olmadan çalışır mı?",
+          "a": "Evet. Görsele odaklanın, ok tuşlarıyla hareket edin (Shift 10 piksel taşır) ve seçmek için Enter'a basın."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Bir görseli buraya bırakın",
+        "addFile": "Görsel seç",
+        "canvasLabel": "Görsel: renk seçmek için tıklayın veya dokunun",
+        "help": "Önizleme için üzerine gelin, seçmek için tıklayın veya dokunun. Klavyeyle: ok tuşları taşır (10 px için Shift), Enter seçer.",
+        "picked": "Seçilen renkler",
+        "copyAll": "Tümünü kopyala"
       }
     }
   }

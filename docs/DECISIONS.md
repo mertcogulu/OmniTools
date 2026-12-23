@@ -836,3 +836,16 @@ transparent, which the tool says before running. Borders are added outside the i
 rectangles (`frameRects`, unit-tested), so transparent areas inside stay transparent and the output
 grows by twice the width; the size check covers the framed size.
 
+## D-061 — Image ⇄ Base64 and the image color picker (2026-12-23)
+T071, T072 and T097 live in `tools/image/Base64ColorTools.tsx`, with the encoding and decoding in
+`tools/image/base64.ts` (unit-tested). The image type always comes from the bytes: PNG, JPG, GIF,
+WebP and BMP use the shared signatures; ICO, AVIF and SVG (an XML root `<svg>`) are recognised
+here, and a data URI whose declared type disagrees is flagged and downloaded with the real type.
+Pasted text may be plain or URL-safe Base64 or a data URI, also inside an HTML `src`, CSS `url()`
+or Markdown image, and URL-encoded SVG data URIs decode too. Encoding is chunked, since `btoa` of a
+spread array overflows the stack on large files; input is capped at 10 MB (≈13 MB of text), and the
+tool notes that inlining suits small images. A decoded SVG is only previewed through `<img>`,
+where browsers never run scripts. The color picker reads the full-size, upright pixels once into
+`ImageData` and samples them under the pointer (hover previews, click picks) or a keyboard cursor
+(arrows, Shift for 10 px, Enter); values are shown as HEX, RGB and HSL with the color tools' formatters.
+
