@@ -1100,3 +1100,11 @@ the locale), used for the triangle type, gear direction and errors. Lengths are 
 result is in the unit typed) rather than adding a unit picker; density uses SI units (kg, m³,
 kg/m³) and also states g/cm³. A triangle needs the two shorter sides to add up to more than the
 longest; degenerate input is reported, not drawn.
+
+## D-085 — CSS generators write plain, modern CSS (2026-12-24)
+T358–T360 and T370–T372. Generators give a live preview and plain CSS text to copy or download
+(`text/css`). Colours are validated with the existing colour parser and written as HEX when opaque
+and as `rgb(r g b / a%)` otherwise; invalid colours block the output rather than producing broken
+CSS. Gradient stops are sorted by position. Border radius uses the shortest valid shorthand. No
+vendor prefixes: every property used is supported unprefixed by all current browsers. The type
+scale names steps `--step-n` (base 0), a common convention, rather than heading names.

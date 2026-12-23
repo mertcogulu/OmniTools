@@ -14358,6 +14358,328 @@
           "scale": "1:{n} ölçekte; sonuç yazdığınız birimde."
         }
       }
+    },
+    "color-gradient-generator": {
+      "name": "CSS gradyan oluşturucu",
+      "short": "Canlı önizlemeyle doğrusal, dairesel ve konik gradyanlar oluşturun.",
+      "metaTitle": "CSS gradyan oluşturucu — doğrusal, dairesel ve konik, önizlemeli",
+      "metaDescription": "Renkleri ve konumlarını seçin, doğrusal, dairesel veya konik türü belirleyin ve CSS arka planını canlı önizlemeyle kopyalayın. Ücretsiz, gizli, kayıt yok.",
+      "keywords": [
+        "css gradyan oluşturucu",
+        "linear gradient",
+        "radial gradient css",
+        "konik gradyan",
+        "arka plan gradyanı"
+      ],
+      "howTo": [
+        "Gradyan türünü ve açısını seçin.",
+        "Her rengi ve konumunu ayarlayın; en fazla 8 renk ekleyin.",
+        "CSS'i kopyalayın veya .css dosyası olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. CSS tarayıcınızda üretilir; girdiğiniz hiçbir şey yüklenmez veya saklanmaz."
+        },
+        {
+          "q": "Hangi renk biçimlerini kullanabilirim?",
+          "a": "HEX, rgb() ve hsl(); saydamlıklı veya saydamlıksız. Opak renkler HEX, saydam olanlar rgb() olarak yazılır."
+        },
+        {
+          "q": "Tüm tarayıcılarda çalışır mı?",
+          "a": "Doğrusal ve dairesel gradyanlar her yerde çalışır; konik gradyanlar tüm güncel tarayıcılarda çalışır."
+        },
+        {
+          "q": "Renkler nasıl sıralanıyor?",
+          "a": "Eklediğiniz sıradan bağımsız olarak konuma göre."
+        }
+      ],
+      "ui": {
+        "preview": "Önizleme",
+        "css": "CSS",
+        "download": ".css indir",
+        "invalidColor": "Bu araç bu rengi anlamıyor. #3b82f6 veya rgb(59 130 246 / 0.5) deneyin.",
+        "type": "Tür",
+        "linear": "Doğrusal",
+        "radial": "Dairesel",
+        "conic": "Konik",
+        "angle": "Açı",
+        "shape": "Biçim",
+        "circle": "Daire",
+        "ellipse": "Elips",
+        "stops": "Renk durakları",
+        "stopColor": "Renk {n}",
+        "stopAt": "Konum {n}",
+        "removeStop": "{n}. rengi kaldır",
+        "addStop": "Renk ekle"
+      }
+    },
+    "css-box-shadow-generator": {
+      "name": "CSS kutu gölgesi oluşturucu",
+      "short": "Canlı önizlemeyle katmanlı kutu gölgeleri tasarlayın.",
+      "metaTitle": "CSS box-shadow oluşturucu — önizlemeli katmanlı gölgeler",
+      "metaDescription": "En fazla 6 gölge katmanı için kaydırma, bulanıklık, yayılma, renk ve iç gölge ayarlayın ve box-shadow CSS'ini canlı önizlemeyle kopyalayın. Ücretsiz ve gizli.",
+      "keywords": [
+        "box shadow oluşturucu",
+        "css box-shadow",
+        "gölge css",
+        "iç gölge",
+        "katmanlı gölge"
+      ],
+      "howTo": [
+        "Kaydırmayı, bulanıklığı, yayılmayı ve rengi ayarlayın.",
+        "Daha yumuşak ve gerçekçi gölgeler için katman ekleyin.",
+        "CSS'i kopyalayın veya indirin."
+      ],
+      "faq": [
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. CSS tarayıcınızda üretilir; girdiğiniz hiçbir şey yüklenmez veya saklanmaz."
+        },
+        {
+          "q": "Neden birden çok katman?",
+          "a": "Gerçek gölgeler nesneye yakın yerde keskin, uzakta yumuşaktır; farklı bulanıklıkta iki üç katman tek katmandan daha doğal görünür."
+        },
+        {
+          "q": "Yayılma ne işe yarar?",
+          "a": "Pozitif yayılma gölgeyi bulanıklaştırmadan önce büyütür, negatif yayılma küçültür."
+        },
+        {
+          "q": "İç gölge nedir?",
+          "a": "Kutunun içine, sanki bastırılmış gibi çizilen gölge."
+        }
+      ],
+      "ui": {
+        "preview": "Önizleme",
+        "css": "CSS",
+        "download": ".css indir",
+        "invalidColor": "Bu araç bu rengi anlamıyor. #3b82f6 veya rgb(59 130 246 / 0.5) deneyin.",
+        "layer": "{n}. gölge",
+        "x": "Yatay kaydırma",
+        "y": "Dikey kaydırma",
+        "blur": "Bulanıklık",
+        "spread": "Yayılma",
+        "color": "Renk",
+        "inset": "İç gölge",
+        "removeLayer": "{n}. gölgeyi kaldır",
+        "addLayer": "Gölge ekle",
+        "previewRadius": "Önizleme köşe yuvarlaklığı"
+      }
+    },
+    "css-border-radius-generator": {
+      "name": "CSS köşe yuvarlama oluşturucu",
+      "short": "Her köşeyi yuvarlayın ve en kısa border-radius'u kopyalayın.",
+      "metaTitle": "CSS border-radius oluşturucu — canlı önizlemeli köşeler",
+      "metaDescription": "Her köşenin yarıçapını px, % veya rem olarak, birlikte veya ayrı ayrı ayarlayın ve en kısa border-radius CSS'ini canlı önizlemeyle kopyalayın. Ücretsiz ve gizli.",
+      "keywords": [
+        "border radius oluşturucu",
+        "css border-radius",
+        "yuvarlak köşe css",
+        "border radius kısaltma",
+        "köşe yuvarlama"
+      ],
+      "howTo": [
+        "Birimi seçin: px, % veya rem.",
+        "Tüm köşeler için tek yarıçap ayarlayın ya da her köşe için “Tüm köşeler aynı” işaretini kaldırın.",
+        "CSS'i kopyalayın veya indirin."
+      ],
+      "faq": [
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. CSS tarayıcınızda üretilir; girdiğiniz hiçbir şey yüklenmez veya saklanmaz."
+        },
+        {
+          "q": "Kısaltma nasıl seçiliyor?",
+          "a": "Araç en kısa biçimi yazar: tüm köşeler aynıysa tek değer, karşılıklı köşeler aynıysa iki veya üç, aksi hâlde dört (sol üst, sağ üst, sağ alt, sol alt)."
+        },
+        {
+          "q": "Daire nasıl yapılır?",
+          "a": "Kare bir öğede %50 kullanın."
+        },
+        {
+          "q": "Ne zaman rem kullanmalıyım?",
+          "a": "Köşelerin kullanıcının seçtiği yazı boyutuyla ölçeklenmesini istediğinizde."
+        }
+      ],
+      "ui": {
+        "preview": "Önizleme",
+        "css": "CSS",
+        "download": ".css indir",
+        "invalidColor": "Bu araç bu rengi anlamıyor. #3b82f6 veya rgb(59 130 246 / 0.5) deneyin.",
+        "unit": "Birim",
+        "linked": "Tüm köşeler aynı",
+        "tl": "Sol üst",
+        "tr": "Sağ üst",
+        "br": "Sağ alt",
+        "bl": "Sol alt"
+      }
+    },
+    "aspect-ratio-calculator": {
+      "name": "En boy oranı hesaplama",
+      "short": "Genişlik × yüksekliği orana sadeleştirin ve oranı koruyarak yeniden boyutlandırın.",
+      "metaTitle": "En boy oranı hesaplama — 16:9, 4:3 ve yeniden boyutlandırma",
+      "metaDescription": "Genişlik ve yükseklik girin; sadeleştirilmiş en boy oranını (16:9 gibi) ve CSS aspect-ratio değerini alın, ardından oranı koruyan yeni genişlik veya yüksekliği bulun. Ücretsiz.",
+      "keywords": [
+        "en boy oranı hesaplama",
+        "16:9 hesaplama",
+        "oranı koruyarak boyutlandırma",
+        "görsel oranı",
+        "css aspect-ratio"
+      ],
+      "howTo": [
+        "Özgün genişliği ve yüksekliği girin.",
+        "Sadeleştirilmiş oranı ve CSS değerini okuyun.",
+        "Diğer kenarı bulmak için yeni genişlik veya yükseklik girin."
+      ],
+      "faq": [
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. CSS tarayıcınızda üretilir; girdiğiniz hiçbir şey yüklenmez veya saklanmaz."
+        },
+        {
+          "q": "Oran nasıl sadeleştiriliyor?",
+          "a": "İki kenar en büyük ortak bölenlerine bölünür; 1,85 gibi ondalıklar önce tam sayıya çevrilir (37:20)."
+        },
+        {
+          "q": "Yeni boyut neden tam sayı değil?",
+          "a": "Bazı boyutlar oranı tam piksellerle koruyamaz; en yakın piksele yuvarlayın."
+        },
+        {
+          "q": "Hangi birimleri kullanabilirim?",
+          "a": "Genişlik ve yükseklik aynı birimde olduğu sürece herhangi biri."
+        }
+      ],
+      "ui": {
+        "preview": "Önizleme",
+        "css": "CSS",
+        "download": ".css indir",
+        "invalidColor": "Bu araç bu rengi anlamıyor. #3b82f6 veya rgb(59 130 246 / 0.5) deneyin.",
+        "width": "Genişlik",
+        "height": "Yükseklik",
+        "ratio": "En boy oranı",
+        "decimal": "Ondalık {value} · CSS: {css}",
+        "resize": "Oranı koruyarak boyutlandır",
+        "known": "Bildiğim",
+        "newWidth": "Yeni genişlik",
+        "newHeight": "Yeni yükseklik",
+        "result": "Yeni boyut:",
+        "notWhole": "Tam sayı değil: en yakın piksele yuvarlayın.",
+        "positive": "0'dan büyük bir sayı girin."
+      }
+    },
+    "pixel-to-rem-converter": {
+      "name": "PX'ten REM'e dönüştürücü",
+      "short": "Her kök yazı boyutu için pikseli rem'e ve tersine çevirin.",
+      "metaTitle": "PX'ten REM'e dönüştürücü — her taban boyutu için piksel ↔ rem",
+      "metaDescription": "Kök yazı boyutunu (varsayılan 16 px) kullanarak px'i rem'e veya rem'i px'e çevirin ve CSS değerini kopyalayın. Ücretsiz ve gizli.",
+      "keywords": [
+        "px rem çevirme",
+        "rem px çevirme",
+        "piksel rem dönüştürücü",
+        "css rem hesaplama",
+        "yazı boyutu dönüştürücü"
+      ],
+      "howTo": [
+        "px → rem veya rem → px seçin.",
+        "Değeri ve kök yazı boyutunu girin.",
+        "CSS değerini kopyalayın."
+      ],
+      "faq": [
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. CSS tarayıcınızda üretilir; girdiğiniz hiçbir şey yüklenmez veya saklanmaz."
+        },
+        {
+          "q": "rem nedir?",
+          "a": "Kök (html) yazı boyutuna göre bir birim. Tarayıcı varsayılanı 16 px ile 1rem = 16px."
+        },
+        {
+          "q": "Neden px yerine rem?",
+          "a": "rem cinsinden boyutlar okurun tarayıcıda ayarladığı yazı boyutunu izler; bu erişilebilirliğe yardım eder."
+        },
+        {
+          "q": "em nedir?",
+          "a": "em öğenin kendi yazı boyutuna göredir ve iç içe kullanıldığında katlanır; bu araç yalnızca rem çevirir."
+        }
+      ],
+      "ui": {
+        "fields": {
+          "direction": "Dönüştür",
+          "value": "Değer",
+          "base": "Kök yazı boyutu (px)"
+        },
+        "options": {
+          "pxToRem": "px → rem",
+          "remToPx": "rem → px"
+        },
+        "outputs": {
+          "rem": "rem",
+          "px": "px"
+        },
+        "notes": {
+          "cssRem": "CSS: {css}",
+          "cssPx": "CSS: {css}"
+        }
+      }
+    },
+    "typography-scale-generator": {
+      "name": "Tipografi ölçeği oluşturucu",
+      "short": "Önizlemeli ve CSS değişkenli modüler yazı ölçeği.",
+      "metaTitle": "Tipografi ölçeği oluşturucu — CSS değişkenli modüler ölçek",
+      "metaDescription": "Bir taban boyut ve büyük üçlü veya altın oran gibi bir oran seçin; canlı önizlemeli ve CSS özel özellikli modüler yazı ölçeği alın. Ücretsiz.",
+      "keywords": [
+        "tipografi ölçeği oluşturucu",
+        "modüler ölçek",
+        "yazı ölçeği",
+        "yazı boyutu ölçeği",
+        "css yazı boyutu değişkenleri"
+      ],
+      "howTo": [
+        "Taban yazı boyutunu ayarlayın.",
+        "Bir oran ve kaç adım yukarı ve aşağı olacağını seçin.",
+        "Boyutları önizleyin ve CSS değişkenlerini kopyalayın."
+      ],
+      "faq": [
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. CSS tarayıcınızda üretilir; girdiğiniz hiçbir şey yüklenmez veya saklanmaz."
+        },
+        {
+          "q": "Ölçek nasıl oluşturuluyor?",
+          "a": "Her adım, taban boyut çarpı oranın adım kadar kuvvetidir: 1. adım = taban × oran, −1. adım = taban ÷ oran."
+        },
+        {
+          "q": "Hangi oranı seçmeliyim?",
+          "a": "Küçük oranlar (1,125–1,2) yoğun arayüzlere, büyükler (1,333–1,618) büyük başlıklı yayın sayfalarına uyar."
+        },
+        {
+          "q": "Değişkenleri nasıl kullanırım?",
+          "a": ":root bloğunu CSS'inize ekleyin ve örneğin başlıklar için font-size: var(--step-2) kullanın."
+        }
+      ],
+      "ui": {
+        "preview": "Önizleme",
+        "css": "CSS",
+        "download": ".css indir",
+        "invalidColor": "Bu araç bu rengi anlamıyor. #3b82f6 veya rgb(59 130 246 / 0.5) deneyin.",
+        "base": "Taban boyut",
+        "ratio": "Oran",
+        "up": "Yukarı adım",
+        "down": "Aşağı adım",
+        "unit": "Birim",
+        "sample": "Örnek metin",
+        "sampleText": "Pijamalı hasta yağız şoföre çabucak güvendi",
+        "ratios": {
+          "minorSecond": "Küçük ikili",
+          "majorSecond": "Büyük ikili",
+          "minorThird": "Küçük üçlü",
+          "majorThird": "Büyük üçlü",
+          "perfectFourth": "Tam dörtlü",
+          "augmentedFourth": "Artık dörtlü",
+          "perfectFifth": "Tam beşli",
+          "goldenRatio": "Altın oran"
+        }
+      }
     }
   }
 }

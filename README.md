@@ -86,10 +86,11 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **GPA, weighted grade and final exam score calculators** | ✅ released |
 | **Ohm's law, electrical power, series/parallel resistor, voltage divider and LED resistor calculators** | ✅ released |
 | **Circle, triangle, gear ratio, torque, density and scale model calculators** | ✅ released |
+| **CSS gradient, box shadow and border radius generators; aspect ratio, px ↔ rem and type scale** | ✅ released |
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **250** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **250**.
+Released tools: **256** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **244**.
 
 | Tool | What it does |
 |---|---|
@@ -200,6 +201,9 @@ Released tools: **250** (PDF, PDF conversion, images, archives, text, developer,
 | Circle / triangle calculators | A circle from any one measure; a triangle from three sides (angles, Heron area, height, type), with a clear message when the sides can't meet |
 | Gear ratio and torque calculators | Ratio, output speed and torque with optional efficiency; torque from force, lever arm and angle in N·m and lbf·ft |
 | Density and scale model calculators | Solve ρ = m/V for any of the three; real ↔ model sizes for any 1:N scale |
+| CSS gradient / box shadow / border radius generators | Live preview, colour validation (HEX, rgb(), hsl()), up to 8 stops or 6 shadow layers, shortest border-radius shorthand; copy or download .css |
+| Aspect ratio calculator | Simplifies width × height (decimals too) and resizes to a new width or height |
+| PX ↔ REM converter and type scale generator | Any root size; modular scale from 8 ratios with preview and CSS custom properties |
 | Colour converters | HEX (with alpha), rgb()/hsl() in modern and legacy CSS syntax, colour picker |
 | Colour contrast checker | WCAG 2 ratio, AA/AAA levels, preview, nearest passing colour |
 | Savings goal, salary, fuel cost, download time | Monthly compounding; any pay period; L/100 km, km/L, US/UK mpg; bits vs bytes, SI vs binary units |
