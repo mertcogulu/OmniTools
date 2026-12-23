@@ -14358,6 +14358,328 @@
           "scale": "At 1:{n}, the result is in the same unit you typed."
         }
       }
+    },
+    "color-gradient-generator": {
+      "name": "CSS gradient generator",
+      "short": "Build linear, radial and conic gradients with a live preview.",
+      "metaTitle": "CSS gradient generator — linear, radial and conic, with preview",
+      "metaDescription": "Pick colours and stop positions, choose linear, radial or conic, and copy the CSS background with a live preview. Free, private, no sign-up.",
+      "keywords": [
+        "css gradient generator",
+        "linear gradient",
+        "radial gradient css",
+        "conic gradient",
+        "background gradient"
+      ],
+      "howTo": [
+        "Choose the gradient type and angle.",
+        "Set each colour and its position; add up to 8 stops.",
+        "Copy the CSS or download it as a .css file."
+      ],
+      "faq": [
+        {
+          "q": "Is anything sent or saved?",
+          "a": "No. The CSS is generated in your browser; nothing you enter is uploaded or stored."
+        },
+        {
+          "q": "Which colour formats can I use?",
+          "a": "HEX, rgb() and hsl(), with or without transparency. Opaque colours are written as HEX, transparent ones as rgb()."
+        },
+        {
+          "q": "Does it work in all browsers?",
+          "a": "Linear and radial gradients work everywhere; conic gradients work in all current browsers."
+        },
+        {
+          "q": "How are stops ordered?",
+          "a": "By position, whatever order you add them in."
+        }
+      ],
+      "ui": {
+        "preview": "Preview",
+        "css": "CSS",
+        "download": "Download .css",
+        "invalidColor": "Not a colour this tool understands. Try #3b82f6 or rgb(59 130 246 / 0.5).",
+        "type": "Type",
+        "linear": "Linear",
+        "radial": "Radial",
+        "conic": "Conic",
+        "angle": "Angle",
+        "shape": "Shape",
+        "circle": "Circle",
+        "ellipse": "Ellipse",
+        "stops": "Colour stops",
+        "stopColor": "Colour {n}",
+        "stopAt": "Position {n}",
+        "removeStop": "Remove colour {n}",
+        "addStop": "Add colour"
+      }
+    },
+    "css-box-shadow-generator": {
+      "name": "CSS box shadow generator",
+      "short": "Design layered box shadows with a live preview.",
+      "metaTitle": "CSS box-shadow generator — layered shadows with preview",
+      "metaDescription": "Set offset, blur, spread, colour and inset for up to 6 shadow layers and copy the box-shadow CSS, with a live preview. Free and private.",
+      "keywords": [
+        "box shadow generator",
+        "css box-shadow",
+        "drop shadow css",
+        "inset shadow",
+        "layered shadow"
+      ],
+      "howTo": [
+        "Adjust the offset, blur, spread and colour.",
+        "Add more layers for softer, more realistic shadows.",
+        "Copy the CSS or download it."
+      ],
+      "faq": [
+        {
+          "q": "Is anything sent or saved?",
+          "a": "No. The CSS is generated in your browser; nothing you enter is uploaded or stored."
+        },
+        {
+          "q": "Why use several layers?",
+          "a": "Real shadows are soft near the object and fade further away; two or three layers with different blur look more natural than one."
+        },
+        {
+          "q": "What does spread do?",
+          "a": "Positive spread grows the shadow before blurring, negative spread shrinks it."
+        },
+        {
+          "q": "What is an inset shadow?",
+          "a": "A shadow drawn inside the box, as if it were pressed in."
+        }
+      ],
+      "ui": {
+        "preview": "Preview",
+        "css": "CSS",
+        "download": "Download .css",
+        "invalidColor": "Not a colour this tool understands. Try #3b82f6 or rgb(59 130 246 / 0.5).",
+        "layer": "Shadow {n}",
+        "x": "Horizontal offset",
+        "y": "Vertical offset",
+        "blur": "Blur",
+        "spread": "Spread",
+        "color": "Colour",
+        "inset": "Inset",
+        "removeLayer": "Remove shadow {n}",
+        "addLayer": "Add shadow",
+        "previewRadius": "Preview corner radius"
+      }
+    },
+    "css-border-radius-generator": {
+      "name": "CSS border radius generator",
+      "short": "Round each corner and copy the shortest border-radius.",
+      "metaTitle": "CSS border-radius generator — corners with live preview",
+      "metaDescription": "Set the radius of each corner in px, % or rem, linked or separately, and copy the shortest border-radius CSS with a live preview. Free and private.",
+      "keywords": [
+        "border radius generator",
+        "css border-radius",
+        "rounded corners css",
+        "border radius shorthand",
+        "rounded box"
+      ],
+      "howTo": [
+        "Choose the unit: px, % or rem.",
+        "Set one radius for all corners, or untick “Same for all corners” to set each one.",
+        "Copy the CSS or download it."
+      ],
+      "faq": [
+        {
+          "q": "Is anything sent or saved?",
+          "a": "No. The CSS is generated in your browser; nothing you enter is uploaded or stored."
+        },
+        {
+          "q": "How is the shorthand chosen?",
+          "a": "The tool writes the shortest form: one value when all corners match, two or three when opposite corners match, otherwise four (top-left, top-right, bottom-right, bottom-left)."
+        },
+        {
+          "q": "How do I make a circle?",
+          "a": "Use 50% on a square element."
+        },
+        {
+          "q": "When should I use rem?",
+          "a": "When corners should scale with the text size the user chooses."
+        }
+      ],
+      "ui": {
+        "preview": "Preview",
+        "css": "CSS",
+        "download": "Download .css",
+        "invalidColor": "Not a colour this tool understands. Try #3b82f6 or rgb(59 130 246 / 0.5).",
+        "unit": "Unit",
+        "linked": "Same for all corners",
+        "tl": "Top left",
+        "tr": "Top right",
+        "br": "Bottom right",
+        "bl": "Bottom left"
+      }
+    },
+    "aspect-ratio-calculator": {
+      "name": "Aspect ratio calculator",
+      "short": "Simplify width × height to a ratio and resize while keeping it.",
+      "metaTitle": "Aspect ratio calculator — 16:9, 4:3 and resizing",
+      "metaDescription": "Enter a width and height to get the simplified aspect ratio (like 16:9) and the CSS aspect-ratio, then work out a new width or height that keeps it. Free.",
+      "keywords": [
+        "aspect ratio calculator",
+        "16:9 calculator",
+        "resize keep aspect ratio",
+        "image ratio",
+        "css aspect-ratio"
+      ],
+      "howTo": [
+        "Enter the original width and height.",
+        "Read the simplified ratio and the CSS value.",
+        "Enter a new width or height to get the other side."
+      ],
+      "faq": [
+        {
+          "q": "Is anything sent or saved?",
+          "a": "No. The CSS is generated in your browser; nothing you enter is uploaded or stored."
+        },
+        {
+          "q": "How is the ratio simplified?",
+          "a": "Both sides are divided by their greatest common divisor; decimals like 1.85 are scaled to whole numbers first (37:20)."
+        },
+        {
+          "q": "Why is the new size not a whole number?",
+          "a": "Some sizes can't keep the ratio exactly in whole pixels; round to the nearest pixel."
+        },
+        {
+          "q": "Which units can I use?",
+          "a": "Any, as long as width and height use the same one."
+        }
+      ],
+      "ui": {
+        "preview": "Preview",
+        "css": "CSS",
+        "download": "Download .css",
+        "invalidColor": "Not a colour this tool understands. Try #3b82f6 or rgb(59 130 246 / 0.5).",
+        "width": "Width",
+        "height": "Height",
+        "ratio": "Aspect ratio",
+        "decimal": "Decimal {value} · CSS: {css}",
+        "resize": "Resize keeping the ratio",
+        "known": "I know the",
+        "newWidth": "New width",
+        "newHeight": "New height",
+        "result": "New size:",
+        "notWhole": "Not whole numbers: round to the nearest pixel.",
+        "positive": "Enter a number above 0."
+      }
+    },
+    "pixel-to-rem-converter": {
+      "name": "PX to REM converter",
+      "short": "Convert pixels to rem and back for any root font size.",
+      "metaTitle": "PX to REM converter — pixels ↔ rem for any base size",
+      "metaDescription": "Convert px to rem or rem to px using the root font size (16 px by default) and copy the CSS value. Free and private.",
+      "keywords": [
+        "px to rem",
+        "rem to px",
+        "pixel to rem converter",
+        "css rem calculator",
+        "font size converter"
+      ],
+      "howTo": [
+        "Choose px → rem or rem → px.",
+        "Enter the value and the root font size.",
+        "Copy the CSS value."
+      ],
+      "faq": [
+        {
+          "q": "Is anything sent or saved?",
+          "a": "No. The CSS is generated in your browser; nothing you enter is uploaded or stored."
+        },
+        {
+          "q": "What is a rem?",
+          "a": "A unit relative to the root (html) font size. With the browser default of 16 px, 1rem = 16px."
+        },
+        {
+          "q": "Why use rem instead of px?",
+          "a": "Sizes in rem follow the font size the reader sets in their browser, which helps accessibility."
+        },
+        {
+          "q": "What is em?",
+          "a": "em is relative to the element's own font size and compounds when nested; this tool converts rem only."
+        }
+      ],
+      "ui": {
+        "fields": {
+          "direction": "Convert",
+          "value": "Value",
+          "base": "Root font size (px)"
+        },
+        "options": {
+          "pxToRem": "px → rem",
+          "remToPx": "rem → px"
+        },
+        "outputs": {
+          "rem": "rem",
+          "px": "px"
+        },
+        "notes": {
+          "cssRem": "CSS: {css}",
+          "cssPx": "CSS: {css}"
+        }
+      }
+    },
+    "typography-scale-generator": {
+      "name": "Typography scale generator",
+      "short": "A modular type scale with preview and CSS variables.",
+      "metaTitle": "Typography scale generator — modular scale with CSS variables",
+      "metaDescription": "Pick a base size and a ratio such as the major third or golden ratio to get a modular type scale with a live preview and CSS custom properties. Free.",
+      "keywords": [
+        "type scale generator",
+        "modular scale",
+        "typography scale",
+        "font size scale",
+        "css font size variables"
+      ],
+      "howTo": [
+        "Set the base font size.",
+        "Choose a ratio and how many steps up and down.",
+        "Preview the sizes and copy the CSS variables."
+      ],
+      "faq": [
+        {
+          "q": "Is anything sent or saved?",
+          "a": "No. The CSS is generated in your browser; nothing you enter is uploaded or stored."
+        },
+        {
+          "q": "How is the scale built?",
+          "a": "Each step is the base size times the ratio to the power of the step: step 1 = base × ratio, step −1 = base ÷ ratio."
+        },
+        {
+          "q": "Which ratio should I choose?",
+          "a": "Small ratios (1.125–1.2) suit dense interfaces; larger ones (1.333–1.618) suit editorial pages with big headings."
+        },
+        {
+          "q": "How do I use the variables?",
+          "a": "Add the :root block to your CSS and use, for example, font-size: var(--step-2) for headings."
+        }
+      ],
+      "ui": {
+        "preview": "Preview",
+        "css": "CSS",
+        "download": "Download .css",
+        "invalidColor": "Not a colour this tool understands. Try #3b82f6 or rgb(59 130 246 / 0.5).",
+        "base": "Base size",
+        "ratio": "Ratio",
+        "up": "Steps up",
+        "down": "Steps down",
+        "unit": "Unit",
+        "sample": "Sample text",
+        "sampleText": "The quick brown fox",
+        "ratios": {
+          "minorSecond": "Minor second",
+          "majorSecond": "Major second",
+          "minorThird": "Minor third",
+          "majorThird": "Major third",
+          "perfectFourth": "Perfect fourth",
+          "augmentedFourth": "Augmented fourth",
+          "perfectFifth": "Perfect fifth",
+          "goldenRatio": "Golden ratio"
+        }
+      }
     }
   }
 }
