@@ -15,6 +15,10 @@ export const PixelateImageTool = (props: ToolUiProps) => <ImageTool mode="pixela
 export const BrightnessTool = (props: ToolUiProps) => <ImageTool mode="brightness" {...props} />;
 export const ContrastTool = (props: ToolUiProps) => <ImageTool mode="contrast" {...props} />;
 export const SaturationTool = (props: ToolUiProps) => <ImageTool mode="saturation" {...props} />;
+export const CompressWebpTool = (props: ToolUiProps) => <ImageTool mode="compress-webp" {...props} />;
+export const GrayscalePngTool = (props: ToolUiProps) => <ImageTool mode="grayscale-png" {...props} />;
+export const RoundCornersTool = (props: ToolUiProps) => <ImageTool mode="corners" {...props} />;
+export const BorderTool = (props: ToolUiProps) => <ImageTool mode="border" {...props} />;
 export const ResizeImageTool = (props: ToolUiProps) => <ImageTool mode="resize" {...props} />;
 export const CropImageTool = (props: ToolUiProps) => <ImageTool mode="crop" {...props} />;
 export const CompressJpgTool = (props: ToolUiProps) => <ImageTool mode="compress" {...props} />;

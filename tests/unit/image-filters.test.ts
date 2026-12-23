@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applyAdjustment, applyFilter, orientMatrix, rotatedSize, type Rotation } from "@/tools/image/shared/filters";
+import { applyAdjustment, applyFilter, cornerRadius, framedSize, frameRects, orientMatrix, rotatedSize, type Rotation } from "@/tools/image/shared/filters";
 
 /** Where the matrix sends a point. */
 const apply = (m: number[], x: number, y: number) => [m[0]! * x + m[2]! * y + m[4]!, m[1]! * x + m[3]! * y + m[5]!].map((v) => Math.round(v * 1e9) / 1e9 + 0);
@@ -90,5 +90,27 @@ describe("adjustments", () => {
     const im = img([0, 0, 0, 255, 100, 100, 100, 255, 200, 200, 200, 255], 3, 1);
     applyAdjustment(im, { kind: "pixelate", size: 2 });
     expect([...im.data]).toEqual([50, 50, 50, 255, 50, 50, 50, 255, 200, 200, 200, 255]);
+  });
+});
+
+describe("corners and frames", () => {
+  it("measures corner radius on the shorter side, at most half of it", () => {
+    expect(cornerRadius({ width: 200, height: 100 }, 10)).toBe(10);
+    expect(cornerRadius({ width: 200, height: 100 }, 50)).toBe(50);
+    expect(cornerRadius({ width: 200, height: 100 }, 80)).toBe(50);
+    expect(cornerRadius({ width: 3, height: 3 }, 0)).toBe(0);
+  });
+
+  it("frames an image with four rectangles that tile the border exactly", () => {
+    expect(framedSize({ width: 10, height: 6 }, 2)).toEqual({ width: 14, height: 10 });
+    const rects = frameRects({ width: 10, height: 6 }, 2);
+    expect(rects).toEqual([
+      [0, 0, 14, 2],
+      [0, 8, 14, 2],
+      [0, 2, 2, 6],
+      [12, 2, 2, 6],
+    ]);
+    const area = rects.reduce((n, [, , w, h]) => n + w * h, 0);
+    expect(area).toBe(14 * 10 - 10 * 6);
   });
 });

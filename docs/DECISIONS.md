@@ -825,3 +825,14 @@ The blur radius is in image pixels and the thumbnail preview scales it down. Blu
 image (faces, plates) needs a region editor and is left for later; the FAQ says so and points to
 crop and pixelate, and warns that small-block pixelation of short text can sometimes be reversed.
 
+## D-060 — Compress WebP, grayscale PNG, rounded corners and borders (2026-12-23)
+Four more modes of the image tool (T082, T073, T096, T095). Compress WebP shares the compress
+mode's rules (quality 75, optional longest side, the original is kept when the result isn't
+smaller) with WebP output, and accepts only WebP by content. Image to grayscale PNG is the T090
+filter with PNG output whatever the input. Rounded corners clip with a `destination-in` fill of an
+`arcTo` path (antialiased, and not relying on `roundRect`); the radius is a percentage of the
+shorter side, so 50% turns a square into a circle; JPG input becomes PNG because the corners are
+transparent, which the tool says before running. Borders are added outside the image as four
+rectangles (`frameRects`, unit-tested), so transparent areas inside stay transparent and the output
+grows by twice the width; the size check covers the framed size.
+
