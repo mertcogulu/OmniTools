@@ -16,14 +16,14 @@ test.describe("site", () => {
 
   test("home shows real counts and only released tools", async ({ page }) => {
     await page.goto("/en/");
-    await expect(page.getByText("231 tools ready to use · 269 more on the roadmap")).toBeVisible();
+    await expect(page.getByText("233 tools ready to use · 267 more on the roadmap")).toBeVisible();
     await expect(page.getByRole("link", { name: /Merge PDF/ }).first()).toBeVisible();
     // Planned tools are never links.
-    await expect(page.locator('a[href*="/tools/crop-pdf-pages"]')).toHaveCount(0);
+    await expect(page.locator('a[href*="/tools/annotate-pdf"]')).toHaveCount(0);
   });
 
   test("planned tools have no page", async ({ page }) => {
-    const res = await page.goto("/en/tools/crop-pdf-pages/");
+    const res = await page.goto("/en/tools/annotate-pdf/");
     expect(res?.status()).toBe(404);
   });
 
@@ -31,8 +31,8 @@ test.describe("site", () => {
     await page.goto("/en/categories/pdf/");
     await expect(page.getByRole("link", { name: /Merge PDF/ })).toBeVisible();
     await expect(page.getByRole("link", { name: /Split PDF/ })).toBeVisible();
-    await expect(page.getByText("Crop PDF pages", { exact: true })).toBeVisible();
-    await expect(page.getByRole("link", { name: "Crop PDF pages" })).toHaveCount(0);
+    await expect(page.getByText("Annotate PDF", { exact: true })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Annotate PDF" })).toHaveCount(0);
   });
 
   test("search finds tools across languages and navigates", async ({ page, isMobile }) => {
@@ -188,6 +188,12 @@ test.describe("site", () => {
     await page.getByTestId("watermark-image-input").setInputFiles("tests/fixtures/graphic-alpha.png");
     await expect(page.getByTestId("watermark-image-thumb")).toBeVisible();
     await expectNoSeriousA11yViolations(page);
+    for (const slug of ["crop-pdf-pages", "resize-pdf-pages"]) {
+      await page.goto(`/en/tools/${slug}/`);
+      await page.getByTestId("file-input").setInputFiles("tests/fixtures/b-3-pages.pdf");
+      await page.getByTestId("geometry-some-pages").check();
+      await expectNoSeriousA11yViolations(page);
+    }
     for (const slug of ["duplicate-pdf-pages", "insert-blank-pdf-pages"]) {
       await page.goto(`/en/tools/${slug}/`);
       await page.getByTestId("file-input").setInputFiles("tests/fixtures/b-3-pages.pdf");

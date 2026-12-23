@@ -3,6 +3,7 @@ import { inspectPdf } from "@/tools/pdf/shared/pdf-load";
 import { addPageNumbers } from "./page-numbers";
 import { addImageWatermark } from "./image-watermark";
 import { duplicatePages, insertBlankPages } from "./insert-pages";
+import { cropPages, readPageSizes, resizePages } from "./page-geometry";
 import { addTextWatermark } from "./text-watermark";
 import type { StampWorkerMethods } from "./worker-api";
 
@@ -15,6 +16,18 @@ const own = (b: Uint8Array) => b.buffer.slice(b.byteOffset, b.byteOffset + b.byt
 export async function textWatermark(p: M["textWatermark"]["payload"]): Promise<M["textWatermark"]["result"]> {
   const r = await addTextWatermark(new Uint8Array(p.buffer), p.options);
   return { buffer: own(r.bytes), pageCount: r.pageCount, marked: r.marked };
+}
+
+export const sizes = (p: M["sizes"]["payload"]) => readPageSizes(new Uint8Array(p.buffer));
+
+export async function crop(p: M["crop"]["payload"]): Promise<M["crop"]["result"]> {
+  const r = await cropPages(new Uint8Array(p.buffer), p.options);
+  return { buffer: own(r.bytes), pageCount: r.pageCount, changed: r.changed };
+}
+
+export async function resize(p: M["resize"]["payload"]): Promise<M["resize"]["result"]> {
+  const r = await resizePages(new Uint8Array(p.buffer), p.options);
+  return { buffer: own(r.bytes), pageCount: r.pageCount, changed: r.changed };
 }
 
 export async function duplicate(p: M["duplicate"]["payload"]): Promise<M["duplicate"]["result"]> {

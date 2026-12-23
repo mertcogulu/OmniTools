@@ -80,10 +80,11 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **Add PDF text watermark** | ✅ released |
 | **Add PDF image watermark** | ✅ released |
 | **Duplicate PDF pages, Insert blank PDF pages** | ✅ released |
+| **Crop PDF pages, Resize PDF pages** | ✅ released |
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **231** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **269**.
+Released tools: **233** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **267**.
 
 | Tool | What it does |
 |---|---|
@@ -132,6 +133,8 @@ Released tools: **231** (PDF, PDF conversion, images, archives, text, developer,
 | Add PDF image watermark | PNG, JPG, WebP, GIF, BMP or AVIF logo; nine positions or repeated, width, angle, opacity, all or chosen pages; PNG and upright JPG embedded unchanged and stored once; preview of the result |
 | Duplicate PDF pages | Any pages, 1–10 copies, right after each page or at the end; copies share content and resources; bookmarks, forms and links kept |
 | Insert blank PDF pages | Before or after any pages, 1–10 at each place; size and orientation of the neighbouring page, or A4 / US Letter |
+| Crop PDF pages | Millimetres from each side (linked or separate) on all or chosen pages, live preview of what stays; sets the crop box, which hides but does not delete (stated in the tool) |
+| Resize PDF pages | A4, Letter, A3, A5, Legal or custom size; keep each page's orientation or force one; optional margin; content scaled to fit and centred, links and fields moved with it |
 | UPPERCASE, lowercase, Title Case, Sentence case | Correct Turkish i/İ and ı/I; acronyms kept unless the text is shouting |
 | Remove duplicate lines, Sort lines, Reverse lines, Shuffle lines | Language-aware sorting, natural numbers, fair cryptographic shuffle; line endings kept |
 | Remove empty lines, Normalize whitespace | Blank lines, double spaces, odd and invisible characters; emoji kept intact |
