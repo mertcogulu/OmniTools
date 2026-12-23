@@ -35,10 +35,11 @@ const imagesToPdfTests = (slug: string) => [
 ];
 const IMAGE_CODEC_ENGINE: ToolDefinition["engine"] = { library: "Canvas API · fflate 0.8.4", license: "Web standard · MIT", worker: true };
 const ANY_IMAGE = ["jpeg", "png", "webp"] as const;
-const imageFiles = (kinds: readonly ("jpeg" | "png" | "webp")[], maxFiles = 100): ToolDefinition["input"] => ({
+const IMAGE_EXTENSIONS = { jpeg: [".jpg", ".jpeg", ".jfif"], png: [".png"], webp: [".webp"], gif: [".gif"], bmp: [".bmp", ".dib"] } as const;
+const imageFiles = (kinds: readonly (keyof typeof IMAGE_EXTENSIONS)[], maxFiles = 100): ToolDefinition["input"] => ({
   type: "files",
   kinds: [...kinds],
-  extensions: kinds.flatMap((k) => (k === "jpeg" ? [".jpg", ".jpeg", ".jfif"] : k === "png" ? [".png"] : [".webp"])),
+  extensions: kinds.flatMap((k) => IMAGE_EXTENSIONS[k]),
   mimeTypes: kinds.map((k) => `image/${k}`),
   minFiles: 1,
   maxFiles,
@@ -239,6 +240,90 @@ export const TOOLS: readonly ToolDefinition[] = [
     engine: IMAGE_CODEC_ENGINE,
     related: ["jpg-to-png", "compress-jpg", "resize-image", "png-to-pdf"],
     tests: imageToolTests("png-to-jpg"),
+  },
+  {
+    id: "T053",
+    slug: "jpg-to-webp",
+    category: "image-conversion",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/image-formats.spec.ts
+    icon: "Repeat2",
+    input: imageFiles(["jpeg"]),
+    output: { type: "file", mimeType: "image/webp", extension: ".webp" },
+    engine: IMAGE_CODEC_ENGINE,
+    related: ["png-to-webp", "webp-to-jpg", "compress-jpg", "resize-image"],
+    tests: ["tests/unit/image-geometry.test.ts", "tests/unit/validation.test.ts", "tests/e2e/image-formats.spec.ts"],
+  },
+  {
+    id: "T054",
+    slug: "png-to-webp",
+    category: "image-conversion",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/image-formats.spec.ts
+    icon: "Repeat2",
+    input: imageFiles(["png"]),
+    output: { type: "file", mimeType: "image/webp", extension: ".webp" },
+    engine: IMAGE_CODEC_ENGINE,
+    related: ["jpg-to-webp", "webp-to-png", "png-to-jpg", "resize-image"],
+    tests: ["tests/unit/image-geometry.test.ts", "tests/unit/validation.test.ts", "tests/e2e/image-formats.spec.ts"],
+  },
+  {
+    id: "T055",
+    slug: "webp-to-jpg",
+    category: "image-conversion",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/image-formats.spec.ts
+    icon: "Repeat2",
+    input: imageFiles(["webp"]),
+    output: { type: "file", mimeType: "image/jpeg", extension: ".jpg" },
+    engine: IMAGE_CODEC_ENGINE,
+    related: ["webp-to-png", "jpg-to-webp", "compress-jpg", "jpg-to-pdf"],
+    tests: ["tests/unit/image-geometry.test.ts", "tests/unit/validation.test.ts", "tests/e2e/image-formats.spec.ts"],
+  },
+  {
+    id: "T056",
+    slug: "webp-to-png",
+    category: "image-conversion",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/image-formats.spec.ts
+    icon: "Repeat2",
+    input: imageFiles(["webp"]),
+    output: { type: "file", mimeType: "image/png", extension: ".png" },
+    engine: IMAGE_CODEC_ENGINE,
+    related: ["webp-to-jpg", "png-to-webp", "png-to-pdf", "resize-image"],
+    tests: ["tests/unit/image-geometry.test.ts", "tests/unit/validation.test.ts", "tests/e2e/image-formats.spec.ts"],
+  },
+  {
+    id: "T063",
+    slug: "bmp-to-png",
+    category: "image-conversion",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/image-formats.spec.ts
+    icon: "Repeat2",
+    input: imageFiles(["bmp"]),
+    output: { type: "file", mimeType: "image/png", extension: ".png" },
+    engine: IMAGE_CODEC_ENGINE,
+    related: ["png-to-jpg", "png-to-webp", "gif-to-png", "png-to-pdf"],
+    tests: ["tests/unit/image-geometry.test.ts", "tests/unit/validation.test.ts", "tests/e2e/image-formats.spec.ts"],
+  },
+  {
+    id: "T065",
+    slug: "gif-to-png",
+    category: "image-conversion",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/image-formats.spec.ts
+    icon: "Repeat2",
+    input: imageFiles(["gif"]),
+    output: { type: "file", mimeType: "image/png", extension: ".png" },
+    engine: IMAGE_CODEC_ENGINE,
+    related: ["png-to-webp", "png-to-jpg", "bmp-to-png", "resize-image"],
+    tests: ["tests/unit/image-geometry.test.ts", "tests/unit/validation.test.ts", "tests/e2e/image-formats.spec.ts"],
   },
   {
     id: "T076",

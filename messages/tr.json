@@ -327,7 +327,10 @@
       "aspectOriginal": "Orijinal",
       "cropNumbers": "Piksel cinsinden kırpma alanı",
       "x": "Sol",
-      "y": "Üst"
+      "y": "Üst",
+      "losslessNote": "PNG kayıpsızdır: görüntü olduğu gibi kalır.",
+      "gifNote": "Hareketli GIF'lerde yalnızca ilk kare dönüştürülür.",
+      "webpNote": "WebP dosyaları aynı kalitede genellikle JPG veya PNG'den çok daha küçüktür ve saydamlığı korur. Safari gibi bazı tarayıcılar WebP kaydedemez; böyle olursa Chrome, Edge veya Firefox kullanın."
     },
     "zipTool": {
       "addFolder": "Klasör ekle",
@@ -10398,6 +10401,254 @@
         "downloadZip": "ZIP olarak indir",
         "note": "Özgün dosyalarınız değişmez: tarayıcılar diskinizdeki dosyaları yeniden adlandıramaz. Yeniden adlandırılmış kopyaları bir ZIP içinde (sıkıştırılmadan) ya da seçtiğiniz bir klasöre yazılmış olarak alırsınız. Klasör yapısı korunur.",
         "csv": "Eski ve yeni adlar (CSV)"
+      }
+    },
+    "jpg-to-webp": {
+      "name": "JPG'den WebP'ye",
+      "short": "JPG fotoğrafları daha küçük WebP görsellerine dönüştürün.",
+      "metaTitle": "JPG'den WebP'ye — fotoğrafları çevrimiçi WebP'ye dönüştürün, ücretsiz",
+      "metaDescription": "JPG fotoğrafları tarayıcınızda WebP'ye dönüştürün ve web için çok daha küçük hale getirin. Kalite ayarıyla toplu dönüştürme. Yükleme ve kayıt yok.",
+      "keywords": [
+        "jpg webp dönüştürme",
+        "jpg'yi webp yapma",
+        "jpeg webp",
+        "jpg webp çevirici",
+        "fotoğrafları webp'ye çevirme"
+      ],
+      "howTo": [
+        "Bir veya daha fazla JPG görseli ekleyin.",
+        "İsterseniz kaliteyi ayarlayın (çoğu fotoğraf için 80 uygundur).",
+        "Dönüştürün ve WebP görsellerini ya da hepsini tek bir ZIP olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Görsellerim yükleniyor mu?",
+          "a": "Hayır. Tarayıcınız onları cihazınızda dönüştürür; hiçbir şey sunucuya gönderilmez."
+        },
+        {
+          "q": "WebP ne kadar küçük?",
+          "a": "Genellikle benzer kalitedeki bir JPG'den %25–35 daha küçüktür. Daha çok kazanmak için kaliteyi düşürün; sonucu tam boyutta kontrol edin."
+        },
+        {
+          "q": "Tüm tarayıcılar WebP gösterir mi?",
+          "a": "Evet: güncel tüm tarayıcılar WebP gösterir ve çoğu görsel düzenleyici açar. WebP kaydetmek için Chrome, Edge veya Firefox gerekir; Safari yazamaz."
+        },
+        {
+          "q": "Kamera verilerine ne oluyor?",
+          "a": "Fotoğraflar dik konuma getirilir, sonra yalnızca pikseller kaydedilir. Kamera bilgileri ve konum kopyalanmaz."
+        }
+      ],
+      "ui": {
+        "addFiles": "JPG görselleri ekle",
+        "dropTitle": "JPG görsellerini buraya bırakın",
+        "action": "WebP biçimine dönüştür",
+        "resultTitle": "WebP görselleriniz hazır",
+        "suffix": "webp",
+        "zipName": "webp-gorseller"
+      }
+    },
+    "png-to-webp": {
+      "name": "PNG'den WebP'ye",
+      "short": "PNG görsellerini saydamlığı koruyarak daha küçük WebP dosyalarına dönüştürün.",
+      "metaTitle": "PNG'den WebP'ye — görselleri çevrimiçi WebP'ye dönüştürün, ücretsiz",
+      "metaDescription": "PNG görsellerini, ekran görüntülerini ve grafikleri tarayıcınızda WebP'ye dönüştürün. Çok daha küçük dosyalar, saydamlık korunur. Toplu dönüştürme, yükleme yok.",
+      "keywords": [
+        "png webp dönüştürme",
+        "png'yi webp yapma",
+        "png webp çevirici",
+        "saydam png webp",
+        "png'yi webp ile küçültme"
+      ],
+      "howTo": [
+        "Bir veya daha fazla PNG görseli ekleyin.",
+        "Kaliteyi ayarlayın (yüksek değer grafiklerdeki keskin kenarları korur).",
+        "Dönüştürün ve WebP görsellerini ya da hepsini tek bir ZIP olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Görsellerim yükleniyor mu?",
+          "a": "Hayır. Tarayıcınız onları cihazınızda dönüştürür; hiçbir şey sunucuya gönderilmez."
+        },
+        {
+          "q": "Saydamlık korunuyor mu?",
+          "a": "Evet. WebP saydamlığı destekler; PNG'nin saydam alanları saydam kalır."
+        },
+        {
+          "q": "Dönüştürme kayıpsız mı?",
+          "a": "Hayır: tarayıcılar WebP'yi kayıplı sıkıştırmayla kaydeder. 90 ve üzeri kalitede grafikler ve ekran görüntüleri aynı görünür; piksel piksel aynı kopya için PNG'yi saklayın."
+        }
+      ],
+      "ui": {
+        "addFiles": "PNG görselleri ekle",
+        "dropTitle": "PNG görsellerini buraya bırakın",
+        "action": "WebP biçimine dönüştür",
+        "resultTitle": "WebP görselleriniz hazır",
+        "suffix": "webp",
+        "zipName": "webp-gorseller"
+      }
+    },
+    "webp-to-jpg": {
+      "name": "WebP'den JPG'ye",
+      "short": "WebP görsellerini her yerde açılan JPG'ye dönüştürün.",
+      "metaTitle": "WebP'den JPG'ye — WebP görsellerini çevrimiçi dönüştürün, ücretsiz",
+      "metaDescription": "WebP görsellerini WebP kabul etmeyen uygulamalar ve siteler için tarayıcınızda JPG'ye dönüştürün. Saydam alanlar seçtiğiniz arka plan rengini alır. Yükleme yok.",
+      "keywords": [
+        "webp jpg dönüştürme",
+        "webp'yi jpg yapma",
+        "webp jpeg",
+        "webp jpg çevirici",
+        "webp'yi jpg olarak kaydetme"
+      ],
+      "howTo": [
+        "Bir veya daha fazla WebP görseli ekleyin.",
+        "Kaliteyi ve saydam görseller için bir arka plan rengi seçin.",
+        "Dönüştürün ve JPG görsellerini ya da hepsini tek bir ZIP olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Görsellerim yükleniyor mu?",
+          "a": "Hayır. Tarayıcınız onları cihazınızda dönüştürür; hiçbir şey sunucuya gönderilmez."
+        },
+        {
+          "q": "Saydam alanlara ne oluyor?",
+          "a": "JPG'de saydamlık yoktur; bu alanlar seçtiğiniz arka plan rengiyle doldurulur (varsayılan beyaz)."
+        },
+        {
+          "q": "Hareketli WebP dosyaları destekleniyor mu?",
+          "a": "Yalnızca ilk kare, durağan bir JPG olarak dönüştürülür."
+        },
+        {
+          "q": "Kamera verilerine ne oluyor?",
+          "a": "Fotoğraflar dik konuma getirilir, sonra yalnızca pikseller kaydedilir. Kamera bilgileri ve konum kopyalanmaz."
+        }
+      ],
+      "ui": {
+        "addFiles": "WebP görselleri ekle",
+        "dropTitle": "WebP görsellerini buraya bırakın",
+        "action": "JPG biçimine dönüştür",
+        "resultTitle": "JPG görselleriniz hazır",
+        "suffix": "jpg",
+        "zipName": "jpg-gorseller"
+      }
+    },
+    "webp-to-png": {
+      "name": "WebP'den PNG'ye",
+      "short": "WebP görsellerini saydamlığı koruyarak PNG'ye dönüştürün.",
+      "metaTitle": "WebP'den PNG'ye — WebP görsellerini çevrimiçi dönüştürün, ücretsiz",
+      "metaDescription": "WebP görsellerini WebP açmayan düzenleyiciler ve uygulamalar için tarayıcınızda saydamlığı koruyarak PNG'ye dönüştürün. Toplu dönüştürme, yükleme yok.",
+      "keywords": [
+        "webp png dönüştürme",
+        "webp'yi png yapma",
+        "webp png çevirici",
+        "saydam webp png",
+        "webp'yi png olarak kaydetme"
+      ],
+      "howTo": [
+        "Bir veya daha fazla WebP görseli ekleyin.",
+        "“PNG biçimine dönüştür”ü seçin.",
+        "PNG görsellerini ya da hepsini tek bir ZIP olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Görsellerim yükleniyor mu?",
+          "a": "Hayır. Tarayıcınız onları cihazınızda dönüştürür; hiçbir şey sunucuya gönderilmez."
+        },
+        {
+          "q": "Saydamlık korunuyor mu?",
+          "a": "Evet. PNG saydamlığı destekler; saydam alanlar saydam kalır."
+        },
+        {
+          "q": "PNG neden daha büyük?",
+          "a": "PNG her pikseli birebir saklar; WebP ise genellikle biraz kayıpla sıkıştırır. Görüntü aynı görünür, yalnızca dosya daha büyüktür."
+        }
+      ],
+      "ui": {
+        "addFiles": "WebP görselleri ekle",
+        "dropTitle": "WebP görsellerini buraya bırakın",
+        "action": "PNG biçimine dönüştür",
+        "resultTitle": "PNG görselleriniz hazır",
+        "suffix": "png",
+        "zipName": "png-gorseller"
+      }
+    },
+    "bmp-to-png": {
+      "name": "BMP'den PNG'ye",
+      "short": "BMP bit eşlemlerini küçük ve kayıpsız PNG'ye dönüştürün.",
+      "metaTitle": "BMP'den PNG'ye — bit eşlemleri çevrimiçi dönüştürün, ücretsiz",
+      "metaDescription": "BMP görsellerini tarayıcınızda PNG'ye dönüştürün: aynı pikseller, her yerde açılan çok daha küçük bir dosyada. Toplu dönüştürme, yükleme yok.",
+      "keywords": [
+        "bmp png dönüştürme",
+        "bmp'yi png yapma",
+        "bitmap png",
+        "bmp png çevirici",
+        "bmp dönüştürücü"
+      ],
+      "howTo": [
+        "Bir veya daha fazla BMP görseli ekleyin.",
+        "“PNG biçimine dönüştür”ü seçin.",
+        "PNG görsellerini ya da hepsini tek bir ZIP olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Görsellerim yükleniyor mu?",
+          "a": "Hayır. Tarayıcınız onları cihazınızda dönüştürür; hiçbir şey sunucuya gönderilmez."
+        },
+        {
+          "q": "Görüntü değişir mi?",
+          "a": "Hayır. PNG kayıpsızdır; her piksel aynı kalır, yalnızca dosya küçülür, çoğu zaman %80 veya daha fazla."
+        },
+        {
+          "q": "Hangi BMP dosyaları çalışır?",
+          "a": "Tarayıcınızın açabildikleri: yaygın 1, 4, 8, 24 ve 32 bit Windows bit eşlemleri. Alışılmadık türler okunamaz olarak bildirilir."
+        }
+      ],
+      "ui": {
+        "addFiles": "BMP görselleri ekle",
+        "dropTitle": "BMP görsellerini buraya bırakın",
+        "action": "PNG biçimine dönüştür",
+        "resultTitle": "PNG görselleriniz hazır",
+        "suffix": "png",
+        "zipName": "png-gorseller"
+      }
+    },
+    "gif-to-png": {
+      "name": "GIF'ten PNG'ye",
+      "short": "GIF görsellerini PNG'ye dönüştürün.",
+      "metaTitle": "GIF'ten PNG'ye — GIF görsellerini çevrimiçi dönüştürün, ücretsiz",
+      "metaDescription": "GIF görsellerini tarayıcınızda saydamlığı koruyarak PNG'ye dönüştürün. Hareketli GIF'lerde ilk kare kaydedilir. Toplu dönüştürme, yükleme yok.",
+      "keywords": [
+        "gif png dönüştürme",
+        "gif'i png yapma",
+        "gif png çevirici",
+        "saydam gif png",
+        "gif ilk kare png"
+      ],
+      "howTo": [
+        "Bir veya daha fazla GIF görseli ekleyin.",
+        "“PNG biçimine dönüştür”ü seçin.",
+        "PNG görsellerini ya da hepsini tek bir ZIP olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Görsellerim yükleniyor mu?",
+          "a": "Hayır. Tarayıcınız onları cihazınızda dönüştürür; hiçbir şey sunucuya gönderilmez."
+        },
+        {
+          "q": "Hareketli GIF'ler ne olacak?",
+          "a": "Yalnızca ilk kare, durağan bir PNG olarak dönüştürülür."
+        },
+        {
+          "q": "Saydamlık korunuyor mu?",
+          "a": "Evet. GIF'teki saydam renk PNG'de saydam olur ve renkler birebir aynı kalır."
+        }
+      ],
+      "ui": {
+        "addFiles": "GIF görselleri ekle",
+        "dropTitle": "GIF görsellerini buraya bırakın",
+        "action": "PNG biçimine dönüştür",
+        "resultTitle": "PNG görselleriniz hazır",
+        "suffix": "png",
+        "zipName": "png-gorseller"
       }
     }
   }

@@ -327,7 +327,10 @@
       "aspectOriginal": "Original",
       "cropNumbers": "Crop area in pixels",
       "x": "Left",
-      "y": "Top"
+      "y": "Top",
+      "losslessNote": "PNG is lossless: the picture stays exactly as it is.",
+      "gifNote": "Animated GIFs: only the first frame is converted.",
+      "webpNote": "WebP files are usually much smaller than JPG or PNG at the same quality, and keep transparency. Some browsers, such as Safari, can't save WebP; if that happens, use Chrome, Edge or Firefox."
     },
     "zipTool": {
       "addFolder": "Add a folder",
@@ -10398,6 +10401,254 @@
         "downloadZip": "Download as ZIP",
         "note": "Your original files aren't changed: browsers can't rename files on your disk. You get renamed copies, in a ZIP (stored, not compressed) or written into a folder you choose. Folder structure is kept.",
         "csv": "Old and new names (CSV)"
+      }
+    },
+    "jpg-to-webp": {
+      "name": "JPG to WebP",
+      "short": "Convert JPG photos to smaller WebP images.",
+      "metaTitle": "JPG to WebP — convert photos to WebP online, free and private",
+      "metaDescription": "Convert JPG photos to WebP in your browser and make them much smaller for the web. Batch conversion with a quality setting. No upload, no sign-up.",
+      "keywords": [
+        "jpg to webp",
+        "convert jpg to webp",
+        "jpeg to webp",
+        "jpg to webp converter",
+        "convert photos to webp"
+      ],
+      "howTo": [
+        "Add one or more JPG images.",
+        "Set the quality if you like (80 suits most photos).",
+        "Convert and download the WebP images, or all of them as one ZIP."
+      ],
+      "faq": [
+        {
+          "q": "Are my images uploaded?",
+          "a": "No. Your browser converts them on your device; nothing is sent to a server."
+        },
+        {
+          "q": "How much smaller is WebP?",
+          "a": "Usually 25–35% smaller than a JPG of similar quality. Lower the quality slider to save more; check the result at full size."
+        },
+        {
+          "q": "Do all browsers show WebP?",
+          "a": "Yes: every current browser displays WebP, and most image editors open it. Saving WebP needs Chrome, Edge or Firefox; Safari can't write it."
+        },
+        {
+          "q": "What happens to camera data?",
+          "a": "Photos are turned upright, then only the pixels are saved. Camera details and location aren't copied."
+        }
+      ],
+      "ui": {
+        "addFiles": "Add JPG images",
+        "dropTitle": "Drop JPG images here",
+        "action": "Convert to WebP",
+        "resultTitle": "Your WebP images are ready",
+        "suffix": "webp",
+        "zipName": "webp-images"
+      }
+    },
+    "png-to-webp": {
+      "name": "PNG to WebP",
+      "short": "Convert PNG images to smaller WebP files, keeping transparency.",
+      "metaTitle": "PNG to WebP — convert images to WebP online, free and private",
+      "metaDescription": "Convert PNG images, screenshots and graphics to WebP in your browser. Much smaller files, transparency kept. Batch conversion, no upload.",
+      "keywords": [
+        "png to webp",
+        "convert png to webp",
+        "png to webp converter",
+        "png to webp transparent",
+        "compress png to webp"
+      ],
+      "howTo": [
+        "Add one or more PNG images.",
+        "Set the quality (higher keeps sharp edges in graphics).",
+        "Convert and download the WebP images, or all of them as one ZIP."
+      ],
+      "faq": [
+        {
+          "q": "Are my images uploaded?",
+          "a": "No. Your browser converts them on your device; nothing is sent to a server."
+        },
+        {
+          "q": "Is transparency kept?",
+          "a": "Yes. WebP supports transparency, so see-through areas of the PNG stay see-through."
+        },
+        {
+          "q": "Is the conversion lossless?",
+          "a": "No: browsers save WebP with lossy compression. At quality 90 or more, graphics and screenshots look the same; for pixel-exact copies keep the PNG."
+        }
+      ],
+      "ui": {
+        "addFiles": "Add PNG images",
+        "dropTitle": "Drop PNG images here",
+        "action": "Convert to WebP",
+        "resultTitle": "Your WebP images are ready",
+        "suffix": "webp",
+        "zipName": "webp-images"
+      }
+    },
+    "webp-to-jpg": {
+      "name": "WebP to JPG",
+      "short": "Convert WebP images to JPG that opens everywhere.",
+      "metaTitle": "WebP to JPG — convert WebP images online, free and private",
+      "metaDescription": "Convert WebP images to JPG in your browser, for apps and sites that don't accept WebP. Transparent areas get the background colour you choose. No upload.",
+      "keywords": [
+        "webp to jpg",
+        "convert webp to jpg",
+        "webp to jpeg",
+        "webp to jpg converter",
+        "save webp as jpg"
+      ],
+      "howTo": [
+        "Add one or more WebP images.",
+        "Choose the quality and, for transparent images, a background colour.",
+        "Convert and download the JPG images, or all of them as one ZIP."
+      ],
+      "faq": [
+        {
+          "q": "Are my images uploaded?",
+          "a": "No. Your browser converts them on your device; nothing is sent to a server."
+        },
+        {
+          "q": "What happens to transparent areas?",
+          "a": "JPG has no transparency, so they are filled with the background colour you choose (white by default)."
+        },
+        {
+          "q": "Are animated WebP files supported?",
+          "a": "Only the first frame is converted, as a still JPG."
+        },
+        {
+          "q": "What happens to camera data?",
+          "a": "Photos are turned upright, then only the pixels are saved. Camera details and location aren't copied."
+        }
+      ],
+      "ui": {
+        "addFiles": "Add WebP images",
+        "dropTitle": "Drop WebP images here",
+        "action": "Convert to JPG",
+        "resultTitle": "Your JPG images are ready",
+        "suffix": "jpg",
+        "zipName": "jpg-images"
+      }
+    },
+    "webp-to-png": {
+      "name": "WebP to PNG",
+      "short": "Convert WebP images to PNG, keeping transparency.",
+      "metaTitle": "WebP to PNG — convert WebP images online, free and private",
+      "metaDescription": "Convert WebP images to PNG in your browser, with transparency kept, for editors and apps that don't open WebP. Batch conversion, no upload.",
+      "keywords": [
+        "webp to png",
+        "convert webp to png",
+        "webp to png converter",
+        "webp to png transparent",
+        "save webp as png"
+      ],
+      "howTo": [
+        "Add one or more WebP images.",
+        "Choose “Convert to PNG”.",
+        "Download the PNG images, or all of them as one ZIP."
+      ],
+      "faq": [
+        {
+          "q": "Are my images uploaded?",
+          "a": "No. Your browser converts them on your device; nothing is sent to a server."
+        },
+        {
+          "q": "Is transparency kept?",
+          "a": "Yes. PNG supports transparency, so see-through areas stay see-through."
+        },
+        {
+          "q": "Why is the PNG larger?",
+          "a": "PNG stores every pixel exactly, while WebP usually compresses with some loss. The picture looks the same; the file is just bigger."
+        }
+      ],
+      "ui": {
+        "addFiles": "Add WebP images",
+        "dropTitle": "Drop WebP images here",
+        "action": "Convert to PNG",
+        "resultTitle": "Your PNG images are ready",
+        "suffix": "png",
+        "zipName": "png-images"
+      }
+    },
+    "bmp-to-png": {
+      "name": "BMP to PNG",
+      "short": "Convert BMP bitmaps to compact, lossless PNG.",
+      "metaTitle": "BMP to PNG — convert bitmaps online, free and private",
+      "metaDescription": "Convert BMP images to PNG in your browser: the same pixels in a much smaller file that opens everywhere. Batch conversion, no upload.",
+      "keywords": [
+        "bmp to png",
+        "convert bmp to png",
+        "bitmap to png",
+        "bmp to png converter",
+        "bmp converter"
+      ],
+      "howTo": [
+        "Add one or more BMP images.",
+        "Choose “Convert to PNG”.",
+        "Download the PNG images, or all of them as one ZIP."
+      ],
+      "faq": [
+        {
+          "q": "Are my images uploaded?",
+          "a": "No. Your browser converts them on your device; nothing is sent to a server."
+        },
+        {
+          "q": "Will the picture change?",
+          "a": "No. PNG is lossless, so every pixel stays the same; only the file gets smaller, often by 80% or more."
+        },
+        {
+          "q": "Which BMP files work?",
+          "a": "The ones your browser can open: the common 1-, 4-, 8-, 24- and 32-bit Windows bitmaps. Unusual variants are reported as unreadable."
+        }
+      ],
+      "ui": {
+        "addFiles": "Add BMP images",
+        "dropTitle": "Drop BMP images here",
+        "action": "Convert to PNG",
+        "resultTitle": "Your PNG images are ready",
+        "suffix": "png",
+        "zipName": "png-images"
+      }
+    },
+    "gif-to-png": {
+      "name": "GIF to PNG",
+      "short": "Convert GIF images to PNG.",
+      "metaTitle": "GIF to PNG — convert GIF images online, free and private",
+      "metaDescription": "Convert GIF images to PNG in your browser, with transparency kept. For animated GIFs the first frame is saved. Batch conversion, no upload.",
+      "keywords": [
+        "gif to png",
+        "convert gif to png",
+        "gif to png converter",
+        "gif to png transparent",
+        "gif first frame to png"
+      ],
+      "howTo": [
+        "Add one or more GIF images.",
+        "Choose “Convert to PNG”.",
+        "Download the PNG images, or all of them as one ZIP."
+      ],
+      "faq": [
+        {
+          "q": "Are my images uploaded?",
+          "a": "No. Your browser converts them on your device; nothing is sent to a server."
+        },
+        {
+          "q": "What about animated GIFs?",
+          "a": "Only the first frame is converted, as a still PNG."
+        },
+        {
+          "q": "Is transparency kept?",
+          "a": "Yes. A transparent GIF colour becomes transparent in the PNG, and the colours stay exactly the same."
+        }
+      ],
+      "ui": {
+        "addFiles": "Add GIF images",
+        "dropTitle": "Drop GIF images here",
+        "action": "Convert to PNG",
+        "resultTitle": "Your PNG images are ready",
+        "suffix": "png",
+        "zipName": "png-images"
       }
     }
   }

@@ -36,10 +36,14 @@ import {
   type Size,
 } from "./geometry";
 
-export type ImageToolMode = "to-png" | "to-jpg" | "resize" | "compress" | "crop";
+export type ImageToolMode = "to-png" | "to-jpg" | "to-webp" | "resize" | "compress" | "crop";
 
-type ImageKind = "jpeg" | "png" | "webp";
-const KIND_LABEL: Record<ImageKind, string> = { jpeg: "JPG", png: "PNG", webp: "WebP" };
+type ImageKind = "jpeg" | "png" | "webp" | "gif" | "bmp";
+const IMAGE_KINDS: readonly string[] = ["jpeg", "png", "webp", "gif", "bmp"];
+const KIND_LABEL: Record<ImageKind, string> = { jpeg: "JPG", png: "PNG", webp: "WebP", gif: "GIF", bmp: "BMP" };
+const KIND_MIME: Record<ImageKind, string> = { jpeg: "image/jpeg", png: "image/png", webp: "image/webp", gif: "image/gif", bmp: "image/bmp" };
+/** Modes whose output name is the input's with a new extension, and whose size never changes. */
+const CONVERT_MODES: readonly ImageToolMode[] = ["to-png", "to-jpg", "to-webp"];
 
 interface Output {
   url: string;
@@ -89,7 +93,9 @@ const nextId = () => `img${++idCounter}`;
 function outputFormat(mode: ImageToolMode, kind: ImageKind): OutputFormat {
   if (mode === "to-png") return "png";
   if (mode === "to-jpg" || mode === "compress") return "jpeg";
-  return kind;
+  if (mode === "to-webp") return "webp";
+  // GIF and BMP can't be written by browsers; PNG keeps them exactly.
+  return kind === "gif" || kind === "bmp" ? "png" : kind;
 }
 
 export function ImageTool({ mode, slug, input, messages: toolMessages }: ToolUiProps & { mode: ImageToolMode }) {
@@ -97,14 +103,14 @@ export function ImageTool({ mode, slug, input, messages: toolMessages }: ToolUiP
   const { locale, common } = useI18n();
   const t = common.imageTool;
   const single = mode === "crop";
-  const accept = input.kinds.filter((k): k is ImageKind => k === "jpeg" || k === "png" || k === "webp");
+  const accept = input.kinds.filter((k): k is ImageKind => IMAGE_KINDS.includes(k));
   const formats = accept.map((k) => KIND_LABEL[k]).join(", ");
 
   const [items, setItems] = useState<Item[]>([]);
   const [phase, setPhase] = useState<Phase>({ kind: "idle" });
   const [announcement, setAnnouncement] = useState("");
   // Options
-  const [quality, setQuality] = useState(mode === "compress" ? 75 : 90);
+  const [quality, setQuality] = useState(mode === "compress" ? 75 : mode === "to-webp" ? 80 : 90);
   const [background, setBackground] = useState("#ffffff");
   const [resizeMode, setResizeMode] = useState<ResizeMode>("percent");
   const [percent, setPercent] = useState("50");
@@ -163,7 +169,7 @@ export function ImageTool({ mode, slug, input, messages: toolMessages }: ToolUiP
       try {
         const kind = await sniffBlob(item.file);
         if (!kind || !accept.includes(kind as ImageKind)) throw new ToolError("wrong_format");
-        const typed = new Blob([item.file], { type: MIME[kind as ImageKind] });
+        const typed = new Blob([item.file], { type: KIND_MIME[kind as ImageKind] });
         const size = await processorRef.current!.probe(typed);
         if (size.width * size.height > MAX_INPUT_PIXELS) throw new ToolError("image_too_large");
         update(item.id, { status: "ok", kind: kind as ImageKind, size });
@@ -293,7 +299,7 @@ export function ImageTool({ mode, slug, input, messages: toolMessages }: ToolUiP
         const r = await processorRef.current!.process(
           {
             buffer,
-            mime: MIME[item.kind!],
+            mime: KIND_MIME[item.kind!],
             format: fmt,
             quality: fmt === "png" ? undefined : quality / 100,
             background: fmt === "jpeg" ? background : undefined,
@@ -309,7 +315,7 @@ export function ImageTool({ mode, slug, input, messages: toolMessages }: ToolUiP
           bytes = new Uint8Array(await item.file.arrayBuffer());
           kept = true;
         }
-        const suffix = mode === "to-png" || mode === "to-jpg" ? "" : `-${ui.suffix}`;
+        const suffix = CONVERT_MODES.includes(mode) ? "" : `-${ui.suffix}`;
         const name = sanitizeFileName(outputFileName(item.file.name, fmt, suffix), outputFileName("x", fmt).slice(1), "image");
         const blob = new Blob([bytes as Uint8Array<ArrayBuffer>], { type: MIME[fmt] });
         outputs.push({ id: item.id, output: { url: URL.createObjectURL(blob), name, size: blob.size, width: r.width, height: r.height, kept, bytes } });
@@ -477,7 +483,7 @@ export function ImageTool({ mode, slug, input, messages: toolMessages }: ToolUiP
                       <>
                         {" "}
                         · {item.size.width} × {item.size.height} px
-                        {mode !== "to-png" && mode !== "to-jpg" && targetFor(item) && (
+                        {!CONVERT_MODES.includes(mode) && targetFor(item) && (
                           <>
                             {" "}
                             → {targetFor(item)!.width} × {targetFor(item)!.height} px
@@ -537,7 +543,9 @@ export function ImageTool({ mode, slug, input, messages: toolMessages }: ToolUiP
 
       {items.length > 0 && (
         <div className="card space-y-5 p-4 sm:p-5">
-          {mode === "to-png" && <p className="text-muted text-sm">{t.pngNote}</p>}
+          {mode === "to-png" && <p className="text-muted text-sm">{accept.includes("jpeg") ? t.pngNote : t.losslessNote}</p>}
+          {accept.includes("gif") && <p className="text-muted text-sm">{t.gifNote}</p>}
+          {mode === "to-webp" && <p className="text-muted text-sm">{t.webpNote}</p>}
 
           {mode === "resize" && (
             <fieldset disabled={working} className="space-y-3">
