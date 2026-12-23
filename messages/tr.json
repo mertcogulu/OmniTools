@@ -1364,6 +1364,11 @@
       "otherKept": "Olduğu gibi korunanlar: {keys}.",
       "now": "Şimdi",
       "working": "İşleniyor…"
+    },
+    "electrical": {
+      "enterNumber": "Bir sayı girin; k, m veya µ gibi önekler kullanılabilir (4,7k, 20m).",
+      "between": "{min} ile {max} arasında bir değer girin.",
+      "enterList": "Her satıra bir değer girin, her biri 0 veya daha büyük (4,7k gibi önekler kullanılabilir)."
     }
   },
   "home": {
@@ -13688,6 +13693,334 @@
         "unreachable": "Yalnızca finalle ulaşılamaz.",
         "secured": "Hedefe zaten ulaştınız: finalden alacağınız her not yeterli.",
         "range": "Finalden 0 alırsanız ders notu: %{worst} · 100 alırsanız: %{best}"
+      }
+    },
+    "ohms-law-calculator": {
+      "name": "Ohm yasası hesaplama",
+      "short": "Gerilim, akım, direnç ve güçten ikisini girip diğerlerini bulun.",
+      "metaTitle": "Ohm yasası hesaplama — volt, amper, ohm ve watt",
+      "metaDescription": "Gerilim, akım, direnç ve güçten herhangi ikisini girin, diğer ikisini mA ve kΩ gibi SI önekleriyle alın. Ücretsiz, gizli, kayıt yok.",
+      "keywords": [
+        "ohm kanunu hesaplama",
+        "direnç hesaplama",
+        "akım gerilim direnç hesaplama",
+        "watt volt amper hesaplama",
+        "v=ir hesaplama"
+      ],
+      "howTo": [
+        "Bildiğiniz iki değeri seçin.",
+        "İsterseniz m veya k gibi öneklerle yazın.",
+        "Diğer iki değeri okuyun."
+      ],
+      "faq": [
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda hesaplanır; yazdığınız hiçbir şey yüklenmez veya saklanmaz."
+        },
+        {
+          "q": "Hangi formüller kullanılıyor?",
+          "a": "V = I × R ve P = V × I, bildiğiniz iki değere göre düzenlenerek; güç ve dirençten V = √(P × R)."
+        },
+        {
+          "q": "Alternatif akımda çalışır mı?",
+          "a": "Dirençli yüklerde evet, efektif (RMS) gerilim ve akımla. Motor gibi reaktif yükler için güç faktörlü elektrik gücü hesaplayıcısını kullanın."
+        },
+        {
+          "q": "4,7k veya 20m yazabilir miyim?",
+          "a": "Evet. Girişler SI öneklerini kabul eder: p, n, µ (veya u), m (mili), k, M (mega), G ve 4k7 gibi direnç gösterimi. Sonuçlar uygun önekle gösterilir."
+        }
+      ],
+      "ui": {
+        "fields": {
+          "pair": "Bildiklerim",
+          "V": "Gerilim",
+          "I": "Akım",
+          "R": "Direnç",
+          "P": "Güç"
+        },
+        "options": {
+          "VI": "Gerilim ve akım",
+          "VR": "Gerilim ve direnç",
+          "IR": "Akım ve direnç",
+          "PV": "Güç ve gerilim",
+          "PI": "Güç ve akım",
+          "PR": "Güç ve direnç"
+        },
+        "outputs": {
+          "V": "Gerilim",
+          "I": "Akım",
+          "R": "Direnç",
+          "P": "Güç"
+        },
+        "notes": {
+          "invalid": "Bu değerlerle sonuç çıkmıyor; bölen bir değerin 0 olmadığını kontrol edin."
+        }
+      }
+    },
+    "electrical-power-calculator": {
+      "name": "Elektrik gücü hesaplama",
+      "short": "Volt, amper ve güç faktöründen watt; tek veya üç faz.",
+      "metaTitle": "Elektrik gücü hesaplama — watt, VA ve var, tek ve üç faz",
+      "metaDescription": "Gerilim, akım ve güç faktöründen aktif güç (W), görünür güç (VA) ve reaktif gücü (var) hesaplayın; tek faz veya üç faz. Ücretsiz ve gizli.",
+      "keywords": [
+        "elektrik gücü hesaplama",
+        "watt hesaplama",
+        "üç faz güç hesaplama",
+        "kva hesaplama",
+        "amperden watta"
+      ],
+      "howTo": [
+        "Tek faz veya üç faz seçin.",
+        "Gerilimi, akımı ve güç faktörünü girin (dirençli yükler için 1).",
+        "Aktif, görünür ve reaktif gücü okuyun."
+      ],
+      "faq": [
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda hesaplanır; yazdığınız hiçbir şey yüklenmez veya saklanmaz."
+        },
+        {
+          "q": "Üç fazda hangi gerilimi girmeliyim?",
+          "a": "Fazlar arası gerilimi, örneğin 400 V. Güç bu durumda √3 × V × I × güç faktörüdür."
+        },
+        {
+          "q": "Güç faktörü nedir?",
+          "a": "Görünür gücün gerçekten iş yapan payı: ısıtıcı ve ampuller için 1, motorlarda genellikle 0,8–0,95."
+        },
+        {
+          "q": "4,7k veya 20m yazabilir miyim?",
+          "a": "Evet. Girişler SI öneklerini kabul eder: p, n, µ (veya u), m (mili), k, M (mega), G ve 4k7 gibi direnç gösterimi. Sonuçlar uygun önekle gösterilir."
+        }
+      ],
+      "ui": {
+        "fields": {
+          "phase": "Besleme",
+          "V": "Gerilim",
+          "I": "Akım",
+          "pf": "Güç faktörü (0–1)"
+        },
+        "options": {
+          "single": "Tek faz",
+          "three": "Üç faz"
+        },
+        "outputs": {
+          "real": "Aktif güç",
+          "apparent": "Görünür güç",
+          "reactive": "Reaktif güç"
+        },
+        "notes": {
+          "invalid": "0'dan büyük gerilim ve akım, 0'dan büyük ve en fazla 1 güç faktörü girin."
+        }
+      }
+    },
+    "series-resistor-calculator": {
+      "name": "Seri direnç hesaplama",
+      "short": "Seri bağlı dirençleri toplayın.",
+      "metaTitle": "Seri direnç hesaplama — toplam direnç, ücretsiz",
+      "metaDescription": "Direnç değerlerini her satıra bir tane, 4,7k veya 1M gibi öneklerle yazın ve toplam seri direnci alın. Ücretsiz ve gizli.",
+      "keywords": [
+        "seri direnç hesaplama",
+        "seri bağlı dirençler",
+        "toplam direnç hesaplama",
+        "direnç toplama",
+        "eşdeğer direnç seri"
+      ],
+      "howTo": [
+        "Her direnç değerini ayrı satıra girin.",
+        "İsterseniz k veya M gibi önekler kullanın.",
+        "Toplam direnci okuyun."
+      ],
+      "faq": [
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda hesaplanır; yazdığınız hiçbir şey yüklenmez veya saklanmaz."
+        },
+        {
+          "q": "Nasıl hesaplanıyor?",
+          "a": "Seri bağlantıda dirençler toplanır: R = R1 + R2 + …"
+        },
+        {
+          "q": "Farklı birimleri karıştırabilir miyim?",
+          "a": "Evet. Her satırın kendi öneki olabilir; örneğin 220, 4,7k ve 1M."
+        },
+        {
+          "q": "4,7k veya 20m yazabilir miyim?",
+          "a": "Evet. Girişler SI öneklerini kabul eder: p, n, µ (veya u), m (mili), k, M (mega), G ve 4k7 gibi direnç gösterimi. Sonuçlar uygun önekle gösterilir."
+        }
+      ],
+      "ui": {
+        "fields": {
+          "values": "Dirençler (her satıra bir)"
+        },
+        "outputs": {
+          "total": "Toplam direnç"
+        },
+        "notes": {
+          "count": "Seri bağlı {count} direnç."
+        }
+      }
+    },
+    "parallel-resistor-calculator": {
+      "name": "Paralel direnç hesaplama",
+      "short": "Paralel bağlı dirençlerin eşdeğerini bulun.",
+      "metaTitle": "Paralel direnç hesaplama — eşdeğer direnç, ücretsiz",
+      "metaDescription": "Direnç değerlerini her satıra bir tane, 4,7k gibi öneklerle yazın ve eşdeğer paralel direnci alın. Ücretsiz ve gizli.",
+      "keywords": [
+        "paralel direnç hesaplama",
+        "paralel bağlı dirençler",
+        "eşdeğer direnç hesaplama",
+        "paralel direnç formülü",
+        "direnç birleştirme"
+      ],
+      "howTo": [
+        "Her direnç değerini ayrı satıra girin.",
+        "İsterseniz k veya M gibi önekler kullanın.",
+        "Eşdeğer direnci okuyun."
+      ],
+      "faq": [
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda hesaplanır; yazdığınız hiçbir şey yüklenmez veya saklanmaz."
+        },
+        {
+          "q": "Nasıl hesaplanıyor?",
+          "a": "Paralel bağlantıda tersler toplanır: 1/R = 1/R1 + 1/R2 + … Sonuç her zaman en küçük dirençten küçüktür."
+        },
+        {
+          "q": "İki eşit direnç ne verir?",
+          "a": "Paralel bağlı iki eşit direnç değerin yarısını verir: iki 1 kΩ, 500 Ω eder."
+        },
+        {
+          "q": "4,7k veya 20m yazabilir miyim?",
+          "a": "Evet. Girişler SI öneklerini kabul eder: p, n, µ (veya u), m (mili), k, M (mega), G ve 4k7 gibi direnç gösterimi. Sonuçlar uygun önekle gösterilir."
+        }
+      ],
+      "ui": {
+        "fields": {
+          "values": "Dirençler (her satıra bir)"
+        },
+        "outputs": {
+          "total": "Eşdeğer direnç"
+        },
+        "notes": {
+          "count": "Paralel bağlı {count} direnç.",
+          "short": "0 Ω'luk bir kol diğerlerini kısa devre eder; toplam 0 Ω."
+        }
+      }
+    },
+    "voltage-divider-calculator": {
+      "name": "Gerilim bölücü hesaplama",
+      "short": "İki dirençli bölücünün çıkış gerilimi; yüklü veya yüksüz.",
+      "metaTitle": "Gerilim bölücü hesaplama — Vout, akım ve güç",
+      "metaDescription": "Giriş gerilimini, R1 ve R2'yi (varsa yükü) girin; çıkış gerilimini, bölücü akımını ve her dirençteki gücü alın. Ücretsiz ve gizli.",
+      "keywords": [
+        "gerilim bölücü hesaplama",
+        "voltaj bölücü",
+        "vout hesaplama",
+        "gerilim bölücü formülü",
+        "yüklü gerilim bölücü"
+      ],
+      "howTo": [
+        "Giriş gerilimini girin.",
+        "R1'i (üst) ve R2'yi (alt), çıkışa bir şey bağlıysa yükü girin.",
+        "Çıkış gerilimini, akımı ve gücü okuyun."
+      ],
+      "faq": [
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda hesaplanır; yazdığınız hiçbir şey yüklenmez veya saklanmaz."
+        },
+        {
+          "q": "Nasıl hesaplanıyor?",
+          "a": "Vout = Vin × R2 ÷ (R1 + R2). Yük varsa R2 yerine R2 ile yükün paralel eşdeğeri kullanılır; bu Vout'u düşürür."
+        },
+        {
+          "q": "Hangisi R1?",
+          "a": "R1 girişten çıkışa, R2 çıkıştan toprağa bağlanır."
+        },
+        {
+          "q": "4,7k veya 20m yazabilir miyim?",
+          "a": "Evet. Girişler SI öneklerini kabul eder: p, n, µ (veya u), m (mili), k, M (mega), G ve 4k7 gibi direnç gösterimi. Sonuçlar uygun önekle gösterilir."
+        }
+      ],
+      "ui": {
+        "fields": {
+          "vin": "Giriş gerilimi",
+          "r1": "R1 (üst)",
+          "r2": "R2 (alt)",
+          "load": "Yük (isteğe bağlı)"
+        },
+        "outputs": {
+          "vout": "Çıkış gerilimi",
+          "current": "R1'den geçen akım",
+          "pR1": "R1'deki güç",
+          "pR2": "R2'deki güç"
+        },
+        "notes": {
+          "ratio": "Vout / Vin oranı: {ratio}",
+          "invalid": "0 veya daha büyük giriş gerilimi ve 0'dan büyük dirençler girin."
+        },
+        "hint": "Yüksüz bölücü için yükü boş bırakın."
+      }
+    },
+    "led-resistor-calculator": {
+      "name": "LED direnci hesaplama",
+      "short": "Bir veya daha fazla LED için seri direnç, standart değere yuvarlanmış.",
+      "metaTitle": "LED direnci hesaplama — seri direnç, standart değer ve watt",
+      "metaDescription": "Besleme gerilimini, LED ileri gerilimini, akımı ve seri LED sayısını girin; direnci, sonraki E12 veya E24 standart değeri, gerçek akımı ve almanız gereken güç değerini görün. Ücretsiz.",
+      "keywords": [
+        "led direnci hesaplama",
+        "led seri direnç",
+        "led için direnç",
+        "led akım sınırlama direnci",
+        "led hesaplama"
+      ],
+      "howTo": [
+        "Besleme gerilimini ve LED'in ileri gerilimini ve akımını (veri sayfasından) girin.",
+        "Seri bağlı LED sayısını ayarlayın.",
+        "Standart direnç değerini ve kullanılacak güç değerini okuyun."
+      ],
+      "faq": [
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda hesaplanır; yazdığınız hiçbir şey yüklenmez veya saklanmaz."
+        },
+        {
+          "q": "Standart değer neden hesaplanandan büyük?",
+          "a": "Sonraki E12 veya E24 değerine yukarı yuvarlanır; böylece akım girdiğiniz değeri aşmaz."
+        },
+        {
+          "q": "Direnç kaç watt olmalı?",
+          "a": "Harcadığı gücün en az iki katı; araç bir sonraki yaygın değeri önerir (1/8, 1/4, 1/2, 1 W …)."
+        },
+        {
+          "q": "4,7k veya 20m yazabilir miyim?",
+          "a": "Evet. Girişler SI öneklerini kabul eder: p, n, µ (veya u), m (mili), k, M (mega), G ve 4k7 gibi direnç gösterimi. Sonuçlar uygun önekle gösterilir."
+        }
+      ],
+      "ui": {
+        "fields": {
+          "supply": "Besleme gerilimi",
+          "forward": "LED ileri gerilimi",
+          "current": "LED akımı",
+          "count": "Seri LED sayısı",
+          "series": "Standart değerler"
+        },
+        "options": {
+          "E12": "E12 (%10)",
+          "E24": "E24 (%5)"
+        },
+        "outputs": {
+          "standard": "Standart direnç",
+          "exact": "Tam direnç",
+          "actual": "Standart dirençle akım",
+          "power": "Dirençteki güç",
+          "rating": "Önerilen güç değeri"
+        },
+        "notes": {
+          "invalid": "0'dan büyük değerler ve tam sayı LED adedi girin.",
+          "supplyTooLow": "Besleme yetersiz: LED'ler birlikte {needed} V istiyor. Daha az seri LED veya daha yüksek besleme kullanın."
+        }
       }
     }
   }

@@ -1082,3 +1082,13 @@ instead of being skipped. The weighted grade averages over the weights entered a
 weight still to come, so a half-finished course is not mistaken for a final grade. The final exam
 calculator shows the needed score and the course grade with 0% and 100% on the final, and says
 when the target is out of reach or already secured. Nothing is stored.
+
+## D-083 — Electrical calculators: SI prefixes, rounding up to standard values (2026-12-24)
+T489, T490 and T492–T495 open the 3D & Engineering category. Inputs accept SI prefixes and
+resistor notation (4.7k, 4,7k in Turkish, 4k7, 2R2, 20m, 1M; lower-case m is milli and upper-case
+M mega, as printed on parts), and results use the fitting prefix with four significant digits.
+The LED resistor is rounded up to the next IEC 60063 E12 or E24 value, so the current never
+exceeds the one entered, and the suggested rating is the next common wattage at least twice the
+dissipation. Three-phase power uses the line-to-line voltage (√3·V·I·pf). A shared component
+(`makeElectrical`) renders these calculators; the finance calculator is unchanged. T491 (resistor
+colour code) needs its own band picker and is left for a later batch.
