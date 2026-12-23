@@ -15224,6 +15224,368 @@
         "error_args": "Şundan sonra yanlış sayıda değer var: {at}",
         "error_flag": "Yay bayrakları 0 veya 1 olmalı, şurada: {at}"
       }
+    },
+    "sales-tax-calculator": {
+      "name": "Satış vergisi hesaplama",
+      "short": "Fiyata eyalet ve yerel satış vergisi ekleyin veya vergi öncesi fiyatı bulun.",
+      "metaTitle": "Satış vergisi hesaplama — eyalet ve yerel oranlar, ekle veya çıkar",
+      "metaDescription": "Fiyat ve adete eyalet ve yerel satış vergisi ekleyin ya da toplamdan vergi öncesi fiyata geri hesaplayın. Ücretsiz, gizli, kayıt yok.",
+      "keywords": [
+        "satış vergisi hesaplama",
+        "sales tax hesaplama",
+        "vergi ekleme",
+        "vergisiz fiyat",
+        "eyalet vergisi"
+      ],
+      "howTo": [
+        "Fiyatı ve adedi girin.",
+        "Eyalet ve yerel oranları girin (yoksa 0).",
+        "Vergi ekle veya vergi çıkar seçip sonucu okuyun."
+      ],
+      "faq": [
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda hesaplanır; girdiğiniz hiçbir şey yüklenmez veya saklanmaz."
+        },
+        {
+          "q": "Satış vergisi KDV'den nasıl farklı?",
+          "a": "Satış vergisi kasada raf fiyatının üstüne eklenir ve çoğu zaman eyalet, ilçe ve şehir oranlarını birleştirir; KDV genellikle fiyata dahildir. KDV için KDV hesaplayıcıyı kullanın."
+        },
+        {
+          "q": "Vergi toplamdan nasıl çıkarılıyor?",
+          "a": "Toplam ÷ (1 + toplam oran). %8,75 için 108,75 ÷ 1,0875 = 100."
+        },
+        {
+          "q": "Vergi yuvarlanıyor mu?",
+          "a": "Tüm alışveriş üzerinden kuruşa. Bazı dükkânlar ürün başına yuvarlar; kasa bir kuruş farklı çıkabilir."
+        }
+      ],
+      "ui": {
+        "fields": {
+          "amount": "Fiyat (adet)",
+          "quantity": "Adet",
+          "stateRate": "Eyalet oranı",
+          "localRate": "Yerel oran (ilçe, şehir)",
+          "mode": "Mod"
+        },
+        "options": {
+          "add": "Fiyata vergi ekle",
+          "remove": "Toplamdan vergiyi çıkar"
+        },
+        "outputs": {
+          "gross": "Vergili toplam",
+          "tax": "Satış vergisi",
+          "net": "Vergi öncesi fiyat",
+          "rate": "Toplam oran"
+        },
+        "hint": "Çıkarma modunda fiyat ödenen toplam sayılır ve adet dikkate alınmaz."
+      }
+    },
+    "inflation-scenario-calculator": {
+      "name": "Enflasyon hesaplama",
+      "short": "Fiyatların ve birikimin yıllar sonra ne değerde olabileceği.",
+      "metaTitle": "Enflasyon hesaplama — gelecekteki fiyatlar ve satın alma gücü",
+      "metaDescription": "Bir tutar, yıllık enflasyon oranı ve yıl sayısı girin; aynı malların gelecekteki fiyatını ve bugünkü paranın neye yeteceğini yıl yıl görün. Ücretsiz.",
+      "keywords": [
+        "enflasyon hesaplama",
+        "satın alma gücü hesaplama",
+        "paranın gelecekteki değeri",
+        "enflasyon oranı",
+        "hayat pahalılığı artışı"
+      ],
+      "howTo": [
+        "Bir tutar ve yıllık enflasyon oranı girin.",
+        "Yıl sayısını girin.",
+        "Gelecekteki fiyatı, satın alma gücünü ve yıllık tabloyu okuyun."
+      ],
+      "faq": [
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda hesaplanır; girdiğiniz hiçbir şey yüklenmez veya saklanmaz."
+        },
+        {
+          "q": "Bu bir tahmin mi?",
+          "a": "Hayır. Seçtiğiniz sabit bir oranla bir senaryodur; gerçek enflasyon her yıl değişir."
+        },
+        {
+          "q": "Satın alma gücü nedir?",
+          "a": "Aynı paranın ileride bugünkü fiyatlarla neye yeteceği: tutar ÷ (1 + oran)^yıl."
+        },
+        {
+          "q": "Negatif oran kullanabilir miyim?",
+          "a": "Evet, deflasyon için."
+        }
+      ],
+      "ui": {
+        "fields": {
+          "amount": "Bugünkü tutar",
+          "rate": "Yıllık enflasyon",
+          "years": "Yıl"
+        },
+        "outputs": {
+          "price": "Aynı malların gelecekteki fiyatı",
+          "power": "Tutarın satın alma gücü",
+          "change": "Toplam fiyat artışı"
+        },
+        "columns": {
+          "year": "Yıl",
+          "price": "Fiyat",
+          "power": "Satın alma gücü"
+        }
+      }
+    },
+    "recipe-unit-converter": {
+      "name": "Tarif ölçü dönüştürücü",
+      "short": "Bardak, kaşık, mililitre, gram ve ons; malzeme yoğunluklarıyla.",
+      "metaTitle": "Tarif ölçü dönüştürücü — bardaktan grama, kaşıktan ml'ye",
+      "metaDescription": "Su bardağı, yemek kaşığı, çay kaşığı, sıvı ons, mililitre, gram, ons ve libre arasında çevirin; un, şeker, tereyağı ve diğerleri için bardak ↔ gram dahil. Ücretsiz ve gizli.",
+      "keywords": [
+        "bardaktan grama",
+        "tarif dönüştürücü",
+        "yemek kaşığı ml",
+        "mutfak ölçü dönüştürücü",
+        "gramdan bardağa"
+      ],
+      "howTo": [
+        "Miktarı girin ve birimleri seçin.",
+        "Bardak ↔ gram için malzemeyi seçin.",
+        "Dönüştürülmüş miktarı okuyun."
+      ],
+      "faq": [
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda hesaplanır; girdiğiniz hiçbir şey yüklenmez veya saklanmaz."
+        },
+        {
+          "q": "Malzeme neden önemli?",
+          "a": "Bardak hacim, gram ağırlık ölçer. Bir bardak un, bir bardak şekerden çok daha hafiftir; malzemenin yoğunluğu gerekir."
+        },
+        {
+          "q": "Hangi bardak kullanılıyor?",
+          "a": "Varsayılan ABD bardağı (236,6 ml); metrik bardak (250 ml) da var. Kaşıklar ABD ölçüleridir (1 yemek kaşığı = 3 çay kaşığı ≈ 14,8 ml)."
+        },
+        {
+          "q": "Gram değerleri ne kadar kesin?",
+          "a": "Kaşıkla doldurulup düzlenmiş tipik yoğunlukları kullanır. Bastırma ve marka ağırlığı değiştirir; önemliyse tartın."
+        }
+      ],
+      "ui": {
+        "fields": {
+          "amount": "Miktar",
+          "from": "Kaynak",
+          "to": "Hedef",
+          "ingredient": "Malzeme (bardak ↔ gram için)"
+        },
+        "options": {
+          "ml": "mililitre (ml)",
+          "l": "litre (l)",
+          "tsp": "çay kaşığı (ABD)",
+          "tbsp": "yemek kaşığı (ABD)",
+          "fl oz": "sıvı ons (ABD)",
+          "cup": "su bardağı (ABD, 236,6 ml)",
+          "metricCup": "metrik bardak (250 ml)",
+          "pint": "pint (ABD)",
+          "g": "gram (g)",
+          "kg": "kilogram (kg)",
+          "oz": "ons (oz)",
+          "lb": "libre (lb)",
+          "water": "Su",
+          "milk": "Süt",
+          "flour": "Un (çok amaçlı)",
+          "sugar": "Toz şeker",
+          "brownSugar": "Esmer şeker (bastırılmış)",
+          "powderedSugar": "Pudra şekeri",
+          "butter": "Tereyağı",
+          "oil": "Sıvı yağ",
+          "honey": "Bal",
+          "rice": "Pirinç (çiğ)",
+          "oats": "Yulaf ezmesi",
+          "cocoa": "Kakao",
+          "salt": "Tuz (sofra)"
+        },
+        "outputs": {
+          "result": "Sonuç"
+        },
+        "notes": {
+          "impossible": "0 veya daha büyük bir miktar girin.",
+          "density": "{ingredient} kullanılıyor: {density} g/ml (tipik değer).",
+          "exact": "Kesin dönüşüm; malzeme gerekmez."
+        }
+      }
+    },
+    "trip-cost-splitter": {
+      "name": "Yol masrafı paylaştırıcı",
+      "short": "Ortak bir geziden sonra kim kime borçlu; olabildiğince az ödemeyle.",
+      "metaTitle": "Yol masrafı paylaştırıcı — ortak harcamaları adil paylaşın",
+      "metaDescription": "Gezide her kişinin ne ödediğini, isterseniz paylarla (örneğin bir çift için 2) girin; herkesin payını ve her şeyi kapatan ödemeleri görün. Ücretsiz.",
+      "keywords": [
+        "masraf paylaştırma",
+        "ortak harcama hesaplama",
+        "kim kime borçlu",
+        "gezi masrafı bölme",
+        "hesaplaşma"
+      ],
+      "howTo": [
+        "Her kişiyi ve toplam ne ödediğini girin.",
+        "Biri daha fazla veya az ödeyecekse payını değiştirin (2 = çift pay).",
+        "Kimin kime ödeyeceğini okuyun."
+      ],
+      "faq": [
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda hesaplanır; girdiğiniz hiçbir şey yüklenmez veya saklanmaz."
+        },
+        {
+          "q": "Ödemeler nasıl seçiliyor?",
+          "a": "En çok borçlu olan, en çok alacaklı olana öder; herkes eşitlenene kadar tekrarlanır. Bu, kişi sayısından en fazla bir eksik ödeme gerektirir."
+        },
+        {
+          "q": "Artan kuruşlar ne oluyor?",
+          "a": "Paylar tam kuruş olarak hesaplanır; artan kuruş en büyük kalanı olanlara verilir, böylece paylar tam olarak toplanır."
+        },
+        {
+          "q": "Hangi para birimi?",
+          "a": "Herhangi biri; tüm tutarların aynı para biriminde olması yeterli."
+        }
+      ],
+      "ui": {
+        "name": "Ad",
+        "paid": "Ödedi",
+        "weight": "Pay",
+        "nameOf": "{n}. kişinin adı",
+        "paidOf": "{n}. kişinin ödediği",
+        "weightOf": "{n}. kişinin payı",
+        "removePerson": "{n}. kişiyi kaldır",
+        "addPerson": "Kişi ekle",
+        "weightHint": "Pay 1 normal paydır; 2 çift öder, 0 hiç ödemez.",
+        "person": "{n}. kişi",
+        "invalid": "0 veya daha büyük tutarlar ve paylar girin; en az bir pay 0'dan büyük olmalı.",
+        "total": "Toplam harcama",
+        "share": "Pay tutarı",
+        "balance": "Bakiye",
+        "payments": "Hesaplaşma ödemeleri",
+        "even": "Herkes eşit; ödeme gerekmiyor.",
+        "sampleA": "Ayşe",
+        "sampleB": "Mehmet",
+        "sampleC": "Elif"
+      }
+    },
+    "unit-price-comparison": {
+      "name": "Birim fiyat karşılaştırma",
+      "short": "En uygun fiyatı bulmak için kg, litre veya adet başına fiyatı karşılaştırın.",
+      "metaTitle": "Birim fiyat karşılaştırma — kg, litre veya adet başına fiyat",
+      "metaDescription": "Birkaç ürünün fiyatını, boyutunu ve paket sayısını girin; kilogram, litre, adet veya metre başına fiyatlarını karşılaştırıp hangisinin en ucuz olduğunu görün. Ücretsiz ve gizli.",
+      "keywords": [
+        "birim fiyat hesaplama",
+        "kg fiyatı",
+        "fiyat karşılaştırma",
+        "en uygun fiyat",
+        "litre fiyatı"
+      ],
+      "howTo": [
+        "Her ürünün fiyatını, boyutunu ve birimini girin.",
+        "Çoklu paketler için paket sayısını ayarlayın.",
+        "En ucuzu ve diğerlerinin ne kadar pahalı olduğunu görün."
+      ],
+      "faq": [
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda hesaplanır; girdiğiniz hiçbir şey yüklenmez veya saklanmaz."
+        },
+        {
+          "q": "Gramı kilogramla karşılaştırabilir miyim?",
+          "a": "Evet. Boyutlar çevrilir; 500 g ile 1 kg doğrudan karşılaştırılır. Ancak ağırlık hacimle karşılaştırılamaz."
+        },
+        {
+          "q": "Paket alanı ne için?",
+          "a": "Çoklu paketler için: 6 × 330 ml, 330 ml'lik 6 pakettir."
+        },
+        {
+          "q": "Depozito veya indirim dahil mi?",
+          "a": "Hayır. Gerçekten ödeyeceğiniz fiyatı girin."
+        }
+      ],
+      "ui": {
+        "item": "{n}. ürün",
+        "label": "Ad",
+        "price": "Fiyat",
+        "quantity": "Boyut",
+        "unit": "Birim",
+        "packs": "Paket",
+        "removeItem": "{n}. ürünü kaldır",
+        "addItem": "Ürün ekle",
+        "best": "En uygun",
+        "perUnit": "{unit} başına {price}",
+        "moreExpensive": "+%{percent}",
+        "mixed": "Bu ürünler farklı ölçülüyor (örneğin ağırlık ve hacim) ve karşılaştırılamaz. Hepsinde aynı tür birim kullanın.",
+        "compared": "{unit} başına karşılaştırıldı.",
+        "units": {
+          "g": "g",
+          "kg": "kg",
+          "mg": "mg",
+          "oz": "ons",
+          "lb": "libre",
+          "ml": "ml",
+          "l": "l",
+          "cl": "cl",
+          "fl oz": "sıvı ons",
+          "pt (US)": "pint (ABD)",
+          "gal (US)": "galon (ABD)",
+          "piece": "adet",
+          "dozen": "düzine",
+          "m": "m",
+          "cm": "cm",
+          "mm": "mm",
+          "ft": "ft",
+          "yd": "yarda"
+        }
+      }
+    },
+    "cooking-portion-scaler": {
+      "name": "Tarif porsiyon ölçekleyici",
+      "short": "Tarifin malzemelerini daha çok veya daha az porsiyona göre ayarlayın.",
+      "metaTitle": "Tarif ölçekleyici — porsiyonu değiştirin, malzemeleri ölçekleyin",
+      "metaDescription": "Tarifin malzeme listesini yapıştırın, özgün ve yeni porsiyon sayısını girin; her miktarı mutfağa uygun kesirlerle ölçeklenmiş olarak alın. Ücretsiz ve gizli.",
+      "keywords": [
+        "tarif ölçekleyici",
+        "tarifi ölçekle",
+        "porsiyon değiştirme",
+        "tarifi iki katına çıkarma",
+        "tarifi yarıya indirme"
+      ],
+      "howTo": [
+        "Tarifin kaç porsiyon olduğunu ve istediğiniz porsiyonu girin.",
+        "Malzemeleri her satıra bir tane yapıştırın.",
+        "Ölçeklenmiş listeyi kopyalayın."
+      ],
+      "faq": [
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda hesaplanır; girdiğiniz hiçbir şey yüklenmez veya saklanmaz."
+        },
+        {
+          "q": "Hangi miktarlar anlaşılıyor?",
+          "a": "Satır başındaki sayılar: 2, 1.5 veya 1,5, 1/2 ve 1 1/2 gibi kesirler, ½ gibi semboller ve 2-3 gibi aralıklar."
+        },
+        {
+          "q": "Birimler çevriliyor mu?",
+          "a": "Hayır. Her satır kendi birimini korur; birim değiştirmek için tarif ölçü dönüştürücüyü kullanın."
+        },
+        {
+          "q": "Yumurta ve pişirme süreleri?",
+          "a": "1½ yumurta gibi miktarlar olduğu gibi gösterilir; makul biçimde yuvarlayın. Pişirme süreleri ve kalıp boyutları doğrusal ölçeklenmez."
+        }
+      ],
+      "ui": {
+        "from": "Tarifteki porsiyon",
+        "to": "İstenen porsiyon",
+        "ingredients": "Malzemeler (her satıra bir)",
+        "hint": "Başında miktar olmayan satırlar (“tuz, isteğe göre” gibi) olduğu gibi kalır.",
+        "result": "Ölçeklenmiş malzemeler (× {factor})",
+        "resultPlain": "Ölçeklenmiş malzemeler",
+        "positive": "0'dan büyük porsiyon girin.",
+        "sample": "200 g un\n1 1/2 su bardağı süt\n2 yumurta\n½ çay kaşığı tuz\n2-3 yemek kaşığı şeker\nKalıp için tereyağı"
+      }
     }
   }
 }

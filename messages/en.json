@@ -15224,6 +15224,368 @@
         "error_args": "Wrong number of values after: {at}",
         "error_flag": "Arc flags must be 0 or 1, near: {at}"
       }
+    },
+    "sales-tax-calculator": {
+      "name": "Sales tax calculator",
+      "short": "Add state and local sales tax to a price, or work out the price before tax.",
+      "metaTitle": "Sales tax calculator — state and local rates, add or remove",
+      "metaDescription": "Add state and local sales tax to a price and quantity, or work back from a total to the price before tax. Free, private, no sign-up.",
+      "keywords": [
+        "sales tax calculator",
+        "add sales tax",
+        "reverse sales tax",
+        "price before tax",
+        "state and local tax"
+      ],
+      "howTo": [
+        "Enter the price and quantity.",
+        "Enter the state and local rates (use 0 for none).",
+        "Choose add tax or remove tax and read the result."
+      ],
+      "faq": [
+        {
+          "q": "Is anything sent or saved?",
+          "a": "No. Everything is calculated in your browser; nothing you enter is uploaded or stored."
+        },
+        {
+          "q": "How is sales tax different from VAT?",
+          "a": "Sales tax is added at the till on top of the shelf price and often combines state, county and city rates; VAT is usually included in the price. For VAT use the VAT calculator."
+        },
+        {
+          "q": "How is the tax removed from a total?",
+          "a": "Total ÷ (1 + combined rate). For 8.75%, 108.75 ÷ 1.0875 = 100."
+        },
+        {
+          "q": "Is the tax rounded?",
+          "a": "To the cent, on the whole purchase. Some shops round per item, so the till can differ by a cent."
+        }
+      ],
+      "ui": {
+        "fields": {
+          "amount": "Price (each)",
+          "quantity": "Quantity",
+          "stateRate": "State rate",
+          "localRate": "Local rate (county, city)",
+          "mode": "Mode"
+        },
+        "options": {
+          "add": "Add tax to the price",
+          "remove": "Remove tax from a total"
+        },
+        "outputs": {
+          "gross": "Total with tax",
+          "tax": "Sales tax",
+          "net": "Price before tax",
+          "rate": "Combined rate"
+        },
+        "hint": "In remove mode the price is treated as the total paid, and quantity is ignored."
+      }
+    },
+    "inflation-scenario-calculator": {
+      "name": "Inflation calculator",
+      "short": "What prices and savings could be worth after years of inflation.",
+      "metaTitle": "Inflation calculator — future prices and purchasing power",
+      "metaDescription": "Enter an amount, a yearly inflation rate and a number of years to see the future price of the same goods and what today's money would buy, year by year. Free.",
+      "keywords": [
+        "inflation calculator",
+        "purchasing power calculator",
+        "future value of money",
+        "inflation rate",
+        "cost of living increase"
+      ],
+      "howTo": [
+        "Enter an amount and a yearly inflation rate.",
+        "Enter the number of years.",
+        "Read the future price, the purchasing power and the yearly table."
+      ],
+      "faq": [
+        {
+          "q": "Is anything sent or saved?",
+          "a": "No. Everything is calculated in your browser; nothing you enter is uploaded or stored."
+        },
+        {
+          "q": "Is this a forecast?",
+          "a": "No. It's a scenario with one constant rate you choose; real inflation changes every year."
+        },
+        {
+          "q": "What is purchasing power?",
+          "a": "What the same amount of money would buy later, in today's prices: amount ÷ (1 + rate)^years."
+        },
+        {
+          "q": "Can I use a negative rate?",
+          "a": "Yes, for deflation."
+        }
+      ],
+      "ui": {
+        "fields": {
+          "amount": "Amount today",
+          "rate": "Yearly inflation",
+          "years": "Years"
+        },
+        "outputs": {
+          "price": "Future price of the same goods",
+          "power": "Purchasing power of the amount",
+          "change": "Total price increase"
+        },
+        "columns": {
+          "year": "Year",
+          "price": "Price",
+          "power": "Purchasing power"
+        }
+      }
+    },
+    "recipe-unit-converter": {
+      "name": "Recipe unit converter",
+      "short": "Cups, spoons, millilitres, grams and ounces, with ingredient densities.",
+      "metaTitle": "Recipe unit converter — cups to grams, tbsp to ml and more",
+      "metaDescription": "Convert cups, tablespoons, teaspoons, fluid ounces, millilitres, grams, ounces and pounds, including cups ↔ grams for flour, sugar, butter and more. Free and private.",
+      "keywords": [
+        "cups to grams",
+        "recipe converter",
+        "tbsp to ml",
+        "cooking measurement converter",
+        "grams to cups"
+      ],
+      "howTo": [
+        "Enter the amount and choose the units.",
+        "For cups ↔ grams, choose the ingredient.",
+        "Read the converted amount."
+      ],
+      "faq": [
+        {
+          "q": "Is anything sent or saved?",
+          "a": "No. Everything is calculated in your browser; nothing you enter is uploaded or stored."
+        },
+        {
+          "q": "Why does the ingredient matter?",
+          "a": "A cup measures volume; grams measure weight. A cup of flour weighs much less than a cup of sugar, so the ingredient's density is needed."
+        },
+        {
+          "q": "Which cup is used?",
+          "a": "The US cup (236.6 ml) by default; a metric cup (250 ml) is also listed. Spoons are US measures (1 tbsp = 3 tsp ≈ 14.8 ml)."
+        },
+        {
+          "q": "How exact are the gram values?",
+          "a": "They use typical spooned-and-levelled densities. Packing and brand change the weight, so weigh when it matters."
+        }
+      ],
+      "ui": {
+        "fields": {
+          "amount": "Amount",
+          "from": "From",
+          "to": "To",
+          "ingredient": "Ingredient (for cups ↔ grams)"
+        },
+        "options": {
+          "ml": "millilitres (ml)",
+          "l": "litres (l)",
+          "tsp": "teaspoons (US)",
+          "tbsp": "tablespoons (US)",
+          "fl oz": "fluid ounces (US)",
+          "cup": "cups (US, 236.6 ml)",
+          "metricCup": "metric cups (250 ml)",
+          "pint": "pints (US)",
+          "g": "grams (g)",
+          "kg": "kilograms (kg)",
+          "oz": "ounces (oz)",
+          "lb": "pounds (lb)",
+          "water": "Water",
+          "milk": "Milk",
+          "flour": "Flour (all-purpose)",
+          "sugar": "Sugar (granulated)",
+          "brownSugar": "Brown sugar (packed)",
+          "powderedSugar": "Powdered sugar",
+          "butter": "Butter",
+          "oil": "Oil",
+          "honey": "Honey",
+          "rice": "Rice (uncooked)",
+          "oats": "Rolled oats",
+          "cocoa": "Cocoa powder",
+          "salt": "Salt (table)"
+        },
+        "outputs": {
+          "result": "Result"
+        },
+        "notes": {
+          "impossible": "Enter an amount of 0 or more.",
+          "density": "Using {ingredient}: {density} g/ml (typical value).",
+          "exact": "Exact conversion; the ingredient isn't needed."
+        }
+      }
+    },
+    "trip-cost-splitter": {
+      "name": "Trip cost splitter",
+      "short": "Who owes whom after a shared trip, in as few payments as possible.",
+      "metaTitle": "Trip cost splitter — settle shared expenses fairly",
+      "metaDescription": "Enter what each person paid during a trip, optionally with shares (for example 2 for a couple), and get each person's share and the payments that settle everything. Free.",
+      "keywords": [
+        "trip cost splitter",
+        "split expenses",
+        "who owes whom",
+        "shared costs calculator",
+        "settle up"
+      ],
+      "howTo": [
+        "Enter each person and how much they paid in total.",
+        "Change a share if someone should pay more or less (2 = double share).",
+        "Read who pays whom."
+      ],
+      "faq": [
+        {
+          "q": "Is anything sent or saved?",
+          "a": "No. Everything is calculated in your browser; nothing you enter is uploaded or stored."
+        },
+        {
+          "q": "How are payments chosen?",
+          "a": "The person who owes most pays the person who is owed most, repeated until everyone is even; this needs at most one payment fewer than the number of people."
+        },
+        {
+          "q": "What about leftover cents?",
+          "a": "Shares are worked out in whole cents; any leftover cent goes to the people with the largest remainders, so the shares add up exactly."
+        },
+        {
+          "q": "Which currency is used?",
+          "a": "Any; all amounts just need to be in the same currency."
+        }
+      ],
+      "ui": {
+        "name": "Name",
+        "paid": "Paid",
+        "weight": "Share",
+        "nameOf": "Name of person {n}",
+        "paidOf": "Amount paid by person {n}",
+        "weightOf": "Share of person {n}",
+        "removePerson": "Remove person {n}",
+        "addPerson": "Add person",
+        "weightHint": "Share 1 is a normal share; 2 pays double, 0 pays nothing.",
+        "person": "Person {n}",
+        "invalid": "Enter amounts and shares of 0 or more, with at least one share above 0.",
+        "total": "Total spent",
+        "share": "Share",
+        "balance": "Balance",
+        "payments": "Payments to settle up",
+        "even": "Everyone is even; no payments needed.",
+        "sampleA": "Alex",
+        "sampleB": "Sam",
+        "sampleC": "Kim"
+      }
+    },
+    "unit-price-comparison": {
+      "name": "Unit price comparison",
+      "short": "Compare price per kg, litre or piece to find the best deal.",
+      "metaTitle": "Unit price comparison — price per kg, litre or piece",
+      "metaDescription": "Enter the price, size and number of packs of several products to compare their price per kilogram, litre, piece or metre and see which is cheapest. Free and private.",
+      "keywords": [
+        "unit price calculator",
+        "price per kg",
+        "compare prices",
+        "best deal calculator",
+        "price per litre"
+      ],
+      "howTo": [
+        "Enter each product's price, size and unit.",
+        "Set the number of packs for multipacks.",
+        "See the cheapest and how much more the others cost."
+      ],
+      "faq": [
+        {
+          "q": "Is anything sent or saved?",
+          "a": "No. Everything is calculated in your browser; nothing you enter is uploaded or stored."
+        },
+        {
+          "q": "Can I compare grams with kilograms?",
+          "a": "Yes. Sizes are converted, so 500 g and 1 kg compare directly. Weight can't be compared with volume, though."
+        },
+        {
+          "q": "What is the packs field for?",
+          "a": "For multipacks: 6 × 330 ml is 6 packs of 330 ml."
+        },
+        {
+          "q": "Does it include deposits or discounts?",
+          "a": "No. Enter the price you would actually pay."
+        }
+      ],
+      "ui": {
+        "item": "Product {n}",
+        "label": "Name",
+        "price": "Price",
+        "quantity": "Size",
+        "unit": "Unit",
+        "packs": "Packs",
+        "removeItem": "Remove product {n}",
+        "addItem": "Add product",
+        "best": "Best price",
+        "perUnit": "{price} per {unit}",
+        "moreExpensive": "+{percent}%",
+        "mixed": "These products are measured differently (for example weight and volume) and can't be compared. Use the same kind of unit for all.",
+        "compared": "Compared per {unit}.",
+        "units": {
+          "g": "g",
+          "kg": "kg",
+          "mg": "mg",
+          "oz": "oz",
+          "lb": "lb",
+          "ml": "ml",
+          "l": "l",
+          "cl": "cl",
+          "fl oz": "fl oz",
+          "pt (US)": "pint (US)",
+          "gal (US)": "gallon (US)",
+          "piece": "piece",
+          "dozen": "dozen",
+          "m": "m",
+          "cm": "cm",
+          "mm": "mm",
+          "ft": "ft",
+          "yd": "yd"
+        }
+      }
+    },
+    "cooking-portion-scaler": {
+      "name": "Recipe portion scaler",
+      "short": "Scale a recipe's ingredients to more or fewer servings.",
+      "metaTitle": "Recipe scaler — change servings and scale ingredients",
+      "metaDescription": "Paste a recipe's ingredient list, enter the original and new number of servings, and get every amount scaled with kitchen-friendly fractions. Free and private.",
+      "keywords": [
+        "recipe scaler",
+        "scale recipe",
+        "change servings",
+        "double a recipe",
+        "halve a recipe"
+      ],
+      "howTo": [
+        "Enter the servings the recipe makes and the servings you want.",
+        "Paste the ingredients, one per line.",
+        "Copy the scaled list."
+      ],
+      "faq": [
+        {
+          "q": "Is anything sent or saved?",
+          "a": "No. Everything is calculated in your browser; nothing you enter is uploaded or stored."
+        },
+        {
+          "q": "Which amounts are understood?",
+          "a": "Numbers at the start of a line: 2, 1.5 or 1,5, fractions like 1/2 and 1 1/2, symbols like ½, and ranges like 2-3."
+        },
+        {
+          "q": "Are units converted?",
+          "a": "No. Each line keeps its unit; use the recipe unit converter to change units."
+        },
+        {
+          "q": "What about eggs and baking times?",
+          "a": "Amounts like 1½ eggs are shown as they are, so round them sensibly. Baking times and pan sizes don't scale in a straight line."
+        }
+      ],
+      "ui": {
+        "from": "Servings in the recipe",
+        "to": "Servings you want",
+        "ingredients": "Ingredients (one per line)",
+        "hint": "Lines without a leading amount (like “salt to taste”) are kept as they are.",
+        "result": "Scaled ingredients (× {factor})",
+        "resultPlain": "Scaled ingredients",
+        "positive": "Enter servings above 0.",
+        "sample": "200 g flour\n1 1/2 cups milk\n2 eggs\n½ tsp salt\n2-3 tbsp sugar\nButter for the pan"
+      }
     }
   }
 }
