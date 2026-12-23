@@ -2031,6 +2031,20 @@ export const TOOLS: readonly ToolDefinition[] = [
     tests: ["tests/unit/diff.test.ts", "tests/e2e/regex-and-diff.spec.ts"],
   },
   {
+    id: "T344",
+    slug: "spin-wheel-picker",
+    category: "qr-generators",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/spin-wheel.spec.ts
+    icon: "FerrisWheel",
+    input: { type: "text", maxChars: 20_000 },
+    output: { type: "report" },
+    engine: { library: "Web Crypto API", license: "Web standard", worker: false },
+    related: ["random-name-picker", "random-team-generator", "dice-roller"],
+    tests: ["tests/unit/spin-wheel.test.ts", "tests/e2e/spin-wheel.spec.ts"],
+  },
+  {
     id: "T342",
     slug: "dice-roller",
     category: "qr-generators",

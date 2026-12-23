@@ -81,10 +81,11 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **Add PDF image watermark** | ✅ released |
 | **Duplicate PDF pages, Insert blank PDF pages** | ✅ released |
 | **Crop PDF pages, Resize PDF pages** | ✅ released |
+| **Spin wheel picker** | ✅ released |
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **233** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **267**.
+Released tools: **234** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **266**.
 
 | Tool | What it does |
 |---|---|
@@ -182,6 +183,7 @@ Released tools: **233** (PDF, PDF conversion, images, archives, text, developer,
 | Regex tester | JavaScript engine in a worker stopped after 2 s; matches, groups, replacement |
 | Text diff, code diff | Minimal Myers diff with word highlights, inline or side by side, unified .diff patch |
 | Dice roller, coin flip | Up to 100 dice (d4–d100 or custom, modifier, history); up to 10,000 flips with counts and streaks |
+| Spin wheel picker | Up to 100 entries on a drawn wheel; the pick is drawn first with crypto.getRandomValues and the spin only shows it; optional removal of each winner; respects reduced motion |
 | Colour converters | HEX (with alpha), rgb()/hsl() in modern and legacy CSS syntax, colour picker |
 | Colour contrast checker | WCAG 2 ratio, AA/AAA levels, preview, nearest passing colour |
 | Savings goal, salary, fuel cost, download time | Monthly compounding; any pay period; L/100 km, km/L, US/UK mpg; bits vs bytes, SI vs binary units |

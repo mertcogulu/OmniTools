@@ -143,6 +143,7 @@ const loaders = {
   "regex-tester": dynamic(() => import("./regex/RegexTool").then((m) => m.RegexTool), { ssr: false, loading: () => <ToolLoading /> }),
   "text-diff": dynamic(() => import("./diff/DiffTool").then((m) => m.TextDiffTool), { ssr: false, loading: () => <ToolLoading /> }),
   "code-diff": dynamic(() => import("./diff/DiffTool").then((m) => m.CodeDiffTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "spin-wheel-picker": dynamic(() => import("./random/SpinWheelTool").then((m) => m.SpinWheelTool), { ssr: false, loading: () => <ToolLoading /> }),
   "dice-roller": dynamic(() => import("./random/tools").then((m) => m.DiceRollerTool), { ssr: false, loading: () => <ToolLoading /> }),
   "coin-flip-simulator": dynamic(() => import("./random/tools").then((m) => m.CoinFlipTool), { ssr: false, loading: () => <ToolLoading /> }),
   "hex-to-rgb": dynamic(() => import("./color/ColorTools").then((m) => m.HexToRgbTool), { ssr: false, loading: () => <ToolLoading /> }),

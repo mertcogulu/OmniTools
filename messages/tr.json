@@ -13391,6 +13391,57 @@
         "resizedSummary": "{total} sayfanın {count} tanesinin boyutu değişti",
         "suffix": "-boyutlandirildi"
       }
+    },
+    "spin-wheel-picker": {
+      "name": "Çark çevirme",
+      "short": "İsim veya seçeneklerden oluşan bir çarkı çevirip rastgele birini seçin.",
+      "metaTitle": "Çark çevir — rastgele isim ve seçenek seçici, ücretsiz ve gizli",
+      "metaDescription": "İsimleri veya seçenekleri yazın, çarkı çevirin ve adil bir rastgele seçim yapın: sınıfta söz sırası, çekilişler, kararlar. İsterseniz kazananı listeden çıkarın. Kayıt yok; liste cihazınızda kalır.",
+      "keywords": [
+        "çark çevir",
+        "isim çarkı",
+        "şans çarkı",
+        "rastgele çark",
+        "karar çarkı"
+      ],
+      "howTo": [
+        "Seçenekleri her satıra bir tane olacak şekilde yazın.",
+        "Çevir'e tıklayın; çark seçilen seçenekte durur.",
+        "Yeniden çevirin; isterseniz her kazanan önce listeden çıkarılsın."
+      ],
+      "faq": [
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Çark tarayıcınızda çizilir ve çevrilir; sayfayı kapattığınızda liste silinir."
+        },
+        {
+          "q": "Çark adil mi?",
+          "a": "Evet. Seçim önce tarayıcınızın şifreli rastgele üreteciyle yapılır, her seçeneğin şansı tam olarak eşittir; dönüş yalnızca nereye düştüğünü gösterir."
+        },
+        {
+          "q": "Kaç seçenek ekleyebilirim?",
+          "a": "En fazla 100. Yazılar 60 seçeneğe kadar çarkın üzerinde gösterilir; daha fazlasında dilimler okunamayacak kadar incelir ama seçilen yine çarkın altında yazar."
+        },
+        {
+          "q": "Her kazanan yalnızca bir kez seçilebilir mi?",
+          "a": "Evet. “Her çevirişten sonra kazananı çıkar” seçeneğini açın; gösterilen her seçim listeden çıkarılır."
+        }
+      ],
+      "ui": {
+        "sample": "Ada\nBerk\nCan\nDeniz\nEce\nFırat",
+        "entriesLabel": "Seçenekler",
+        "entriesPlaceholder": "Her satıra bir seçenek",
+        "entriesCount": "Çarktaki seçenek: {count}",
+        "tooMany": "yalnızca ilk {max} satır kullanılır",
+        "tooFew": "çevirmek için en az 2 seçenek ekleyin",
+        "spin": "Çevir",
+        "spinning": "Dönüyor…",
+        "winner": "🎉 {name}",
+        "wheelLabel": "{count} seçenekli çark",
+        "removeWinner": "Her çevirişten sonra kazananı çıkar",
+        "history": "Önceki seçimler",
+        "clearHistory": "Temizle"
+      }
     }
   }
 }
