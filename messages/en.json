@@ -14680,6 +14680,341 @@
           "goldenRatio": "Golden ratio"
         }
       }
+    },
+    "cmyk-approximation-converter": {
+      "name": "CMYK converter",
+      "short": "Approximate CMYK values for a colour, and the colour for CMYK values.",
+      "metaTitle": "CMYK converter — HEX/RGB to CMYK and back (approximation)",
+      "metaDescription": "Convert HEX, RGB or HSL to approximate CMYK percentages, or CMYK back to HEX and RGB. A quick estimate for briefs and mock-ups. Free and private.",
+      "keywords": [
+        "cmyk converter",
+        "hex to cmyk",
+        "rgb to cmyk",
+        "cmyk to hex",
+        "cmyk to rgb"
+      ],
+      "howTo": [
+        "Enter a colour to see its approximate CMYK values.",
+        "Or move the C, M, Y and K sliders to see the colour they make.",
+        "Copy the values you need."
+      ],
+      "faq": [
+        {
+          "q": "Is anything sent or saved?",
+          "a": "No. Everything runs in your browser; nothing you enter is uploaded or stored."
+        },
+        {
+          "q": "Why “approximation”?",
+          "a": "Real print colours depend on the paper, inks and the printer's colour profile. This uses the simple standard formula without a profile, so ask your printer for exact values."
+        },
+        {
+          "q": "Why do some screen colours look duller in print?",
+          "a": "Bright RGB colours can lie outside what CMYK inks can print (outside the gamut)."
+        },
+        {
+          "q": "Is K just black?",
+          "a": "K is the key (black) ink; this formula uses as much K as possible and the rest from C, M and Y."
+        }
+      ],
+      "ui": {
+        "preview": "Preview",
+        "css": "CSS",
+        "download": "Download .css",
+        "invalidColor": "Not a colour this tool understands. Try #3b82f6 or rgb(59 130 246 / 0.5).",
+        "swatch": "Colour {color}",
+        "toCmyk": "Colour → CMYK",
+        "fromCmyk": "CMYK → colour",
+        "color": "Colour",
+        "c": "Cyan",
+        "m": "Magenta",
+        "y": "Yellow",
+        "k": "Key (black)",
+        "note": "Approximate values without a colour profile; check with your printer for print work."
+      }
+    },
+    "color-palette-generator": {
+      "name": "Color palette generator",
+      "short": "Complementary, analogous, triadic and other schemes, plus tints and shades.",
+      "metaTitle": "Color palette generator — schemes, tints and shades with CSS",
+      "metaDescription": "Pick a base colour and a colour-wheel scheme (complementary, analogous, triadic, split complementary, tetradic or monochromatic) to get a palette, tints and shades, and CSS variables. Free.",
+      "keywords": [
+        "color palette generator",
+        "color scheme generator",
+        "complementary colors",
+        "tints and shades",
+        "analogous colors"
+      ],
+      "howTo": [
+        "Choose a base colour.",
+        "Pick a scheme.",
+        "Copy single colours or the CSS variables for the whole palette."
+      ],
+      "faq": [
+        {
+          "q": "Is anything sent or saved?",
+          "a": "No. Everything runs in your browser; nothing you enter is uploaded or stored."
+        },
+        {
+          "q": "How are the colours chosen?",
+          "a": "By rotating the base colour's hue on the colour wheel (for example 180° for complementary, 120° steps for triadic) while keeping its saturation and lightness."
+        },
+        {
+          "q": "What are tints and shades?",
+          "a": "Tints mix the base colour with white, shades with black, in even steps."
+        },
+        {
+          "q": "Will the palette be accessible?",
+          "a": "Not automatically. Check text and background pairs with the colour contrast checker."
+        }
+      ],
+      "ui": {
+        "preview": "Preview",
+        "css": "CSS",
+        "download": "Download .css",
+        "invalidColor": "Not a colour this tool understands. Try #3b82f6 or rgb(59 130 246 / 0.5).",
+        "swatch": "Colour {color}",
+        "base": "Base colour",
+        "scheme": "Scheme",
+        "tones": "Tints and shades",
+        "schemes": {
+          "complementary": "Complementary",
+          "analogous": "Analogous",
+          "triadic": "Triadic",
+          "splitComplementary": "Split complementary",
+          "tetradic": "Tetradic (square)",
+          "monochromatic": "Monochromatic"
+        }
+      }
+    },
+    "css-color-name-finder": {
+      "name": "CSS color name finder",
+      "short": "Find the closest of the 148 CSS colour names for any colour.",
+      "metaTitle": "CSS color name finder — nearest named colour for any HEX or RGB",
+      "metaDescription": "Enter a HEX, RGB or HSL colour, or a CSS colour name, to find the closest CSS named colours, with a perceptual distance (OKLab). Free and private.",
+      "keywords": [
+        "css color names",
+        "closest color name",
+        "hex to color name",
+        "named colors css",
+        "color name finder"
+      ],
+      "howTo": [
+        "Enter a colour, or pick one.",
+        "Read the closest CSS colour names.",
+        "Copy a name to use it in CSS."
+      ],
+      "faq": [
+        {
+          "q": "Is anything sent or saved?",
+          "a": "No. Everything runs in your browser; nothing you enter is uploaded or stored."
+        },
+        {
+          "q": "How is “closest” measured?",
+          "a": "By the distance in the OKLab colour space, which follows how different colours look to people better than RGB distance does."
+        },
+        {
+          "q": "What do the labels mean?",
+          "a": "Exact is the same colour; very close (ΔE under 2) is hard to tell apart; close (under 5) is noticeable side by side."
+        },
+        {
+          "q": "Why is grey not listed next to gray?",
+          "a": "CSS has some duplicate names for the same colour (gray/grey, aqua/cyan, fuchsia/magenta); only the first is listed."
+        }
+      ],
+      "ui": {
+        "preview": "Preview",
+        "css": "CSS",
+        "download": "Download .css",
+        "invalidColor": "Not a colour this tool understands. Try #3b82f6 or rgb(59 130 246 / 0.5).",
+        "swatch": "Colour {color}",
+        "input": "Colour or CSS name",
+        "hint": "Accepts HEX, rgb(), hsl() or a CSS colour name such as tomato.",
+        "invalid": "Not a colour or CSS colour name this tool understands.",
+        "isNamed": "This is a CSS colour name: {hex}.",
+        "nearest": "Closest CSS colour names",
+        "exact": "Exact",
+        "veryClose": "Very close",
+        "close": "Close",
+        "far": "Different"
+      }
+    },
+    "css-transform-playground": {
+      "name": "CSS transform playground",
+      "short": "Translate, rotate, scale and skew with a live preview.",
+      "metaTitle": "CSS transform playground — translate, rotate, scale, skew",
+      "metaDescription": "Move sliders to translate, rotate, scale and skew an element and copy the shortest transform CSS, with a live preview. Free and private.",
+      "keywords": [
+        "css transform generator",
+        "css rotate",
+        "css scale",
+        "skew css",
+        "transform playground"
+      ],
+      "howTo": [
+        "Move the sliders.",
+        "Watch the preview; the dashed box shows the original position.",
+        "Copy the transform CSS."
+      ],
+      "faq": [
+        {
+          "q": "Is anything sent or saved?",
+          "a": "No. Everything runs in your browser; nothing you enter is uploaded or stored."
+        },
+        {
+          "q": "In what order are the functions applied?",
+          "a": "Translate, rotate, scale, then skew. Order matters in CSS: the same functions in another order give a different result."
+        },
+        {
+          "q": "Why are some functions missing from the CSS?",
+          "a": "Functions that do nothing (rotate 0°, scale 1) are left out."
+        },
+        {
+          "q": "Does transform affect layout?",
+          "a": "No. The element is drawn moved, but it keeps its place in the page layout."
+        }
+      ],
+      "ui": {
+        "preview": "Preview",
+        "css": "CSS",
+        "download": "Download .css",
+        "invalidColor": "Not a colour this tool understands. Try #3b82f6 or rgb(59 130 246 / 0.5).",
+        "swatch": "Colour {color}",
+        "translateX": "Move horizontally",
+        "translateY": "Move vertically",
+        "rotate": "Rotate",
+        "scaleX": "Scale horizontally",
+        "scaleY": "Scale vertically",
+        "skewX": "Skew horizontally",
+        "skewY": "Skew vertically",
+        "lockScale": "Scale both directions together",
+        "reset": "Reset"
+      }
+    },
+    "css-clip-path-generator": {
+      "name": "CSS clip-path generator",
+      "short": "Polygon, circle, ellipse and inset clip paths with presets and preview.",
+      "metaTitle": "CSS clip-path generator — polygons, circles and insets with preview",
+      "metaDescription": "Start from a shape such as a hexagon, star or arrow, edit its points, or use a circle, ellipse or inset, and copy the clip-path CSS with a live preview. Free.",
+      "keywords": [
+        "clip path generator",
+        "css clip-path",
+        "polygon clip path",
+        "css shapes",
+        "clip path maker"
+      ],
+      "howTo": [
+        "Choose a shape type, and a preset for polygons.",
+        "Edit the points or the sliders; positions are % of the element.",
+        "Copy the clip-path CSS."
+      ],
+      "faq": [
+        {
+          "q": "Is anything sent or saved?",
+          "a": "No. Everything runs in your browser; nothing you enter is uploaded or stored."
+        },
+        {
+          "q": "What do the numbers mean?",
+          "a": "Each point is x and y as a percentage of the element's width and height, from the top-left corner."
+        },
+        {
+          "q": "Does clip-path change the element's size?",
+          "a": "No. It only hides the parts outside the shape; the element keeps its box in the layout."
+        },
+        {
+          "q": "Can I animate it?",
+          "a": "Yes, between two polygons with the same number of points."
+        }
+      ],
+      "ui": {
+        "preview": "Preview",
+        "css": "CSS",
+        "download": "Download .css",
+        "invalidColor": "Not a colour this tool understands. Try #3b82f6 or rgb(59 130 246 / 0.5).",
+        "swatch": "Colour {color}",
+        "shape": "Shape",
+        "preset": "Preset",
+        "points": "Points (x, y in %)",
+        "pointX": "Point {n} x",
+        "pointY": "Point {n} y",
+        "removePoint": "Remove point {n}",
+        "addPoint": "Add point",
+        "radius": "Radius",
+        "cx": "Centre x",
+        "cy": "Centre y",
+        "rx": "Horizontal radius",
+        "ry": "Vertical radius",
+        "top": "Top",
+        "right": "Right",
+        "bottom": "Bottom",
+        "left": "Left",
+        "round": "Corner radius",
+        "values": {
+          "polygon": "Polygon",
+          "circle": "Circle",
+          "ellipse": "Ellipse",
+          "inset": "Inset (rectangle)"
+        },
+        "presets": {
+          "triangle": "Triangle",
+          "rhombus": "Rhombus",
+          "trapezoid": "Trapezoid",
+          "parallelogram": "Parallelogram",
+          "pentagon": "Pentagon",
+          "hexagon": "Hexagon",
+          "octagon": "Octagon",
+          "star": "Star",
+          "arrowRight": "Arrow",
+          "chevron": "Chevron",
+          "message": "Speech bubble",
+          "cross": "Cross"
+        }
+      }
+    },
+    "css-flexbox-playground": {
+      "name": "CSS flexbox playground",
+      "short": "Try flex container settings on live boxes and copy the CSS.",
+      "metaTitle": "CSS flexbox playground — justify-content, align-items, wrap and gap",
+      "metaDescription": "Change flex-direction, flex-wrap, justify-content, align-items, align-content and gap on live boxes and copy the container CSS. Free and private.",
+      "keywords": [
+        "flexbox playground",
+        "css flexbox generator",
+        "justify-content",
+        "align-items",
+        "flex layout"
+      ],
+      "howTo": [
+        "Change the container properties.",
+        "Add or remove boxes to see how they wrap.",
+        "Copy the CSS; only properties that differ from the defaults are included."
+      ],
+      "faq": [
+        {
+          "q": "Is anything sent or saved?",
+          "a": "No. Everything runs in your browser; nothing you enter is uploaded or stored."
+        },
+        {
+          "q": "What's the difference between justify-content and align-items?",
+          "a": "justify-content places items along the main axis (the flex-direction); align-items places them across it."
+        },
+        {
+          "q": "Why does align-content do nothing?",
+          "a": "It only works when items wrap onto several lines; set flex-wrap to wrap."
+        },
+        {
+          "q": "Why are defaults left out of the CSS?",
+          "a": "They apply anyway, so leaving them out keeps the CSS short."
+        }
+      ],
+      "ui": {
+        "preview": "Preview",
+        "css": "CSS",
+        "download": "Download .css",
+        "invalidColor": "Not a colour this tool understands. Try #3b82f6 or rgb(59 130 246 / 0.5).",
+        "swatch": "Colour {color}",
+        "items": "Number of boxes",
+        "hint": "Only properties that differ from the defaults are written.",
+        "alignContentHint": "align-content only applies when flex-wrap is wrap or wrap-reverse."
+      }
     }
   }
 }

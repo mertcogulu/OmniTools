@@ -23,7 +23,7 @@ type Ui = Record<string, string>;
 const checker = "bg-[conic-gradient(#ddd_25%,#fff_0_50%,#ddd_0_75%,#fff_0)] bg-[length:16px_16px]";
 
 /** Records the tool as recently used on the first change. */
-function useTouch(slug: string) {
+export function useTouch(slug: string) {
   const done = useRef(false);
   return () => {
     if (!done.current) {
@@ -34,13 +34,13 @@ function useTouch(slug: string) {
 }
 
 /** A colour as CSS: #rrggbb when opaque, rgb(… / a) otherwise; null when it can't be read. */
-function cssColor(text: string): string | null {
+export function cssColor(text: string): string | null {
   const c = parseColor(text);
   if (!c) return null;
   return c.a >= 1 ? toHex(c) : toRgbString(c);
 }
 
-function Slider({ label, value, onChange, min, max, step = 1, unit, testId }: { label: string; value: number; onChange: (v: number) => void; min: number; max: number; step?: number; unit?: string; testId: string }) {
+export function Slider({ label, value, onChange, min, max, step = 1, unit, testId }: { label: string; value: number; onChange: (v: number) => void; min: number; max: number; step?: number; unit?: string; testId: string }) {
   const id = useId();
   return (
     <div>
@@ -69,7 +69,7 @@ function Slider({ label, value, onChange, min, max, step = 1, unit, testId }: { 
   );
 }
 
-function ColorInput({ label, value, onChange, testId, invalid }: { label: string; value: string; onChange: (v: string) => void; testId: string; invalid: string }) {
+export function ColorInput({ label, value, onChange, testId, invalid }: { label: string; value: string; onChange: (v: string) => void; testId: string; invalid: string }) {
   const id = useId();
   const parsed = parseColor(value);
   return (
@@ -90,7 +90,7 @@ function ColorInput({ label, value, onChange, testId, invalid }: { label: string
   );
 }
 
-function Preview({ label, children }: { label: string; children: ReactNode }) {
+export function Preview({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className={`border-border-strong flex min-h-56 items-center justify-center overflow-hidden rounded-xl border p-8 ${checker}`} role="img" aria-label={label}>
       {children}
