@@ -1108,3 +1108,12 @@ and as `rgb(r g b / a%)` otherwise; invalid colours block the output rather than
 CSS. Gradient stops are sorted by position. Border radius uses the shortest valid shorthand. No
 vendor prefixes: every property used is supported unprefixed by all current browsers. The type
 scale names steps `--step-n` (base 0), a common convention, rather than heading names.
+
+## D-086 — Colour tools and CSS playgrounds (2026-12-24)
+T355, T356, T361, T363, T364 and T375. CMYK uses the simple profile-free formula and the page
+says so: exact print values depend on the printer's ICC profile, which a browser tool can't know.
+Palettes rotate the base hue (HSL) and keep the base colour first; tints and shades mix with white
+and black in RGB. The colour name finder compares in OKLab (Ottosson 2020) and lists only the first
+spelling of duplicate names (gray/grey). The flexbox playground writes only non-default container
+properties and drops align-content when nothing wraps. Clip-path points are edited as numbers, not
+by dragging, so they are keyboard and screen-reader friendly.

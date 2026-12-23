@@ -14680,6 +14680,341 @@
           "goldenRatio": "Altın oran"
         }
       }
+    },
+    "cmyk-approximation-converter": {
+      "name": "CMYK dönüştürücü",
+      "short": "Bir rengin yaklaşık CMYK değerleri ve CMYK değerlerinin rengi.",
+      "metaTitle": "CMYK dönüştürücü — HEX/RGB'den CMYK'ya ve tersi (yaklaşık)",
+      "metaDescription": "HEX, RGB veya HSL'yi yaklaşık CMYK yüzdelerine ya da CMYK'yı HEX ve RGB'ye çevirin. Taslaklar ve brifler için hızlı bir tahmin. Ücretsiz ve gizli.",
+      "keywords": [
+        "cmyk dönüştürücü",
+        "hex cmyk çevirme",
+        "rgb cmyk çevirme",
+        "cmyk hex çevirme",
+        "cmyk rgb çevirme"
+      ],
+      "howTo": [
+        "Yaklaşık CMYK değerlerini görmek için bir renk girin.",
+        "Ya da C, M, Y ve K kaydırıcılarıyla oluşan rengi görün.",
+        "Gereken değerleri kopyalayın."
+      ],
+      "faq": [
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda çalışır; girdiğiniz hiçbir şey yüklenmez veya saklanmaz."
+        },
+        {
+          "q": "Neden “yaklaşık”?",
+          "a": "Gerçek baskı renkleri kâğıda, mürekkeplere ve matbaanın renk profiline bağlıdır. Bu araç profilsiz standart formülü kullanır; kesin değerleri matbaanıza sorun."
+        },
+        {
+          "q": "Bazı ekran renkleri baskıda neden daha mat görünür?",
+          "a": "Parlak RGB renkler CMYK mürekkeplerin basabileceği aralığın (gamut) dışında kalabilir."
+        },
+        {
+          "q": "K sadece siyah mı?",
+          "a": "K anahtar (siyah) mürekkeptir; bu formül mümkün olduğunca K kullanır, kalanını C, M ve Y'den alır."
+        }
+      ],
+      "ui": {
+        "preview": "Önizleme",
+        "css": "CSS",
+        "download": ".css indir",
+        "invalidColor": "Bu araç bu rengi anlamıyor. #3b82f6 veya rgb(59 130 246 / 0.5) deneyin.",
+        "swatch": "Renk {color}",
+        "toCmyk": "Renk → CMYK",
+        "fromCmyk": "CMYK → renk",
+        "color": "Renk",
+        "c": "Camgöbeği (C)",
+        "m": "Macenta (M)",
+        "y": "Sarı (Y)",
+        "k": "Siyah (K)",
+        "note": "Renk profili olmadan yaklaşık değerler; baskı işleri için matbaanıza danışın."
+      }
+    },
+    "color-palette-generator": {
+      "name": "Renk paleti oluşturucu",
+      "short": "Tamamlayıcı, benzeşik, üçlü ve diğer şemalar; açık ve koyu tonlar.",
+      "metaTitle": "Renk paleti oluşturucu — şemalar, açık ve koyu tonlar, CSS",
+      "metaDescription": "Bir taban renk ve renk çarkı şeması (tamamlayıcı, benzeşik, üçlü, bölünmüş tamamlayıcı, dörtlü veya tek renkli) seçin; palet, açık/koyu tonlar ve CSS değişkenleri alın. Ücretsiz.",
+      "keywords": [
+        "renk paleti oluşturucu",
+        "renk şeması oluşturucu",
+        "tamamlayıcı renkler",
+        "açık ve koyu tonlar",
+        "benzeşik renkler"
+      ],
+      "howTo": [
+        "Bir taban renk seçin.",
+        "Bir şema seçin.",
+        "Tek tek renkleri veya tüm paletin CSS değişkenlerini kopyalayın."
+      ],
+      "faq": [
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda çalışır; girdiğiniz hiçbir şey yüklenmez veya saklanmaz."
+        },
+        {
+          "q": "Renkler nasıl seçiliyor?",
+          "a": "Taban rengin tonu renk çarkında döndürülerek (tamamlayıcı için 180°, üçlü için 120°'lik adımlar), doygunluk ve açıklık korunarak."
+        },
+        {
+          "q": "Açık ve koyu tonlar nedir?",
+          "a": "Açık tonlar taban rengi beyazla, koyu tonlar siyahla eşit adımlarla karıştırır."
+        },
+        {
+          "q": "Palet erişilebilir olur mu?",
+          "a": "Kendiliğinden değil. Metin ve arka plan çiftlerini renk kontrastı denetleyicisiyle kontrol edin."
+        }
+      ],
+      "ui": {
+        "preview": "Önizleme",
+        "css": "CSS",
+        "download": ".css indir",
+        "invalidColor": "Bu araç bu rengi anlamıyor. #3b82f6 veya rgb(59 130 246 / 0.5) deneyin.",
+        "swatch": "Renk {color}",
+        "base": "Taban renk",
+        "scheme": "Şema",
+        "tones": "Açık ve koyu tonlar",
+        "schemes": {
+          "complementary": "Tamamlayıcı",
+          "analogous": "Benzeşik",
+          "triadic": "Üçlü",
+          "splitComplementary": "Bölünmüş tamamlayıcı",
+          "tetradic": "Dörtlü (kare)",
+          "monochromatic": "Tek renkli"
+        }
+      }
+    },
+    "css-color-name-finder": {
+      "name": "CSS renk adı bulucu",
+      "short": "Herhangi bir renk için 148 CSS renk adından en yakınını bulun.",
+      "metaTitle": "CSS renk adı bulucu — HEX veya RGB için en yakın renk adı",
+      "metaDescription": "Bir HEX, RGB veya HSL renk ya da CSS renk adı girin; en yakın CSS renk adlarını algısal uzaklıkla (OKLab) bulun. Ücretsiz ve gizli.",
+      "keywords": [
+        "css renk adları",
+        "en yakın renk adı",
+        "hex renk adı",
+        "css adlandırılmış renkler",
+        "renk adı bulucu"
+      ],
+      "howTo": [
+        "Bir renk girin veya seçin.",
+        "En yakın CSS renk adlarını okuyun.",
+        "CSS'te kullanmak için bir adı kopyalayın."
+      ],
+      "faq": [
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda çalışır; girdiğiniz hiçbir şey yüklenmez veya saklanmaz."
+        },
+        {
+          "q": "“En yakın” nasıl ölçülüyor?",
+          "a": "OKLab renk uzayındaki uzaklıkla; bu, renklerin insanlara ne kadar farklı göründüğünü RGB uzaklığından daha iyi izler."
+        },
+        {
+          "q": "Etiketler ne anlama geliyor?",
+          "a": "Tam aynı renktir; çok yakın (ΔE 2'nin altı) ayırt etmesi zordur; yakın (5'in altı) yan yana fark edilir."
+        },
+        {
+          "q": "grey neden gray'in yanında yok?",
+          "a": "CSS'te aynı renk için bazı yinelenen adlar vardır (gray/grey, aqua/cyan, fuchsia/magenta); yalnızca ilki listelenir."
+        }
+      ],
+      "ui": {
+        "preview": "Önizleme",
+        "css": "CSS",
+        "download": ".css indir",
+        "invalidColor": "Bu araç bu rengi anlamıyor. #3b82f6 veya rgb(59 130 246 / 0.5) deneyin.",
+        "swatch": "Renk {color}",
+        "input": "Renk veya CSS adı",
+        "hint": "HEX, rgb(), hsl() veya tomato gibi bir CSS renk adı kabul edilir.",
+        "invalid": "Bu araç bu rengi veya CSS renk adını anlamıyor.",
+        "isNamed": "Bu bir CSS renk adı: {hex}.",
+        "nearest": "En yakın CSS renk adları",
+        "exact": "Tam",
+        "veryClose": "Çok yakın",
+        "close": "Yakın",
+        "far": "Farklı"
+      }
+    },
+    "css-transform-playground": {
+      "name": "CSS dönüşüm oyun alanı",
+      "short": "Canlı önizlemeyle taşıyın, döndürün, ölçekleyin ve eğin.",
+      "metaTitle": "CSS transform oyun alanı — taşı, döndür, ölçekle, eğ",
+      "metaDescription": "Kaydırıcılarla bir öğeyi taşıyın, döndürün, ölçekleyin ve eğin; en kısa transform CSS'ini canlı önizlemeyle kopyalayın. Ücretsiz ve gizli.",
+      "keywords": [
+        "css transform oluşturucu",
+        "css döndürme",
+        "css ölçekleme",
+        "css eğme",
+        "transform oyun alanı"
+      ],
+      "howTo": [
+        "Kaydırıcıları hareket ettirin.",
+        "Önizlemeyi izleyin; kesikli kutu özgün konumu gösterir.",
+        "transform CSS'ini kopyalayın."
+      ],
+      "faq": [
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda çalışır; girdiğiniz hiçbir şey yüklenmez veya saklanmaz."
+        },
+        {
+          "q": "Fonksiyonlar hangi sırayla uygulanıyor?",
+          "a": "Taşıma, döndürme, ölçekleme, sonra eğme. CSS'te sıra önemlidir: aynı fonksiyonlar farklı sırada farklı sonuç verir."
+        },
+        {
+          "q": "Bazı fonksiyonlar neden CSS'te yok?",
+          "a": "Hiçbir şey yapmayanlar (0° döndürme, 1 ölçek) çıkarılır."
+        },
+        {
+          "q": "transform yerleşimi etkiler mi?",
+          "a": "Hayır. Öğe kaymış çizilir ama sayfa yerleşimindeki yerini korur."
+        }
+      ],
+      "ui": {
+        "preview": "Önizleme",
+        "css": "CSS",
+        "download": ".css indir",
+        "invalidColor": "Bu araç bu rengi anlamıyor. #3b82f6 veya rgb(59 130 246 / 0.5) deneyin.",
+        "swatch": "Renk {color}",
+        "translateX": "Yatay taşı",
+        "translateY": "Dikey taşı",
+        "rotate": "Döndür",
+        "scaleX": "Yatay ölçekle",
+        "scaleY": "Dikey ölçekle",
+        "skewX": "Yatay eğ",
+        "skewY": "Dikey eğ",
+        "lockScale": "İki yönü birlikte ölçekle",
+        "reset": "Sıfırla"
+      }
+    },
+    "css-clip-path-generator": {
+      "name": "CSS clip-path oluşturucu",
+      "short": "Hazır şekillerle ve önizlemeyle çokgen, daire, elips ve inset kırpma yolları.",
+      "metaTitle": "CSS clip-path oluşturucu — önizlemeli çokgen, daire ve inset",
+      "metaDescription": "Altıgen, yıldız veya ok gibi bir şekilden başlayın, noktalarını düzenleyin ya da daire, elips veya inset kullanın; clip-path CSS'ini canlı önizlemeyle kopyalayın. Ücretsiz.",
+      "keywords": [
+        "clip path oluşturucu",
+        "css clip-path",
+        "çokgen clip path",
+        "css şekiller",
+        "kırpma yolu"
+      ],
+      "howTo": [
+        "Bir şekil türü ve çokgenler için hazır bir şekil seçin.",
+        "Noktaları veya kaydırıcıları düzenleyin; konumlar öğenin yüzdesidir.",
+        "clip-path CSS'ini kopyalayın."
+      ],
+      "faq": [
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda çalışır; girdiğiniz hiçbir şey yüklenmez veya saklanmaz."
+        },
+        {
+          "q": "Sayılar ne anlama geliyor?",
+          "a": "Her nokta, sol üst köşeden itibaren öğenin genişlik ve yüksekliğinin yüzdesi olarak x ve y'dir."
+        },
+        {
+          "q": "clip-path öğenin boyutunu değiştirir mi?",
+          "a": "Hayır. Yalnızca şeklin dışındaki kısımları gizler; öğe yerleşimdeki kutusunu korur."
+        },
+        {
+          "q": "Canlandırabilir miyim?",
+          "a": "Evet, aynı sayıda noktası olan iki çokgen arasında."
+        }
+      ],
+      "ui": {
+        "preview": "Önizleme",
+        "css": "CSS",
+        "download": ".css indir",
+        "invalidColor": "Bu araç bu rengi anlamıyor. #3b82f6 veya rgb(59 130 246 / 0.5) deneyin.",
+        "swatch": "Renk {color}",
+        "shape": "Şekil",
+        "preset": "Hazır şekil",
+        "points": "Noktalar (x, y %)",
+        "pointX": "{n}. nokta x",
+        "pointY": "{n}. nokta y",
+        "removePoint": "{n}. noktayı kaldır",
+        "addPoint": "Nokta ekle",
+        "radius": "Yarıçap",
+        "cx": "Merkez x",
+        "cy": "Merkez y",
+        "rx": "Yatay yarıçap",
+        "ry": "Dikey yarıçap",
+        "top": "Üst",
+        "right": "Sağ",
+        "bottom": "Alt",
+        "left": "Sol",
+        "round": "Köşe yarıçapı",
+        "values": {
+          "polygon": "Çokgen",
+          "circle": "Daire",
+          "ellipse": "Elips",
+          "inset": "Inset (dikdörtgen)"
+        },
+        "presets": {
+          "triangle": "Üçgen",
+          "rhombus": "Eşkenar dörtgen",
+          "trapezoid": "Yamuk",
+          "parallelogram": "Paralelkenar",
+          "pentagon": "Beşgen",
+          "hexagon": "Altıgen",
+          "octagon": "Sekizgen",
+          "star": "Yıldız",
+          "arrowRight": "Ok",
+          "chevron": "Köşeli ok",
+          "message": "Konuşma balonu",
+          "cross": "Artı"
+        }
+      }
+    },
+    "css-flexbox-playground": {
+      "name": "CSS flexbox oyun alanı",
+      "short": "Flex kapsayıcı ayarlarını canlı kutularda deneyin ve CSS'i kopyalayın.",
+      "metaTitle": "CSS flexbox oyun alanı — justify-content, align-items, wrap ve gap",
+      "metaDescription": "Canlı kutularda flex-direction, flex-wrap, justify-content, align-items, align-content ve gap'i değiştirin ve kapsayıcı CSS'ini kopyalayın. Ücretsiz ve gizli.",
+      "keywords": [
+        "flexbox oyun alanı",
+        "css flexbox oluşturucu",
+        "justify-content",
+        "align-items",
+        "flex yerleşim"
+      ],
+      "howTo": [
+        "Kapsayıcı özelliklerini değiştirin.",
+        "Satıra nasıl dizildiklerini görmek için kutu ekleyin veya çıkarın.",
+        "CSS'i kopyalayın; yalnızca varsayılandan farklı özellikler yazılır."
+      ],
+      "faq": [
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda çalışır; girdiğiniz hiçbir şey yüklenmez veya saklanmaz."
+        },
+        {
+          "q": "justify-content ile align-items farkı nedir?",
+          "a": "justify-content öğeleri ana eksen (flex-direction) boyunca, align-items ise ona dik yönde yerleştirir."
+        },
+        {
+          "q": "align-content neden bir şey yapmıyor?",
+          "a": "Yalnızca öğeler birden çok satıra kaydığında çalışır; flex-wrap'i wrap yapın."
+        },
+        {
+          "q": "Varsayılanlar neden CSS'te yok?",
+          "a": "Zaten uygulanırlar; çıkarmak CSS'i kısa tutar."
+        }
+      ],
+      "ui": {
+        "preview": "Önizleme",
+        "css": "CSS",
+        "download": ".css indir",
+        "invalidColor": "Bu araç bu rengi anlamıyor. #3b82f6 veya rgb(59 130 246 / 0.5) deneyin.",
+        "swatch": "Renk {color}",
+        "items": "Kutu sayısı",
+        "hint": "Yalnızca varsayılandan farklı özellikler yazılır.",
+        "alignContentHint": "align-content yalnızca flex-wrap wrap veya wrap-reverse olduğunda uygulanır."
+      }
     }
   }
 }
