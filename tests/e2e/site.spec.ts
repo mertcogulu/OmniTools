@@ -16,7 +16,7 @@ test.describe("site", () => {
 
   test("home shows real counts and only released tools", async ({ page }) => {
     await page.goto("/en/");
-    await expect(page.getByText("219 tools ready to use · 281 more on the roadmap")).toBeVisible();
+    await expect(page.getByText("222 tools ready to use · 278 more on the roadmap")).toBeVisible();
     await expect(page.getByRole("link", { name: /Merge PDF/ }).first()).toBeVisible();
     // Planned tools are never links.
     await expect(page.locator('a[href*="/tools/crop-pdf-pages"]')).toHaveCount(0);
@@ -149,6 +149,14 @@ test.describe("site", () => {
     await page.getByLabel("Starts").fill("2027-03-05T19:30");
     await page.getByLabel("Ends (optional)").fill("2027-03-05T18:00");
     await expect(page.getByTestId("qr-event-error")).toBeVisible();
+    await expectNoSeriousA11yViolations(page);
+    await page.goto("/en/tools/ean-13-barcode-generator/");
+    await page.getByTestId("barcode-input").fill("590123412345");
+    await expect(page.getByTestId("barcode-preview")).toBeVisible();
+    await expectNoSeriousA11yViolations(page);
+    await page.goto("/en/tools/code-128-barcode-generator/");
+    await page.getByTestId("barcode-input").fill("café");
+    await expect(page.getByTestId("barcode-error")).toBeVisible();
     await expectNoSeriousA11yViolations(page);
   });
 

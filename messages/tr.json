@@ -1300,6 +1300,40 @@
       "eventDescription": "Açıklama (isteğe bağlı)",
       "eventNote": "Saatler saat dilimi olmadan kaydedilir; böylece her telefonda aynı saat görünür.",
       "eventInvalid": "Bitiş, başlangıçtan önce."
+    },
+    "barcode": {
+      "inputLabel": {
+        "ean13": "12 veya 13 hane",
+        "upca": "11 veya 12 hane",
+        "code128": "Metin veya numara"
+      },
+      "inputHint": {
+        "ean13": "12 hane yazın, kontrol hanesi eklenir; ya da 13 hanenin tamamını yazın, doğrulansın. Boşluk ve tireler yok sayılır.",
+        "upca": "11 hane yazın, kontrol hanesi eklenir; ya da 12 hanenin tamamını yazın, doğrulansın. Boşluk ve tireler yok sayılır.",
+        "code128": "Harfler, rakamlar, noktalama ve kontrol karakterleri (ASCII), en fazla 80 karakter. Uzun rakam dizileri kodu kısa tutmak için sıkıştırılır."
+      },
+      "errors": {
+        "empty": "Kodlanacak bir şey yazın.",
+        "digits_only": "Yalnızca rakam kullanılabilir.",
+        "wrong_length": "{lengths} hane yazın ya da kontrol hanesiyle birlikte {more} hane.",
+        "bad_check_digit": "Kontrol hanesi {found} değil {expected} olmalı. Numarada yazım hatası olup olmadığına bakın.",
+        "unsupported_character": "“{char}” Code 128'de kullanılamaz. Türkçe karakter içermeyen harfler, rakamlar ve ASCII noktalama kullanın.",
+        "too_long": "En fazla {lengths} karakter kullanın."
+      },
+      "checkAdded": "Kontrol hanesi {digit} eklendi.",
+      "moduleWidth": "Çubuk genişliği (en ince çubuk)",
+      "height": "Çubuk yüksekliği",
+      "heights": {
+        "40": "Çok kısa",
+        "60": "Kısa",
+        "80": "Standart",
+        "120": "Uzun",
+        "160": "Çok uzun"
+      },
+      "showText": "Çubukların altında metni göster",
+      "previewAlt": "{value} için barkod",
+      "empty": "Barkodu görmek için bir değer yazın.",
+      "info": "Kodlanan: {value}"
     }
   },
   "home": {
@@ -12537,6 +12571,123 @@
       ],
       "ui": {
         "fileName": "etkinlik-qr"
+      }
+    },
+    "ean-13-barcode-generator": {
+      "name": "EAN-13 barkod oluşturucu",
+      "short": "Kontrol hanesi sizin için eklenen EAN-13 ürün barkodları oluşturun.",
+      "metaTitle": "EAN-13 barkod oluşturucu — ücretsiz, kontrol haneli, PNG ve SVG",
+      "metaDescription": "Perakende ürünler ve kitaplar (ISBN) için EAN-13 barkod oluşturun. Kontrol hanesi sizin için hesaplanır veya doğrulanır. Net bir PNG veya SVG indirin. Tarayıcınızda oluşturulur.",
+      "keywords": [
+        "ean-13 barkod oluşturma",
+        "ean13 barkod",
+        "ürün barkodu oluşturma",
+        "isbn barkod oluşturma",
+        "ean kontrol hanesi hesaplama"
+      ],
+      "howTo": [
+        "12 haneli numarayı yazın ya da kontrol hanesini doğrulamak için 13 hanenin tamamını yazın.",
+        "Çubuk genişliğini ve yüksekliğini, rakamların görünüp görünmeyeceğini seçin.",
+        "PNG'yi ya da baskı için SVG'yi indirin."
+      ],
+      "faq": [
+        {
+          "q": "Yazdıklarım bir yere gönderiliyor mu?",
+          "a": "Hayır. Barkod tarayıcınızda oluşturulur; yazdığınız hiçbir şey cihazınızdan çıkmaz."
+        },
+        {
+          "q": "EAN numarasını nereden alırım?",
+          "a": "Mağazalarda satılan ürünlerin numaraları, firma önekleri veren GS1'den (Türkiye'de GS1 Türkiye) alınır. Bu araç elinizdeki numaranın barkodunu çizer."
+        },
+        {
+          "q": "ISBN barkodu oluşturabilir miyim?",
+          "a": "Evet: 978… ile başlayan ISBN-13 bir EAN-13'tür. Tiresiz yazın."
+        },
+        {
+          "q": "Ne büyüklükte basmalıyım?",
+          "a": "En ince çubuğu yaklaşık 0,25 mm'den ince yapmayın ve çubukların çevresindeki beyaz boşluğu boş bırakın. Baskı için SVG indirin: her boyutta keskin kalır."
+        }
+      ],
+      "ui": {
+        "fileName": "ean13"
+      }
+    },
+    "upc-a-barcode-generator": {
+      "name": "UPC-A barkod oluşturucu",
+      "short": "Kuzey Amerika perakendesi için kontrol haneli UPC-A barkodları oluşturun.",
+      "metaTitle": "UPC-A barkod oluşturucu — ücretsiz UPC barkodu, PNG ve SVG",
+      "metaDescription": "ABD ve Kanada'da kullanılan 12 haneli ürün kodu UPC-A barkodlarını oluşturun. Kontrol hanesi sizin için hesaplanır veya doğrulanır. PNG veya SVG, tarayıcınızda oluşturulur.",
+      "keywords": [
+        "upc barkod oluşturma",
+        "upc-a barkod",
+        "upc kodu oluşturma",
+        "12 haneli barkod",
+        "upc kontrol hanesi hesaplama"
+      ],
+      "howTo": [
+        "11 haneli numarayı yazın ya da kontrol hanesini doğrulamak için 12 hanenin tamamını yazın.",
+        "Çubuk genişliğini ve yüksekliğini, rakamların görünüp görünmeyeceğini seçin.",
+        "PNG'yi ya da baskı için SVG'yi indirin."
+      ],
+      "faq": [
+        {
+          "q": "Yazdıklarım bir yere gönderiliyor mu?",
+          "a": "Hayır. Barkod tarayıcınızda oluşturulur; yazdığınız hiçbir şey cihazınızdan çıkmaz."
+        },
+        {
+          "q": "EAN-13'ten farkı ne?",
+          "a": "UPC-A, 0 ile başlayan ve ilk ve son hanesi çubukların dışında çizilen bir EAN-13'tür. Tarayıcılar her yerde ikisini de okur."
+        },
+        {
+          "q": "UPC numarasını nereden alırım?",
+          "a": "GS1 US'den veya yerel GS1 ofisinden. Bu araç elinizdeki numaranın barkodunu çizer."
+        },
+        {
+          "q": "Ne büyüklükte basmalıyım?",
+          "a": "En ince çubuğu yaklaşık 0,25 mm'den ince yapmayın ve çubukların çevresindeki beyaz boşluğu boş bırakın. Baskı için SVG indirin: her boyutta keskin kalır."
+        }
+      ],
+      "ui": {
+        "fileName": "upc"
+      }
+    },
+    "code-128-barcode-generator": {
+      "name": "Code 128 barkod oluşturucu",
+      "short": "Etiket, kargo ve envanter için Code 128 barkodları oluşturun.",
+      "metaTitle": "Code 128 barkod oluşturucu — ücretsiz, harf ve rakam, PNG ve SVG",
+      "metaDescription": "Demirbaş etiketleri, kargo etiketleri ve envanter için herhangi bir ASCII metin veya numaradan Code 128 barkod oluşturun. Rakam dizileri otomatik sıkıştırılır. PNG veya SVG, tarayıcınızda oluşturulur.",
+      "keywords": [
+        "code 128 barkod oluşturma",
+        "code128 barkod",
+        "etiket için barkod oluşturma",
+        "envanter barkodu oluşturma",
+        "harf ve rakamlı barkod"
+      ],
+      "howTo": [
+        "Kodlanacak metni veya numarayı yazın.",
+        "Çubuk genişliğini ve yüksekliğini, metnin görünüp görünmeyeceğini seçin.",
+        "Etiketleriniz için PNG'yi ya da SVG'yi indirin."
+      ],
+      "faq": [
+        {
+          "q": "Yazdıklarım bir yere gönderiliyor mu?",
+          "a": "Hayır. Barkod tarayıcınızda oluşturulur; yazdığınız hiçbir şey cihazınızdan çıkmaz."
+        },
+        {
+          "q": "Hangi karakterleri kullanabilirim?",
+          "a": "128 ASCII karakterin tamamı: İngilizce harfler, rakamlar, noktalama ve kontrol karakterleri. ç, ş, ğ gibi harfler Code 128'de kodlanamaz."
+        },
+        {
+          "q": "Bu bir GS1-128 barkodu mu?",
+          "a": "Hayır. GS1-128, özel FNC1 işaretleri ve uygulama tanımlayıcıları ekler; bu araç düz Code 128 oluşturur."
+        },
+        {
+          "q": "Ne büyüklükte basmalıyım?",
+          "a": "En ince çubuğu yaklaşık 0,25 mm'den ince yapmayın ve çubukların çevresindeki beyaz boşluğu boş bırakın. Baskı için SVG indirin: her boyutta keskin kalır."
+        }
+      ],
+      "ui": {
+        "fileName": "code128"
       }
     }
   }
