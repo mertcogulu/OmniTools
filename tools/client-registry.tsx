@@ -173,6 +173,9 @@ const loaders = {
   "css-formatter": dynamic(() => import("./dev/CssTools").then((m) => m.CssFormatterTool), { ssr: false, loading: () => <ToolLoading /> }),
   "css-minifier": dynamic(() => import("./dev/CssTools").then((m) => m.CssMinifierTool), { ssr: false, loading: () => <ToolLoading /> }),
   "http-status-code-reference": dynamic(() => import("./web/HttpStatusTool").then((m) => m.HttpStatusTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "mime-type-reference": dynamic(() => import("./web/MimeTypeTool").then((m) => m.MimeTypeTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "compare-binary-files": dynamic(() => import("./archive/BinaryArchiveTools").then((m) => m.CompareBinaryTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "inspect-archive-contents": dynamic(() => import("./archive/BinaryArchiveTools").then((m) => m.InspectArchiveTool), { ssr: false, loading: () => <ToolLoading /> }),
   "qr-code-generator": dynamic(() => import("./qr/QrTool").then((m) => m.QrTool), { ssr: false, loading: () => <ToolLoading /> }),
 } as unknown as Record<string, ComponentType<ToolUiProps<InputSpec>>>;
 

@@ -97,6 +97,10 @@
     "limits": {
       "title": "Limits",
       "files": "{min}–{max} files per run",
+      "filesExact": {
+        "one": "Exactly {count} file per run",
+        "other": "Exactly {count} files per run"
+      },
       "oneFile": "One file per run, up to {size}",
       "fileSize": "Up to {size} per file",
       "totalSize": "Up to {size} in total",
@@ -9319,6 +9323,333 @@
           "510": "Obsolete: further extensions to the request are required (RFC 2774, now historic).",
           "511": "The network requires login first, typically a Wi-Fi captive portal."
         }
+      }
+    },
+    "mime-type-reference": {
+      "name": "MIME type reference",
+      "short": "Find the MIME type for a file extension, or the extensions for a type.",
+      "metaTitle": "MIME types list — look up the type for any file extension",
+      "metaDescription": "Look up 100 common MIME types (media types): the Content-Type for an extension or file name, the extensions for a type, grouped by text, image, audio, video, font and more. Free, in your browser.",
+      "keywords": [
+        "mime types",
+        "mime type list",
+        "content type for extension",
+        "media type lookup",
+        "file extension mime"
+      ],
+      "howTo": [
+        "Type an extension (webp), a file name (report.docx), a type (image/png) or words.",
+        "Or filter by top-level type with the buttons.",
+        "Copy the type for your Content-Type header or upload filter."
+      ],
+      "faq": [
+        {
+          "q": "Which type should I use when there are several?",
+          "a": "The one listed first for an extension is the one browsers and servers send most often. Some formats have older aliases (such as audio/x-wav); prefer the listed type in new code."
+        },
+        {
+          "q": "What does the x- prefix mean?",
+          "a": "Types like application/x-tar were never registered in the IANA standards tree. They are still widely used, and the page marks them."
+        },
+        {
+          "q": "Why is application/octet-stream so common?",
+          "a": "It means “arbitrary binary data”. Servers use it when they don't know the type, and browsers then usually offer the file as a download."
+        },
+        {
+          "q": "Is anything sent to a server?",
+          "a": "No. The whole reference is part of the page and searching happens in your browser; nothing you type is sent anywhere."
+        }
+      ],
+      "ui": {
+        "search": "Search by extension, file name, type or words",
+        "placeholder": "png, report.docx, image/webp, font…",
+        "groupLabel": "Top-level type",
+        "all": "All",
+        "count": {
+          "one": "{count} type",
+          "other": "{count} types"
+        },
+        "none": "No type matches. Try an extension like “webp” or a word like “video”.",
+        "unregistered": "x- type, not in the IANA standards tree",
+        "noExtension": "No file extension (used in HTTP bodies)",
+        "note": "Listed: the types browsers and web servers commonly use for each extension. For whether a type is registered, check the IANA Media Types registry. Servers should still send the type their files really have, and browsers sniff some content regardless.",
+        "groups": {
+          "text": "Text",
+          "image": "Image",
+          "audio": "Audio",
+          "video": "Video",
+          "font": "Font",
+          "model": "3D model",
+          "application": "Application",
+          "multipart": "Multipart",
+          "message": "Message"
+        },
+        "names": {
+          "text/plain": "Plain text",
+          "text/html": "HTML web page",
+          "text/css": "CSS style sheet",
+          "text/javascript": "JavaScript",
+          "text/csv": "Comma-separated values (CSV)",
+          "text/tab-separated-values": "Tab-separated values (TSV)",
+          "text/markdown": "Markdown",
+          "text/calendar": "iCalendar event or calendar",
+          "text/vcard": "vCard contact",
+          "text/vtt": "WebVTT subtitles",
+          "application/json": "JSON data",
+          "application/ld+json": "JSON-LD linked data",
+          "application/manifest+json": "Web app manifest",
+          "application/geo+json": "GeoJSON map data",
+          "application/x-ndjson": "Newline-delimited JSON (NDJSON, JSON Lines)",
+          "application/xml": "XML document",
+          "application/xhtml+xml": "XHTML web page",
+          "application/rss+xml": "RSS feed",
+          "application/atom+xml": "Atom feed",
+          "application/yaml": "YAML",
+          "application/sql": "SQL script",
+          "application/rtf": "Rich Text Format (RTF)",
+          "application/pdf": "PDF document",
+          "application/epub+zip": "EPUB e-book",
+          "application/msword": "Word document (legacy .doc)",
+          "application/vnd.openxmlformats-officedocument.wordprocessingml.document": "Word document (.docx)",
+          "application/vnd.ms-excel": "Excel workbook (legacy .xls)",
+          "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": "Excel workbook (.xlsx)",
+          "application/vnd.ms-powerpoint": "PowerPoint presentation (legacy .ppt)",
+          "application/vnd.openxmlformats-officedocument.presentationml.presentation": "PowerPoint presentation (.pptx)",
+          "application/vnd.oasis.opendocument.text": "OpenDocument text",
+          "application/vnd.oasis.opendocument.spreadsheet": "OpenDocument spreadsheet",
+          "application/vnd.oasis.opendocument.presentation": "OpenDocument presentation",
+          "application/zip": "ZIP archive",
+          "application/gzip": "Gzip-compressed file",
+          "application/x-tar": "TAR archive",
+          "application/x-7z-compressed": "7-Zip archive",
+          "application/vnd.rar": "RAR archive",
+          "application/x-bzip2": "Bzip2-compressed file",
+          "application/x-xz": "XZ-compressed file",
+          "application/zstd": "Zstandard-compressed file",
+          "application/java-archive": "Java archive (JAR)",
+          "application/vnd.android.package-archive": "Android app package (APK)",
+          "application/x-iso9660-image": "ISO disc image",
+          "application/x-apple-diskimage": "Apple disk image (DMG)",
+          "application/vnd.microsoft.portable-executable": "Windows program or library (EXE, DLL)",
+          "application/x-sh": "Shell script",
+          "application/wasm": "WebAssembly module",
+          "application/octet-stream": "Arbitrary binary data (generic download)",
+          "application/vnd.sqlite3": "SQLite database",
+          "application/vnd.apple.mpegurl": "HLS playlist (HTTP Live Streaming)",
+          "application/dash+xml": "MPEG-DASH manifest",
+          "application/pkix-cert": "X.509 certificate",
+          "application/pgp-signature": "OpenPGP signature",
+          "application/vnd.ms-fontobject": "Embedded OpenType font (EOT)",
+          "application/x-www-form-urlencoded": "HTML form data, URL-encoded",
+          "multipart/form-data": "HTML form data with file uploads",
+          "multipart/byteranges": "Several byte ranges in one response",
+          "message/rfc822": "Email message",
+          "image/png": "PNG image",
+          "image/apng": "Animated PNG",
+          "image/jpeg": "JPEG image",
+          "image/gif": "GIF image",
+          "image/webp": "WebP image",
+          "image/avif": "AVIF image",
+          "image/svg+xml": "SVG vector image",
+          "image/bmp": "BMP bitmap",
+          "image/tiff": "TIFF image",
+          "image/vnd.microsoft.icon": "Windows icon (favicon)",
+          "image/heic": "HEIC photo (HEIF with HEVC)",
+          "image/heif": "HEIF image",
+          "image/jxl": "JPEG XL image",
+          "audio/mpeg": "MP3 audio",
+          "audio/aac": "AAC audio (ADTS)",
+          "audio/mp4": "MPEG-4 audio (M4A)",
+          "audio/ogg": "Ogg audio",
+          "audio/opus": "Opus audio",
+          "audio/wav": "WAV audio",
+          "audio/flac": "FLAC lossless audio",
+          "audio/webm": "WebM audio",
+          "audio/aiff": "AIFF audio",
+          "audio/midi": "MIDI music",
+          "video/mp4": "MP4 video",
+          "video/webm": "WebM video",
+          "video/ogg": "Ogg video",
+          "video/quicktime": "QuickTime video (MOV)",
+          "video/x-msvideo": "AVI video",
+          "video/matroska": "Matroska video (MKV)",
+          "video/mpeg": "MPEG video",
+          "video/mp2t": "MPEG transport stream",
+          "video/3gpp": "3GPP mobile video",
+          "font/woff2": "Web Open Font Format 2",
+          "font/woff": "Web Open Font Format",
+          "font/ttf": "TrueType font",
+          "font/otf": "OpenType font",
+          "font/collection": "Font collection (TTC)",
+          "model/gltf+json": "glTF 3D scene",
+          "model/gltf-binary": "glTF 3D scene, binary (GLB)",
+          "model/stl": "STL 3D model",
+          "model/obj": "Wavefront OBJ 3D model"
+        }
+      }
+    },
+    "compare-binary-files": {
+      "name": "Compare binary files",
+      "short": "Check whether two files are identical and see exactly where they differ.",
+      "metaTitle": "Compare binary files — byte-by-byte diff, free and private",
+      "metaDescription": "Compare two files of any type and size byte by byte in your browser: identical or not, how many bytes differ, every difference range and a hex view of the bytes. No upload.",
+      "keywords": [
+        "compare binary files",
+        "binary diff",
+        "file compare online",
+        "hex compare",
+        "check if files are identical"
+      ],
+      "howTo": [
+        "Add the two files (or drop both at once).",
+        "Choose Compare.",
+        "See the verdict, the difference ranges and the bytes around each one in hex."
+      ],
+      "faq": [
+        {
+          "q": "Can it compare very large files?",
+          "a": "Yes. Files are read in 4 MB pieces and compared as they go, so memory use stays small whatever the size."
+        },
+        {
+          "q": "Is this the same as comparing checksums?",
+          "a": "It answers the same question (identical or not) and also tells you where the files differ. To check a single file against a published checksum, use Verify file checksum instead."
+        },
+        {
+          "q": "Why does the whole rest of the file differ?",
+          "a": "Comparison is by position. If bytes were inserted or removed, everything after shifts. For text files, a text diff shows insertions more clearly."
+        },
+        {
+          "q": "Are my files uploaded?",
+          "a": "No. They are read in your browser, only the parts needed, and never sent anywhere."
+        }
+      ],
+      "ui": {
+        "fileA": "File A",
+        "fileB": "File B",
+        "dropA": "Drop the first file here",
+        "dropB": "Drop the second file here",
+        "hint": "Any file type, any size. Drop two files at once to fill both.",
+        "action": "Compare",
+        "progress": "Compared {done} of {total}…",
+        "failed": "The files couldn't be read. Add them again and retry.",
+        "identical": "The files are identical, byte for byte",
+        "differ": "The files differ",
+        "sizeA": "File A size",
+        "sizeB": "File B size",
+        "differing": "Differing bytes",
+        "ranges": "Difference ranges",
+        "bytes": {
+          "one": "{count} byte",
+          "other": "{count} bytes"
+        },
+        "sizeOnly": "Every byte matches up to the end of the shorter file, but {file} is {bytes} longer.",
+        "sizeDiffers": "{file} is also {bytes} longer; the counts above cover the shorter length only.",
+        "first": "First difference at offset",
+        "context": "Bytes around offset {offset}",
+        "legend": "Highlighted bytes differ. ·· marks bytes past the end of a file. Offsets are hexadecimal.",
+        "rangesTitle": "Where they differ",
+        "show": "Show",
+        "moreRanges": {
+          "one": "…and {count} more range: only the first {max} are listed.",
+          "other": "…and {count} more ranges: only the first {max} are listed."
+        },
+        "csv": "Difference ranges (CSV)",
+        "note": "A range is a run of consecutive differing bytes at the same offset in both files. Inserted or deleted bytes shift everything after them, so a single insertion can make the rest of the file differ."
+      }
+    },
+    "inspect-archive-contents": {
+      "name": "Inspect archive contents",
+      "short": "See what's inside a ZIP or TAR archive without extracting it.",
+      "metaTitle": "Inspect ZIP and TAR contents — list files without extracting",
+      "metaDescription": "List every entry in a ZIP or TAR archive (and DOCX, XLSX, JAR, APK…) in your browser: sizes, compression, dates, links, and warnings for unsafe paths, encryption and zip bombs. Export as CSV. No upload.",
+      "keywords": [
+        "view zip contents",
+        "list zip files",
+        "tar file viewer",
+        "zip file inspector",
+        "check zip for zip bomb"
+      ],
+      "howTo": [
+        "Add a ZIP or TAR archive.",
+        "Read the summary and any warnings.",
+        "Filter the list by name, or download it as CSV."
+      ],
+      "faq": [
+        {
+          "q": "Does it extract anything?",
+          "a": "No. It reads only the archive's directory (ZIP) or its headers (TAR); file contents are skipped. To get files out, use Extract ZIP."
+        },
+        {
+          "q": "What do the warnings mean?",
+          "a": "An unsafe path tries to write outside the folder you extract to. A very high ratio means a small entry unpacks to a lot of data, which is how decompression bombs work. Both are worth a look before extracting with another program."
+        },
+        {
+          "q": "Why can't I open .tar.gz, 7z or RAR?",
+          "a": "A .tar.gz is compressed as a whole, so it has to be decompressed before its headers can be read. 7z and RAR are not supported yet."
+        },
+        {
+          "q": "Are my files uploaded?",
+          "a": "No. They are read in your browser, only the parts needed, and never sent anywhere."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Drop a ZIP or TAR archive here",
+        "hint": "ZIP (and ZIP-based files such as DOCX, XLSX, JAR, APK, EPUB) or TAR. Only the archive's directory is read, so size isn't a problem.",
+        "reading": "Reading {name}…",
+        "another": "Open another archive",
+        "compressed": "This is a {format}-compressed file. If it is a .tar.gz/.bz2/.xz, decompress it first, then open the .tar here.",
+        "otherFormat": "{format} archives aren't supported yet. ZIP and TAR are.",
+        "unknownFormat": "This doesn't look like a ZIP or TAR archive.",
+        "corrupt": "This archive appears to be damaged and couldn't be read.",
+        "folders": {
+          "one": "{count} folder",
+          "other": "{count} folders"
+        },
+        "totalSize": "When extracted",
+        "compressedSize": "Compressed",
+        "ratio": "Compression ratio",
+        "methods": "Methods",
+        "emptyArchive": "This archive contains no entries.",
+        "warnUnsafe": {
+          "one": "{count} entry has a path that tries to leave the extraction folder (“../”, absolute or drive path). Careful extractors refuse or clean it.",
+          "other": "{count} entries have paths that try to leave the extraction folder (“../”, absolute or drive paths). Careful extractors refuse or clean them."
+        },
+        "warnRatio": {
+          "one": "{count} file expands more than 100 times. That can be harmless (blank data) or a decompression bomb.",
+          "other": "{count} files expand more than 100 times. That can be harmless (blank data) or a decompression bomb."
+        },
+        "warnEncrypted": {
+          "one": "{count} entry is password-protected.",
+          "other": "{count} entries are password-protected."
+        },
+        "warnDuplicates": {
+          "one": "{count} entry repeats a path used earlier; extracting may overwrite it.",
+          "other": "{count} entries repeat paths used earlier; extracting may overwrite them."
+        },
+        "infoLinks": {
+          "one": "{count} link (symbolic or hard).",
+          "other": "{count} links (symbolic or hard)."
+        },
+        "badges": {
+          "unsafe": "unsafe path",
+          "highRatio": "very high ratio",
+          "encrypted": "encrypted"
+        },
+        "kinds": {
+          "dir": "Folder",
+          "symlink": "Symbolic link",
+          "hardlink": "Hard link",
+          "special": "Special entry"
+        },
+        "packed": "{size} packed",
+        "filter": "Filter by name",
+        "noMatch": "No entry matches this filter.",
+        "moreRows": {
+          "one": "…and {count} more entry. Narrow the filter or download the CSV.",
+          "other": "…and {count} more entries. Narrow the filter or download the CSV."
+        },
+        "csv": "Contents (CSV)",
+        "note": "Sizes and dates are as the archive records them; nothing is extracted or checked against the file data. ZIP times have no time zone and are shown as stored."
       }
     }
   }

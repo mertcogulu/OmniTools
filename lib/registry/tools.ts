@@ -2328,4 +2328,48 @@ export const TOOLS: readonly ToolDefinition[] = [
     related: ["http-header-formatter", "cookie-attribute-inspector", "url-parser"],
     tests: ["tests/unit/http-status.test.ts", "tests/e2e/http-status.spec.ts"],
   },
+  {
+    id: "T414",
+    slug: "mime-type-reference",
+    category: "internet-network",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/mime-binary-archive.spec.ts
+    icon: "FileBox",
+    input: { type: "text", maxChars: 200 },
+    output: { type: "report" },
+    engine: { library: "Tulyra media type list (data)", license: "Facts from public specifications", worker: false },
+    related: ["http-status-code-reference", "http-header-formatter", "inspect-archive-contents"],
+    tests: ["tests/unit/mime-binary-archive.test.ts", "tests/e2e/mime-binary-archive.spec.ts"],
+  },
+  {
+    id: "T123",
+    slug: "compare-binary-files",
+    category: "archive-files",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/mime-binary-archive.spec.ts
+    icon: "GitCompareArrows",
+    // Read in 4 MB chunks and compared as they arrive: size is not held in memory.
+    input: { type: "files", kinds: ["any"], extensions: [], mimeTypes: [], minFiles: 2, maxFiles: 2, maxFileBytes: 64 * GB, maxTotalBytes: 128 * GB },
+    output: { type: "report" },
+    engine: { library: "Tulyra byte comparison", license: "Own code (project license)", worker: false },
+    related: ["verify-file-checksum", "find-duplicate-files", "text-diff"],
+    tests: ["tests/unit/mime-binary-archive.test.ts", "tests/e2e/mime-binary-archive.spec.ts"],
+  },
+  {
+    id: "T125",
+    slug: "inspect-archive-contents",
+    category: "archive-files",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/mime-binary-archive.spec.ts
+    icon: "PackageSearch",
+    // Only the ZIP central directory or the TAR headers are read.
+    input: { type: "files", kinds: ["zip"], extensions: [".zip", ".tar", ".jar", ".apk", ".epub", ".docx", ".xlsx", ".pptx", ".odt", ".ods", ".odp"], mimeTypes: ["application/zip", "application/x-zip-compressed", "application/x-tar"], minFiles: 1, maxFiles: 1, maxFileBytes: 64 * GB, maxTotalBytes: 64 * GB },
+    output: { type: "report" },
+    engine: { library: "Tulyra ZIP and TAR readers", license: "Own code (project license)", worker: false },
+    related: ["extract-zip", "create-zip", "file-size-analyzer"],
+    tests: ["tests/unit/mime-binary-archive.test.ts", "tests/e2e/mime-binary-archive.spec.ts"],
+  },
 ];

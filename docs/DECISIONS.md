@@ -686,3 +686,30 @@ from current WebDAV, deprecated, reserved and obsoleted respectively); codes tha
 heuristically cacheable are marked. Search matches a number prefix ("40"), a class ("4xx") or all
 words in the phrase or the localised description, ignoring case and accents. The reference is
 static data in the page; nothing is fetched.
+
+## D-053 — MIME type reference, binary compare and archive inspector (2026-12-23)
+**MIME types:** 100 types that browsers and servers commonly send, each with its extensions and a
+localised name. Registration status is not claimed per type (the IANA registry changes and several
+common types are aliases); only "x-" subtypes are marked, because RFC 6838/6648 put them outside
+the standards tree by definition. A query with a dot is read as a file name, so "Quarterly
+Report.docx" finds the type for ".docx"; exact extension matches come first.
+
+**Compare binary files:** both files are read in 4 MB slices and compared as they arrive, on the main
+thread (a 4 MB compare takes a few milliseconds, and reading yields between slices), so any size
+works with bounded memory; limits are 64 GB per file like the hashing tools. Comparison is by
+position: consecutive differing bytes form a range, ranges are joined across slice boundaries, the
+first 200 are kept and all are counted. A size difference is reported separately from differing
+bytes. The hex view reads only 48 bytes around the chosen offset.
+
+**Inspect archive contents:** ZIP and TAR, detected by content, not by extension. For ZIP only the
+tail is read to find the end records, then exactly the central directory (the shared `listZip` gained
+a `base` offset for this); TAR is walked header by header, skipping file data, with ustar prefixes,
+GNU long names and pax path/size/mtime/linkpath. Nothing is extracted. Warnings: names that leave the
+extraction folder (`..`, absolute or drive paths, unsafe symlink targets), files over 1 MB that expand
+more than 100 times, encrypted entries, repeated paths. gzip/bzip2/xz, 7z and RAR are recognised and
+explained rather than attempted. ZIP times have no time zone, so the CSV writes them without one;
+TAR times are UTC and written as ISO 8601 with "Z".
+
+**Limits panel:** tools that take an exact number of files now say "Exactly 2 files per run" instead
+of "2–2 files per run".
+

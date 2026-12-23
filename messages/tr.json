@@ -97,6 +97,10 @@
     "limits": {
       "title": "Sınırlar",
       "files": "İşlem başına {min}–{max} dosya",
+      "filesExact": {
+        "one": "İşlem başına tam {count} dosya",
+        "other": "İşlem başına tam {count} dosya"
+      },
       "oneFile": "Her işlemde bir dosya, en fazla {size}",
       "fileSize": "Dosya başına en fazla {size}",
       "totalSize": "Toplamda en fazla {size}",
@@ -9319,6 +9323,333 @@
           "510": "Eski: istek için ek uzantılar gerekiyor (RFC 2774, artık tarihî).",
           "511": "Ağ önce giriş yapılmasını istiyor; genellikle Wi-Fi giriş sayfası."
         }
+      }
+    },
+    "mime-type-reference": {
+      "name": "MIME türü başvurusu",
+      "short": "Bir dosya uzantısının MIME türünü veya bir türün uzantılarını bulun.",
+      "metaTitle": "MIME türleri listesi — her uzantının türünü bulun",
+      "metaDescription": "Yaygın 100 MIME türünü (medya türü) arayın: bir uzantı veya dosya adı için Content-Type, bir türün uzantıları; metin, görsel, ses, video, yazı tipi ve diğer gruplara ayrılmış. Ücretsiz, tarayıcınızda.",
+      "keywords": [
+        "mime türleri",
+        "mime type listesi",
+        "uzantıya göre content type",
+        "medya türü sorgulama",
+        "dosya uzantısı mime"
+      ],
+      "howTo": [
+        "Bir uzantı (webp), dosya adı (rapor.docx), tür (image/png) veya kelime yazın.",
+        "Ya da düğmelerle üst düzey türe göre süzün.",
+        "Türü Content-Type başlığınız veya yükleme filtreniz için kopyalayın."
+      ],
+      "faq": [
+        {
+          "q": "Birden çok tür varsa hangisini kullanmalıyım?",
+          "a": "Bir uzantı için ilk sıradaki, tarayıcıların ve sunucuların en sık gönderdiği türdür. Bazı biçimlerin eski takma adları vardır (audio/x-wav gibi); yeni kodda listedeki türü tercih edin."
+        },
+        {
+          "q": "x- öneki ne anlama geliyor?",
+          "a": "application/x-tar gibi türler IANA standart ağacına hiç kaydedilmedi. Yine de yaygın olarak kullanılırlar; sayfa bunları işaretler."
+        },
+        {
+          "q": "application/octet-stream neden bu kadar yaygın?",
+          "a": "“Rastgele ikili veri” anlamına gelir. Sunucular türü bilmediğinde bunu kullanır; tarayıcılar da dosyayı genellikle indirme olarak sunar."
+        },
+        {
+          "q": "Bir sunucuya bir şey gönderiliyor mu?",
+          "a": "Hayır. Başvurunun tamamı sayfanın içindedir ve arama tarayıcınızda yapılır; yazdığınız hiçbir şey bir yere gönderilmez."
+        }
+      ],
+      "ui": {
+        "search": "Uzantı, dosya adı, tür veya kelimeyle arayın",
+        "placeholder": "png, rapor.docx, image/webp, font…",
+        "groupLabel": "Üst düzey tür",
+        "all": "Tümü",
+        "count": {
+          "one": "{count} tür",
+          "other": "{count} tür"
+        },
+        "none": "Eşleşen tür yok. “webp” gibi bir uzantı veya “video” gibi bir kelime deneyin.",
+        "unregistered": "x- türü, IANA standart ağacında değil",
+        "noExtension": "Dosya uzantısı yok (HTTP gövdelerinde kullanılır)",
+        "note": "Listede tarayıcıların ve web sunucularının her uzantı için yaygın olarak kullandığı türler var. Bir türün kayıtlı olup olmadığını IANA Medya Türleri kaydından kontrol edin. Sunucular yine de dosyalarının gerçek türünü göndermelidir; tarayıcılar bazı içerikleri her durumda kendileri koklar (sniffing).",
+        "groups": {
+          "text": "Metin",
+          "image": "Görsel",
+          "audio": "Ses",
+          "video": "Video",
+          "font": "Yazı tipi",
+          "model": "3B model",
+          "application": "Uygulama",
+          "multipart": "Çok parçalı",
+          "message": "İleti"
+        },
+        "names": {
+          "text/plain": "Düz metin",
+          "text/html": "HTML web sayfası",
+          "text/css": "CSS stil sayfası",
+          "text/javascript": "JavaScript",
+          "text/csv": "Virgülle ayrılmış değerler (CSV)",
+          "text/tab-separated-values": "Sekmeyle ayrılmış değerler (TSV)",
+          "text/markdown": "Markdown",
+          "text/calendar": "iCalendar etkinliği veya takvimi",
+          "text/vcard": "vCard kişi kartı",
+          "text/vtt": "WebVTT altyazısı",
+          "application/json": "JSON verisi",
+          "application/ld+json": "JSON-LD bağlı veri",
+          "application/manifest+json": "Web uygulaması bildirimi (manifest)",
+          "application/geo+json": "GeoJSON harita verisi",
+          "application/x-ndjson": "Satır satır JSON (NDJSON, JSON Lines)",
+          "application/xml": "XML belgesi",
+          "application/xhtml+xml": "XHTML web sayfası",
+          "application/rss+xml": "RSS akışı",
+          "application/atom+xml": "Atom akışı",
+          "application/yaml": "YAML",
+          "application/sql": "SQL betiği",
+          "application/rtf": "Zengin Metin Biçimi (RTF)",
+          "application/pdf": "PDF belgesi",
+          "application/epub+zip": "EPUB e-kitap",
+          "application/msword": "Word belgesi (eski .doc)",
+          "application/vnd.openxmlformats-officedocument.wordprocessingml.document": "Word belgesi (.docx)",
+          "application/vnd.ms-excel": "Excel çalışma kitabı (eski .xls)",
+          "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": "Excel çalışma kitabı (.xlsx)",
+          "application/vnd.ms-powerpoint": "PowerPoint sunusu (eski .ppt)",
+          "application/vnd.openxmlformats-officedocument.presentationml.presentation": "PowerPoint sunusu (.pptx)",
+          "application/vnd.oasis.opendocument.text": "OpenDocument metni",
+          "application/vnd.oasis.opendocument.spreadsheet": "OpenDocument hesap tablosu",
+          "application/vnd.oasis.opendocument.presentation": "OpenDocument sunusu",
+          "application/zip": "ZIP arşivi",
+          "application/gzip": "Gzip ile sıkıştırılmış dosya",
+          "application/x-tar": "TAR arşivi",
+          "application/x-7z-compressed": "7-Zip arşivi",
+          "application/vnd.rar": "RAR arşivi",
+          "application/x-bzip2": "Bzip2 ile sıkıştırılmış dosya",
+          "application/x-xz": "XZ ile sıkıştırılmış dosya",
+          "application/zstd": "Zstandard ile sıkıştırılmış dosya",
+          "application/java-archive": "Java arşivi (JAR)",
+          "application/vnd.android.package-archive": "Android uygulama paketi (APK)",
+          "application/x-iso9660-image": "ISO disk görüntüsü",
+          "application/x-apple-diskimage": "Apple disk görüntüsü (DMG)",
+          "application/vnd.microsoft.portable-executable": "Windows programı veya kitaplığı (EXE, DLL)",
+          "application/x-sh": "Kabuk betiği",
+          "application/wasm": "WebAssembly modülü",
+          "application/octet-stream": "Rastgele ikili veri (genel indirme)",
+          "application/vnd.sqlite3": "SQLite veritabanı",
+          "application/vnd.apple.mpegurl": "HLS oynatma listesi (HTTP Live Streaming)",
+          "application/dash+xml": "MPEG-DASH bildirimi",
+          "application/pkix-cert": "X.509 sertifikası",
+          "application/pgp-signature": "OpenPGP imzası",
+          "application/vnd.ms-fontobject": "Gömülü OpenType yazı tipi (EOT)",
+          "application/x-www-form-urlencoded": "HTML form verisi, URL kodlamalı",
+          "multipart/form-data": "Dosya yüklemeli HTML form verisi",
+          "multipart/byteranges": "Tek yanıtta birden çok bayt aralığı",
+          "message/rfc822": "E-posta iletisi",
+          "image/png": "PNG görseli",
+          "image/apng": "Animasyonlu PNG",
+          "image/jpeg": "JPEG görseli",
+          "image/gif": "GIF görseli",
+          "image/webp": "WebP görseli",
+          "image/avif": "AVIF görseli",
+          "image/svg+xml": "SVG vektör görseli",
+          "image/bmp": "BMP bit eşlem",
+          "image/tiff": "TIFF görseli",
+          "image/vnd.microsoft.icon": "Windows simgesi (favicon)",
+          "image/heic": "HEIC fotoğrafı (HEVC'li HEIF)",
+          "image/heif": "HEIF görseli",
+          "image/jxl": "JPEG XL görseli",
+          "audio/mpeg": "MP3 ses",
+          "audio/aac": "AAC ses (ADTS)",
+          "audio/mp4": "MPEG-4 ses (M4A)",
+          "audio/ogg": "Ogg ses",
+          "audio/opus": "Opus ses",
+          "audio/wav": "WAV ses",
+          "audio/flac": "FLAC kayıpsız ses",
+          "audio/webm": "WebM ses",
+          "audio/aiff": "AIFF ses",
+          "audio/midi": "MIDI müzik",
+          "video/mp4": "MP4 video",
+          "video/webm": "WebM video",
+          "video/ogg": "Ogg video",
+          "video/quicktime": "QuickTime video (MOV)",
+          "video/x-msvideo": "AVI video",
+          "video/matroska": "Matroska video (MKV)",
+          "video/mpeg": "MPEG video",
+          "video/mp2t": "MPEG aktarım akışı",
+          "video/3gpp": "3GPP mobil video",
+          "font/woff2": "Web Open Font Format 2",
+          "font/woff": "Web Open Font Format",
+          "font/ttf": "TrueType yazı tipi",
+          "font/otf": "OpenType yazı tipi",
+          "font/collection": "Yazı tipi koleksiyonu (TTC)",
+          "model/gltf+json": "glTF 3B sahnesi",
+          "model/gltf-binary": "glTF 3B sahnesi, ikili (GLB)",
+          "model/stl": "STL 3B modeli",
+          "model/obj": "Wavefront OBJ 3B modeli"
+        }
+      }
+    },
+    "compare-binary-files": {
+      "name": "İkili dosyaları karşılaştır",
+      "short": "İki dosyanın aynı olup olmadığını kontrol edin ve tam olarak nerede farklılaştıklarını görün.",
+      "metaTitle": "İkili dosya karşılaştırma — bayt bayt fark, ücretsiz ve gizli",
+      "metaDescription": "Her türden ve boyuttan iki dosyayı tarayıcınızda bayt bayt karşılaştırın: aynı mı, kaç bayt farklı, tüm fark aralıkları ve baytların onaltılık görünümü. Yükleme yok.",
+      "keywords": [
+        "ikili dosya karşılaştırma",
+        "binary diff",
+        "dosya karşılaştırma",
+        "hex karşılaştırma",
+        "dosyalar aynı mı"
+      ],
+      "howTo": [
+        "İki dosyayı ekleyin (veya ikisini birden bırakın).",
+        "Karşılaştır'ı seçin.",
+        "Sonucu, fark aralıklarını ve her birinin çevresindeki baytları onaltılık olarak görün."
+      ],
+      "faq": [
+        {
+          "q": "Çok büyük dosyaları karşılaştırabilir mi?",
+          "a": "Evet. Dosyalar 4 MB'lık parçalar hâlinde okunup ilerledikçe karşılaştırılır; boyut ne olursa olsun bellek kullanımı küçük kalır."
+        },
+        {
+          "q": "Bu, sağlama toplamlarını karşılaştırmakla aynı mı?",
+          "a": "Aynı soruyu (aynı mı, değil mi) yanıtlar ve ayrıca dosyaların nerede farklı olduğunu söyler. Tek bir dosyayı yayımlanmış bir sağlama toplamıyla kontrol etmek için Dosya sağlama toplamını doğrula aracını kullanın."
+        },
+        {
+          "q": "Neden dosyanın geri kalanının tamamı farklı?",
+          "a": "Karşılaştırma konuma göredir. Bayt eklenmiş veya silinmişse sonrasındaki her şey kayar. Metin dosyalarında metin karşılaştırması eklemeleri daha açık gösterir."
+        },
+        {
+          "q": "Dosyalarım yükleniyor mu?",
+          "a": "Hayır. Tarayıcınızda, yalnızca gereken kısımları okunur ve hiçbir yere gönderilmez."
+        }
+      ],
+      "ui": {
+        "fileA": "A dosyası",
+        "fileB": "B dosyası",
+        "dropA": "İlk dosyayı buraya bırakın",
+        "dropB": "İkinci dosyayı buraya bırakın",
+        "hint": "Her türde, her boyutta dosya. İkisini birden doldurmak için iki dosyayı aynı anda bırakın.",
+        "action": "Karşılaştır",
+        "progress": "{total} verinin {done} kadarı karşılaştırıldı…",
+        "failed": "Dosyalar okunamadı. Yeniden ekleyip tekrar deneyin.",
+        "identical": "Dosyalar bayt bayt aynı",
+        "differ": "Dosyalar farklı",
+        "sizeA": "A dosyasının boyutu",
+        "sizeB": "B dosyasının boyutu",
+        "differing": "Farklı baytlar",
+        "ranges": "Fark aralıkları",
+        "bytes": {
+          "one": "{count} bayt",
+          "other": "{count} bayt"
+        },
+        "sizeOnly": "Kısa dosyanın sonuna kadar her bayt aynı, ancak {file} {bytes} daha uzun.",
+        "sizeDiffers": "Ayrıca {file} {bytes} daha uzun; yukarıdaki sayılar yalnızca kısa uzunluğu kapsar.",
+        "first": "İlk farkın konumu",
+        "context": "{offset} konumu çevresindeki baytlar",
+        "legend": "Vurgulanan baytlar farklı. ·· bir dosyanın sonundan sonraki baytları gösterir. Konumlar onaltılıktır.",
+        "rangesTitle": "Nerelerde farklılar",
+        "show": "Göster",
+        "moreRanges": {
+          "one": "…ve {count} aralık daha: yalnızca ilk {max} aralık listelenir.",
+          "other": "…ve {count} aralık daha: yalnızca ilk {max} aralık listelenir."
+        },
+        "csv": "Fark aralıkları (CSV)",
+        "note": "Aralık, iki dosyada da aynı konumdaki ardışık farklı baytlardır. Eklenen veya silinen baytlar sonrasındaki her şeyi kaydırır; bu yüzden tek bir ekleme dosyanın geri kalanını farklı gösterebilir."
+      }
+    },
+    "inspect-archive-contents": {
+      "name": "Arşiv içeriğini incele",
+      "short": "Bir ZIP veya TAR arşivinin içinde ne olduğunu açmadan görün.",
+      "metaTitle": "ZIP ve TAR içeriğini incele — açmadan dosyaları listele",
+      "metaDescription": "Bir ZIP veya TAR arşivindeki (ve DOCX, XLSX, JAR, APK…) her öğeyi tarayıcınızda listeleyin: boyutlar, sıkıştırma, tarihler, bağlantılar ve güvensiz yollar, şifreleme ve zip bombaları için uyarılar. CSV olarak dışa aktarın. Yükleme yok.",
+      "keywords": [
+        "zip içeriğini görüntüle",
+        "zip dosyalarını listele",
+        "tar dosyası görüntüleyici",
+        "zip dosyası inceleme",
+        "zip bombası kontrolü"
+      ],
+      "howTo": [
+        "Bir ZIP veya TAR arşivi ekleyin.",
+        "Özeti ve varsa uyarıları okuyun.",
+        "Listeyi ada göre süzün veya CSV olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Bir şey çıkarıyor mu?",
+          "a": "Hayır. Yalnızca arşivin dizinini (ZIP) veya başlıklarını (TAR) okur; dosya içerikleri atlanır. Dosyaları çıkarmak için ZIP Çıkar aracını kullanın."
+        },
+        {
+          "q": "Uyarılar ne anlama geliyor?",
+          "a": "Güvensiz yol, çıkardığınız klasörün dışına yazmaya çalışır. Çok yüksek oran, küçük bir öğenin çok büyük veriye açıldığı anlamına gelir; sıkıştırma bombaları böyle çalışır. Başka bir programla açmadan önce ikisine de bakmaya değer."
+        },
+        {
+          "q": ".tar.gz, 7z veya RAR neden açılmıyor?",
+          "a": ".tar.gz bütün olarak sıkıştırılır; başlıkları okunmadan önce sıkıştırmasının açılması gerekir. 7z ve RAR henüz desteklenmiyor."
+        },
+        {
+          "q": "Dosyalarım yükleniyor mu?",
+          "a": "Hayır. Tarayıcınızda, yalnızca gereken kısımları okunur ve hiçbir yere gönderilmez."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Bir ZIP veya TAR arşivini buraya bırakın",
+        "hint": "ZIP (ve DOCX, XLSX, JAR, APK, EPUB gibi ZIP tabanlı dosyalar) veya TAR. Yalnızca arşivin dizini okunur; boyut sorun olmaz.",
+        "reading": "{name} okunuyor…",
+        "another": "Başka bir arşiv aç",
+        "compressed": "Bu dosya {format} ile sıkıştırılmış. .tar.gz/.bz2/.xz ise önce sıkıştırmayı açın, ardından .tar dosyasını burada açın.",
+        "otherFormat": "{format} arşivleri henüz desteklenmiyor. ZIP ve TAR destekleniyor.",
+        "unknownFormat": "Bu bir ZIP veya TAR arşivine benzemiyor.",
+        "corrupt": "Bu arşiv hasarlı görünüyor ve okunamadı.",
+        "folders": {
+          "one": "{count} klasör",
+          "other": "{count} klasör"
+        },
+        "totalSize": "Açılınca",
+        "compressedSize": "Sıkıştırılmış",
+        "ratio": "Sıkıştırma oranı",
+        "methods": "Yöntemler",
+        "emptyArchive": "Bu arşivde hiç öğe yok.",
+        "warnUnsafe": {
+          "one": "{count} öğenin yolu çıkarma klasörünün dışına çıkmaya çalışıyor (“../”, mutlak veya sürücü yolu). Dikkatli açıcılar bunu reddeder veya temizler.",
+          "other": "{count} öğenin yolu çıkarma klasörünün dışına çıkmaya çalışıyor (“../”, mutlak veya sürücü yolu). Dikkatli açıcılar bunları reddeder veya temizler."
+        },
+        "warnRatio": {
+          "one": "{count} dosya 100 kattan fazla büyüyor. Bu zararsız olabilir (boş veri) ya da bir sıkıştırma bombası olabilir.",
+          "other": "{count} dosya 100 kattan fazla büyüyor. Bu zararsız olabilir (boş veri) ya da bir sıkıştırma bombası olabilir."
+        },
+        "warnEncrypted": {
+          "one": "{count} öğe parola korumalı.",
+          "other": "{count} öğe parola korumalı."
+        },
+        "warnDuplicates": {
+          "one": "{count} öğe daha önce kullanılmış bir yolu tekrarlıyor; açarken üzerine yazılabilir.",
+          "other": "{count} öğe daha önce kullanılmış yolları tekrarlıyor; açarken üzerine yazılabilir."
+        },
+        "infoLinks": {
+          "one": "{count} bağlantı (sembolik veya sabit).",
+          "other": "{count} bağlantı (sembolik veya sabit)."
+        },
+        "badges": {
+          "unsafe": "güvensiz yol",
+          "highRatio": "çok yüksek oran",
+          "encrypted": "şifreli"
+        },
+        "kinds": {
+          "dir": "Klasör",
+          "symlink": "Sembolik bağlantı",
+          "hardlink": "Sabit bağlantı",
+          "special": "Özel öğe"
+        },
+        "packed": "sıkıştırılmış {size}",
+        "filter": "Ada göre süz",
+        "noMatch": "Bu süzgeçle eşleşen öğe yok.",
+        "moreRows": {
+          "one": "…ve {count} öğe daha. Süzgeci daraltın veya CSV'yi indirin.",
+          "other": "…ve {count} öğe daha. Süzgeci daraltın veya CSV'yi indirin."
+        },
+        "csv": "İçerik (CSV)",
+        "note": "Boyutlar ve tarihler arşivin kaydettiği gibidir; hiçbir şey çıkarılmaz veya dosya verisiyle karşılaştırılmaz. ZIP saatlerinde saat dilimi yoktur ve kaydedildiği gibi gösterilir."
       }
     }
   }
