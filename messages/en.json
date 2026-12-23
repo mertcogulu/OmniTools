@@ -348,15 +348,21 @@
         "contrast": "Contrast",
         "saturation": "Saturation",
         "blur": "Blur radius",
-        "pixelate": "Block size"
+        "pixelate": "Block size",
+        "corners": "Corner radius",
+        "border": "Border width"
       },
       "adjustHint": {
         "brightness": "+100% doubles the light; −100% is black.",
         "contrast": "Negative values flatten the image towards gray.",
         "saturation": "−100% removes all color; +100% doubles it.",
         "blur": "In pixels of the image: large photos need a bigger radius. The thumbnails show a preview.",
-        "pixelate": "Each block of this many pixels becomes one color."
-      }
+        "pixelate": "Each block of this many pixels becomes one color.",
+        "corners": "Percent of the shorter side; 50% makes a circle from a square.",
+        "border": "In pixels of the image, added on every side."
+      },
+      "borderColor": "Border color",
+      "cornersNote": "The corners become transparent. JPG can't be transparent, so JPG images are saved as PNG."
     },
     "zipTool": {
       "addFolder": "Add a folder",
@@ -11071,6 +11077,170 @@
         "resultTitle": "Your images are ready",
         "suffix": "saturation",
         "zipName": "saturation-images"
+      }
+    },
+    "compress-webp": {
+      "name": "Compress WebP",
+      "short": "Make WebP images smaller.",
+      "metaTitle": "Compress WebP — reduce WebP image size online, free and private",
+      "metaDescription": "Compress WebP images in your browser: choose the quality and an optional maximum size. A file is never made bigger. Batch processing, no upload.",
+      "keywords": [
+        "compress webp",
+        "reduce webp size",
+        "webp compressor",
+        "optimize webp",
+        "shrink webp image"
+      ],
+      "howTo": [
+        "Add one or more WebP images.",
+        "Choose the quality and, if you like, a maximum width or height.",
+        "Compress and download the images, or all of them as one ZIP."
+      ],
+      "faq": [
+        {
+          "q": "Are my images uploaded?",
+          "a": "No. Your browser processes them on your device; nothing is sent to a server."
+        },
+        {
+          "q": "What if a file doesn't get smaller?",
+          "a": "If the result would be as big as the original or bigger, you get the original file back unchanged."
+        },
+        {
+          "q": "Which browsers can do this?",
+          "a": "Chrome, Edge and Firefox can save WebP. Safari can't; there the tool says so instead of producing a different format."
+        },
+        {
+          "q": "Is transparency kept?",
+          "a": "Yes. WebP keeps transparency at every quality."
+        }
+      ],
+      "ui": {
+        "addFiles": "Add WebP images",
+        "dropTitle": "Drop WebP images here",
+        "action": "Compress",
+        "resultTitle": "Your compressed images are ready",
+        "suffix": "compressed",
+        "zipName": "compressed-webp"
+      }
+    },
+    "image-to-grayscale-png": {
+      "name": "Image to grayscale PNG",
+      "short": "Convert any image to a black-and-white PNG.",
+      "metaTitle": "Image to grayscale PNG — convert images online, free and private",
+      "metaDescription": "Convert JPG, PNG, WebP, GIF or BMP images to grayscale PNG files in your browser, with transparency kept. Batch conversion, no upload.",
+      "keywords": [
+        "image to grayscale png",
+        "jpg to grayscale png",
+        "black and white png",
+        "convert image to gray png",
+        "grayscale png converter"
+      ],
+      "howTo": [
+        "Add one or more images.",
+        "Choose “Convert to grayscale PNG”.",
+        "Download the PNG images, or all of them as one ZIP."
+      ],
+      "faq": [
+        {
+          "q": "Are my images uploaded?",
+          "a": "No. Your browser processes them on your device; nothing is sent to a server."
+        },
+        {
+          "q": "How is this different from Convert image to grayscale?",
+          "a": "That tool keeps each image's format; this one always saves a lossless PNG, which is best for scans, icons and anything you'll edit further."
+        },
+        {
+          "q": "Which gray values are used?",
+          "a": "The standard Rec. 709 weights, as most photo editors use; transparency is kept."
+        }
+      ],
+      "ui": {
+        "addFiles": "Add images",
+        "dropTitle": "Drop images here",
+        "action": "Convert to grayscale PNG",
+        "resultTitle": "Your PNG images are ready",
+        "suffix": "gray",
+        "zipName": "grayscale-png"
+      }
+    },
+    "round-image-corners": {
+      "name": "Round image corners",
+      "short": "Give images rounded or circular corners.",
+      "metaTitle": "Round image corners — rounded corners online, free and private",
+      "metaDescription": "Round the corners of images in your browser, from a subtle curve to a full circle, with transparent corners. Batch processing, no upload.",
+      "keywords": [
+        "round image corners",
+        "rounded corners online",
+        "circle crop image",
+        "round photo corners",
+        "rounded avatar"
+      ],
+      "howTo": [
+        "Add one or more images.",
+        "Set the corner radius; the thumbnails show the result.",
+        "Round the corners and download the images, or all of them as one ZIP."
+      ],
+      "faq": [
+        {
+          "q": "Are my images uploaded?",
+          "a": "No. Your browser processes them on your device; nothing is sent to a server."
+        },
+        {
+          "q": "How do I make a round profile picture?",
+          "a": "Crop the photo to a square with Crop image, then set the radius to 50% here."
+        },
+        {
+          "q": "Why is my JPG now a PNG?",
+          "a": "Rounded corners are transparent, and JPG has no transparency. PNG and WebP images keep their format."
+        }
+      ],
+      "ui": {
+        "addFiles": "Add images",
+        "dropTitle": "Drop images here",
+        "action": "Round corners",
+        "resultTitle": "Your images are ready",
+        "suffix": "rounded",
+        "zipName": "rounded-images"
+      }
+    },
+    "image-border-maker": {
+      "name": "Add border to image",
+      "short": "Put a solid-color frame around images.",
+      "metaTitle": "Add border to image — frame photos online, free and private",
+      "metaDescription": "Add a solid border of any color and width around photos and images in your browser. Batch processing for JPG, PNG, WebP, GIF and BMP. No upload.",
+      "keywords": [
+        "add border to image",
+        "image border online",
+        "photo frame",
+        "add white border to photo",
+        "picture frame maker"
+      ],
+      "howTo": [
+        "Add one or more images.",
+        "Set the border width and pick a color.",
+        "Add the border and download the images, or all of them as one ZIP."
+      ],
+      "faq": [
+        {
+          "q": "Are my images uploaded?",
+          "a": "No. Your browser processes them on your device; nothing is sent to a server."
+        },
+        {
+          "q": "Does the border cover part of my image?",
+          "a": "No. It's added outside the image, so each side grows by the border width."
+        },
+        {
+          "q": "What happens to transparent areas?",
+          "a": "They stay transparent in PNG and WebP; only the new frame is filled. JPG images get the frame and stay JPG."
+        }
+      ],
+      "ui": {
+        "addFiles": "Add images",
+        "dropTitle": "Drop images here",
+        "action": "Add border",
+        "resultTitle": "Your images are ready",
+        "suffix": "border",
+        "zipName": "bordered-images"
       }
     }
   }

@@ -348,15 +348,21 @@
         "contrast": "Kontrast",
         "saturation": "Doygunluk",
         "blur": "Bulanıklık yarıçapı",
-        "pixelate": "Blok boyutu"
+        "pixelate": "Blok boyutu",
+        "corners": "Köşe yarıçapı",
+        "border": "Kenarlık genişliği"
       },
       "adjustHint": {
         "brightness": "+%100 ışığı ikiye katlar; −%100 siyahtır.",
         "contrast": "Negatif değerler görüntüyü griye doğru düzleştirir.",
         "saturation": "−%100 tüm rengi kaldırır; +%100 ikiye katlar.",
         "blur": "Görselin pikselleri cinsinden: büyük fotoğraflar daha büyük yarıçap ister. Küçük resimler önizleme gösterir.",
-        "pixelate": "Bu kadar piksellik her blok tek bir renk olur."
-      }
+        "pixelate": "Bu kadar piksellik her blok tek bir renk olur.",
+        "corners": "Kısa kenarın yüzdesi; %50 kareden daire yapar.",
+        "border": "Görselin pikselleri cinsinden, her kenara eklenir."
+      },
+      "borderColor": "Kenarlık rengi",
+      "cornersNote": "Köşeler saydam olur. JPG saydam olamaz, bu yüzden JPG görseller PNG olarak kaydedilir."
     },
     "zipTool": {
       "addFolder": "Klasör ekle",
@@ -11071,6 +11077,170 @@
         "resultTitle": "Görselleriniz hazır",
         "suffix": "doygunluk",
         "zipName": "doygunluk-gorseller"
+      }
+    },
+    "compress-webp": {
+      "name": "WebP sıkıştır",
+      "short": "WebP görsellerini küçültün.",
+      "metaTitle": "WebP sıkıştır — WebP görsel boyutunu çevrimiçi küçültün, ücretsiz",
+      "metaDescription": "WebP görsellerini tarayıcınızda sıkıştırın: kaliteyi ve isteğe bağlı en büyük boyutu seçin. Hiçbir dosya büyütülmez. Toplu işlem, yükleme yok.",
+      "keywords": [
+        "webp sıkıştırma",
+        "webp boyutu küçültme",
+        "webp sıkıştırıcı",
+        "webp optimize etme",
+        "webp görseli küçültme"
+      ],
+      "howTo": [
+        "Bir veya daha fazla WebP görseli ekleyin.",
+        "Kaliteyi ve isterseniz en büyük genişliği veya yüksekliği seçin.",
+        "Sıkıştırın ve görselleri ya da hepsini tek bir ZIP olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Görsellerim yükleniyor mu?",
+          "a": "Hayır. Tarayıcınız onları cihazınızda işler; hiçbir şey sunucuya gönderilmez."
+        },
+        {
+          "q": "Bir dosya küçülmezse ne olur?",
+          "a": "Sonuç özgün dosya kadar veya daha büyük olacaksa özgün dosya değiştirilmeden geri verilir."
+        },
+        {
+          "q": "Hangi tarayıcılar bunu yapabilir?",
+          "a": "Chrome, Edge ve Firefox WebP kaydedebilir. Safari kaydedemez; orada araç başka bir biçim üretmek yerine bunu söyler."
+        },
+        {
+          "q": "Saydamlık korunuyor mu?",
+          "a": "Evet. WebP her kalitede saydamlığı korur."
+        }
+      ],
+      "ui": {
+        "addFiles": "WebP görselleri ekle",
+        "dropTitle": "WebP görsellerini buraya bırakın",
+        "action": "Sıkıştır",
+        "resultTitle": "Sıkıştırılmış görselleriniz hazır",
+        "suffix": "sikistirilmis",
+        "zipName": "sikistirilmis-webp"
+      }
+    },
+    "image-to-grayscale-png": {
+      "name": "Görselden gri tonlamalı PNG'ye",
+      "short": "Her görseli siyah beyaz PNG'ye dönüştürün.",
+      "metaTitle": "Görselden gri tonlamalı PNG'ye — görselleri çevrimiçi dönüştürün, ücretsiz",
+      "metaDescription": "JPG, PNG, WebP, GIF veya BMP görsellerini tarayıcınızda saydamlığı koruyarak gri tonlamalı PNG dosyalarına dönüştürün. Toplu dönüştürme, yükleme yok.",
+      "keywords": [
+        "görselden gri tonlamalı png",
+        "jpg gri tonlamalı png",
+        "siyah beyaz png",
+        "görseli gri png yapma",
+        "gri tonlamalı png dönüştürücü"
+      ],
+      "howTo": [
+        "Bir veya daha fazla görsel ekleyin.",
+        "“Gri tonlamalı PNG'ye dönüştür”ü seçin.",
+        "PNG görsellerini ya da hepsini tek bir ZIP olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Görsellerim yükleniyor mu?",
+          "a": "Hayır. Tarayıcınız onları cihazınızda işler; hiçbir şey sunucuya gönderilmez."
+        },
+        {
+          "q": "Görseli gri tonlamaya çevir aracından farkı ne?",
+          "a": "O araç her görselin biçimini korur; bu araç her zaman kayıpsız PNG kaydeder. Taramalar, simgeler ve daha sonra düzenleyeceğiniz her şey için en iyisidir."
+        },
+        {
+          "q": "Hangi gri değerleri kullanılıyor?",
+          "a": "Çoğu fotoğraf düzenleyicisinin kullandığı standart Rec. 709 ağırlıkları; saydamlık korunur."
+        }
+      ],
+      "ui": {
+        "addFiles": "Görsel ekle",
+        "dropTitle": "Görselleri buraya bırakın",
+        "action": "Gri tonlamalı PNG'ye dönüştür",
+        "resultTitle": "PNG görselleriniz hazır",
+        "suffix": "gri",
+        "zipName": "gri-png"
+      }
+    },
+    "round-image-corners": {
+      "name": "Görsel köşelerini yuvarla",
+      "short": "Görsellere yuvarlak veya dairesel köşeler verin.",
+      "metaTitle": "Görsel köşelerini yuvarla — çevrimiçi yuvarlak köşeler, ücretsiz",
+      "metaDescription": "Görsellerin köşelerini tarayıcınızda hafif bir kavisten tam daireye kadar saydam köşelerle yuvarlayın. Toplu işlem, yükleme yok.",
+      "keywords": [
+        "görsel köşe yuvarlama",
+        "yuvarlak köşeler çevrimiçi",
+        "görseli daire kırpma",
+        "fotoğraf köşelerini yuvarlama",
+        "yuvarlak profil resmi"
+      ],
+      "howTo": [
+        "Bir veya daha fazla görsel ekleyin.",
+        "Köşe yarıçapını ayarlayın; küçük resimler sonucu gösterir.",
+        "Köşeleri yuvarlayın ve görselleri ya da hepsini tek bir ZIP olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Görsellerim yükleniyor mu?",
+          "a": "Hayır. Tarayıcınız onları cihazınızda işler; hiçbir şey sunucuya gönderilmez."
+        },
+        {
+          "q": "Yuvarlak profil resmi nasıl yaparım?",
+          "a": "Fotoğrafı Görsel kırp ile kare yapın, sonra burada yarıçapı %50'ye ayarlayın."
+        },
+        {
+          "q": "JPG'im neden PNG oldu?",
+          "a": "Yuvarlatılmış köşeler saydamdır ve JPG'de saydamlık yoktur. PNG ve WebP görseller biçimlerini korur."
+        }
+      ],
+      "ui": {
+        "addFiles": "Görsel ekle",
+        "dropTitle": "Görselleri buraya bırakın",
+        "action": "Köşeleri yuvarla",
+        "resultTitle": "Görselleriniz hazır",
+        "suffix": "yuvarlatilmis",
+        "zipName": "yuvarlatilmis-gorseller"
+      }
+    },
+    "image-border-maker": {
+      "name": "Görsele kenarlık ekle",
+      "short": "Görsellerin çevresine düz renkli bir çerçeve koyun.",
+      "metaTitle": "Görsele kenarlık ekle — fotoğraflara çevrimiçi çerçeve, ücretsiz",
+      "metaDescription": "Fotoğrafların ve görsellerin çevresine tarayıcınızda istediğiniz renk ve genişlikte düz bir kenarlık ekleyin. JPG, PNG, WebP, GIF ve BMP için toplu işlem. Yükleme yok.",
+      "keywords": [
+        "görsele kenarlık ekleme",
+        "görsel kenarlığı çevrimiçi",
+        "fotoğraf çerçevesi",
+        "fotoğrafa beyaz kenarlık",
+        "resim çerçevesi yapma"
+      ],
+      "howTo": [
+        "Bir veya daha fazla görsel ekleyin.",
+        "Kenarlık genişliğini ayarlayın ve bir renk seçin.",
+        "Kenarlığı ekleyin ve görselleri ya da hepsini tek bir ZIP olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Görsellerim yükleniyor mu?",
+          "a": "Hayır. Tarayıcınız onları cihazınızda işler; hiçbir şey sunucuya gönderilmez."
+        },
+        {
+          "q": "Kenarlık görselimin bir kısmını kapatır mı?",
+          "a": "Hayır. Görselin dışına eklenir; her kenar kenarlık genişliği kadar büyür."
+        },
+        {
+          "q": "Saydam alanlara ne oluyor?",
+          "a": "PNG ve WebP'de saydam kalırlar; yalnızca yeni çerçeve doldurulur. JPG görseller çerçeveyi alır ve JPG kalır."
+        }
+      ],
+      "ui": {
+        "addFiles": "Görsel ekle",
+        "dropTitle": "Görselleri buraya bırakın",
+        "action": "Kenarlık ekle",
+        "resultTitle": "Görselleriniz hazır",
+        "suffix": "kenarlikli",
+        "zipName": "kenarlikli-gorseller"
       }
     }
   }

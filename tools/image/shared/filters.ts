@@ -173,3 +173,27 @@ function pixelate({ data, width, height }: Pixels, size: number): void {
     }
   }
 }
+
+/** Corner radius in pixels for `percent` of the shorter side; 50% makes a circle or stadium. */
+export function cornerRadius(size: Size, percent: number): number {
+  const short = Math.min(size.width, size.height);
+  return Math.min(short / 2, Math.max(0, Math.round((short * percent) / 100)));
+}
+
+/** Size of an image with a frame `border` pixels wide on every side. */
+export function framedSize(size: Size, border: number): Size {
+  const b = Math.max(0, Math.round(border));
+  return { width: size.width + 2 * b, height: size.height + 2 * b };
+}
+
+/** The four rectangles of a frame around a `size` image: top, bottom, left, right. */
+export function frameRects(size: Size, border: number): [number, number, number, number][] {
+  const b = Math.max(0, Math.round(border));
+  const { width, height } = framedSize(size, b);
+  return [
+    [0, 0, width, b],
+    [0, height - b, width, b],
+    [0, b, b, height - 2 * b],
+    [width - b, b, b, height - 2 * b],
+  ];
+}

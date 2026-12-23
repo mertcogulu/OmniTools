@@ -62,10 +62,11 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **JPG to WebP, PNG to WebP, WebP to JPG, WebP to PNG, BMP to PNG, GIF to PNG** | ✅ released |
 | **Rotate image, Flip image, Grayscale, Invert colors** | ✅ released |
 | **Blur, Pixelate, Brightness, Contrast, Saturation** | ✅ released |
+| **Compress WebP, Image to grayscale PNG, Round image corners, Add border to image** | ✅ released |
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **191** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **309**.
+Released tools: **195** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **305**.
 
 | Tool | What it does |
 |---|---|
@@ -82,6 +83,7 @@ Released tools: **191** (PDF, PDF conversion, images, archives, text, developer,
 | WebP, BMP and GIF converters | JPG/PNG to WebP with a quality setting and transparency kept; WebP to JPG (background colour) or PNG; BMP and GIF (first frame) to lossless PNG; inputs checked by content |
 | Rotate, flip, grayscale, invert | Batch edits with live thumbnail previews; exact pixel results; transparency kept; JPG stays JPG, PNG stays PNG |
 | Blur, pixelate, brightness, contrast, saturation | One slider each, live thumbnail preview; CSS-filter formulas; blur and pixelate weighted by transparency |
+| Compress WebP, grayscale PNG, round corners, border | WebP never made bigger; corners transparent (JPG becomes PNG); border added outside, transparency inside kept |
 | Resize image | JPG/PNG/WebP by percent, width, height, box or exact size; batch, keeps format |
 | Crop image | Draggable frame, aspect presets, exact pixels, keyboard support |
 | Compress JPG | Quality and optional longest side; never makes a file bigger |

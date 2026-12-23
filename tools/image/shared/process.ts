@@ -11,7 +11,7 @@
  *   which avoids the aliasing a single large step causes in some browsers.
  */
 import { ToolError } from "@/lib/validation/errors";
-import { applyAdjustment, applyFilter, orientMatrix, rotatedSize, type Adjustment, type PixelFilter, type Rotation } from "./filters";
+import { applyAdjustment, applyFilter, cornerRadius, framedSize, frameRects, orientMatrix, rotatedSize, type Adjustment, type PixelFilter, type Rotation } from "./filters";
 import { fitsCanvas, MAX_INPUT_PIXELS, MIME, type OutputFormat, type Rect, type Size } from "./geometry";
 
 export interface ImageJob {
@@ -36,6 +36,10 @@ export interface ImageJob {
   filter?: PixelFilter;
   /** Slider edit (brightness, blur…) applied to the finished pixels. */
   adjust?: Adjustment;
+  /** Round the corners: radius as a percentage of the shorter side (corners become transparent). */
+  corners?: number;
+  /** Add a solid frame around the image. */
+  border?: { width: number; color: string };
 }
 
 export interface ImageResult {
@@ -101,7 +105,7 @@ export async function processImage(job: ImageJob): Promise<ImageResult> {
     const target = job.size ?? { width: crop.width, height: crop.height };
     const rotate = job.rotate ?? 0;
     const final = rotatedSize(target, rotate);
-    if (!fitsCanvas(final)) throw new ToolError("output_too_large");
+    if (!fitsCanvas(job.border ? framedSize(final, job.border.width) : final)) throw new ToolError("output_too_large");
 
     // Step down by halves while the remaining factor is above 2.
     let source: CanvasImageSource = bitmap;
@@ -138,9 +142,28 @@ export async function processImage(job: ImageJob): Promise<ImageResult> {
       ctx.putImageData(pixels, 0, 0);
     }
 
-    const blob = await encode(out, job.format, job.format === "png" ? undefined : job.quality);
-    out.width = out.height = 0;
-    return { buffer: await blob.arrayBuffer(), width: final.width, height: final.height, mime: blob.type };
+    if (job.corners) {
+      const r = cornerRadius(final, job.corners);
+      ctx.globalCompositeOperation = "destination-in";
+      ctx.beginPath();
+      roundedRect(ctx, final.width, final.height, r);
+      ctx.fill();
+      ctx.globalCompositeOperation = "source-over";
+    }
+    let result = out;
+    if (job.border) {
+      const framed = framedSize(final, job.border.width);
+      result = makeCanvas(framed.width, framed.height);
+      const fctx = context(result);
+      fctx.fillStyle = job.border.color;
+      for (const rect of frameRects(final, job.border.width)) fctx.fillRect(...rect);
+      fctx.drawImage(out, Math.round(job.border.width), Math.round(job.border.width));
+      out.width = out.height = 0;
+    }
+    const blob = await encode(result, job.format, job.format === "png" ? undefined : job.quality);
+    const size = { width: result.width, height: result.height };
+    result.width = result.height = 0;
+    return { buffer: await blob.arrayBuffer(), ...size, mime: blob.type };
   } finally {
     bitmap.close();
   }
@@ -149,4 +172,14 @@ export async function processImage(job: ImageJob): Promise<ImageResult> {
 /** True when this context can decode and draw images off the main thread. */
 export function canProcessHere(): boolean {
   return typeof createImageBitmap === "function" && typeof OffscreenCanvas !== "undefined" && "convertToBlob" in OffscreenCanvas.prototype;
+}
+
+/** A rectangle at the origin with circular corners of radius `r`. */
+function roundedRect(ctx: { moveTo(x: number, y: number): void; arcTo(x1: number, y1: number, x2: number, y2: number, r: number): void; closePath(): void }, w: number, h: number, r: number): void {
+  ctx.moveTo(r, 0);
+  ctx.arcTo(w, 0, w, h, r);
+  ctx.arcTo(w, h, 0, h, r);
+  ctx.arcTo(0, h, 0, 0, r);
+  ctx.arcTo(0, 0, w, 0, r);
+  ctx.closePath();
 }

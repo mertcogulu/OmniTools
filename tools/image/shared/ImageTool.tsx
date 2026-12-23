@@ -6,7 +6,7 @@
  * Images are decoded and encoded by the browser in the image worker.
  */
 import { CircleAlert, CircleCheck, Download, ImageIcon, LoaderCircle, RotateCcw, X } from "lucide-react";
-import { useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
 import { useI18n } from "@/components/layout/I18nProvider";
 import { FileDropzone } from "@/components/tool-ui/FileDropzone";
 import { takeHandedOffFiles } from "@/lib/artifacts/handoff";
@@ -19,7 +19,7 @@ import { sniffBlob } from "@/lib/validation/signatures";
 import { zipFiles } from "@/tools/pdf/shared/zip";
 import type { ToolUiProps } from "@/tools/types";
 import { ImageProcessor } from "./client";
-import { rotatedSize, type Adjustment, type Rotation } from "./filters";
+import { cornerRadius, framedSize, rotatedSize, type Adjustment, type Rotation } from "./filters";
 import {
   capLongestSide,
   centredRect,
@@ -37,7 +37,7 @@ import {
   type Size,
 } from "./geometry";
 
-export type ImageToolMode = "to-png" | "to-jpg" | "to-webp" | "resize" | "compress" | "crop" | "rotate" | "flip" | "grayscale" | "invert" | AdjustMode;
+export type ImageToolMode = "to-png" | "to-jpg" | "to-webp" | "resize" | "compress" | "crop" | "rotate" | "flip" | "grayscale" | "invert" | AdjustMode | "compress-webp" | "grayscale-png" | "corners" | "border";
 type AdjustMode = "brightness" | "contrast" | "saturation" | "blur" | "pixelate";
 /** Slider range and default for each adjustment; percentages for the first three, pixels for the rest. */
 const ADJUST: Record<AdjustMode, { min: number; max: number; initial: number; unit: "%" | "px" }> = {
@@ -48,6 +48,14 @@ const ADJUST: Record<AdjustMode, { min: number; max: number; initial: number; un
   pixelate: { min: 2, max: 200, initial: 12, unit: "px" },
 };
 const isAdjust = (mode: ImageToolMode): mode is AdjustMode => mode in ADJUST;
+type SliderMode = AdjustMode | "corners" | "border";
+/** Every mode with one slider: the adjustments, corner radius (% of the shorter side) and border width. */
+const SLIDER: Record<SliderMode, { min: number; max: number; initial: number; unit: "%" | "px" }> = {
+  ...ADJUST,
+  corners: { min: 1, max: 50, initial: 10, unit: "%" },
+  border: { min: 1, max: 200, initial: 20, unit: "px" },
+};
+const hasSlider = (mode: ImageToolMode): mode is SliderMode => mode in SLIDER;
 /** Side of the thumbnail box (size-14), for scaling the blur preview. */
 const THUMB_PX = 56;
 
@@ -58,7 +66,7 @@ const KIND_MIME: Record<ImageKind, string> = { jpeg: "image/jpeg", png: "image/p
 /** Modes whose output name is the input's with a new extension, and whose size never changes. */
 const CONVERT_MODES: readonly ImageToolMode[] = ["to-png", "to-jpg", "to-webp"];
 /** Modes whose output size differs from the input's, shown as "→ W × H". */
-const SIZE_MODES: readonly ImageToolMode[] = ["resize", "compress", "crop", "rotate"];
+const SIZE_MODES: readonly ImageToolMode[] = ["resize", "compress", "compress-webp", "crop", "rotate", "border"];
 type FlipAxis = "x" | "y" | "both";
 
 interface Output {
@@ -107,9 +115,11 @@ const nextId = () => `img${++idCounter}`;
 
 /** The output format for an input of `kind` in `mode`. */
 function outputFormat(mode: ImageToolMode, kind: ImageKind): OutputFormat {
-  if (mode === "to-png") return "png";
+  if (mode === "to-png" || mode === "grayscale-png") return "png";
   if (mode === "to-jpg" || mode === "compress") return "jpeg";
-  if (mode === "to-webp") return "webp";
+  if (mode === "to-webp" || mode === "compress-webp") return "webp";
+  // Rounded corners need transparency, which JPG doesn't have.
+  if (mode === "corners" && kind === "jpeg") return "png";
   // GIF and BMP can't be written by browsers; PNG keeps them exactly.
   return kind === "gif" || kind === "bmp" ? "png" : kind;
 }
@@ -126,8 +136,11 @@ export function ImageTool({ mode, slug, input, messages: toolMessages }: ToolUiP
   const [phase, setPhase] = useState<Phase>({ kind: "idle" });
   const [announcement, setAnnouncement] = useState("");
   // Options
-  const [quality, setQuality] = useState(mode === "compress" ? 75 : mode === "to-webp" ? 80 : 90);
+  const compressing = mode === "compress" || mode === "compress-webp";
+  const [quality, setQuality] = useState(compressing ? 75 : mode === "to-webp" ? 80 : 90);
   const [background, setBackground] = useState("#ffffff");
+  const [borderColor, setBorderColor] = useState("#ffffff");
+  const borderColorId = useId();
   const [resizeMode, setResizeMode] = useState<ResizeMode>("percent");
   const [percent, setPercent] = useState("50");
   const [boxW, setBoxW] = useState("1920");
@@ -137,7 +150,7 @@ export function ImageTool({ mode, slug, input, messages: toolMessages }: ToolUiP
   const [crop, setCrop] = useState<Rect | null>(null);
   const [rotation, setRotation] = useState<Exclude<Rotation, 0>>(90);
   const [flip, setFlip] = useState<FlipAxis>("x");
-  const [amount, setAmount] = useState(isAdjust(mode) ? ADJUST[mode].initial : 0);
+  const [amount, setAmount] = useState(hasSlider(mode) ? SLIDER[mode].initial : 0);
   const amountId = useId();
 
   const processorRef = useRef<ImageProcessor | null>(null);
@@ -284,18 +297,23 @@ export function ImageTool({ mode, slug, input, messages: toolMessages }: ToolUiP
   const targetFor = (item: Item): Size | null => {
     if (!item.size) return null;
     if (mode === "resize") return resizeSpec ? resizeTarget(item.size, resizeSpec) : null;
-    if (mode === "compress") return maxSide ? capLongestSide(item.size, maxSide) : item.size;
+    if (compressing) return maxSide ? capLongestSide(item.size, maxSide) : item.size;
     if (mode === "crop") return crop ? { width: crop.width, height: crop.height } : null;
     return item.size;
   };
   /** The size shown for an item's result: after rotating, when the mode rotates. */
   const shownSize = (item: Item): Size | null => {
     const target = targetFor(item);
+    if (target && mode === "border") return framedSize(target, amount);
     return target && mode === "rotate" ? rotatedSize(target, rotation) : target;
   };
   /** CSS preview of rotate, flip, filter and adjustment modes on a thumbnail. */
-  const previewStyle = (item: Item) =>
-    mode === "brightness" || mode === "contrast" || mode === "saturation"
+  const previewStyle = (item: Item): CSSProperties | undefined => {
+    const scale = item.size ? THUMB_PX / Math.max(item.size.width, item.size.height) : 0;
+    if (mode === "corners" && item.size) return { borderRadius: `${cornerRadius(item.size, amount) * scale}px` };
+    if (mode === "border") return { padding: `${Math.max(1, amount * scale)}px`, background: borderColor, boxSizing: "border-box" };
+    if (mode === "grayscale-png") return { filter: "grayscale(1)" };
+    return mode === "brightness" || mode === "contrast" || mode === "saturation"
       ? { filter: `${mode === "saturation" ? "saturate" : mode}(${1 + amount / 100})` }
       : mode === "blur" && item.size
         ? { filter: `blur(${((amount / 1.7) * THUMB_PX) / Math.max(item.size.width, item.size.height)}px)` }
@@ -306,9 +324,10 @@ export function ImageTool({ mode, slug, input, messages: toolMessages }: ToolUiP
         : mode === "grayscale" || mode === "invert"
           ? { filter: `${mode}(1)` }
           : undefined;
+  };
 
   const oversized = valid.some((x) => {
-    const target = targetFor(x);
+    const target = shownSize(x);
     return target !== null && !fitsCanvas(target);
   });
   let blocked: string | null = null;
@@ -346,7 +365,9 @@ export function ImageTool({ mode, slug, input, messages: toolMessages }: ToolUiP
             rotate: mode === "rotate" ? rotation : undefined,
             flipX: mode === "flip" && flip !== "y",
             flipY: mode === "flip" && flip !== "x",
-            filter: mode === "grayscale" || mode === "invert" ? mode : undefined,
+            filter: mode === "grayscale" || mode === "invert" ? mode : mode === "grayscale-png" ? "grayscale" : undefined,
+            corners: mode === "corners" ? amount : undefined,
+            border: mode === "border" ? { width: amount, color: borderColor } : undefined,
             adjust: isAdjust(mode) ? adjustment(mode, amount) : undefined,
           },
           controller.signal,
@@ -354,7 +375,7 @@ export function ImageTool({ mode, slug, input, messages: toolMessages }: ToolUiP
         let bytes = new Uint8Array(r.buffer);
         let kept = false;
         // Compressing must never make a photo bigger: keep the original instead.
-        if (mode === "compress" && !maxSide && bytes.byteLength >= item.file.size) {
+        if (compressing && !maxSide && bytes.byteLength >= item.file.size) {
           bytes = new Uint8Array(await item.file.arrayBuffer());
           kept = true;
         }
@@ -417,7 +438,7 @@ export function ImageTool({ mode, slug, input, messages: toolMessages }: ToolUiP
                 before: formatBytes(totalIn, locale),
                 after: formatBytes(totalOut, locale),
               })}
-              {mode === "compress" && totalIn > 0 && totalOut < totalIn && (
+              {compressing && totalIn > 0 && totalOut < totalIn && (
                 <> · {format(t.saved, { percent: Math.round((1 - totalOut / totalIn) * 100) })}</>
               )}
             </p>
@@ -586,6 +607,7 @@ export function ImageTool({ mode, slug, input, messages: toolMessages }: ToolUiP
 
       {items.length > 0 && (
         <div className="card space-y-5 p-4 sm:p-5">
+          {mode === "corners" && <p className="text-muted text-sm">{t.cornersNote}</p>}
           {mode === "to-png" && <p className="text-muted text-sm">{accept.includes("jpeg") ? t.pngNote : t.losslessNote}</p>}
           {(accept.join() === "gif" || valid.some((x) => x.kind === "gif")) && <p className="text-muted text-sm">{t.gifNote}</p>}
           {mode === "to-webp" && <p className="text-muted text-sm">{t.webpNote}</p>}
@@ -649,7 +671,7 @@ export function ImageTool({ mode, slug, input, messages: toolMessages }: ToolUiP
             </fieldset>
           )}
 
-          {mode === "compress" && (
+          {compressing && (
             <fieldset disabled={working} className="space-y-2">
               <legend className="mb-2 text-sm font-semibold">{t.maxSide}</legend>
               <div className="flex flex-wrap gap-x-5 gap-y-2">
@@ -663,19 +685,19 @@ export function ImageTool({ mode, slug, input, messages: toolMessages }: ToolUiP
             </fieldset>
           )}
 
-          {isAdjust(mode) && (
+          {hasSlider(mode) && (
             <div className="max-w-sm">
               <label htmlFor={amountId} className="text-sm font-semibold">
                 {t.adjust[mode]}:{" "}
                 <span className="tabular-nums" data-testid="adjust-value">
-                  {ADJUST[mode].unit === "%" ? `${amount > 0 ? "+" : ""}${amount}%` : `${amount} px`}
+                  {SLIDER[mode].unit === "%" ? `${SLIDER[mode].min < 0 && amount > 0 ? "+" : ""}${amount}%` : `${amount} px`}
                 </span>
               </label>
               <input
                 id={amountId}
                 type="range"
-                min={ADJUST[mode].min}
-                max={ADJUST[mode].max}
+                min={SLIDER[mode].min}
+                max={SLIDER[mode].max}
                 step={1}
                 value={amount}
                 disabled={working}
@@ -686,7 +708,23 @@ export function ImageTool({ mode, slug, input, messages: toolMessages }: ToolUiP
             </div>
           )}
 
-          {mode !== "to-png" && (valid.some((x) => outputFormat(mode, x.kind!) !== "png") || mode === "to-jpg" || mode === "compress") && (
+          {mode === "border" && (
+            <div className="flex items-center gap-3">
+              <input
+                id={borderColorId}
+                type="color"
+                value={borderColor}
+                disabled={working}
+                onChange={(e) => setBorderColor(e.target.value)}
+                className="border-border h-10 w-14 cursor-pointer rounded-lg border bg-transparent"
+              />
+              <label htmlFor={borderColorId} className="text-sm font-semibold">
+                {t.borderColor}
+              </label>
+            </div>
+          )}
+
+          {mode !== "to-png" && (valid.some((x) => outputFormat(mode, x.kind!) !== "png") || mode === "to-jpg" || compressing) && (
             <div className="max-w-sm">
               <label htmlFor={qualityId} className="text-sm font-semibold">
                 {t.quality}: <span className="tabular-nums">{quality}</span>
@@ -702,7 +740,7 @@ export function ImageTool({ mode, slug, input, messages: toolMessages }: ToolUiP
                 onChange={(e) => setQuality(Number(e.target.value))}
                 className="accent-[var(--color-accent)] mt-2 w-full"
               />
-              <p className="text-muted text-xs">{mode === "compress" ? t.compressHint : t.qualityHint}</p>
+              <p className="text-muted text-xs">{compressing ? t.compressHint : t.qualityHint}</p>
             </div>
           )}
 
