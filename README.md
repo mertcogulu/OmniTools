@@ -70,10 +70,11 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **AVIF to JPG, AVIF to PNG, Batch image converter** | ✅ released |
 | **Add text to image, Add image watermark** | ✅ released |
 | **Image collage maker** | ✅ released |
+| **Compress PNG** | ✅ released |
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **211** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **289**.
+Released tools: **212** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **288**.
 
 | Tool | What it does |
 |---|---|
@@ -98,6 +99,7 @@ Released tools: **211** (PDF, PDF conversion, images, archives, text, developer,
 | AVIF to JPG / PNG, batch converter | AVIF decoded by the browser; mixed JPG, PNG, WebP, GIF, BMP and AVIF converted to JPG, PNG or WebP in one go |
 | Add text, add watermark | Text (font, size, colour, contrast outline) or a logo, at one of nine positions or repeated across the image, with opacity and rotation; live preview; batch with ZIP; sizes relative to each image |
 | Image collage maker | 2–30 images in a grid (square, 4:3, 3:4, 16:9 cells; crop or fit), side by side or stacked; order, spacing, background or transparency; PNG or JPG |
+| Compress PNG | Palette of up to 256 colours chosen per image (median cut + k-means), optional dithering, transparency kept; few-colour images stored losslessly; never bigger; batch with ZIP |
 | Resize image | JPG/PNG/WebP by percent, width, height, box or exact size; batch, keeps format |
 | Crop image | Draggable frame, aspect presets, exact pixels, keyboard support |
 | Compress JPG | Quality and optional longest side; never makes a file bigger |
