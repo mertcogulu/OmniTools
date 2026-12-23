@@ -82,10 +82,11 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **Duplicate PDF pages, Insert blank PDF pages** | ✅ released |
 | **Crop PDF pages, Resize PDF pages** | ✅ released |
 | **Spin wheel picker** | ✅ released |
+| **Email signature generator** | ✅ released |
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **234** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **266**.
+Released tools: **235** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **265**.
 
 | Tool | What it does |
 |---|---|
@@ -184,6 +185,7 @@ Released tools: **234** (PDF, PDF conversion, images, archives, text, developer,
 | Text diff, code diff | Minimal Myers diff with word highlights, inline or side by side, unified .diff patch |
 | Dice roller, coin flip | Up to 100 dice (d4–d100 or custom, modifier, history); up to 10,000 flips with counts and streaks |
 | Spin wheel picker | Up to 100 entries on a drawn wheel; the pick is drawn first with crypto.getRandomValues and the spin only shows it; optional removal of each winner; respects reduced motion |
+| Email signature generator | Name, title, company, phones, email, website, address; three layouts, font, size, accent colour; copy as rich text for Gmail/Outlook/Apple Mail, or copy/download the HTML; values escaped, links only from valid email, phone and http(s) |
 | Colour converters | HEX (with alpha), rgb()/hsl() in modern and legacy CSS syntax, colour picker |
 | Colour contrast checker | WCAG 2 ratio, AA/AAA levels, preview, nearest passing colour |
 | Savings goal, salary, fuel cost, download time | Monthly compounding; any pay period; L/100 km, km/L, US/UK mpg; bits vs bytes, SI vs binary units |

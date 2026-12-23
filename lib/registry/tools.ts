@@ -1051,6 +1051,20 @@ export const TOOLS: readonly ToolDefinition[] = [
     tests: ["tests/unit/qr-payloads.test.ts", "tests/e2e/vcard-placeholder.spec.ts"],
   },
   {
+    id: "T349",
+    slug: "email-signature-generator",
+    category: "qr-generators",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/email-signature.spec.ts
+    icon: "Signature",
+    input: { type: "none", maxCount: 1 },
+    output: { type: "file", mimeType: "text/html", extension: ".html" },
+    engine: { library: "Tulyra signature builder", license: "Own code (project license)", worker: false },
+    related: ["vcard-file-generator", "qr-code-generator", "html-entity-encoder"],
+    tests: ["tests/unit/email-signature.test.ts", "tests/e2e/email-signature.spec.ts"],
+  },
+  {
     id: "T347",
     slug: "placeholder-image-generator",
     category: "qr-generators",

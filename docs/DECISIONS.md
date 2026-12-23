@@ -1053,3 +1053,12 @@ tests check that every target lands on the drawn slice and run a chi-square test
 the e2e test reads the final angle and checks that the announced winner is under the pointer.
 With reduced motion the wheel turns without animation. Labels are drawn up to 60 entries (100 at
 most); the winner is announced in a live region. Nothing is stored.
+
+## D-080 — Email signature generator: one escaped table, no images (2026-12-23)
+T349 builds the signature as one table with inline styles and web-safe fonts, the form that
+Gmail, Outlook and Apple Mail keep when it is pasted. Every value is HTML-escaped; links are made
+only from a plain email address (no `?`, `&` or `=`, so no extra mailto: headers), a phone number
+(tel: with the digits) and an http(s) website, and a warning explains when a value stays plain
+text. "Copy signature" writes text/html and text/plain with the Clipboard API, falling back to
+copying the preview selection. Logos and photos are left out: recipients only see images hosted
+online, and the tool uploads nothing. The preview is always on white, as in most email programs.
