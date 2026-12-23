@@ -13058,6 +13058,93 @@
         "changeSettings": "Ayarları değiştir",
         "suffix": "-filigranli"
       }
+    },
+    "add-pdf-image-watermark": {
+      "name": "PDF'ye görsel filigranı ekle",
+      "short": "PDF sayfalarına logo veya kaşe görseli ekleyin.",
+      "metaTitle": "PDF'ye görsel veya logo filigranı ekle — ücretsiz, gizli, yüklemesiz",
+      "metaDescription": "PDF'ye logo, kaşe veya imza görseli ekleyin: dokuz konumdan biri veya tekrarlı, istediğiniz genişlik, açı ve opaklıkta, tüm sayfalara veya bazılarına. Saydam PNG'ler saydam kalır. Dosyalar cihazınızda kalır.",
+      "keywords": [
+        "pdf'ye logo ekleme",
+        "pdf görsel filigranı",
+        "pdf logo filigran",
+        "pdf'ye kaşe ekleme",
+        "pdf sayfalarına png ekleme"
+      ],
+      "howTo": [
+        "Bir PDF, ardından eklenecek görseli seçin.",
+        "Konumu veya tekrarlı yerleşimi, genişliği, açıyı, opaklığı ve sayfaları seçin.",
+        "Filigranı ekleyin, önizlemeye bakın ve PDF'yi indirin."
+      ],
+      "faq": [
+        {
+          "q": "PDF'im ve görselim yükleniyor mu?",
+          "a": "Hayır. İkisi de tarayıcınızda okunur ve cihazınızdan hiç çıkmaz."
+        },
+        {
+          "q": "En iyi hangi görsel olur?",
+          "a": "Arka planı saydam bir PNG: çevresinde beyaz kutu olmadan yalnızca logo görünür. JPG'lerde saydamlık yoktur; sayfanın görünmesi için opaklığı düşürün."
+        },
+        {
+          "q": "Görsel PDF'yi çok büyütür mü?",
+          "a": "Görsel bir kez saklanıp her sayfada yeniden kullanılır; kaç sayfaya eklenirse eklensin dosya yaklaşık görselin boyutu kadar büyür."
+        },
+        {
+          "q": "Filigran sonradan kaldırılabilir mi?",
+          "a": "Sayfa içeriğinin parçasıdır; bir okuyucuda kapatılamaz ama bir PDF düzenleyiciyle silinebilir. Sahipliği veya durumu gösterir, belgeyi kilitlemez."
+        }
+      ],
+      "ui": {
+        "image": "Filigran görseli",
+        "chooseImage": "Görsel seç",
+        "changeImage": "Görseli değiştir",
+        "imageHint": "{formats}. PNG ve JPG olduğu gibi eklenir; saydam PNG'ler saydamlığını korur.",
+        "converted": "PNG'ye dönüştürüldü",
+        "needImage": "Sayfalara eklenecek görseli seçin.",
+        "layout": "Yerleşim",
+        "layouts": {
+          "single": "Bir kez",
+          "tile": "Sayfa boyunca tekrarlı"
+        },
+        "position": "Konum",
+        "anchors": {
+          "top-left": "Sol üst",
+          "top-center": "Orta üst",
+          "top-right": "Sağ üst",
+          "middle-left": "Sol orta",
+          "center": "Orta",
+          "middle-right": "Sağ orta",
+          "bottom-left": "Sol alt",
+          "bottom-center": "Orta alt",
+          "bottom-right": "Sağ alt"
+        },
+        "margin": "Kenara uzaklık",
+        "margins": {
+          "small": "Az",
+          "medium": "Orta",
+          "large": "Çok"
+        },
+        "size": "Genişlik",
+        "sizeHint": "Sayfa genişliğine oranı; sayfadan büyük olmaz.",
+        "angle": "Açı",
+        "angles": {
+          "0": "Düz",
+          "45": "Çapraz, yükselen",
+          "-45": "Çapraz, alçalan",
+          "90": "Dik çevrilmiş"
+        },
+        "opacity": "Opaklık",
+        "pages": "Sayfalar",
+        "allPages": "Tüm sayfalar",
+        "somePages": "Yalnızca şunlar:",
+        "pagesLabel": "Filigran eklenecek sayfalar",
+        "run": "Filigranı ekle",
+        "resultTitle": "Filigran eklendi",
+        "markedSummary": "{total} sayfanın {count} tanesine filigran eklendi",
+        "previewAlt": "Yeni PDF'nin {page}. sayfası",
+        "changeSettings": "Ayarları değiştir",
+        "suffix": "-filigranli"
+      }
     }
   }
 }

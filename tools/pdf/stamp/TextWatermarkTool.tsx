@@ -167,7 +167,7 @@ export function TextWatermarkTool({ slug, input, messages }: ToolUiProps<FileInp
               label={ui.run}
               disabled={!lines.length || !!textError || !!rangeError}
               testId="watermark-run"
-              onClick={() => void job.run("textWatermark", { ...o, pages }, ui.suffix, (pages?.[0] ?? 0) + 1, (r) => r.marked)}
+              onClick={() => void job.run("textWatermark", { options: { ...o, pages } }, ui.suffix, (pages?.[0] ?? 0) + 1, (r) => r.marked)}
             />
           </div>
         </fieldset>

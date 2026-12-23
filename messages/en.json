@@ -13058,6 +13058,93 @@
         "changeSettings": "Change settings",
         "suffix": "-watermarked"
       }
+    },
+    "add-pdf-image-watermark": {
+      "name": "Add image watermark to PDF",
+      "short": "Put a logo or stamp image on PDF pages.",
+      "metaTitle": "Add an image or logo watermark to PDF — free, private, no upload",
+      "metaDescription": "Put a logo, stamp or signature image on a PDF: any of nine positions or repeated, any width, angle and opacity, on all pages or some. Transparent PNGs stay transparent. Files stay on your device.",
+      "keywords": [
+        "add logo to pdf",
+        "pdf image watermark",
+        "watermark pdf with logo",
+        "stamp image on pdf",
+        "add png to pdf pages"
+      ],
+      "howTo": [
+        "Choose a PDF, then the image to put on it.",
+        "Pick the position or a repeated layout, the width, angle, opacity and pages.",
+        "Add the watermark, check the preview and download the PDF."
+      ],
+      "faq": [
+        {
+          "q": "Are my PDF and image uploaded?",
+          "a": "No. Both are read in your browser and never leave your device."
+        },
+        {
+          "q": "Which image works best?",
+          "a": "A PNG with a transparent background: only the logo shows, not a white box around it. JPGs have no transparency, so lower the opacity to let the page show through."
+        },
+        {
+          "q": "Does the image make the PDF much larger?",
+          "a": "The image is stored once and reused on every page, so the file grows by about the size of the image, however many pages it is on."
+        },
+        {
+          "q": "Can the watermark be removed afterwards?",
+          "a": "It is part of the page content, so it can't be switched off in a reader, but a PDF editor can delete it. It marks ownership or status; it does not lock the document."
+        }
+      ],
+      "ui": {
+        "image": "Watermark image",
+        "chooseImage": "Choose an image",
+        "changeImage": "Change image",
+        "imageHint": "{formats}. PNG and JPG go in as they are; transparent PNGs keep their transparency.",
+        "converted": "converted to PNG",
+        "needImage": "Choose the image to put on the pages.",
+        "layout": "Layout",
+        "layouts": {
+          "single": "Once",
+          "tile": "Repeated across the page"
+        },
+        "position": "Position",
+        "anchors": {
+          "top-left": "Top left",
+          "top-center": "Top centre",
+          "top-right": "Top right",
+          "middle-left": "Middle left",
+          "center": "Centre",
+          "middle-right": "Middle right",
+          "bottom-left": "Bottom left",
+          "bottom-center": "Bottom centre",
+          "bottom-right": "Bottom right"
+        },
+        "margin": "Distance from the edge",
+        "margins": {
+          "small": "Small",
+          "medium": "Medium",
+          "large": "Large"
+        },
+        "size": "Width",
+        "sizeHint": "Share of the page width; never larger than the page.",
+        "angle": "Angle",
+        "angles": {
+          "0": "Straight",
+          "45": "Diagonal, rising",
+          "-45": "Diagonal, falling",
+          "90": "Turned upright"
+        },
+        "opacity": "Opacity",
+        "pages": "Pages",
+        "allPages": "All pages",
+        "somePages": "Only these:",
+        "pagesLabel": "Pages to watermark",
+        "run": "Add watermark",
+        "resultTitle": "Watermark added",
+        "markedSummary": "{count} of {total} pages watermarked",
+        "previewAlt": "Page {page} of the new PDF",
+        "changeSettings": "Change settings",
+        "suffix": "-watermarked"
+      }
     }
   }
 }

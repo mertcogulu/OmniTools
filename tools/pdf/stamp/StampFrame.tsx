@@ -87,11 +87,11 @@ export function useStampJob(slug: string, input: FileInputSpec, onRead?: (pageCo
   const pageCount = phase.kind === "ready" || phase.kind === "working" || phase.kind === "done" ? phase.pageCount : 0;
 
   /** Run one worker method on the file; `previewPage` is the 1-based page shown afterwards. */
-  async function run<K extends "number" | "textWatermark">(method: K, options: Methods[K]["payload"]["options"], suffix: string, previewPage: number, count: (r: Methods[K]["result"]) => number) {
+  async function run<K extends Exclude<keyof Methods, "inspect">>(method: K, rest: Omit<Methods[K]["payload"], "buffer">, suffix: string, previewPage: number, count: (r: Methods[K]["result"]) => number) {
     if (!file || phase.kind !== "ready") return;
     setPhase({ kind: "working", pageCount });
     try {
-      const r = await call(clientRef.current, method, { buffer: await file.arrayBuffer(), options } as Methods[K]["payload"]);
+      const r = await call(clientRef.current, method, { ...rest, buffer: await file.arrayBuffer() } as Methods[K]["payload"]);
       const blob = new Blob([r.buffer], { type: "application/pdf" });
       let preview: string | null = null;
       try {

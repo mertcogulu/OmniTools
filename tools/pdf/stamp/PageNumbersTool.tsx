@@ -154,7 +154,7 @@ export function PageNumbersTool({ slug, input, messages }: ToolUiProps<FileInput
             </div>
           </div>
           <div className="sm:col-span-2">
-            <StampRunButton job={job} label={ui.run} disabled={!!templateError} testId="number-run" onClick={() => void job.run("number", o, ui.suffix, o.fromPage, (r) => r.numbered)} />
+            <StampRunButton job={job} label={ui.run} disabled={!!templateError} testId="number-run" onClick={() => void job.run("number", { options: o }, ui.suffix, o.fromPage, (r) => r.numbered)} />
           </div>
         </fieldset>
       )}
