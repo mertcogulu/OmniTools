@@ -185,6 +185,9 @@ const loaders = {
   "zip-to-tar": dynamic(() => import("./archive/ConvertArchiveTools").then((m) => m.ZipToTarTool), { ssr: false, loading: () => <ToolLoading /> }),
   "tar-to-zip": dynamic(() => import("./archive/ConvertArchiveTools").then((m) => m.TarToZipTool), { ssr: false, loading: () => <ToolLoading /> }),
   "detect-file-type": dynamic(() => import("./archive/ConvertArchiveTools").then((m) => m.DetectFileTypeTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "split-binary-file": dynamic(() => import("./archive/SplitRenameTools").then((m) => m.SplitFileTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "join-binary-file-chunks": dynamic(() => import("./archive/SplitRenameTools").then((m) => m.JoinFilesTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "bulk-rename-files": dynamic(() => import("./archive/SplitRenameTools").then((m) => m.BulkRenameTool), { ssr: false, loading: () => <ToolLoading /> }),
   "qr-code-generator": dynamic(() => import("./qr/QrTool").then((m) => m.QrTool), { ssr: false, loading: () => <ToolLoading /> }),
 } as unknown as Record<string, ComponentType<ToolUiProps<InputSpec>>>;
 

@@ -164,7 +164,8 @@
       "privacyBodyGenerated": "This tool runs entirely in your browser using {engine}. Nothing is sent, stored or seen by anyone. You can disconnect from the internet after the page loads and it still works.",
       "noInput": "Nothing to upload: settings only",
       "valuesInput": "Numbers you type",
-      "privacyBodyValues": "This tool runs entirely in your browser using {engine}. The numbers you type are never sent, stored or seen by anyone. You can disconnect from the internet after the page loads and it still works."
+      "privacyBodyValues": "This tool runs entirely in your browser using {engine}. The numbers you type are never sent, stored or seen by anyone. You can disconnect from the internet after the page loads and it still works.",
+      "originalFile": "The original file, rebuilt"
     },
     "footer": {
       "tagline": "Free, open, privacy-first tools that run in your browser.",
@@ -10173,6 +10174,230 @@
           "apk": "Android app (APK)",
           "jar": "Java archive (JAR)"
         }
+      }
+    },
+    "split-binary-file": {
+      "name": "Split file",
+      "short": "Cut a large file into smaller numbered parts.",
+      "metaTitle": "Split file — cut a large file into parts online, free",
+      "metaDescription": "Split any file into parts of a chosen size or number, named .001, .002… so they rejoin with 7-Zip, copy /b or cat. Files of any size, nothing uploaded.",
+      "keywords": [
+        "split file",
+        "split large file into parts",
+        "file splitter online",
+        "split file for email",
+        "hjsplit online"
+      ],
+      "howTo": [
+        "Add the file.",
+        "Choose a part size (or a number of parts).",
+        "Download the parts or save them into a folder."
+      ],
+      "faq": [
+        {
+          "q": "How do I put the parts back together?",
+          "a": "Use Join file parts on this site, 7-Zip (open the .001 file and choose Combine), or the commands shown after splitting: copy /b on Windows, cat on macOS and Linux."
+        },
+        {
+          "q": "Is there a size limit?",
+          "a": "No practical one: parts are slices of the original file, so nothing is copied into memory. You can split files of many gigabytes, into up to 1,000 parts."
+        },
+        {
+          "q": "Are the parts compressed?",
+          "a": "No. They are exact pieces of the original, so joining them gives back the identical file. To make it smaller as well, compress it first with Create ZIP or Create GZIP."
+        },
+        {
+          "q": "Are my files uploaded?",
+          "a": "No. Everything happens in your browser; nothing is sent to a server, and it keeps working offline once the page has loaded."
+        }
+      ],
+      "ui": {
+        "addFiles": "Add a file",
+        "dropTitle": "Drop a file to split",
+        "hint": "Any file, of any size. Parts are slices of it: nothing is copied or uploaded.",
+        "splitBy": "Split by",
+        "by": {
+          "size": "Part size",
+          "count": "Number of parts"
+        },
+        "partSize": "Size of each part",
+        "unit": "Unit",
+        "parts": "Number of parts",
+        "preview": {
+          "one": "{count} part of up to {size}",
+          "other": "{count} parts of up to {size}"
+        },
+        "errors": {
+          "too_small": "Parts must be at least {min}.",
+          "too_many": "That would make more than {max} parts. Choose larger parts.",
+          "one_part": "The file fits in one part: choose smaller parts or more of them."
+        },
+        "action": "Split",
+        "resultTitle": {
+          "one": "{count} part ready",
+          "other": "{count} parts ready"
+        },
+        "resultHint": "Download the parts one by one, or save them all into a folder.",
+        "noFolder": "Your browser can't save into a folder, so download the parts one by one. Chrome and Edge can save them all at once.",
+        "change": "Change the split",
+        "moreParts": "…and {count} more parts. Use “Save all to a folder” to get every part.",
+        "joinTitle": "Joining the parts",
+        "joinHint": "Put all parts in one folder and use Join file parts on this site, 7-Zip, or one of these commands there:"
+      }
+    },
+    "join-binary-file-chunks": {
+      "name": "Join file parts",
+      "short": "Put split parts (.001, .002…) back into one file.",
+      "metaTitle": "Join file parts — combine .001 .002 split files online, free",
+      "metaDescription": "Rejoin files split into .001, .002… or .part1, .part2 parts, in the right order and with a check for missing parts. Any size, nothing uploaded.",
+      "keywords": [
+        "join split files",
+        "combine 001 files",
+        "merge file parts",
+        "join .001 .002 online",
+        "rejoin split file"
+      ],
+      "howTo": [
+        "Add all the parts.",
+        "Check the order and any warnings.",
+        "Join and download the file."
+      ],
+      "faq": [
+        {
+          "q": "Which part names are understood?",
+          "a": "A number at the end of the name: movie.mp4.001, backup.part2, data_03 or file-4. Parts are sorted by that number, so .010 comes after .009 and not after .001."
+        },
+        {
+          "q": "What if a part is missing?",
+          "a": "Gaps in the numbering are shown before joining. A file joined without all its parts is damaged, so find the missing ones first."
+        },
+        {
+          "q": "Can it join RAR or 7-Zip volumes?",
+          "a": "It joins plain split files, which is what 7-Zip's “Split to volumes” makes from .001. Multi-volume RAR archives (.part1.rar) must be opened with an archiver."
+        },
+        {
+          "q": "Are my files uploaded?",
+          "a": "No. Everything happens in your browser; nothing is sent to a server, and it keeps working offline once the page has loaded."
+        }
+      ],
+      "ui": {
+        "addFiles": "Add parts",
+        "dropTitle": "Drop the parts to join",
+        "hint": "Parts such as movie.mp4.001, .002…, backup.part1 or data_01 are put in order by their number.",
+        "partsCount": {
+          "one": "{count} part",
+          "other": "{count} parts"
+        },
+        "warnings": {
+          "missing": "Parts seem to be missing: {list}.",
+          "duplicates": "These part numbers appear more than once: {list}.",
+          "mixed": "The parts have different names: check they belong to the same file.",
+          "startsLate": "The first part isn't number 1 (or 0): earlier parts may be missing.",
+          "unnumbered": {
+            "one": "{count} file has no part number and is added at the end.",
+            "other": "{count} files have no part number and are added at the end."
+          }
+        },
+        "outputName": "Name of the joined file",
+        "action": "Join",
+        "resultTitle": "Your file is ready"
+      }
+    },
+    "bulk-rename-files": {
+      "name": "Bulk rename files",
+      "short": "Rename many files at once with find and replace, numbering and more.",
+      "metaTitle": "Bulk rename files — batch rename online with preview, free",
+      "metaDescription": "Rename many files at once: find and replace (with regular expressions), add numbers, prefixes and suffixes, change case and extensions. Live preview, renamed copies as ZIP or into a folder. Private, in your browser.",
+      "keywords": [
+        "bulk rename files",
+        "batch rename online",
+        "rename multiple files",
+        "add numbers to file names",
+        "mass rename photos"
+      ],
+      "howTo": [
+        "Add the files or a folder.",
+        "Set the rules and check the preview.",
+        "Download the renamed files as a ZIP or save them into a folder."
+      ],
+      "faq": [
+        {
+          "q": "Are my original files renamed?",
+          "a": "No. A web page can't rename files on your disk, so you get renamed copies: in a ZIP, or written into a folder you choose (Chrome and Edge)."
+        },
+        {
+          "q": "In what order are the rules applied?",
+          "a": "Find and replace, then letter case, spaces, numbering, the text added before and after, and finally the extension. The extension is only changed by the extension setting."
+        },
+        {
+          "q": "What happens when two files get the same name?",
+          "a": "The second gets “ (2)” before its extension, the third “ (3)”, and so on, so no file is lost. Characters that Windows, macOS or Linux don't allow in names are replaced with _."
+        },
+        {
+          "q": "Are my files uploaded?",
+          "a": "No. Everything happens in your browser; nothing is sent to a server, and it keeps working offline once the page has loaded."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Drop the files to rename",
+        "find": "Find",
+        "replace": "Replace with",
+        "matchCase": "Match case",
+        "regex": "Regular expression",
+        "prefix": "Add before",
+        "suffix": "Add after (before the extension)",
+        "caseLabel": "Letter case",
+        "caseModes": {
+          "keep": "Keep",
+          "lower": "lowercase",
+          "upper": "UPPERCASE",
+          "title": "Title Case"
+        },
+        "spacesLabel": "Spaces",
+        "spaceModes": {
+          "keep": "Keep",
+          "underscore": "Replace with _",
+          "dash": "Replace with -",
+          "remove": "Remove"
+        },
+        "extensionLabel": "Extension",
+        "extensionModes": {
+          "keep": "Keep",
+          "lower": "lowercase",
+          "upper": "UPPERCASE",
+          "set": "Change to…",
+          "remove": "Remove"
+        },
+        "newExtension": "New extension",
+        "numbering": "Add numbers",
+        "position": "Position",
+        "positions": {
+          "prefix": "Before the name",
+          "suffix": "After the name",
+          "replace": "Instead of the name"
+        },
+        "start": "Start at",
+        "step": "Step",
+        "digits": "Digits",
+        "separator": "Separator",
+        "orderLabel": "Order (for numbering)",
+        "orders": {
+          "added": "As added",
+          "name": "By name",
+          "modified": "By date modified",
+          "size": "By size"
+        },
+        "badRegex": "The regular expression isn't valid: {detail}",
+        "changedCount": {
+          "one": "{count} file will be renamed.",
+          "other": "{count} files will be renamed."
+        },
+        "preview": "Preview of new names",
+        "before": "Current name",
+        "after": "New name",
+        "downloadZip": "Download as ZIP",
+        "note": "Your original files aren't changed: browsers can't rename files on your disk. You get renamed copies, in a ZIP (stored, not compressed) or written into a folder you choose. Folder structure is kept.",
+        "csv": "Old and new names (CSV)"
       }
     }
   }

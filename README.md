@@ -58,10 +58,11 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **MIME type reference, Compare binary files, Inspect archive contents** | ✅ released |
 | **Create TAR, Extract TAR, Create GZIP, Extract GZIP, Create TAR.GZ, Extract TAR.GZ** | ✅ released |
 | **ZIP to TAR, TAR to ZIP, Detect file type** | ✅ released |
+| **Split file, Join file parts, Bulk rename files** | ✅ released |
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **173** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **327**.
+Released tools: **176** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **324**.
 
 | Tool | What it does |
 |---|---|
@@ -82,6 +83,7 @@ Released tools: **173** (PDF, PDF conversion, images, archives, text, developer,
 | Extract ZIP | Lists contents safely, single-file downloads, "Save all to a folder" in Chrome/Edge |
 | TAR, TAR.GZ, GZIP | Create POSIX TARs (pax for long or non-ASCII names) and gzipped tarballs from files and folders; extract TARs of any size by reading only headers, and TAR.GZ up to 2 GB unpacked, with the same safe paths and folder saving as ZIP; gzip or gunzip single files, keeping the stored name |
 | ZIP ⇄ TAR, Detect file type | Convert ZIP to TAR or TAR.GZ and back, keeping paths and dates and listing what the target can't hold (encrypted entries, links); identify ~80 formats from their content signature, including Office, OpenDocument, EPUB, JAR and APK inside ZIPs, flag wrong or missing extensions and save a correctly named copy |
+| Split, join, bulk rename | Split files of any size into .001, .002… parts (Blob slices, nothing copied) with join commands for Windows and macOS/Linux; join parts in number order with checks for gaps, duplicates and mixed sets; rename many files with find/replace (regex), case, spaces, numbering, prefix/suffix and extension rules, live preview, safe unique names, and copies as a stored ZIP or into a folder |
 | Word counter | Words, characters, sentences, paragraphs and reading time, in any language |
 | JSON formatter | Format, minify, sort keys, validate; exact error line and column; numbers kept exactly |
 | QR code generator | Text, links, Wi-Fi, e-mail, phone; error correction, colours; PNG and SVG; static codes |
