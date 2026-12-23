@@ -13145,6 +13145,121 @@
         "changeSettings": "Change settings",
         "suffix": "-watermarked"
       }
+    },
+    "duplicate-pdf-pages": {
+      "name": "Duplicate PDF pages",
+      "short": "Copy pages of a PDF, right after themselves or at the end.",
+      "metaTitle": "Duplicate PDF pages — free, private, no upload",
+      "metaDescription": "Duplicate pages of a PDF: any pages, up to 10 copies each, placed right after the original or at the end. Bookmarks, forms and links stay; the file barely grows. No upload.",
+      "keywords": [
+        "duplicate pdf pages",
+        "copy pdf page",
+        "repeat page in pdf",
+        "duplicate page pdf online",
+        "pdf page copies"
+      ],
+      "howTo": [
+        "Choose a PDF.",
+        "Pick the pages, the number of copies and where they go.",
+        "Duplicate, check the preview and download the PDF."
+      ],
+      "faq": [
+        {
+          "q": "Is my PDF uploaded?",
+          "a": "No. The pages are added in your browser; the PDF never leaves your device."
+        },
+        {
+          "q": "Does the file get much bigger?",
+          "a": "Hardly. A copy reuses the original page's content, fonts and images, so each one adds only a few hundred bytes."
+        },
+        {
+          "q": "What about form fields and links?",
+          "a": "Links are copied with the page. Form fields stay on the original page only: a field on two pages would be one field typed into in two places. The copy still shows the page's printed content."
+        },
+        {
+          "q": "Are bookmarks kept?",
+          "a": "Yes. The pages are added to your document rather than copied into a new one, so bookmarks, metadata and everything else stay as they were."
+        }
+      ],
+      "ui": {
+        "pages": "Pages",
+        "allPages": "All pages",
+        "somePages": "Only these:",
+        "resultTitle": "Pages added",
+        "addedSummary": "{count} pages added, {total} in all",
+        "previewAlt": "Page {page} of the new PDF",
+        "changeSettings": "Change settings",
+        "pagesLabel": "Pages to duplicate",
+        "copies": "Copies of each page",
+        "placement": "Put the copies",
+        "placements": {
+          "after-each": "Right after each page (1, 1, 2, 2…)",
+          "at-end": "At the end of the document (1, 2, … 1, 2)"
+        },
+        "widgetsNote": "Form fields on {count} page(s) stay on the original page only; the copies show the page without them.",
+        "run": "Duplicate pages",
+        "suffix": "-duplicated"
+      }
+    },
+    "insert-blank-pdf-pages": {
+      "name": "Insert blank PDF pages",
+      "short": "Add empty pages before or after pages of a PDF.",
+      "metaTitle": "Insert blank pages into PDF — free, private, no upload",
+      "metaDescription": "Add blank pages to a PDF: before or after any pages, up to 10 at each place, the size of the page next to them or A4 or Letter. Bookmarks, forms and links stay. No upload.",
+      "keywords": [
+        "insert blank page pdf",
+        "add empty page to pdf",
+        "add page to pdf",
+        "blank page between pdf pages",
+        "pdf add blank page online"
+      ],
+      "howTo": [
+        "Choose a PDF.",
+        "Pick the pages, how many blanks and where, and their size.",
+        "Insert, check the preview and download the PDF."
+      ],
+      "faq": [
+        {
+          "q": "Is my PDF uploaded?",
+          "a": "No. The pages are added in your browser; the PDF never leaves your device."
+        },
+        {
+          "q": "Why add blank pages?",
+          "a": "For notes between pages, to start chapters on a right-hand page when printing double-sided, or to pad a booklet to a multiple of four pages."
+        },
+        {
+          "q": "How big are the blank pages?",
+          "a": "By default the same size and orientation as the page they sit next to, so a landscape page gets a landscape blank. You can choose A4 or US Letter instead."
+        },
+        {
+          "q": "Does anything else change?",
+          "a": "No. Pages are added to your document; bookmarks, form fields, links and metadata stay as they were."
+        }
+      ],
+      "ui": {
+        "pages": "Pages",
+        "allPages": "All pages",
+        "somePages": "Only these:",
+        "resultTitle": "Pages added",
+        "addedSummary": "{count} pages added, {total} in all",
+        "previewAlt": "Page {page} of the new PDF",
+        "changeSettings": "Change settings",
+        "pagesLabel": "Pages to add blanks next to",
+        "count": "Blank pages at each place",
+        "where": "Where",
+        "wheres": {
+          "after": "After each chosen page",
+          "before": "Before each chosen page"
+        },
+        "size": "Size of the blank pages",
+        "sizes": {
+          "match": "Same as the page next to it",
+          "a4": "A4 portrait",
+          "letter": "US Letter portrait"
+        },
+        "run": "Insert blank pages",
+        "suffix": "-with-blanks"
+      }
     }
   }
 }

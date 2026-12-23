@@ -13145,6 +13145,121 @@
         "changeSettings": "Ayarları değiştir",
         "suffix": "-filigranli"
       }
+    },
+    "duplicate-pdf-pages": {
+      "name": "PDF sayfalarını çoğalt",
+      "short": "PDF sayfalarını kendi ardına veya sona kopyalayın.",
+      "metaTitle": "PDF sayfalarını çoğalt — ücretsiz, gizli, yüklemesiz",
+      "metaDescription": "PDF sayfalarını çoğaltın: istediğiniz sayfalar, her birinden 10 kopyaya kadar, asıl sayfanın hemen ardına veya sona. Yer imleri, formlar ve bağlantılar kalır; dosya pek büyümez. Yükleme yok.",
+      "keywords": [
+        "pdf sayfa çoğaltma",
+        "pdf sayfasını kopyala",
+        "pdf sayfa tekrarla",
+        "pdf sayfa çoğalt online",
+        "pdf sayfa kopyası"
+      ],
+      "howTo": [
+        "Bir PDF seçin.",
+        "Sayfaları, kopya sayısını ve yerini seçin.",
+        "Çoğaltın, önizlemeye bakın ve PDF'yi indirin."
+      ],
+      "faq": [
+        {
+          "q": "PDF'im yükleniyor mu?",
+          "a": "Hayır. Sayfalar tarayıcınızda eklenir; PDF cihazınızdan hiç çıkmaz."
+        },
+        {
+          "q": "Dosya çok büyür mü?",
+          "a": "Pek değil. Kopya asıl sayfanın içeriğini, yazı tiplerini ve görsellerini yeniden kullanır; her biri yalnızca birkaç yüz bayt ekler."
+        },
+        {
+          "q": "Form alanları ve bağlantılar ne olur?",
+          "a": "Bağlantılar sayfayla birlikte kopyalanır. Form alanları yalnızca asıl sayfada kalır: iki sayfadaki bir alan, iki yerden doldurulan tek alan olurdu. Kopya sayfanın basılı içeriğini yine gösterir."
+        },
+        {
+          "q": "Yer imleri korunur mu?",
+          "a": "Evet. Sayfalar yeni bir dosyaya kopyalanmaz, belgenize eklenir; yer imleri, meta veriler ve diğer her şey olduğu gibi kalır."
+        }
+      ],
+      "ui": {
+        "pages": "Sayfalar",
+        "allPages": "Tüm sayfalar",
+        "somePages": "Yalnızca şunlar:",
+        "resultTitle": "Sayfalar eklendi",
+        "addedSummary": "{count} sayfa eklendi, toplam {total}",
+        "previewAlt": "Yeni PDF'nin {page}. sayfası",
+        "changeSettings": "Ayarları değiştir",
+        "pagesLabel": "Çoğaltılacak sayfalar",
+        "copies": "Her sayfadan kopya",
+        "placement": "Kopyaların yeri",
+        "placements": {
+          "after-each": "Her sayfanın hemen ardına (1, 1, 2, 2…)",
+          "at-end": "Belgenin sonuna (1, 2, … 1, 2)"
+        },
+        "widgetsNote": "{count} sayfadaki form alanları yalnızca asıl sayfada kalır; kopyalar sayfayı alanlar olmadan gösterir.",
+        "run": "Sayfaları çoğalt",
+        "suffix": "-cogaltildi"
+      }
+    },
+    "insert-blank-pdf-pages": {
+      "name": "PDF'ye boş sayfa ekle",
+      "short": "PDF sayfalarının önüne veya ardına boş sayfa ekleyin.",
+      "metaTitle": "PDF'ye boş sayfa ekle — ücretsiz, gizli, yüklemesiz",
+      "metaDescription": "PDF'ye boş sayfa ekleyin: istediğiniz sayfaların önüne veya ardına, her yere 10 taneye kadar, yanındaki sayfanın boyutunda ya da A4 veya Letter. Yer imleri, formlar ve bağlantılar kalır. Yükleme yok.",
+      "keywords": [
+        "pdf boş sayfa ekleme",
+        "pdf'ye sayfa ekle",
+        "pdf araya boş sayfa",
+        "pdf boş sayfa ekle online",
+        "pdf sayfa ekleme"
+      ],
+      "howTo": [
+        "Bir PDF seçin.",
+        "Sayfaları, kaç boş sayfa ve nereye ekleneceğini, boyutunu seçin.",
+        "Ekleyin, önizlemeye bakın ve PDF'yi indirin."
+      ],
+      "faq": [
+        {
+          "q": "PDF'im yükleniyor mu?",
+          "a": "Hayır. Sayfalar tarayıcınızda eklenir; PDF cihazınızdan hiç çıkmaz."
+        },
+        {
+          "q": "Neden boş sayfa eklenir?",
+          "a": "Sayfalar arasına not almak, çift taraflı baskıda bölümleri sağ sayfadan başlatmak veya bir kitapçığı dördün katı sayfaya tamamlamak için."
+        },
+        {
+          "q": "Boş sayfalar ne boyutta olur?",
+          "a": "Varsayılan olarak yanındaki sayfayla aynı boyut ve yönde; yatay bir sayfaya yatay boş sayfa eklenir. İsterseniz A4 veya ABD Letter seçebilirsiniz."
+        },
+        {
+          "q": "Başka bir şey değişir mi?",
+          "a": "Hayır. Sayfalar belgenize eklenir; yer imleri, form alanları, bağlantılar ve meta veriler olduğu gibi kalır."
+        }
+      ],
+      "ui": {
+        "pages": "Sayfalar",
+        "allPages": "Tüm sayfalar",
+        "somePages": "Yalnızca şunlar:",
+        "resultTitle": "Sayfalar eklendi",
+        "addedSummary": "{count} sayfa eklendi, toplam {total}",
+        "previewAlt": "Yeni PDF'nin {page}. sayfası",
+        "changeSettings": "Ayarları değiştir",
+        "pagesLabel": "Yanına boş sayfa eklenecek sayfalar",
+        "count": "Her yere eklenecek boş sayfa",
+        "where": "Nereye",
+        "wheres": {
+          "after": "Seçilen her sayfanın ardına",
+          "before": "Seçilen her sayfanın önüne"
+        },
+        "size": "Boş sayfaların boyutu",
+        "sizes": {
+          "match": "Yanındaki sayfayla aynı",
+          "a4": "A4 dikey",
+          "letter": "ABD Letter dikey"
+        },
+        "run": "Boş sayfa ekle",
+        "suffix": "-bos-sayfali"
+      }
     }
   }
 }
