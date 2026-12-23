@@ -1072,3 +1072,13 @@ each appears on its own once its first tool ships. The backlog stays in the repo
 (catalog/tool-catalog.json, docs/FEATURES.md, docs/ROADMAP.md) and the README counts, for us
 only. `/roadmap/` now returns 404; nothing was published, so no redirect is needed. The `planned`
 prop of CategoryCard and the unused message keys stay for older callers and are ignored.
+
+## D-082 — Grade calculators: stated scales, no silent guesses (2026-12-24)
+T426–T428 open the Student & Productivity category. The GPA calculator offers the common US 4.0
+letter scale (A+ counted as 4.0) and the Turkish AA–FF 4.00 scale, both listed under the table,
+plus grade points and marks out of 100 for schools that use other values; the Turkish page starts
+on the Turkish scale. A row with credits and an unknown grade blocks the result with a message
+instead of being skipped. The weighted grade averages over the weights entered and states the
+weight still to come, so a half-finished course is not mistaken for a final grade. The final exam
+calculator shows the needed score and the course grade with 0% and 100% on the final, and says
+when the target is out of reach or already secured. Nothing is stored.

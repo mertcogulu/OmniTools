@@ -13516,6 +13516,179 @@
         "warnWebsite": "The website isn't a valid http(s) address, so it is shown without a link.",
         "warnPhone": "A phone number has letters or too few digits, so it is shown without a link."
       }
+    },
+    "gpa-calculator": {
+      "name": "GPA calculator",
+      "short": "Work out your GPA from courses, credits and grades.",
+      "metaTitle": "GPA calculator — semester and cumulative GPA, free and private",
+      "metaDescription": "Calculate your GPA from courses, credits and letter grades on the US 4.0 or Turkish AA–FF scale, grade points or marks out of 100. Add an earlier GPA for your cumulative average. Nothing is uploaded.",
+      "keywords": [
+        "gpa calculator",
+        "grade point average calculator",
+        "cumulative gpa calculator",
+        "semester gpa",
+        "college gpa calculator"
+      ],
+      "howTo": [
+        "Choose the grading scale.",
+        "Enter each course's credits and grade; add rows as needed.",
+        "Optionally add your earlier GPA and credits to see the cumulative GPA."
+      ],
+      "faq": [
+        {
+          "q": "Is anything sent or saved?",
+          "a": "No. The calculation runs in your browser; nothing you type is uploaded or stored."
+        },
+        {
+          "q": "How is the GPA calculated?",
+          "a": "Each grade's points are multiplied by the course credits, added up and divided by the total credits. Courses with more credits count more."
+        },
+        {
+          "q": "Which letters are used?",
+          "a": "US scale: A/A+ 4.0, A− 3.7, B+ 3.3, B 3.0, B− 2.7, C+ 2.3, C 2.0, C− 1.7, D+ 1.3, D 1.0, D− 0.7, F 0. Turkish scale: AA 4.0, BA 3.5, BB 3.0, CB 2.5, CC 2.0, DC 1.5, DD 1.0, FD 0.5, FF 0. If your school uses other values, choose “Grade points” and type them."
+        },
+        {
+          "q": "How do I get my cumulative GPA?",
+          "a": "Enter your GPA and credits so far under “Earlier GPA”; the result then also shows the average over all credits."
+        }
+      ],
+      "ui": {
+        "scale": "Grading scale",
+        "scales": {
+          "us": "US letters (A–F, 4.0)",
+          "tr": "Turkish letters (AA–FF, 4.00)",
+          "points": "Grade points (0–4)",
+          "percent": "Marks out of 100"
+        },
+        "course": "Course",
+        "credits": "Credits",
+        "grade": "Grade",
+        "actions": "Remove",
+        "addCourse": "Add course",
+        "removeCourse": "Remove course {n}",
+        "coursePlaceholder": "Course {n}",
+        "courseLabel": "Course {n} name",
+        "creditsLabel": "Course {n} credits",
+        "gradeLabel": "Course {n} grade",
+        "lettersHint": "Letters: {letters}",
+        "previous": "Earlier GPA (optional, for the cumulative GPA)",
+        "previousGpa": "GPA so far",
+        "previousCredits": "Credits so far",
+        "badLetter": "Course {n}: enter credits above 0 and a letter from the scale.",
+        "badNumber": "Course {n}: enter credits above 0 and a grade from 0 to {max}.",
+        "badPrevious": "Enter both the earlier GPA and the credits it covers.",
+        "result": "GPA",
+        "resultPercent": "Credit-weighted average",
+        "details": "{credits} credits · {points} grade points",
+        "cumulative": "cumulative {gpa} over {credits} credits"
+      }
+    },
+    "weighted-grade-calculator": {
+      "name": "Weighted grade calculator",
+      "short": "Combine assignment and exam scores by their weights.",
+      "metaTitle": "Weighted grade calculator — course grade from weighted scores, free",
+      "metaDescription": "Enter each assignment, quiz or exam with its weight and score to get your weighted course grade, how much you have earned so far and how much weight is still to come. Nothing is uploaded.",
+      "keywords": [
+        "weighted grade calculator",
+        "weighted average grade",
+        "course grade calculator",
+        "grade weight calculator",
+        "class grade calculator"
+      ],
+      "howTo": [
+        "Enter each graded item with its weight in percent.",
+        "Type the scores you have so far; leave future items blank.",
+        "Read your current weighted grade and what is still to come."
+      ],
+      "faq": [
+        {
+          "q": "Is anything sent or saved?",
+          "a": "No. The calculation runs in your browser; nothing you type is uploaded or stored."
+        },
+        {
+          "q": "What if my weights don't add up to 100?",
+          "a": "The grade is averaged over the weights you entered, so it shows where you stand now. The rest is shown as weight still to come."
+        },
+        {
+          "q": "Can I leave items blank?",
+          "a": "Yes. Items without a score are ignored, so you can list the whole syllabus and fill scores in as they come."
+        },
+        {
+          "q": "Can a score be above 100%?",
+          "a": "Yes, for extra credit. Weights must be between 0 and 100."
+        }
+      ],
+      "ui": {
+        "item": "Item",
+        "weight": "Weight",
+        "score": "Score",
+        "actions": "Remove",
+        "examples": [
+          "Homework",
+          "Midterm",
+          "Final"
+        ],
+        "addItem": "Add item",
+        "removeItem": "Remove item {n}",
+        "itemLabel": "Item {n} name",
+        "weightLabel": "Item {n} weight",
+        "scoreLabel": "Item {n} score",
+        "weightTotal": "Weights entered: {total}%",
+        "badRow": "Item {n}: enter a weight from 0 to 100 and a score of 0 or more.",
+        "result": "Weighted grade so far",
+        "partial": "Over {weight}% of the course: {earned} of 100 points earned, {remaining}% still to come.",
+        "complete": "{earned} of 100 points earned."
+      }
+    },
+    "required-final-exam-score-calculator": {
+      "name": "Final exam score calculator",
+      "short": "Find the score you need on the final to reach your target grade.",
+      "metaTitle": "Final exam calculator — what do I need on my final? Free",
+      "metaDescription": "Enter your current grade, the final exam's weight and the course grade you want; see the score you need on the final, and your course grade with 0% and 100% on it. Nothing is uploaded.",
+      "keywords": [
+        "final exam calculator",
+        "what do i need on my final",
+        "final grade calculator",
+        "required final score",
+        "final exam grade needed"
+      ],
+      "howTo": [
+        "Enter your current grade in the course.",
+        "Enter how much the final counts, in percent.",
+        "Enter the course grade you want and read the score you need."
+      ],
+      "faq": [
+        {
+          "q": "Is anything sent or saved?",
+          "a": "No. The calculation runs in your browser; nothing you type is uploaded or stored."
+        },
+        {
+          "q": "How is it calculated?",
+          "a": "Your current grade counts for the part of the course outside the final. The needed score is (target − current × (1 − weight)) ÷ weight."
+        },
+        {
+          "q": "What if I need more than 100%?",
+          "a": "Then the target can't be reached with the final alone; the tool says so and shows the best grade you can still get."
+        },
+        {
+          "q": "What is my current grade?",
+          "a": "Your weighted grade on everything except the final, out of 100. The weighted grade calculator can work it out."
+        }
+      ],
+      "ui": {
+        "fields": {
+          "current": "Current grade",
+          "weight": "Final exam weight",
+          "target": "Grade you want"
+        },
+        "hint": "All values in percent. Current grade means your grade on everything except the final.",
+        "badPercent": "Enter a percentage from 0 to 200.",
+        "badWeight": "Enter a weight above 0 and up to 100.",
+        "result": "Score needed on the final",
+        "unreachable": "Not reachable with the final alone.",
+        "secured": "Already secured: any score on the final is enough.",
+        "range": "Course grade with 0% on the final: {worst}% · with 100%: {best}%"
+      }
     }
   }
 }
