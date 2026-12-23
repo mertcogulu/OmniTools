@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { DEFAULT_RULES, findPattern, renameAll, renameCsv, safeName, sortFiles, splitName, type RenameFile, type RenameRules } from "@/tools/archive/bulk-rename";
-import { joinCommands, parseChunkName, partName, planJoin, planSplit } from "@/tools/archive/split-join";
+import { joinCommands, parseChunkName, partName, planJoin, planSplit, shellQuote } from "@/tools/archive/split-join";
 
 describe("planSplit", () => {
   it("splits by size and by count, covering every byte once", () => {
@@ -27,7 +27,21 @@ describe("planSplit", () => {
     expect(partName("movie.mp4", 0, 12)).toBe("movie.mp4.001");
     expect(partName("movie.mp4", 999, 1000)).toBe("movie.mp4.1000");
     expect(partName("a", 9, 1000)).toBe("a.0010");
-    expect(joinCommands("my movie.mp4", 3)).toEqual({ windows: 'copy /b "my movie.mp4.*" "my movie.mp4"', unix: 'cat "my movie.mp4".??? > "my movie.mp4"' });
+    expect(joinCommands("my movie.mp4", 3)).toEqual({ windows: 'copy /b "my movie.mp4.*" "my movie.mp4"', unix: "cat './my movie.mp4'.??? > './my movie.mp4'" });
+    expect(joinCommands("big.iso", 1000).unix).toBe("cat './big.iso'.???? > './big.iso'");
+  });
+
+  it("quotes hostile file names so a shell can't run them", () => {
+    expect(shellQuote("it's")).toBe("'it'\\''s'");
+    const evil = joinCommands("$(rm -rf ~)`id`.bin", 2);
+    expect(evil.unix).toBe("cat './$(rm -rf ~)`id`.bin'.??? > './$(rm -rf ~)`id`.bin'");
+    expect(evil.windows).toBe('copy /b "$(rm -rf ~)`id`.bin.*" "$(rm -rf ~)`id`.bin"');
+    expect(joinCommands("-n.bin", 2).unix).toBe("cat './-n.bin'.??? > './-n.bin'");
+    expect(joinCommands("it's.bin", 2).unix).toBe("cat './it'\\''s.bin'.??? > './it'\\''s.bin'");
+    // cmd.exe expands %VAR% and !VAR! even inside quotes: no Windows command then.
+    expect(joinCommands("100%sure.bin", 2).windows).toBeNull();
+    expect(joinCommands("wow!.bin", 2).windows).toBeNull();
+    expect(joinCommands("a\nb.bin", 2)).toEqual({ windows: null, unix: null });
   });
 });
 

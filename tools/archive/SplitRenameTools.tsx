@@ -253,11 +253,11 @@ export function SplitFileTool({ slug, input, messages }: ToolUiProps) {
             ))}
           </ol>
           {parts.length > VISIBLE_ROWS && <p className="text-muted text-sm">{format(ui.moreParts, { count: (parts.length - VISIBLE_ROWS).toLocaleString(locale) })}</p>}
-          {commands && (
+          {commands?.unix && (
             <div className="space-y-3">
               <h3 className="text-sm font-semibold">{ui.joinTitle}</h3>
               <p className="text-muted text-sm">{ui.joinHint}</p>
-              <Output label="Windows (cmd)" text={commands.windows} testId="sp-cmd-windows" />
+              {commands.windows && <Output label="Windows (cmd)" text={commands.windows} testId="sp-cmd-windows" />}
               <Output label="macOS, Linux" text={commands.unix} testId="sp-cmd-unix" />
             </div>
           )}

@@ -26,7 +26,8 @@ test.describe("Split and join files", () => {
     const second = await saved(page, page.getByTestId("sp-part").nth(1));
     expect(second.name).toBe("data.bin.002");
     expect(second.bytes).toEqual(DATA.slice(2048, 4096));
-    await expect(page.getByTestId("sp-cmd-unix")).toContainText('cat "data.bin".??? > "data.bin"');
+    await expect(page.getByTestId("sp-cmd-unix")).toContainText("cat './data.bin'.??? > './data.bin'");
+    await expect(page.getByTestId("sp-cmd-windows")).toContainText('copy /b "data.bin.*" "data.bin"');
     assertNoFileUpload(requests, new URL(baseURL!).origin);
   });
 
