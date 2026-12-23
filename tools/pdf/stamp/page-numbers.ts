@@ -99,13 +99,13 @@ export function shownSize(box: Box, rotation: number): { width: number; height: 
   return quarter ? { width: box.height, height: box.width } : { width: box.width, height: box.height };
 }
 
-function hexToRgb(hex: string) {
+export function hexToRgb(hex: string) {
   const m = /^#?([0-9a-f]{6})$/i.exec(hex);
   const v = m ? parseInt(m[1]!, 16) : 0;
   return rgb(((v >> 16) & 255) / 255, ((v >> 8) & 255) / 255, (v & 255) / 255);
 }
 
-function cropBox(page: PDFPage): Box {
+export function cropBox(page: PDFPage): Box {
   const c = page.getCropBox();
   const m = page.getMediaBox();
   // A crop box larger than the media box is clipped by readers to the media box.

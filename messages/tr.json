@@ -12976,6 +12976,88 @@
         "changeSettings": "Ayarları değiştir",
         "suffix": "-numarali"
       }
+    },
+    "add-pdf-text-watermark": {
+      "name": "PDF'ye yazı filigranı ekle",
+      "short": "PDF sayfalarına TASLAK veya KOPYA gibi bir yazı ekleyin.",
+      "metaTitle": "PDF'ye yazı filigranı ekle — ücretsiz, gizli, yüklemesiz",
+      "metaDescription": "PDF'ye yazı filigranı ekleyin: çapraz veya düz, bir kez veya tekrarlı, istediğiniz boyut, opaklık ve renkte, tüm sayfalara veya bazılarına. Döndürülmüş ve taranmış sayfalarda da çalışır. Dosyalar cihazınızda kalır.",
+      "keywords": [
+        "pdf filigran ekleme",
+        "pdf yazı filigranı",
+        "pdf'ye filigran ekle online",
+        "pdf gizli damgası",
+        "pdf taslak filigranı"
+      ],
+      "howTo": [
+        "Bir PDF seçin.",
+        "Metni yazın; yerleşimi, açıyı, boyutu, opaklığı, rengi ve sayfaları seçin.",
+        "Filigranı ekleyin, önizlemeye bakın ve PDF'yi indirin."
+      ],
+      "faq": [
+        {
+          "q": "PDF'im yükleniyor mu?",
+          "a": "Hayır. Filigran tarayıcınızda eklenir; PDF cihazınızdan hiç çıkmaz."
+        },
+        {
+          "q": "Filigran sonradan kaldırılabilir mi?",
+          "a": "Sayfa içeriğine diğer metinler gibi çizilir; bir okuyucuda kapatılamaz ama bir PDF düzenleyiciyle silinebilir. Hiçbir filigran kararlı birini durdurmaz; belgenin durumunu gösterir."
+        },
+        {
+          "q": "Alttaki metni kapatır mı?",
+          "a": "Hayır. Seçtiğiniz opaklıkla üstte çizilir, içerik okunur kalır. Çoğu belge için %20–30 uygundur."
+        },
+        {
+          "q": "Neden Türkçe veya Kiril harfleri kullanamıyorum?",
+          "a": "Metin her okuyucuda bulunan standart PDF yazı tipleriyle yazılır; bunlar yalnızca Batı Avrupa harflerini içerir. Latin metin, rakamlar ve yaygın simgeler her zaman çalışır."
+        }
+      ],
+      "ui": {
+        "text": "Filigran metni",
+        "placeholder": "ör. TASLAK",
+        "presetsLabel": "Hızlı:",
+        "presets": [
+          "TASLAK",
+          "KOPYA",
+          "ÖRNEK",
+          "CONFIDENTIAL"
+        ],
+        "textHint": "En fazla 4 satır. Yalnızca Latin harfleri: standart PDF yazı tiplerinde ş, ğ, ı, İ ve Kiril harfleri yok.",
+        "unsupportedChars": "Bu karakterler standart PDF yazı tiplerinde yok: {chars}",
+        "tooManyLines": "Yalnızca ilk {max} satır kullanılır.",
+        "layout": "Yerleşim",
+        "layouts": {
+          "center": "Bir kez, ortada",
+          "tile": "Sayfa boyunca tekrarlı"
+        },
+        "angle": "Açı",
+        "angles": {
+          "45": "Çapraz, yükselen",
+          "0": "Yatay",
+          "-45": "Çapraz, alçalan",
+          "90": "Dikey"
+        },
+        "font": "Yazı tipi",
+        "fonts": {
+          "helvetica": "Tırnaksız (Helvetica)",
+          "times": "Tırnaklı (Times)",
+          "courier": "Eş aralıklı (Courier)"
+        },
+        "size": "Boyut",
+        "sizeAuto": "Sayfaya sığdır",
+        "opacity": "Opaklık",
+        "color": "Renk",
+        "pages": "Sayfalar",
+        "allPages": "Tüm sayfalar",
+        "somePages": "Yalnızca şunlar:",
+        "pagesLabel": "Filigran eklenecek sayfalar",
+        "run": "Filigranı ekle",
+        "resultTitle": "Filigran eklendi",
+        "markedSummary": "{total} sayfanın {count} tanesine filigran eklendi",
+        "previewAlt": "Yeni PDF'nin {page}. sayfası",
+        "changeSettings": "Ayarları değiştir",
+        "suffix": "-filigranli"
+      }
     }
   }
 }

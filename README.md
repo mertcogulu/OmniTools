@@ -77,10 +77,11 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **vCard file generator, Placeholder image generator** | ✅ released |
 | **Edit PDF metadata, Remove PDF metadata** | ✅ released |
 | **Add PDF page numbers** | ✅ released |
+| **Add PDF text watermark** | ✅ released |
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **227** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **273**.
+Released tools: **228** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **272**.
 
 | Tool | What it does |
 |---|---|
@@ -125,6 +126,7 @@ Released tools: **227** (PDF, PDF conversion, images, archives, text, developer,
 | Edit PDF metadata | Title, author, subject, keywords, creator, producer and dates; empty fields removed; other entries kept |
 | Remove PDF metadata | Information dictionary, every XMP packet and application data removed; leftovers of earlier revisions dropped; pages, links and forms kept |
 | Add PDF page numbers | Six positions, formats such as “Page 1 of 9”, start page and first number, book-style mirroring; placed on the page as shown (rotation and crop box); preview of the result |
+| Add PDF text watermark | Up to four lines, once in the middle or repeated, four angles, fitted or fixed size, opacity, colour, three standard fonts, all or chosen pages; placed on the page as shown; preview of the result |
 | UPPERCASE, lowercase, Title Case, Sentence case | Correct Turkish i/İ and ı/I; acronyms kept unless the text is shouting |
 | Remove duplicate lines, Sort lines, Reverse lines, Shuffle lines | Language-aware sorting, natural numbers, fair cryptographic shuffle; line endings kept |
 | Remove empty lines, Normalize whitespace | Blank lines, double spaces, odd and invisible characters; emoji kept intact |

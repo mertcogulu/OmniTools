@@ -192,8 +192,22 @@ export const TOOLS: readonly ToolDefinition[] = [
     input: SINGLE_PDF,
     output: PDF_OUT,
     engine: PAGE_ENGINE,
-    related: ["merge-pdf", "reorder-pdf-pages", "edit-pdf-metadata"],
+    related: ["add-pdf-text-watermark", "merge-pdf", "reorder-pdf-pages"],
     tests: ["tests/unit/pdf-page-numbers.test.ts", "tests/e2e/pdf-page-numbers.spec.ts"],
+  },
+  {
+    id: "T012",
+    slug: "add-pdf-text-watermark",
+    category: "pdf",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/pdf-text-watermark.spec.ts
+    icon: "Stamp",
+    input: SINGLE_PDF,
+    output: PDF_OUT,
+    engine: PAGE_ENGINE,
+    related: ["add-pdf-page-numbers", "edit-pdf-metadata", "merge-pdf"],
+    tests: ["tests/unit/pdf-text-watermark.test.ts", "tests/e2e/pdf-text-watermark.spec.ts"],
   },
   {
     id: "T018",
