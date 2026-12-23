@@ -911,3 +911,13 @@ and repeated copies are cheap (capped at 2000). Text uses the system's generic s
 or monospace fonts; no web font is downloaded, so nothing leaves the device and no font licence is
 involved. JPG and WebP keep their format, everything else becomes PNG, and metadata isn't copied.
 The layout math lives in `tools/image/overlay.ts` and is unit-tested.
+
+## D-067 — Collage maker with three fixed layouts (2026-12-23)
+T094 offers a grid, a side-by-side strip and a vertical stack rather than free-form placement:
+these cover the common uses (photo grids, before/after, stitching screenshots) with controls that
+work by keyboard and on phones. The grid crops each image to the cell from the centre, or fits it
+whole on the background; the strips never crop, scaling images to a shared height or width. An
+unfinished last grid row is centred. The preview is drawn from downscaled copies made when images
+are added; the result decodes each original again, one at a time, so memory stays bounded. The
+output size is shown before running and is limited to what every browser can draw (16,384 px per
+side, about 16.7 MP). The layout math lives in `tools/image/collage.ts` and is unit-tested.

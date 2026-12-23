@@ -1162,6 +1162,43 @@
         "bottom": "Alt",
         "bottom-right": "Sağ alt"
       }
+    },
+    "collage": {
+      "accepted": "2 ile 30 arası görsel: JPG, PNG, WebP, GIF, BMP veya AVIF — içeriğe göre kontrol edilir.",
+      "reading": "Okunuyor…",
+      "moveUp": "Yukarı taşı",
+      "moveDown": "Aşağı taşı",
+      "preview": "Önizleme",
+      "previewLabel": "Kolajın önizlemesi",
+      "noRoom": "Görseller arasındaki boşluk onlara yer bırakmıyor. Kolajı genişletin veya boşluğu küçültün.",
+      "outputSize": "Kolaj boyutu: {width} × {height} px",
+      "tooBig": "Tarayıcı tuvali için çok büyük (kenar başına en fazla {side} px ve {pixels} megapiksel). Daraltın veya daha az satır kullanın.",
+      "layout": "Düzen",
+      "layouts": {
+        "grid": "Izgara",
+        "row": "Yan yana",
+        "column": "Alt alta"
+      },
+      "columns": "Sütun",
+      "auto": "Otomatik",
+      "shape": "Hücre şekli",
+      "shapes": {
+        "square": "Kare",
+        "4:3": "Yatay 4:3",
+        "3:4": "Dikey 3:4",
+        "16:9": "Geniş 16:9"
+      },
+      "fit": "Hücrelerdeki görseller",
+      "cover": "Dolduracak şekilde kırp",
+      "contain": "Görselin tamamını göster",
+      "width": "Genişlik (px)",
+      "gap": "Görseller arası boşluk",
+      "format": "Biçim",
+      "background": "Arka plan",
+      "transparent": "Şeffaf",
+      "working": "İşleniyor…",
+      "needTwo": "En az iki görsel ekleyin.",
+      "changeSettings": "Ayarları değiştir"
     }
   },
   "home": {
@@ -12035,6 +12072,49 @@
         "resultTitle": "Görselleriniz hazır",
         "suffix": "-filigranli",
         "zipName": "filigranli-gorseller"
+      }
+    },
+    "image-collage-maker": {
+      "name": "Kolaj oluşturucu",
+      "short": "Fotoğrafları ızgarada, yan yana veya alt alta birleştirin.",
+      "metaTitle": "Çevrimiçi fotoğraf kolajı — ızgara, yan yana veya alt alta, ücretsiz ve gizli",
+      "metaDescription": "Tarayıcınızda fotoğraf kolajı yapın: kare, 4:3, 3:4 veya 16:9 hücreli ızgara, yan yana ya da alt alta görseller, boşluk, arka plan rengi veya şeffaflık, PNG veya JPG. Yükleme yok, filigran yok.",
+      "keywords": [
+        "fotoğraf kolajı yapma",
+        "görselleri birleştirme",
+        "resimleri yan yana koyma",
+        "görsel ızgarası oluşturma",
+        "resimleri alt alta birleştirme"
+      ],
+      "howTo": [
+        "2 ile 30 arası görsel ekleyin ve sıralayın.",
+        "Bir düzen seçin; genişlik, boşluk ve arka planı canlı önizlemede ayarlayın.",
+        "Kolajı oluşturun ve PNG veya JPG olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Fotoğraflarım yükleniyor mu?",
+          "a": "Hayır. Kolajı tarayıcınız cihazınızda oluşturur; hiçbir şey sunucuya gönderilmez."
+        },
+        {
+          "q": "Düzenler arasındaki fark nedir?",
+          "a": "Izgara görselleri eşit hücrelere yerleştirir. Yan yana düzeni tüm görselleri tek satırda aynı yüksekliğe, alt alta düzeni tek sütunda aynı genişliğe getirir. Bu iki düzen hiç kırpmaz."
+        },
+        {
+          "q": "Izgarada görselin tamamını koruyabilir miyim?",
+          "a": "Evet. \"Görselin tamamını göster\"i seçin: her görsel hücresine sığdırılır, kalan alanda arka plan görünür."
+        },
+        {
+          "q": "Kolaj ne kadar büyük olabilir?",
+          "a": "Kenar başına 16.384 px'e ve yaklaşık 16,7 megapiksele kadar; bu, her tarayıcının çizebildiği en büyük boyuttur. Boyut başlamadan önce gösterilir."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Görselleri buraya bırakın",
+        "addFiles": "Görsel seç",
+        "action": "Kolaj oluştur",
+        "resultTitle": "Kolajınız hazır",
+        "fileName": "kolaj"
       }
     }
   }
