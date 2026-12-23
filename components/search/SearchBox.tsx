@@ -1,12 +1,10 @@
 "use client";
 
 import { Search } from "lucide-react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useId, useMemo, useState, type KeyboardEvent } from "react";
 import { useI18n } from "@/components/layout/I18nProvider";
 import { format, plural } from "@/lib/i18n/format";
-import { routes } from "@/lib/i18n/paths";
 import { searchItems, type SearchItem } from "@/lib/search/search";
 
 interface Props {
@@ -121,11 +119,6 @@ export function SearchBox({ items, autoFocus, size = "md", onNavigate }: Props) 
           ) : (
             <div id={listId} role="listbox" aria-label={common.search.label} className="px-4 py-4 text-sm">
               <p>{format(common.search.noResults, { query: query.trim() })}</p>
-              <p className="text-muted mt-1">
-                <Link href={routes.roadmap(locale)} className="text-accent-text underline" onClick={onNavigate}>
-                  {common.search.noResultsHint}
-                </Link>
-              </p>
             </div>
           )}
         </div>

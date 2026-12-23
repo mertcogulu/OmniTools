@@ -1415,7 +1415,7 @@
     "universalUnknown": "Для этого типа файлов пока нет инструмента.",
     "universalSuggestions": "Инструменты для этих файлов",
     "availableTitle": "Доступные инструменты",
-    "availableSubtitle": "Готово к работе: {released} · ещё {planned} в планах",
+    "availableSubtitle": "Готово к работе: {released}",
     "categoriesTitle": "Категории",
     "privacyTitle": "Приватность по умолчанию",
     "privacyPoints": [

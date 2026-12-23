@@ -3,13 +3,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ToolCard } from "@/components/tool-ui/ToolCard";
 import { Icon } from "@/components/ui/Icon";
-import { Badge } from "@/components/ui/Badge";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { LOCALES, isLocale } from "@/lib/i18n/config";
 import { format } from "@/lib/i18n/format";
 import { getMessages } from "@/lib/i18n/messages";
 import { routes } from "@/lib/i18n/paths";
-import { CATEGORIES, getCategory, getPlannedInCategory, getReleasedToolsInCategory } from "@/lib/registry";
+import { getActiveCategories, getCategory, getReleasedToolsInCategory } from "@/lib/registry";
 import { pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: string; category: string }> };
@@ -17,7 +16,7 @@ type Props = { params: Promise<{ locale: string; category: string }> };
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return LOCALES.flatMap((locale) => CATEGORIES.map((c) => ({ locale, category: c.id })));
+  return LOCALES.flatMap((locale) => getActiveCategories().map((c) => ({ locale, category: c.id })));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -42,7 +41,6 @@ export default async function CategoryPage({ params }: Props) {
   const m = getMessages(locale);
   const cm = m.categories[c.id];
   const tools = getReleasedToolsInCategory(c.id);
-  const planned = getPlannedInCategory(c.id);
 
   return (
     <>
@@ -76,22 +74,6 @@ export default async function CategoryPage({ params }: Props) {
             <p className="text-muted mt-3">{m.pages.category.noneYet}</p>
           )}
         </section>
-
-        {planned.length > 0 && (
-          <section aria-labelledby="planned">
-            <h2 id="planned" className="text-xl font-bold">{m.pages.category.plannedTitle}</h2>
-            <p className="text-muted mt-1 text-sm">{m.pages.category.plannedIntro}</p>
-            {/* Plain text, no links or buttons: planned tools do not exist yet. */}
-            <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-              {planned.map((p) => (
-                <li key={p.id} className="border-border flex items-center justify-between gap-3 rounded-lg border border-dashed px-3 py-2">
-                  <span lang="en" className="text-muted text-sm">{p.name}</span>
-                  <Badge>{m.common.status.planned}</Badge>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
       </div>
     </>
   );

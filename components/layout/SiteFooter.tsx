@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CATEGORIES } from "@/lib/registry";
+import { getActiveCategories } from "@/lib/registry";
 import { LOCALE_INFO, type Locale } from "@/lib/i18n/config";
 import { getMessages } from "@/lib/i18n/messages";
 import { routes } from "@/lib/i18n/paths";
@@ -20,7 +20,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
         <nav aria-label={m.common.nav.categories}>
           <h2 className="text-sm font-semibold">{m.common.nav.categories}</h2>
           <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5 text-sm sm:grid-cols-3">
-            {CATEGORIES.map((c) => (
+            {getActiveCategories().map((c) => (
               <li key={c.id}>
                 <Link href={routes.category(locale, c.id)} className="text-muted hover:text-fg">
                   {m.categories[c.id].name}
@@ -33,7 +33,6 @@ export function SiteFooter({ locale }: { locale: Locale }) {
           <h2 className="text-sm font-semibold">{m.common.footer.project}</h2>
           <ul className="mt-3 space-y-1.5 text-sm">
             <li><Link href={routes.allTools(locale)} className="text-muted hover:text-fg">{m.common.nav.allTools}</Link></li>
-            <li><Link href={routes.roadmap(locale)} className="text-muted hover:text-fg">{m.common.nav.roadmap}</Link></li>
             <li><Link href={routes.about(locale)} className="text-muted hover:text-fg">{m.common.nav.about}</Link></li>
           </ul>
         </nav>

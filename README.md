@@ -13,7 +13,7 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 |---|---|
 | Foundation: static Next.js app, design system, light/dark theme | ✅ done |
 | Typed tool registry with status gates; 500-entry planned catalog kept separate | ✅ done |
-| Home, all tools, 20 category pages, tool page template, roadmap, about/privacy | ✅ done |
+| Home, all tools, category pages (only categories with a released tool), tool page template, about/privacy; no public roadmap (D-081) | ✅ done |
 | Global search (released tools + categories, cross-language) | ✅ done |
 | English / Turkish / Russian | ✅ EN reviewed · ⚠️ TR/RU AI-translated, `noindex` until native review |
 | **Merge PDF** — real, in-browser, Web Worker, cancellable | ✅ released |
@@ -242,7 +242,7 @@ Set `NEXT_PUBLIC_SITE_URL` at build time for correct canonical URLs and sitemap 
 ## Layout
 
 ```
-app/(site)/[locale]/        localized pages (home, tools, tools/[slug], categories/[category], roadmap, about)
+app/(site)/[locale]/        localized pages (home, tools, tools/[slug], categories/[category], about)
 app/(root)/                 "/" language picker
 components/{layout,search,tool-ui,home,ui}/
 lib/{registry,i18n,search,validation,workers,storage,artifacts,privacy}/ · lib/brand.ts

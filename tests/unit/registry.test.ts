@@ -5,7 +5,7 @@ import { LOCALES } from "@/lib/i18n/config";
 import { getToolMessages } from "@/lib/i18n/messages";
 import { CATALOG } from "@/lib/registry/catalog";
 import { CATEGORIES, categoryIdForCatalogName } from "@/lib/registry/categories";
-import { getCategoryStats, getPlannedInCategory, getReleasedTools, getRelatedReleasedTools } from "@/lib/registry";
+import { getActiveCategories, getCategoryStats, getPlannedInCategory, getReleasedTools, getRelatedReleasedTools } from "@/lib/registry";
 import { TOOLS } from "@/lib/registry/tools";
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -115,5 +115,11 @@ describe("tool registry", () => {
     const planned = stats.reduce((n, s) => n + s.planned, 0);
     expect(released).toBe(getReleasedTools().length);
     expect(planned + TOOLS.length).toBe(500);
+  });
+
+  it("shows only categories that have a released tool", () => {
+    const active = getActiveCategories().map((c) => c.id);
+    expect(active).toContain("pdf");
+    for (const s of getCategoryStats()) expect(active.includes(s.id)).toBe(s.released > 0);
   });
 });

@@ -16,7 +16,10 @@ test.describe("site", () => {
 
   test("home shows real counts and only released tools", async ({ page }) => {
     await page.goto("/en/");
-    await expect(page.getByText("235 tools ready to use · 265 more on the roadmap")).toBeVisible();
+    await expect(page.getByText("235 tools ready to use", { exact: true })).toBeVisible();
+    // No roadmap anywhere on the site (D-081): no counts of planned work, no links to it.
+    await expect(page.getByText(/roadmap|planned/i)).toHaveCount(0);
+    await expect(page.locator('a[href*="/roadmap"]')).toHaveCount(0);
     await expect(page.getByRole("link", { name: /Merge PDF/ }).first()).toBeVisible();
     // Planned tools are never links.
     await expect(page.locator('a[href*="/tools/annotate-pdf"]')).toHaveCount(0);
@@ -27,12 +30,17 @@ test.describe("site", () => {
     expect(res?.status()).toBe(404);
   });
 
-  test("category pages list planned tools as plain text", async ({ page }) => {
+  test("category pages show only released tools, and empty categories have no page", async ({ page }) => {
     await page.goto("/en/categories/pdf/");
     await expect(page.getByRole("link", { name: /Merge PDF/ })).toBeVisible();
     await expect(page.getByRole("link", { name: /Split PDF/ })).toBeVisible();
-    await expect(page.getByText("Annotate PDF", { exact: true })).toBeVisible();
-    await expect(page.getByRole("link", { name: "Annotate PDF" })).toHaveCount(0);
+    await expect(page.getByText("Annotate PDF")).toHaveCount(0);
+    await expect(page.getByText(/planned/i)).toHaveCount(0);
+    // Video has no released tool yet: no card on the home page, no link in the footer, no page.
+    await page.goto("/en/");
+    await expect(page.locator('a[href="/en/categories/video/"]')).toHaveCount(0);
+    expect((await page.goto("/en/categories/video/"))?.status()).toBe(404);
+    expect((await page.goto("/en/roadmap/"))?.status()).toBe(404);
   });
 
   test("search finds tools across languages and navigates", async ({ page, isMobile }) => {
@@ -92,7 +100,7 @@ test.describe("site", () => {
     await expect(page.locator("html")).toHaveClass(/dark/);
   });
 
-  for (const path of ["/en/", "/ru/", "/en/tools/merge-pdf/", "/en/categories/pdf/", "/en/roadmap/", "/tr/about/"]) {
+  for (const path of ["/en/", "/ru/", "/en/tools/merge-pdf/", "/en/categories/pdf/", "/tr/about/"]) {
     test(`no serious accessibility violations on ${path}`, async ({ page }) => {
       await page.goto(path);
       await expectNoSeriousA11yViolations(page);

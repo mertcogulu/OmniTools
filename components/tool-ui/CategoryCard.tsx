@@ -10,12 +10,12 @@ export function CategoryCard({
   category,
   locale,
   released,
-  planned,
 }: {
   category: Category;
   locale: Locale;
   released: number;
-  planned: number;
+  /** Ignored: planned work is not shown on the site (D-081). Kept so older callers still compile. */
+  planned?: number;
 }) {
   const m = getMessages(locale);
   const cm = m.categories[category.id];
@@ -27,11 +27,7 @@ export function CategoryCard({
       <span className="min-w-0">
         <span className="block font-semibold group-hover:text-accent-text">{cm.name}</span>
         <span className="text-muted mt-0.5 block text-xs">
-          {released > 0 ? (
-            <span className="text-success font-semibold">{plural(locale, released, m.common.counts.tools)}</span>
-          ) : null}
-          {released > 0 && planned > 0 ? " · " : null}
-          {planned > 0 ? plural(locale, planned, m.common.counts.planned) : null}
+          <span className="text-success font-semibold">{plural(locale, released, m.common.counts.tools)}</span>
         </span>
       </span>
     </Link>
