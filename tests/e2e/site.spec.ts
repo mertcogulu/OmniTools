@@ -16,7 +16,7 @@ test.describe("site", () => {
 
   test("home shows real counts and only released tools", async ({ page }) => {
     await page.goto("/en/");
-    await expect(page.getByText("164 tools ready to use · 336 more on the roadmap")).toBeVisible();
+    await expect(page.getByText("170 tools ready to use · 330 more on the roadmap")).toBeVisible();
     await expect(page.getByRole("link", { name: /Merge PDF/ }).first()).toBeVisible();
     // Planned tools are never links.
     await expect(page.locator('a[href*="/tools/crop-pdf-pages"]')).toHaveCount(0);
@@ -159,6 +159,14 @@ test.describe("site", () => {
     await page.getByTestId("time-input").fill("1700000000");
     await expect(page.getByTestId("time-iso")).toBeVisible();
     await expectNoSeriousA11yViolations(page);
+  });
+
+  test("no serious accessibility violations in the TAR and GZIP tools", async ({ page }) => {
+    for (const path of ["/en/tools/create-tar/", "/tr/tools/extract-tar-gz/", "/ru/tools/create-gzip/", "/en/tools/extract-gzip/"]) {
+      await page.goto(path);
+      await expect(page.getByTestId("file-input")).toBeAttached();
+      await expectNoSeriousA11yViolations(page);
+    }
   });
 
   test("no serious accessibility violations in the MIME reference, binary compare and archive inspector", async ({ page }) => {

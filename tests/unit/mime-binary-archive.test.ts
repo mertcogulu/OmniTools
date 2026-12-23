@@ -260,8 +260,8 @@ describe("archive inspect", () => {
     const listing = {
       format: "tar" as const,
       items: [
-        { name: 'a,"b".txt', kind: "file" as const, size: 1, compressedSize: null, method: null, encrypted: false, modified: new Date(Date.UTC(2024, 0, 2)), link: null, unsafe: false },
-        { name: "a,\"b\".txt", kind: "file" as const, size: 2, compressedSize: null, method: null, encrypted: false, modified: null, link: null, unsafe: false },
+        { name: 'a,"b".txt', kind: "file" as const, size: 1, compressedSize: null, method: null, encrypted: false, modified: new Date(Date.UTC(2024, 0, 2)), link: null, unsafe: false, offset: null },
+        { name: "a,\"b\".txt", kind: "file" as const, size: 2, compressedSize: null, method: null, encrypted: false, modified: null, link: null, unsafe: false, offset: null },
       ],
     };
     expect(listingCsv(listing).split("\n")[1]).toBe('"a,""b"".txt",file,1,,,2024-01-02T00:00:00.000Z,,no,');

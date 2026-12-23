@@ -24,7 +24,7 @@ export type ToolStatus = "planned" | "experimental" | "released" | "disabled";
 export type ProcessingMode = "local" | "hybrid" | "remote";
 
 /** File kinds we can identify by content signature (magic bytes). */
-export type FileKind = "pdf" | "png" | "jpeg" | "gif" | "webp" | "zip";
+export type FileKind = "pdf" | "png" | "jpeg" | "gif" | "webp" | "zip" | "tar" | "gzip";
 
 export interface FileInputSpec {
   type: "files";

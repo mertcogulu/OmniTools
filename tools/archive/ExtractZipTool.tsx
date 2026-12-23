@@ -1,9 +1,10 @@
 "use client";
 
 /**
- * Extract ZIP: lists an archive's contents from its central directory, then
- * extracts files one at a time on request, in the archive worker. Browsers
- * that support it (File System Access API) can save everything into a folder.
+ * Extract ZIP, TAR and TAR.GZ: lists an archive's contents (a ZIP's central
+ * directory, a TAR's headers), then extracts files one at a time on request, in
+ * the archive worker. Browsers that support it (File System Access API) can
+ * save everything into a folder. A TAR.GZ is decompressed once when opened.
  */
 import { CircleAlert, Download, FileIcon, FolderDown, FolderIcon, LoaderCircle, Lock, RotateCcw } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -16,16 +17,21 @@ import { recordRecent } from "@/lib/storage/local-prefs";
 import { ToolError, type ToolErrorCode } from "@/lib/validation/errors";
 import { sniffBlob } from "@/lib/validation/signatures";
 import type { ToolUiProps } from "@/tools/types";
+import { detectFormat } from "./archive-inspect";
 import { createArchiveClient } from "./client";
+import type { ArchiveFormatId } from "./worker-api";
 import type { ZipEntry } from "./zip-reader";
 
-/** Largest single file we extract into memory. */
+/** Largest single ZIP entry we inflate into memory (TAR entries are slices of the file). */
 const MAX_ENTRY_BYTES = 1024 * 1024 * 1024;
+/** Most a TAR.GZ may unpack to: it is held in memory while open. */
+const MAX_UNPACKED = 2 * 1024 * 1024 * 1024;
+const FORMAT_LABEL: Record<ArchiveFormatId, string> = { zip: "ZIP", tar: "TAR", tgz: "TAR.GZ" };
 const MAX_ENTRIES = 50_000;
 const VISIBLE_ROWS = 500;
 
 /** macOS adds these to archives; they are not part of the user's files. */
-const isMacMetadata = (e: ZipEntry) => e.path.startsWith("__MACOSX/") || /(^|\/)\.DS_Store$/.test(e.path);
+const isMacMetadata = (e: ZipEntry) => e.path.startsWith("__MACOSX/") || /(^|\/)\.DS_Store$/.test(e.path) || /(^|\/)\._[^/]+$/.test(e.path);
 
 type Phase =
   | { kind: "empty"; error?: ToolErrorCode }
@@ -37,14 +43,25 @@ interface DirectoryPickerWindow {
   showDirectoryPicker?: (options?: { mode?: "readwrite"; id?: string }) => Promise<FileSystemDirectoryHandle>;
 }
 
-function entryProblem(e: ZipEntry): ToolErrorCode | "too_big" | null {
+function entryProblem(e: ZipEntry, format: ArchiveFormatId): ToolErrorCode | "too_big" | null {
   if (e.encrypted) return "encrypted_entry";
   if (!e.supported) return "unsupported_method";
-  if (e.size > MAX_ENTRY_BYTES) return "too_big";
+  if (format === "zip" && e.size > MAX_ENTRY_BYTES) return "too_big";
   return null;
 }
 
-export function ExtractZipTool({ slug, input, messages: toolMessages }: ToolUiProps) {
+/** Whether the file's content is the format this tool opens. */
+async function isFormat(file: File, format: ArchiveFormatId): Promise<boolean> {
+  if (format === "zip") return (await sniffBlob(file)) === "zip";
+  const found = detectFormat(new Uint8Array(await file.slice(0, 512).arrayBuffer()));
+  return found === (format === "tar" ? "tar" : "gzip");
+}
+
+export const ExtractZipTool = (props: ToolUiProps) => <ExtractArchiveTool {...props} format="zip" />;
+export const ExtractTarTool = (props: ToolUiProps) => <ExtractArchiveTool {...props} format="tar" />;
+export const ExtractTarGzTool = (props: ToolUiProps) => <ExtractArchiveTool {...props} format="tgz" />;
+
+function ExtractArchiveTool({ slug, input, messages: toolMessages, format: archiveFormat }: ToolUiProps & { format: ArchiveFormatId }) {
   const ui = (toolMessages as Messages["tools"]["extract-zip"]).ui;
   const { locale, common } = useI18n();
   const t = common.zipTool;
@@ -54,6 +71,7 @@ export function ExtractZipTool({ slug, input, messages: toolMessages }: ToolUiPr
   const [busy, setBusy] = useState<number | null>(null);
   const [rowError, setRowError] = useState<{ index: number; code: ToolErrorCode } | null>(null);
   const [savedNote, setSavedNote] = useState<string>("");
+  const [skipped, setSkipped] = useState(0);
   const [canPickFolder, setCanPickFolder] = useState(false);
   const clientRef = useRef<ReturnType<typeof createArchiveClient> | null>(null);
   const abortRef = useRef<AbortController | null>(null);
@@ -71,12 +89,14 @@ export function ExtractZipTool({ slug, input, messages: toolMessages }: ToolUiPr
       setEntries([]);
       setSavedNote("");
       setRowError(null);
+      setSkipped(0);
       if (next.size === 0) return setPhase({ kind: "empty", error: "empty_file" });
       if (next.size > input.maxFileBytes) return setPhase({ kind: "empty", error: "file_too_large" });
-      if ((await sniffBlob(next)) !== "zip") return setPhase({ kind: "empty", error: "wrong_format" });
+      if (!(await isFormat(next, archiveFormat))) return setPhase({ kind: "empty", error: "wrong_format" });
       setPhase({ kind: "opening", name: next.name });
       try {
-        const list = await clientRef.current!.call("open", { file: next, maxEntries: MAX_ENTRIES });
+        const list = await clientRef.current!.call("open", { file: next, maxEntries: MAX_ENTRIES, format: archiveFormat, maxUnpacked: MAX_UNPACKED });
+        if (archiveFormat !== "zip") setSkipped(await clientRef.current!.call("skipped", {}));
         setEntries(list);
         setPhase({ kind: "ready" });
         recordRecent(slug);
@@ -84,7 +104,7 @@ export function ExtractZipTool({ slug, input, messages: toolMessages }: ToolUiPr
         setPhase({ kind: "empty", error: ToolError.from(err).code });
       }
     },
-    [input.maxFileBytes, slug],
+    [archiveFormat, input.maxFileBytes, slug],
   );
 
   useEffect(() => {
@@ -99,7 +119,7 @@ export function ExtractZipTool({ slug, input, messages: toolMessages }: ToolUiPr
     } catch (err) {
       const e = ToolError.from(err);
       if (e.code === "unknown" && e.detail === "no open archive" && file) {
-        await clientRef.current!.call("open", { file, maxEntries: MAX_ENTRIES });
+        await clientRef.current!.call("open", { file, maxEntries: MAX_ENTRIES, format: archiveFormat, maxUnpacked: MAX_UNPACKED });
         return clientRef.current!.call("extract", { index: entry.index }, { signal });
       }
       throw e;
@@ -129,7 +149,7 @@ export function ExtractZipTool({ slug, input, messages: toolMessages }: ToolUiPr
   const visible = entries.filter((e) => !isMacMetadata(e));
   const hidden = entries.length - visible.length;
   const files = visible.filter((e) => !e.dir);
-  const extractable = files.filter((e) => !entryProblem(e));
+  const extractable = files.filter((e) => !entryProblem(e, archiveFormat));
   const totalSize = files.reduce((n, e) => n + e.size, 0);
 
   async function saveAll() {
@@ -193,7 +213,13 @@ export function ExtractZipTool({ slug, input, messages: toolMessages }: ToolUiPr
   const errorText = (code: ToolErrorCode | "too_big") =>
     code === "too_big"
       ? format(t.entryTooBig, { size: formatBytes(MAX_ENTRY_BYTES, locale) })
-      : format(common.errors[code], { size: formatBytes(input.maxFileBytes, locale), max: MAX_ENTRIES.toLocaleString(locale), min: 1, formats: "ZIP", pixels: 0 });
+      : format(common.errors[code], {
+          size: formatBytes(code === "archive_too_large" ? MAX_UNPACKED : input.maxFileBytes, locale),
+          max: MAX_ENTRIES.toLocaleString(locale),
+          min: 1,
+          formats: FORMAT_LABEL[archiveFormat],
+          pixels: 0,
+        });
 
   if (phase.kind === "empty" || phase.kind === "opening") {
     return (
@@ -203,7 +229,7 @@ export function ExtractZipTool({ slug, input, messages: toolMessages }: ToolUiPr
           multiple={false}
           title={ui.dropTitle}
           buttonLabel={ui.addFiles}
-          hint={format(common.dropzone.accepted, { formats: "ZIP" })}
+          hint={format(common.dropzone.accepted, { formats: FORMAT_LABEL[archiveFormat] })}
           disabled={phase.kind === "opening"}
           onFiles={(f) => void open(f[0])}
         />
@@ -237,6 +263,7 @@ export function ExtractZipTool({ slug, input, messages: toolMessages }: ToolUiPr
             <p className="text-muted text-sm" data-testid="archive-summary">
               {plural(locale, files.length, common.counts.files)} · {formatBytes(totalSize, locale)} {t.uncompressed}
               {hidden > 0 && <> · {format(t.hiddenMac, { count: hidden })}</>}
+              {skipped > 0 && <> · {plural(locale, skipped, t.skippedLinks)}</>}
             </p>
           </div>
           <button type="button" className="btn btn-ghost min-h-9 px-2.5 text-sm" onClick={reset} disabled={saving}>
@@ -276,7 +303,7 @@ export function ExtractZipTool({ slug, input, messages: toolMessages }: ToolUiPr
         <div className="card">
           <ul className="divide-border divide-y" data-testid="entry-list">
             {visible.slice(0, VISIBLE_ROWS).map((e) => {
-              const problem = entryProblem(e);
+              const problem = entryProblem(e, archiveFormat);
               const slash = e.dir ? -1 : e.path.lastIndexOf("/");
               return (
                 <li key={e.index} className="flex items-center gap-3 px-3 py-2 sm:px-4" data-testid="zip-entry">

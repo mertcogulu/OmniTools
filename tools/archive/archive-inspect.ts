@@ -24,6 +24,8 @@ export interface ArchiveItem {
   link: string | null;
   /** The name tries to leave the extraction folder (".." parts, absolute or drive paths). */
   unsafe: boolean;
+  /** TAR: where the entry's data starts in the file. */
+  offset: number | null;
 }
 
 export interface Listing {
@@ -115,6 +117,7 @@ export async function listZipBlob(blob: Blob, maxEntries: number): Promise<Listi
       modified: e.modified,
       link: null,
       unsafe: isUnsafeName(e.rawName) || (!e.dir && !safePath(e.rawName)),
+      offset: null,
     })),
   };
 }
@@ -216,6 +219,7 @@ export async function listTarBlob(blob: Blob, maxEntries: number): Promise<Listi
       modified: mtime && Number.isFinite(mtime) ? new Date(mtime * 1000) : null,
       link,
       unsafe: isUnsafeName(name) || (link !== null && kind === "symlink" && isUnsafeName(link)),
+      offset: dataStart,
     });
     longName = null;
     longLink = null;

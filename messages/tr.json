@@ -132,8 +132,9 @@
       "unknown": "İşlem sırasında bir sorun oluştu. Dosyalarınız cihazınızdan hiç çıkmadı.",
       "output_too_large": "Sonuç, tarayıcıların çizebileceğinden büyük olur ({pixels} megapiksel veya kenar başına 16.384 piksel). Daha küçük bir boyut seçin.",
       "unsupported_output": "Tarayıcınız bu biçimde görsel kaydedemiyor. Chrome, Firefox, Safari veya Edge'in güncel bir sürümünü deneyin.",
-      "corrupt_archive": "Bu ZIP arşivi hasarlı görünüyor ve okunamadı.",
+      "corrupt_archive": "Bu arşiv hasarlı görünüyor ve okunamadı.",
       "too_many_entries": "Bu arşivde {max} öğeden fazlası var; tarayıcınızda güvenle listelenemeyecek kadar çok.",
+      "archive_too_large": "Açıldığında {size} sınırını aşar; tarayıcınızın güvenle tutabileceğinden fazla.",
       "encrypted_entry": "Bu dosya arşivin içinde parolayla korunuyor. Parolalı ZIP dosyaları henüz desteklenmiyor.",
       "unsupported_method": "Bu dosya desteklenmeyen bir sıkıştırma yöntemi kullanıyor (yalnızca standart ZIP yöntemi destekleniyor).",
       "qr_too_long": "Bu içerik tek bir QR kod için fazla uzun. Kısaltın veya daha düşük bir hata düzeltme seviyesi seçin."
@@ -353,7 +354,12 @@
       "emptyArchive": "Bu arşivde dosya yok.",
       "entryTooBig": "Tarayıcınızda açma sınırı olan {size} boyutundan büyük.",
       "downloadEntry": "{name} dosyasını indir",
-      "moreEntries": "…ve {count} öğe daha. Tüm dosyalar için “Tümünü bir klasöre kaydet”i kullanın."
+      "moreEntries": "…ve {count} öğe daha. Tüm dosyalar için “Tümünü bir klasöre kaydet”i kullanın.",
+      "compressionHintGzip": "Arşivin tamamı tek akış olarak sıkıştırılır; benzer dosyalar birlikte küçülür. Zaten sıkıştırılmış dosyalar (fotoğraf, video) pek küçülmez.",
+      "skippedLinks": {
+        "one": "{count} bağlantı atlandı (tarayıcılar bağlantı oluşturamaz)",
+        "other": "{count} bağlantı atlandı (tarayıcılar bağlantı oluşturamaz)"
+      }
     },
     "textTool": {
       "openFile": "Dosya aç",
@@ -9650,6 +9656,262 @@
         },
         "csv": "İçerik (CSV)",
         "note": "Boyutlar ve tarihler arşivin kaydettiği gibidir; hiçbir şey çıkarılmaz veya dosya verisiyle karşılaştırılmaz. ZIP saatlerinde saat dilimi yoktur ve kaydedildiği gibi gösterilir."
+      }
+    },
+    "create-tar": {
+      "name": "TAR oluştur",
+      "short": "Dosyaları ve klasörleri .tar arşivine paketleyin.",
+      "metaTitle": "TAR oluştur — dosyaları çevrimiçi .tar'a paketleyin, ücretsiz ve gizli",
+      "metaDescription": "Dosyaları ve klasörleri tarayıcınızda TAR arşivine paketleyin. Klasör yapısı, uzun ve Türkçe karakterli adlar ve tarihler korunur. Yükleme yok, kayıt yok.",
+      "keywords": [
+        "tar oluştur",
+        "çevrimiçi tar",
+        "tar arşivi oluşturma",
+        "klasörü tar yap",
+        "tar oluşturucu"
+      ],
+      "howTo": [
+        "Dosya veya klasör ekleyin.",
+        "Arşive bir ad verin.",
+        "TAR oluştur'u seçip indirin."
+      ],
+      "faq": [
+        {
+          "q": "TAR dosyası nedir?",
+          "a": "Dosyaları adları ve tarihleriyle art arda, sıkıştırmadan saklayan bir arşivdir. Linux ve macOS'ta dosyaları bir araya getirmenin olağan yoludur; küçültmek için gzip ile sıkıştırın (TAR.GZ)."
+        },
+        {
+          "q": "tar ve 7-Zip bunu açar mı?",
+          "a": "Evet. Standart bir POSIX (ustar) arşividir; çok uzun veya ASCII dışı adlar POSIX yöntemiyle (pax) saklanır ve GNU tar, bsdtar ve 7-Zip bunları okur."
+        },
+        {
+          "q": "İzinler korunuyor mu?",
+          "a": "Tarayıcılar dosya izinlerini veya sahiplerini göstermez; dosyalar sizin okuyup yazabileceğiniz biçimde (mod 644) saklanır."
+        },
+        {
+          "q": "Dosyalarım yükleniyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda olur; hiçbir şey sunucuya gönderilmez ve sayfa yüklendikten sonra çevrimdışı da çalışır."
+        }
+      ],
+      "ui": {
+        "addFiles": "Dosya ekle",
+        "dropTitle": "Dosyaları veya klasörleri buraya bırakın",
+        "action": "TAR oluştur",
+        "resultTitle": "TAR dosyanız hazır",
+        "defaultName": "arsiv"
+      }
+    },
+    "extract-tar": {
+      "name": "TAR çıkar",
+      "short": "Bir .tar arşivini açın ve içindeki dosyaları alın.",
+      "metaTitle": "TAR çıkar — .tar dosyalarını çevrimiçi açın, ücretsiz ve gizli",
+      "metaDescription": "TAR arşivlerini tarayıcınızda açın: içinde ne olduğunu görün, tek dosyaları indirin veya her şeyi bir klasöre kaydedin. Büyük arşivler de çalışır: yalnızca aldığınız dosyalar okunur. Yükleme yok.",
+      "keywords": [
+        "tar çıkar",
+        "tar dosyası açma",
+        "çevrimiçi untar",
+        "tar açıcı",
+        "tar dosyası aç"
+      ],
+      "howTo": [
+        "Bir .tar arşivi ekleyin.",
+        "İçeriğine göz atın.",
+        "Tek dosyaları indirin veya “Tümünü bir klasöre kaydet”i seçin."
+      ],
+      "faq": [
+        {
+          "q": "Çok büyük TAR dosyalarını açabilir mi?",
+          "a": "Evet. İçeriği listelemek için yalnızca başlıklar okunur; her dosya, onu aldığınızda doğrudan arşivden okunur."
+        },
+        {
+          "q": "Başkalarından gelen arşivleri açmak güvenli mi?",
+          "a": "Dosyalar asla çalıştırılmaz, yalnızca okunur. Klasörün dışına çıkmaya çalışan yollar (“../”) temizlenir. Bağlantılar oluşturulmaz; sayılır ve atlanır."
+        },
+        {
+          "q": ".tar.gz veya .tgz ne olacak?",
+          "a": "Bunlar sıkıştırılmıştır; TAR.GZ çıkar aracını kullanın. Bir .gz'yi paketini açmadan yalnızca sıkıştırmasını açmak için GZIP çıkar aracını kullanın."
+        },
+        {
+          "q": "Dosyalarım yükleniyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda olur; hiçbir şey sunucuya gönderilmez ve sayfa yüklendikten sonra çevrimdışı da çalışır."
+        }
+      ],
+      "ui": {
+        "addFiles": "Bir TAR arşivi ekle",
+        "dropTitle": "Bir TAR arşivini buraya bırakın"
+      }
+    },
+    "create-gzip": {
+      "name": "GZIP oluştur",
+      "short": "Tek bir dosyayı .gz olarak sıkıştırın.",
+      "metaTitle": "GZIP oluştur — dosyayı çevrimiçi .gz'ye sıkıştırın, ücretsiz ve gizli",
+      "metaDescription": "Herhangi bir dosyayı tarayıcınızda .gz olarak sıkıştırın; gzip komutu gibi adını ve tarihini başlıkta saklar. Normal veya en yüksek sıkıştırma. Yükleme yok.",
+      "keywords": [
+        "çevrimiçi gzip",
+        "gz olarak sıkıştır",
+        "gz dosyası oluştur",
+        "gzip sıkıştırıcı",
+        "gz online"
+      ],
+      "howTo": [
+        "Bir dosya ekleyin.",
+        "Normal veya en yüksek sıkıştırmayı seçin.",
+        "Sıkıştır'ı seçip .gz dosyasını indirin."
+      ],
+      "faq": [
+        {
+          "q": "Bir klasörü gzip'leyebilir miyim?",
+          "a": "GZIP tam olarak tek bir dosyayı sıkıştırır. Klasörler veya birden çok dosya için önce TAR'a paketleyen TAR.GZ oluştur aracını kullanın."
+        },
+        {
+          "q": "Sonuç gzip komutununkiyle aynı mı?",
+          "a": "gzip, 7-Zip ve her tarayıcının okuyabildiği standart bir GZIP dosyasıdır (RFC 1952). Sıkıştırıcılar farklı seçimler yaptığından baytlar yerel gzip'inizden farklı olabilir, ama içerik aynıdır."
+        },
+        {
+          "q": "Dosyam neden küçülmedi?",
+          "a": "Fotoğraflar, videolar, ZIP'ler ve zaten sıkıştırılmış diğer biçimlerde neredeyse hiç tekrar kalmamıştır; gzip onları küçültemez."
+        },
+        {
+          "q": "Dosyalarım yükleniyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda olur; hiçbir şey sunucuya gönderilmez ve sayfa yüklendikten sonra çevrimdışı da çalışır."
+        }
+      ],
+      "ui": {
+        "addFiles": "Dosya ekle",
+        "dropTitle": "Bir dosyayı buraya bırakın",
+        "hint": "Her türden tek bir dosya. Birden çok dosyayı veya bir klasörü paketlemek için TAR.GZ oluştur aracını kullanın.",
+        "action": "Sıkıştır",
+        "progress": "{total} verinin {done} kadarı sıkıştırıldı…",
+        "resultTitle": ".gz dosyanız hazır"
+      }
+    },
+    "extract-gzip": {
+      "name": "GZIP çıkar",
+      "short": "Bir .gz dosyasını açıp özgün dosyayı geri alın.",
+      "metaTitle": "GZIP çıkar — .gz dosyalarını çevrimiçi açın, ücretsiz ve gizli",
+      "metaDescription": ".gz dosyalarını tarayıcınızda açın ve özgün dosyayı, içinde saklanan adıyla geri alın. Çok parçalı .gz dosyaları da çalışır. Yükleme yok, kayıt yok.",
+      "keywords": [
+        "gz çıkar",
+        "gz dosyası açma",
+        "çevrimiçi gunzip",
+        "gz aç",
+        "gz açıcı"
+      ],
+      "howTo": [
+        "Bir .gz dosyası ekleyin.",
+        "Hemen açılır.",
+        "Özgün dosyayı indirin."
+      ],
+      "faq": [
+        {
+          "q": "Dosya adı nereden geliyor?",
+          "a": "Dosya bir ad saklamışsa GZIP başlığından (gzip komutu saklar). Saklamamışsa “.gz” olmadan .gz dosyasının adıdır; .tgz, .tar olur."
+        },
+        {
+          "q": "Sonuç bir TAR ise?",
+          "a": "O zaman bu bir .tar.gz'ydi. .tar dosyasını indirebilir veya içindeki dosyaları doğrudan almak için özgün dosyayı TAR.GZ çıkar aracıyla açabilirsiniz."
+        },
+        {
+          "q": "Boyut sınırı var mı?",
+          "a": "Sonuç en fazla 2 GB olabilir; çünkü siz indirene kadar tarayıcınızın belleğinde tutulur."
+        },
+        {
+          "q": "Dosyalarım yükleniyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda olur; hiçbir şey sunucuya gönderilmez ve sayfa yüklendikten sonra çevrimdışı da çalışır."
+        }
+      ],
+      "ui": {
+        "addFiles": ".gz dosyası ekle",
+        "dropTitle": "Bir .gz dosyasını buraya bırakın",
+        "hint": "Kabul edilen: .gz ve .tgz. Eklediğiniz anda açılır.",
+        "action": "Aç",
+        "progress": "{total} verinin {done} kadarı açıldı…",
+        "resultTitle": "Dosyanız açıldı",
+        "tarHint": "Sonuç bir TAR arşivi.",
+        "tarLink": "İçindeki dosyalar için .tar.gz dosyasını TAR.GZ çıkar aracıyla açın."
+      }
+    },
+    "create-tar-gz": {
+      "name": "TAR.GZ oluştur",
+      "short": "Dosyaları ve klasörleri sıkıştırılmış .tar.gz'ye paketleyin.",
+      "metaTitle": "TAR.GZ oluştur — dosyaları çevrimiçi .tar.gz'ye sıkıştırın, ücretsiz",
+      "metaDescription": "Dosyaları ve klasörleri tarayıcınızda gzip ile sıkıştırılmış TAR'a (.tar.gz, tarball) paketleyin; klasör yapısı ve tarihler korunur. Yükleme yok, kayıt yok.",
+      "keywords": [
+        "tar.gz oluştur",
+        "çevrimiçi tar gz",
+        "tarball oluşturma",
+        "klasörü tar.gz yap",
+        "tgz oluşturucu"
+      ],
+      "howTo": [
+        "Dosya veya klasör ekleyin.",
+        "Normal veya en yüksek sıkıştırmayı seçin.",
+        "TAR.GZ oluştur'u seçip indirin."
+      ],
+      "faq": [
+        {
+          "q": "TAR.GZ mi ZIP mi?",
+          "a": "TAR.GZ her şeyi tek akış olarak sıkıştırır; bu yüzden çok sayıda benzer dosya (kod, günlük, metin) genellikle ZIP'tekinden daha küçük olur. ZIP ise tek tek dosyaları geri kalanını açmadan çıkarmaya izin verir ve Windows'ta yerleşiktir."
+        },
+        {
+          "q": "Nasıl açarım?",
+          "a": "macOS ve Linux'ta çift tıklayın veya tar -xzf çalıştırın. Windows 10 ve 11'de terminalde tar -xf çalışır; 7-Zip de açar. Ya da buradaki TAR.GZ çıkar aracını kullanın."
+        },
+        {
+          "q": "En yüksek sıkıştırma neyi değiştirir?",
+          "a": "Tekrarları daha çok arar: biraz daha küçük, belirgin şekilde daha yavaş. Arşiv aynı şekilde açılır."
+        },
+        {
+          "q": "Dosyalarım yükleniyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda olur; hiçbir şey sunucuya gönderilmez ve sayfa yüklendikten sonra çevrimdışı da çalışır."
+        }
+      ],
+      "ui": {
+        "addFiles": "Dosya ekle",
+        "dropTitle": "Dosyaları veya klasörleri buraya bırakın",
+        "action": "TAR.GZ oluştur",
+        "resultTitle": "TAR.GZ dosyanız hazır",
+        "defaultName": "arsiv"
+      }
+    },
+    "extract-tar-gz": {
+      "name": "TAR.GZ çıkar",
+      "short": "Bir .tar.gz veya .tgz arşivini açın ve içindeki dosyaları alın.",
+      "metaTitle": "TAR.GZ çıkar — .tar.gz ve .tgz dosyalarını çevrimiçi açın, ücretsiz",
+      "metaDescription": ".tar.gz ve .tgz arşivlerini (tarball) tarayıcınızda açın: içinde ne olduğunu görün, tek dosyaları indirin veya her şeyi bir klasöre kaydedin. Yükleme yok, kayıt yok.",
+      "keywords": [
+        "tar.gz çıkar",
+        "tgz dosyası açma",
+        "çevrimiçi tar gz açma",
+        "tar.gz açıcı",
+        "tarball açma"
+      ],
+      "howTo": [
+        "Bir .tar.gz veya .tgz arşivi ekleyin.",
+        "Sıkıştırması açılırken bekleyin, sonra içeriğine göz atın.",
+        "Tek dosyaları indirin veya “Tümünü bir klasöre kaydet”i seçin."
+      ],
+      "faq": [
+        {
+          "q": "Açmak neden biraz sürüyor?",
+          "a": ".tar.gz tek akış olarak sıkıştırılır; liste bilinmeden önce baştan sona açılması gerekir. Sonrasında dosyaları almak anında olur."
+        },
+        {
+          "q": "Boyut sınırı var mı?",
+          "a": "Sıkıştırılmış hâlde en fazla 1 GB ve açıldığında en fazla 2 GB; çünkü açılan arşiv açık kaldığı sürece tarayıcınızın belleğinde tutulur."
+        },
+        {
+          "q": "Başkalarından gelen arşivleri açmak güvenli mi?",
+          "a": "Dosyalar asla çalıştırılmaz, yalnızca okunur. Klasörün dışına çıkmaya çalışan yollar (“../”) temizlenir. Bağlantılar oluşturulmaz; sayılır ve atlanır."
+        },
+        {
+          "q": "Dosyalarım yükleniyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda olur; hiçbir şey sunucuya gönderilmez ve sayfa yüklendikten sonra çevrimdışı da çalışır."
+        }
+      ],
+      "ui": {
+        "addFiles": "Bir TAR.GZ arşivi ekle",
+        "dropTitle": "Bir TAR.GZ arşivini buraya bırakın"
       }
     }
   }

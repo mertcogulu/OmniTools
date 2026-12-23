@@ -56,10 +56,11 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **CSS formatter, CSS minifier** | ✅ released |
 | **HTTP status code reference** | ✅ released |
 | **MIME type reference, Compare binary files, Inspect archive contents** | ✅ released |
+| **Create TAR, Extract TAR, Create GZIP, Extract GZIP, Create TAR.GZ, Extract TAR.GZ** | ✅ released |
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **164** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **336**.
+Released tools: **170** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **330**.
 
 | Tool | What it does |
 |---|---|
@@ -78,6 +79,7 @@ Released tools: **164** (PDF, PDF conversion, images, archives, text, developer,
 | Compress JPG | Quality and optional longest side; never makes a file bigger |
 | Create ZIP | Any files or whole folders (paths and dates kept); photos and videos stored, not recompressed |
 | Extract ZIP | Lists contents safely, single-file downloads, "Save all to a folder" in Chrome/Edge |
+| TAR, TAR.GZ, GZIP | Create POSIX TARs (pax for long or non-ASCII names) and gzipped tarballs from files and folders; extract TARs of any size by reading only headers, and TAR.GZ up to 2 GB unpacked, with the same safe paths and folder saving as ZIP; gzip or gunzip single files, keeping the stored name |
 | Word counter | Words, characters, sentences, paragraphs and reading time, in any language |
 | JSON formatter | Format, minify, sort keys, validate; exact error line and column; numbers kept exactly |
 | QR code generator | Text, links, Wi-Fi, e-mail, phone; error correction, colours; PNG and SVG; static codes |

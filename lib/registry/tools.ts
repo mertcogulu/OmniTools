@@ -2366,10 +2366,98 @@ export const TOOLS: readonly ToolDefinition[] = [
     privacyVerified: true, // tests/e2e/mime-binary-archive.spec.ts
     icon: "PackageSearch",
     // Only the ZIP central directory or the TAR headers are read.
-    input: { type: "files", kinds: ["zip"], extensions: [".zip", ".tar", ".jar", ".apk", ".epub", ".docx", ".xlsx", ".pptx", ".odt", ".ods", ".odp"], mimeTypes: ["application/zip", "application/x-zip-compressed", "application/x-tar"], minFiles: 1, maxFiles: 1, maxFileBytes: 64 * GB, maxTotalBytes: 64 * GB },
+    input: { type: "files", kinds: ["zip", "tar"], extensions: [".zip", ".tar", ".jar", ".apk", ".epub", ".docx", ".xlsx", ".pptx", ".odt", ".ods", ".odp"], mimeTypes: ["application/zip", "application/x-zip-compressed", "application/x-tar"], minFiles: 1, maxFiles: 1, maxFileBytes: 64 * GB, maxTotalBytes: 64 * GB },
     output: { type: "report" },
     engine: { library: "Tulyra ZIP and TAR readers", license: "Own code (project license)", worker: false },
     related: ["extract-zip", "create-zip", "file-size-analyzer"],
     tests: ["tests/unit/mime-binary-archive.test.ts", "tests/e2e/mime-binary-archive.spec.ts"],
+  },
+  {
+    id: "T103",
+    slug: "create-tar",
+    category: "archive-files",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/tar-gzip.spec.ts
+    icon: "Package",
+    // The archive is built in memory: keep it at 2 GB like Create ZIP.
+    input: { type: "files", kinds: ["any"], extensions: [], mimeTypes: [], minFiles: 1, maxFiles: 10_000, maxFileBytes: 2 * GB, maxTotalBytes: 2 * GB },
+    output: { type: "file", mimeType: "application/x-tar", extension: ".tar" },
+    engine: { library: "Tulyra TAR writer", license: "Own code (project license)", worker: true },
+    related: ["extract-tar", "create-tar-gz", "create-zip"],
+    tests: ["tests/unit/tar-gzip.test.ts", "tests/e2e/tar-gzip.spec.ts"],
+  },
+  {
+    id: "T104",
+    slug: "extract-tar",
+    category: "archive-files",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/tar-gzip.spec.ts
+    icon: "Archive",
+    // Only headers are read; each file is a slice of the archive, so size isn't held in memory.
+    input: { type: "files", kinds: ["tar"], extensions: [".tar"], mimeTypes: ["application/x-tar"], minFiles: 1, maxFiles: 1, maxFileBytes: 64 * GB, maxTotalBytes: 64 * GB },
+    output: { type: "file", mimeType: "application/octet-stream", extension: "*" },
+    engine: { library: "Tulyra TAR reader", license: "Own code (project license)", worker: true },
+    related: ["create-tar", "extract-tar-gz", "inspect-archive-contents"],
+    tests: ["tests/unit/tar-gzip.test.ts", "tests/e2e/tar-gzip.spec.ts"],
+  },
+  {
+    id: "T105",
+    slug: "create-gzip",
+    category: "archive-files",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/tar-gzip.spec.ts
+    icon: "Maximize2",
+    input: { type: "files", kinds: ["any"], extensions: [], mimeTypes: [], minFiles: 1, maxFiles: 1, maxFileBytes: 2 * GB, maxTotalBytes: 2 * GB },
+    output: { type: "file", mimeType: "application/gzip", extension: ".gz" },
+    engine: { library: "fflate 0.8.4 (gzip)", license: "MIT", worker: true },
+    related: ["extract-gzip", "create-tar-gz", "create-zip"],
+    tests: ["tests/unit/tar-gzip.test.ts", "tests/e2e/tar-gzip.spec.ts"],
+  },
+  {
+    id: "T106",
+    slug: "extract-gzip",
+    category: "archive-files",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/tar-gzip.spec.ts
+    icon: "Expand",
+    // The result is held in memory until downloaded; it may unpack to at most 2 GB.
+    input: { type: "files", kinds: ["gzip"], extensions: [".gz", ".tgz"], mimeTypes: ["application/gzip", "application/x-gzip"], minFiles: 1, maxFiles: 1, maxFileBytes: 1 * GB, maxTotalBytes: 1 * GB },
+    output: { type: "file", mimeType: "application/octet-stream", extension: "*" },
+    engine: { library: "fflate 0.8.4 (gunzip)", license: "MIT", worker: true },
+    related: ["create-gzip", "extract-tar-gz", "extract-zip"],
+    tests: ["tests/unit/tar-gzip.test.ts", "tests/e2e/tar-gzip.spec.ts"],
+  },
+  {
+    id: "T107",
+    slug: "create-tar-gz",
+    category: "archive-files",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/tar-gzip.spec.ts
+    icon: "PackagePlus",
+    input: { type: "files", kinds: ["any"], extensions: [], mimeTypes: [], minFiles: 1, maxFiles: 10_000, maxFileBytes: 2 * GB, maxTotalBytes: 2 * GB },
+    output: { type: "file", mimeType: "application/gzip", extension: ".tar.gz" },
+    engine: { library: "Tulyra TAR writer · fflate 0.8.4 (gzip)", license: "Own code (project license) · MIT", worker: true },
+    related: ["extract-tar-gz", "create-tar", "create-zip"],
+    tests: ["tests/unit/tar-gzip.test.ts", "tests/e2e/tar-gzip.spec.ts"],
+  },
+  {
+    id: "T108",
+    slug: "extract-tar-gz",
+    category: "archive-files",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/tar-gzip.spec.ts
+    icon: "FolderOpen",
+    // Decompressed once when opened and held in memory: at most 2 GB unpacked.
+    input: { type: "files", kinds: ["gzip"], extensions: [".tar.gz", ".tgz", ".gz"], mimeTypes: ["application/gzip", "application/x-gzip"], minFiles: 1, maxFiles: 1, maxFileBytes: 1 * GB, maxTotalBytes: 1 * GB },
+    output: { type: "file", mimeType: "application/octet-stream", extension: "*" },
+    engine: { library: "Tulyra TAR reader · fflate 0.8.4 (gunzip)", license: "Own code (project license) · MIT", worker: true },
+    related: ["create-tar-gz", "extract-tar", "extract-gzip"],
+    tests: ["tests/unit/tar-gzip.test.ts", "tests/e2e/tar-gzip.spec.ts"],
   },
 ];

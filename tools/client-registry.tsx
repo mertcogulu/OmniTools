@@ -176,6 +176,12 @@ const loaders = {
   "mime-type-reference": dynamic(() => import("./web/MimeTypeTool").then((m) => m.MimeTypeTool), { ssr: false, loading: () => <ToolLoading /> }),
   "compare-binary-files": dynamic(() => import("./archive/BinaryArchiveTools").then((m) => m.CompareBinaryTool), { ssr: false, loading: () => <ToolLoading /> }),
   "inspect-archive-contents": dynamic(() => import("./archive/BinaryArchiveTools").then((m) => m.InspectArchiveTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "create-tar": dynamic(() => import("./archive/CreateZipTool").then((m) => m.CreateTarTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "extract-tar": dynamic(() => import("./archive/ExtractZipTool").then((m) => m.ExtractTarTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "create-gzip": dynamic(() => import("./archive/GzipTool").then((m) => m.CreateGzipTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "extract-gzip": dynamic(() => import("./archive/GzipTool").then((m) => m.ExtractGzipTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "create-tar-gz": dynamic(() => import("./archive/CreateZipTool").then((m) => m.CreateTarGzTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "extract-tar-gz": dynamic(() => import("./archive/ExtractZipTool").then((m) => m.ExtractTarGzTool), { ssr: false, loading: () => <ToolLoading /> }),
   "qr-code-generator": dynamic(() => import("./qr/QrTool").then((m) => m.QrTool), { ssr: false, loading: () => <ToolLoading /> }),
 } as unknown as Record<string, ComponentType<ToolUiProps<InputSpec>>>;
 

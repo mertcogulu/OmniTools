@@ -1,8 +1,9 @@
 "use client";
 
 /**
- * Create ZIP: any files or whole folders (paths kept) packed into one .zip in
- * the archive worker. Nothing is read until "Create ZIP" is chosen.
+ * Create ZIP, TAR and TAR.GZ: any files or whole folders (paths kept) packed
+ * into one archive in the archive worker. Nothing is read until the action
+ * button is chosen.
  */
 import { CircleAlert, CircleCheck, Download, FileIcon, LoaderCircle, RotateCcw, X } from "lucide-react";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
@@ -17,7 +18,12 @@ import { sanitizeFileName } from "@/lib/validation/files";
 import { relativePath } from "@/lib/validation/relative-path";
 import type { ToolUiProps } from "@/tools/types";
 import { createArchiveClient } from "./client";
+import type { ArchiveFormatId } from "./worker-api";
 import type { ZipLevel } from "./zip-writer";
+
+const EXTENSION: Record<ArchiveFormatId, string> = { zip: ".zip", tar: ".tar", tgz: ".tar.gz" };
+/** Compression choices per format: a TAR is never compressed, gzip has no "store". */
+const LEVELS: Record<ArchiveFormatId, readonly ZipLevel[]> = { zip: ["normal", "max", "store"], tar: [], tgz: ["normal", "max"] };
 
 interface Item {
   id: string;
@@ -41,7 +47,11 @@ function commonFolder(paths: string[]): string | null {
   return tops.size === 1 ? [...tops][0] : null;
 }
 
-export function CreateZipTool({ slug, input, messages: toolMessages }: ToolUiProps) {
+export const CreateZipTool = (props: ToolUiProps) => <CreateArchiveTool {...props} format="zip" />;
+export const CreateTarTool = (props: ToolUiProps) => <CreateArchiveTool {...props} format="tar" />;
+export const CreateTarGzTool = (props: ToolUiProps) => <CreateArchiveTool {...props} format="tgz" />;
+
+function CreateArchiveTool({ slug, input, messages: toolMessages, format: archiveFormat }: ToolUiProps & { format: ArchiveFormatId }) {
   const ui = (toolMessages as Messages["tools"]["create-zip"]).ui;
   const { locale, common } = useI18n();
   const t = common.zipTool;
@@ -126,10 +136,10 @@ export function CreateZipTool({ slug, input, messages: toolMessages }: ToolUiPro
     try {
       const blob = await clientRef.current.call(
         "create",
-        { inputs: items.map((i) => ({ file: i.file, path: i.path, lastModified: i.file.lastModified })), level },
+        { inputs: items.map((i) => ({ file: i.file, path: i.path, lastModified: i.file.lastModified })), level, format: archiveFormat },
         { signal: controller.signal, onProgress: (done, total) => setPhase({ kind: "working", done, total }) },
       );
-      setPhase({ kind: "done", url: URL.createObjectURL(blob), name: sanitizeFileName(outputName, ".zip", "archive"), size: blob.size });
+      setPhase({ kind: "done", url: URL.createObjectURL(blob), name: sanitizeFileName(outputName, EXTENSION[archiveFormat], "archive"), size: blob.size });
       recordRecent(slug);
     } catch (err) {
       const e = ToolError.from(err);
@@ -242,18 +252,20 @@ export function CreateZipTool({ slug, input, messages: toolMessages }: ToolUiPro
 
       {items.length > 0 && (
         <div className="card space-y-5 p-4 sm:p-5">
-          <fieldset disabled={working}>
-            <legend className="mb-2 text-sm font-semibold">{t.compression}</legend>
-            <div className="flex flex-wrap gap-x-5 gap-y-2">
-              {(["normal", "max", "store"] as const).map((l) => (
-                <label key={l} className="flex items-center gap-2 text-sm">
-                  <input type="radio" name="zip-level" checked={level === l} onChange={() => setLevel(l)} className="accent-[var(--color-accent)] size-4" />
-                  {t.levels[l]}
-                </label>
-              ))}
-            </div>
-            <p className="text-muted mt-2 text-xs">{t.compressionHint}</p>
-          </fieldset>
+          {LEVELS[archiveFormat].length > 0 && (
+            <fieldset disabled={working}>
+              <legend className="mb-2 text-sm font-semibold">{t.compression}</legend>
+              <div className="flex flex-wrap gap-x-5 gap-y-2">
+                {LEVELS[archiveFormat].map((l) => (
+                  <label key={l} className="flex items-center gap-2 text-sm">
+                    <input type="radio" name="zip-level" checked={level === l} onChange={() => setLevel(l)} className="accent-[var(--color-accent)] size-4" />
+                    {t.levels[l]}
+                  </label>
+                ))}
+              </div>
+              <p className="text-muted mt-2 text-xs">{archiveFormat === "zip" ? t.compressionHint : t.compressionHintGzip}</p>
+            </fieldset>
+          )}
 
           <div className="max-w-sm">
             <label htmlFor={nameId} className="text-sm font-semibold">
@@ -268,7 +280,7 @@ export function CreateZipTool({ slug, input, messages: toolMessages }: ToolUiPro
                 disabled={working}
                 onChange={(e) => setTypedName(e.target.value)}
               />
-              <span className="text-muted text-sm">.zip</span>
+              <span className="text-muted text-sm">{EXTENSION[archiveFormat]}</span>
             </div>
           </div>
 

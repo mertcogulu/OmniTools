@@ -132,8 +132,9 @@
       "unknown": "Something went wrong while processing. Your files never left your device.",
       "output_too_large": "The result would be larger than browsers can draw ({pixels} megapixels or 16,384 pixels per side). Choose a smaller size.",
       "unsupported_output": "Your browser can't save images in this format. Try a current version of Chrome, Firefox, Safari or Edge.",
-      "corrupt_archive": "This ZIP archive appears to be damaged and couldn't be read.",
+      "corrupt_archive": "This archive appears to be damaged and couldn't be read.",
       "too_many_entries": "This archive has more than {max} entries, too many to list safely in your browser.",
+      "archive_too_large": "Unpacked, this would be larger than {size}, more than your browser can hold safely.",
       "encrypted_entry": "This file is password-protected inside the archive. Password-protected ZIP files aren't supported yet.",
       "unsupported_method": "This file uses a compression method that isn't supported (only the standard ZIP method is).",
       "qr_too_long": "This is too much content for one QR code. Shorten it, or choose a lower error correction level."
@@ -353,7 +354,12 @@
       "emptyArchive": "This archive contains no files.",
       "entryTooBig": "Larger than the {size} limit for extracting in your browser.",
       "downloadEntry": "Download {name}",
-      "moreEntries": "…and {count} more. Use “Save all to a folder” to get every file."
+      "moreEntries": "…and {count} more. Use “Save all to a folder” to get every file.",
+      "compressionHintGzip": "The whole archive is compressed as one stream, so similar files shrink together. Already-compressed files (photos, videos) barely shrink.",
+      "skippedLinks": {
+        "one": "{count} link skipped (browsers can't create links)",
+        "other": "{count} links skipped (browsers can't create links)"
+      }
     },
     "textTool": {
       "openFile": "Open a file",
@@ -9650,6 +9656,262 @@
         },
         "csv": "Contents (CSV)",
         "note": "Sizes and dates are as the archive records them; nothing is extracted or checked against the file data. ZIP times have no time zone and are shown as stored."
+      }
+    },
+    "create-tar": {
+      "name": "Create TAR",
+      "short": "Pack files and folders into a .tar archive.",
+      "metaTitle": "Create TAR — pack files into a .tar online, free and private",
+      "metaDescription": "Pack files and whole folders into a TAR archive in your browser. Folder structure, long and non-ASCII names and dates are kept. No upload, no sign-up.",
+      "keywords": [
+        "create tar",
+        "tar files online",
+        "make tar archive",
+        "folder to tar",
+        "tar creator"
+      ],
+      "howTo": [
+        "Add files or a folder.",
+        "Name the archive.",
+        "Choose Create TAR and download it."
+      ],
+      "faq": [
+        {
+          "q": "What is a TAR file?",
+          "a": "An archive that stores files one after another with their names and dates, without compression. It is the usual way to bundle files on Linux and macOS; gzip it (TAR.GZ) to make it smaller."
+        },
+        {
+          "q": "Will tar and 7-Zip open it?",
+          "a": "Yes. It is a standard POSIX (ustar) archive; very long or non-ASCII names are stored the POSIX way (pax), which GNU tar, bsdtar and 7-Zip all read."
+        },
+        {
+          "q": "Are permissions kept?",
+          "a": "Browsers don't expose file permissions or owners, so files are stored as readable and writable by you (mode 644)."
+        },
+        {
+          "q": "Are my files uploaded?",
+          "a": "No. Everything happens in your browser; nothing is sent to a server, and it keeps working offline once the page has loaded."
+        }
+      ],
+      "ui": {
+        "addFiles": "Add files",
+        "dropTitle": "Drop files or folders here",
+        "action": "Create TAR",
+        "resultTitle": "Your TAR is ready",
+        "defaultName": "archive"
+      }
+    },
+    "extract-tar": {
+      "name": "Extract TAR",
+      "short": "Open a .tar archive and get the files inside.",
+      "metaTitle": "Extract TAR — open .tar files online, free and private",
+      "metaDescription": "Open TAR archives in your browser: see what's inside, download single files or save everything to a folder. Large archives work: only the files you take are read. No upload.",
+      "keywords": [
+        "extract tar",
+        "open tar file",
+        "untar online",
+        "tar extractor",
+        "tar file opener"
+      ],
+      "howTo": [
+        "Add a .tar archive.",
+        "Look through its contents.",
+        "Download single files, or choose “Save all to a folder”."
+      ],
+      "faq": [
+        {
+          "q": "Can it open very large TAR files?",
+          "a": "Yes. Only the headers are read to list the contents, and each file is read straight from the archive when you take it."
+        },
+        {
+          "q": "Is it safe to open archives from others?",
+          "a": "Files are never run, only read. Paths that try to leave the folder (“../”) are cleaned. Links aren't created; they are counted and skipped."
+        },
+        {
+          "q": "What about .tar.gz or .tgz?",
+          "a": "Those are compressed; use Extract TAR.GZ. To decompress a .gz without unpacking it, use Extract GZIP."
+        },
+        {
+          "q": "Are my files uploaded?",
+          "a": "No. Everything happens in your browser; nothing is sent to a server, and it keeps working offline once the page has loaded."
+        }
+      ],
+      "ui": {
+        "addFiles": "Add a TAR archive",
+        "dropTitle": "Drop a TAR archive here"
+      }
+    },
+    "create-gzip": {
+      "name": "Create GZIP",
+      "short": "Compress a single file to .gz.",
+      "metaTitle": "Create GZIP — compress a file to .gz online, free and private",
+      "metaDescription": "Compress any single file to .gz in your browser, keeping its name and date in the header like the gzip command. Normal or maximum compression. No upload.",
+      "keywords": [
+        "gzip file online",
+        "compress to gz",
+        "create gz file",
+        "gzip compressor",
+        "gz online"
+      ],
+      "howTo": [
+        "Add one file.",
+        "Choose normal or maximum compression.",
+        "Choose Compress and download the .gz."
+      ],
+      "faq": [
+        {
+          "q": "Can I gzip a folder?",
+          "a": "GZIP compresses exactly one file. For folders or several files, use Create TAR.GZ, which packs them into a TAR first."
+        },
+        {
+          "q": "Is the result the same as the gzip command?",
+          "a": "It is a standard GZIP file (RFC 1952) that gzip, 7-Zip and every browser can read. Bytes may differ from your local gzip because compressors make different choices, but the content is identical."
+        },
+        {
+          "q": "Why didn't my file get smaller?",
+          "a": "Photos, videos, ZIPs and other already-compressed formats have little repetition left, so gzip can't shrink them."
+        },
+        {
+          "q": "Are my files uploaded?",
+          "a": "No. Everything happens in your browser; nothing is sent to a server, and it keeps working offline once the page has loaded."
+        }
+      ],
+      "ui": {
+        "addFiles": "Add a file",
+        "dropTitle": "Drop a file here",
+        "hint": "One file of any type. To pack several files or a folder, use Create TAR.GZ.",
+        "action": "Compress",
+        "progress": "Compressed {done} of {total}…",
+        "resultTitle": "Your .gz file is ready"
+      }
+    },
+    "extract-gzip": {
+      "name": "Extract GZIP",
+      "short": "Decompress a .gz file back to the original.",
+      "metaTitle": "Extract GZIP — decompress .gz files online, free and private",
+      "metaDescription": "Decompress .gz files in your browser and get the original file back, with the name stored inside. Multi-part .gz files work too. No upload, no sign-up.",
+      "keywords": [
+        "extract gz",
+        "open gz file",
+        "gunzip online",
+        "decompress gz",
+        "gz extractor"
+      ],
+      "howTo": [
+        "Add a .gz file.",
+        "It is decompressed right away.",
+        "Download the original file."
+      ],
+      "faq": [
+        {
+          "q": "Where does the file name come from?",
+          "a": "From the GZIP header, if the file stored one (the gzip command does). Otherwise it is the .gz name without “.gz”; .tgz becomes .tar."
+        },
+        {
+          "q": "What if the result is a TAR?",
+          "a": "Then it was a .tar.gz. You can download the .tar, or open the original with Extract TAR.GZ to get the files inside directly."
+        },
+        {
+          "q": "Is there a size limit?",
+          "a": "The result can be up to 2 GB, because it is held in your browser's memory until you download it."
+        },
+        {
+          "q": "Are my files uploaded?",
+          "a": "No. Everything happens in your browser; nothing is sent to a server, and it keeps working offline once the page has loaded."
+        }
+      ],
+      "ui": {
+        "addFiles": "Add a .gz file",
+        "dropTitle": "Drop a .gz file here",
+        "hint": "Accepted: .gz and .tgz. It is decompressed as soon as you add it.",
+        "action": "Decompress",
+        "progress": "Decompressed {done} of {total}…",
+        "resultTitle": "Your file is decompressed",
+        "tarHint": "The result is a TAR archive.",
+        "tarLink": "Open the .tar.gz with Extract TAR.GZ to get the files inside."
+      }
+    },
+    "create-tar-gz": {
+      "name": "Create TAR.GZ",
+      "short": "Pack files and folders into a compressed .tar.gz.",
+      "metaTitle": "Create TAR.GZ — compress files into a .tar.gz online, free",
+      "metaDescription": "Pack files and whole folders into a gzip-compressed TAR (.tar.gz, tarball) in your browser, with folder structure and dates kept. No upload, no sign-up.",
+      "keywords": [
+        "create tar.gz",
+        "tar gz online",
+        "make tarball",
+        "compress folder to tar.gz",
+        "tgz creator"
+      ],
+      "howTo": [
+        "Add files or a folder.",
+        "Choose normal or maximum compression.",
+        "Choose Create TAR.GZ and download it."
+      ],
+      "faq": [
+        {
+          "q": "TAR.GZ or ZIP?",
+          "a": "TAR.GZ compresses everything as one stream, so many similar files (code, logs, text) often end up smaller than in a ZIP. ZIP lets you open single files without unpacking the rest and is built into Windows."
+        },
+        {
+          "q": "How do I open it?",
+          "a": "On macOS and Linux, double-click it or run tar -xzf. On Windows 10 and 11, tar -xf works in a terminal, and 7-Zip opens it too. Or use Extract TAR.GZ here."
+        },
+        {
+          "q": "What does maximum compression change?",
+          "a": "It searches harder for repeats: a little smaller, noticeably slower. The archive opens the same way."
+        },
+        {
+          "q": "Are my files uploaded?",
+          "a": "No. Everything happens in your browser; nothing is sent to a server, and it keeps working offline once the page has loaded."
+        }
+      ],
+      "ui": {
+        "addFiles": "Add files",
+        "dropTitle": "Drop files or folders here",
+        "action": "Create TAR.GZ",
+        "resultTitle": "Your TAR.GZ is ready",
+        "defaultName": "archive"
+      }
+    },
+    "extract-tar-gz": {
+      "name": "Extract TAR.GZ",
+      "short": "Open a .tar.gz or .tgz archive and get the files inside.",
+      "metaTitle": "Extract TAR.GZ — open .tar.gz and .tgz files online, free",
+      "metaDescription": "Open .tar.gz and .tgz archives (tarballs) in your browser: see what's inside, download single files or save everything to a folder. No upload, no sign-up.",
+      "keywords": [
+        "extract tar.gz",
+        "open tgz file",
+        "untar gz online",
+        "tar.gz extractor",
+        "open tarball"
+      ],
+      "howTo": [
+        "Add a .tar.gz or .tgz archive.",
+        "Wait while it is decompressed, then look through its contents.",
+        "Download single files, or choose “Save all to a folder”."
+      ],
+      "faq": [
+        {
+          "q": "Why does opening take a moment?",
+          "a": "A .tar.gz is compressed as one stream, so it has to be decompressed from the start before the list is known. After that, taking files is instant."
+        },
+        {
+          "q": "Is there a size limit?",
+          "a": "Up to 1 GB compressed, unpacking to at most 2 GB, because the unpacked archive is held in your browser's memory while it is open."
+        },
+        {
+          "q": "Is it safe to open archives from others?",
+          "a": "Files are never run, only read. Paths that try to leave the folder (“../”) are cleaned. Links aren't created; they are counted and skipped."
+        },
+        {
+          "q": "Are my files uploaded?",
+          "a": "No. Everything happens in your browser; nothing is sent to a server, and it keeps working offline once the page has loaded."
+        }
+      ],
+      "ui": {
+        "addFiles": "Add a TAR.GZ archive",
+        "dropTitle": "Drop a TAR.GZ archive here"
       }
     }
   }
