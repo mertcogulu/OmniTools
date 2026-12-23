@@ -64,10 +64,11 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **Blur, Pixelate, Brightness, Contrast, Saturation** | ✅ released |
 | **Compress WebP, Image to grayscale PNG, Round image corners, Add border to image** | ✅ released |
 | **Image to Base64, Base64 to image, Image color picker** | ✅ released |
+| **View EXIF metadata, Remove EXIF metadata** | ✅ released |
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **198** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **302**.
+Released tools: **200** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **300**.
 
 | Tool | What it does |
 |---|---|
@@ -86,6 +87,7 @@ Released tools: **198** (PDF, PDF conversion, images, archives, text, developer,
 | Blur, pixelate, brightness, contrast, saturation | One slider each, live thumbnail preview; CSS-filter formulas; blur and pixelate weighted by transparency |
 | Compress WebP, grayscale PNG, round corners, border | WebP never made bigger; corners transparent (JPG becomes PNG); border added outside, transparency inside kept |
 | Image ⇄ Base64, color picker | Data URI, HTML, CSS or Markdown snippets; pasted data checked by content; exact full-size pixel colors as HEX, RGB, HSL, keyboard picking |
+| View and remove EXIF | Camera, exposure, dates, GPS, serials, thumbnails with a privacy summary; lossless removal from JPG, PNG and WebP, keeping orientation and color profile by default |
 | Resize image | JPG/PNG/WebP by percent, width, height, box or exact size; batch, keeps format |
 | Crop image | Draggable frame, aspect presets, exact pixels, keyboard support |
 | Compress JPG | Quality and optional longest side; never makes a file bigger |
