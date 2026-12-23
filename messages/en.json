@@ -12905,6 +12905,77 @@
         "resultTitle": "Metadata removed",
         "run": "Remove metadata"
       }
+    },
+    "add-pdf-page-numbers": {
+      "name": "Add PDF page numbers",
+      "short": "Number the pages of a PDF: position, format, start page and number.",
+      "metaTitle": "Add page numbers to PDF — free, private, any position",
+      "metaDescription": "Add page numbers to a PDF: top or bottom, left, centre or right, formats like “Page 1 of 9”, skip a cover, start at any number. Works on rotated pages. No upload.",
+      "keywords": [
+        "add page numbers to pdf",
+        "pdf page numbering",
+        "number pdf pages",
+        "pdf page number online",
+        "insert page numbers pdf"
+      ],
+      "howTo": [
+        "Choose a PDF.",
+        "Pick the position, format and the page to start on.",
+        "Add the numbers, check the preview and download the PDF."
+      ],
+      "faq": [
+        {
+          "q": "Is my PDF uploaded?",
+          "a": "No. The numbers are added in your browser; the PDF never leaves your device."
+        },
+        {
+          "q": "Can I leave the cover without a number?",
+          "a": "Yes. Set “Start on page” to 2; numbering then starts at the first number you choose."
+        },
+        {
+          "q": "Why can't I use Turkish or Cyrillic letters?",
+          "a": "Numbers are written with Helvetica, a font every PDF reader has, which covers Western European letters only. Digits and Latin text always work."
+        },
+        {
+          "q": "Does it change anything else?",
+          "a": "No. The numbers are added on top of each page; text, images, links, forms and bookmarks stay as they were."
+        }
+      ],
+      "ui": {
+        "position": "Position",
+        "positions": {
+          "top-left": "Top left",
+          "top-center": "Top centre",
+          "top-right": "Top right",
+          "bottom-left": "Bottom left",
+          "bottom-center": "Bottom centre",
+          "bottom-right": "Bottom right"
+        },
+        "mirror": "Swap left and right on even pages (for printing as a book)",
+        "format": "Format",
+        "custom": "Custom text…",
+        "customLabel": "Custom page number text",
+        "customHint": "Use {n} for the page number and {total} for the last number. Latin letters only: the standard PDF font has no Turkish ş, ğ, ı, İ or Cyrillic.",
+        "needsN": "Add {n} where the page number goes.",
+        "unsupportedChars": "These characters aren't in the standard PDF font: {chars}",
+        "example": "First number: {text}",
+        "fromPage": "Start on page",
+        "startAt": "First number",
+        "size": "Size",
+        "margin": "Distance from the edge",
+        "margins": {
+          "small": "Small",
+          "medium": "Medium",
+          "large": "Large"
+        },
+        "color": "Colour",
+        "run": "Add page numbers",
+        "resultTitle": "Page numbers added",
+        "numberedSummary": "{count} of {total} pages numbered",
+        "previewAlt": "Page {page} of the new PDF",
+        "changeSettings": "Change settings",
+        "suffix": "-numbered"
+      }
     }
   }
 }

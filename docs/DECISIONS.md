@@ -985,3 +985,13 @@ dictionary, all XMP and all /PieceInfo; Edit rewrites the standard fields (empty
 keeps custom entries, and removes the catalog's XMP because readers prefer it and would keep
 showing the old values. Files are loaded without pdf-lib's automatic producer and date stamps.
 E2E tests check the result with PDF.js, an independent reader, and search the raw bytes.
+
+## D-074 — PDF page numbers: placed on the page as shown, standard font only (2026-12-23)
+T011 draws the numbers with pdf-lib into the existing document, so forms, links, bookmarks and
+metadata stay. Positions are computed on the page as a reader shows it, inside the crop box and
+after /Rotate, then mapped back to page space with the text turned to read upright; unit tests
+measure where PDF.js shows each number on plain, rotated (90/180/270) and cropped pages. Text uses
+Helvetica, one of the 14 standard fonts every reader has, so no font file is added; it covers
+Windows-1252 only, so letters such as Turkish ş, ğ, ı, İ and Cyrillic are refused with a clear
+message while typing (a pure check, tested to agree with pdf-lib's encoder) instead of producing
+missing glyphs. Embedding a Unicode font would need a font file and its license review.

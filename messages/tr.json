@@ -12905,6 +12905,77 @@
         "resultTitle": "Meta veriler kaldırıldı",
         "run": "Meta verileri kaldır"
       }
+    },
+    "add-pdf-page-numbers": {
+      "name": "PDF'ye sayfa numarası ekle",
+      "short": "PDF sayfalarını numaralandırın: konum, biçim, başlangıç sayfası ve numarası.",
+      "metaTitle": "PDF'ye sayfa numarası ekle — ücretsiz, gizli, istediğiniz konumda",
+      "metaDescription": "PDF'ye sayfa numarası ekleyin: üstte veya altta, solda, ortada veya sağda, “1 / 9” gibi biçimler, kapak sayfasını atlama, istediğiniz numaradan başlama. Döndürülmüş sayfalarda da çalışır. Yükleme yok.",
+      "keywords": [
+        "pdf sayfa numarası ekleme",
+        "pdf sayfa numaralandırma",
+        "pdf sayfalarını numaralandır",
+        "pdf sayfa numarası online",
+        "pdf'ye numara ekleme"
+      ],
+      "howTo": [
+        "Bir PDF seçin.",
+        "Konumu, biçimi ve başlanacak sayfayı seçin.",
+        "Numaraları ekleyin, önizlemeye bakın ve PDF'yi indirin."
+      ],
+      "faq": [
+        {
+          "q": "PDF'im yükleniyor mu?",
+          "a": "Hayır. Numaralar tarayıcınızda eklenir; PDF cihazınızdan hiç çıkmaz."
+        },
+        {
+          "q": "Kapak sayfasını numarasız bırakabilir miyim?",
+          "a": "Evet. “Başlangıç sayfası”nı 2 yapın; numaralandırma seçtiğiniz ilk numarayla başlar."
+        },
+        {
+          "q": "Neden Türkçe veya Kiril harfleri kullanamıyorum?",
+          "a": "Numaralar her PDF okuyucuda bulunan Helvetica yazı tipiyle yazılır; bu yazı tipi yalnızca Batı Avrupa harflerini içerir. Rakamlar ve Latin metin her zaman çalışır."
+        },
+        {
+          "q": "Başka bir şeyi değiştiriyor mu?",
+          "a": "Hayır. Numaralar her sayfanın üstüne eklenir; metin, görseller, bağlantılar, formlar ve yer imleri olduğu gibi kalır."
+        }
+      ],
+      "ui": {
+        "position": "Konum",
+        "positions": {
+          "top-left": "Sol üst",
+          "top-center": "Orta üst",
+          "top-right": "Sağ üst",
+          "bottom-left": "Sol alt",
+          "bottom-center": "Orta alt",
+          "bottom-right": "Sağ alt"
+        },
+        "mirror": "Çift sayfalarda sağ ve solu değiştir (kitap gibi basmak için)",
+        "format": "Biçim",
+        "custom": "Özel metin…",
+        "customLabel": "Özel sayfa numarası metni",
+        "customHint": "Sayfa numarası için {n}, son numara için {total} yazın. Yalnızca Latin harfleri: standart PDF yazı tipinde ş, ğ, ı, İ ve Kiril harfleri yok.",
+        "needsN": "Sayfa numarasının geleceği yere {n} ekleyin.",
+        "unsupportedChars": "Bu karakterler standart PDF yazı tipinde yok: {chars}",
+        "example": "İlk numara: {text}",
+        "fromPage": "Başlangıç sayfası",
+        "startAt": "İlk numara",
+        "size": "Boyut",
+        "margin": "Kenara uzaklık",
+        "margins": {
+          "small": "Az",
+          "medium": "Orta",
+          "large": "Çok"
+        },
+        "color": "Renk",
+        "run": "Sayfa numaralarını ekle",
+        "resultTitle": "Sayfa numaraları eklendi",
+        "numberedSummary": "{total} sayfanın {count} tanesi numaralandı",
+        "previewAlt": "Yeni PDF'nin {page}. sayfası",
+        "changeSettings": "Ayarları değiştir",
+        "suffix": "-numarali"
+      }
     }
   }
 }
