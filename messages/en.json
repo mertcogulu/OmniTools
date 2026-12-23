@@ -1364,6 +1364,11 @@
       "otherKept": "Kept as they are: {keys}.",
       "now": "Now",
       "working": "Working…"
+    },
+    "electrical": {
+      "enterNumber": "Enter a number; prefixes like k, m or µ are fine (4.7k, 20m).",
+      "between": "Enter a value from {min} to {max}.",
+      "enterList": "Enter one value per line, each 0 or more (prefixes like 4.7k are fine)."
     }
   },
   "home": {
@@ -13688,6 +13693,334 @@
         "unreachable": "Not reachable with the final alone.",
         "secured": "Already secured: any score on the final is enough.",
         "range": "Course grade with 0% on the final: {worst}% · with 100%: {best}%"
+      }
+    },
+    "ohms-law-calculator": {
+      "name": "Ohm's law calculator",
+      "short": "Find voltage, current, resistance and power from any two of them.",
+      "metaTitle": "Ohm's law calculator — volts, amps, ohms and watts",
+      "metaDescription": "Enter any two of voltage, current, resistance and power to get the other two, with SI prefixes like mA and kΩ. Free, private, no sign-up.",
+      "keywords": [
+        "ohms law calculator",
+        "voltage current resistance calculator",
+        "calculate resistance",
+        "watts volts amps calculator",
+        "v=ir calculator"
+      ],
+      "howTo": [
+        "Choose which two values you know.",
+        "Type them, with prefixes like m or k if you like.",
+        "Read the other two values."
+      ],
+      "faq": [
+        {
+          "q": "Is anything sent or saved?",
+          "a": "No. Everything is calculated in your browser; nothing you type is uploaded or stored."
+        },
+        {
+          "q": "Which formulas are used?",
+          "a": "V = I × R and P = V × I, rearranged for the two values you know; from power and resistance, V = √(P × R)."
+        },
+        {
+          "q": "Does it work for AC?",
+          "a": "For resistive loads, yes, with RMS voltage and current. For motors and other reactive loads use the electrical power calculator with a power factor."
+        },
+        {
+          "q": "Can I type 4.7k or 20m?",
+          "a": "Yes. Inputs accept SI prefixes: p, n, µ (or u), m (milli), k, M (mega), G, and resistor notation like 4k7. Results use the fitting prefix."
+        }
+      ],
+      "ui": {
+        "fields": {
+          "pair": "I know",
+          "V": "Voltage",
+          "I": "Current",
+          "R": "Resistance",
+          "P": "Power"
+        },
+        "options": {
+          "VI": "Voltage and current",
+          "VR": "Voltage and resistance",
+          "IR": "Current and resistance",
+          "PV": "Power and voltage",
+          "PI": "Power and current",
+          "PR": "Power and resistance"
+        },
+        "outputs": {
+          "V": "Voltage",
+          "I": "Current",
+          "R": "Resistance",
+          "P": "Power"
+        },
+        "notes": {
+          "invalid": "These values don't give a result; check that none is 0 where it divides."
+        }
+      }
+    },
+    "electrical-power-calculator": {
+      "name": "Electrical power calculator",
+      "short": "Watts from volts, amps and power factor, single- or three-phase.",
+      "metaTitle": "Electrical power calculator — watts, VA and var, single and three phase",
+      "metaDescription": "Calculate real power (W), apparent power (VA) and reactive power (var) from voltage, current and power factor, for single-phase or three-phase supplies. Free and private.",
+      "keywords": [
+        "electrical power calculator",
+        "watts calculator",
+        "three phase power calculator",
+        "kva calculator",
+        "amps to watts"
+      ],
+      "howTo": [
+        "Choose single- or three-phase.",
+        "Enter the voltage, current and power factor (1 for resistive loads).",
+        "Read real, apparent and reactive power."
+      ],
+      "faq": [
+        {
+          "q": "Is anything sent or saved?",
+          "a": "No. Everything is calculated in your browser; nothing you type is uploaded or stored."
+        },
+        {
+          "q": "Which voltage do I enter for three-phase?",
+          "a": "The line-to-line voltage, for example 400 V. Power is then √3 × V × I × power factor."
+        },
+        {
+          "q": "What is the power factor?",
+          "a": "The share of apparent power that does real work: 1 for heaters and bulbs, often 0.8–0.95 for motors."
+        },
+        {
+          "q": "Can I type 4.7k or 20m?",
+          "a": "Yes. Inputs accept SI prefixes: p, n, µ (or u), m (milli), k, M (mega), G, and resistor notation like 4k7. Results use the fitting prefix."
+        }
+      ],
+      "ui": {
+        "fields": {
+          "phase": "Supply",
+          "V": "Voltage",
+          "I": "Current",
+          "pf": "Power factor (0–1)"
+        },
+        "options": {
+          "single": "Single-phase",
+          "three": "Three-phase"
+        },
+        "outputs": {
+          "real": "Real power",
+          "apparent": "Apparent power",
+          "reactive": "Reactive power"
+        },
+        "notes": {
+          "invalid": "Enter a voltage and current above 0 and a power factor above 0 and up to 1."
+        }
+      }
+    },
+    "series-resistor-calculator": {
+      "name": "Series resistor calculator",
+      "short": "Add up resistors connected in series.",
+      "metaTitle": "Series resistor calculator — total resistance, free",
+      "metaDescription": "List resistor values, one per line, with prefixes like 4.7k or 1M, and get the total series resistance. Free and private.",
+      "keywords": [
+        "series resistor calculator",
+        "resistors in series",
+        "total resistance series",
+        "add resistors",
+        "series resistance"
+      ],
+      "howTo": [
+        "Enter each resistor value on its own line.",
+        "Use prefixes like k or M if you like.",
+        "Read the total resistance."
+      ],
+      "faq": [
+        {
+          "q": "Is anything sent or saved?",
+          "a": "No. Everything is calculated in your browser; nothing you type is uploaded or stored."
+        },
+        {
+          "q": "How is it calculated?",
+          "a": "In series, resistances add up: R = R1 + R2 + …"
+        },
+        {
+          "q": "Can I mix units?",
+          "a": "Yes. Each line can have its own prefix, for example 220, 4.7k and 1M."
+        },
+        {
+          "q": "Can I type 4.7k or 20m?",
+          "a": "Yes. Inputs accept SI prefixes: p, n, µ (or u), m (milli), k, M (mega), G, and resistor notation like 4k7. Results use the fitting prefix."
+        }
+      ],
+      "ui": {
+        "fields": {
+          "values": "Resistors (one per line)"
+        },
+        "outputs": {
+          "total": "Total resistance"
+        },
+        "notes": {
+          "count": "{count} resistors in series."
+        }
+      }
+    },
+    "parallel-resistor-calculator": {
+      "name": "Parallel resistor calculator",
+      "short": "Combine resistors connected in parallel.",
+      "metaTitle": "Parallel resistor calculator — equivalent resistance, free",
+      "metaDescription": "List resistor values, one per line, with prefixes like 4.7k, and get the equivalent parallel resistance. Free and private.",
+      "keywords": [
+        "parallel resistor calculator",
+        "resistors in parallel",
+        "equivalent resistance",
+        "parallel resistance formula",
+        "combine resistors"
+      ],
+      "howTo": [
+        "Enter each resistor value on its own line.",
+        "Use prefixes like k or M if you like.",
+        "Read the equivalent resistance."
+      ],
+      "faq": [
+        {
+          "q": "Is anything sent or saved?",
+          "a": "No. Everything is calculated in your browser; nothing you type is uploaded or stored."
+        },
+        {
+          "q": "How is it calculated?",
+          "a": "In parallel, the reciprocals add up: 1/R = 1/R1 + 1/R2 + … The result is always smaller than the smallest resistor."
+        },
+        {
+          "q": "What about two equal resistors?",
+          "a": "Two equal resistors in parallel give half the value: two 1 kΩ make 500 Ω."
+        },
+        {
+          "q": "Can I type 4.7k or 20m?",
+          "a": "Yes. Inputs accept SI prefixes: p, n, µ (or u), m (milli), k, M (mega), G, and resistor notation like 4k7. Results use the fitting prefix."
+        }
+      ],
+      "ui": {
+        "fields": {
+          "values": "Resistors (one per line)"
+        },
+        "outputs": {
+          "total": "Equivalent resistance"
+        },
+        "notes": {
+          "count": "{count} resistors in parallel.",
+          "short": "A 0 Ω branch shorts the others, so the total is 0 Ω."
+        }
+      }
+    },
+    "voltage-divider-calculator": {
+      "name": "Voltage divider calculator",
+      "short": "Output voltage of a two-resistor divider, with or without a load.",
+      "metaTitle": "Voltage divider calculator — Vout, current and power",
+      "metaDescription": "Enter the input voltage, R1 and R2 (and a load if any) to get the output voltage, divider current and the power in each resistor. Free and private.",
+      "keywords": [
+        "voltage divider calculator",
+        "resistor divider",
+        "vout calculator",
+        "voltage divider formula",
+        "divider with load"
+      ],
+      "howTo": [
+        "Enter the input voltage.",
+        "Enter R1 (top) and R2 (bottom), and the load if something is connected to the output.",
+        "Read the output voltage, current and power."
+      ],
+      "faq": [
+        {
+          "q": "Is anything sent or saved?",
+          "a": "No. Everything is calculated in your browser; nothing you type is uploaded or stored."
+        },
+        {
+          "q": "How is it calculated?",
+          "a": "Vout = Vin × R2 ÷ (R1 + R2). With a load, R2 is replaced by R2 in parallel with the load, which lowers Vout."
+        },
+        {
+          "q": "Which resistor is R1?",
+          "a": "R1 goes from the input to the output; R2 from the output to ground."
+        },
+        {
+          "q": "Can I type 4.7k or 20m?",
+          "a": "Yes. Inputs accept SI prefixes: p, n, µ (or u), m (milli), k, M (mega), G, and resistor notation like 4k7. Results use the fitting prefix."
+        }
+      ],
+      "ui": {
+        "fields": {
+          "vin": "Input voltage",
+          "r1": "R1 (top)",
+          "r2": "R2 (bottom)",
+          "load": "Load (optional)"
+        },
+        "outputs": {
+          "vout": "Output voltage",
+          "current": "Current through R1",
+          "pR1": "Power in R1",
+          "pR2": "Power in R2"
+        },
+        "notes": {
+          "ratio": "Ratio Vout / Vin: {ratio}",
+          "invalid": "Enter an input voltage of 0 or more and resistors above 0."
+        },
+        "hint": "Leave the load empty for an unloaded divider."
+      }
+    },
+    "led-resistor-calculator": {
+      "name": "LED resistor calculator",
+      "short": "Series resistor for one or more LEDs, rounded to a standard value.",
+      "metaTitle": "LED resistor calculator — series resistor, standard value and wattage",
+      "metaDescription": "Enter the supply voltage, LED forward voltage, current and number of LEDs in series to get the resistor, the next E12 or E24 standard value, the actual current and the power rating to buy. Free.",
+      "keywords": [
+        "led resistor calculator",
+        "led series resistor",
+        "resistor for led",
+        "led current limiting resistor",
+        "led calculator"
+      ],
+      "howTo": [
+        "Enter the supply voltage and the LED's forward voltage and current (from its datasheet).",
+        "Set how many LEDs are in series.",
+        "Read the standard resistor value and the power rating to use."
+      ],
+      "faq": [
+        {
+          "q": "Is anything sent or saved?",
+          "a": "No. Everything is calculated in your browser; nothing you type is uploaded or stored."
+        },
+        {
+          "q": "Why is the standard value higher than the exact one?",
+          "a": "It is rounded up to the next E12 or E24 value, so the current stays at or below what you entered."
+        },
+        {
+          "q": "Which wattage should the resistor have?",
+          "a": "At least twice the power it dissipates; the tool suggests the next common rating (1/8, 1/4, 1/2, 1 W …)."
+        },
+        {
+          "q": "Can I type 4.7k or 20m?",
+          "a": "Yes. Inputs accept SI prefixes: p, n, µ (or u), m (milli), k, M (mega), G, and resistor notation like 4k7. Results use the fitting prefix."
+        }
+      ],
+      "ui": {
+        "fields": {
+          "supply": "Supply voltage",
+          "forward": "LED forward voltage",
+          "current": "LED current",
+          "count": "LEDs in series",
+          "series": "Standard values"
+        },
+        "options": {
+          "E12": "E12 (10%)",
+          "E24": "E24 (5%)"
+        },
+        "outputs": {
+          "standard": "Standard resistor",
+          "exact": "Exact resistance",
+          "actual": "Current with the standard resistor",
+          "power": "Power in the resistor",
+          "rating": "Suggested rating"
+        },
+        "notes": {
+          "invalid": "Enter values above 0 and a whole number of LEDs.",
+          "supplyTooLow": "The supply is too low: the LEDs need {needed} V together. Use fewer LEDs in series or a higher supply."
+        }
       }
     }
   }
