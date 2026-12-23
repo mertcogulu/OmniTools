@@ -36,12 +36,12 @@ const imagesToPdfTests = (slug: string) => [
 const IMAGE_CODEC_ENGINE: ToolDefinition["engine"] = { library: "Canvas API · fflate 0.8.4", license: "Web standard · MIT", worker: true };
 const ANY_IMAGE = ["jpeg", "png", "webp"] as const;
 const IMAGE_EXTENSIONS = { jpeg: [".jpg", ".jpeg", ".jfif"], png: [".png"], webp: [".webp"], gif: [".gif"], bmp: [".bmp", ".dib"], avif: [".avif"] } as const;
-const imageFiles = (kinds: readonly (keyof typeof IMAGE_EXTENSIONS)[], maxFiles = 100): ToolDefinition["input"] => ({
+const imageFiles = (kinds: readonly (keyof typeof IMAGE_EXTENSIONS)[], maxFiles = 100, minFiles = 1): ToolDefinition["input"] => ({
   type: "files",
   kinds: [...kinds],
   extensions: kinds.flatMap((k) => IMAGE_EXTENSIONS[k]),
   mimeTypes: kinds.map((k) => `image/${k}`),
-  minFiles: 1,
+  minFiles,
   maxFiles,
   maxFileBytes: 50 * MB,
   maxTotalBytes: maxFiles === 1 ? 50 * MB : 500 * MB,
@@ -683,6 +683,20 @@ export const TOOLS: readonly ToolDefinition[] = [
     engine: { library: "Canvas API (browser)", license: "Web standard", worker: false },
     related: ["add-text-to-image", "remove-exif-metadata", "resize-image", "compress-jpg"],
     tests: ["tests/unit/image-overlay.test.ts", "tests/e2e/image-overlay.spec.ts"],
+  },
+  {
+    id: "T094",
+    slug: "image-collage-maker",
+    category: "image-editing",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/image-collage.spec.ts
+    icon: "LayoutDashboard",
+    input: imageFiles(["jpeg", "png", "webp", "gif", "bmp", "avif"], 30, 2),
+    output: { type: "file", mimeType: "image/*", extension: ".png/.jpg" },
+    engine: { library: "Canvas API (browser)", license: "Web standard", worker: false },
+    related: ["resize-image", "crop-image", "image-border-maker", "add-text-to-image"],
+    tests: ["tests/unit/image-collage.test.ts", "tests/e2e/image-collage.spec.ts"],
   },
   {
     id: "T059",

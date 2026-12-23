@@ -16,7 +16,7 @@ test.describe("site", () => {
 
   test("home shows real counts and only released tools", async ({ page }) => {
     await page.goto("/en/");
-    await expect(page.getByText("210 tools ready to use · 290 more on the roadmap")).toBeVisible();
+    await expect(page.getByText("211 tools ready to use · 289 more on the roadmap")).toBeVisible();
     await expect(page.getByRole("link", { name: /Merge PDF/ }).first()).toBeVisible();
     // Planned tools are never links.
     await expect(page.locator('a[href*="/tools/crop-pdf-pages"]')).toHaveCount(0);
@@ -175,6 +175,13 @@ test.describe("site", () => {
       await expect(page.getByTestId("overlay-preview")).toBeVisible();
       await expectNoSeriousA11yViolations(page);
     }
+  });
+
+  test("no serious accessibility violations in the collage maker", async ({ page }) => {
+    await page.goto("/en/tools/image-collage-maker/");
+    await page.getByTestId("file-input").setInputFiles(["tests/fixtures/photo-landscape.jpg", "tests/fixtures/photo-portrait.jpg"]);
+    await expect(page.getByTestId("collage-preview")).toBeVisible();
+    await expectNoSeriousA11yViolations(page);
   });
 
   test("no serious accessibility violations in the ICO tools", async ({ page }) => {

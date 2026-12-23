@@ -53,6 +53,7 @@ const loaders = {
   "batch-image-converter": dynamic(() => import("./image/tools").then((m) => m.ConvertImageTool), { ssr: false, loading: () => <ToolLoading /> }),
   "add-text-to-image": dynamic(() => import("./image/OverlayTools").then((m) => m.AddTextToImageTool), { ssr: false, loading: () => <ToolLoading /> }),
   "add-image-watermark": dynamic(() => import("./image/OverlayTools").then((m) => m.AddImageWatermarkTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "image-collage-maker": dynamic(() => import("./image/CollageTool").then((m) => m.CollageTool), { ssr: false, loading: () => <ToolLoading /> }),
   "jpg-to-webp": dynamic(() => import("./image/tools").then((m) => m.ToWebpTool), { ssr: false, loading: () => <ToolLoading /> }),
   "png-to-webp": dynamic(() => import("./image/tools").then((m) => m.ToWebpTool), { ssr: false, loading: () => <ToolLoading /> }),
   "webp-to-jpg": dynamic(() => import("./image/tools").then((m) => m.PngToJpgTool), { ssr: false, loading: () => <ToolLoading /> }),

@@ -1162,6 +1162,43 @@
         "bottom": "Bottom",
         "bottom-right": "Bottom right"
       }
+    },
+    "collage": {
+      "accepted": "2 to 30 images: JPG, PNG, WebP, GIF, BMP or AVIF — checked by content.",
+      "reading": "Reading…",
+      "moveUp": "Move up",
+      "moveDown": "Move down",
+      "preview": "Preview",
+      "previewLabel": "Preview of the collage",
+      "noRoom": "The space between images leaves no room for them. Make the collage wider or the space smaller.",
+      "outputSize": "Collage size: {width} × {height} px",
+      "tooBig": "Too large for a browser canvas (at most {side} px per side and {pixels} megapixels). Make it narrower or use fewer rows.",
+      "layout": "Layout",
+      "layouts": {
+        "grid": "Grid",
+        "row": "Side by side",
+        "column": "Stacked"
+      },
+      "columns": "Columns",
+      "auto": "Automatic",
+      "shape": "Cell shape",
+      "shapes": {
+        "square": "Square",
+        "4:3": "Landscape 4:3",
+        "3:4": "Portrait 3:4",
+        "16:9": "Wide 16:9"
+      },
+      "fit": "Images in cells",
+      "cover": "Crop to fill",
+      "contain": "Show whole image",
+      "width": "Width (px)",
+      "gap": "Space between images",
+      "format": "Format",
+      "background": "Background",
+      "transparent": "Transparent",
+      "working": "Working…",
+      "needTwo": "Add at least two images.",
+      "changeSettings": "Change settings"
     }
   },
   "home": {
@@ -12035,6 +12072,49 @@
         "resultTitle": "Your images are ready",
         "suffix": "-watermarked",
         "zipName": "watermarked-images"
+      }
+    },
+    "image-collage-maker": {
+      "name": "Image collage maker",
+      "short": "Combine photos into a grid, a side-by-side strip or a vertical stack.",
+      "metaTitle": "Photo collage maker online — grid, side by side or stacked, free and private",
+      "metaDescription": "Make a photo collage in your browser: grid with square, 4:3, 3:4 or 16:9 cells, images side by side or stacked, spacing, background colour or transparency, PNG or JPG. No upload, no watermark.",
+      "keywords": [
+        "photo collage maker",
+        "combine images into one",
+        "put pictures side by side",
+        "image grid maker",
+        "stack images vertically"
+      ],
+      "howTo": [
+        "Add 2 to 30 images and put them in order.",
+        "Pick a layout and adjust width, spacing and background in the live preview.",
+        "Make the collage and download it as PNG or JPG."
+      ],
+      "faq": [
+        {
+          "q": "Are my photos uploaded?",
+          "a": "No. Your browser builds the collage on your device; nothing is sent to a server."
+        },
+        {
+          "q": "What is the difference between the layouts?",
+          "a": "Grid puts images in equal cells. Side by side gives all images the same height in one row; stacked gives them the same width in one column. The strips never crop."
+        },
+        {
+          "q": "Can I keep the whole picture in a grid?",
+          "a": "Yes. Choose \"Show whole image\": each image is fitted inside its cell and the rest shows the background."
+        },
+        {
+          "q": "How large can the collage be?",
+          "a": "Up to 16,384 px per side and about 16.7 megapixels, the most every browser can draw. The size is shown before you start."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Drop images here",
+        "addFiles": "Choose images",
+        "action": "Make collage",
+        "resultTitle": "Your collage is ready",
+        "fileName": "collage"
       }
     }
   }
