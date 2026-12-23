@@ -1021,6 +1021,63 @@
       "mismatch": "The text says {declared}, but the data is a {actual} image; the download uses the real type.",
       "damaged": "The image is damaged or cut off: your browser can't display it.",
       "at": "Pixel {x}, {y}"
+    },
+    "imageMeta": {
+      "accepted": "JPG, PNG or WebP — checked by content.",
+      "unsupported": "Only JPG, PNG and WebP files are supported.",
+      "damaged": "This file is damaged or cut off, so its metadata can't be read safely.",
+      "none": "No metadata found.",
+      "contains": "Contains",
+      "blocks": {
+        "exif": "EXIF",
+        "gps": "GPS location",
+        "xmp": "XMP",
+        "iptc": "IPTC",
+        "comment": "comments",
+        "thumbnail": "embedded thumbnail",
+        "icc": "color profile",
+        "text": "text fields",
+        "time": "modification time"
+      },
+      "groups": {
+        "camera": "Camera and software",
+        "exposure": "Exposure",
+        "date": "Dates",
+        "image": "Image",
+        "gps": "GPS",
+        "misc": "Other"
+      },
+      "orientations": {
+        "1": "normal",
+        "2": "mirrored",
+        "3": "rotated 180°",
+        "4": "mirrored, rotated 180°",
+        "5": "mirrored, rotated 90° counter-clockwise",
+        "6": "rotated 90° clockwise",
+        "7": "mirrored, rotated 90° clockwise",
+        "8": "rotated 90° counter-clockwise"
+      },
+      "risksTitle": "Before sharing, note that this file reveals:",
+      "risks": {
+        "gps": "where the photo was taken (GPS coordinates)",
+        "identity": "serial numbers or an owner name that can identify you or your camera",
+        "thumbnail": "an embedded thumbnail, which may still show the picture before it was cropped or edited",
+        "date": "the date and time it was taken"
+      },
+      "location": "Location",
+      "altitude": "Altitude: {meters} m",
+      "comments": "Comments and text fields",
+      "downloadJson": "Download JSON",
+      "removeLink": "Remove metadata",
+      "removed": "Removed: {list}",
+      "nothingRemoved": "No metadata to remove",
+      "downloadAll": "Download all (ZIP)",
+      "skipInvalid": "Files that can't be read are skipped.",
+      "keepOrientation": "Keep orientation",
+      "keepOrientationHint": "Keeps only the “rotate” flag, so phone photos still show upright.",
+      "keepColor": "Keep color profile",
+      "keepColorHint": "Keeps colors exact (for example on iPhone photos); a profile holds no personal data.",
+      "losslessNote": "The pixels are copied unchanged: no re-compression, no quality loss."
     }
   },
   "home": {
@@ -11378,6 +11435,90 @@
         "help": "Hover to preview, click or tap to pick. With the keyboard: arrow keys move (Shift for 10 px), Enter picks.",
         "picked": "Picked colors",
         "copyAll": "Copy all"
+      }
+    },
+    "view-exif-metadata": {
+      "name": "View EXIF metadata",
+      "short": "See the hidden data in a photo: camera, settings, date and location.",
+      "metaTitle": "EXIF viewer — see photo metadata and GPS location online, private",
+      "metaDescription": "See the EXIF metadata hidden in JPG, PNG and WebP photos: camera, lens, exposure, date, GPS location, serial numbers and embedded thumbnails. Read locally, never uploaded.",
+      "keywords": [
+        "exif viewer",
+        "view photo metadata",
+        "check photo location",
+        "exif data online",
+        "image metadata viewer"
+      ],
+      "howTo": [
+        "Choose or drop a photo.",
+        "Read the summary: what the file contains and what it reveals.",
+        "Browse the details, download them as JSON, or remove the metadata."
+      ],
+      "faq": [
+        {
+          "q": "Are my photos uploaded?",
+          "a": "No. Your browser reads them on your device; nothing is sent to a server, so the metadata never leaves your computer or phone."
+        },
+        {
+          "q": "What can photo metadata reveal?",
+          "a": "Often the exact place a photo was taken, the date and time, the phone or camera model, and sometimes serial numbers, the owner's name or a thumbnail of the uncropped picture."
+        },
+        {
+          "q": "Why don't I see any data for my photo?",
+          "a": "Many apps and sites (messengers, social networks, screenshots) already remove metadata. Then the file really has none."
+        },
+        {
+          "q": "Is every tag shown?",
+          "a": "The common EXIF, GPS and image tags are named; other tags are listed by number. Maker notes (a camera's private data) are shown only by size."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Drop a photo here",
+        "addFile": "Choose a photo"
+      }
+    },
+    "remove-exif-metadata": {
+      "name": "Remove EXIF metadata",
+      "short": "Strip location, camera and other hidden data from photos, without quality loss.",
+      "metaTitle": "Remove EXIF metadata — strip GPS and photo data online, lossless",
+      "metaDescription": "Remove EXIF, GPS location, XMP, IPTC, comments and thumbnails from JPG, PNG and WebP photos in your browser. Lossless: pixels are untouched. Batch, no upload.",
+      "keywords": [
+        "remove exif",
+        "remove metadata from photo",
+        "remove gps from photo",
+        "strip exif online",
+        "delete photo metadata"
+      ],
+      "howTo": [
+        "Add one or more photos.",
+        "Choose whether to keep the orientation and color profile.",
+        "Remove the metadata and download the photos, or all of them as one ZIP."
+      ],
+      "faq": [
+        {
+          "q": "Are my photos uploaded?",
+          "a": "No. Your browser reads them on your device; nothing is sent to a server, so the metadata never leaves your computer or phone."
+        },
+        {
+          "q": "Does the photo lose quality?",
+          "a": "No. The image data is copied byte for byte; only the metadata blocks are left out, so the file usually just gets a little smaller."
+        },
+        {
+          "q": "What is removed?",
+          "a": "EXIF (camera, dates, serial numbers, GPS location, thumbnail), XMP, IPTC, comments and text fields. With the default settings, only the orientation flag and the color profile stay, and neither identifies you."
+        },
+        {
+          "q": "Why keep the orientation?",
+          "a": "Phones often save photos sideways and add a flag telling apps to turn them. Without it, photos may show up rotated."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Drop photos here",
+        "addFiles": "Add photos",
+        "action": "Remove metadata",
+        "resultTitle": "Your cleaned photos are ready",
+        "suffix": "clean",
+        "zipName": "clean-photos"
       }
     }
   }

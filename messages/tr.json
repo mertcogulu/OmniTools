@@ -1021,6 +1021,63 @@
       "mismatch": "Metin {declared} diyor, ancak veri bir {actual} görseli; indirme gerçek türü kullanır.",
       "damaged": "Görsel bozuk veya kesik: tarayıcınız gösteremiyor.",
       "at": "Piksel {x}, {y}"
+    },
+    "imageMeta": {
+      "accepted": "JPG, PNG veya WebP — içeriğe göre kontrol edilir.",
+      "unsupported": "Yalnızca JPG, PNG ve WebP dosyaları desteklenir.",
+      "damaged": "Bu dosya bozuk veya kesik olduğu için meta verileri güvenle okunamıyor.",
+      "none": "Meta veri bulunamadı.",
+      "contains": "İçerdikleri",
+      "blocks": {
+        "exif": "EXIF",
+        "gps": "GPS konumu",
+        "xmp": "XMP",
+        "iptc": "IPTC",
+        "comment": "yorumlar",
+        "thumbnail": "gömülü küçük resim",
+        "icc": "renk profili",
+        "text": "metin alanları",
+        "time": "değiştirilme zamanı"
+      },
+      "groups": {
+        "camera": "Kamera ve yazılım",
+        "exposure": "Pozlama",
+        "date": "Tarihler",
+        "image": "Görsel",
+        "gps": "GPS",
+        "misc": "Diğer"
+      },
+      "orientations": {
+        "1": "normal",
+        "2": "aynalanmış",
+        "3": "180° döndürülmüş",
+        "4": "aynalanmış, 180° döndürülmüş",
+        "5": "aynalanmış, saat yönünün tersine 90° döndürülmüş",
+        "6": "saat yönünde 90° döndürülmüş",
+        "7": "aynalanmış, saat yönünde 90° döndürülmüş",
+        "8": "saat yönünün tersine 90° döndürülmüş"
+      },
+      "risksTitle": "Paylaşmadan önce: bu dosya şunları ortaya koyuyor:",
+      "risks": {
+        "gps": "fotoğrafın çekildiği yer (GPS koordinatları)",
+        "identity": "sizi veya kameranızı tanımlayabilecek seri numaraları ya da sahip adı",
+        "thumbnail": "kırpılmadan veya düzenlenmeden önceki hâlini hâlâ gösterebilecek gömülü bir küçük resim",
+        "date": "çekildiği tarih ve saat"
+      },
+      "location": "Konum",
+      "altitude": "Yükseklik: {meters} m",
+      "comments": "Yorumlar ve metin alanları",
+      "downloadJson": "JSON indir",
+      "removeLink": "Meta verileri sil",
+      "removed": "Silinenler: {list}",
+      "nothingRemoved": "Silinecek meta veri yok",
+      "downloadAll": "Tümünü indir (ZIP)",
+      "skipInvalid": "Okunamayan dosyalar atlanır.",
+      "keepOrientation": "Yönü koru",
+      "keepOrientationHint": "Yalnızca “döndür” işaretini tutar; telefon fotoğrafları dik görünmeye devam eder.",
+      "keepColor": "Renk profilini koru",
+      "keepColorHint": "Renkleri birebir korur (örneğin iPhone fotoğraflarında); profil kişisel veri içermez.",
+      "losslessNote": "Pikseller değiştirilmeden kopyalanır: yeniden sıkıştırma yok, kalite kaybı yok."
     }
   },
   "home": {
@@ -11378,6 +11435,90 @@
         "help": "Önizleme için üzerine gelin, seçmek için tıklayın veya dokunun. Klavyeyle: ok tuşları taşır (10 px için Shift), Enter seçer.",
         "picked": "Seçilen renkler",
         "copyAll": "Tümünü kopyala"
+      }
+    },
+    "view-exif-metadata": {
+      "name": "EXIF meta verilerini görüntüle",
+      "short": "Bir fotoğraftaki gizli verileri görün: kamera, ayarlar, tarih ve konum.",
+      "metaTitle": "EXIF görüntüleyici — fotoğraf meta verilerini ve GPS konumunu görün",
+      "metaDescription": "JPG, PNG ve WebP fotoğraflarda gizli EXIF meta verilerini görün: kamera, lens, pozlama, tarih, GPS konumu, seri numaraları ve gömülü küçük resimler. Yerel olarak okunur, asla yüklenmez.",
+      "keywords": [
+        "exif görüntüleyici",
+        "fotoğraf meta verisi görüntüleme",
+        "fotoğraf konumunu kontrol etme",
+        "çevrimiçi exif verisi",
+        "görsel meta veri görüntüleyici"
+      ],
+      "howTo": [
+        "Bir fotoğraf seçin veya bırakın.",
+        "Özeti okuyun: dosyanın içerdikleri ve ortaya koydukları.",
+        "Ayrıntılara göz atın, JSON olarak indirin veya meta verileri silin."
+      ],
+      "faq": [
+        {
+          "q": "Fotoğraflarım yükleniyor mu?",
+          "a": "Hayır. Tarayıcınız onları cihazınızda okur; hiçbir şey sunucuya gönderilmez, yani meta veriler bilgisayarınızdan veya telefonunuzdan hiç çıkmaz."
+        },
+        {
+          "q": "Fotoğraf meta verileri neyi ortaya koyabilir?",
+          "a": "Çoğu zaman fotoğrafın çekildiği tam yeri, tarih ve saati, telefon veya kamera modelini; bazen de seri numaralarını, sahibin adını ya da kırpılmamış resmin küçük bir kopyasını."
+        },
+        {
+          "q": "Fotoğrafım için neden hiç veri görmüyorum?",
+          "a": "Birçok uygulama ve site (mesajlaşma uygulamaları, sosyal ağlar, ekran görüntüleri) meta verileri zaten siler. O zaman dosyada gerçekten hiç yoktur."
+        },
+        {
+          "q": "Her etiket gösteriliyor mu?",
+          "a": "Yaygın EXIF, GPS ve görsel etiketleri adlarıyla gösterilir; diğerleri numarasıyla listelenir. Üretici notları (kameranın özel verileri) yalnızca boyutuyla gösterilir."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Bir fotoğrafı buraya bırakın",
+        "addFile": "Fotoğraf seç"
+      }
+    },
+    "remove-exif-metadata": {
+      "name": "EXIF meta verilerini sil",
+      "short": "Fotoğraflardan konum, kamera ve diğer gizli verileri kalite kaybı olmadan silin.",
+      "metaTitle": "EXIF meta verilerini sil — GPS ve fotoğraf verilerini kayıpsız temizleyin",
+      "metaDescription": "JPG, PNG ve WebP fotoğraflarından EXIF, GPS konumu, XMP, IPTC, yorumlar ve küçük resimleri tarayıcınızda silin. Kayıpsız: piksellere dokunulmaz. Toplu işlem, yükleme yok.",
+      "keywords": [
+        "exif silme",
+        "fotoğraftan meta veri silme",
+        "fotoğraftan gps silme",
+        "çevrimiçi exif temizleme",
+        "fotoğraf meta verilerini silme"
+      ],
+      "howTo": [
+        "Bir veya daha fazla fotoğraf ekleyin.",
+        "Yönün ve renk profilinin korunup korunmayacağını seçin.",
+        "Meta verileri silin ve fotoğrafları ya da hepsini tek bir ZIP olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Fotoğraflarım yükleniyor mu?",
+          "a": "Hayır. Tarayıcınız onları cihazınızda okur; hiçbir şey sunucuya gönderilmez, yani meta veriler bilgisayarınızdan veya telefonunuzdan hiç çıkmaz."
+        },
+        {
+          "q": "Fotoğrafın kalitesi düşer mi?",
+          "a": "Hayır. Görsel verisi bayt bayt kopyalanır; yalnızca meta veri blokları çıkarılır, bu yüzden dosya genellikle biraz küçülür."
+        },
+        {
+          "q": "Neler siliniyor?",
+          "a": "EXIF (kamera, tarihler, seri numaraları, GPS konumu, küçük resim), XMP, IPTC, yorumlar ve metin alanları. Varsayılan ayarlarda yalnızca yön işareti ve renk profili kalır; ikisi de sizi tanımlamaz."
+        },
+        {
+          "q": "Yön neden korunuyor?",
+          "a": "Telefonlar fotoğrafları çoğu zaman yan kaydeder ve uygulamalara onları çevirmelerini söyleyen bir işaret ekler. O olmadan fotoğraflar döndürülmüş görünebilir."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Fotoğrafları buraya bırakın",
+        "addFiles": "Fotoğraf ekle",
+        "action": "Meta verileri sil",
+        "resultTitle": "Temizlenmiş fotoğraflarınız hazır",
+        "suffix": "temiz",
+        "zipName": "temiz-fotograflar"
       }
     }
   }

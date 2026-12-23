@@ -41,6 +41,8 @@ const loaders = {
   "image-to-base64": dynamic(() => import("./image/Base64ColorTools").then((m) => m.ImageToBase64Tool), { ssr: false, loading: () => <ToolLoading /> }),
   "base64-to-image": dynamic(() => import("./image/Base64ColorTools").then((m) => m.Base64ToImageTool), { ssr: false, loading: () => <ToolLoading /> }),
   "image-color-picker": dynamic(() => import("./image/Base64ColorTools").then((m) => m.ColorPickerTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "view-exif-metadata": dynamic(() => import("./image/MetadataTools").then((m) => m.ViewExifTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "remove-exif-metadata": dynamic(() => import("./image/MetadataTools").then((m) => m.RemoveExifTool), { ssr: false, loading: () => <ToolLoading /> }),
   "jpg-to-webp": dynamic(() => import("./image/tools").then((m) => m.ToWebpTool), { ssr: false, loading: () => <ToolLoading /> }),
   "png-to-webp": dynamic(() => import("./image/tools").then((m) => m.ToWebpTool), { ssr: false, loading: () => <ToolLoading /> }),
   "webp-to-jpg": dynamic(() => import("./image/tools").then((m) => m.PngToJpgTool), { ssr: false, loading: () => <ToolLoading /> }),

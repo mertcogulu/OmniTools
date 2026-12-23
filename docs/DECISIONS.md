@@ -849,3 +849,18 @@ where browsers never run scripts. The color picker reads the full-size, upright 
 `ImageData` and samples them under the pointer (hover previews, click picks) or a keyboard cursor
 (arrows, Shift for 10 px, Enter); values are shown as HEX, RGB and HSL with the color tools' formatters.
 
+## D-062 — View and remove EXIF metadata, without re-encoding (2026-12-23)
+T093 and T092 use our own reader (`tools/image/metadata.ts`, unit-tested with hand-built JPEG, PNG
+and WebP files) rather than a library. It walks JPEG segments up to the scan, PNG chunks and WebP
+RIFF chunks, and parses EXIF TIFF (IFD0, EXIF, GPS, and IFD1 only to detect a thumbnail) with a
+bounds check on every read, at most 1000 entries per IFD, a loop guard and value caps, since the
+bytes are untrusted; a damaged block hides only itself. Removal copies image data byte for byte:
+JPEG drops APP1 (EXIF, XMP), APP13 (IPTC), COM and other APPn except APP0 (JFIF) and APP14 (Adobe,
+needed to decode); PNG drops eXIf, tEXt, zTXt, iTXt and tIME (new chunks get valid CRCs); WebP drops
+EXIF and XMP and fixes the VP8X flags and the RIFF size. By default the ICC profile is kept (it
+holds no personal data and colours would shift) and so is the orientation, rewritten as a minimal
+EXIF block with only that tag, because dropping it shows phone photos sideways; both can be turned
+off. The viewer names the common tags (others by number), shows GPS in decimal degrees without
+linking to any map service, and sums up what the file reveals (location, serials or owner,
+embedded thumbnail, dates) before the details.
+
