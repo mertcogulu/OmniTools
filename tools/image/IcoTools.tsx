@@ -233,7 +233,7 @@ export function PngToIcoTool({ slug, input, messages: toolMessages }: ToolUiProp
       setError(null);
       if (file.size > input.maxFileBytes) return setError(format(common.errors.file_too_large, { size: formatBytes(input.maxFileBytes, locale) }));
       const kind = detectFileKind(new Uint8Array(await file.slice(0, 1024).arrayBuffer()));
-      if (!kind || !(input.kinds as string[]).includes(kind)) return setError(common.errors.wrong_format);
+      if (!kind || !(input.kinds as string[]).includes(kind)) return setError(format(common.errors.wrong_format, { formats: "PNG, JPG, WebP, GIF, BMP" }));
       try {
         const bitmap = await createImageBitmap(file);
         if (bitmap.width * bitmap.height > MAX_INPUT_PIXELS) return setError(format(common.errors.image_too_large, { pixels: MAX_INPUT_PIXELS / 1_000_000 }));

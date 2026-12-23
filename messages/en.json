@@ -1116,6 +1116,52 @@
       "crop": "Crop to a square",
       "upscaled": "Enlarged from a smaller image, may look soft: {sizes}",
       "changeSettings": "Change settings"
+    },
+    "overlay": {
+      "accepted": "JPG, PNG, WebP, GIF, BMP or AVIF — checked by content. Up to 100 images.",
+      "defaultText": "© Your name",
+      "text": "Text",
+      "font": "Font",
+      "fonts": {
+        "sans": "Sans-serif",
+        "serif": "Serif",
+        "mono": "Monospace"
+      },
+      "bold": "Bold",
+      "textSize": "Text size",
+      "color": "Colour",
+      "outline": "Outline for contrast",
+      "logo": "Watermark image",
+      "chooseLogo": "Choose watermark",
+      "changeLogo": "Change watermark",
+      "logoHint": "A PNG with a transparent background looks best.",
+      "logoWidth": "Width",
+      "tile": "Repeat across the image",
+      "position": "Position",
+      "margin": "Distance from edge",
+      "gap": "Space between copies",
+      "opacity": "Opacity",
+      "rotation": "Rotation",
+      "preview": "Preview",
+      "previewLabel": "Preview of the first image with the overlay",
+      "previewFirst": "Showing the first image; the same settings apply to all {count}.",
+      "formatNote": "JPG and WebP images stay in their format; other formats are saved as PNG. Animated GIFs keep only the first frame.",
+      "working": "Working…",
+      "needLogo": "Choose a watermark image to continue.",
+      "needText": "Type some text to continue.",
+      "downloadAll": "Download all (ZIP)",
+      "changeSettings": "Change settings",
+      "anchors": {
+        "top-left": "Top left",
+        "top": "Top",
+        "top-right": "Top right",
+        "left": "Left",
+        "center": "Centre",
+        "right": "Right",
+        "bottom-left": "Bottom left",
+        "bottom": "Bottom",
+        "bottom-right": "Bottom right"
+      }
     }
   },
   "home": {
@@ -11901,6 +11947,94 @@
         "resultTitle": "Your converted images are ready",
         "suffix": "converted",
         "zipName": "converted-images"
+      }
+    },
+    "add-text-to-image": {
+      "name": "Add text to image",
+      "short": "Write a caption, credit or copyright line on photos.",
+      "metaTitle": "Add text to image online — captions and copyright on photos, private",
+      "metaDescription": "Add text to JPG, PNG and WebP images in your browser: choose font, size, colour, outline, position, opacity and rotation, or repeat it across the image. Many images at once, no upload.",
+      "keywords": [
+        "add text to image",
+        "write on photo",
+        "add caption to picture",
+        "text watermark on image",
+        "put copyright on photo"
+      ],
+      "howTo": [
+        "Add one or more images.",
+        "Type your text and choose font, size, colour, position and opacity; the preview updates as you go.",
+        "Add the text and download the images, or all of them as a ZIP."
+      ],
+      "faq": [
+        {
+          "q": "Are my images uploaded?",
+          "a": "No. Your browser draws the overlay on your device; neither your photos nor your watermark are sent to a server."
+        },
+        {
+          "q": "Can I add the same text to many photos?",
+          "a": "Yes. Add up to 100 images; the text is placed at the same relative position and size on each, so it looks the same on large and small photos."
+        },
+        {
+          "q": "Will the text be readable on any background?",
+          "a": "Turn on the outline: it draws a thin black or white edge, whichever contrasts with your text colour."
+        },
+        {
+          "q": "Does it lower the quality?",
+          "a": "The image keeps its full size. JPG is saved at high quality (92) and WebP at 90; PNG stays lossless. Metadata such as EXIF is not copied."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Drop images here",
+        "addFiles": "Choose images",
+        "action": "Add text",
+        "resultTitle": "Your images are ready",
+        "suffix": "-text",
+        "zipName": "images-with-text"
+      }
+    },
+    "add-image-watermark": {
+      "name": "Add image watermark",
+      "short": "Put your logo on photos, in a corner or repeated across them.",
+      "metaTitle": "Add logo watermark to photos online — batch, private, no upload",
+      "metaDescription": "Watermark JPG, PNG and WebP images with your logo in your browser: choose size, position, opacity and rotation, or tile it across the whole image. Batch up to 100 photos, no upload.",
+      "keywords": [
+        "add watermark to photo",
+        "logo watermark",
+        "batch watermark images",
+        "put logo on picture",
+        "watermark photos online"
+      ],
+      "howTo": [
+        "Add the photos to watermark.",
+        "Choose your logo, then set its size, position, opacity and rotation in the live preview.",
+        "Add the watermark and download the images, or all of them as a ZIP."
+      ],
+      "faq": [
+        {
+          "q": "Are my images uploaded?",
+          "a": "No. Your browser draws the overlay on your device; neither your photos nor your watermark are sent to a server."
+        },
+        {
+          "q": "Which logo file should I use?",
+          "a": "A PNG or WebP with a transparent background, so only the logo shows. JPG, GIF, BMP and AVIF also work."
+        },
+        {
+          "q": "How is the logo sized on photos of different sizes?",
+          "a": "Its width is a percentage of each photo's width, so it covers the same share of every image."
+        },
+        {
+          "q": "How do I make the watermark hard to crop out?",
+          "a": "Turn on Repeat across the image, lower the opacity and add some rotation; the logo then covers the whole photo."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Drop images here",
+        "addFiles": "Choose images",
+        "action": "Add watermark",
+        "resultTitle": "Your images are ready",
+        "suffix": "-watermarked",
+        "zipName": "watermarked-images"
       }
     }
   }

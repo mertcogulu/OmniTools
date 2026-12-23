@@ -900,3 +900,14 @@ page and mixed inputs allowed. JPG and PNG to AVIF (T061, T062) stay planned: no
 AVIF through the canvas, so they would need a WebAssembly encoder, which is a new dependency for
 the owner to approve. The AVIF fixtures were written by macOS `sips`.
 
+
+## D-066 — Text and logo overlays drawn on a canvas (2026-12-23)
+T084 (add text) and T083 (add a logo watermark) share one tool. Every setting is relative to the
+image: text size and margins are a percentage of the shorter side and logo width a percentage of
+the image width, so one setting fits a batch of differently sized photos and the small live
+preview matches the full-size result. The overlay is drawn once into an opaque sprite and then
+placed with the chosen opacity, so the contrast outline doesn't darken where it overlaps the fill,
+and repeated copies are cheap (capped at 2000). Text uses the system's generic sans-serif, serif
+or monospace fonts; no web font is downloaded, so nothing leaves the device and no font licence is
+involved. JPG and WebP keep their format, everything else becomes PNG, and metadata isn't copied.
+The layout math lives in `tools/image/overlay.ts` and is unit-tested.
