@@ -330,7 +330,19 @@
       "y": "Üst",
       "losslessNote": "PNG kayıpsızdır: görüntü olduğu gibi kalır.",
       "gifNote": "Hareketli GIF'lerde yalnızca ilk kare dönüştürülür.",
-      "webpNote": "WebP dosyaları aynı kalitede genellikle JPG veya PNG'den çok daha küçüktür ve saydamlığı korur. Safari gibi bazı tarayıcılar WebP kaydedemez; böyle olursa Chrome, Edge veya Firefox kullanın."
+      "webpNote": "WebP dosyaları aynı kalitede genellikle JPG veya PNG'den çok daha küçüktür ve saydamlığı korur. Safari gibi bazı tarayıcılar WebP kaydedemez; böyle olursa Chrome, Edge veya Firefox kullanın.",
+      "rotateBy": "Döndür",
+      "rotations": {
+        "90": "Saat yönünde 90°",
+        "180": "180°",
+        "270": "Saat yönünün tersine 90°"
+      },
+      "flipLabel": "Çevir",
+      "flips": {
+        "x": "Yatay (ayna)",
+        "y": "Dikey (baş aşağı)",
+        "both": "İkisi de"
+      }
     },
     "zipTool": {
       "addFolder": "Klasör ekle",
@@ -10649,6 +10661,182 @@
         "resultTitle": "PNG görselleriniz hazır",
         "suffix": "png",
         "zipName": "png-gorseller"
+      }
+    },
+    "rotate-image": {
+      "name": "Görsel döndür",
+      "short": "Görselleri topluca 90° veya 180° döndürün.",
+      "metaTitle": "Görsel döndür — fotoğrafları çevrimiçi 90° veya 180° çevirin, ücretsiz",
+      "metaDescription": "Fotoğrafları ve görselleri tarayıcınızda saat yönünde, tersine 90° veya 180° döndürün. Toplu döndürme; JPG, PNG, WebP, GIF ve BMP. Yükleme ve kayıt yok.",
+      "keywords": [
+        "görsel döndürme",
+        "fotoğraf döndürme çevrimiçi",
+        "jpg döndürme",
+        "resmi 90 derece çevirme",
+        "görseli 180 derece döndürme"
+      ],
+      "howTo": [
+        "Bir veya daha fazla görsel ekleyin.",
+        "Saat yönünde 90°, 180° veya saat yönünün tersine 90° seçin; küçük resimler sonucu gösterir.",
+        "Döndürün ve görselleri ya da hepsini tek bir ZIP olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Görsellerim yükleniyor mu?",
+          "a": "Hayır. Tarayıcınız onları cihazınızda düzenler; hiçbir şey sunucuya gönderilmez."
+        },
+        {
+          "q": "Telefon fotoğrafım yalnızca bazı uygulamalarda yan duruyor. Neden?",
+          "a": "Telefonlar resmi çoğu zaman çekildiği gibi kaydeder ve uygulamalara onu çevirmelerini söyleyen bir not ekler. Bu araç önce o notu uygular; küçük resimde ne görüyorsanız o döndürülür ve sonuç her yerde dik görünür."
+        },
+        {
+          "q": "Kalite kaybı olur mu?",
+          "a": "PNG ve diğer kayıpsız sonuçlar her pikseli korur. JPG ve WebP seçtiğiniz kalitede (varsayılan 90) yeniden kaydedilir; farkı özgünden ayırt etmek zordur."
+        },
+        {
+          "q": "Hangi biçimi alırım?",
+          "a": "Özgün dosyayla aynı: JPG JPG olarak, PNG PNG olarak, WebP WebP olarak kalır. GIF ve BMP PNG olarak kaydedilir; hareketli GIF'lerin yalnızca ilk karesi. Kamera verileri ve konum kopyalanmaz."
+        }
+      ],
+      "ui": {
+        "addFiles": "Görsel ekle",
+        "dropTitle": "Görselleri buraya bırakın",
+        "action": "Döndür",
+        "resultTitle": "Görselleriniz hazır",
+        "suffix": "dondurulmus",
+        "zipName": "dondurulmus-gorseller"
+      }
+    },
+    "flip-image": {
+      "name": "Görsel çevir",
+      "short": "Görselleri yatay veya dikey olarak aynalayın.",
+      "metaTitle": "Görsel çevir — fotoğrafları çevrimiçi yatay veya dikey aynalayın, ücretsiz",
+      "metaDescription": "Görselleri tarayıcınızda yatay (ayna), dikey (baş aşağı) ya da her iki yönde çevirin. JPG, PNG, WebP, GIF ve BMP için toplu çevirme. Yükleme ve kayıt yok.",
+      "keywords": [
+        "görsel çevirme",
+        "ayna görüntüsü çevrimiçi",
+        "fotoğrafı yatay çevirme",
+        "görseli dikey çevirme",
+        "selfie aynalama"
+      ],
+      "howTo": [
+        "Bir veya daha fazla görsel ekleyin.",
+        "Yatay, dikey veya ikisini birden seçin; küçük resimler sonucu gösterir.",
+        "Çevirin ve görselleri ya da hepsini tek bir ZIP olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Görsellerim yükleniyor mu?",
+          "a": "Hayır. Tarayıcınız onları cihazınızda düzenler; hiçbir şey sunucuya gönderilmez."
+        },
+        {
+          "q": "Selfie'lerim neden ters görünüyor?",
+          "a": "Çoğu telefon ön kamera önizlemesini aynalar, fotoğrafı ise tersine kaydeder. Yatay çevirmek onu yeniden önizlemedeki gibi gösterir."
+        },
+        {
+          "q": "İki yönde çevirmek 180° döndürmekle aynı mı?",
+          "a": "Evet, sonuç birebir aynıdır."
+        },
+        {
+          "q": "Hangi biçimi alırım?",
+          "a": "Özgün dosyayla aynı: JPG JPG olarak, PNG PNG olarak, WebP WebP olarak kalır. GIF ve BMP PNG olarak kaydedilir; hareketli GIF'lerin yalnızca ilk karesi. Kamera verileri ve konum kopyalanmaz."
+        }
+      ],
+      "ui": {
+        "addFiles": "Görsel ekle",
+        "dropTitle": "Görselleri buraya bırakın",
+        "action": "Çevir",
+        "resultTitle": "Görselleriniz hazır",
+        "suffix": "cevrilmis",
+        "zipName": "cevrilmis-gorseller"
+      }
+    },
+    "convert-image-to-grayscale": {
+      "name": "Görseli gri tonlamaya çevir",
+      "short": "Renkli görselleri siyah beyaza dönüştürün.",
+      "metaTitle": "Görseli gri tonlamaya çevir — fotoğrafları çevrimiçi siyah beyaz yapın",
+      "metaDescription": "Fotoğrafları ve görselleri tarayıcınızda saydamlığı koruyarak gri tonlamaya (siyah beyaz) dönüştürün. JPG, PNG, WebP, GIF ve BMP için toplu dönüştürme. Yükleme yok.",
+      "keywords": [
+        "görseli gri tonlama",
+        "siyah beyaz fotoğraf çevrimiçi",
+        "gri tonlamaya çevirme",
+        "görselden rengi kaldırma",
+        "gri tonlama dönüştürücü"
+      ],
+      "howTo": [
+        "Bir veya daha fazla görsel ekleyin.",
+        "Önizlemeyi küçük resimlerde kontrol edin.",
+        "Dönüştürün ve görselleri ya da hepsini tek bir ZIP olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Görsellerim yükleniyor mu?",
+          "a": "Hayır. Tarayıcınız onları cihazınızda düzenler; hiçbir şey sunucuya gönderilmez."
+        },
+        {
+          "q": "Gri tonu nasıl seçiliyor?",
+          "a": "Her piksel, gözün o renkte gördüğü parlaklığı alır; çoğu fotoğraf düzenleyicisi gibi standart Rec. 709 ağırlıkları kullanılır (yeşil en çok, mavi en az sayılır)."
+        },
+        {
+          "q": "Saydamlık korunuyor mu?",
+          "a": "Evet. Yalnızca renkler değişir; PNG ve WebP'de saydam alanlar saydam kalır."
+        },
+        {
+          "q": "Hangi biçimi alırım?",
+          "a": "Özgün dosyayla aynı: JPG JPG olarak, PNG PNG olarak, WebP WebP olarak kalır. GIF ve BMP PNG olarak kaydedilir; hareketli GIF'lerin yalnızca ilk karesi. Kamera verileri ve konum kopyalanmaz."
+        }
+      ],
+      "ui": {
+        "addFiles": "Görsel ekle",
+        "dropTitle": "Görselleri buraya bırakın",
+        "action": "Gri tonlamaya çevir",
+        "resultTitle": "Görselleriniz hazır",
+        "suffix": "gri",
+        "zipName": "gri-gorseller"
+      }
+    },
+    "invert-image-colors": {
+      "name": "Görsel renklerini ters çevir",
+      "short": "Görselleri renk negatifine dönüştürün.",
+      "metaTitle": "Görsel renklerini ters çevir — çevrimiçi negatif oluşturun, ücretsiz",
+      "metaDescription": "Görsellerin renklerini tarayıcınızda ters çevirin: siyah beyaz, kırmızı camgöbeği olur; tıpkı film negatifi gibi. Saydamlık korunur, toplu işlem, yükleme yok.",
+      "keywords": [
+        "görsel renklerini ters çevirme",
+        "negatif görsel çevrimiçi",
+        "renkleri ters çevirme",
+        "fotoğrafı negatif yapma",
+        "renk negatifi"
+      ],
+      "howTo": [
+        "Bir veya daha fazla görsel ekleyin.",
+        "Önizlemeyi küçük resimlerde kontrol edin.",
+        "Ters çevirin ve görselleri ya da hepsini tek bir ZIP olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Görsellerim yükleniyor mu?",
+          "a": "Hayır. Tarayıcınız onları cihazınızda düzenler; hiçbir şey sunucuya gönderilmez."
+        },
+        {
+          "q": "Tam olarak ne değişiyor?",
+          "a": "Her kırmızı, yeşil ve mavi değer karşıtıyla (255 eksi değer) değiştirilir. Sonucu yeniden ters çevirmek özgün renkleri geri getirir."
+        },
+        {
+          "q": "Saydamlık korunuyor mu?",
+          "a": "Evet. Yalnızca renkler ters çevrilir, saydamlık değil."
+        },
+        {
+          "q": "Hangi biçimi alırım?",
+          "a": "Özgün dosyayla aynı: JPG JPG olarak, PNG PNG olarak, WebP WebP olarak kalır. GIF ve BMP PNG olarak kaydedilir; hareketli GIF'lerin yalnızca ilk karesi. Kamera verileri ve konum kopyalanmaz."
+        }
+      ],
+      "ui": {
+        "addFiles": "Görsel ekle",
+        "dropTitle": "Görselleri buraya bırakın",
+        "action": "Renkleri ters çevir",
+        "resultTitle": "Görselleriniz hazır",
+        "suffix": "ters",
+        "zipName": "ters-renkli-gorseller"
       }
     }
   }

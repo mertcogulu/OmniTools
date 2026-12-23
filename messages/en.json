@@ -330,7 +330,19 @@
       "y": "Top",
       "losslessNote": "PNG is lossless: the picture stays exactly as it is.",
       "gifNote": "Animated GIFs: only the first frame is converted.",
-      "webpNote": "WebP files are usually much smaller than JPG or PNG at the same quality, and keep transparency. Some browsers, such as Safari, can't save WebP; if that happens, use Chrome, Edge or Firefox."
+      "webpNote": "WebP files are usually much smaller than JPG or PNG at the same quality, and keep transparency. Some browsers, such as Safari, can't save WebP; if that happens, use Chrome, Edge or Firefox.",
+      "rotateBy": "Rotate",
+      "rotations": {
+        "90": "90° clockwise",
+        "180": "180°",
+        "270": "90° counter-clockwise"
+      },
+      "flipLabel": "Flip",
+      "flips": {
+        "x": "Horizontally (mirror)",
+        "y": "Vertically (upside down)",
+        "both": "Both"
+      }
     },
     "zipTool": {
       "addFolder": "Add a folder",
@@ -10649,6 +10661,182 @@
         "resultTitle": "Your PNG images are ready",
         "suffix": "png",
         "zipName": "png-images"
+      }
+    },
+    "rotate-image": {
+      "name": "Rotate image",
+      "short": "Turn images 90° or 180°, in a batch.",
+      "metaTitle": "Rotate image — turn photos 90° or 180° online, free",
+      "metaDescription": "Rotate photos and images by 90° clockwise, counter-clockwise or 180° in your browser. Batch rotation, JPG, PNG, WebP, GIF and BMP. No upload, no sign-up.",
+      "keywords": [
+        "rotate image",
+        "rotate photo online",
+        "rotate jpg",
+        "turn picture 90 degrees",
+        "rotate image 180"
+      ],
+      "howTo": [
+        "Add one or more images.",
+        "Choose 90° clockwise, 180° or 90° counter-clockwise; the thumbnails show the result.",
+        "Rotate and download the images, or all of them as one ZIP."
+      ],
+      "faq": [
+        {
+          "q": "Are my images uploaded?",
+          "a": "No. Your browser edits them on your device; nothing is sent to a server."
+        },
+        {
+          "q": "My phone photo is sideways only in some apps. Why?",
+          "a": "Phones often save the picture as taken and add a note telling apps to turn it. This tool applies that note first, so what you see in the thumbnail is what gets rotated, and the result is upright everywhere."
+        },
+        {
+          "q": "Is quality lost?",
+          "a": "PNG and the other lossless results keep every pixel. JPG and WebP are saved again, at the quality you choose (90 by default), which is hard to tell from the original."
+        },
+        {
+          "q": "Which format do I get?",
+          "a": "The same as the original: JPG stays JPG, PNG stays PNG, WebP stays WebP. GIF and BMP are saved as PNG, the first frame of an animated GIF only. Camera data and location aren't copied."
+        }
+      ],
+      "ui": {
+        "addFiles": "Add images",
+        "dropTitle": "Drop images here",
+        "action": "Rotate",
+        "resultTitle": "Your images are ready",
+        "suffix": "rotated",
+        "zipName": "rotated-images"
+      }
+    },
+    "flip-image": {
+      "name": "Flip image",
+      "short": "Mirror images horizontally or vertically.",
+      "metaTitle": "Flip image — mirror photos horizontally or vertically online, free",
+      "metaDescription": "Flip images horizontally (mirror), vertically (upside down) or both, in your browser. Batch flipping for JPG, PNG, WebP, GIF and BMP. No upload, no sign-up.",
+      "keywords": [
+        "flip image",
+        "mirror image online",
+        "flip photo horizontally",
+        "flip image vertically",
+        "mirror selfie"
+      ],
+      "howTo": [
+        "Add one or more images.",
+        "Choose horizontal, vertical or both; the thumbnails show the result.",
+        "Flip and download the images, or all of them as one ZIP."
+      ],
+      "faq": [
+        {
+          "q": "Are my images uploaded?",
+          "a": "No. Your browser edits them on your device; nothing is sent to a server."
+        },
+        {
+          "q": "Why do my selfies look reversed?",
+          "a": "Most phone cameras mirror the front-camera preview, then save the photo the other way round. Flipping horizontally makes it look like the preview again."
+        },
+        {
+          "q": "Is flipping both ways the same as rotating 180°?",
+          "a": "Yes, the result is identical."
+        },
+        {
+          "q": "Which format do I get?",
+          "a": "The same as the original: JPG stays JPG, PNG stays PNG, WebP stays WebP. GIF and BMP are saved as PNG, the first frame of an animated GIF only. Camera data and location aren't copied."
+        }
+      ],
+      "ui": {
+        "addFiles": "Add images",
+        "dropTitle": "Drop images here",
+        "action": "Flip",
+        "resultTitle": "Your images are ready",
+        "suffix": "flipped",
+        "zipName": "flipped-images"
+      }
+    },
+    "convert-image-to-grayscale": {
+      "name": "Convert image to grayscale",
+      "short": "Turn color images into black and white.",
+      "metaTitle": "Image to grayscale — make photos black and white online, free",
+      "metaDescription": "Convert photos and images to grayscale (black and white) in your browser, keeping transparency. Batch conversion for JPG, PNG, WebP, GIF and BMP. No upload.",
+      "keywords": [
+        "image to grayscale",
+        "black and white photo online",
+        "convert to grayscale",
+        "remove color from image",
+        "grayscale converter"
+      ],
+      "howTo": [
+        "Add one or more images.",
+        "Check the preview in the thumbnails.",
+        "Convert and download the images, or all of them as one ZIP."
+      ],
+      "faq": [
+        {
+          "q": "Are my images uploaded?",
+          "a": "No. Your browser edits them on your device; nothing is sent to a server."
+        },
+        {
+          "q": "How is the gray level chosen?",
+          "a": "Each pixel gets the brightness the eye sees in its color, using the standard Rec. 709 weights (green counts most, blue least), as most photo editors do."
+        },
+        {
+          "q": "Is transparency kept?",
+          "a": "Yes. Only the colors change; see-through areas stay see-through in PNG and WebP."
+        },
+        {
+          "q": "Which format do I get?",
+          "a": "The same as the original: JPG stays JPG, PNG stays PNG, WebP stays WebP. GIF and BMP are saved as PNG, the first frame of an animated GIF only. Camera data and location aren't copied."
+        }
+      ],
+      "ui": {
+        "addFiles": "Add images",
+        "dropTitle": "Drop images here",
+        "action": "Make grayscale",
+        "resultTitle": "Your images are ready",
+        "suffix": "grayscale",
+        "zipName": "grayscale-images"
+      }
+    },
+    "invert-image-colors": {
+      "name": "Invert image colors",
+      "short": "Turn images into their color negative.",
+      "metaTitle": "Invert image colors — make a negative online, free",
+      "metaDescription": "Invert the colors of images in your browser: black becomes white, red becomes cyan, like a film negative. Transparency kept, batch processing, no upload.",
+      "keywords": [
+        "invert image colors",
+        "negative image online",
+        "invert colors",
+        "invert photo",
+        "color negative"
+      ],
+      "howTo": [
+        "Add one or more images.",
+        "Check the preview in the thumbnails.",
+        "Invert and download the images, or all of them as one ZIP."
+      ],
+      "faq": [
+        {
+          "q": "Are my images uploaded?",
+          "a": "No. Your browser edits them on your device; nothing is sent to a server."
+        },
+        {
+          "q": "What exactly changes?",
+          "a": "Each red, green and blue value is replaced by its opposite (255 minus the value). Inverting the result again gives back the original colors."
+        },
+        {
+          "q": "Is transparency kept?",
+          "a": "Yes. Only the colors are inverted, not the transparency."
+        },
+        {
+          "q": "Which format do I get?",
+          "a": "The same as the original: JPG stays JPG, PNG stays PNG, WebP stays WebP. GIF and BMP are saved as PNG, the first frame of an animated GIF only. Camera data and location aren't copied."
+        }
+      ],
+      "ui": {
+        "addFiles": "Add images",
+        "dropTitle": "Drop images here",
+        "action": "Invert colors",
+        "resultTitle": "Your images are ready",
+        "suffix": "inverted",
+        "zipName": "inverted-images"
       }
     }
   }
