@@ -59,10 +59,11 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **Create TAR, Extract TAR, Create GZIP, Extract GZIP, Create TAR.GZ, Extract TAR.GZ** | ✅ released |
 | **ZIP to TAR, TAR to ZIP, Detect file type** | ✅ released |
 | **Split file, Join file parts, Bulk rename files** | ✅ released |
+| **JPG to WebP, PNG to WebP, WebP to JPG, WebP to PNG, BMP to PNG, GIF to PNG** | ✅ released |
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **176** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **324**.
+Released tools: **182** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **318**.
 
 | Tool | What it does |
 |---|---|
@@ -76,6 +77,7 @@ Released tools: **176** (PDF, PDF conversion, images, archives, text, developer,
 | PDF to PNG | Chosen pages at 72, 150 or 300 DPI; several pages download as one ZIP |
 | PDF to text | Plain text of chosen pages, with preview and copy; Chinese, Japanese and Korean text included |
 | JPG to PNG, PNG to JPG | Batch conversion; phone photos upright; background colour for transparency |
+| WebP, BMP and GIF converters | JPG/PNG to WebP with a quality setting and transparency kept; WebP to JPG (background colour) or PNG; BMP and GIF (first frame) to lossless PNG; inputs checked by content |
 | Resize image | JPG/PNG/WebP by percent, width, height, box or exact size; batch, keeps format |
 | Crop image | Draggable frame, aspect presets, exact pixels, keyboard support |
 | Compress JPG | Quality and optional longest side; never makes a file bigger |

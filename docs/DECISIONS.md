@@ -790,3 +790,16 @@ to `tools/archive/save-folder.ts` for these tools; Extract ZIP keeps its own cop
 The "Formats" panel shows "The original file, rebuilt" for tools whose output keeps the input's own
 format (output extension `""`).
 
+## D-057 — WebP, BMP and GIF converters (2026-12-23)
+Six converters (T053–T056, T063, T065) reuse the image tool of D-016: decode with
+`createImageBitmap`, draw on a canvas in the image worker, encode with the browser. No new dependency.
+A `to-webp` mode was added (default quality 80, where WebP looks like a JPG at about 90); the other
+tools are the existing `to-jpg` and `to-png` modes with WebP, BMP or GIF inputs. BMP is now a sniffed
+file kind ("BM" plus a known DIB header size, so text starting with "BM" isn't taken for one), so a
+BMP dropped on the home page is offered to BMP to PNG. Browsers can't write GIF or BMP, so any mode
+that would keep those formats writes PNG instead. GIF and animated WebP decode to their first frame,
+which the GIF tool states up front. Safari can't encode WebP; rather than silently producing a PNG
+named .webp, the encoder already refuses a mismatched result (`unsupported_output`), and the WebP
+tools say which browsers can save WebP. The PNG note no longer says the PNG is "larger than the JPG"
+when the input isn't a JPG.
+

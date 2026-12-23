@@ -26,6 +26,8 @@ describe("detectFileKind", () => {
     expect(detectFileKind(enc("GIF89a"))).toBe("gif");
     expect(detectFileKind(enc("RIFF\0\0\0\0WEBPVP8 "))).toBe("webp");
     expect(detectFileKind(new Uint8Array([0x50, 0x4b, 0x03, 0x04]))).toBe("zip");
+    expect(detectFileKind(new Uint8Array([0x42, 0x4d, 0, 0, 0, 0, 0, 0, 0, 0, 0x36, 0, 0, 0, 40, 0]))).toBe("bmp");
+    expect(detectFileKind(enc("BMW owners' club"))).toBeNull();
     expect(detectFileKind(enc("hello"))).toBeNull();
     expect(detectFileKind(new Uint8Array())).toBeNull();
   });
