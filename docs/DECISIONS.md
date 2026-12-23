@@ -890,3 +890,13 @@ which keeps files small. Each size is drawn separately from the source with step
 small sizes stay smooth. A non-square image is fitted with transparent margins (default) or
 cropped to a centred square.
 
+## D-065 — AVIF input and a batch converter; AVIF output waits (2026-12-23)
+"avif" is a content-detected kind: an ISO-BMFF `ftyp` box whose major or a compatible brand is
+`avif` or `avis` (HEIC files, also ftyp-based, don't match). T059 and T060 reuse the image pipeline,
+so AVIF is decoded by the browser's own codec (current Chrome, Edge, Firefox, Safari 16.4+); a
+browser without it reports the usual "can't read" error, which the FAQ explains. T074 adds a
+`convert` mode to the shared image tool, with the target format (JPG, PNG or WebP) chosen in the
+page and mixed inputs allowed. JPG and PNG to AVIF (T061, T062) stay planned: no browser can encode
+AVIF through the canvas, so they would need a WebAssembly encoder, which is a new dependency for
+the owner to approve. The AVIF fixtures were written by macOS `sips`.
+

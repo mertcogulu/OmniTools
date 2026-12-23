@@ -362,7 +362,8 @@
         "border": "In pixels of the image, added on every side."
       },
       "borderColor": "Border color",
-      "cornersNote": "The corners become transparent. JPG can't be transparent, so JPG images are saved as PNG."
+      "cornersNote": "The corners become transparent. JPG can't be transparent, so JPG images are saved as PNG.",
+      "convertTo": "Convert to"
     },
     "zipTool": {
       "addFolder": "Add a folder",
@@ -11768,6 +11769,138 @@
         "addFile": "Choose an image",
         "action": "Create ICO",
         "resultTitle": "Your icon is ready"
+      }
+    },
+    "avif-to-jpg": {
+      "name": "AVIF to JPG",
+      "short": "Convert AVIF images to JPG that opens everywhere.",
+      "metaTitle": "AVIF to JPG converter — online, batch, private",
+      "metaDescription": "Convert AVIF images to JPG in your browser, with adjustable quality and a background color for transparent areas. Batch with ZIP download, no upload.",
+      "keywords": [
+        "avif to jpg",
+        "convert avif to jpg",
+        "avif to jpeg",
+        "avif converter online",
+        "open avif file"
+      ],
+      "howTo": [
+        "Add one or more AVIF images.",
+        "Choose the JPG quality and a background color for transparent areas.",
+        "Convert and download the JPG files, or all as one ZIP."
+      ],
+      "faq": [
+        {
+          "q": "Are my images uploaded?",
+          "a": "No. Your browser decodes and converts them on your device; nothing is sent to a server."
+        },
+        {
+          "q": "Why convert AVIF?",
+          "a": "AVIF is very efficient, but some apps, older systems and upload forms still don't accept it. JPG and PNG open everywhere."
+        },
+        {
+          "q": "What happens to transparency?",
+          "a": "JPG can't store it, so transparent areas are filled with the background color you choose (white by default). Use AVIF to PNG to keep transparency."
+        },
+        {
+          "q": "My browser says the file can't be read",
+          "a": "Decoding uses your browser's own AVIF support, available in current Chrome, Edge, Firefox and Safari 16.4 or later. Update the browser, or try another one."
+        }
+      ],
+      "ui": {
+        "addFiles": "Add AVIF images",
+        "dropTitle": "Drop AVIF images here",
+        "action": "Convert to JPG",
+        "resultTitle": "Your JPG images are ready",
+        "suffix": "jpg",
+        "zipName": "jpg-images"
+      }
+    },
+    "avif-to-png": {
+      "name": "AVIF to PNG",
+      "short": "Convert AVIF images to PNG, keeping transparency.",
+      "metaTitle": "AVIF to PNG converter — keep transparency, online, private",
+      "metaDescription": "Convert AVIF images to lossless PNG in your browser, with transparency kept. Batch with ZIP download, no upload.",
+      "keywords": [
+        "avif to png",
+        "convert avif to png",
+        "avif transparent png",
+        "avif converter",
+        "avif to image"
+      ],
+      "howTo": [
+        "Add one or more AVIF images.",
+        "Convert them to PNG.",
+        "Download the PNG files, or all as one ZIP."
+      ],
+      "faq": [
+        {
+          "q": "Are my images uploaded?",
+          "a": "No. Your browser decodes and converts them on your device; nothing is sent to a server."
+        },
+        {
+          "q": "Why convert AVIF?",
+          "a": "AVIF is very efficient, but some apps, older systems and upload forms still don't accept it. JPG and PNG open everywhere."
+        },
+        {
+          "q": "Why is the PNG bigger?",
+          "a": "PNG stores every pixel without loss, while AVIF uses lossy compression. The picture is the same as the AVIF you see; the file is just less compressed."
+        },
+        {
+          "q": "My browser says the file can't be read",
+          "a": "Decoding uses your browser's own AVIF support, available in current Chrome, Edge, Firefox and Safari 16.4 or later. Update the browser, or try another one."
+        }
+      ],
+      "ui": {
+        "addFiles": "Add AVIF images",
+        "dropTitle": "Drop AVIF images here",
+        "action": "Convert to PNG",
+        "resultTitle": "Your PNG images are ready",
+        "suffix": "png",
+        "zipName": "png-images"
+      }
+    },
+    "batch-image-converter": {
+      "name": "Batch image converter",
+      "short": "Convert many images at once to JPG, PNG or WebP.",
+      "metaTitle": "Batch image converter — JPG, PNG, WebP, GIF, BMP, AVIF online, private",
+      "metaDescription": "Convert up to 100 images at once between JPG, PNG and WebP, from JPG, PNG, WebP, GIF, BMP or AVIF, in your browser. Quality control, ZIP download, no upload.",
+      "keywords": [
+        "batch image converter",
+        "convert multiple images",
+        "bulk convert to jpg",
+        "image format converter",
+        "convert images to webp"
+      ],
+      "howTo": [
+        "Add images in any supported format, mixed if you like.",
+        "Choose JPG, PNG or WebP, and the quality.",
+        "Convert and download all images as one ZIP."
+      ],
+      "faq": [
+        {
+          "q": "Are my images uploaded?",
+          "a": "No. Your browser decodes and converts them on your device; nothing is sent to a server."
+        },
+        {
+          "q": "Can I mix formats?",
+          "a": "Yes. Each image is decoded from its own format (checked by content, not file name) and written in the format you choose."
+        },
+        {
+          "q": "Which format should I pick?",
+          "a": "JPG for photos that must open everywhere, PNG for graphics, screenshots and transparency, WebP for the smallest files on the web."
+        },
+        {
+          "q": "Is anything else changed?",
+          "a": "No. Size and orientation stay the same. Camera data such as GPS location is not copied into the new files."
+        }
+      ],
+      "ui": {
+        "addFiles": "Add images",
+        "dropTitle": "Drop images here",
+        "action": "Convert images",
+        "resultTitle": "Your converted images are ready",
+        "suffix": "converted",
+        "zipName": "converted-images"
       }
     }
   }

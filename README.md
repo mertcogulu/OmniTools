@@ -67,10 +67,11 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **View EXIF metadata, Remove EXIF metadata** | ✅ released |
 | **SVG to PNG, SVG to JPG, SVG to WebP** | ✅ released |
 | **ICO to PNG, PNG to ICO** | ✅ released |
+| **AVIF to JPG, AVIF to PNG, Batch image converter** | ✅ released |
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **205** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **295**.
+Released tools: **208** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **292**.
 
 | Tool | What it does |
 |---|---|
@@ -92,6 +93,7 @@ Released tools: **205** (PDF, PDF conversion, images, archives, text, developer,
 | View and remove EXIF | Camera, exposure, dates, GPS, serials, thumbnails with a privacy summary; lossless removal from JPG, PNG and WebP, keeping orientation and color profile by default |
 | SVG to PNG / JPG / WebP | Drawn directly at 1×, 2×, 4× or any width (sharp, not upscaled); transparent or colored background; scripts and linked resources never load |
 | ICO ⇄ PNG | Extracts every size from ICO/CUR (embedded PNGs byte for byte, 1–32-bit bitmaps with their mask); builds multi-size icons (16–256) with smooth per-size downscaling |
+| AVIF to JPG / PNG, batch converter | AVIF decoded by the browser; mixed JPG, PNG, WebP, GIF, BMP and AVIF converted to JPG, PNG or WebP in one go |
 | Resize image | JPG/PNG/WebP by percent, width, height, box or exact size; batch, keeps format |
 | Crop image | Draggable frame, aspect presets, exact pixels, keyboard support |
 | Compress JPG | Quality and optional longest side; never makes a file bigger |

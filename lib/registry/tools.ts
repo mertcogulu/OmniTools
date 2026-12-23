@@ -35,7 +35,7 @@ const imagesToPdfTests = (slug: string) => [
 ];
 const IMAGE_CODEC_ENGINE: ToolDefinition["engine"] = { library: "Canvas API · fflate 0.8.4", license: "Web standard · MIT", worker: true };
 const ANY_IMAGE = ["jpeg", "png", "webp"] as const;
-const IMAGE_EXTENSIONS = { jpeg: [".jpg", ".jpeg", ".jfif"], png: [".png"], webp: [".webp"], gif: [".gif"], bmp: [".bmp", ".dib"] } as const;
+const IMAGE_EXTENSIONS = { jpeg: [".jpg", ".jpeg", ".jfif"], png: [".png"], webp: [".webp"], gif: [".gif"], bmp: [".bmp", ".dib"], avif: [".avif"] } as const;
 const imageFiles = (kinds: readonly (keyof typeof IMAGE_EXTENSIONS)[], maxFiles = 100): ToolDefinition["input"] => ({
   type: "files",
   kinds: [...kinds],
@@ -656,6 +656,48 @@ export const TOOLS: readonly ToolDefinition[] = [
   svgTool("T066", "svg-to-png", "png", ["svg-to-jpg", "svg-to-webp", "resize-image", "png-to-jpg"]),
   svgTool("T067", "svg-to-jpg", "jpeg", ["svg-to-png", "svg-to-webp", "compress-jpg", "resize-image"]),
   svgTool("T068", "svg-to-webp", "webp", ["svg-to-png", "svg-to-jpg", "compress-webp", "resize-image"]),
+  {
+    id: "T059",
+    slug: "avif-to-jpg",
+    category: "image-conversion",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/image-avif-convert.spec.ts
+    icon: "Repeat2",
+    input: imageFiles(["avif"]),
+    output: { type: "file", mimeType: "image/jpeg", extension: ".jpg" },
+    engine: IMAGE_CODEC_ENGINE,
+    related: ["avif-to-png", "batch-image-converter", "webp-to-jpg", "compress-jpg"],
+    tests: ["tests/unit/validation.test.ts", "tests/e2e/image-avif-convert.spec.ts"],
+  },
+  {
+    id: "T060",
+    slug: "avif-to-png",
+    category: "image-conversion",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/image-avif-convert.spec.ts
+    icon: "Repeat2",
+    input: imageFiles(["avif"]),
+    output: { type: "file", mimeType: "image/png", extension: ".png" },
+    engine: IMAGE_CODEC_ENGINE,
+    related: ["avif-to-jpg", "batch-image-converter", "webp-to-png", "resize-image"],
+    tests: ["tests/unit/validation.test.ts", "tests/e2e/image-avif-convert.spec.ts"],
+  },
+  {
+    id: "T074",
+    slug: "batch-image-converter",
+    category: "image-conversion",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/image-avif-convert.spec.ts
+    icon: "Images",
+    input: imageFiles(["jpeg", "png", "webp", "gif", "bmp", "avif"]),
+    output: { type: "file", mimeType: "image/*", extension: ".jpg/.png/.webp" },
+    engine: IMAGE_CODEC_ENGINE,
+    related: ["resize-image", "compress-jpg", "avif-to-jpg", "png-to-webp"],
+    tests: ["tests/unit/validation.test.ts", "tests/e2e/image-avif-convert.spec.ts"],
+  },
   {
     id: "T069",
     slug: "ico-to-png",

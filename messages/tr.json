@@ -362,7 +362,8 @@
         "border": "Görselin pikselleri cinsinden, her kenara eklenir."
       },
       "borderColor": "Kenarlık rengi",
-      "cornersNote": "Köşeler saydam olur. JPG saydam olamaz, bu yüzden JPG görseller PNG olarak kaydedilir."
+      "cornersNote": "Köşeler saydam olur. JPG saydam olamaz, bu yüzden JPG görseller PNG olarak kaydedilir.",
+      "convertTo": "Dönüştürülecek biçim"
     },
     "zipTool": {
       "addFolder": "Klasör ekle",
@@ -11768,6 +11769,138 @@
         "addFile": "Görsel seç",
         "action": "ICO oluştur",
         "resultTitle": "Simgeniz hazır"
+      }
+    },
+    "avif-to-jpg": {
+      "name": "AVIF'ten JPG'ye",
+      "short": "AVIF görsellerini her yerde açılan JPG'ye dönüştürün.",
+      "metaTitle": "AVIF'ten JPG'ye dönüştürücü — çevrimiçi, toplu, gizli",
+      "metaDescription": "AVIF görsellerini tarayıcınızda JPG'ye dönüştürün; kaliteyi ve şeffaf alanların arka plan rengini ayarlayın. Toplu işlem, ZIP indirme, yükleme yok.",
+      "keywords": [
+        "avif jpg dönüştürme",
+        "avif'i jpg yap",
+        "avif jpeg",
+        "çevrimiçi avif dönüştürücü",
+        "avif dosyası açma"
+      ],
+      "howTo": [
+        "Bir veya daha fazla AVIF görsel ekleyin.",
+        "JPG kalitesini ve şeffaf alanların arka plan rengini seçin.",
+        "Dönüştürün ve JPG dosyalarını ya da hepsini tek bir ZIP olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Görsellerim yükleniyor mu?",
+          "a": "Hayır. Tarayıcınız onları cihazınızda çözer ve dönüştürür; hiçbir şey sunucuya gönderilmez."
+        },
+        {
+          "q": "AVIF neden dönüştürülür?",
+          "a": "AVIF çok verimlidir ama bazı uygulamalar, eski sistemler ve yükleme formları onu hâlâ kabul etmez. JPG ve PNG her yerde açılır."
+        },
+        {
+          "q": "Şeffaflığa ne olur?",
+          "a": "JPG şeffaflığı saklayamaz; şeffaf alanlar seçtiğiniz arka plan rengiyle (varsayılan beyaz) doldurulur. Şeffaflığı korumak için AVIF'ten PNG'ye aracını kullanın."
+        },
+        {
+          "q": "Tarayıcım dosyanın okunamadığını söylüyor",
+          "a": "Çözme işlemi tarayıcınızın kendi AVIF desteğini kullanır; güncel Chrome, Edge, Firefox ve Safari 16.4 ve sonrasında vardır. Tarayıcıyı güncelleyin veya başka birini deneyin."
+        }
+      ],
+      "ui": {
+        "addFiles": "AVIF görsel ekle",
+        "dropTitle": "AVIF görselleri buraya bırakın",
+        "action": "JPG'ye dönüştür",
+        "resultTitle": "JPG görselleriniz hazır",
+        "suffix": "jpg",
+        "zipName": "jpg-gorseller"
+      }
+    },
+    "avif-to-png": {
+      "name": "AVIF'ten PNG'ye",
+      "short": "AVIF görsellerini şeffaflığı koruyarak PNG'ye dönüştürün.",
+      "metaTitle": "AVIF'ten PNG'ye dönüştürücü — şeffaflık korunur, çevrimiçi, gizli",
+      "metaDescription": "AVIF görsellerini tarayıcınızda şeffaflığı koruyarak kayıpsız PNG'ye dönüştürün. Toplu işlem, ZIP indirme, yükleme yok.",
+      "keywords": [
+        "avif png dönüştürme",
+        "avif'i png yap",
+        "avif şeffaf png",
+        "avif dönüştürücü",
+        "avif'ten görsele"
+      ],
+      "howTo": [
+        "Bir veya daha fazla AVIF görsel ekleyin.",
+        "Onları PNG'ye dönüştürün.",
+        "PNG dosyalarını ya da hepsini tek bir ZIP olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Görsellerim yükleniyor mu?",
+          "a": "Hayır. Tarayıcınız onları cihazınızda çözer ve dönüştürür; hiçbir şey sunucuya gönderilmez."
+        },
+        {
+          "q": "AVIF neden dönüştürülür?",
+          "a": "AVIF çok verimlidir ama bazı uygulamalar, eski sistemler ve yükleme formları onu hâlâ kabul etmez. JPG ve PNG her yerde açılır."
+        },
+        {
+          "q": "PNG neden daha büyük?",
+          "a": "PNG her pikseli kayıpsız saklar, AVIF ise kayıplı sıkıştırma kullanır. Resim gördüğünüz AVIF ile aynıdır; dosya yalnızca daha az sıkıştırılmıştır."
+        },
+        {
+          "q": "Tarayıcım dosyanın okunamadığını söylüyor",
+          "a": "Çözme işlemi tarayıcınızın kendi AVIF desteğini kullanır; güncel Chrome, Edge, Firefox ve Safari 16.4 ve sonrasında vardır. Tarayıcıyı güncelleyin veya başka birini deneyin."
+        }
+      ],
+      "ui": {
+        "addFiles": "AVIF görsel ekle",
+        "dropTitle": "AVIF görselleri buraya bırakın",
+        "action": "PNG'ye dönüştür",
+        "resultTitle": "PNG görselleriniz hazır",
+        "suffix": "png",
+        "zipName": "png-gorseller"
+      }
+    },
+    "batch-image-converter": {
+      "name": "Toplu görsel dönüştürücü",
+      "short": "Birçok görseli tek seferde JPG, PNG veya WebP'ye dönüştürün.",
+      "metaTitle": "Toplu görsel dönüştürücü — JPG, PNG, WebP, GIF, BMP, AVIF, gizli",
+      "metaDescription": "Tarayıcınızda JPG, PNG, WebP, GIF, BMP veya AVIF'ten 100'e kadar görseli tek seferde JPG, PNG ve WebP arasında dönüştürün. Kalite ayarı, ZIP indirme, yükleme yok.",
+      "keywords": [
+        "toplu görsel dönüştürücü",
+        "birden fazla görsel dönüştürme",
+        "toplu jpg dönüştürme",
+        "görsel biçim dönüştürücü",
+        "görselleri webp yap"
+      ],
+      "howTo": [
+        "Desteklenen herhangi bir biçimde, isterseniz karışık, görseller ekleyin.",
+        "JPG, PNG veya WebP'yi ve kaliteyi seçin.",
+        "Dönüştürün ve tüm görselleri tek bir ZIP olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Görsellerim yükleniyor mu?",
+          "a": "Hayır. Tarayıcınız onları cihazınızda çözer ve dönüştürür; hiçbir şey sunucuya gönderilmez."
+        },
+        {
+          "q": "Biçimleri karıştırabilir miyim?",
+          "a": "Evet. Her görsel kendi biçiminden (dosya adına değil içeriğe göre belirlenir) çözülür ve seçtiğiniz biçimde yazılır."
+        },
+        {
+          "q": "Hangi biçimi seçmeliyim?",
+          "a": "Her yerde açılması gereken fotoğraflar için JPG, grafikler, ekran görüntüleri ve şeffaflık için PNG, web'de en küçük dosyalar için WebP."
+        },
+        {
+          "q": "Başka bir şey değişiyor mu?",
+          "a": "Hayır. Boyut ve yön aynı kalır. GPS konumu gibi kamera verileri yeni dosyalara kopyalanmaz."
+        }
+      ],
+      "ui": {
+        "addFiles": "Görsel ekle",
+        "dropTitle": "Görselleri buraya bırakın",
+        "action": "Görselleri dönüştür",
+        "resultTitle": "Dönüştürülen görselleriniz hazır",
+        "suffix": "donusturuldu",
+        "zipName": "donusturulen-gorseller"
       }
     }
   }
