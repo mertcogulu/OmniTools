@@ -1199,6 +1199,23 @@
       "working": "Working…",
       "needTwo": "Add at least two images.",
       "changeSettings": "Change settings"
+    },
+    "pngQuant": {
+      "accepted": "PNG files — checked by content. Up to 100 at once.",
+      "coloursLabel": "Colours",
+      "recommended": "recommended",
+      "coloursHint": "Fewer colours give smaller files; 256 is usually indistinguishable from the original. Images that already use few colours are kept exactly.",
+      "dither": "Smooth gradients (dithering)",
+      "ditherHint": "Mixes nearby colours to hide banding. Turn off for flat graphics and screenshots: the file gets smaller.",
+      "progress": "Compressing {done} of {total}…",
+      "working": "Compressing…",
+      "kept": "already compact, original kept",
+      "lossless": "lossless",
+      "colours": "{count} colours",
+      "summary": "{before} → {after}: {percent}% smaller in total.",
+      "skipped": "Files with errors are skipped.",
+      "downloadAll": "Download all (ZIP)",
+      "changeSettings": "Change settings"
     }
   },
   "home": {
@@ -12115,6 +12132,50 @@
         "action": "Make collage",
         "resultTitle": "Your collage is ready",
         "fileName": "collage"
+      }
+    },
+    "compress-png": {
+      "name": "Compress PNG",
+      "short": "Make PNG files much smaller by reducing colours, keeping transparency.",
+      "metaTitle": "Compress PNG online — smaller PNG files with transparency, private",
+      "metaDescription": "Shrink PNG images in your browser by converting them to an optimised palette of up to 256 colours, with dithering and transparency kept. Batch, ZIP, never bigger, no upload.",
+      "keywords": [
+        "compress png",
+        "reduce png file size",
+        "png optimizer",
+        "shrink png online",
+        "compress transparent png"
+      ],
+      "howTo": [
+        "Add one or more PNG files.",
+        "Choose how many colours to keep and whether to smooth gradients.",
+        "Compress and download the smaller files, or all of them as a ZIP."
+      ],
+      "faq": [
+        {
+          "q": "Are my images uploaded?",
+          "a": "No. Your browser compresses them on your device; nothing is sent to a server."
+        },
+        {
+          "q": "How much smaller do files get?",
+          "a": "Screenshots, logos and illustrations often shrink by 50–80%. Photos saved as PNG shrink too, but JPG or WebP is usually a better format for them."
+        },
+        {
+          "q": "Will I see a difference?",
+          "a": "At 256 colours, usually not. The palette is chosen for each image, and dithering hides banding in gradients. With fewer colours the file is smaller and the change more visible."
+        },
+        {
+          "q": "Is transparency kept?",
+          "a": "Yes. Fully transparent pixels stay transparent and soft edges keep their partial transparency, stored in the palette."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Drop PNG files here",
+        "addFiles": "Choose PNG files",
+        "action": "Compress PNG",
+        "resultTitle": "Your PNG files are ready",
+        "suffix": "-compressed",
+        "zipName": "compressed-png"
       }
     }
   }

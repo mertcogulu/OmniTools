@@ -699,6 +699,20 @@ export const TOOLS: readonly ToolDefinition[] = [
     tests: ["tests/unit/image-collage.test.ts", "tests/e2e/image-collage.spec.ts"],
   },
   {
+    id: "T081",
+    slug: "compress-png",
+    category: "image-editing",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/compress-png.spec.ts
+    icon: "Shrink",
+    input: imageFiles(["png"]),
+    output: { type: "file", mimeType: "image/png", extension: ".png" },
+    engine: { library: "Built-in PNG colour quantizer · fflate 0.8.4", license: "Own code (project license) · MIT", worker: true },
+    related: ["compress-jpg", "compress-webp", "png-to-webp", "resize-image"],
+    tests: ["tests/unit/image-png-quant.test.ts", "tests/e2e/compress-png.spec.ts"],
+  },
+  {
     id: "T059",
     slug: "avif-to-jpg",
     category: "image-conversion",

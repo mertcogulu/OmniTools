@@ -921,3 +921,15 @@ unfinished last grid row is centred. The preview is drawn from downscaled copies
 are added; the result decodes each original again, one at a time, so memory stays bounded. The
 output size is shown before running and is limited to what every browser can draw (16,384 px per
 side, about 16.7 MP). The layout math lives in `tools/image/collage.ts` and is unit-tested.
+
+## D-068 — PNG compression by colour quantization in our own code (2026-12-23)
+T081 reduces a PNG to an indexed palette of at most 256 colours, the technique pngquant and
+similar services use, written in our own code (`tools/image/png-quant.ts`) rather than a WebAssembly
+build of libimagequant, which would be a new dependency under the GPL. The palette is found by
+median cut on a 5-bit-per-channel RGBA histogram and refined by k-means; fully transparent pixels
+share one entry and semi-transparent ones keep their alpha via `tRNS`. Optional Floyd–Steinberg
+dithering (on colour only, damped to 3/4) hides banding. An image with no more colours than asked
+is written with its exact palette, losslessly. The PNG is written with the smallest bit depth and
+compressed with fflate (already a dependency). The work runs in a worker; a 12-megapixel image
+takes about one second. A result that isn't smaller than the original is discarded and the
+original returned, so the tool never makes a file bigger.

@@ -1199,6 +1199,23 @@
       "working": "İşleniyor…",
       "needTwo": "En az iki görsel ekleyin.",
       "changeSettings": "Ayarları değiştir"
+    },
+    "pngQuant": {
+      "accepted": "PNG dosyaları — içeriğe göre kontrol edilir. Tek seferde en fazla 100.",
+      "coloursLabel": "Renk sayısı",
+      "recommended": "önerilen",
+      "coloursHint": "Daha az renk daha küçük dosya demektir; 256 renk genellikle orijinalden ayırt edilemez. Zaten az renk kullanan görseller birebir korunur.",
+      "dither": "Yumuşak geçişler (dithering)",
+      "ditherHint": "Bantlaşmayı gizlemek için yakın renkleri karıştırır. Düz grafikler ve ekran görüntüleri için kapatın: dosya küçülür.",
+      "progress": "{total} dosyadan {done} tanesi sıkıştırıldı…",
+      "working": "Sıkıştırılıyor…",
+      "kept": "zaten küçük, orijinal korundu",
+      "lossless": "kayıpsız",
+      "colours": "{count} renk",
+      "summary": "{before} → {after}: toplamda %{percent} daha küçük.",
+      "skipped": "Hatalı dosyalar atlanır.",
+      "downloadAll": "Tümünü indir (ZIP)",
+      "changeSettings": "Ayarları değiştir"
     }
   },
   "home": {
@@ -12115,6 +12132,50 @@
         "action": "Kolaj oluştur",
         "resultTitle": "Kolajınız hazır",
         "fileName": "kolaj"
+      }
+    },
+    "compress-png": {
+      "name": "PNG sıkıştır",
+      "short": "Renkleri azaltarak PNG dosyalarını şeffaflığı koruyarak çok daha küçük yapın.",
+      "metaTitle": "Çevrimiçi PNG sıkıştırma — şeffaflığı koruyan daha küçük PNG, gizli",
+      "metaDescription": "PNG görselleri tarayıcınızda en fazla 256 renkli, görsele özel bir palete dönüştürerek küçültün; dithering ve şeffaflık korunur. Toplu işlem, ZIP, asla büyümez, yükleme yok.",
+      "keywords": [
+        "png sıkıştırma",
+        "png boyutunu küçültme",
+        "png optimize etme",
+        "çevrimiçi png küçültme",
+        "şeffaf png sıkıştırma"
+      ],
+      "howTo": [
+        "Bir veya daha fazla PNG dosyası ekleyin.",
+        "Kaç renk tutulacağını ve geçişlerin yumuşatılıp yumuşatılmayacağını seçin.",
+        "Sıkıştırın ve küçülen dosyaları tek tek ya da hepsini ZIP olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Görsellerim yükleniyor mu?",
+          "a": "Hayır. Tarayıcınız onları cihazınızda sıkıştırır; hiçbir şey sunucuya gönderilmez."
+        },
+        {
+          "q": "Dosyalar ne kadar küçülür?",
+          "a": "Ekran görüntüleri, logolar ve çizimler çoğu zaman %50–80 küçülür. PNG olarak kaydedilmiş fotoğraflar da küçülür, ama onlar için JPG veya WebP genellikle daha uygun bir biçimdir."
+        },
+        {
+          "q": "Fark görünür mü?",
+          "a": "256 renkte genellikle görünmez. Palet her görsel için ayrı seçilir ve dithering geçişlerdeki bantlaşmayı gizler. Daha az renkle dosya küçülür, değişiklik daha belirgin olur."
+        },
+        {
+          "q": "Şeffaflık korunuyor mu?",
+          "a": "Evet. Tamamen şeffaf pikseller şeffaf kalır, yumuşak kenarlar da kısmi şeffaflıklarını palette saklanmış olarak korur."
+        }
+      ],
+      "ui": {
+        "dropTitle": "PNG dosyalarını buraya bırakın",
+        "addFiles": "PNG dosyası seç",
+        "action": "PNG'yi sıkıştır",
+        "resultTitle": "PNG dosyalarınız hazır",
+        "suffix": "-sikistirilmis",
+        "zipName": "sikistirilmis-png"
       }
     }
   }
