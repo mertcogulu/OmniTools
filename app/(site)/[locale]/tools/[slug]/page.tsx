@@ -72,7 +72,7 @@ export default async function ToolPage({ params }: Props) {
       ? m.common.tool.reportOutput
       : tool.output.extension === "*"
         ? m.common.tool.archiveContents
-        : tool.output.extension.replace(/\./g, "").toUpperCase();
+        : tool.output.extension.replace(/(^|\/)\./g, "$1").toUpperCase();
 
   const jsonLd = {
     "@context": "https://schema.org",

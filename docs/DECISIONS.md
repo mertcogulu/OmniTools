@@ -713,3 +713,28 @@ TAR times are UTC and written as ISO 8601 with "Z".
 **Limits panel:** tools that take an exact number of files now say "Exactly 2 files per run" instead
 of "2–2 files per run".
 
+## D-054 — TAR, TAR.GZ and GZIP tools (2026-12-23)
+No new dependency: gzip streams use fflate 0.8.4 (already used for ZIP), and TAR is our own code.
+Create ZIP and Extract ZIP were generalised (a `format` prop) instead of copied, so TAR and TAR.GZ get
+the same file list, folder handling, safe paths, cancel and "Save all to a folder".
+
+**Writing:** POSIX ustar headers; a pax `path` record is added when a name has non-ASCII characters
+or doesn't fit the 100+155-byte name/prefix fields, and a pax `size` (plus GNU base-256) past 8 GiB.
+Paths get the same cleaning and de-duplication as ZIPs. Browsers don't expose permissions or owners,
+so files are mode 644 with uid/gid 0. Output was checked with bsdtar and gzip (`tar -tvf`, `tar -xzf`,
+`gzip -t`). Create GZIP keeps the original name in the header only when it is plain ASCII, because
+RFC 1952 names are ISO 8859-1.
+
+**Reading:** a TAR is never loaded whole: only headers are read to list it, and each entry is a
+`Blob.slice` of the file, so Extract TAR accepts up to 64 GB. A TAR.GZ must be decompressed from the
+start, so it is gunzipped once in the worker (1 GB in, at most 2 GB out, else the new
+`archive_too_large` error) and then read the same way. Links and special entries can't be created by
+a browser: they are counted ("1 link skipped") rather than silently dropped; macOS `._` AppleDouble
+files are hidden like `__MACOSX/`. Extract GZIP handles multi-member files, names the result from the
+header (else the file name without `.gz`, `.tgz` → `.tar`) and points to Extract TAR.GZ when the result
+is a TAR. The `corrupt_archive` message no longer says "ZIP", since it now covers every format.
+
+The worker's `open` keeps returning the entry list; the skipped count comes from a separate
+`skipped` call so the method's result type didn't change. The output format label now keeps inner
+dots (".tar.gz" shows as TAR.GZ, not TARGZ).
+

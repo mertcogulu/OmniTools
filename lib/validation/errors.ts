@@ -12,6 +12,7 @@ export const TOOL_ERROR_CODES = [
   "unsupported_output",
   "corrupt_archive",
   "too_many_entries",
+  "archive_too_large",
   "encrypted_entry",
   "unsupported_method",
   "qr_too_long",
