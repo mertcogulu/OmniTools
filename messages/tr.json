@@ -13442,6 +13442,80 @@
         "history": "Önceki seçimler",
         "clearHistory": "Temizle"
       }
+    },
+    "email-signature-generator": {
+      "name": "E-posta imzası oluşturucu",
+      "short": "Sade bir HTML e-posta imzası oluşturun; Gmail, Outlook veya Apple Mail'e yapıştırın.",
+      "metaTitle": "E-posta imzası oluşturucu — Gmail ve Outlook için ücretsiz HTML imza",
+      "metaDescription": "Profesyonel bir e-posta imzası oluşturun: ad, unvan, şirket, telefon, e-posta, web sitesi ve adres; üç düzen, kendi renginiz ve yazı tipinizle. Gmail, Outlook veya Apple Mail'e kopyalayın ya da HTML'i indirin. Kayıt yok, hiçbir şey yüklenmez.",
+      "keywords": [
+        "e-posta imzası oluşturucu",
+        "html e-posta imzası",
+        "gmail imza",
+        "outlook imza",
+        "ücretsiz mail imzası"
+      ],
+      "howTo": [
+        "İmzada olmasını istediğiniz bilgileri girin.",
+        "Düzen, yazı tipi, boyut ve renk seçin; önizleme siz yazdıkça güncellenir.",
+        "İmzayı kopyala'ya tıklayıp e-posta programınızın imza ayarlarına yapıştırın ya da HTML'i kopyalayın veya indirin."
+      ],
+      "faq": [
+        {
+          "q": "Bilgilerim bir yere gönderiliyor mu?",
+          "a": "Hayır. İmza tarayıcınızda oluşturulur; yazdığınız hiçbir şey yüklenmez veya kaydedilmez."
+        },
+        {
+          "q": "Gmail, Outlook ve Apple Mail'de çalışır mı?",
+          "a": "Evet. İmza, satır içi stiller ve web için güvenli yazı tipleriyle tek bir tablodur; e-posta programlarının koruduğu biçim budur. İmzayı kopyala ile imza ayarlarına yapıştırın; bazı programlar HTML'i de kabul eder."
+        },
+        {
+          "q": "Logo veya fotoğraf ekleyebilir miyim?",
+          "a": "Bu sürümde hayır. İmzadaki görsellerin alıcılarda görünmesi için çevrimiçi barındırılması gerekir; bu araç hiçbir şey yüklemez."
+        },
+        {
+          "q": "Web sitem veya e-postam neden bağlantı değil?",
+          "a": "Bağlantılar yalnızca geçerli bir e-posta adresinden, telefon numarasından ve http(s) web sitesinden oluşturulur; böylece imzada bozuk veya güvensiz bağlantı olmaz. Bir değer bağlantıya dönüştürülemezse önizlemenin altında uyarı çıkar."
+        }
+      ],
+      "ui": {
+        "fields": {
+          "name": "Ad soyad",
+          "title": "Unvan",
+          "company": "Şirket",
+          "phone": "Telefon",
+          "mobile": "Cep telefonu",
+          "email": "E-posta",
+          "website": "Web sitesi",
+          "address": "Adres"
+        },
+        "labels": {
+          "phone": "Tel",
+          "mobile": "Cep",
+          "email": "E-posta",
+          "website": "Web"
+        },
+        "layout": "Düzen",
+        "layouts": {
+          "bar": "Solda renkli çizgi",
+          "classic": "Üstte çizgi",
+          "compact": "Sıkışık, tek iletişim satırı"
+        },
+        "font": "Yazı tipi",
+        "size": "Yazı boyutu",
+        "accent": "Vurgu rengi",
+        "preview": "Önizleme",
+        "copy": "İmzayı kopyala",
+        "copied": "Kopyalandı",
+        "empty": "İmzanızı görmek için en az bir alanı doldurun.",
+        "pasteNote": "Gmail, Outlook veya Apple Mail'in imza ayarlarına yapıştırın. Yazdıklarınız bu sayfadan çıkmaz.",
+        "htmlLabel": "HTML",
+        "download": ".html indir",
+        "fileTitle": "E-posta imzası",
+        "warnEmail": "E-posta adresi geçerli değil; bağlantısız gösteriliyor.",
+        "warnWebsite": "Web sitesi geçerli bir http(s) adresi değil; bağlantısız gösteriliyor.",
+        "warnPhone": "Bir telefon numarasında harf var ya da çok az rakam var; bağlantısız gösteriliyor."
+      }
     }
   }
 }

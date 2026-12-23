@@ -13442,6 +13442,80 @@
         "history": "Earlier picks",
         "clearHistory": "Clear"
       }
+    },
+    "email-signature-generator": {
+      "name": "Email signature generator",
+      "short": "Make a clean HTML email signature and paste it into Gmail, Outlook or Apple Mail.",
+      "metaTitle": "Email signature generator — free HTML signature for Gmail and Outlook",
+      "metaDescription": "Create a professional email signature: name, title, company, phone, email, website and address in three layouts, with your colour and font. Copy it into Gmail, Outlook or Apple Mail, or download the HTML. No sign-up, nothing uploaded.",
+      "keywords": [
+        "email signature generator",
+        "html email signature",
+        "gmail signature",
+        "outlook signature",
+        "free email signature"
+      ],
+      "howTo": [
+        "Fill in the details you want in the signature.",
+        "Choose a layout, font, size and colour; the preview updates as you type.",
+        "Click Copy signature and paste it into your email program's signature settings, or copy or download the HTML."
+      ],
+      "faq": [
+        {
+          "q": "Are my details sent anywhere?",
+          "a": "No. The signature is built in your browser; nothing you type is uploaded or saved."
+        },
+        {
+          "q": "Will it work in Gmail, Outlook and Apple Mail?",
+          "a": "Yes. It is one table with inline styles and web-safe fonts, the form email programs keep. Paste it into the signature settings with Copy signature; some programs also accept the HTML."
+        },
+        {
+          "q": "Can I add a logo or photo?",
+          "a": "Not in this version. Images in signatures must be hosted online to show up for recipients, and this tool does not upload anything."
+        },
+        {
+          "q": "Why isn't my website or email a link?",
+          "a": "Links are made only from a valid email address, a phone number and an http(s) website, so a signature can't carry a broken or unsafe link. A warning appears under the preview when a value can't be linked."
+        }
+      ],
+      "ui": {
+        "fields": {
+          "name": "Full name",
+          "title": "Job title",
+          "company": "Company",
+          "phone": "Phone",
+          "mobile": "Mobile",
+          "email": "Email",
+          "website": "Website",
+          "address": "Address"
+        },
+        "labels": {
+          "phone": "Phone",
+          "mobile": "Mobile",
+          "email": "Email",
+          "website": "Web"
+        },
+        "layout": "Layout",
+        "layouts": {
+          "bar": "Accent bar on the left",
+          "classic": "Line above",
+          "compact": "Compact, one contact line"
+        },
+        "font": "Font",
+        "size": "Text size",
+        "accent": "Accent colour",
+        "preview": "Preview",
+        "copy": "Copy signature",
+        "copied": "Copied",
+        "empty": "Fill in at least one field to see your signature.",
+        "pasteNote": "Paste it into the signature settings of Gmail, Outlook or Apple Mail. Nothing you type leaves this page.",
+        "htmlLabel": "HTML",
+        "download": "Download .html",
+        "fileTitle": "Email signature",
+        "warnEmail": "The email address isn't valid, so it is shown without a link.",
+        "warnWebsite": "The website isn't a valid http(s) address, so it is shown without a link.",
+        "warnPhone": "A phone number has letters or too few digits, so it is shown without a link."
+      }
     }
   }
 }
