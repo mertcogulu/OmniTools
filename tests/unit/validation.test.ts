@@ -27,6 +27,10 @@ describe("detectFileKind", () => {
     expect(detectFileKind(enc("RIFF\0\0\0\0WEBPVP8 "))).toBe("webp");
     expect(detectFileKind(new Uint8Array([0x50, 0x4b, 0x03, 0x04]))).toBe("zip");
     expect(detectFileKind(new Uint8Array([0x42, 0x4d, 0, 0, 0, 0, 0, 0, 0, 0, 0x36, 0, 0, 0, 40, 0]))).toBe("bmp");
+    const ftyp = (major: string, ...compatible: string[]) => new TextEncoder().encode(`\0\0\0${String.fromCharCode(16 + compatible.length * 4)}ftyp${major}\0\0\0\0${compatible.join("")}`);
+    expect(detectFileKind(ftyp("avif", "mif1"))).toBe("avif");
+    expect(detectFileKind(ftyp("mif1", "miaf", "avis"))).toBe("avif");
+    expect(detectFileKind(ftyp("heic", "mif1"))).toBeNull();
     expect(detectFileKind(enc("BMW owners' club"))).toBeNull();
     expect(detectFileKind(enc("hello"))).toBeNull();
     expect(detectFileKind(new Uint8Array())).toBeNull();

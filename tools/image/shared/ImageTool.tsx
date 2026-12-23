@@ -37,7 +37,7 @@ import {
   type Size,
 } from "./geometry";
 
-export type ImageToolMode = "to-png" | "to-jpg" | "to-webp" | "resize" | "compress" | "crop" | "rotate" | "flip" | "grayscale" | "invert" | AdjustMode | "compress-webp" | "grayscale-png" | "corners" | "border";
+export type ImageToolMode = "to-png" | "to-jpg" | "to-webp" | "convert" | "resize" | "compress" | "crop" | "rotate" | "flip" | "grayscale" | "invert" | AdjustMode | "compress-webp" | "grayscale-png" | "corners" | "border";
 type AdjustMode = "brightness" | "contrast" | "saturation" | "blur" | "pixelate";
 /** Slider range and default for each adjustment; percentages for the first three, pixels for the rest. */
 const ADJUST: Record<AdjustMode, { min: number; max: number; initial: number; unit: "%" | "px" }> = {
@@ -59,12 +59,15 @@ const hasSlider = (mode: ImageToolMode): mode is SliderMode => mode in SLIDER;
 /** Side of the thumbnail box (size-14), for scaling the blur preview. */
 const THUMB_PX = 56;
 
-type ImageKind = "jpeg" | "png" | "webp" | "gif" | "bmp";
-const IMAGE_KINDS: readonly string[] = ["jpeg", "png", "webp", "gif", "bmp"];
-const KIND_LABEL: Record<ImageKind, string> = { jpeg: "JPG", png: "PNG", webp: "WebP", gif: "GIF", bmp: "BMP" };
-const KIND_MIME: Record<ImageKind, string> = { jpeg: "image/jpeg", png: "image/png", webp: "image/webp", gif: "image/gif", bmp: "image/bmp" };
+type ImageKind = "jpeg" | "png" | "webp" | "gif" | "bmp" | "avif";
+const IMAGE_KINDS: readonly string[] = ["jpeg", "png", "webp", "gif", "bmp", "avif"];
+const KIND_LABEL: Record<ImageKind, string> = { jpeg: "JPG", png: "PNG", webp: "WebP", gif: "GIF", bmp: "BMP", avif: "AVIF" };
+const KIND_MIME: Record<ImageKind, string> = { jpeg: "image/jpeg", png: "image/png", webp: "image/webp", gif: "image/gif", bmp: "image/bmp", avif: "image/avif" };
+/** Formats the batch converter can write. */
+const TARGETS: readonly OutputFormat[] = ["jpeg", "png", "webp"];
+const TARGET_LABEL: Record<OutputFormat, string> = { jpeg: "JPG", png: "PNG", webp: "WebP" };
 /** Modes whose output name is the input's with a new extension, and whose size never changes. */
-const CONVERT_MODES: readonly ImageToolMode[] = ["to-png", "to-jpg", "to-webp"];
+const CONVERT_MODES: readonly ImageToolMode[] = ["to-png", "to-jpg", "to-webp", "convert"];
 /** Modes whose output size differs from the input's, shown as "→ W × H". */
 const SIZE_MODES: readonly ImageToolMode[] = ["resize", "compress", "compress-webp", "crop", "rotate", "border"];
 type FlipAxis = "x" | "y" | "both";
@@ -114,14 +117,15 @@ let idCounter = 0;
 const nextId = () => `img${++idCounter}`;
 
 /** The output format for an input of `kind` in `mode`. */
-function outputFormat(mode: ImageToolMode, kind: ImageKind): OutputFormat {
+function outputFormat(mode: ImageToolMode, kind: ImageKind, target: OutputFormat = "jpeg"): OutputFormat {
+  if (mode === "convert") return target;
   if (mode === "to-png" || mode === "grayscale-png") return "png";
   if (mode === "to-jpg" || mode === "compress") return "jpeg";
   if (mode === "to-webp" || mode === "compress-webp") return "webp";
   // Rounded corners need transparency, which JPG doesn't have.
   if (mode === "corners" && kind === "jpeg") return "png";
-  // GIF and BMP can't be written by browsers; PNG keeps them exactly.
-  return kind === "gif" || kind === "bmp" ? "png" : kind;
+  // GIF, BMP and AVIF can't be written by browsers; PNG keeps them exactly.
+  return kind === "gif" || kind === "bmp" || kind === "avif" ? "png" : kind;
 }
 
 export function ImageTool({ mode, slug, input, messages: toolMessages }: ToolUiProps & { mode: ImageToolMode }) {
@@ -137,6 +141,7 @@ export function ImageTool({ mode, slug, input, messages: toolMessages }: ToolUiP
   const [announcement, setAnnouncement] = useState("");
   // Options
   const compressing = mode === "compress" || mode === "compress-webp";
+  const [targetFormat, setTargetFormat] = useState<OutputFormat>("jpeg");
   const [quality, setQuality] = useState(compressing ? 75 : mode === "to-webp" ? 80 : 90);
   const [background, setBackground] = useState("#ffffff");
   const [borderColor, setBorderColor] = useState("#ffffff");
@@ -350,7 +355,7 @@ export function ImageTool({ mode, slug, input, messages: toolMessages }: ToolUiP
       for (const [i, item] of valid.entries()) {
         current = item;
         if (controller.signal.aborted) throw new ToolError("aborted");
-        const fmt = outputFormat(mode, item.kind!);
+        const fmt = outputFormat(mode, item.kind!, targetFormat);
         const target = targetFor(item)!;
         const buffer = await item.file.arrayBuffer();
         const r = await processorRef.current!.process(
@@ -724,7 +729,21 @@ export function ImageTool({ mode, slug, input, messages: toolMessages }: ToolUiP
             </div>
           )}
 
-          {mode !== "to-png" && (valid.some((x) => outputFormat(mode, x.kind!) !== "png") || mode === "to-jpg" || compressing) && (
+          {mode === "convert" && (
+            <fieldset disabled={working}>
+              <legend className="mb-2 text-sm font-semibold">{t.convertTo}</legend>
+              <div className="flex flex-wrap gap-x-5 gap-y-2">
+                {TARGETS.map((f) => (
+                  <label key={f} className="flex items-center gap-2 text-sm">
+                    <input type="radio" name="target" checked={targetFormat === f} onChange={() => setTargetFormat(f)} className="accent-[var(--color-accent)] size-4" />
+                    {TARGET_LABEL[f]}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          )}
+
+          {mode !== "to-png" && (valid.some((x) => outputFormat(mode, x.kind!, targetFormat) !== "png") || mode === "to-jpg" || compressing) && (
             <div className="max-w-sm">
               <label htmlFor={qualityId} className="text-sm font-semibold">
                 {t.quality}: <span className="tabular-nums">{quality}</span>
@@ -744,7 +763,7 @@ export function ImageTool({ mode, slug, input, messages: toolMessages }: ToolUiP
             </div>
           )}
 
-          {mode === "to-jpg" && (
+          {(mode === "to-jpg" || (mode === "convert" && targetFormat === "jpeg")) && (
             <div className="flex items-center gap-3">
               <input
                 id={bgId}

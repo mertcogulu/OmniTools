@@ -5,6 +5,7 @@ import { ImageTool } from "./shared/ImageTool";
 
 export const JpgToPngTool = (props: ToolUiProps) => <ImageTool mode="to-png" {...props} />;
 export const PngToJpgTool = (props: ToolUiProps) => <ImageTool mode="to-jpg" {...props} />;
+export const ConvertImageTool = (props: ToolUiProps) => <ImageTool mode="convert" {...props} />;
 export const ToWebpTool = (props: ToolUiProps) => <ImageTool mode="to-webp" {...props} />;
 export const RotateImageTool = (props: ToolUiProps) => <ImageTool mode="rotate" {...props} />;
 export const FlipImageTool = (props: ToolUiProps) => <ImageTool mode="flip" {...props} />;

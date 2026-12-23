@@ -34,6 +34,7 @@ export function detectFileKind(bytes: Uint8Array): FileKind | null {
   if (startsWith(bytes, [0x52, 0x49, 0x46, 0x46]) && startsWith(bytes, [0x57, 0x45, 0x42, 0x50], 8)) return "webp";
   // "BM", then a DIB header whose size is one of the known versions (rules out text starting "BM").
   if (startsWith(bytes, [0x42, 0x4d]) && bytes.length > 15 && [12, 40, 52, 56, 64, 108, 124].includes(bytes[14]!) && bytes[15] === 0) return "bmp";
+  if (isAvif(bytes)) return "avif";
   if (isIco(bytes)) return "ico";
   if (startsWith(bytes, [0x50, 0x4b, 0x03, 0x04]) || startsWith(bytes, [0x50, 0x4b, 0x05, 0x06])) return "zip";
   if (startsWith(bytes, [0x1f, 0x8b, 0x08])) return "gzip";
@@ -81,4 +82,15 @@ export function isIco(b: Uint8Array): boolean {
   // First entry: reserved byte 0 and a data offset past the directory.
   const offset = b[18]! | (b[19]! << 8) | (b[20]! << 16) | (b[21]! << 24);
   return count > 0 && b[9] === 0 && offset >>> 0 >= 6 + count * 16;
+}
+
+/** ISO-BMFF "ftyp" box whose major or a compatible brand is AVIF ("avif" still, "avis" sequence). */
+export function isAvif(b: Uint8Array): boolean {
+  if (!startsWith(b, [0x66, 0x74, 0x79, 0x70], 4) || b.length < 16) return false;
+  const size = ((b[0]! << 24) | (b[1]! << 16) | (b[2]! << 8) | b[3]!) >>> 0;
+  const end = Math.min(size, b.length);
+  const brand = (at: number) => String.fromCharCode(b[at]!, b[at + 1]!, b[at + 2]!, b[at + 3]!);
+  if (brand(8) === "avif" || brand(8) === "avis") return true;
+  for (let at = 16; at + 4 <= end; at += 4) if (brand(at) === "avif" || brand(at) === "avis") return true;
+  return false;
 }
