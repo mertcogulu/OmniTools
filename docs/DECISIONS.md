@@ -864,3 +864,17 @@ off. The viewer names the common tags (others by number), shows GPS in decimal d
 linking to any map service, and sums up what the file reveals (location, serials or owner,
 embedded thumbnail, dates) before the details.
 
+## D-063 — SVG to PNG, JPG and WebP through the browser's own SVG renderer (2026-12-23)
+T066–T068 add "svg" as a file kind, recognised by content: after an optional BOM, XML declaration,
+comments, processing instructions and a DOCTYPE, the first element must be `<svg>`; a DOCTYPE with
+an internal subset (entity definitions) is refused. Each file is parsed with DOMParser (no scripts,
+no loading), its root gets the output width and height (plus a viewBox from its own size when it has
+none, so it is scaled rather than cropped), and it is drawn from a blob URL through an `<img>`. In
+that image context browsers run no scripts and load no external resources (fonts, images, CSS),
+which keeps conversions private; the e2e test checks that a linked image and a script never cause a
+request. The cost: web fonts linked by the SVG are not used, which the FAQ explains. The intrinsic
+size follows the browser rules (absolute units at 96 px per inch, the viewBox otherwise, 300 × 150
+when there's neither, flagged in the list). Drawing happens on the main thread because workers
+can't decode SVG. A canvas that a browser refuses to export (e.g. `<foreignObject>` in some
+browsers) gives a specific message.
+

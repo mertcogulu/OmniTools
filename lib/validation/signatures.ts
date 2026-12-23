@@ -38,7 +38,33 @@ export function detectFileKind(bytes: Uint8Array): FileKind | null {
   if (startsWith(bytes, [0x1f, 0x8b, 0x08])) return "gzip";
   // POSIX and GNU TARs say "ustar" at offset 257 of the first header.
   if (startsWith(bytes, [0x75, 0x73, 0x74, 0x61, 0x72], 257)) return "tar";
+  if (isSvgStart(new TextDecoder("utf-8", { fatal: false }).decode(bytes))) return "svg";
   return null;
+}
+
+/**
+ * SVG is text: after an optional BOM, XML declaration, comments, processing
+ * instructions and a DOCTYPE (without an internal subset), the first element
+ * must be <svg>. Works on the first KB; a prologue longer than that fails.
+ */
+export function isSvgStart(text: string): boolean {
+  let s = text.replace(/^\uFEFF/, "");
+  for (;;) {
+    s = s.replace(/^\s+/, "");
+    if (s.startsWith("<?")) {
+      const end = s.indexOf("?>");
+      if (end < 0) return false;
+      s = s.slice(end + 2);
+    } else if (s.startsWith("<!--")) {
+      const end = s.indexOf("-->");
+      if (end < 0) return false;
+      s = s.slice(end + 3);
+    } else if (/^<!DOCTYPE/i.test(s)) {
+      const end = s.indexOf(">");
+      if (end < 0 || s.slice(0, end).includes("[")) return false;
+      s = s.slice(end + 1);
+    } else return /^<svg[\s>/]/.test(s);
+  }
 }
 
 /** Read just enough of a Blob to identify it. */

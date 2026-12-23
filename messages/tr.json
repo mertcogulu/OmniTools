@@ -1078,6 +1078,25 @@
       "keepColor": "Renk profilini koru",
       "keepColorHint": "Renkleri birebir korur (örneğin iPhone fotoğraflarında); profil kişisel veri içermez.",
       "losslessNote": "Pikseller değiştirilmeden kopyalanır: yeniden sıkıştırma yok, kalite kaybı yok."
+    },
+    "svgRaster": {
+      "accepted": "SVG dosyaları, her biri en fazla 10 MB — içeriğe göre kontrol edilir.",
+      "notSvg": "Bu bir SVG dosyası değil.",
+      "guessed": "dosyada boyut yok, 300 × 150 kullanılıyor",
+      "size": "Çıktı boyutu",
+      "original": "Orijinal boyut",
+      "customWidth": "Genişlik",
+      "widthLabel": "Piksel cinsinden çıktı genişliği",
+      "transparent": "Şeffaf arka plan",
+      "background": "Arka plan rengi",
+      "jpegNote": "JPG şeffaflık desteklemez; şeffaf alanlar bu renge boyanır.",
+      "quality": "Kalite",
+      "tooBig": "Çıktı bir kenarda {side} pikselden veya {pixels} megapikselden büyük olur. Daha küçük bir boyut seçin.",
+      "tainted": "Tarayıcınız bu SVG'yi dışa aktarmıyor (<foreignObject> ile HTML içeriyor). Chrome veya Firefox'u deneyin.",
+      "downloadAll": "Tümünü indir (ZIP)",
+      "changeSettings": "Ayarları değiştir",
+      "skipInvalid": "Geçerli SVG olmayan dosyalar atlanır.",
+      "safeNote": "Her SVG düz bir görsel olarak çizilir: betikler çalışmaz, web'e bağlantılı yazı tipleri veya görseller yüklenmez."
     }
   },
   "home": {
@@ -11519,6 +11538,135 @@
         "resultTitle": "Temizlenmiş fotoğraflarınız hazır",
         "suffix": "temiz",
         "zipName": "temiz-fotograflar"
+      }
+    },
+    "svg-to-png": {
+      "name": "SVG'den PNG'ye",
+      "short": "SVG vektör çizimlerini istediğiniz boyutta PNG görsellerine dönüştürün.",
+      "metaTitle": "SVG'den PNG'ye dönüştürücü — çevrimiçi, her boyutta net, gizli",
+      "metaDescription": "SVG dosyalarını tarayıcınızda orijinal boyutta, 2×, 4× veya istediğiniz genişlikte PNG biçimine dönüştürün. PNG şeffaf alanları korur; logo ve ikonlar için uygundur. Toplu işlem, ZIP indirme, yükleme yok.",
+      "keywords": [
+        "svg png dönüştürme",
+        "svg'yi png yap",
+        "çevrimiçi svg png",
+        "svg png çevirici",
+        "svg'yi png olarak kaydet"
+      ],
+      "howTo": [
+        "Bir veya daha fazla SVG dosyası ekleyin.",
+        "Boyutu ve arka planı seçin.",
+        "Dönüştürün ve PNG dosyalarını ya da hepsini tek bir ZIP olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "SVG dosyalarım yükleniyor mu?",
+          "a": "Hayır. Tarayıcınız onları cihazınızda çizer ve dönüştürür; hiçbir şey sunucuya gönderilmez."
+        },
+        {
+          "q": "PNG bulanık olur mu?",
+          "a": "Hayır. Sonradan büyütülmez: SVG doğrudan seçtiğiniz boyutta çizilir, bu yüzden 2× veya 4× yüksek çözünürlüklü ekranlar için net sonuç verir."
+        },
+        {
+          "q": "Yazılar neden farklı görünüyor?",
+          "a": "Gizlilik için SVG'nin web'e bağlı yazı tipleri yüklenmez. Metin cihazınızdaki yazı tipleriyle çizilir; isterseniz tasarım uygulamanızda metni önce dış hatlara dönüştürün."
+        },
+        {
+          "q": "“Orijinal boyut” nedir?",
+          "a": "SVG'de yazan genişlik ve yükseklik (pt veya mm gibi birimler inç başına 96 piksel ile dönüştürülür) ya da viewBox. İkisi de yoksa tarayıcılar 300 × 150 kullanır."
+        }
+      ],
+      "ui": {
+        "dropTitle": "SVG dosyalarını buraya bırakın",
+        "addFiles": "SVG dosyası ekle",
+        "action": "PNG biçimine dönüştür",
+        "resultTitle": "PNG görselleriniz hazır",
+        "zipName": "svg-png"
+      }
+    },
+    "svg-to-jpg": {
+      "name": "SVG'den JPG'ye",
+      "short": "SVG vektör çizimlerini istediğiniz boyutta JPG görsellerine dönüştürün.",
+      "metaTitle": "SVG'den JPG'ye dönüştürücü — çevrimiçi, her boyutta net, gizli",
+      "metaDescription": "SVG dosyalarını tarayıcınızda orijinal boyutta, 2×, 4× veya istediğiniz genişlikte JPG biçimine dönüştürün. JPG şeffaflık desteklemez; şeffaf alanları dolduracak rengi seçin (varsayılan beyaz). Toplu işlem, ZIP indirme, yükleme yok.",
+      "keywords": [
+        "svg jpg dönüştürme",
+        "svg'yi jpg yap",
+        "çevrimiçi svg jpg",
+        "svg jpg çevirici",
+        "svg'yi jpg olarak kaydet"
+      ],
+      "howTo": [
+        "Bir veya daha fazla SVG dosyası ekleyin.",
+        "Boyutu, kaliteyi ve arka planı seçin.",
+        "Dönüştürün ve JPG dosyalarını ya da hepsini tek bir ZIP olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "SVG dosyalarım yükleniyor mu?",
+          "a": "Hayır. Tarayıcınız onları cihazınızda çizer ve dönüştürür; hiçbir şey sunucuya gönderilmez."
+        },
+        {
+          "q": "JPG bulanık olur mu?",
+          "a": "Hayır. Sonradan büyütülmez: SVG doğrudan seçtiğiniz boyutta çizilir, bu yüzden 2× veya 4× yüksek çözünürlüklü ekranlar için net sonuç verir."
+        },
+        {
+          "q": "Yazılar neden farklı görünüyor?",
+          "a": "Gizlilik için SVG'nin web'e bağlı yazı tipleri yüklenmez. Metin cihazınızdaki yazı tipleriyle çizilir; isterseniz tasarım uygulamanızda metni önce dış hatlara dönüştürün."
+        },
+        {
+          "q": "“Orijinal boyut” nedir?",
+          "a": "SVG'de yazan genişlik ve yükseklik (pt veya mm gibi birimler inç başına 96 piksel ile dönüştürülür) ya da viewBox. İkisi de yoksa tarayıcılar 300 × 150 kullanır."
+        }
+      ],
+      "ui": {
+        "dropTitle": "SVG dosyalarını buraya bırakın",
+        "addFiles": "SVG dosyası ekle",
+        "action": "JPG biçimine dönüştür",
+        "resultTitle": "JPG görselleriniz hazır",
+        "zipName": "svg-jpg"
+      }
+    },
+    "svg-to-webp": {
+      "name": "SVG'den WebP'ye",
+      "short": "SVG vektör çizimlerini istediğiniz boyutta WebP görsellerine dönüştürün.",
+      "metaTitle": "SVG'den WebP'ye dönüştürücü — çevrimiçi, her boyutta net, gizli",
+      "metaDescription": "SVG dosyalarını tarayıcınızda orijinal boyutta, 2×, 4× veya istediğiniz genişlikte WebP biçimine dönüştürün. WebP dosyaları aynı kalitede genellikle PNG veya JPG'den küçüktür ve şeffaflığı korur. Toplu işlem, ZIP indirme, yükleme yok.",
+      "keywords": [
+        "svg webp dönüştürme",
+        "svg'yi webp yap",
+        "çevrimiçi svg webp",
+        "svg webp çevirici",
+        "svg'yi webp olarak kaydet"
+      ],
+      "howTo": [
+        "Bir veya daha fazla SVG dosyası ekleyin.",
+        "Boyutu, kaliteyi ve arka planı seçin.",
+        "Dönüştürün ve WebP dosyalarını ya da hepsini tek bir ZIP olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "SVG dosyalarım yükleniyor mu?",
+          "a": "Hayır. Tarayıcınız onları cihazınızda çizer ve dönüştürür; hiçbir şey sunucuya gönderilmez."
+        },
+        {
+          "q": "WebP bulanık olur mu?",
+          "a": "Hayır. Sonradan büyütülmez: SVG doğrudan seçtiğiniz boyutta çizilir, bu yüzden 2× veya 4× yüksek çözünürlüklü ekranlar için net sonuç verir."
+        },
+        {
+          "q": "Yazılar neden farklı görünüyor?",
+          "a": "Gizlilik için SVG'nin web'e bağlı yazı tipleri yüklenmez. Metin cihazınızdaki yazı tipleriyle çizilir; isterseniz tasarım uygulamanızda metni önce dış hatlara dönüştürün."
+        },
+        {
+          "q": "“Orijinal boyut” nedir?",
+          "a": "SVG'de yazan genişlik ve yükseklik (pt veya mm gibi birimler inç başına 96 piksel ile dönüştürülür) ya da viewBox. İkisi de yoksa tarayıcılar 300 × 150 kullanır."
+        }
+      ],
+      "ui": {
+        "dropTitle": "SVG dosyalarını buraya bırakın",
+        "addFiles": "SVG dosyası ekle",
+        "action": "WebP biçimine dönüştür",
+        "resultTitle": "WebP görselleriniz hazır",
+        "zipName": "svg-webp"
       }
     }
   }
