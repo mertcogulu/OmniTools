@@ -1232,6 +1232,74 @@
       "noWebp": "Bu tarayıcı WebP görsel yazamıyor (Safari yazamaz). Bu sayfayı Chrome, Edge veya Firefox'ta açın.",
       "downloadAll": "Tümünü indir (ZIP)",
       "changeSettings": "Ayarları değiştir"
+    },
+    "qr": {
+      "contentType": "İçerik",
+      "contentTypes": {
+        "text": "Metin veya bağlantı",
+        "wifi": "Wi-Fi",
+        "email": "E-posta",
+        "phone": "Telefon",
+        "sms": "SMS",
+        "vcard": "Kişi",
+        "event": "Etkinlik"
+      },
+      "textLabel": "Metin veya bağlantı",
+      "ssid": "Ağ adı (SSID)",
+      "password": "Şifre",
+      "security": "Güvenlik",
+      "noPassword": "Şifresiz",
+      "hidden": "Gizli ağ",
+      "wifiNote": "Bu kodu tarayan telefonlar şifre yazmadan ağa katılabilir.",
+      "emailTo": "Alıcı",
+      "emailSubject": "Konu (isteğe bağlı)",
+      "emailBody": "Mesaj (isteğe bağlı)",
+      "phone": "Telefon numarası",
+      "errorCorrection": "Hata düzeltme",
+      "ecc": {
+        "L": "Düşük",
+        "M": "Orta",
+        "Q": "Yüksek",
+        "H": "En yüksek"
+      },
+      "eccHint": "Yüksek seviyeler hasara daha dayanıklıdır ama kodu daha yoğun yapar.",
+      "pngSize": "PNG boyutu",
+      "foreground": "Kod rengi",
+      "background": "Arka plan",
+      "colourWarnings": {
+        "inverted": "Birçok tarayıcı koyu arka plandaki açık renkli kodları okuyamaz. Açık arka plan üzerinde koyu bir kod kullanın.",
+        "low_contrast": "Renkler birbirine çok yakın; bazı tarayıcılar okuyamayabilir. Kontrastı artırın."
+      },
+      "preview": "Önizleme",
+      "previewAlt": "QR kod önizlemesi",
+      "empty": "QR kodunuzu görmek için alanları doldurun.",
+      "info": "{modules} × {modules} modül · {chars} karakter",
+      "smsMessage": "Mesaj (isteğe bağlı)",
+      "vcard": {
+        "firstName": "Ad",
+        "lastName": "Soyad",
+        "organization": "Şirket",
+        "title": "Unvan",
+        "mobile": "Cep telefonu",
+        "workPhone": "İş telefonu",
+        "email": "E-posta",
+        "website": "Web sitesi",
+        "street": "Açık adres",
+        "city": "Şehir",
+        "region": "İl/bölge",
+        "postcode": "Posta kodu",
+        "country": "Ülke",
+        "note": "Not"
+      },
+      "vcardNote": "Bu kodu tarayan telefonlar kişiyi kaydetmeyi önerir. Yalnızca paylaşmak istediğiniz alanları doldurun.",
+      "eventTitle": "Etkinlik adı",
+      "allDay": "Tüm gün",
+      "eventStart": "Başlangıç",
+      "eventEnd": "Bitiş (isteğe bağlı)",
+      "eventLocation": "Konum (isteğe bağlı)",
+      "eventDescription": "Açıklama (isteğe bağlı)",
+      "eventNote": "Saatler saat dilimi olmadan kaydedilir; böylece her telefonda aynı saat görünür.",
+      "eventInvalid": "Bitiş, başlangıçtan önce."
     }
   },
   "home": {
@@ -2281,9 +2349,9 @@
     },
     "qr-code-generator": {
       "name": "QR kod oluşturucu",
-      "short": "Bağlantılar, metin, Wi-Fi, e-posta ve telefon numaraları için QR kod oluşturun.",
+      "short": "Bağlantılar, metin, Wi-Fi, e-posta, telefon, SMS, kişiler ve etkinlikler için QR kod oluşturun.",
       "metaTitle": "QR kod oluşturucu — ücretsiz, kayıt yok, takip yok",
-      "metaDescription": "Bağlantılar, metin, Wi-Fi ağları, e-posta ve telefon numaraları için QR kod oluşturun. PNG veya SVG indirin. Kodlar statiktir, süresi dolmaz. Tarayıcınızda oluşturulur.",
+      "metaDescription": "Bağlantılar, metin, Wi-Fi ağları, e-posta, telefon numaraları, SMS, kartvizitler ve takvim etkinlikleri için QR kod oluşturun. PNG veya SVG indirin. Kodlar statiktir, süresi dolmaz. Tarayıcınızda oluşturulur.",
       "keywords": [
         "qr kod oluşturucu",
         "qr kod oluşturma",
@@ -12235,6 +12303,240 @@
         "action": "WebP'ye dönüştür",
         "resultTitle": "WebP animasyonlarınız hazır",
         "zipName": "webp-animasyonlar"
+      }
+    },
+    "wi-fi-qr-generator": {
+      "name": "Wi-Fi QR kod oluşturucu",
+      "short": "Misafirleriniz bir kodu tarayarak Wi-Fi'ye bağlansın.",
+      "metaTitle": "Wi-Fi QR kod oluşturucu — ağ şifrenizi tek taramayla paylaşın",
+      "metaDescription": "Telefon kamerasıyla tarandığında Wi-Fi ağınıza bağlanan bir QR kod oluşturun: WPA/WPA2/WPA3, WEP veya açık ağ, gizli ağlar da. PNG veya SVG, gizli, süresi dolmaz.",
+      "keywords": [
+        "wifi qr kod oluşturma",
+        "wifi şifresi qr kod",
+        "wifi paylaşma qr",
+        "wifi ağı için qr kod",
+        "misafir wifi qr kod"
+      ],
+      "howTo": [
+        "Ağ adını ve şifreyi yazın, güvenlik türünü seçin.",
+        "Önizlemeye bakın; isterseniz renkleri veya boyutu değiştirin.",
+        "PNG veya SVG olarak indirin; yazdırın ya da ekranda gösterin."
+      ],
+      "faq": [
+        {
+          "q": "Yazdıklarım bir yere gönderiliyor mu?",
+          "a": "Hayır. QR kod tarayıcınızda oluşturulur; yazdığınız hiçbir şey cihazınızdan çıkmaz."
+        },
+        {
+          "q": "Hangi telefonlar tarayabilir?",
+          "a": "iPhone'ların (iOS 11 ve sonrası) ve çoğu Android telefonun kamera uygulaması doğrudan ağa katılmayı önerir."
+        },
+        {
+          "q": "Güvenlik türünü nerede bulurum?",
+          "a": "Modeminizde veya etiketinde. Çoğu ağ WPA2 veya WPA3 kullanır; bunlar için \"WPA/WPA2/WPA3\"ü seçin."
+        },
+        {
+          "q": "Kodun süresi dolar mı?",
+          "a": "Hayır. İçerik, bizim kontrol ettiğimiz bir bağlantıda değil kodun kendisinde saklanır; bilgiler doğru kaldıkça çalışır."
+        }
+      ],
+      "ui": {
+        "fileName": "wifi-qr"
+      }
+    },
+    "vcard-qr-generator": {
+      "name": "vCard QR kod oluşturucu",
+      "short": "İletişim bilgilerinizi tek taramada kaydedilebilen bir QR koda koyun.",
+      "metaTitle": "vCard QR kod oluşturucu — kartvizit QR kodu, ücretsiz ve gizli",
+      "metaDescription": "Adınız, telefonunuz, e-postanız, şirketiniz, web siteniz ve adresinizle vCard biçiminde QR kod oluşturun. Tarandığında telefonlar kişiyi kaydetmeyi önerir. PNG veya SVG, kayıt yok, süresi dolmaz.",
+      "keywords": [
+        "vcard qr kod oluşturma",
+        "kartvizit qr kodu",
+        "kişi qr kodu",
+        "rehber için qr kod",
+        "dijital kartvizit qr"
+      ],
+      "howTo": [
+        "Paylaşmak istediğiniz iletişim bilgilerini doldurun.",
+        "Önizlemeye bakın; daha fazla bilgi daha yoğun bir kod demektir.",
+        "Kartvizitiniz, e-posta imzanız veya yaka kartınız için PNG ya da SVG indirin."
+      ],
+      "faq": [
+        {
+          "q": "Yazdıklarım bir yere gönderiliyor mu?",
+          "a": "Hayır. QR kod tarayıcınızda oluşturulur; yazdığınız hiçbir şey cihazınızdan çıkmaz."
+        },
+        {
+          "q": "Biri taradığında ne olur?",
+          "a": "Telefonu kişi kartını gösterir ve rehbere eklemeyi önerir; internet üzerinden hiçbir şey gönderilmez."
+        },
+        {
+          "q": "Kod neden bu kadar yoğun?",
+          "a": "Her alan kodun içinde saklanır. Gerekmeyenleri boş bırakın ve en az 2 cm genişliğinde basın."
+        },
+        {
+          "q": "Kodun süresi dolar mı?",
+          "a": "Hayır. İçerik, bizim kontrol ettiğimiz bir bağlantıda değil kodun kendisinde saklanır; bilgiler doğru kaldıkça çalışır."
+        }
+      ],
+      "ui": {
+        "fileName": "kisi-qr"
+      }
+    },
+    "email-qr-generator": {
+      "name": "E-posta QR kod oluşturucu",
+      "short": "Adresi, konusu ve mesajı dolu yeni bir e-posta açan QR kod.",
+      "metaTitle": "E-posta QR kod oluşturucu — tek taramada gönderilmeye hazır e-posta",
+      "metaDescription": "Telefonun e-posta uygulamasını alıcı, konu ve mesaj dolu olarak açan bir QR kod oluşturun. PNG veya SVG, gizli, süresi dolmaz.",
+      "keywords": [
+        "e-posta qr kod oluşturma",
+        "mailto qr kod",
+        "e-posta göndermek için qr kod",
+        "iletişim e-posta qr",
+        "geri bildirim qr kodu"
+      ],
+      "howTo": [
+        "Adresi, isterseniz konu ve mesajı yazın.",
+        "Önizlemeye bakın, renkleri veya boyutu ayarlayın.",
+        "Afiş, ambalaj veya sunum için PNG ya da SVG indirin."
+      ],
+      "faq": [
+        {
+          "q": "Yazdıklarım bir yere gönderiliyor mu?",
+          "a": "Hayır. QR kod tarayıcınızda oluşturulur; yazdığınız hiçbir şey cihazınızdan çıkmaz."
+        },
+        {
+          "q": "E-posta otomatik gönderilir mi?",
+          "a": "Hayır. Tarama bir taslak açar; kişi kontrol eder ve gönder'e kendisi dokunur."
+        },
+        {
+          "q": "Birden fazla alıcı ekleyebilir miyim?",
+          "a": "Evet: adresleri virgülle ayırın. Çoğu e-posta uygulaması hepsini doldurur."
+        },
+        {
+          "q": "Kodun süresi dolar mı?",
+          "a": "Hayır. İçerik, bizim kontrol ettiğimiz bir bağlantıda değil kodun kendisinde saklanır; bilgiler doğru kaldıkça çalışır."
+        }
+      ],
+      "ui": {
+        "fileName": "eposta-qr"
+      }
+    },
+    "sms-qr-generator": {
+      "name": "SMS QR kod oluşturucu",
+      "short": "Numaranıza gönderilmeye hazır bir kısa mesaj açan QR kod.",
+      "metaTitle": "SMS QR kod oluşturucu — tek taramada hazır kısa mesaj",
+      "metaDescription": "Telefonun mesaj uygulamasını numaranız ve metniniz dolu olarak açan bir QR kod oluşturun; oylama, kayıt veya destek için. PNG veya SVG, gizli, süresi dolmaz.",
+      "keywords": [
+        "sms qr kod oluşturma",
+        "kısa mesaj qr kodu",
+        "sms göndermek için qr kod",
+        "smsto qr kod",
+        "sms ile katılım qr kodu"
+      ],
+      "howTo": [
+        "Telefon numarasını ve isterseniz mesajı yazın.",
+        "Önizlemeye bakın, renkleri veya boyutu ayarlayın.",
+        "PNG veya SVG indirin."
+      ],
+      "faq": [
+        {
+          "q": "Yazdıklarım bir yere gönderiliyor mu?",
+          "a": "Hayır. QR kod tarayıcınızda oluşturulur; yazdığınız hiçbir şey cihazınızdan çıkmaz."
+        },
+        {
+          "q": "Mesaj otomatik gönderilir mi?",
+          "a": "Hayır. Mesaj uygulaması metin hazır olarak açılır; kişi gönder'e dokunur."
+        },
+        {
+          "q": "Hangi numara biçimini kullanmalıyım?",
+          "a": "Her ülkeden çalışması için ülke kodunu ekleyin (örneğin Türkiye için +90)."
+        },
+        {
+          "q": "Kodun süresi dolar mı?",
+          "a": "Hayır. İçerik, bizim kontrol ettiğimiz bir bağlantıda değil kodun kendisinde saklanır; bilgiler doğru kaldıkça çalışır."
+        }
+      ],
+      "ui": {
+        "fileName": "sms-qr"
+      }
+    },
+    "phone-qr-generator": {
+      "name": "Telefon numarası QR kod oluşturucu",
+      "short": "Tarandığında numaranızı arayan QR kod.",
+      "metaTitle": "Telefon numarası QR kod oluşturucu — tek taramayla arama, ücretsiz",
+      "metaDescription": "Telefonun arama ekranını numaranızla açan bir QR kod oluşturun; vitrin, el ilanı ve kartvizitler için. PNG veya SVG, gizli, süresi dolmaz.",
+      "keywords": [
+        "telefon numarası qr kod",
+        "arama qr kod oluşturma",
+        "tel qr kod",
+        "aramak için qr kod",
+        "tıkla ara qr"
+      ],
+      "howTo": [
+        "Telefon numarasını ülke koduyla yazın.",
+        "Önizlemeye bakın, renkleri veya boyutu ayarlayın.",
+        "PNG veya SVG indirin."
+      ],
+      "faq": [
+        {
+          "q": "Yazdıklarım bir yere gönderiliyor mu?",
+          "a": "Hayır. QR kod tarayıcınızda oluşturulur; yazdığınız hiçbir şey cihazınızdan çıkmaz."
+        },
+        {
+          "q": "Hemen arar mı?",
+          "a": "Hayır. Arama ekranı numarayla açılır; aramaya kişi karar verir."
+        },
+        {
+          "q": "Harf veya dahili numara kullanabilir miyim?",
+          "a": "Arama uygulamalarının kabul ettiği gibi yalnızca rakamlar, +, * ve # tutulur; boşluk ve parantezler kaldırılır."
+        },
+        {
+          "q": "Kodun süresi dolar mı?",
+          "a": "Hayır. İçerik, bizim kontrol ettiğimiz bir bağlantıda değil kodun kendisinde saklanır; bilgiler doğru kaldıkça çalışır."
+        }
+      ],
+      "ui": {
+        "fileName": "telefon-qr"
+      }
+    },
+    "calendar-qr-generator": {
+      "name": "Takvim etkinliği QR kod oluşturucu",
+      "short": "Etkinliğinizi telefon takvimine ekleyen QR kod.",
+      "metaTitle": "Takvim etkinliği QR kod oluşturucu — tek taramayla takvime ekle",
+      "metaDescription": "Adı, başlangıç ve bitiş saati, konumu ve açıklamasıyla bir etkinlik için QR kod oluşturun. Telefonlar takvime eklemeyi önerir. Tüm gün etkinlikleri de. PNG veya SVG, gizli.",
+      "keywords": [
+        "takvim qr kod oluşturma",
+        "etkinlik qr kodu",
+        "takvime ekle qr kod",
+        "ical qr kod",
+        "toplantı için qr kod"
+      ],
+      "howTo": [
+        "Etkinlik adını yazın, başlangıç ve bitişi seçin.",
+        "İsterseniz konum veya açıklama ekleyin ve önizlemeye bakın.",
+        "Davetiye, afiş veya sunum için PNG ya da SVG indirin."
+      ],
+      "faq": [
+        {
+          "q": "Yazdıklarım bir yere gönderiliyor mu?",
+          "a": "Hayır. QR kod tarayıcınızda oluşturulur; yazdığınız hiçbir şey cihazınızdan çıkmaz."
+        },
+        {
+          "q": "Hangi telefonlar anlar?",
+          "a": "Çoğu Android kamera ve tarayıcı uygulaması etkinliği doğrudan takvime ekler; iPhone'da etkinlikleri okuyan tarayıcı uygulamaları (ve bazı kamera sürümleri) ekler."
+        },
+        {
+          "q": "Saat dilimleri ne olacak?",
+          "a": "Saatler düz saat olarak saklanır; 19:30 her telefonda 19:30 görünür. Bu, yüz yüze katılınan etkinliklere uygundur."
+        },
+        {
+          "q": "Kodun süresi dolar mı?",
+          "a": "Hayır. İçerik, bizim kontrol ettiğimiz bir bağlantıda değil kodun kendisinde saklanır; bilgiler doğru kaldıkça çalışır."
+        }
+      ],
+      "ui": {
+        "fileName": "etkinlik-qr"
       }
     }
   }

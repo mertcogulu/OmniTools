@@ -59,6 +59,97 @@ export function phonePayload(number: string): string {
   return `tel:${number.replace(/[^\d+*#]/g, "")}`;
 }
 
+/** SMSTO:number:message, the form phone cameras turn into a ready-to-send text. */
+export function smsPayload(number: string, message: string): string {
+  return `SMSTO:${number.replace(/[^\d+*#]/g, "")}:${message}`;
+}
+
+/** vCard 3.0 text escaping: backslash, comma, semicolon and line breaks. */
+const vEscape = (s: string) => s.trim().replace(/\\/g, "\\\\").replace(/([,;])/g, "\\$1").replace(/\r?\n/g, "\\n");
+
+export interface VCardFields {
+  firstName: string;
+  lastName: string;
+  organization: string;
+  title: string;
+  mobile: string;
+  workPhone: string;
+  email: string;
+  website: string;
+  street: string;
+  city: string;
+  region: string;
+  postcode: string;
+  country: string;
+  note: string;
+}
+
+/** A vCard 3.0 contact (CRLF line endings, as the standard asks). Empty fields are left out. */
+export function vcardPayload(f: Partial<VCardFields>): string {
+  const v = (k: keyof VCardFields) => vEscape(f[k] ?? "");
+  const lines = ["BEGIN:VCARD", "VERSION:3.0", `N:${v("lastName")};${v("firstName")};;;`];
+  const full = [f.firstName, f.lastName].map((x) => (x ?? "").trim()).filter(Boolean).join(" ") || (f.organization ?? "").trim();
+  lines.push(`FN:${vEscape(full)}`);
+  if (v("organization")) lines.push(`ORG:${v("organization")}`);
+  if (v("title")) lines.push(`TITLE:${v("title")}`);
+  if (v("mobile")) lines.push(`TEL;TYPE=CELL:${v("mobile")}`);
+  if (v("workPhone")) lines.push(`TEL;TYPE=WORK,VOICE:${v("workPhone")}`);
+  if (v("email")) lines.push(`EMAIL;TYPE=INTERNET:${v("email")}`);
+  if (v("website")) lines.push(`URL:${v("website")}`);
+  const adr = (["street", "city", "region", "postcode", "country"] as const).map(v);
+  if (adr.some(Boolean)) lines.push(`ADR;TYPE=WORK:;;${adr.join(";")}`);
+  if (v("note")) lines.push(`NOTE:${v("note")}`);
+  lines.push("END:VCARD");
+  return lines.join("\r\n");
+}
+
+/** iCalendar text escaping. */
+const icsEscape = (s: string) => s.trim().replace(/\\/g, "\\\\").replace(/([,;])/g, "\\$1").replace(/\r?\n/g, "\\n");
+
+export interface EventFields {
+  title: string;
+  /** "YYYY-MM-DDTHH:MM" (local time) or "YYYY-MM-DD" when all day. */
+  start: string;
+  end: string;
+  allDay: boolean;
+  location: string;
+  description: string;
+}
+
+const compact = (s: string) => s.replace(/[-:]/g, "");
+/** "2026-12-24" + 1 day → "20261225". */
+function nextDay(date: string): string {
+  const [y, m, d] = date.split("-").map(Number) as [number, number, number];
+  const t = new Date(Date.UTC(y, m - 1, d + 1));
+  return `${t.getUTCFullYear()}${String(t.getUTCMonth() + 1).padStart(2, "0")}${String(t.getUTCDate()).padStart(2, "0")}`;
+}
+
+/**
+ * A calendar event (VEVENT) that phone cameras offer to add to the calendar.
+ * Times are "floating": they mean the same clock time wherever it is opened.
+ * Returns null while the start is missing or the end is before the start.
+ */
+export function eventPayload(e: EventFields): string | null {
+  const dateOnly = /^\d{4}-\d{2}-\d{2}$/;
+  const dateTime = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/;
+  const lines = ["BEGIN:VEVENT", `SUMMARY:${icsEscape(e.title)}`];
+  if (e.allDay) {
+    const start = e.start.slice(0, 10);
+    const end = (e.end || e.start).slice(0, 10);
+    if (!dateOnly.test(start) || !dateOnly.test(end) || end < start) return null;
+    lines.push(`DTSTART;VALUE=DATE:${compact(start)}`, `DTEND;VALUE=DATE:${nextDay(end)}`);
+  } else {
+    if (!dateTime.test(e.start)) return null;
+    const end = e.end || e.start;
+    if (!dateTime.test(end) || end < e.start) return null;
+    lines.push(`DTSTART:${compact(e.start)}00`, `DTEND:${compact(end)}00`);
+  }
+  if (e.location.trim()) lines.push(`LOCATION:${icsEscape(e.location)}`);
+  if (e.description.trim()) lines.push(`DESCRIPTION:${icsEscape(e.description)}`);
+  lines.push("END:VEVENT");
+  return lines.join("\r\n");
+}
+
 // ── Drawing ────────────────────────────────────────────────────────────────
 
 export interface DrawOptions {

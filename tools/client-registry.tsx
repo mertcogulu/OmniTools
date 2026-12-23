@@ -226,6 +226,12 @@ const loaders = {
   "join-binary-file-chunks": dynamic(() => import("./archive/SplitRenameTools").then((m) => m.JoinFilesTool), { ssr: false, loading: () => <ToolLoading /> }),
   "bulk-rename-files": dynamic(() => import("./archive/SplitRenameTools").then((m) => m.BulkRenameTool), { ssr: false, loading: () => <ToolLoading /> }),
   "qr-code-generator": dynamic(() => import("./qr/QrTool").then((m) => m.QrTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "wi-fi-qr-generator": dynamic(() => import("./qr/QrTool").then((m) => m.WifiQrTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "vcard-qr-generator": dynamic(() => import("./qr/QrTool").then((m) => m.VCardQrTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "email-qr-generator": dynamic(() => import("./qr/QrTool").then((m) => m.EmailQrTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "sms-qr-generator": dynamic(() => import("./qr/QrTool").then((m) => m.SmsQrTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "phone-qr-generator": dynamic(() => import("./qr/QrTool").then((m) => m.PhoneQrTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "calendar-qr-generator": dynamic(() => import("./qr/QrTool").then((m) => m.CalendarQrTool), { ssr: false, loading: () => <ToolLoading /> }),
 } as unknown as Record<string, ComponentType<ToolUiProps<InputSpec>>>;
 
 export function ToolRenderer(props: ToolUiProps<InputSpec>) {

@@ -1,8 +1,10 @@
 "use client";
 
 /**
- * QR code generator: text or link, Wi-Fi, e-mail or phone; live preview;
- * PNG and SVG downloads. Everything is generated on the device.
+ * QR code generator: text or link, Wi-Fi, e-mail, phone, SMS, contact card
+ * or calendar event; live preview; PNG and SVG downloads. The dedicated
+ * generators (Wi-Fi QR, vCard QR…) use the same form with one content type.
+ * Everything is generated on the device.
  */
 import { CircleAlert, Download } from "lucide-react";
 import { useEffect, useId, useMemo, useState, type ReactNode } from "react";
@@ -17,24 +19,31 @@ import {
   colourProblem,
   drawToCanvas,
   emailPayload,
+  eventPayload,
   makeQr,
   moduleScale,
   phonePayload,
+  smsPayload,
   toSvg,
+  vcardPayload,
   wifiPayload,
   type ErrorCorrection,
   type QrMatrix,
+  type VCardFields,
   type WifiSecurity,
 } from "./qr";
 
-type Content = "text" | "wifi" | "email" | "phone";
+export type Content = "text" | "wifi" | "email" | "phone" | "sms" | "vcard" | "event";
+const CONTENTS: Content[] = ["text", "wifi", "email", "phone", "sms", "vcard", "event"];
+const VCARD_FIELDS: (keyof VCardFields)[] = ["firstName", "lastName", "organization", "title", "mobile", "workPhone", "email", "website", "street", "city", "region", "postcode", "country", "note"];
 const SIZES = [256, 512, 1024, 2048] as const;
 const MARGIN = 4;
 
-export function QrTool({ slug, input, messages: toolMessages }: ToolUiProps<TextInputSpec>) {
-  const ui = (toolMessages as Messages["tools"]["qr-code-generator"]).ui;
+export function QrTool({ slug, input, messages: toolMessages, fixed }: ToolUiProps<TextInputSpec> & { fixed?: Content }) {
   const { common } = useI18n();
-  const [content, setContent] = useState<Content>("text");
+  const ui = common.qr;
+  const fileBase = (toolMessages as Messages["tools"]["qr-code-generator"]).ui.fileName;
+  const [content, setContent] = useState<Content>(fixed ?? "text");
   const [text, setText] = useState("");
   const [ssid, setSsid] = useState("");
   const [password, setPassword] = useState("");
@@ -44,6 +53,9 @@ export function QrTool({ slug, input, messages: toolMessages }: ToolUiProps<Text
   const [subject, setSubject] = useState("");
   const [body, setBody] = useState("");
   const [phone, setPhone] = useState("");
+  const [smsText, setSmsText] = useState("");
+  const [card, setCard] = useState<Partial<VCardFields>>({});
+  const [event, setEvent] = useState({ title: "", start: "", end: "", allDay: false, location: "", description: "" });
   const [ecc, setEcc] = useState<ErrorCorrection>("M");
   const [size, setSize] = useState<(typeof SIZES)[number]>(1024);
   const [fg, setFg] = useState("#000000");
@@ -54,8 +66,12 @@ export function QrTool({ slug, input, messages: toolMessages }: ToolUiProps<Text
     if (content === "text") return text;
     if (content === "wifi") return ssid ? wifiPayload(ssid, password, security, hidden) : "";
     if (content === "email") return to.trim() ? emailPayload(to, subject, body) : "";
+    if (content === "sms") return phone.replace(/[^\d+*#]/g, "") ? smsPayload(phone, smsText) : "";
+    if (content === "vcard") return VCARD_FIELDS.some((k) => card[k]?.trim()) ? vcardPayload(card) : "";
+    if (content === "event") return event.title.trim() && event.start ? (eventPayload(event) ?? "") : "";
     return phone.replace(/[^\d+*#]/g, "") ? phonePayload(phone) : "";
-  }, [content, text, ssid, password, security, hidden, to, subject, body, phone]);
+  }, [content, text, ssid, password, security, hidden, to, subject, body, phone, smsText, card, event]);
+  const badEvent = content === "event" && !!event.title.trim() && !!event.start && !payload;
 
   const qr = useMemo((): { matrix: QrMatrix } | { error: string } | null => {
     if (!payload) return null;
@@ -103,15 +119,15 @@ export function QrTool({ slug, input, messages: toolMessages }: ToolUiProps<Text
   }, [matrix, slug]);
 
   const problem = colourProblem(fg, bg);
-  const fileBase = ui.fileName;
 
   return (
     <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,20rem)]">
       <div className="card space-y-4 p-4 sm:p-5">
+        {!fixed && (
         <fieldset>
           <legend className="mb-2 text-sm font-semibold">{ui.contentType}</legend>
           <div className="flex flex-wrap gap-2">
-            {(["text", "wifi", "email", "phone"] as const).map((c) => (
+            {CONTENTS.map((c) => (
               <button
                 key={c}
                 type="button"
@@ -124,6 +140,7 @@ export function QrTool({ slug, input, messages: toolMessages }: ToolUiProps<Text
             ))}
           </div>
         </fieldset>
+        )}
 
         {content === "text" && (
           <Field label={ui.textLabel}>
@@ -163,8 +180,72 @@ export function QrTool({ slug, input, messages: toolMessages }: ToolUiProps<Text
             <Field label={ui.emailBody}>{(id) => <textarea id={id} className="input min-h-20 w-full py-2" value={body} onChange={(e) => setBody(e.target.value)} />}</Field>
           </div>
         )}
-        {content === "phone" && (
+        {(content === "phone" || content === "sms") && (
           <Field label={ui.phone}>{(id) => <input id={id} type="tel" className="input" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+90 532 123 45 67" />}</Field>
+        )}
+        {content === "sms" && (
+          <Field label={ui.smsMessage}>{(id) => <textarea id={id} className="input min-h-20 w-full py-2" value={smsText} onChange={(e) => setSmsText(e.target.value)} />}</Field>
+        )}
+        {content === "vcard" && (
+          <div className="grid gap-3 sm:grid-cols-2">
+            {VCARD_FIELDS.map((k) => (
+              <div key={k} className={k === "note" || k === "street" ? "sm:col-span-2" : undefined}>
+                <Field label={ui.vcard[k]}>
+                  {(id) =>
+                    k === "note" ? (
+                      <textarea id={id} className="input min-h-16 w-full py-2" value={card[k] ?? ""} onChange={(e) => setCard((c) => ({ ...c, [k]: e.target.value }))} />
+                    ) : (
+                      <input
+                        id={id}
+                        className="input"
+                        type={k === "email" ? "email" : k === "website" ? "url" : k === "mobile" || k === "workPhone" ? "tel" : "text"}
+                        value={card[k] ?? ""}
+                        onChange={(e) => setCard((c) => ({ ...c, [k]: e.target.value }))}
+                      />
+                    )
+                  }
+                </Field>
+              </div>
+            ))}
+            <p className="text-muted text-xs sm:col-span-2">{ui.vcardNote}</p>
+          </div>
+        )}
+        {content === "event" && (
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div className="sm:col-span-2">
+              <Field label={ui.eventTitle}>{(id) => <input id={id} className="input" value={event.title} onChange={(e) => setEvent((v) => ({ ...v, title: e.target.value }))} />}</Field>
+            </div>
+            <label className="flex items-center gap-2 text-sm sm:col-span-2">
+              <input
+                type="checkbox"
+                checked={event.allDay}
+                onChange={(e) => setEvent((v) => ({ ...v, allDay: e.target.checked, start: v.start.slice(0, 10), end: v.end.slice(0, 10) }))}
+                className="accent-[var(--color-accent)] size-4"
+              />
+              {ui.allDay}
+            </label>
+            <Field label={ui.eventStart}>
+              {(id) => <input id={id} className="input" type={event.allDay ? "date" : "datetime-local"} value={event.start} onChange={(e) => setEvent((v) => ({ ...v, start: e.target.value }))} />}
+            </Field>
+            <Field label={ui.eventEnd}>
+              {(id) => <input id={id} className="input" type={event.allDay ? "date" : "datetime-local"} value={event.end} onChange={(e) => setEvent((v) => ({ ...v, end: e.target.value }))} />}
+            </Field>
+            <div className="sm:col-span-2">
+              <Field label={ui.eventLocation}>{(id) => <input id={id} className="input" value={event.location} onChange={(e) => setEvent((v) => ({ ...v, location: e.target.value }))} />}</Field>
+            </div>
+            <div className="sm:col-span-2">
+              <Field label={ui.eventDescription}>
+                {(id) => <textarea id={id} className="input min-h-16 w-full py-2" value={event.description} onChange={(e) => setEvent((v) => ({ ...v, description: e.target.value }))} />}
+              </Field>
+            </div>
+            {badEvent ? (
+              <p role="status" className="text-danger flex items-center gap-2 text-sm sm:col-span-2" data-testid="qr-event-error">
+                <CircleAlert size={16} aria-hidden="true" /> {ui.eventInvalid}
+              </p>
+            ) : (
+              <p className="text-muted text-xs sm:col-span-2">{ui.eventNote}</p>
+            )}
+          </div>
         )}
 
         <div className="border-border grid gap-4 border-t pt-4 sm:grid-cols-2">
@@ -266,3 +347,10 @@ function ColourField({ label, value, onChange }: { label: string; value: string;
     </div>
   );
 }
+
+export const WifiQrTool = (p: ToolUiProps<TextInputSpec>) => <QrTool {...p} fixed="wifi" />;
+export const VCardQrTool = (p: ToolUiProps<TextInputSpec>) => <QrTool {...p} fixed="vcard" />;
+export const EmailQrTool = (p: ToolUiProps<TextInputSpec>) => <QrTool {...p} fixed="email" />;
+export const SmsQrTool = (p: ToolUiProps<TextInputSpec>) => <QrTool {...p} fixed="sms" />;
+export const PhoneQrTool = (p: ToolUiProps<TextInputSpec>) => <QrTool {...p} fixed="phone" />;
+export const CalendarQrTool = (p: ToolUiProps<TextInputSpec>) => <QrTool {...p} fixed="event" />;
