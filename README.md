@@ -57,10 +57,11 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **HTTP status code reference** | ✅ released |
 | **MIME type reference, Compare binary files, Inspect archive contents** | ✅ released |
 | **Create TAR, Extract TAR, Create GZIP, Extract GZIP, Create TAR.GZ, Extract TAR.GZ** | ✅ released |
+| **ZIP to TAR, TAR to ZIP, Detect file type** | ✅ released |
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **170** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **330**.
+Released tools: **173** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **327**.
 
 | Tool | What it does |
 |---|---|
@@ -80,6 +81,7 @@ Released tools: **170** (PDF, PDF conversion, images, archives, text, developer,
 | Create ZIP | Any files or whole folders (paths and dates kept); photos and videos stored, not recompressed |
 | Extract ZIP | Lists contents safely, single-file downloads, "Save all to a folder" in Chrome/Edge |
 | TAR, TAR.GZ, GZIP | Create POSIX TARs (pax for long or non-ASCII names) and gzipped tarballs from files and folders; extract TARs of any size by reading only headers, and TAR.GZ up to 2 GB unpacked, with the same safe paths and folder saving as ZIP; gzip or gunzip single files, keeping the stored name |
+| ZIP ⇄ TAR, Detect file type | Convert ZIP to TAR or TAR.GZ and back, keeping paths and dates and listing what the target can't hold (encrypted entries, links); identify ~80 formats from their content signature, including Office, OpenDocument, EPUB, JAR and APK inside ZIPs, flag wrong or missing extensions and save a correctly named copy |
 | Word counter | Words, characters, sentences, paragraphs and reading time, in any language |
 | JSON formatter | Format, minify, sort keys, validate; exact error line and column; numbers kept exactly |
 | QR code generator | Text, links, Wi-Fi, e-mail, phone; error correction, colours; PNG and SVG; static codes |

@@ -1,3 +1,4 @@
+import type { ConvertOptions, ConvertResult } from "./convert";
 import type { GzipLevel } from "./tar";
 import type { ZipEntry } from "./zip-reader";
 import type { ZipInput, ZipLevel } from "./zip-writer";
@@ -14,4 +15,6 @@ export type ArchiveWorkerMethods = {
   extract: { payload: { index: number }; result: Blob };
   gzip: { payload: { file: Blob; name: string; mtime: number; level: GzipLevel }; result: Blob };
   gunzip: { payload: { file: Blob; maxOutput: number }; result: Blob };
+  /** Convert a whole archive between ZIP, TAR and TAR.GZ. */
+  convert: { payload: { file: Blob; options: ConvertOptions }; result: ConvertResult };
 };

@@ -34,7 +34,7 @@ const VISIBLE_ROWS = 200;
 let counter = 0;
 
 /** Picked files (one by one, folders or handed off from the home page), capped at maxFiles. */
-function usePicked(slug: string, input: ToolUiProps["input"]) {
+export function usePicked(slug: string, input: ToolUiProps["input"]) {
   const { common, locale } = useI18n();
   const maxFiles = input.maxFiles;
   const [items, setItems] = useState<Item[]>([]);
@@ -131,7 +131,7 @@ function ProgressBar({ progress, onCancel, c }: { progress: NonNullable<Progress
   );
 }
 
-function Picker({ picked, c, title, disabled }: { picked: ReturnType<typeof usePicked>; c: C; title: string; disabled?: boolean }) {
+export function Picker({ picked, c, title, disabled }: { picked: ReturnType<typeof usePicked>; c: C; title: string; disabled?: boolean }) {
   const { locale, common } = useI18n();
   const total = picked.items.reduce((n, i) => n + i.size, 0);
   return (
