@@ -61,10 +61,11 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **Split file, Join file parts, Bulk rename files** | ✅ released |
 | **JPG to WebP, PNG to WebP, WebP to JPG, WebP to PNG, BMP to PNG, GIF to PNG** | ✅ released |
 | **Rotate image, Flip image, Grayscale, Invert colors** | ✅ released |
+| **Blur, Pixelate, Brightness, Contrast, Saturation** | ✅ released |
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **186** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **314**.
+Released tools: **191** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **309**.
 
 | Tool | What it does |
 |---|---|
@@ -80,6 +81,7 @@ Released tools: **186** (PDF, PDF conversion, images, archives, text, developer,
 | JPG to PNG, PNG to JPG | Batch conversion; phone photos upright; background colour for transparency |
 | WebP, BMP and GIF converters | JPG/PNG to WebP with a quality setting and transparency kept; WebP to JPG (background colour) or PNG; BMP and GIF (first frame) to lossless PNG; inputs checked by content |
 | Rotate, flip, grayscale, invert | Batch edits with live thumbnail previews; exact pixel results; transparency kept; JPG stays JPG, PNG stays PNG |
+| Blur, pixelate, brightness, contrast, saturation | One slider each, live thumbnail preview; CSS-filter formulas; blur and pixelate weighted by transparency |
 | Resize image | JPG/PNG/WebP by percent, width, height, box or exact size; batch, keeps format |
 | Crop image | Draggable frame, aspect presets, exact pixels, keyboard support |
 | Compress JPG | Quality and optional longest side; never makes a file bigger |

@@ -342,6 +342,20 @@
         "x": "Horizontally (mirror)",
         "y": "Vertically (upside down)",
         "both": "Both"
+      },
+      "adjust": {
+        "brightness": "Brightness",
+        "contrast": "Contrast",
+        "saturation": "Saturation",
+        "blur": "Blur radius",
+        "pixelate": "Block size"
+      },
+      "adjustHint": {
+        "brightness": "+100% doubles the light; −100% is black.",
+        "contrast": "Negative values flatten the image towards gray.",
+        "saturation": "−100% removes all color; +100% doubles it.",
+        "blur": "In pixels of the image: large photos need a bigger radius. The thumbnails show a preview.",
+        "pixelate": "Each block of this many pixels becomes one color."
       }
     },
     "zipTool": {
@@ -10837,6 +10851,226 @@
         "resultTitle": "Your images are ready",
         "suffix": "inverted",
         "zipName": "inverted-images"
+      }
+    },
+    "blur-image": {
+      "name": "Blur image",
+      "short": "Soften whole images with a smooth blur.",
+      "metaTitle": "Blur image — blur photos online, free and private",
+      "metaDescription": "Blur photos and images in your browser with a smooth, adjustable blur, for backgrounds, wallpapers or soft previews. Transparency kept, batch processing, no upload.",
+      "keywords": [
+        "blur image",
+        "blur photo online",
+        "blur picture",
+        "gaussian blur online",
+        "soften image"
+      ],
+      "howTo": [
+        "Add one or more images.",
+        "Set the blur radius; the thumbnails show a preview.",
+        "Blur and download the images, or all of them as one ZIP."
+      ],
+      "faq": [
+        {
+          "q": "Are my images uploaded?",
+          "a": "No. Your browser edits them on your device; nothing is sent to a server."
+        },
+        {
+          "q": "Can I blur just a face or a number plate?",
+          "a": "Not yet: this tool blurs the whole image. To hide a part, crop it out with Crop image, or use Pixelate on a copy."
+        },
+        {
+          "q": "What kind of blur is it?",
+          "a": "A smooth blur very close to a Gaussian blur (three box-blur passes). Edges next to transparent areas don't turn dark."
+        },
+        {
+          "q": "Which format do I get?",
+          "a": "The same as the original: JPG stays JPG, PNG stays PNG, WebP stays WebP. GIF and BMP are saved as PNG, the first frame of an animated GIF only. Camera data and location aren't copied."
+        }
+      ],
+      "ui": {
+        "addFiles": "Add images",
+        "dropTitle": "Drop images here",
+        "action": "Blur",
+        "resultTitle": "Your images are ready",
+        "suffix": "blurred",
+        "zipName": "blurred-images"
+      }
+    },
+    "pixelate-image": {
+      "name": "Pixelate image",
+      "short": "Turn images into large blocks of color.",
+      "metaTitle": "Pixelate image — pixelate photos online, free and private",
+      "metaDescription": "Pixelate photos and images in your browser with an adjustable block size, for a retro look or to make details unreadable. Batch processing, no upload.",
+      "keywords": [
+        "pixelate image",
+        "pixelate photo online",
+        "pixel art from photo",
+        "mosaic image",
+        "censor image"
+      ],
+      "howTo": [
+        "Add one or more images.",
+        "Set the block size.",
+        "Pixelate and download the images, or all of them as one ZIP."
+      ],
+      "faq": [
+        {
+          "q": "Are my images uploaded?",
+          "a": "No. Your browser edits them on your device; nothing is sent to a server."
+        },
+        {
+          "q": "Is pixelation safe for hiding text?",
+          "a": "Large blocks make text unreadable to people, but small blocks over short text can sometimes be reversed. For passwords or account numbers, cover them with a solid area instead."
+        },
+        {
+          "q": "How is each block's color chosen?",
+          "a": "It's the exact average of the pixels in the block, weighted by transparency."
+        },
+        {
+          "q": "Which format do I get?",
+          "a": "The same as the original: JPG stays JPG, PNG stays PNG, WebP stays WebP. GIF and BMP are saved as PNG, the first frame of an animated GIF only. Camera data and location aren't copied."
+        }
+      ],
+      "ui": {
+        "addFiles": "Add images",
+        "dropTitle": "Drop images here",
+        "action": "Pixelate",
+        "resultTitle": "Your images are ready",
+        "suffix": "pixelated",
+        "zipName": "pixelated-images"
+      }
+    },
+    "adjust-brightness": {
+      "name": "Adjust brightness",
+      "short": "Make images lighter or darker.",
+      "metaTitle": "Adjust image brightness — brighten or darken photos online, free",
+      "metaDescription": "Brighten dark photos or darken bright ones in your browser, with a live preview on the thumbnails. Batch processing for JPG, PNG, WebP, GIF and BMP. No upload.",
+      "keywords": [
+        "adjust brightness",
+        "brighten photo online",
+        "darken image",
+        "image brightness",
+        "make photo lighter"
+      ],
+      "howTo": [
+        "Add one or more images.",
+        "Move the slider; the thumbnails show the result.",
+        "Apply and download the images, or all of them as one ZIP."
+      ],
+      "faq": [
+        {
+          "q": "Are my images uploaded?",
+          "a": "No. Your browser edits them on your device; nothing is sent to a server."
+        },
+        {
+          "q": "How does the slider work?",
+          "a": "Each color is multiplied by 1 plus the percentage, like the CSS brightness filter: +20% makes everything 1.2 times as bright, and colors that reach white stay white."
+        },
+        {
+          "q": "Are all images changed the same way?",
+          "a": "Yes. The setting applies to every image in the batch; run the tool again with another value for images that need it."
+        },
+        {
+          "q": "Which format do I get?",
+          "a": "The same as the original: JPG stays JPG, PNG stays PNG, WebP stays WebP. GIF and BMP are saved as PNG, the first frame of an animated GIF only. Camera data and location aren't copied."
+        }
+      ],
+      "ui": {
+        "addFiles": "Add images",
+        "dropTitle": "Drop images here",
+        "action": "Apply brightness",
+        "resultTitle": "Your images are ready",
+        "suffix": "brightness",
+        "zipName": "brightness-images"
+      }
+    },
+    "adjust-contrast": {
+      "name": "Adjust contrast",
+      "short": "Increase or reduce the contrast of images.",
+      "metaTitle": "Adjust image contrast — boost or soften contrast online, free",
+      "metaDescription": "Make flat photos punchier or soften harsh ones by adjusting contrast in your browser, with a live preview. Batch processing, no upload, no sign-up.",
+      "keywords": [
+        "adjust contrast",
+        "increase contrast online",
+        "image contrast",
+        "photo contrast",
+        "reduce contrast"
+      ],
+      "howTo": [
+        "Add one or more images.",
+        "Move the slider; the thumbnails show the result.",
+        "Apply and download the images, or all of them as one ZIP."
+      ],
+      "faq": [
+        {
+          "q": "Are my images uploaded?",
+          "a": "No. Your browser edits them on your device; nothing is sent to a server."
+        },
+        {
+          "q": "How does the slider work?",
+          "a": "Like the CSS contrast filter, each color's distance from middle gray is multiplied by 1 plus the percentage. −100% turns the image flat gray."
+        },
+        {
+          "q": "Are all images changed the same way?",
+          "a": "Yes. The setting applies to every image in the batch; run the tool again with another value for images that need it."
+        },
+        {
+          "q": "Which format do I get?",
+          "a": "The same as the original: JPG stays JPG, PNG stays PNG, WebP stays WebP. GIF and BMP are saved as PNG, the first frame of an animated GIF only. Camera data and location aren't copied."
+        }
+      ],
+      "ui": {
+        "addFiles": "Add images",
+        "dropTitle": "Drop images here",
+        "action": "Apply contrast",
+        "resultTitle": "Your images are ready",
+        "suffix": "contrast",
+        "zipName": "contrast-images"
+      }
+    },
+    "adjust-saturation": {
+      "name": "Adjust saturation",
+      "short": "Make image colors more vivid or more muted.",
+      "metaTitle": "Adjust image saturation — make colors vivid or muted online, free",
+      "metaDescription": "Make colors richer or more muted in your browser, from black and white to double saturation, with a live preview. Batch processing, no upload.",
+      "keywords": [
+        "adjust saturation",
+        "increase saturation online",
+        "image saturation",
+        "make colors vivid",
+        "desaturate image"
+      ],
+      "howTo": [
+        "Add one or more images.",
+        "Move the slider; the thumbnails show the result.",
+        "Apply and download the images, or all of them as one ZIP."
+      ],
+      "faq": [
+        {
+          "q": "Are my images uploaded?",
+          "a": "No. Your browser edits them on your device; nothing is sent to a server."
+        },
+        {
+          "q": "How does the slider work?",
+          "a": "Like the CSS saturate filter, each color moves away from (or towards) its own gray level by the percentage. −100% gives black and white with the same weights as Convert image to grayscale."
+        },
+        {
+          "q": "Are all images changed the same way?",
+          "a": "Yes. The setting applies to every image in the batch; run the tool again with another value for images that need it."
+        },
+        {
+          "q": "Which format do I get?",
+          "a": "The same as the original: JPG stays JPG, PNG stays PNG, WebP stays WebP. GIF and BMP are saved as PNG, the first frame of an animated GIF only. Camera data and location aren't copied."
+        }
+      ],
+      "ui": {
+        "addFiles": "Add images",
+        "dropTitle": "Drop images here",
+        "action": "Apply saturation",
+        "resultTitle": "Your images are ready",
+        "suffix": "saturation",
+        "zipName": "saturation-images"
       }
     }
   }

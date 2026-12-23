@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applyFilter, orientMatrix, rotatedSize, type Rotation } from "@/tools/image/shared/filters";
+import { applyAdjustment, applyFilter, orientMatrix, rotatedSize, type Rotation } from "@/tools/image/shared/filters";
 
 /** Where the matrix sends a point. */
 const apply = (m: number[], x: number, y: number) => [m[0]! * x + m[2]! * y + m[4]!, m[1]! * x + m[3]! * y + m[5]!].map((v) => Math.round(v * 1e9) / 1e9 + 0);
@@ -41,5 +41,54 @@ describe("colour filters", () => {
     const px = new Uint8ClampedArray([255, 0, 0, 255, 0, 255, 0, 10, 0, 0, 255, 0, 200, 200, 200, 255]);
     applyFilter(px, "grayscale");
     expect([...px]).toEqual([54, 54, 54, 255, 182, 182, 182, 10, 18, 18, 18, 0, 200, 200, 200, 255]);
+  });
+});
+
+describe("adjustments", () => {
+  const img = (px: number[], width: number, height: number) => ({ data: new Uint8ClampedArray(px), width, height });
+
+  it("brightness, contrast and saturation follow the CSS filter formulas", () => {
+    const b = img([100, 200, 50, 255], 1, 1);
+    applyAdjustment(b, { kind: "brightness", amount: 50 });
+    expect([...b.data]).toEqual([150, 255, 75, 255]);
+    const c = img([100, 200, 128, 9], 1, 1);
+    applyAdjustment(c, { kind: "contrast", amount: -50 });
+    expect([...c.data]).toEqual([114, 164, 128, 9]);
+    const s = img([255, 0, 0, 255], 1, 1);
+    applyAdjustment(s, { kind: "saturation", amount: -100 });
+    expect([...s.data]).toEqual([54, 54, 54, 255]);
+    const dark = img([10, 20, 30, 255], 1, 1);
+    applyAdjustment(dark, { kind: "brightness", amount: -100 });
+    expect([...dark.data]).toEqual([0, 0, 0, 255]);
+  });
+
+  it("blurs an edge into a smooth ramp and leaves flat areas alone", () => {
+    const w = 40;
+    const px: number[] = [];
+    for (let x = 0; x < w; x++) px.push(...(x < 20 ? [0, 0, 0, 255] : [255, 255, 255, 255]));
+    const im = img(px, w, 1);
+    applyAdjustment(im, { kind: "blur", radius: 6 });
+    const red = (x: number) => im.data[x * 4]!;
+    expect(red(0)).toBe(0);
+    expect(red(39)).toBe(255);
+    expect(red(19)).toBeGreaterThan(60);
+    expect(red(20)).toBeLessThan(195);
+    for (let x = 1; x < w; x++) expect(red(x)).toBeGreaterThanOrEqual(red(x - 1));
+  });
+
+  it("weights blur by alpha, so transparent black doesn't darken an edge", () => {
+    const im = img([0, 0, 0, 0, 0, 0, 0, 0, 255, 0, 0, 255, 255, 0, 0, 255], 4, 1);
+    applyAdjustment(im, { kind: "blur", radius: 2 });
+    for (let x = 0; x < 4; x++) {
+      expect(im.data[x * 4]).toBeGreaterThan(250);
+      expect(im.data[x * 4 + 1]).toBe(0);
+    }
+    expect(im.data[3]).toBeLessThan(im.data[15]!);
+  });
+
+  it("pixelates into block averages, including partial blocks at the edges", () => {
+    const im = img([0, 0, 0, 255, 100, 100, 100, 255, 200, 200, 200, 255], 3, 1);
+    applyAdjustment(im, { kind: "pixelate", size: 2 });
+    expect([...im.data]).toEqual([50, 50, 50, 255, 50, 50, 50, 255, 200, 200, 200, 255]);
   });
 });

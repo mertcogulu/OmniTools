@@ -814,3 +814,14 @@ and the same in every browser, and both keep alpha. The output keeps the input's
 D-057). Thumbnails preview the edit with CSS. The GIF note now shows only on the GIF tool or when a
 GIF is added.
 
+## D-059 — Blur, pixelate, brightness, contrast and saturation (2026-12-23)
+Five slider edits (T085–T089) are further modes of the image tool, computed on `getImageData` in the
+worker by `applyAdjustment` (`tools/image/shared/filters.ts`, unit-tested). Brightness, contrast and
+saturation use the CSS filter formulas with factor 1 + amount/100, so the thumbnail preview (a CSS
+filter) matches the result; saturation −100% gives the same Rec. 709 gray as T090. Blur is three
+separable box-blur passes (close to a Gaussian, linear time whatever the radius) and pixelate takes
+exact block averages; both work on premultiplied colour so transparent pixels don't darken edges.
+The blur radius is in image pixels and the thumbnail preview scales it down. Blurring part of an
+image (faces, plates) needs a region editor and is left for later; the FAQ says so and points to
+crop and pixelate, and warns that small-block pixelation of short text can sometimes be reversed.
+

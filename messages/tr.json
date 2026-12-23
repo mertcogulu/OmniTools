@@ -342,6 +342,20 @@
         "x": "Yatay (ayna)",
         "y": "Dikey (baş aşağı)",
         "both": "İkisi de"
+      },
+      "adjust": {
+        "brightness": "Parlaklık",
+        "contrast": "Kontrast",
+        "saturation": "Doygunluk",
+        "blur": "Bulanıklık yarıçapı",
+        "pixelate": "Blok boyutu"
+      },
+      "adjustHint": {
+        "brightness": "+%100 ışığı ikiye katlar; −%100 siyahtır.",
+        "contrast": "Negatif değerler görüntüyü griye doğru düzleştirir.",
+        "saturation": "−%100 tüm rengi kaldırır; +%100 ikiye katlar.",
+        "blur": "Görselin pikselleri cinsinden: büyük fotoğraflar daha büyük yarıçap ister. Küçük resimler önizleme gösterir.",
+        "pixelate": "Bu kadar piksellik her blok tek bir renk olur."
       }
     },
     "zipTool": {
@@ -10837,6 +10851,226 @@
         "resultTitle": "Görselleriniz hazır",
         "suffix": "ters",
         "zipName": "ters-renkli-gorseller"
+      }
+    },
+    "blur-image": {
+      "name": "Görseli bulanıklaştır",
+      "short": "Görsellerin tamamını yumuşak bir bulanıklıkla yumuşatın.",
+      "metaTitle": "Görseli bulanıklaştır — fotoğrafları çevrimiçi bulanıklaştırın, ücretsiz",
+      "metaDescription": "Fotoğrafları ve görselleri tarayıcınızda ayarlanabilir yumuşak bir bulanıklıkla bulanıklaştırın; arka planlar, duvar kâğıtları veya yumuşak önizlemeler için. Saydamlık korunur, toplu işlem, yükleme yok.",
+      "keywords": [
+        "görsel bulanıklaştırma",
+        "fotoğraf bulanıklaştırma çevrimiçi",
+        "resim bulanıklaştırma",
+        "gauss bulanıklığı",
+        "görseli yumuşatma"
+      ],
+      "howTo": [
+        "Bir veya daha fazla görsel ekleyin.",
+        "Bulanıklık yarıçapını ayarlayın; küçük resimler önizleme gösterir.",
+        "Bulanıklaştırın ve görselleri ya da hepsini tek bir ZIP olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Görsellerim yükleniyor mu?",
+          "a": "Hayır. Tarayıcınız onları cihazınızda düzenler; hiçbir şey sunucuya gönderilmez."
+        },
+        {
+          "q": "Yalnızca bir yüzü veya plakayı bulanıklaştırabilir miyim?",
+          "a": "Henüz değil: bu araç görselin tamamını bulanıklaştırır. Bir bölümü gizlemek için Görsel kırp ile çıkarın ya da bir kopyada Pikselleştir'i kullanın."
+        },
+        {
+          "q": "Ne tür bir bulanıklık?",
+          "a": "Gauss bulanıklığına çok yakın yumuşak bir bulanıklık (üç kutu bulanıklığı geçişi). Saydam alanların yanındaki kenarlar kararmaz."
+        },
+        {
+          "q": "Hangi biçimi alırım?",
+          "a": "Özgün dosyayla aynı: JPG JPG olarak, PNG PNG olarak, WebP WebP olarak kalır. GIF ve BMP PNG olarak kaydedilir; hareketli GIF'lerin yalnızca ilk karesi. Kamera verileri ve konum kopyalanmaz."
+        }
+      ],
+      "ui": {
+        "addFiles": "Görsel ekle",
+        "dropTitle": "Görselleri buraya bırakın",
+        "action": "Bulanıklaştır",
+        "resultTitle": "Görselleriniz hazır",
+        "suffix": "bulanik",
+        "zipName": "bulanik-gorseller"
+      }
+    },
+    "pixelate-image": {
+      "name": "Görseli pikselleştir",
+      "short": "Görselleri büyük renk bloklarına dönüştürün.",
+      "metaTitle": "Görseli pikselleştir — fotoğrafları çevrimiçi pikselleştirin, ücretsiz",
+      "metaDescription": "Fotoğrafları ve görselleri tarayıcınızda ayarlanabilir blok boyutuyla pikselleştirin; retro bir görünüm için veya ayrıntıları okunmaz yapmak için. Toplu işlem, yükleme yok.",
+      "keywords": [
+        "görsel pikselleştirme",
+        "fotoğraf pikselleştirme çevrimiçi",
+        "fotoğraftan piksel sanatı",
+        "mozaik görsel",
+        "görsel sansürleme"
+      ],
+      "howTo": [
+        "Bir veya daha fazla görsel ekleyin.",
+        "Blok boyutunu ayarlayın.",
+        "Pikselleştirin ve görselleri ya da hepsini tek bir ZIP olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Görsellerim yükleniyor mu?",
+          "a": "Hayır. Tarayıcınız onları cihazınızda düzenler; hiçbir şey sunucuya gönderilmez."
+        },
+        {
+          "q": "Pikselleştirme metni gizlemek için güvenli mi?",
+          "a": "Büyük bloklar metni insanlar için okunmaz yapar, ancak kısa metin üzerindeki küçük bloklar bazen geri çözülebilir. Parolalar veya hesap numaraları için onları düz bir alanla kapatın."
+        },
+        {
+          "q": "Her bloğun rengi nasıl seçiliyor?",
+          "a": "Bloktaki piksellerin saydamlığa göre ağırlıklandırılmış tam ortalamasıdır."
+        },
+        {
+          "q": "Hangi biçimi alırım?",
+          "a": "Özgün dosyayla aynı: JPG JPG olarak, PNG PNG olarak, WebP WebP olarak kalır. GIF ve BMP PNG olarak kaydedilir; hareketli GIF'lerin yalnızca ilk karesi. Kamera verileri ve konum kopyalanmaz."
+        }
+      ],
+      "ui": {
+        "addFiles": "Görsel ekle",
+        "dropTitle": "Görselleri buraya bırakın",
+        "action": "Pikselleştir",
+        "resultTitle": "Görselleriniz hazır",
+        "suffix": "pikselli",
+        "zipName": "pikselli-gorseller"
+      }
+    },
+    "adjust-brightness": {
+      "name": "Parlaklığı ayarla",
+      "short": "Görselleri daha açık veya daha koyu yapın.",
+      "metaTitle": "Görsel parlaklığını ayarla — fotoğrafları çevrimiçi aydınlatın veya karartın",
+      "metaDescription": "Karanlık fotoğrafları aydınlatın veya parlak olanları tarayıcınızda karartın; küçük resimlerde canlı önizleme. JPG, PNG, WebP, GIF ve BMP için toplu işlem. Yükleme yok.",
+      "keywords": [
+        "parlaklık ayarlama",
+        "fotoğraf aydınlatma çevrimiçi",
+        "görsel karartma",
+        "görsel parlaklığı",
+        "fotoğrafı açma"
+      ],
+      "howTo": [
+        "Bir veya daha fazla görsel ekleyin.",
+        "Kaydırıcıyı hareket ettirin; küçük resimler sonucu gösterir.",
+        "Uygulayın ve görselleri ya da hepsini tek bir ZIP olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Görsellerim yükleniyor mu?",
+          "a": "Hayır. Tarayıcınız onları cihazınızda düzenler; hiçbir şey sunucuya gönderilmez."
+        },
+        {
+          "q": "Kaydırıcı nasıl çalışıyor?",
+          "a": "CSS brightness filtresi gibi her renk 1 artı yüzdeyle çarpılır: +%20 her şeyi 1,2 kat parlak yapar ve beyaza ulaşan renkler beyaz kalır."
+        },
+        {
+          "q": "Tüm görseller aynı şekilde mi değişiyor?",
+          "a": "Evet. Ayar toplu işlemdeki her görsele uygulanır; başka bir değer gereken görseller için aracı yeniden çalıştırın."
+        },
+        {
+          "q": "Hangi biçimi alırım?",
+          "a": "Özgün dosyayla aynı: JPG JPG olarak, PNG PNG olarak, WebP WebP olarak kalır. GIF ve BMP PNG olarak kaydedilir; hareketli GIF'lerin yalnızca ilk karesi. Kamera verileri ve konum kopyalanmaz."
+        }
+      ],
+      "ui": {
+        "addFiles": "Görsel ekle",
+        "dropTitle": "Görselleri buraya bırakın",
+        "action": "Parlaklığı uygula",
+        "resultTitle": "Görselleriniz hazır",
+        "suffix": "parlaklik",
+        "zipName": "parlaklik-gorseller"
+      }
+    },
+    "adjust-contrast": {
+      "name": "Kontrastı ayarla",
+      "short": "Görsellerin kontrastını artırın veya azaltın.",
+      "metaTitle": "Görsel kontrastını ayarla — kontrastı çevrimiçi artırın veya yumuşatın",
+      "metaDescription": "Donuk fotoğrafları daha canlı yapın veya sert olanları tarayıcınızda kontrastı ayarlayarak yumuşatın; canlı önizlemeyle. Toplu işlem, yükleme ve kayıt yok.",
+      "keywords": [
+        "kontrast ayarlama",
+        "kontrast artırma çevrimiçi",
+        "görsel kontrastı",
+        "fotoğraf kontrastı",
+        "kontrast azaltma"
+      ],
+      "howTo": [
+        "Bir veya daha fazla görsel ekleyin.",
+        "Kaydırıcıyı hareket ettirin; küçük resimler sonucu gösterir.",
+        "Uygulayın ve görselleri ya da hepsini tek bir ZIP olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Görsellerim yükleniyor mu?",
+          "a": "Hayır. Tarayıcınız onları cihazınızda düzenler; hiçbir şey sunucuya gönderilmez."
+        },
+        {
+          "q": "Kaydırıcı nasıl çalışıyor?",
+          "a": "CSS contrast filtresi gibi her rengin orta griye uzaklığı 1 artı yüzdeyle çarpılır. −%100 görseli düz gri yapar."
+        },
+        {
+          "q": "Tüm görseller aynı şekilde mi değişiyor?",
+          "a": "Evet. Ayar toplu işlemdeki her görsele uygulanır; başka bir değer gereken görseller için aracı yeniden çalıştırın."
+        },
+        {
+          "q": "Hangi biçimi alırım?",
+          "a": "Özgün dosyayla aynı: JPG JPG olarak, PNG PNG olarak, WebP WebP olarak kalır. GIF ve BMP PNG olarak kaydedilir; hareketli GIF'lerin yalnızca ilk karesi. Kamera verileri ve konum kopyalanmaz."
+        }
+      ],
+      "ui": {
+        "addFiles": "Görsel ekle",
+        "dropTitle": "Görselleri buraya bırakın",
+        "action": "Kontrastı uygula",
+        "resultTitle": "Görselleriniz hazır",
+        "suffix": "kontrast",
+        "zipName": "kontrast-gorseller"
+      }
+    },
+    "adjust-saturation": {
+      "name": "Doygunluğu ayarla",
+      "short": "Görsel renklerini daha canlı veya daha soluk yapın.",
+      "metaTitle": "Görsel doygunluğunu ayarla — renkleri çevrimiçi canlandırın veya soldurun",
+      "metaDescription": "Renkleri tarayıcınızda siyah beyazdan iki kat doygunluğa kadar daha zengin veya daha soluk yapın; canlı önizlemeyle. Toplu işlem, yükleme yok.",
+      "keywords": [
+        "doygunluk ayarlama",
+        "doygunluk artırma çevrimiçi",
+        "görsel doygunluğu",
+        "renkleri canlandırma",
+        "görselin rengini soldurma"
+      ],
+      "howTo": [
+        "Bir veya daha fazla görsel ekleyin.",
+        "Kaydırıcıyı hareket ettirin; küçük resimler sonucu gösterir.",
+        "Uygulayın ve görselleri ya da hepsini tek bir ZIP olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Görsellerim yükleniyor mu?",
+          "a": "Hayır. Tarayıcınız onları cihazınızda düzenler; hiçbir şey sunucuya gönderilmez."
+        },
+        {
+          "q": "Kaydırıcı nasıl çalışıyor?",
+          "a": "CSS saturate filtresi gibi her renk kendi gri tonundan yüzde kadar uzaklaşır (veya yaklaşır). −%100, Görseli gri tonlamaya çevir ile aynı ağırlıklarla siyah beyaz verir."
+        },
+        {
+          "q": "Tüm görseller aynı şekilde mi değişiyor?",
+          "a": "Evet. Ayar toplu işlemdeki her görsele uygulanır; başka bir değer gereken görseller için aracı yeniden çalıştırın."
+        },
+        {
+          "q": "Hangi biçimi alırım?",
+          "a": "Özgün dosyayla aynı: JPG JPG olarak, PNG PNG olarak, WebP WebP olarak kalır. GIF ve BMP PNG olarak kaydedilir; hareketli GIF'lerin yalnızca ilk karesi. Kamera verileri ve konum kopyalanmaz."
+        }
+      ],
+      "ui": {
+        "addFiles": "Görsel ekle",
+        "dropTitle": "Görselleri buraya bırakın",
+        "action": "Doygunluğu uygula",
+        "resultTitle": "Görselleriniz hazır",
+        "suffix": "doygunluk",
+        "zipName": "doygunluk-gorseller"
       }
     }
   }

@@ -19,7 +19,7 @@ import { sniffBlob } from "@/lib/validation/signatures";
 import { zipFiles } from "@/tools/pdf/shared/zip";
 import type { ToolUiProps } from "@/tools/types";
 import { ImageProcessor } from "./client";
-import { rotatedSize, type Rotation } from "./filters";
+import { rotatedSize, type Adjustment, type Rotation } from "./filters";
 import {
   capLongestSide,
   centredRect,
@@ -37,7 +37,19 @@ import {
   type Size,
 } from "./geometry";
 
-export type ImageToolMode = "to-png" | "to-jpg" | "to-webp" | "resize" | "compress" | "crop" | "rotate" | "flip" | "grayscale" | "invert";
+export type ImageToolMode = "to-png" | "to-jpg" | "to-webp" | "resize" | "compress" | "crop" | "rotate" | "flip" | "grayscale" | "invert" | AdjustMode;
+type AdjustMode = "brightness" | "contrast" | "saturation" | "blur" | "pixelate";
+/** Slider range and default for each adjustment; percentages for the first three, pixels for the rest. */
+const ADJUST: Record<AdjustMode, { min: number; max: number; initial: number; unit: "%" | "px" }> = {
+  brightness: { min: -100, max: 100, initial: 20, unit: "%" },
+  contrast: { min: -100, max: 100, initial: 20, unit: "%" },
+  saturation: { min: -100, max: 100, initial: 30, unit: "%" },
+  blur: { min: 1, max: 100, initial: 8, unit: "px" },
+  pixelate: { min: 2, max: 200, initial: 12, unit: "px" },
+};
+const isAdjust = (mode: ImageToolMode): mode is AdjustMode => mode in ADJUST;
+/** Side of the thumbnail box (size-14), for scaling the blur preview. */
+const THUMB_PX = 56;
 
 type ImageKind = "jpeg" | "png" | "webp" | "gif" | "bmp";
 const IMAGE_KINDS: readonly string[] = ["jpeg", "png", "webp", "gif", "bmp"];
@@ -125,6 +137,8 @@ export function ImageTool({ mode, slug, input, messages: toolMessages }: ToolUiP
   const [crop, setCrop] = useState<Rect | null>(null);
   const [rotation, setRotation] = useState<Exclude<Rotation, 0>>(90);
   const [flip, setFlip] = useState<FlipAxis>("x");
+  const [amount, setAmount] = useState(isAdjust(mode) ? ADJUST[mode].initial : 0);
+  const amountId = useId();
 
   const processorRef = useRef<ImageProcessor | null>(null);
   const abortRef = useRef<AbortController | null>(null);
@@ -279,9 +293,13 @@ export function ImageTool({ mode, slug, input, messages: toolMessages }: ToolUiP
     const target = targetFor(item);
     return target && mode === "rotate" ? rotatedSize(target, rotation) : target;
   };
-  /** CSS preview of rotate, flip and filter modes on the thumbnails. */
-  const previewStyle =
-    mode === "rotate"
+  /** CSS preview of rotate, flip, filter and adjustment modes on a thumbnail. */
+  const previewStyle = (item: Item) =>
+    mode === "brightness" || mode === "contrast" || mode === "saturation"
+      ? { filter: `${mode === "saturation" ? "saturate" : mode}(${1 + amount / 100})` }
+      : mode === "blur" && item.size
+        ? { filter: `blur(${((amount / 1.7) * THUMB_PX) / Math.max(item.size.width, item.size.height)}px)` }
+        : mode === "rotate"
       ? { transform: `rotate(${rotation}deg)` }
       : mode === "flip"
         ? { transform: `scale(${flip === "y" ? 1 : -1}, ${flip === "x" ? 1 : -1})` }
@@ -329,6 +347,7 @@ export function ImageTool({ mode, slug, input, messages: toolMessages }: ToolUiP
             flipX: mode === "flip" && flip !== "y",
             flipY: mode === "flip" && flip !== "x",
             filter: mode === "grayscale" || mode === "invert" ? mode : undefined,
+            adjust: isAdjust(mode) ? adjustment(mode, amount) : undefined,
           },
           controller.signal,
         );
@@ -494,7 +513,7 @@ export function ImageTool({ mode, slug, input, messages: toolMessages }: ToolUiP
                     <ImageIcon size={22} aria-hidden="true" className="text-danger" />
                   ) : (
                     // eslint-disable-next-line @next/next/no-img-element -- local blob: preview
-                    <img src={item.url} alt="" className="max-h-full max-w-full object-contain transition-transform" style={previewStyle} draggable={false} />
+                    <img src={item.url} alt="" className="max-h-full max-w-full object-contain transition-transform" style={previewStyle(item)} draggable={false} />
                   )}
                 </div>
                 <div className="min-w-0 flex-1">
@@ -642,6 +661,29 @@ export function ImageTool({ mode, slug, input, messages: toolMessages }: ToolUiP
                 ))}
               </div>
             </fieldset>
+          )}
+
+          {isAdjust(mode) && (
+            <div className="max-w-sm">
+              <label htmlFor={amountId} className="text-sm font-semibold">
+                {t.adjust[mode]}:{" "}
+                <span className="tabular-nums" data-testid="adjust-value">
+                  {ADJUST[mode].unit === "%" ? `${amount > 0 ? "+" : ""}${amount}%` : `${amount} px`}
+                </span>
+              </label>
+              <input
+                id={amountId}
+                type="range"
+                min={ADJUST[mode].min}
+                max={ADJUST[mode].max}
+                step={1}
+                value={amount}
+                disabled={working}
+                onChange={(e) => setAmount(Number(e.target.value))}
+                className="accent-[var(--color-accent)] mt-2 w-full"
+              />
+              <p className="text-muted text-xs">{t.adjustHint[mode]}</p>
+            </div>
           )}
 
           {mode !== "to-png" && (valid.some((x) => outputFormat(mode, x.kind!) !== "png") || mode === "to-jpg" || mode === "compress") && (
@@ -895,4 +937,10 @@ function CropEditor({
       </fieldset>
     </div>
   );
+}
+
+function adjustment(mode: AdjustMode, amount: number): Adjustment {
+  if (mode === "blur") return { kind: "blur", radius: amount };
+  if (mode === "pixelate") return { kind: "pixelate", size: amount };
+  return { kind: mode, amount };
 }
