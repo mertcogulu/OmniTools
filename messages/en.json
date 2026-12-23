@@ -15015,6 +15015,215 @@
         "hint": "Only properties that differ from the defaults are written.",
         "alignContentHint": "align-content only applies when flex-wrap is wrap or wrap-reverse."
       }
+    },
+    "color-blindness-simulator": {
+      "name": "Color blindness simulator",
+      "short": "See an image as people with colour-vision deficiencies see it.",
+      "metaTitle": "Color blindness simulator — protanopia, deuteranopia, tritanopia",
+      "metaDescription": "Upload an image to see it with protanopia, deuteranopia, tritanopia or achromatopsia, side by side with the original, and download the result. Free, private, nothing uploaded.",
+      "keywords": [
+        "color blindness simulator",
+        "colorblind simulator",
+        "deuteranopia simulator",
+        "protanopia",
+        "accessibility color check"
+      ],
+      "howTo": [
+        "Add an image (PNG, JPG, WebP, GIF or BMP).",
+        "Choose a type of colour-vision deficiency.",
+        "Compare with the original and download the simulated image if you need it."
+      ],
+      "faq": [
+        {
+          "q": "Is my image uploaded?",
+          "a": "No. The image is read and processed in your browser and never leaves your device."
+        },
+        {
+          "q": "How accurate is it?",
+          "a": "It uses the Machado, Oliveira and Fernandes (2009) model at full severity, a widely used research model. Real vision varies from person to person; treat it as a check, not a diagnosis."
+        },
+        {
+          "q": "Why check designs this way?",
+          "a": "Information shown only by colour (red/green status, chart lines) can be lost; the simulation shows where to add labels, patterns or contrast."
+        },
+        {
+          "q": "Is the image changed?",
+          "a": "No. The original stays as it is; the simulation is a new PNG you can download."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Add an image to simulate",
+        "addFile": "Choose image",
+        "kind": "Colour-vision type",
+        "download": "Download PNG",
+        "original": "Original",
+        "simulatedLabel": "Image as seen with {kind}",
+        "method": "Model: Machado, Oliveira & Fernandes (2009), severity 100%, in linear RGB. Achromatopsia uses relative luminance.",
+        "kinds": {
+          "protanopia": "Protanopia (no red cones)",
+          "deuteranopia": "Deuteranopia (no green cones)",
+          "tritanopia": "Tritanopia (no blue cones)",
+          "achromatopsia": "Achromatopsia (no colour)"
+        },
+        "about_protanopia": "Reds look dark and are confused with greens and browns. About 1% of men.",
+        "about_deuteranopia": "The most common type: reds and greens look alike. About 1% of men, and milder forms in about 5%.",
+        "about_tritanopia": "Blues and greens, and yellows and pinks, look alike. Rare (under 0.01%).",
+        "about_achromatopsia": "Only lightness is seen, no hue. Very rare, but useful to check that a design still works in greyscale."
+      }
+    },
+    "image-dominant-colors": {
+      "name": "Image dominant colors",
+      "short": "Find the main colours of an image and their shares.",
+      "metaTitle": "Image dominant colors — extract a palette from a photo",
+      "metaDescription": "Upload an image to find its 2–10 main colours with their share of the picture, copy the HEX codes or download them as CSS variables. Free and private.",
+      "keywords": [
+        "dominant colors",
+        "extract colors from image",
+        "image color palette",
+        "photo palette",
+        "main colors of image"
+      ],
+      "howTo": [
+        "Add an image.",
+        "Choose how many colours to find.",
+        "Copy the colours or the CSS variables."
+      ],
+      "faq": [
+        {
+          "q": "Is my image uploaded?",
+          "a": "No. The image is read and processed in your browser and never leaves your device."
+        },
+        {
+          "q": "How are the colours found?",
+          "a": "By k-means clustering on up to 20,000 evenly spaced pixels of a reduced copy, with a fixed start so the same image always gives the same result."
+        },
+        {
+          "q": "Are transparent areas counted?",
+          "a": "No. Pixels that are mostly transparent are ignored."
+        },
+        {
+          "q": "Why do the colours differ slightly from a colour picker?",
+          "a": "Each colour is the average of a group of similar pixels, not one exact pixel."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Add an image to analyse",
+        "addFile": "Choose image",
+        "imageLabel": "Image being analysed",
+        "count": "Number of colours",
+        "downloadCss": "Download .css",
+        "transparent": "This image has no opaque pixels to analyse.",
+        "method": "k-means on up to 20,000 sampled opaque pixels; shares are of those pixels.",
+        "css": "CSS"
+      }
+    },
+    "css-grid-playground": {
+      "name": "CSS grid playground",
+      "short": "Try grid columns, rows, gaps and alignment on live boxes.",
+      "metaTitle": "CSS grid playground — grid-template-columns, gap and alignment",
+      "metaDescription": "Set equal, auto or responsive (auto-fill minmax) columns, rows, gaps and item alignment on live boxes and copy the grid CSS. Free and private.",
+      "keywords": [
+        "css grid generator",
+        "grid playground",
+        "grid-template-columns",
+        "auto-fill minmax",
+        "css grid layout"
+      ],
+      "howTo": [
+        "Choose how columns are sized and how many.",
+        "Set gaps and alignment.",
+        "Copy the CSS."
+      ],
+      "faq": [
+        {
+          "q": "Is anything sent or saved?",
+          "a": "No. Everything runs in your browser; nothing you enter is uploaded or stored."
+        },
+        {
+          "q": "What does auto-fill minmax do?",
+          "a": "It fits as many columns of at least the minimum width as the container allows, so the grid adapts to the screen without media queries."
+        },
+        {
+          "q": "What's the difference between fr and auto?",
+          "a": "1fr columns share the free space equally; auto columns size to their content."
+        },
+        {
+          "q": "Why are some properties missing from the CSS?",
+          "a": "Defaults such as stretch alignment are left out because they apply anyway."
+        }
+      ],
+      "ui": {
+        "preview": "Preview",
+        "css": "CSS",
+        "download": "Download .css",
+        "invalidColor": "Not a colour this tool understands. Try #3b82f6 or none for no fill.",
+        "mode": "Columns",
+        "columns": "Number of columns",
+        "minWidth": "Minimum column width",
+        "rows": "Rows (0 = as needed)",
+        "items": "Number of boxes",
+        "hint": "Resize the window to see auto-fill columns adapt.",
+        "values": {
+          "fr": "Equal (1fr)",
+          "auto": "Content-sized (auto)",
+          "minmax": "Responsive (auto-fill, minmax)"
+        }
+      }
+    },
+    "svg-path-preview": {
+      "name": "SVG path preview",
+      "short": "Check and draw SVG path data, and save it as an SVG file.",
+      "metaTitle": "SVG path preview — check and render path d data",
+      "metaDescription": "Paste SVG path data (the d attribute) to check it, see it drawn with a fitted viewBox, set fill and stroke, and download a clean SVG. Free and private.",
+      "keywords": [
+        "svg path preview",
+        "svg path viewer",
+        "path d attribute",
+        "svg path checker",
+        "render svg path"
+      ],
+      "howTo": [
+        "Paste the path data, for example from an icon.",
+        "Check the status line for errors and the commands found.",
+        "Set fill and stroke, then copy or download the SVG."
+      ],
+      "faq": [
+        {
+          "q": "Is anything sent or saved?",
+          "a": "No. Everything runs in your browser; nothing you enter is uploaded or stored."
+        },
+        {
+          "q": "What does the checker look for?",
+          "a": "That the path starts with M, uses only valid commands, gives each command whole groups of numbers, and that arc flags are 0 or 1."
+        },
+        {
+          "q": "How is the viewBox chosen?",
+          "a": "From the path's drawn bounds plus a small margin and room for the stroke."
+        },
+        {
+          "q": "Is the path changed?",
+          "a": "Only whitespace is collapsed to one line; the numbers and commands are kept as you wrote them."
+        }
+      ],
+      "ui": {
+        "preview": "Preview",
+        "css": "CSS",
+        "download": "Download .css",
+        "invalidColor": "Not a colour this tool understands. Try #3b82f6 or none for no fill.",
+        "path": "Path data (d)",
+        "fill": "Fill",
+        "stroke": "Stroke",
+        "strokeWidth": "Stroke width",
+        "fillHint": "Type none as the fill for an outline only.",
+        "svg": "SVG",
+        "downloadSvg": "Download .svg",
+        "stats": "Valid: {count} commands ({list}).",
+        "error_empty": "Paste some path data.",
+        "error_start": "Path data must start with M or m (move to). Found: {at}",
+        "error_unknown": "Unexpected character near: {at}",
+        "error_args": "Wrong number of values after: {at}",
+        "error_flag": "Arc flags must be 0 or 1, near: {at}"
+      }
     }
   }
 }

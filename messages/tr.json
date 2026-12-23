@@ -15015,6 +15015,215 @@
         "hint": "Yalnızca varsayılandan farklı özellikler yazılır.",
         "alignContentHint": "align-content yalnızca flex-wrap wrap veya wrap-reverse olduğunda uygulanır."
       }
+    },
+    "color-blindness-simulator": {
+      "name": "Renk körlüğü simülatörü",
+      "short": "Bir görseli renk görme eksikliği olan kişilerin gördüğü gibi görün.",
+      "metaTitle": "Renk körlüğü simülatörü — protanopi, döteranopi, tritanopi",
+      "metaDescription": "Bir görsel yükleyin; protanopi, döteranopi, tritanopi veya akromatopsiyle nasıl göründüğünü özgünüyle yan yana görün ve sonucu indirin. Ücretsiz, gizli, yükleme yok.",
+      "keywords": [
+        "renk körlüğü simülatörü",
+        "renk körü simülasyonu",
+        "döteranopi",
+        "protanopi",
+        "erişilebilirlik renk kontrolü"
+      ],
+      "howTo": [
+        "Bir görsel ekleyin (PNG, JPG, WebP, GIF veya BMP).",
+        "Bir renk görme eksikliği türü seçin.",
+        "Özgünüyle karşılaştırın; gerekirse simüle edilmiş görseli indirin."
+      ],
+      "faq": [
+        {
+          "q": "Görselim yükleniyor mu?",
+          "a": "Hayır. Görsel tarayıcınızda okunur ve işlenir; cihazınızdan hiç çıkmaz."
+        },
+        {
+          "q": "Ne kadar doğru?",
+          "a": "Machado, Oliveira ve Fernandes (2009) modelini tam şiddette kullanır; yaygın bir araştırma modelidir. Gerçek görme kişiden kişiye değişir; tanı değil kontrol olarak kullanın."
+        },
+        {
+          "q": "Tasarımları neden böyle kontrol etmeli?",
+          "a": "Yalnızca renkle gösterilen bilgi (kırmızı/yeşil durum, grafik çizgileri) kaybolabilir; simülasyon nereye etiket, desen veya kontrast eklenmesi gerektiğini gösterir."
+        },
+        {
+          "q": "Görsel değiştiriliyor mu?",
+          "a": "Hayır. Özgün olduğu gibi kalır; simülasyon indirebileceğiniz yeni bir PNG'dir."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Simüle edilecek görseli ekleyin",
+        "addFile": "Görsel seç",
+        "kind": "Renk görme türü",
+        "download": "PNG indir",
+        "original": "Özgün",
+        "simulatedLabel": "{kind} ile görülen görsel",
+        "method": "Model: Machado, Oliveira ve Fernandes (2009), %100 şiddet, doğrusal RGB'de. Akromatopsi göreli parlaklığı kullanır.",
+        "kinds": {
+          "protanopia": "Protanopi (kırmızı koni yok)",
+          "deuteranopia": "Döteranopi (yeşil koni yok)",
+          "tritanopia": "Tritanopi (mavi koni yok)",
+          "achromatopsia": "Akromatopsi (renk yok)"
+        },
+        "about_protanopia": "Kırmızılar koyu görünür ve yeşil ve kahverengilerle karışır. Erkeklerin yaklaşık %1'i.",
+        "about_deuteranopia": "En yaygın tür: kırmızı ve yeşil birbirine benzer. Erkeklerin yaklaşık %1'i, hafif biçimleri yaklaşık %5'i.",
+        "about_tritanopia": "Mavi ile yeşil, sarı ile pembe birbirine benzer. Nadir (%0,01'in altında).",
+        "about_achromatopsia": "Yalnızca açıklık görülür, ton görülmez. Çok nadir, ama tasarımın gri tonlamada da çalıştığını görmek için yararlı."
+      }
+    },
+    "image-dominant-colors": {
+      "name": "Görseldeki baskın renkler",
+      "short": "Bir görselin ana renklerini ve oranlarını bulun.",
+      "metaTitle": "Görseldeki baskın renkler — fotoğraftan palet çıkarın",
+      "metaDescription": "Bir görsel yükleyin; 2–10 ana rengini görseldeki paylarıyla bulun, HEX kodlarını kopyalayın veya CSS değişkenleri olarak indirin. Ücretsiz ve gizli.",
+      "keywords": [
+        "baskın renkler",
+        "görselden renk çıkarma",
+        "görsel renk paleti",
+        "fotoğraf paleti",
+        "görselin ana renkleri"
+      ],
+      "howTo": [
+        "Bir görsel ekleyin.",
+        "Kaç renk bulunacağını seçin.",
+        "Renkleri veya CSS değişkenlerini kopyalayın."
+      ],
+      "faq": [
+        {
+          "q": "Görselim yükleniyor mu?",
+          "a": "Hayır. Görsel tarayıcınızda okunur ve işlenir; cihazınızdan hiç çıkmaz."
+        },
+        {
+          "q": "Renkler nasıl bulunuyor?",
+          "a": "Küçültülmüş bir kopyanın eşit aralıklı en fazla 20.000 pikseli üzerinde k-ortalamalar kümelemesiyle; sabit bir başlangıçla, böylece aynı görsel hep aynı sonucu verir."
+        },
+        {
+          "q": "Saydam alanlar sayılıyor mu?",
+          "a": "Hayır. Büyük ölçüde saydam pikseller yok sayılır."
+        },
+        {
+          "q": "Renkler neden renk seçiciden biraz farklı?",
+          "a": "Her renk tek bir piksel değil, benzer piksellerden oluşan bir grubun ortalamasıdır."
+        }
+      ],
+      "ui": {
+        "dropTitle": "İncelenecek görseli ekleyin",
+        "addFile": "Görsel seç",
+        "imageLabel": "İncelenen görsel",
+        "count": "Renk sayısı",
+        "downloadCss": ".css indir",
+        "transparent": "Bu görselde incelenecek opak piksel yok.",
+        "method": "En fazla 20.000 örneklenmiş opak piksel üzerinde k-ortalamalar; oranlar bu piksellere göredir.",
+        "css": "CSS"
+      }
+    },
+    "css-grid-playground": {
+      "name": "CSS grid oyun alanı",
+      "short": "Grid sütunlarını, satırlarını, boşluklarını ve hizalamayı canlı kutularda deneyin.",
+      "metaTitle": "CSS grid oyun alanı — grid-template-columns, gap ve hizalama",
+      "metaDescription": "Canlı kutularda eşit, otomatik veya duyarlı (auto-fill minmax) sütunlar, satırlar, boşluklar ve öğe hizalaması ayarlayın; grid CSS'ini kopyalayın. Ücretsiz ve gizli.",
+      "keywords": [
+        "css grid oluşturucu",
+        "grid oyun alanı",
+        "grid-template-columns",
+        "auto-fill minmax",
+        "css grid yerleşim"
+      ],
+      "howTo": [
+        "Sütunların nasıl boyutlanacağını ve kaç tane olacağını seçin.",
+        "Boşlukları ve hizalamayı ayarlayın.",
+        "CSS'i kopyalayın."
+      ],
+      "faq": [
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda çalışır; girdiğiniz hiçbir şey yüklenmez veya saklanmaz."
+        },
+        {
+          "q": "auto-fill minmax ne yapar?",
+          "a": "Kapsayıcının izin verdiği kadar, en az minimum genişlikte sütun sığdırır; grid medya sorgusu olmadan ekrana uyar."
+        },
+        {
+          "q": "fr ile auto farkı nedir?",
+          "a": "1fr sütunlar boş alanı eşit paylaşır; auto sütunlar içeriklerine göre boyutlanır."
+        },
+        {
+          "q": "Bazı özellikler neden CSS'te yok?",
+          "a": "stretch hizalama gibi varsayılanlar zaten uygulandığı için çıkarılır."
+        }
+      ],
+      "ui": {
+        "preview": "Önizleme",
+        "css": "CSS",
+        "download": ".css indir",
+        "invalidColor": "Bu araç bu rengi anlamıyor. #3b82f6 deneyin veya dolgu için none yazın.",
+        "mode": "Sütunlar",
+        "columns": "Sütun sayısı",
+        "minWidth": "En küçük sütun genişliği",
+        "rows": "Satırlar (0 = gerektiği kadar)",
+        "items": "Kutu sayısı",
+        "hint": "auto-fill sütunlarının uyduğunu görmek için pencereyi yeniden boyutlandırın.",
+        "values": {
+          "fr": "Eşit (1fr)",
+          "auto": "İçeriğe göre (auto)",
+          "minmax": "Duyarlı (auto-fill, minmax)"
+        }
+      }
+    },
+    "svg-path-preview": {
+      "name": "SVG path önizleme",
+      "short": "SVG path verisini kontrol edip çizin ve SVG dosyası olarak kaydedin.",
+      "metaTitle": "SVG path önizleme — path d verisini kontrol edin ve çizin",
+      "metaDescription": "SVG path verisini (d özniteliği) yapıştırın; kontrol edin, uyarlanmış viewBox ile çizilmiş hâlini görün, dolgu ve kontur ayarlayın ve temiz bir SVG indirin. Ücretsiz ve gizli.",
+      "keywords": [
+        "svg path önizleme",
+        "svg path görüntüleyici",
+        "path d özniteliği",
+        "svg path denetleyici",
+        "svg path çizme"
+      ],
+      "howTo": [
+        "Path verisini yapıştırın, örneğin bir simgeden.",
+        "Hatalar ve bulunan komutlar için durum satırına bakın.",
+        "Dolgu ve konturu ayarlayın, ardından SVG'yi kopyalayın veya indirin."
+      ],
+      "faq": [
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda çalışır; girdiğiniz hiçbir şey yüklenmez veya saklanmaz."
+        },
+        {
+          "q": "Denetleyici neye bakıyor?",
+          "a": "Path'in M ile başlamasına, yalnızca geçerli komutlar kullanmasına, her komutun tam sayı grupları almasına ve yay bayraklarının 0 veya 1 olmasına."
+        },
+        {
+          "q": "viewBox nasıl seçiliyor?",
+          "a": "Path'in çizilmiş sınırlarından, küçük bir pay ve kontur için yer eklenerek."
+        },
+        {
+          "q": "Path değiştiriliyor mu?",
+          "a": "Yalnızca boşluklar tek satıra indirgenir; sayılar ve komutlar yazdığınız gibi kalır."
+        }
+      ],
+      "ui": {
+        "preview": "Önizleme",
+        "css": "CSS",
+        "download": ".css indir",
+        "invalidColor": "Bu araç bu rengi anlamıyor. #3b82f6 deneyin veya dolgu için none yazın.",
+        "path": "Path verisi (d)",
+        "fill": "Dolgu",
+        "stroke": "Kontur",
+        "strokeWidth": "Kontur kalınlığı",
+        "fillHint": "Yalnızca dış çizgi için dolguya none yazın.",
+        "svg": "SVG",
+        "downloadSvg": ".svg indir",
+        "stats": "Geçerli: {count} komut ({list}).",
+        "error_empty": "Biraz path verisi yapıştırın.",
+        "error_start": "Path verisi M veya m (taşı) ile başlamalı. Bulunan: {at}",
+        "error_unknown": "Beklenmeyen karakter, şurada: {at}",
+        "error_args": "Şundan sonra yanlış sayıda değer var: {at}",
+        "error_flag": "Yay bayrakları 0 veya 1 olmalı, şurada: {at}"
+      }
     }
   }
 }

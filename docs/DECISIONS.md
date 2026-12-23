@@ -1117,3 +1117,12 @@ and black in RGB. The colour name finder compares in OKLab (Ottosson 2020) and l
 spelling of duplicate names (gray/grey). The flexbox playground writes only non-default container
 properties and drops align-content when nothing wraps. Clip-path points are edited as numbers, not
 by dragging, so they are keyboard and screen-reader friendly.
+
+## D-087 — Colour vision simulation, dominant colours, grid and SVG path (2026-12-24)
+T362, T366, T373 and T374. The simulator uses the Machado, Oliveira & Fernandes (2009) matrices at
+full severity, applied in linear RGB (sRGB is decoded and re-encoded through lookup tables), and
+relative luminance for achromatopsia; the page names the model and says it is a check, not a
+diagnosis. Dominant colours use k-means with k-means++ seeding and a fixed seed on up to 20,000
+pixels of a copy at most 400 px on its long side, so the same image always gives the same result;
+mostly transparent pixels are skipped. The SVG path checker follows the SVG 2 path grammar
+(including run-together arc flags); the viewBox comes from the browser's getBBox of the drawn path.
