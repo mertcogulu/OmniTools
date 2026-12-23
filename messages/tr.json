@@ -14022,6 +14022,342 @@
           "supplyTooLow": "Besleme yetersiz: LED'ler birlikte {needed} V istiyor. Daha az seri LED veya daha yüksek besleme kullanın."
         }
       }
+    },
+    "circle-geometry-calculator": {
+      "name": "Daire hesaplama",
+      "short": "Yarıçap, çap, çevre ve alandan birini girip diğerlerini bulun.",
+      "metaTitle": "Daire hesaplama — alan, çevre, yarıçap ve çap",
+      "metaDescription": "Bir dairenin yarıçapını, çapını, çevresini veya alanını girin, diğer üçünü alın. Herhangi bir uzunluk birimi; alan o birimin karesi olarak çıkar. Ücretsiz ve gizli.",
+      "keywords": [
+        "daire alanı hesaplama",
+        "çember çevresi hesaplama",
+        "yarıçap hesaplama",
+        "çap hesaplama",
+        "daire hesaplama"
+      ],
+      "howTo": [
+        "Bildiğiniz ölçüyü seçin.",
+        "Değerini herhangi bir uzunluk biriminde girin.",
+        "Diğer ölçüleri okuyun."
+      ],
+      "faq": [
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda hesaplanır; yazdığınız hiçbir şey yüklenmez veya saklanmaz."
+        },
+        {
+          "q": "Hangi formüller kullanılıyor?",
+          "a": "Çap = 2r, çevre = 2πr ve alan = πr²; bildiğiniz ölçüye göre düzenlenerek."
+        },
+        {
+          "q": "Sonuçlar hangi birimde?",
+          "a": "Yazdığınız uzunluk biriminde; alan o birimin karesidir (örneğin cm²)."
+        },
+        {
+          "q": "π ne kadar hassas?",
+          "a": "JavaScript'in çift hassasiyetli π değeri (3,141592653589793), 12 anlamlı basamakla gösterilir."
+        }
+      ],
+      "ui": {
+        "fields": {
+          "given": "Bildiğim",
+          "value": "Değer"
+        },
+        "options": {
+          "radius": "Yarıçap",
+          "diameter": "Çap",
+          "circumference": "Çevre",
+          "area": "Alan"
+        },
+        "outputs": {
+          "radius": "Yarıçap",
+          "diameter": "Çap",
+          "circumference": "Çevre",
+          "area": "Alan (birim²)"
+        },
+        "notes": {
+          "positive": "0'dan büyük değerler girin."
+        }
+      }
+    },
+    "triangle-geometry-calculator": {
+      "name": "Üçgen hesaplama",
+      "short": "Üç kenardan üçgenin açılarını, alanını ve çevresini bulun.",
+      "metaTitle": "Üçgen hesaplama — üç kenardan açılar ve alan (KKK)",
+      "metaDescription": "Üçgenin üç kenarını girin; açılarını, alanını (Heron formülü), çevresini ve yüksekliğini, ayrıca dik, dar veya geniş açılı olduğunu görün. Ücretsiz ve gizli.",
+      "keywords": [
+        "üçgen hesaplama",
+        "kenarlardan açı hesaplama",
+        "heron formülü",
+        "üçgen alanı hesaplama",
+        "üç kenarı bilinen üçgen"
+      ],
+      "howTo": [
+        "Üç kenar uzunluğunu aynı birimde girin.",
+        "Açıları, alanı ve çevreyi okuyun.",
+        "Türünü kontrol edin: eşkenar, ikizkenar veya çeşitkenar; dik, dar veya geniş açılı."
+      ],
+      "faq": [
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda hesaplanır; yazdığınız hiçbir şey yüklenmez veya saklanmaz."
+        },
+        {
+          "q": "Hangi formüller kullanılıyor?",
+          "a": "Açılar için kosinüs teoremi, alan için Heron formülü."
+        },
+        {
+          "q": "Neden üçgen değil diyor?",
+          "a": "Kısa iki kenarın toplamı en uzun kenardan büyük olmalıdır; aksi hâlde kenarlar birleşemez."
+        },
+        {
+          "q": "Hangi yükseklik gösteriliyor?",
+          "a": "c kenarına ait yükseklik."
+        }
+      ],
+      "ui": {
+        "fields": {
+          "a": "a kenarı",
+          "b": "b kenarı",
+          "c": "c kenarı"
+        },
+        "outputs": {
+          "area": "Alan (birim²)",
+          "perimeter": "Çevre",
+          "A": "A açısı (a'nın karşısı), °",
+          "B": "B açısı (b'nin karşısı), °",
+          "C": "C açısı (c'nin karşısı), °",
+          "height": "c'ye ait yükseklik"
+        },
+        "options": {
+          "equilateral": "Eşkenar",
+          "isosceles": "İkizkenar",
+          "scalene": "Çeşitkenar",
+          "right": "dik",
+          "acute": "dar açılı",
+          "obtuse": "geniş açılı"
+        },
+        "notes": {
+          "positive": "0'dan büyük değerler girin.",
+          "notTriangle": "Bu kenarlar üçgen oluşturmaz: kısa iki kenarın toplamı en uzun kenardan büyük olmalı.",
+          "type": "{sides}, {angles} üçgen."
+        }
+      }
+    },
+    "gear-ratio-calculator": {
+      "name": "Dişli oranı hesaplama",
+      "short": "Bir dişli çiftinin oranı, çıkış hızı ve torku.",
+      "metaTitle": "Dişli oranı hesaplama — çıkış devri ve tork",
+      "metaDescription": "Döndüren ve döndürülen dişlilerin diş sayısını, giriş hızını ve torkunu, isterseniz verimi girin; dişli oranını, çıkış hızını ve torkunu alın. Ücretsiz.",
+      "keywords": [
+        "dişli oranı hesaplama",
+        "dişli devir hesaplama",
+        "çıkış devri",
+        "dişli tork hesaplama",
+        "diş sayısı oranı"
+      ],
+      "howTo": [
+        "Döndüren (giriş) ve döndürülen (çıkış) dişlinin diş sayısını girin.",
+        "Giriş hızını ve torkunu, biliyorsanız verimi girin.",
+        "Oranı, çıkış hızını ve torkunu okuyun."
+      ],
+      "faq": [
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda hesaplanır; yazdığınız hiçbir şey yüklenmez veya saklanmaz."
+        },
+        {
+          "q": "Oran nasıl tanımlanıyor?",
+          "a": "Döndürülen diş sayısı ÷ döndüren diş sayısı. 1'den büyükse çıkış daha yavaş ve güçlü; küçükse daha hızlı ve zayıftır."
+        },
+        {
+          "q": "Hız ve tork hangi birimde?",
+          "a": "Herhangi: çıkış, girişle aynı birimdedir (dev/dk girer, dev/dk çıkar; N·m girer, N·m çıkar)."
+        },
+        {
+          "q": "Verim neyi değiştirir?",
+          "a": "Dişli kayıplarına göre çıkış torkunu düşürür; hızı etkilemez."
+        }
+      ],
+      "ui": {
+        "fields": {
+          "driver": "Döndüren dişli diş sayısı",
+          "driven": "Döndürülen dişli diş sayısı",
+          "rpm": "Giriş hızı",
+          "torque": "Giriş torku",
+          "efficiency": "Verim"
+        },
+        "outputs": {
+          "ratio": "Dişli oranı (x : 1)",
+          "outputRpm": "Çıkış hızı",
+          "outputTorque": "Çıkış torku"
+        },
+        "notes": {
+          "reduction": "Redüksiyon: çıkış daha yavaş döner, torku daha yüksektir.",
+          "overdrive": "Hız artırma: çıkış daha hızlı döner, torku daha düşüktür.",
+          "direct": "1 : 1, çıkış aynı hızda döner."
+        }
+      }
+    },
+    "torque-calculator": {
+      "name": "Tork hesaplama",
+      "short": "Kola uygulanan kuvvetten tork, N·m ve lbf·ft olarak.",
+      "metaTitle": "Tork hesaplama — kuvvet × moment kolu, N·m ve lbf·ft",
+      "metaDescription": "Newton cinsinden kuvveti, metre cinsinden moment kolunu ve aralarındaki açıyı girin; torku newton-metre ve pound-feet olarak alın. Ücretsiz ve gizli.",
+      "keywords": [
+        "tork hesaplama",
+        "kuvvet çarpı mesafe",
+        "newton metre hesaplama",
+        "moment kolu tork",
+        "nm lbf ft çevirme"
+      ],
+      "howTo": [
+        "Kuvveti newton olarak girin.",
+        "Moment kolunun uzunluğunu metre olarak girin.",
+        "Kuvvet ile kol arasındaki açıyı (dik ise 90°) girin ve torku okuyun."
+      ],
+      "faq": [
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda hesaplanır; yazdığınız hiçbir şey yüklenmez veya saklanmaz."
+        },
+        {
+          "q": "Hangi formül kullanılıyor?",
+          "a": "τ = F × r × sin θ. 90°'de kuvvetin tamamı döndürür; 0° veya 180°'de hiç döndürmez."
+        },
+        {
+          "q": "N·m, lbf·ft'ye nasıl çevriliyor?",
+          "a": "1 lbf·ft = 1,3558179483 N·m."
+        },
+        {
+          "q": "Kilogram kullanabilir miyim?",
+          "a": "Önce kilogramı 9,81 ile çarpıp newtona çevirin (o kütlenin Dünya'daki ağırlığı)."
+        }
+      ],
+      "ui": {
+        "fields": {
+          "force": "Kuvvet (N)",
+          "arm": "Moment kolu (m)",
+          "angle": "Kuvvet ile kol arasındaki açı (°)"
+        },
+        "outputs": {
+          "nm": "Tork (N·m)",
+          "lbfFt": "Tork (lbf·ft)"
+        }
+      }
+    },
+    "density-calculator": {
+      "name": "Yoğunluk hesaplama",
+      "short": "Yoğunluk, kütle veya hacimden birini diğer ikisinden bulun.",
+      "metaTitle": "Yoğunluk hesaplama — yoğunluk, kütle ve hacim (ρ = m/V)",
+      "metaDescription": "ρ = m / V bağıntısını yoğunluk, kütle veya hacim için kilogram ve metreküp cinsinden çözün; yoğunluk ayrıca g/cm³ olarak. Ücretsiz ve gizli.",
+      "keywords": [
+        "yoğunluk hesaplama",
+        "kütle hacim yoğunluk",
+        "özkütle hesaplama",
+        "yoğunluktan hacim",
+        "kg/m3 hesaplama"
+      ],
+      "howTo": [
+        "Ne bulunacağını seçin: yoğunluk, kütle veya hacim.",
+        "Diğer ikisini kg, m³ veya kg/m³ olarak girin.",
+        "Sonucu okuyun."
+      ],
+      "faq": [
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda hesaplanır; yazdığınız hiçbir şey yüklenmez veya saklanmaz."
+        },
+        {
+          "q": "Hangi birimler kullanılıyor?",
+          "a": "Kütle kilogram, hacim metreküp, yoğunluk kg/m³. 1 g/cm³ = 1000 kg/m³; 1 litre = 0,001 m³."
+        },
+        {
+          "q": "Suyun yoğunluğu nedir?",
+          "a": "4 °C'de yaklaşık 1000 kg/m³ (1 g/cm³); çelik yaklaşık 7850 kg/m³."
+        },
+        {
+          "q": "Hangi formül kullanılıyor?",
+          "a": "ρ = m / V; m = ρ × V veya V = m / ρ olarak düzenlenir."
+        }
+      ],
+      "ui": {
+        "fields": {
+          "solve": "Bulunacak",
+          "density": "Yoğunluk (kg/m³)",
+          "mass": "Kütle (kg)",
+          "volume": "Hacim (m³)"
+        },
+        "options": {
+          "density": "Yoğunluk",
+          "mass": "Kütle",
+          "volume": "Hacim"
+        },
+        "outputs": {
+          "density": "Yoğunluk (kg/m³)",
+          "mass": "Kütle (kg)",
+          "volume": "Hacim (m³)"
+        },
+        "notes": {
+          "positive": "0'dan büyük değerler girin.",
+          "gcm3": "Bu {value} g/cm³ eder."
+        }
+      }
+    },
+    "scale-model-calculator": {
+      "name": "Ölçekli model hesaplama",
+      "short": "Gerçek boyutu model boyutuna ve tersine çevirin, her 1:N ölçek için.",
+      "metaTitle": "Ölçekli model hesaplama — 1:87, 1:24 ve her ölçek",
+      "metaDescription": "Gerçek bir boyutu ölçekli model boyutuna veya model boyutunu gerçeğe çevirin; 1:87 (H0), 1:24 veya 1:72 gibi her ölçek için. Ücretsiz ve gizli.",
+      "keywords": [
+        "ölçek hesaplama",
+        "maket ölçek hesaplama",
+        "1:87 hesaplama",
+        "model ölçek boyutu",
+        "modelden gerçek boyut"
+      ],
+      "howTo": [
+        "Gerçek → model veya model → gerçek seçin.",
+        "Boyutu herhangi bir uzunluk biriminde girin.",
+        "Ölçeği 1:N'deki N olarak girin ve sonucu aynı birimde okuyun."
+      ],
+      "faq": [
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda hesaplanır; yazdığınız hiçbir şey yüklenmez veya saklanmaz."
+        },
+        {
+          "q": "Ölçek nasıl işler?",
+          "a": "1:N ölçekte modeldeki bir birim gerçekte N birimdir; model boyutu = gerçek boyut ÷ N."
+        },
+        {
+          "q": "Sonuç hangi birimde?",
+          "a": "Yazdığınız birimde. Başka bir birim gerekiyorsa uzunluk dönüştürücüyü kullanın."
+        },
+        {
+          "q": "Yaygın ölçekler nelerdir?",
+          "a": "1:87 (H0 trenler), 1:160 (N), 1:24 ve 1:43 (arabalar), 1:72 ve 1:48 (uçaklar)."
+        }
+      ],
+      "ui": {
+        "fields": {
+          "direction": "Dönüştür",
+          "size": "Boyut",
+          "scale": "Ölçek (1:N'deki N)"
+        },
+        "options": {
+          "toModel": "Gerçek → model",
+          "toReal": "Model → gerçek"
+        },
+        "outputs": {
+          "model": "Model boyutu",
+          "real": "Gerçek boyut"
+        },
+        "notes": {
+          "positive": "0'dan büyük değerler girin.",
+          "scale": "1:{n} ölçekte; sonuç yazdığınız birimde."
+        }
+      }
     }
   }
 }
