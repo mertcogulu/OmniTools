@@ -14022,6 +14022,342 @@
           "supplyTooLow": "The supply is too low: the LEDs need {needed} V together. Use fewer LEDs in series or a higher supply."
         }
       }
+    },
+    "circle-geometry-calculator": {
+      "name": "Circle calculator",
+      "short": "Radius, diameter, circumference and area from any one of them.",
+      "metaTitle": "Circle calculator — area, circumference, radius and diameter",
+      "metaDescription": "Enter a circle's radius, diameter, circumference or area to get the other three. Any length unit; area comes out in that unit squared. Free and private.",
+      "keywords": [
+        "circle calculator",
+        "area of a circle",
+        "circumference calculator",
+        "radius from area",
+        "diameter calculator"
+      ],
+      "howTo": [
+        "Choose which measure you know.",
+        "Enter its value, in any length unit.",
+        "Read the other measures."
+      ],
+      "faq": [
+        {
+          "q": "Is anything sent or saved?",
+          "a": "No. Everything is calculated in your browser; nothing you type is uploaded or stored."
+        },
+        {
+          "q": "Which formulas are used?",
+          "a": "Diameter = 2r, circumference = 2πr and area = πr², rearranged for the measure you know."
+        },
+        {
+          "q": "What units are the results in?",
+          "a": "The same length unit you typed; the area is in that unit squared (for example cm²)."
+        },
+        {
+          "q": "How precise is π?",
+          "a": "JavaScript's double-precision π (3.141592653589793), shown to 12 significant digits."
+        }
+      ],
+      "ui": {
+        "fields": {
+          "given": "I know the",
+          "value": "Value"
+        },
+        "options": {
+          "radius": "Radius",
+          "diameter": "Diameter",
+          "circumference": "Circumference",
+          "area": "Area"
+        },
+        "outputs": {
+          "radius": "Radius",
+          "diameter": "Diameter",
+          "circumference": "Circumference",
+          "area": "Area (unit²)"
+        },
+        "notes": {
+          "positive": "Enter values above 0."
+        }
+      }
+    },
+    "triangle-geometry-calculator": {
+      "name": "Triangle calculator",
+      "short": "Angles, area and perimeter of a triangle from its three sides.",
+      "metaTitle": "Triangle calculator — angles and area from three sides (SSS)",
+      "metaDescription": "Enter a triangle's three sides to get its angles, area (Heron's formula), perimeter and height, and whether it is right, acute or obtuse. Free and private.",
+      "keywords": [
+        "triangle calculator",
+        "triangle angles from sides",
+        "heron's formula calculator",
+        "area of a triangle",
+        "sss triangle"
+      ],
+      "howTo": [
+        "Enter the three side lengths, in any one unit.",
+        "Read the angles, area and perimeter.",
+        "Check the type: equilateral, isosceles or scalene; right, acute or obtuse."
+      ],
+      "faq": [
+        {
+          "q": "Is anything sent or saved?",
+          "a": "No. Everything is calculated in your browser; nothing you type is uploaded or stored."
+        },
+        {
+          "q": "Which formulas are used?",
+          "a": "The law of cosines for the angles and Heron's formula for the area."
+        },
+        {
+          "q": "Why does it say it isn't a triangle?",
+          "a": "The two shorter sides together must be longer than the longest one; otherwise the sides can't meet."
+        },
+        {
+          "q": "Which height is shown?",
+          "a": "The height onto side c."
+        }
+      ],
+      "ui": {
+        "fields": {
+          "a": "Side a",
+          "b": "Side b",
+          "c": "Side c"
+        },
+        "outputs": {
+          "area": "Area (unit²)",
+          "perimeter": "Perimeter",
+          "A": "Angle A (opposite a), °",
+          "B": "Angle B (opposite b), °",
+          "C": "Angle C (opposite c), °",
+          "height": "Height onto c"
+        },
+        "options": {
+          "equilateral": "Equilateral",
+          "isosceles": "Isosceles",
+          "scalene": "Scalene",
+          "right": "right",
+          "acute": "acute",
+          "obtuse": "obtuse"
+        },
+        "notes": {
+          "positive": "Enter values above 0.",
+          "notTriangle": "These sides don't make a triangle: the two shorter sides must add up to more than the longest.",
+          "type": "{sides}, {angles} triangle."
+        }
+      }
+    },
+    "gear-ratio-calculator": {
+      "name": "Gear ratio calculator",
+      "short": "Ratio, output speed and torque of a gear pair.",
+      "metaTitle": "Gear ratio calculator — output rpm and torque",
+      "metaDescription": "Enter the teeth on the driving and driven gears, the input speed and torque, and optionally an efficiency, to get the gear ratio, output speed and output torque. Free.",
+      "keywords": [
+        "gear ratio calculator",
+        "gear speed calculator",
+        "output rpm",
+        "gear torque calculator",
+        "teeth ratio"
+      ],
+      "howTo": [
+        "Enter the teeth on the driving (input) and driven (output) gear.",
+        "Enter the input speed and torque, and the efficiency if you know it.",
+        "Read the ratio, output speed and torque."
+      ],
+      "faq": [
+        {
+          "q": "Is anything sent or saved?",
+          "a": "No. Everything is calculated in your browser; nothing you type is uploaded or stored."
+        },
+        {
+          "q": "How is the ratio defined?",
+          "a": "Driven teeth ÷ driving teeth. Above 1 the output is slower and stronger; below 1 it is faster and weaker."
+        },
+        {
+          "q": "What units are speed and torque in?",
+          "a": "Any: the output uses the same units as the input (rpm in, rpm out; N·m in, N·m out)."
+        },
+        {
+          "q": "What does efficiency do?",
+          "a": "It reduces the output torque by the losses in the mesh; speed is not affected."
+        }
+      ],
+      "ui": {
+        "fields": {
+          "driver": "Driving gear teeth",
+          "driven": "Driven gear teeth",
+          "rpm": "Input speed",
+          "torque": "Input torque",
+          "efficiency": "Efficiency"
+        },
+        "outputs": {
+          "ratio": "Gear ratio (x : 1)",
+          "outputRpm": "Output speed",
+          "outputTorque": "Output torque"
+        },
+        "notes": {
+          "reduction": "Reduction: the output turns slower with more torque.",
+          "overdrive": "Overdrive: the output turns faster with less torque.",
+          "direct": "1 : 1, the output turns at the same speed."
+        }
+      }
+    },
+    "torque-calculator": {
+      "name": "Torque calculator",
+      "short": "Torque from a force on a lever arm, in N·m and lbf·ft.",
+      "metaTitle": "Torque calculator — force × lever arm, N·m and lbf·ft",
+      "metaDescription": "Enter a force in newtons, the lever arm in metres and the angle between them to get the torque in newton-metres and pound-feet. Free and private.",
+      "keywords": [
+        "torque calculator",
+        "force times distance",
+        "newton meter calculator",
+        "lever arm torque",
+        "nm to lbf ft"
+      ],
+      "howTo": [
+        "Enter the force in newtons.",
+        "Enter the lever arm length in metres.",
+        "Enter the angle between the force and the arm (90° if square on) and read the torque."
+      ],
+      "faq": [
+        {
+          "q": "Is anything sent or saved?",
+          "a": "No. Everything is calculated in your browser; nothing you type is uploaded or stored."
+        },
+        {
+          "q": "Which formula is used?",
+          "a": "τ = F × r × sin θ. At 90° all of the force turns; at 0° or 180° none does."
+        },
+        {
+          "q": "How is N·m converted to lbf·ft?",
+          "a": "1 lbf·ft = 1.3558179483 N·m."
+        },
+        {
+          "q": "Can I use kilograms?",
+          "a": "Multiply kilograms by 9.81 to get newtons first (the force of that mass under Earth's gravity)."
+        }
+      ],
+      "ui": {
+        "fields": {
+          "force": "Force (N)",
+          "arm": "Lever arm (m)",
+          "angle": "Angle between force and arm (°)"
+        },
+        "outputs": {
+          "nm": "Torque (N·m)",
+          "lbfFt": "Torque (lbf·ft)"
+        }
+      }
+    },
+    "density-calculator": {
+      "name": "Density calculator",
+      "short": "Density, mass or volume from the other two.",
+      "metaTitle": "Density calculator — density, mass and volume (ρ = m/V)",
+      "metaDescription": "Solve ρ = m / V for density, mass or volume in kilograms and cubic metres, with density also in g/cm³. Free and private.",
+      "keywords": [
+        "density calculator",
+        "mass volume density",
+        "calculate density",
+        "volume from density",
+        "kg/m3 calculator"
+      ],
+      "howTo": [
+        "Choose what to find: density, mass or volume.",
+        "Enter the other two in kg, m³ or kg/m³.",
+        "Read the result."
+      ],
+      "faq": [
+        {
+          "q": "Is anything sent or saved?",
+          "a": "No. Everything is calculated in your browser; nothing you type is uploaded or stored."
+        },
+        {
+          "q": "Which units are used?",
+          "a": "Mass in kilograms, volume in cubic metres and density in kg/m³. 1 g/cm³ = 1000 kg/m³; 1 litre = 0.001 m³."
+        },
+        {
+          "q": "What is the density of water?",
+          "a": "About 1000 kg/m³ (1 g/cm³) at 4 °C; steel is about 7850 kg/m³."
+        },
+        {
+          "q": "Which formula is used?",
+          "a": "ρ = m / V, rearranged as m = ρ × V or V = m / ρ."
+        }
+      ],
+      "ui": {
+        "fields": {
+          "solve": "Find",
+          "density": "Density (kg/m³)",
+          "mass": "Mass (kg)",
+          "volume": "Volume (m³)"
+        },
+        "options": {
+          "density": "Density",
+          "mass": "Mass",
+          "volume": "Volume"
+        },
+        "outputs": {
+          "density": "Density (kg/m³)",
+          "mass": "Mass (kg)",
+          "volume": "Volume (m³)"
+        },
+        "notes": {
+          "positive": "Enter values above 0.",
+          "gcm3": "That is {value} g/cm³."
+        }
+      }
+    },
+    "scale-model-calculator": {
+      "name": "Scale model calculator",
+      "short": "Convert real sizes to model sizes and back, for any 1:N scale.",
+      "metaTitle": "Scale model calculator — 1:87, 1:24 and any scale",
+      "metaDescription": "Convert a real-world size to a scale model size, or a model size back to real life, for any scale such as 1:87 (H0), 1:24 or 1:72. Free and private.",
+      "keywords": [
+        "scale model calculator",
+        "scale conversion",
+        "1:87 calculator",
+        "model scale size",
+        "real size from model"
+      ],
+      "howTo": [
+        "Choose real → model or model → real.",
+        "Enter the size in any length unit.",
+        "Enter the scale as N in 1:N and read the result in the same unit."
+      ],
+      "faq": [
+        {
+          "q": "Is anything sent or saved?",
+          "a": "No. Everything is calculated in your browser; nothing you type is uploaded or stored."
+        },
+        {
+          "q": "How does the scale work?",
+          "a": "At 1:N, one unit on the model is N units in real life, so the model size is the real size ÷ N."
+        },
+        {
+          "q": "Which unit is the result in?",
+          "a": "The same unit you typed. Convert it with the length converter if you need another one."
+        },
+        {
+          "q": "What are common scales?",
+          "a": "1:87 (H0 trains), 1:160 (N), 1:24 and 1:43 (cars), 1:72 and 1:48 (aircraft)."
+        }
+      ],
+      "ui": {
+        "fields": {
+          "direction": "Convert",
+          "size": "Size",
+          "scale": "Scale (N in 1:N)"
+        },
+        "options": {
+          "toModel": "Real → model",
+          "toReal": "Model → real"
+        },
+        "outputs": {
+          "model": "Model size",
+          "real": "Real size"
+        },
+        "notes": {
+          "positive": "Enter values above 0.",
+          "scale": "At 1:{n}, the result is in the same unit you typed."
+        }
+      }
     }
   }
 }

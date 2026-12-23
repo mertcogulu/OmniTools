@@ -37,6 +37,8 @@ export interface CalcResult {
   outputs: OutputSpec[];
   table?: { columns: string[]; rows: number[][]; fileName: string };
   shares?: number[];
+  /** A sentence under the results, from `ui.notes[key]`; string vars are looked up in `ui.options`. */
+  note?: { key: string; vars?: Record<string, string | number> };
 }
 
 type CalcUi = {
@@ -45,6 +47,7 @@ type CalcUi = {
   options?: Record<string, string>;
   columns?: Record<string, string>;
   hint?: string;
+  notes?: Record<string, string>;
 };
 
 export function makeCalculator(fields: FieldSpec[], compute: (v: Values) => CalcResult) {
@@ -207,6 +210,15 @@ export function makeCalculator(fields: FieldSpec[], compute: (v: Values) => Calc
               </div>
             ))}
           </div>
+          {result?.note && (
+            <p className="text-sm" data-testid="calc-note">
+              {format(
+                ui.notes?.[result.note.key] ?? result.note.key,
+                // Words are translated through ui.options; numbers are formatted for the locale.
+                Object.fromEntries(Object.entries(result.note.vars ?? {}).map(([k, x]) => [k, typeof x === "number" ? formatNumber(x, locale) : (ui.options?.[x] ?? x)])),
+              )}
+            </p>
+          )}
           {rest.length > 0 && (
             <dl className="divide-border divide-y border-t text-sm">
               {rest.map((o) => (

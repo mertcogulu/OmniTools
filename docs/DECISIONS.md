@@ -1092,3 +1092,11 @@ exceeds the one entered, and the suggested rating is the next common wattage at 
 dissipation. Three-phase power uses the line-to-line voltage (√3·V·I·pf). A shared component
 (`makeElectrical`) renders these calculators; the finance calculator is unchanged. T491 (resistor
 colour code) needs its own band picker and is left for a later batch.
+
+## D-084 — Geometry and mechanics calculators on the shared form calculator (2026-12-24)
+T488 and T496–T500 use `makeCalculator`, which gains an optional note line under the results
+(`ui.notes[key]`; string values are translated through `ui.options`, numbers are formatted for
+the locale), used for the triangle type, gear direction and errors. Lengths are unit-free (the
+result is in the unit typed) rather than adding a unit picker; density uses SI units (kg, m³,
+kg/m³) and also states g/cm³. A triangle needs the two shorter sides to add up to more than the
+longest; degenerate input is reported, not drawn.

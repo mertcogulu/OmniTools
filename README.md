@@ -85,10 +85,11 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **Email signature generator** | ✅ released |
 | **GPA, weighted grade and final exam score calculators** | ✅ released |
 | **Ohm's law, electrical power, series/parallel resistor, voltage divider and LED resistor calculators** | ✅ released |
+| **Circle, triangle, gear ratio, torque, density and scale model calculators** | ✅ released |
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **244** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **256**.
+Released tools: **250** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **250**.
 
 | Tool | What it does |
 |---|---|
@@ -196,6 +197,9 @@ Released tools: **244** (PDF, PDF conversion, images, archives, text, developer,
 | Series / parallel resistor calculators | A list of values (4.7k, 4k7, 1M) to the total; a 0 Ω parallel branch is reported as a short |
 | Voltage divider calculator | Vout, current and resistor power, unloaded or with a load |
 | LED resistor calculator | Exact value, next E12/E24 standard value, actual current, dissipation and a rating with 2× margin; says when the supply is too low |
+| Circle / triangle calculators | A circle from any one measure; a triangle from three sides (angles, Heron area, height, type), with a clear message when the sides can't meet |
+| Gear ratio and torque calculators | Ratio, output speed and torque with optional efficiency; torque from force, lever arm and angle in N·m and lbf·ft |
+| Density and scale model calculators | Solve ρ = m/V for any of the three; real ↔ model sizes for any 1:N scale |
 | Colour converters | HEX (with alpha), rgb()/hsl() in modern and legacy CSS syntax, colour picker |
 | Colour contrast checker | WCAG 2 ratio, AA/AAA levels, preview, nearest passing colour |
 | Savings goal, salary, fuel cost, download time | Monthly compounding; any pay period; L/100 km, km/L, US/UK mpg; bits vs bytes, SI vs binary units |
