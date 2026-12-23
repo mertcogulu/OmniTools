@@ -56,6 +56,8 @@ const loaders = {
   "image-collage-maker": dynamic(() => import("./image/CollageTool").then((m) => m.CollageTool), { ssr: false, loading: () => <ToolLoading /> }),
   "compress-png": dynamic(() => import("./image/CompressPngTool").then((m) => m.CompressPngTool), { ssr: false, loading: () => <ToolLoading /> }),
   "animated-gif-to-webp": dynamic(() => import("./image/GifToWebpTool").then((m) => m.GifToWebpTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "placeholder-image-generator": dynamic(() => import("./image/PlaceholderTool").then((m) => m.PlaceholderImageTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "vcard-file-generator": dynamic(() => import("./qr/VCardFileTool").then((m) => m.VCardFileTool), { ssr: false, loading: () => <ToolLoading /> }),
   "jpg-to-webp": dynamic(() => import("./image/tools").then((m) => m.ToWebpTool), { ssr: false, loading: () => <ToolLoading /> }),
   "png-to-webp": dynamic(() => import("./image/tools").then((m) => m.ToWebpTool), { ssr: false, loading: () => <ToolLoading /> }),
   "webp-to-jpg": dynamic(() => import("./image/tools").then((m) => m.PngToJpgTool), { ssr: false, loading: () => <ToolLoading /> }),

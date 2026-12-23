@@ -1,6 +1,6 @@
 import jsQR from "jsqr";
 import { describe, expect, it } from "vitest";
-import { eventPayload, makeQr, smsPayload, vcardPayload, type QrMatrix } from "@/tools/qr/qr";
+import { eventPayload, foldLines, makeQr, smsPayload, vcardPayload, type QrMatrix } from "@/tools/qr/qr";
 
 function decode(m: QrMatrix): string | null {
   const scale = 4;
@@ -39,6 +39,21 @@ describe("QR content", () => {
       "END:VCARD",
     ]);
     expect(vcardPayload({ organization: "Shop" })).toContain("FN:Shop");
+  });
+
+  it("adds a valid birthday and folds long lines for .vcf files without splitting characters", () => {
+    expect(vcardPayload({ firstName: "A", birthday: "1990-05-17" })).toContain("\r\nBDAY:1990-05-17\r\n");
+    expect(vcardPayload({ firstName: "A", birthday: "17.05.1990" })).not.toContain("BDAY");
+    const note = `NOTE:${"ş".repeat(60)}`;
+    const folded = foldLines(`BEGIN:VCARD\r\n${note}\r\nEND:VCARD`);
+    const lines = folded.split("\r\n");
+    expect(lines[0]).toBe("BEGIN:VCARD");
+    expect(lines.at(-1)).toBe("END:VCARD");
+    for (const l of lines) expect(new TextEncoder().encode(l).length).toBeLessThanOrEqual(75);
+    expect(lines.slice(2, -1).every((l) => l.startsWith(" "))).toBe(true);
+    // Unfolding (removing CRLF + space) restores the line exactly.
+    expect(folded.replace(/\r\n /g, "")).toBe(`BEGIN:VCARD\r\n${note}\r\nEND:VCARD`);
+    expect(foldLines("short")).toBe("short");
   });
 
   it("builds timed and all-day events, and refuses an end before the start", () => {
