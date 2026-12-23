@@ -1232,6 +1232,74 @@
       "noWebp": "This browser can't write WebP images (Safari can't). Open this page in Chrome, Edge or Firefox.",
       "downloadAll": "Download all (ZIP)",
       "changeSettings": "Change settings"
+    },
+    "qr": {
+      "contentType": "Content",
+      "contentTypes": {
+        "text": "Text or link",
+        "wifi": "Wi-Fi",
+        "email": "E-mail",
+        "phone": "Phone",
+        "sms": "SMS",
+        "vcard": "Contact",
+        "event": "Event"
+      },
+      "textLabel": "Text or link",
+      "ssid": "Network name (SSID)",
+      "password": "Password",
+      "security": "Security",
+      "noPassword": "No password",
+      "hidden": "Hidden network",
+      "wifiNote": "Phones that scan this code can join the network without typing the password.",
+      "emailTo": "To",
+      "emailSubject": "Subject (optional)",
+      "emailBody": "Message (optional)",
+      "phone": "Phone number",
+      "errorCorrection": "Error correction",
+      "ecc": {
+        "L": "Low",
+        "M": "Medium",
+        "Q": "High",
+        "H": "Highest"
+      },
+      "eccHint": "Higher levels survive damage better but make the code denser.",
+      "pngSize": "PNG size",
+      "foreground": "Code colour",
+      "background": "Background",
+      "colourWarnings": {
+        "inverted": "Many scanners can't read light codes on dark backgrounds. Use a dark code on a light background.",
+        "low_contrast": "The colours are too close; some scanners may fail. Increase the contrast."
+      },
+      "preview": "Preview",
+      "previewAlt": "QR code preview",
+      "empty": "Fill in the fields to see your QR code.",
+      "info": "{modules} × {modules} modules · {chars} characters",
+      "smsMessage": "Message (optional)",
+      "vcard": {
+        "firstName": "First name",
+        "lastName": "Last name",
+        "organization": "Company",
+        "title": "Job title",
+        "mobile": "Mobile",
+        "workPhone": "Work phone",
+        "email": "E-mail",
+        "website": "Website",
+        "street": "Street address",
+        "city": "City",
+        "region": "State or region",
+        "postcode": "Postcode",
+        "country": "Country",
+        "note": "Note"
+      },
+      "vcardNote": "Phones that scan this code offer to save the contact. Fill in only what you want to share.",
+      "eventTitle": "Event name",
+      "allDay": "All day",
+      "eventStart": "Starts",
+      "eventEnd": "Ends (optional)",
+      "eventLocation": "Location (optional)",
+      "eventDescription": "Description (optional)",
+      "eventNote": "Times are saved as clock time without a time zone, so they read the same on every phone.",
+      "eventInvalid": "The end is before the start."
     }
   },
   "home": {
@@ -2281,9 +2349,9 @@
     },
     "qr-code-generator": {
       "name": "QR code generator",
-      "short": "Make QR codes for links, text, Wi-Fi, e-mail and phone numbers.",
+      "short": "Make QR codes for links, text, Wi-Fi, e-mail, phone, SMS, contacts and events.",
       "metaTitle": "QR code generator — free, no sign-up, no tracking",
-      "metaDescription": "Create QR codes for links, text, Wi-Fi networks, e-mail and phone numbers. Download PNG or SVG. Codes are static and never expire. Made in your browser.",
+      "metaDescription": "Create QR codes for links, text, Wi-Fi networks, e-mail, phone numbers, SMS, contact cards and calendar events. Download PNG or SVG. Codes are static and never expire. Made in your browser.",
       "keywords": [
         "qr code generator",
         "create qr code",
@@ -12235,6 +12303,240 @@
         "action": "Convert to WebP",
         "resultTitle": "Your WebP animations are ready",
         "zipName": "webp-animations"
+      }
+    },
+    "wi-fi-qr-generator": {
+      "name": "Wi-Fi QR code generator",
+      "short": "Let guests join your Wi-Fi by scanning a code.",
+      "metaTitle": "Wi-Fi QR code generator — share your network password with a scan",
+      "metaDescription": "Make a QR code that joins your Wi-Fi network when scanned with a phone camera: WPA/WPA2/WPA3, WEP or open, hidden networks too. PNG or SVG, private, never expires.",
+      "keywords": [
+        "wifi qr code generator",
+        "wifi password qr code",
+        "share wifi qr",
+        "qr code for wifi network",
+        "guest wifi qr code"
+      ],
+      "howTo": [
+        "Type the network name and password, and choose the security type.",
+        "Check the preview; change colours or size if you like.",
+        "Download the PNG or SVG and print it or show it on a screen."
+      ],
+      "faq": [
+        {
+          "q": "Is what I type sent anywhere?",
+          "a": "No. The QR code is made in your browser; nothing you type leaves your device."
+        },
+        {
+          "q": "Which phones can scan it?",
+          "a": "The camera apps of iPhones (iOS 11 and later) and most Android phones offer to join the network directly."
+        },
+        {
+          "q": "Where do I find the security type?",
+          "a": "On your router or its label. Most networks use WPA2 or WPA3; choose \"WPA/WPA2/WPA3\" for them."
+        },
+        {
+          "q": "Does the code expire?",
+          "a": "No. The content is stored in the code itself, not behind a link we control, so it works for as long as the information is right."
+        }
+      ],
+      "ui": {
+        "fileName": "wifi-qr"
+      }
+    },
+    "vcard-qr-generator": {
+      "name": "vCard QR code generator",
+      "short": "Put your contact details in a QR code people can save in one scan.",
+      "metaTitle": "vCard QR code generator — business card QR code, free and private",
+      "metaDescription": "Make a QR code with your name, phone, e-mail, company, website and address as a vCard. Phones offer to save the contact when scanned. PNG or SVG, no sign-up, never expires.",
+      "keywords": [
+        "vcard qr code generator",
+        "business card qr code",
+        "contact qr code",
+        "qr code for phone contact",
+        "digital business card qr"
+      ],
+      "howTo": [
+        "Fill in the contact details you want to share.",
+        "Check the preview; more details make a denser code.",
+        "Download the PNG or SVG for your business card, e-mail signature or badge."
+      ],
+      "faq": [
+        {
+          "q": "Is what I type sent anywhere?",
+          "a": "No. The QR code is made in your browser; nothing you type leaves your device."
+        },
+        {
+          "q": "What happens when someone scans it?",
+          "a": "Their phone shows the contact card and offers to add it to their contacts; nothing is sent over the internet."
+        },
+        {
+          "q": "Why is the code so dense?",
+          "a": "Every field is stored in the code itself. Leave out what isn't needed, and print it at least 2 cm wide."
+        },
+        {
+          "q": "Does the code expire?",
+          "a": "No. The content is stored in the code itself, not behind a link we control, so it works for as long as the information is right."
+        }
+      ],
+      "ui": {
+        "fileName": "contact-qr"
+      }
+    },
+    "email-qr-generator": {
+      "name": "E-mail QR code generator",
+      "short": "A QR code that opens a new e-mail with the address, subject and message filled in.",
+      "metaTitle": "E-mail QR code generator — open a ready-to-send e-mail with a scan",
+      "metaDescription": "Make a QR code that opens the phone's mail app with the recipient, subject and message already filled in. PNG or SVG, private, never expires.",
+      "keywords": [
+        "email qr code generator",
+        "mailto qr code",
+        "qr code to send email",
+        "contact email qr",
+        "feedback qr code"
+      ],
+      "howTo": [
+        "Type the address, and optionally a subject and message.",
+        "Check the preview and adjust colours or size.",
+        "Download the PNG or SVG for posters, packaging or slides."
+      ],
+      "faq": [
+        {
+          "q": "Is what I type sent anywhere?",
+          "a": "No. The QR code is made in your browser; nothing you type leaves your device."
+        },
+        {
+          "q": "Is the e-mail sent automatically?",
+          "a": "No. Scanning opens a draft; the person reviews it and taps send themselves."
+        },
+        {
+          "q": "Can I add several recipients?",
+          "a": "Yes: separate addresses with commas. Most mail apps fill them all in."
+        },
+        {
+          "q": "Does the code expire?",
+          "a": "No. The content is stored in the code itself, not behind a link we control, so it works for as long as the information is right."
+        }
+      ],
+      "ui": {
+        "fileName": "email-qr"
+      }
+    },
+    "sms-qr-generator": {
+      "name": "SMS QR code generator",
+      "short": "A QR code that opens a text message to your number, ready to send.",
+      "metaTitle": "SMS QR code generator — pre-filled text messages with a scan",
+      "metaDescription": "Make a QR code that opens the phone's messages app with your number and text filled in, for votes, sign-ups or support. PNG or SVG, private, never expires.",
+      "keywords": [
+        "sms qr code generator",
+        "text message qr code",
+        "qr code to send sms",
+        "smsto qr code",
+        "qr code for text to join"
+      ],
+      "howTo": [
+        "Type the phone number and, optionally, the message.",
+        "Check the preview and adjust colours or size.",
+        "Download the PNG or SVG."
+      ],
+      "faq": [
+        {
+          "q": "Is what I type sent anywhere?",
+          "a": "No. The QR code is made in your browser; nothing you type leaves your device."
+        },
+        {
+          "q": "Is the message sent automatically?",
+          "a": "No. The messages app opens with the text ready; the person taps send."
+        },
+        {
+          "q": "Which number format should I use?",
+          "a": "Include the country code (for example +90 for Turkey) so it works from any country."
+        },
+        {
+          "q": "Does the code expire?",
+          "a": "No. The content is stored in the code itself, not behind a link we control, so it works for as long as the information is right."
+        }
+      ],
+      "ui": {
+        "fileName": "sms-qr"
+      }
+    },
+    "phone-qr-generator": {
+      "name": "Phone number QR code generator",
+      "short": "A QR code that calls your number when scanned.",
+      "metaTitle": "Phone number QR code generator — tap-to-call with a scan, free",
+      "metaDescription": "Make a QR code that opens the phone's dialer with your number, for shop windows, flyers and business cards. PNG or SVG, private, never expires.",
+      "keywords": [
+        "phone number qr code",
+        "call qr code generator",
+        "tel qr code",
+        "qr code to call",
+        "click to call qr"
+      ],
+      "howTo": [
+        "Type the phone number, with the country code.",
+        "Check the preview and adjust colours or size.",
+        "Download the PNG or SVG."
+      ],
+      "faq": [
+        {
+          "q": "Is what I type sent anywhere?",
+          "a": "No. The QR code is made in your browser; nothing you type leaves your device."
+        },
+        {
+          "q": "Does it call straight away?",
+          "a": "No. The dialer opens with the number; the person decides to call."
+        },
+        {
+          "q": "Can I use letters or extensions?",
+          "a": "Only digits, +, * and # are kept, as dialers accept them; spaces and brackets are removed."
+        },
+        {
+          "q": "Does the code expire?",
+          "a": "No. The content is stored in the code itself, not behind a link we control, so it works for as long as the information is right."
+        }
+      ],
+      "ui": {
+        "fileName": "phone-qr"
+      }
+    },
+    "calendar-qr-generator": {
+      "name": "Calendar event QR code generator",
+      "short": "A QR code that adds your event to a phone's calendar.",
+      "metaTitle": "Calendar event QR code generator — add to calendar with a scan",
+      "metaDescription": "Make a QR code for an event with its name, start and end time, location and description. Phones offer to add it to the calendar. All-day events too. PNG or SVG, private.",
+      "keywords": [
+        "calendar qr code generator",
+        "event qr code",
+        "add to calendar qr code",
+        "ical qr code",
+        "qr code for meeting"
+      ],
+      "howTo": [
+        "Type the event name and choose when it starts and ends.",
+        "Add a location or description if you like, and check the preview.",
+        "Download the PNG or SVG for invitations, posters or slides."
+      ],
+      "faq": [
+        {
+          "q": "Is what I type sent anywhere?",
+          "a": "No. The QR code is made in your browser; nothing you type leaves your device."
+        },
+        {
+          "q": "Which phones understand it?",
+          "a": "Most Android camera and scanner apps add it to the calendar directly; on iPhone, scanner apps that read events (and some camera versions) do."
+        },
+        {
+          "q": "What about time zones?",
+          "a": "Times are stored as plain clock time, so 19:30 shows as 19:30 on every phone. That suits events people attend in person."
+        },
+        {
+          "q": "Does the code expire?",
+          "a": "No. The content is stored in the code itself, not behind a link we control, so it works for as long as the information is right."
+        }
+      ],
+      "ui": {
+        "fileName": "event-qr"
       }
     }
   }

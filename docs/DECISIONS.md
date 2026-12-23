@@ -945,3 +945,12 @@ exact; identical consecutive frames are merged into one longer frame. Delays fol
 WebP's counts plays, so n becomes n + 1; the e2e test checks with Chrome's ImageDecoder that both
 files repeat the same number of times. Safari can't encode WebP; there the tool says so instead
 of producing a PNG. A WebAssembly libwebp would remove that limit but is a new dependency.
+
+## D-070 — Dedicated QR generators share one form (2026-12-23)
+T328–T333 (Wi-Fi, vCard, e-mail, SMS, phone, calendar) are the QR code generator with one content
+type fixed, so they get their own pages, titles and help without a second implementation. The
+general generator offers all seven types; the shared labels moved to `common.qr`. Content follows
+what phone cameras read: `WIFI:` with escaping, vCard 3.0 with CRLF and escaped `,;\`, `SMSTO:`,
+`tel:` and `mailto:`, and a bare VEVENT. Event times are floating (no time zone), so 19:30 reads
+19:30 on every phone; an all-day event's end date is exclusive, as iCalendar requires, so the
+tool adds one day. Unit and e2e tests decode every code with jsQR, an independent decoder.

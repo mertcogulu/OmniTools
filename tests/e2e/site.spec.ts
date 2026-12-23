@@ -16,7 +16,7 @@ test.describe("site", () => {
 
   test("home shows real counts and only released tools", async ({ page }) => {
     await page.goto("/en/");
-    await expect(page.getByText("213 tools ready to use · 287 more on the roadmap")).toBeVisible();
+    await expect(page.getByText("219 tools ready to use · 281 more on the roadmap")).toBeVisible();
     await expect(page.getByRole("link", { name: /Merge PDF/ }).first()).toBeVisible();
     // Planned tools are never links.
     await expect(page.locator('a[href*="/tools/crop-pdf-pages"]')).toHaveCount(0);
@@ -139,6 +139,16 @@ test.describe("site", () => {
     await page.getByRole("button", { name: "Wi-Fi" }).click();
     await page.getByLabel("Network name (SSID)").fill("Home");
     await expect(page.getByTestId("qr-preview")).toBeVisible();
+    await expectNoSeriousA11yViolations(page);
+    await page.goto("/en/tools/vcard-qr-generator/");
+    await page.getByLabel("First name").fill("Ada");
+    await expect(page.getByTestId("qr-preview")).toBeVisible();
+    await expectNoSeriousA11yViolations(page);
+    await page.goto("/en/tools/calendar-qr-generator/");
+    await page.getByLabel("Event name").fill("Meet");
+    await page.getByLabel("Starts").fill("2027-03-05T19:30");
+    await page.getByLabel("Ends (optional)").fill("2027-03-05T18:00");
+    await expect(page.getByTestId("qr-event-error")).toBeVisible();
     await expectNoSeriousA11yViolations(page);
   });
 
