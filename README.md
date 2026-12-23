@@ -75,10 +75,11 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **Wi-Fi, vCard, e-mail, SMS, phone and calendar QR code generators** | ✅ released |
 | **EAN-13, UPC-A and Code 128 barcode generators** | ✅ released |
 | **vCard file generator, Placeholder image generator** | ✅ released |
+| **Edit PDF metadata, Remove PDF metadata** | ✅ released |
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **224** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **276**.
+Released tools: **226** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **274**.
 
 | Tool | What it does |
 |---|---|
@@ -120,6 +121,8 @@ Released tools: **224** (PDF, PDF conversion, images, archives, text, developer,
 | EAN-13, UPC-A and Code 128 barcode generators | Check digit added or verified; Code 128 packs digit runs; bar width and height; text on or off; PNG and SVG |
 | vCard file generator | vCard 3.0 (.vcf) with name, phones, e-mail, company, website, address, birthday and note; UTF-8, folded lines |
 | Placeholder image generator | Any size up to 8000 px, presets, colours, the size or your own text; PNG, JPG, WebP or SVG |
+| Edit PDF metadata | Title, author, subject, keywords, creator, producer and dates; empty fields removed; other entries kept |
+| Remove PDF metadata | Information dictionary, every XMP packet and application data removed; leftovers of earlier revisions dropped; pages, links and forms kept |
 | UPPERCASE, lowercase, Title Case, Sentence case | Correct Turkish i/İ and ı/I; acronyms kept unless the text is shouting |
 | Remove duplicate lines, Sort lines, Reverse lines, Shuffle lines | Language-aware sorting, natural numbers, fair cryptographic shuffle; line endings kept |
 | Remove empty lines, Normalize whitespace | Blank lines, double spaces, odd and invisible characters; emoji kept intact |

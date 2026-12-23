@@ -974,3 +974,14 @@ size or the user's text, fitted to the width and to half the height; the SVG and
 share one layout. Browsers that can't write WebP return PNG, and the file is named for what it
 is. As with T341 (D-030), the "dummy text generator" (T348) is not built: the released lorem
 ipsum generator already does it, so it stays in the backlog until it has a distinct purpose.
+
+## D-073 — PDF metadata: edit and remove, nothing left behind (2026-12-23)
+T018 and T019 read the document information dictionary, count XMP packets (on the catalog and on
+any page, image or font) and /PieceInfo application data. pdf-lib writes every object it holds,
+reachable or not, so removing a key would leave the old dictionary or XMP stream in the file;
+before saving, every object the catalog and the information dictionary don't reach is deleted,
+which also drops leftovers of earlier incremental saves. Remove takes out the information
+dictionary, all XMP and all /PieceInfo; Edit rewrites the standard fields (empty removes them),
+keeps custom entries, and removes the catalog's XMP because readers prefer it and would keep
+showing the old values. Files are loaded without pdf-lib's automatic producer and date stamps.
+E2E tests check the result with PDF.js, an independent reader, and search the raw bytes.

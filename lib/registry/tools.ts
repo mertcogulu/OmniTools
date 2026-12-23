@@ -181,7 +181,35 @@ export const TOOLS: readonly ToolDefinition[] = [
     engine: PAGE_ENGINE,
     related: ["reorder-pdf-pages", "delete-pdf-pages", "merge-pdf", "split-pdf"],
     tests: pageToolTests("rotate-pdf-pages"),
+  },  {
+    id: "T018",
+    slug: "edit-pdf-metadata",
+    category: "pdf",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/pdf-metadata.spec.ts
+    icon: "FilePen",
+    input: SINGLE_PDF,
+    output: PDF_OUT,
+    engine: IMAGE_ENGINE,
+    related: ["remove-pdf-metadata", "merge-pdf", "split-pdf"],
+    tests: ["tests/unit/pdf-metadata.test.ts", "tests/e2e/pdf-metadata.spec.ts"],
   },
+  {
+    id: "T019",
+    slug: "remove-pdf-metadata",
+    category: "pdf",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/pdf-metadata.spec.ts
+    icon: "FileX",
+    input: SINGLE_PDF,
+    output: PDF_OUT,
+    engine: IMAGE_ENGINE,
+    related: ["edit-pdf-metadata", "remove-exif-metadata", "merge-pdf"],
+    tests: ["tests/unit/pdf-metadata.test.ts", "tests/e2e/pdf-metadata.spec.ts"],
+  },
+
   {
     id: "T026",
     slug: "pdf-to-png",
