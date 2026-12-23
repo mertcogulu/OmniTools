@@ -12976,6 +12976,88 @@
         "changeSettings": "Change settings",
         "suffix": "-numbered"
       }
+    },
+    "add-pdf-text-watermark": {
+      "name": "Add text watermark to PDF",
+      "short": "Stamp text such as CONFIDENTIAL or DRAFT across PDF pages.",
+      "metaTitle": "Add a text watermark to PDF — free, private, no upload",
+      "metaDescription": "Put a text watermark on a PDF: diagonal or straight, once or repeated, any size, opacity and colour, on all pages or some. Works on rotated and scanned pages. Files stay on your device.",
+      "keywords": [
+        "add watermark to pdf",
+        "pdf text watermark",
+        "watermark pdf online",
+        "confidential stamp pdf",
+        "draft watermark pdf"
+      ],
+      "howTo": [
+        "Choose a PDF.",
+        "Type the text and pick layout, angle, size, opacity, colour and pages.",
+        "Add the watermark, check the preview and download the PDF."
+      ],
+      "faq": [
+        {
+          "q": "Is my PDF uploaded?",
+          "a": "No. The watermark is added in your browser; the PDF never leaves your device."
+        },
+        {
+          "q": "Can the watermark be removed afterwards?",
+          "a": "It is drawn into the page content like any other text, so it can't be switched off in a reader, but a PDF editor can delete it. No watermark stops a determined person; it marks the document's status."
+        },
+        {
+          "q": "Will it hide the text underneath?",
+          "a": "No. It is drawn on top with the opacity you choose, so the content stays readable. 20–30% suits most documents."
+        },
+        {
+          "q": "Why can't I use Turkish or Cyrillic letters?",
+          "a": "The text uses the standard PDF fonts every reader has, which cover Western European letters only. Latin text, digits and common symbols always work."
+        }
+      ],
+      "ui": {
+        "text": "Watermark text",
+        "placeholder": "e.g. CONFIDENTIAL",
+        "presetsLabel": "Quick:",
+        "presets": [
+          "CONFIDENTIAL",
+          "DRAFT",
+          "COPY",
+          "SAMPLE"
+        ],
+        "textHint": "Up to 4 lines. Latin letters only: the standard PDF fonts have no Turkish ş, ğ, ı, İ or Cyrillic.",
+        "unsupportedChars": "These characters aren't in the standard PDF fonts: {chars}",
+        "tooManyLines": "Only the first {max} lines are used.",
+        "layout": "Layout",
+        "layouts": {
+          "center": "Once, in the middle",
+          "tile": "Repeated across the page"
+        },
+        "angle": "Angle",
+        "angles": {
+          "45": "Diagonal, rising",
+          "0": "Horizontal",
+          "-45": "Diagonal, falling",
+          "90": "Vertical"
+        },
+        "font": "Font",
+        "fonts": {
+          "helvetica": "Sans-serif (Helvetica)",
+          "times": "Serif (Times)",
+          "courier": "Monospace (Courier)"
+        },
+        "size": "Size",
+        "sizeAuto": "Fit to page",
+        "opacity": "Opacity",
+        "color": "Colour",
+        "pages": "Pages",
+        "allPages": "All pages",
+        "somePages": "Only these:",
+        "pagesLabel": "Pages to watermark",
+        "run": "Add watermark",
+        "resultTitle": "Watermark added",
+        "markedSummary": "{count} of {total} pages watermarked",
+        "previewAlt": "Page {page} of the new PDF",
+        "changeSettings": "Change settings",
+        "suffix": "-watermarked"
+      }
     }
   }
 }

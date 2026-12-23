@@ -1,11 +1,19 @@
 /** Stamping operations shared by the worker and the main-thread fallback. */
 import { inspectPdf } from "@/tools/pdf/shared/pdf-load";
 import { addPageNumbers } from "./page-numbers";
+import { addTextWatermark } from "./text-watermark";
 import type { StampWorkerMethods } from "./worker-api";
 
 type M = StampWorkerMethods;
 
 export const inspect = (p: M["inspect"]["payload"]) => inspectPdf(new Uint8Array(p.buffer));
+
+const own = (b: Uint8Array) => b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) as ArrayBuffer;
+
+export async function textWatermark(p: M["textWatermark"]["payload"]): Promise<M["textWatermark"]["result"]> {
+  const r = await addTextWatermark(new Uint8Array(p.buffer), p.options);
+  return { buffer: own(r.bytes), pageCount: r.pageCount, marked: r.marked };
+}
 
 export async function number(p: M["number"]["payload"]): Promise<M["number"]["result"]> {
   const r = await addPageNumbers(new Uint8Array(p.buffer), p.options);

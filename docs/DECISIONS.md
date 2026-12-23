@@ -995,3 +995,14 @@ Helvetica, one of the 14 standard fonts every reader has, so no font file is add
 Windows-1252 only, so letters such as Turkish ş, ğ, ı, İ and Cyrillic are refused with a clear
 message while typing (a pure check, tested to agree with pdf-lib's encoder) instead of producing
 missing glyphs. Embedding a Unicode font would need a font file and its license review.
+
+## D-075 — PDF text watermark: drawn over the page, see-through, standard fonts (2026-12-23)
+T012 draws the watermark with pdf-lib on top of each chosen page with its own opacity (an
+ExtGState /ca), not underneath: scanned pages are opaque images and would hide anything drawn
+below them. Layout is computed on the page as shown (crop box, /Rotate) like the page numbers
+(D-074); "fit to page" picks the largest size at which the turned text block fits in 80% of the
+page, and the repeated layout uses a staggered grid that covers the page edge to edge. Fonts are the
+bold standard faces (Helvetica, Times, Courier), so the same Windows-1252 limit and message apply.
+A watermark is content like any other text: it can't be switched off in a reader, but a PDF
+editor can remove it; the FAQ says so rather than promising protection. The page numbers tool now
+shares the tool frame (file, worker, preview, result) with this one in tools/pdf/stamp/StampFrame.
