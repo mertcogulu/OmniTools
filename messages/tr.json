@@ -13516,6 +13516,179 @@
         "warnWebsite": "Web sitesi geçerli bir http(s) adresi değil; bağlantısız gösteriliyor.",
         "warnPhone": "Bir telefon numarasında harf var ya da çok az rakam var; bağlantısız gösteriliyor."
       }
+    },
+    "gpa-calculator": {
+      "name": "Not ortalaması (GPA) hesaplama",
+      "short": "Dersler, krediler ve notlarla ortalamanızı hesaplayın.",
+      "metaTitle": "Not ortalaması hesaplama — dönem ve genel ortalama (GANO), ücretsiz",
+      "metaDescription": "Ders, kredi ve harf notlarından not ortalamanızı hesaplayın: AA–FF 4,00 sistemi, ABD 4.0 harfleri, katsayı veya 100'lük not. Önceki ortalamanızı ekleyip genel ortalamayı (GANO) görün. Hiçbir şey yüklenmez.",
+      "keywords": [
+        "not ortalaması hesaplama",
+        "gano hesaplama",
+        "ortalama hesaplama üniversite",
+        "yano hesaplama",
+        "gpa hesaplama"
+      ],
+      "howTo": [
+        "Not sistemini seçin.",
+        "Her dersin kredisini ve notunu girin; gerekirse satır ekleyin.",
+        "Genel ortalama için isterseniz önceki ortalamanızı ve kredinizi ekleyin."
+      ],
+      "faq": [
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Hesaplama tarayıcınızda yapılır; yazdığınız hiçbir şey yüklenmez veya saklanmaz."
+        },
+        {
+          "q": "Ortalama nasıl hesaplanır?",
+          "a": "Her notun katsayısı dersin kredisiyle çarpılır, toplanır ve toplam krediye bölünür. Kredisi yüksek dersler ortalamayı daha çok etkiler."
+        },
+        {
+          "q": "Hangi harf notları kullanılıyor?",
+          "a": "Türk sistemi: AA 4,0, BA 3,5, BB 3,0, CB 2,5, CC 2,0, DC 1,5, DD 1,0, FD 0,5, FF 0. ABD sistemi: A/A+ 4,0, A− 3,7, B+ 3,3, B 3,0, B− 2,7, C+ 2,3, C 2,0, C− 1,7, D+ 1,3, D 1,0, D− 0,7, F 0. Okulunuz farklı katsayılar kullanıyorsa “Katsayı” seçip doğrudan yazın."
+        },
+        {
+          "q": "Genel ortalamamı (GANO) nasıl bulurum?",
+          "a": "“Önceki ortalama” bölümüne şimdiye kadarki ortalamanızı ve kredinizi girin; sonuç tüm krediler üzerinden ortalamayı da gösterir."
+        }
+      ],
+      "ui": {
+        "scale": "Not sistemi",
+        "scales": {
+          "us": "ABD harfleri (A–F, 4.0)",
+          "tr": "Türk harfleri (AA–FF, 4,00)",
+          "points": "Katsayı (0–4)",
+          "percent": "100'lük not"
+        },
+        "course": "Ders",
+        "credits": "Kredi",
+        "grade": "Not",
+        "actions": "Kaldır",
+        "addCourse": "Ders ekle",
+        "removeCourse": "{n}. dersi kaldır",
+        "coursePlaceholder": "{n}. ders",
+        "courseLabel": "{n}. dersin adı",
+        "creditsLabel": "{n}. dersin kredisi",
+        "gradeLabel": "{n}. dersin notu",
+        "lettersHint": "Harfler: {letters}",
+        "previous": "Önceki ortalama (isteğe bağlı, genel ortalama için)",
+        "previousGpa": "Şimdiye kadarki ortalama",
+        "previousCredits": "Şimdiye kadarki kredi",
+        "badLetter": "{n}. ders: 0'dan büyük kredi ve sistemdeki bir harf girin.",
+        "badNumber": "{n}. ders: 0'dan büyük kredi ve 0 ile {max} arasında not girin.",
+        "badPrevious": "Önceki ortalamayı ve kapsadığı krediyi birlikte girin.",
+        "result": "Ortalama",
+        "resultPercent": "Krediye göre ağırlıklı ortalama",
+        "details": "{credits} kredi · {points} ağırlıklı puan",
+        "cumulative": "{credits} kredi üzerinden genel ortalama {gpa}"
+      }
+    },
+    "weighted-grade-calculator": {
+      "name": "Ağırlıklı not hesaplama",
+      "short": "Ödev ve sınav notlarını ağırlıklarıyla birleştirin.",
+      "metaTitle": "Ağırlıklı not hesaplama — vize, final ve ödevlerle ders notu, ücretsiz",
+      "metaDescription": "Her ödev, quiz veya sınavı ağırlığı ve notuyla girin; ağırlıklı ders notunuzu, şimdiye kadar topladığınız puanı ve kalan ağırlığı görün. Hiçbir şey yüklenmez.",
+      "keywords": [
+        "ağırlıklı not hesaplama",
+        "vize final hesaplama",
+        "ders notu hesaplama",
+        "ağırlıklı ortalama hesaplama",
+        "not hesaplama"
+      ],
+      "howTo": [
+        "Her notlandırılan çalışmayı yüzde ağırlığıyla girin.",
+        "Şimdiye kadarki notlarınızı yazın; gelecek olanları boş bırakın.",
+        "Güncel ağırlıklı notunuzu ve kalan ağırlığı okuyun."
+      ],
+      "faq": [
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Hesaplama tarayıcınızda yapılır; yazdığınız hiçbir şey yüklenmez veya saklanmaz."
+        },
+        {
+          "q": "Ağırlıklar toplamı 100 değilse ne olur?",
+          "a": "Not, girdiğiniz ağırlıklar üzerinden ortalanır; böylece şu anki durumunuzu gösterir. Kalan kısım “henüz gelecek ağırlık” olarak gösterilir."
+        },
+        {
+          "q": "Bazı satırları boş bırakabilir miyim?",
+          "a": "Evet. Notu olmayan satırlar hesaba katılmaz; tüm dönem planını yazıp notları geldikçe doldurabilirsiniz."
+        },
+        {
+          "q": "Not 100'ün üzerinde olabilir mi?",
+          "a": "Evet, ek puan için. Ağırlıklar 0 ile 100 arasında olmalıdır."
+        }
+      ],
+      "ui": {
+        "item": "Çalışma",
+        "weight": "Ağırlık",
+        "score": "Not",
+        "actions": "Kaldır",
+        "examples": [
+          "Ödev",
+          "Vize",
+          "Final"
+        ],
+        "addItem": "Satır ekle",
+        "removeItem": "{n}. satırı kaldır",
+        "itemLabel": "{n}. çalışmanın adı",
+        "weightLabel": "{n}. çalışmanın ağırlığı",
+        "scoreLabel": "{n}. çalışmanın notu",
+        "weightTotal": "Girilen ağırlık: %{total}",
+        "badRow": "{n}. satır: 0 ile 100 arasında ağırlık ve 0 veya daha büyük not girin.",
+        "result": "Şimdiye kadarki ağırlıklı not",
+        "partial": "Dersin %{weight} kısmı üzerinden: 100 puanın {earned} tanesi toplandı, %{remaining} henüz gelecek.",
+        "complete": "100 puanın {earned} tanesi toplandı."
+      }
+    },
+    "required-final-exam-score-calculator": {
+      "name": "Finalden kaç almalıyım hesaplama",
+      "short": "Hedef notunuz için finalden almanız gereken notu bulun.",
+      "metaTitle": "Finalden kaç almalıyım? Final notu hesaplama, ücretsiz",
+      "metaDescription": "Mevcut notunuzu, finalin ağırlığını ve istediğiniz ders notunu girin; finalden kaç almanız gerektiğini ve finalden 0 ve 100 alırsanız ders notunuzu görün. Hiçbir şey yüklenmez.",
+      "keywords": [
+        "finalden kaç almalıyım",
+        "final notu hesaplama",
+        "vize final hesaplama",
+        "geçme notu hesaplama",
+        "final hesaplama"
+      ],
+      "howTo": [
+        "Dersteki mevcut notunuzu girin.",
+        "Finalin yüzde kaç etkilediğini girin.",
+        "İstediğiniz ders notunu girin ve gereken notu okuyun."
+      ],
+      "faq": [
+        {
+          "q": "Bir şey gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Hesaplama tarayıcınızda yapılır; yazdığınız hiçbir şey yüklenmez veya saklanmaz."
+        },
+        {
+          "q": "Nasıl hesaplanıyor?",
+          "a": "Mevcut notunuz dersin final dışındaki kısmını oluşturur. Gereken not: (hedef − mevcut × (1 − ağırlık)) ÷ ağırlık."
+        },
+        {
+          "q": "100'den fazla gerekiyorsa?",
+          "a": "O zaman hedef yalnızca finalle ulaşılamaz; araç bunu söyler ve hâlâ alabileceğiniz en yüksek notu gösterir."
+        },
+        {
+          "q": "Mevcut notum nedir?",
+          "a": "Final dışındaki her şeyden aldığınız, 100 üzerinden ağırlıklı not (ör. vize ve ödevler). Ağırlıklı not hesaplama aracı bunu bulabilir."
+        }
+      ],
+      "ui": {
+        "fields": {
+          "current": "Mevcut not",
+          "weight": "Finalin ağırlığı",
+          "target": "İstediğiniz not"
+        },
+        "hint": "Tüm değerler yüzde olarak. Mevcut not, final dışındaki her şeyden aldığınız nottur.",
+        "badPercent": "0 ile 200 arasında bir yüzde girin.",
+        "badWeight": "0'dan büyük, en fazla 100 bir ağırlık girin.",
+        "result": "Finalden almanız gereken not",
+        "unreachable": "Yalnızca finalle ulaşılamaz.",
+        "secured": "Hedefe zaten ulaştınız: finalden alacağınız her not yeterli.",
+        "range": "Finalden 0 alırsanız ders notu: %{worst} · 100 alırsanız: %{best}"
+      }
     }
   }
 }
