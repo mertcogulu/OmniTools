@@ -933,3 +933,15 @@ is written with its exact palette, losslessly. The PNG is written with the small
 compressed with fflate (already a dependency). The work runs in a worker; a 12-megapixel image
 takes about one second. A result that isn't smaller than the original is discarded and the
 original returned, so the tool never makes a file bigger.
+
+## D-069 — Animated GIF to WebP with our own decoder and container writer (2026-12-23)
+T075 decodes GIFs in our own code (`tools/image/gif.ts`: LZW, interlacing, transparency, the
+disposal methods, frames composited onto a canvas that starts transparent, as browsers draw it),
+one frame at a time so memory stays bounded. Each composited frame is encoded by the browser's own
+WebP encoder (`canvas.toBlob`), and `tools/image/webp-anim.ts` moves its VP8/VP8L and ALPH chunks
+into ANMF chunks under VP8X + ANIM. Frames are full-canvas and not blended, so every frame is
+exact; identical consecutive frames are merged into one longer frame. Delays follow browsers
+(0 and 10 ms shown as 100 ms). The GIF loop value counts repeats after the first play while
+WebP's counts plays, so n becomes n + 1; the e2e test checks with Chrome's ImageDecoder that both
+files repeat the same number of times. Safari can't encode WebP; there the tool says so instead
+of producing a PNG. A WebAssembly libwebp would remove that limit but is a new dependency.

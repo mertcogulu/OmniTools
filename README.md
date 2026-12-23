@@ -71,10 +71,11 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **Add text to image, Add image watermark** | ✅ released |
 | **Image collage maker** | ✅ released |
 | **Compress PNG** | ✅ released |
+| **Animated GIF to WebP** | ✅ released |
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **212** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **288**.
+Released tools: **213** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **287**.
 
 | Tool | What it does |
 |---|---|
@@ -100,6 +101,7 @@ Released tools: **212** (PDF, PDF conversion, images, archives, text, developer,
 | Add text, add watermark | Text (font, size, colour, contrast outline) or a logo, at one of nine positions or repeated across the image, with opacity and rotation; live preview; batch with ZIP; sizes relative to each image |
 | Image collage maker | 2–30 images in a grid (square, 4:3, 3:4, 16:9 cells; crop or fit), side by side or stacked; order, spacing, background or transparency; PNG or JPG |
 | Compress PNG | Palette of up to 256 colours chosen per image (median cut + k-means), optional dithering, transparency kept; few-colour images stored losslessly; never bigger; batch with ZIP |
+| Animated GIF to WebP | Every frame with its timing, loop count and transparency; repeated frames merged; quality setting; batch with ZIP (needs a browser that writes WebP) |
 | Resize image | JPG/PNG/WebP by percent, width, height, box or exact size; batch, keeps format |
 | Crop image | Draggable frame, aspect presets, exact pixels, keyboard support |
 | Compress JPG | Quality and optional longest side; never makes a file bigger |
