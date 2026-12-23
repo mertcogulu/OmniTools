@@ -767,7 +767,10 @@ No new dependency. **Split** (T116) and **Join** (T117) never copy data: parts a
 the original and a joined file is `new Blob(parts)`, which browsers compose lazily, so files of any
 size work (the limit is set at 256 GB, with up to 1,000 parts of at least 1 KB). Parts are named
 `name.ext.001` (at least three digits, so they sort), the convention of 7-Zip, HJSplit and
-`split -d`, and the result shows `copy /b` and `cat` commands for joining without the site. Parts are
+`split -d`, and the result shows `copy /b` and `cat` commands for joining without the site. File
+names can be hostile (`$(…)`, backticks), so the POSIX command single-quotes them with a `./` prefix;
+cmd.exe expands `%` and `!` even inside quotes, so no Windows command is shown for such names, and
+none at all for names with control characters. Parts are
 downloaded one by one or saved into a picked folder (File System Access, Chrome and Edge); there is
 deliberately no "download all as ZIP", which would only copy the same bytes again. Join sorts by the
 number at the end of the name (`.001`, `.part2`, `_03`, `-4`), not alphabetically, keeps unnumbered

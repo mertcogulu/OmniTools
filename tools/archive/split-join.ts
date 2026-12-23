@@ -46,14 +46,29 @@ export function partName(name: string, index: number, total: number): string {
   return `${name}.${String(index + 1).padStart(width, "0")}`;
 }
 
-/** The commands that join parts without this tool. */
-export function joinCommands(name: string, total: number): { windows: string; unix: string } {
-  const first = partName(name, 0, total);
-  const glob = first.replace(/\d+$/, (d) => "?".repeat(d.length));
-  const q = (s: string) => `"${s.replace(/"/g, '\\"')}"`;
+/** Characters that cmd.exe interprets even inside double quotes. */
+const CMD_UNSAFE = /["%!]/;
+const CONTROL = /[\u0000-\u001f\u007f]/;
+
+/** A POSIX shell word that expands to nothing but `s`: single-quoted, with ' written as '\''. */
+export function shellQuote(s: string): string {
+  return `'${s.replace(/'/g, "'\\''")}'`;
+}
+
+/**
+ * The commands that join parts without this tool. File names come from the
+ * user's files and may be hostile ("$(…)", backticks), so they are quoted so
+ * that a shell can't expand them: single quotes and a "./" prefix (no option
+ * parsing) for POSIX; for cmd.exe, which can't quote " % or ! safely, no
+ * command at all. Names with control characters get no commands.
+ */
+export function joinCommands(name: string, total: number): { windows: string | null; unix: string | null } {
+  if (CONTROL.test(name)) return { windows: null, unix: null };
+  const digits = "?".repeat(Math.max(3, String(total).length));
+  const path = shellQuote(`./${name}`);
   return {
-    windows: `copy /b ${q(glob.replace(/\?+$/, "*"))} ${q(name)}`,
-    unix: `cat ${q(name)}.${glob.slice(name.length + 1)} > ${q(name)}`,
+    windows: CMD_UNSAFE.test(name) ? null : `copy /b "${name}.*" "${name}"`,
+    unix: `cat ${path}.${digits} > ${path}`,
   };
 }
 
