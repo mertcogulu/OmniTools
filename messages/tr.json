@@ -9913,6 +9913,267 @@
         "addFiles": "Bir TAR.GZ arşivi ekle",
         "dropTitle": "Bir TAR.GZ arşivini buraya bırakın"
       }
+    },
+    "zip-to-tar": {
+      "name": "ZIP'ten TAR'a",
+      "short": "Bir ZIP arşivini TAR veya TAR.GZ'ye dönüştürün.",
+      "metaTitle": "ZIP'ten TAR'a — .zip dosyasını çevrimiçi .tar veya .tar.gz'ye dönüştürün",
+      "metaDescription": "ZIP dosyalarını tarayıcınızda TAR veya sıkıştırılmış TAR.GZ'ye dönüştürün. Klasör yapısı, adlar ve tarihler korunur. Yükleme ve kayıt yok.",
+      "keywords": [
+        "zip tar dönüştür",
+        "zip tar.gz çevir",
+        "zip tgz",
+        "zip tar çevrimiçi",
+        "zip dosyasını tar yapma"
+      ],
+      "howTo": [
+        "ZIP dosyasını ekleyin.",
+        "TAR veya sıkıştırılmış TAR.GZ seçin.",
+        "Dönüştürün ve yeni arşivi indirin."
+      ],
+      "faq": [
+        {
+          "q": "Dönüştürmede bir şey kaybolur mu?",
+          "a": "Dosya içerikleri, klasör yolları ve değiştirilme tarihleri korunur. Boş klasörler saklanmaz; parola korumalı öğeler de parola olmadan okunamaz. İkisi de dönüştürmeden sonra listelenir."
+        },
+        {
+          "q": "TAR mı, TAR.GZ mi?",
+          "a": "TAR dosyaları yalnızca bir araya getirir, sıkıştırmaz; TAR.GZ onları ayrıca sıkıştırır ve genellikle ZIP boyutuna yakın olur. Linux ve macOS ikisini de tar komutuyla açar."
+        },
+        {
+          "q": "ZIP en fazla ne kadar büyük olabilir?",
+          "a": "En fazla 2 GB, içinde de en fazla 2 GB dosya: yeni arşiv yazılırken her şey tarayıcınızın belleğinde tutulur."
+        },
+        {
+          "q": "Dosyalarım yükleniyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda olur; hiçbir şey sunucuya gönderilmez ve sayfa yüklendikten sonra çevrimdışı da çalışır."
+        }
+      ],
+      "ui": {
+        "addFiles": "ZIP dosyası ekle",
+        "dropTitle": "Bir ZIP dosyasını buraya bırakın",
+        "hint": "2 GB'a kadar ZIP dosyaları. Parola korumalı öğeler listelenir, dönüştürülmez.",
+        "action": "TAR'a dönüştür",
+        "resultTitle": "TAR dosyanız hazır",
+        "output": "Çıktı",
+        "targets": {
+          "tar": "TAR (.tar)",
+          "tgz": "Sıkıştırılmış TAR (.tar.gz)"
+        },
+        "emptyFolders": {
+          "one": "{count} boş klasör korunmadı: arşivler klasörleri içlerindeki dosyalarla saklar.",
+          "other": "{count} boş klasör korunmadı: arşivler klasörleri içlerindeki dosyalarla saklar."
+        },
+        "skipped": {
+          "one": "{count} öğe dönüştürülemedi:",
+          "other": "{count} öğe dönüştürülemedi:"
+        },
+        "reasons": {
+          "encrypted": "parola korumalı",
+          "unsupported": "sıkıştırma yöntemi desteklenmiyor",
+          "special": "tarayıcıların oluşturamadığı bir bağlantı veya aygıt"
+        },
+        "progress": "Dönüştürülüyor…"
+      }
+    },
+    "tar-to-zip": {
+      "name": "TAR'dan ZIP'e",
+      "short": "Bir TAR veya TAR.GZ arşivini ZIP'e dönüştürün.",
+      "metaTitle": "TAR'dan ZIP'e — .tar veya .tar.gz dosyasını çevrimiçi .zip'e dönüştürün",
+      "metaDescription": "TAR, TAR.GZ ve TGZ arşivlerini tarayıcınızda ZIP'e dönüştürün; Windows'ta çift tıklamayla açılsınlar. Klasörler, adlar ve tarihler korunur. Yükleme yok.",
+      "keywords": [
+        "tar zip dönüştür",
+        "tar.gz zip çevir",
+        "tgz zip",
+        "tar zip çevrimiçi",
+        "tar.gz windows'ta açma"
+      ],
+      "howTo": [
+        ".tar, .tar.gz veya .tgz dosyasını ekleyin.",
+        "Sıkıştırma düzeyini seçin.",
+        "Dönüştürün ve ZIP'i indirin."
+      ],
+      "faq": [
+        {
+          "q": "Neden ZIP'e dönüştürmeli?",
+          "a": "Windows, telefonlar ve çoğu e-posta programı ZIP dosyalarını ek yazılım olmadan açar. TAR arşivleri çoğunlukla Linux ve macOS'tan gelir."
+        },
+        {
+          "q": "Dönüştürmede bir şey kaybolur mu?",
+          "a": "Dosya içerikleri, klasör yolları ve değiştirilme tarihleri korunur. Sembolik bağlantılar, sabit bağlantılar ve aygıt öğeleri tarayıcıda oluşturulamaz; dönüştürmeden sonra listelenir. Boş klasörler saklanmaz."
+        },
+        {
+          "q": "Arşiv en fazla ne kadar büyük olabilir?",
+          "a": "En fazla 2 GB, içinde de en fazla 2 GB dosya. Burada yazılan ZIP'ler 4 GB ve 65.535 dosyanın altında kalır; her ZIP programı bunları açabilir."
+        },
+        {
+          "q": "Dosyalarım yükleniyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda olur; hiçbir şey sunucuya gönderilmez ve sayfa yüklendikten sonra çevrimdışı da çalışır."
+        }
+      ],
+      "ui": {
+        "addFiles": "TAR veya TAR.GZ dosyası ekle",
+        "dropTitle": "Bir TAR veya TAR.GZ dosyasını buraya bırakın",
+        "hint": "Kabul edilen: .tar, .tar.gz ve .tgz, en fazla 2 GB.",
+        "action": "ZIP'e dönüştür",
+        "resultTitle": "ZIP dosyanız hazır",
+        "output": "Çıktı",
+        "targets": {
+          "tar": "TAR (.tar)",
+          "tgz": "Sıkıştırılmış TAR (.tar.gz)"
+        },
+        "emptyFolders": {
+          "one": "{count} boş klasör korunmadı: arşivler klasörleri içlerindeki dosyalarla saklar.",
+          "other": "{count} boş klasör korunmadı: arşivler klasörleri içlerindeki dosyalarla saklar."
+        },
+        "skipped": {
+          "one": "{count} öğe dönüştürülemedi:",
+          "other": "{count} öğe dönüştürülemedi:"
+        },
+        "reasons": {
+          "encrypted": "parola korumalı",
+          "unsupported": "sıkıştırma yöntemi desteklenmiyor",
+          "special": "tarayıcıların oluşturamadığı bir bağlantı veya aygıt"
+        },
+        "progress": "Dönüştürülüyor…"
+      }
+    },
+    "detect-file-type": {
+      "name": "Dosya türünü algıla",
+      "short": "Bir dosyanın gerçekte ne olduğunu uzantısından değil içeriğinden öğrenin.",
+      "metaTitle": "Dosya türünü algıla — dosyanın gerçek biçimini çevrimiçi bulun",
+      "metaDescription": "Bir dosyanın gerçek biçimini içeriğinden bulun: görseller, video, ses, belgeler, arşivler, yazı tipleri, programlar ve daha fazlası. Yanlış veya eksik uzantıları yakalar ve doğru adlı bir kopya kaydeder. Gizli, tarayıcınızda.",
+      "keywords": [
+        "dosya türü algılama",
+        "bu dosya ne",
+        "dosya biçimini bulma",
+        "uzantısız dosya açma",
+        "dosya uzantısı kontrol"
+      ],
+      "howTo": [
+        "Bir veya daha çok dosya ya da bir klasör ekleyin.",
+        "Algılanan biçimi ve uzantının uyuşup uyuşmadığını okuyun.",
+        "Doğru adlı bir kopya kaydedin veya sonuçları CSV olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Türü nasıl anlıyor?",
+          "a": "Çoğu biçim sabit bir imzayla (\"sihirli baytlar\") başlar; örneğin PDF'ler %PDF, ZIP'ler PK ile. Office belgeleri, EPUB, JAR ve APK dosyaları birer ZIP'tir ve içlerindeki adlardan ayırt edilir."
+        },
+        {
+          "q": "CSV veya kod dosyam neden düz metin görünüyor?",
+          "a": "Metin biçimlerinin imzası yoktur; içerik tek başına bir dosyanın CSV, Markdown veya kod olduğunu kanıtlayamaz. Araç onun metin olduğunu söyler ve olağan metin uzantılarını kabul eder."
+        },
+        {
+          "q": "Dosyamı değiştiriyor mu?",
+          "a": "Hayır. Yalnızca her dosyanın başını okur. \"Kopyasını kaydet\" aynı baytları düzeltilmiş bir adla indirir."
+        },
+        {
+          "q": "Dosyalarım yükleniyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda olur; hiçbir şey sunucuya gönderilmez ve sayfa yüklendikten sonra çevrimdışı da çalışır."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Tanınacak dosyaları buraya bırakın",
+        "usual": "genellikle {list}",
+        "status": {
+          "match": "Uzantı içerikle uyuşuyor.",
+          "mismatch": "Uzantı içerikle uyuşmuyor.",
+          "none": "Dosyanın uzantısı yok.",
+          "unknown": "Biçim tanınamadı."
+        },
+        "unknown": "Bu aracın tanıdığı bir biçim değil: büyük olasılıkla ham veri ya da sabit imzası olmayan bir biçim.",
+        "empty": "Boş dosya: tanınacak bir şey yok.",
+        "firstBytes": "İlk baytlar",
+        "saveAs": "{name} olarak bir kopyasını kaydet",
+        "allFine": "Uyuşmayan uzantı bulunmadı.",
+        "mismatchCount": {
+          "one": "{count} dosyanın uzantısı içeriğiyle uyuşmuyor.",
+          "other": "{count} dosyanın uzantısı içeriğiyle uyuşmuyor."
+        },
+        "csv": "Sonuçlar (CSV)",
+        "note": "Dosyalar adlarına göre değil, içerik imzalarına göre tanınır. Yalnızca ilk 40 KB (ve ZIP'lerin dosya listesi) okunur. Düz metin kendi türünü kanıtlayamaz; bu yüzden CSV, Markdown veya kod dosyaları metin olarak görünür.",
+        "formats": {
+          "pdf": "PDF belgesi",
+          "rtf": "Zengin metin (RTF) belgesi",
+          "ps": "PostScript belgesi",
+          "ole": "Eski Microsoft Office dosyası (Word, Excel, PowerPoint, Outlook veya yükleyici)",
+          "png": "PNG görseli",
+          "jpeg": "JPEG görseli",
+          "gif": "GIF görseli",
+          "webp": "WebP görseli",
+          "bmp": "BMP görseli",
+          "tiff": "TIFF görseli (veya kamera RAW)",
+          "ico": "Windows simgesi",
+          "psd": "Photoshop belgesi",
+          "jxl": "JPEG XL görseli",
+          "avif": "AVIF görseli",
+          "heic": "HEIC görseli (iPhone fotoğrafı)",
+          "heif": "HEIF görseli",
+          "cr3": "Canon RAW fotoğrafı",
+          "mp4": "MP4 videosu",
+          "mov": "QuickTime videosu",
+          "m4a": "MPEG-4 sesi",
+          "3gp": "3GP mobil videosu",
+          "wav": "WAV sesi",
+          "avi": "AVI videosu",
+          "webm": "WebM videosu",
+          "mkv": "Matroska videosu",
+          "opus": "Opus sesi",
+          "ogv": "Ogg videosu",
+          "ogg": "Ogg sesi",
+          "flac": "FLAC sesi",
+          "midi": "MIDI müziği",
+          "aiff": "AIFF sesi",
+          "mp3": "MP3 sesi",
+          "aac": "AAC sesi",
+          "mpeg": "MPEG videosu",
+          "ts": "MPEG aktarım akışı videosu",
+          "flv": "Flash videosu",
+          "zip": "ZIP arşivi",
+          "gzip": "GZIP sıkıştırılmış dosya",
+          "bzip2": "BZIP2 sıkıştırılmış dosya",
+          "xz": "XZ sıkıştırılmış dosya",
+          "7z": "7-Zip arşivi",
+          "rar": "RAR arşivi",
+          "zstd": "Zstandard sıkıştırılmış dosya",
+          "cab": "Windows CAB arşivi",
+          "tar": "TAR arşivi",
+          "iso": "Disk görüntüsü (ISO)",
+          "sqlite": "SQLite veritabanı",
+          "wasm": "WebAssembly modülü",
+          "elf": "Linux programı veya kütüphanesi (ELF)",
+          "macho": "macOS programı veya kütüphanesi (Mach-O)",
+          "class": "Java sınıf dosyası",
+          "exe": "Windows programı veya kütüphanesi",
+          "dex": "Android bayt kodu (DEX)",
+          "woff": "WOFF web yazı tipi",
+          "woff2": "WOFF2 web yazı tipi",
+          "otf": "OpenType yazı tipi",
+          "ttf": "TrueType yazı tipi",
+          "ttc": "TrueType yazı tipi koleksiyonu",
+          "glb": "3B model (glTF ikili)",
+          "svg": "SVG vektör görseli",
+          "xml": "XML belgesi",
+          "html": "Web sayfası (HTML)",
+          "json": "JSON verisi",
+          "ics": "Takvim (iCalendar)",
+          "vcf": "Kişi kartı (vCard)",
+          "pem": "Sertifika veya anahtar (PEM)",
+          "script": "Betik (kabuk, Python…)",
+          "vtt": "WebVTT altyazısı",
+          "text": "Düz metin",
+          "epub": "EPUB e-kitabı",
+          "odt": "OpenDocument metni",
+          "ods": "OpenDocument hesap tablosu",
+          "odp": "OpenDocument sunumu",
+          "docx": "Word belgesi",
+          "xlsx": "Excel hesap tablosu",
+          "pptx": "PowerPoint sunumu",
+          "apk": "Android uygulaması (APK)",
+          "jar": "Java arşivi (JAR)"
+        }
+      }
     }
   }
 }

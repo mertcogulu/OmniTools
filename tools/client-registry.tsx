@@ -182,6 +182,9 @@ const loaders = {
   "extract-gzip": dynamic(() => import("./archive/GzipTool").then((m) => m.ExtractGzipTool), { ssr: false, loading: () => <ToolLoading /> }),
   "create-tar-gz": dynamic(() => import("./archive/CreateZipTool").then((m) => m.CreateTarGzTool), { ssr: false, loading: () => <ToolLoading /> }),
   "extract-tar-gz": dynamic(() => import("./archive/ExtractZipTool").then((m) => m.ExtractTarGzTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "zip-to-tar": dynamic(() => import("./archive/ConvertArchiveTools").then((m) => m.ZipToTarTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "tar-to-zip": dynamic(() => import("./archive/ConvertArchiveTools").then((m) => m.TarToZipTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "detect-file-type": dynamic(() => import("./archive/ConvertArchiveTools").then((m) => m.DetectFileTypeTool), { ssr: false, loading: () => <ToolLoading /> }),
   "qr-code-generator": dynamic(() => import("./qr/QrTool").then((m) => m.QrTool), { ssr: false, loading: () => <ToolLoading /> }),
 } as unknown as Record<string, ComponentType<ToolUiProps<InputSpec>>>;
 

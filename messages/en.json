@@ -9913,6 +9913,267 @@
         "addFiles": "Add a TAR.GZ archive",
         "dropTitle": "Drop a TAR.GZ archive here"
       }
+    },
+    "zip-to-tar": {
+      "name": "ZIP to TAR",
+      "short": "Convert a ZIP archive to TAR or TAR.GZ.",
+      "metaTitle": "ZIP to TAR — convert .zip to .tar or .tar.gz online, free",
+      "metaDescription": "Convert ZIP files to TAR or compressed TAR.GZ in your browser. Folder structure, names and dates are kept. No upload, no sign-up.",
+      "keywords": [
+        "zip to tar",
+        "convert zip to tar.gz",
+        "zip to tgz",
+        "zip to tar online",
+        "change zip to tar"
+      ],
+      "howTo": [
+        "Add the ZIP file.",
+        "Choose TAR or compressed TAR.GZ.",
+        "Convert and download the new archive."
+      ],
+      "faq": [
+        {
+          "q": "Is anything lost in the conversion?",
+          "a": "File contents, folder paths and modification dates are kept. Empty folders aren't stored, and password-protected entries can't be read without the password: both are listed after converting."
+        },
+        {
+          "q": "TAR or TAR.GZ?",
+          "a": "TAR only bundles files, with no compression; TAR.GZ also compresses them, usually to about the size of the ZIP. Linux and macOS open both with the tar command."
+        },
+        {
+          "q": "How large can the ZIP be?",
+          "a": "Up to 2 GB, with up to 2 GB of files inside: everything is held in your browser's memory while the new archive is written."
+        },
+        {
+          "q": "Are my files uploaded?",
+          "a": "No. Everything happens in your browser; nothing is sent to a server, and it keeps working offline once the page has loaded."
+        }
+      ],
+      "ui": {
+        "addFiles": "Add a ZIP file",
+        "dropTitle": "Drop a ZIP file here",
+        "hint": "ZIP files up to 2 GB. Password-protected entries are listed, not converted.",
+        "action": "Convert to TAR",
+        "resultTitle": "Your TAR is ready",
+        "output": "Output",
+        "targets": {
+          "tar": "TAR (.tar)",
+          "tgz": "Compressed TAR (.tar.gz)"
+        },
+        "emptyFolders": {
+          "one": "{count} empty folder wasn't kept: archives hold folders through the files inside them.",
+          "other": "{count} empty folders weren't kept: archives hold folders through the files inside them."
+        },
+        "skipped": {
+          "one": "{count} entry couldn't be converted:",
+          "other": "{count} entries couldn't be converted:"
+        },
+        "reasons": {
+          "encrypted": "password-protected",
+          "unsupported": "compression method not supported",
+          "special": "a link or device, which browsers can't create"
+        },
+        "progress": "Converting…"
+      }
+    },
+    "tar-to-zip": {
+      "name": "TAR to ZIP",
+      "short": "Convert a TAR or TAR.GZ archive to ZIP.",
+      "metaTitle": "TAR to ZIP — convert .tar or .tar.gz to .zip online, free",
+      "metaDescription": "Convert TAR, TAR.GZ and TGZ archives to ZIP in your browser, so they open with a double-click on Windows. Folders, names and dates are kept. No upload.",
+      "keywords": [
+        "tar to zip",
+        "tar.gz to zip",
+        "tgz to zip",
+        "convert tar to zip online",
+        "open tar.gz on windows"
+      ],
+      "howTo": [
+        "Add the .tar, .tar.gz or .tgz file.",
+        "Choose how much to compress.",
+        "Convert and download the ZIP."
+      ],
+      "faq": [
+        {
+          "q": "Why convert to ZIP?",
+          "a": "Windows, phones and most email programs open ZIP files without extra software. TAR archives come mostly from Linux and macOS."
+        },
+        {
+          "q": "Is anything lost in the conversion?",
+          "a": "File contents, folder paths and modification dates are kept. Symbolic links, hard links and device entries can't be created by a browser; they are listed after converting. Empty folders aren't stored."
+        },
+        {
+          "q": "How large can the archive be?",
+          "a": "Up to 2 GB, with up to 2 GB of files inside. ZIP files written here stay under 4 GB and 65,535 files, which every ZIP program can open."
+        },
+        {
+          "q": "Are my files uploaded?",
+          "a": "No. Everything happens in your browser; nothing is sent to a server, and it keeps working offline once the page has loaded."
+        }
+      ],
+      "ui": {
+        "addFiles": "Add a TAR or TAR.GZ file",
+        "dropTitle": "Drop a TAR or TAR.GZ file here",
+        "hint": "Accepted: .tar, .tar.gz and .tgz, up to 2 GB.",
+        "action": "Convert to ZIP",
+        "resultTitle": "Your ZIP is ready",
+        "output": "Output",
+        "targets": {
+          "tar": "TAR (.tar)",
+          "tgz": "Compressed TAR (.tar.gz)"
+        },
+        "emptyFolders": {
+          "one": "{count} empty folder wasn't kept: archives hold folders through the files inside them.",
+          "other": "{count} empty folders weren't kept: archives hold folders through the files inside them."
+        },
+        "skipped": {
+          "one": "{count} entry couldn't be converted:",
+          "other": "{count} entries couldn't be converted:"
+        },
+        "reasons": {
+          "encrypted": "password-protected",
+          "unsupported": "compression method not supported",
+          "special": "a link or device, which browsers can't create"
+        },
+        "progress": "Converting…"
+      }
+    },
+    "detect-file-type": {
+      "name": "Detect file type",
+      "short": "Find out what a file really is from its content, not its extension.",
+      "metaTitle": "Detect file type — identify a file's real format online, free",
+      "metaDescription": "Find a file's real format from its content: images, video, audio, documents, archives, fonts, programs and more. Spots wrong or missing extensions and saves a correctly named copy. Private, in your browser.",
+      "keywords": [
+        "detect file type",
+        "what file type is this",
+        "identify file format",
+        "file without extension",
+        "check file extension"
+      ],
+      "howTo": [
+        "Add one or more files, or a folder.",
+        "Read the detected format and whether the extension matches.",
+        "Save a correctly named copy, or download the results as CSV."
+      ],
+      "faq": [
+        {
+          "q": "How does it know the type?",
+          "a": "Most formats start with a fixed signature (\"magic bytes\"), such as %PDF for PDFs or PK for ZIPs. Office documents, EPUB, JAR and APK files are ZIPs, told apart by the names inside them."
+        },
+        {
+          "q": "Why does my CSV or code file show as plain text?",
+          "a": "Text formats have no signature, so the content alone can't prove a file is CSV, Markdown or code. The tool says it is text and accepts the usual text extensions."
+        },
+        {
+          "q": "Does it change my file?",
+          "a": "No. It only reads the start of each file. \"Save a copy\" downloads the same bytes under a corrected name."
+        },
+        {
+          "q": "Are my files uploaded?",
+          "a": "No. Everything happens in your browser; nothing is sent to a server, and it keeps working offline once the page has loaded."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Drop files to identify",
+        "usual": "usually {list}",
+        "status": {
+          "match": "The extension matches the content.",
+          "mismatch": "The extension doesn't match the content.",
+          "none": "The file has no extension.",
+          "unknown": "Format not recognised."
+        },
+        "unknown": "Not a format this tool recognises: likely raw data, or a format without a fixed signature.",
+        "empty": "Empty file: there is nothing to identify.",
+        "firstBytes": "First bytes",
+        "saveAs": "Save a copy as {name}",
+        "allFine": "No mismatched extensions found.",
+        "mismatchCount": {
+          "one": "{count} file has an extension that doesn't match its content.",
+          "other": "{count} files have an extension that doesn't match their content."
+        },
+        "csv": "Results (CSV)",
+        "note": "Files are identified by their content signature, not their name. Only the first 40 KB (and a ZIP's file list) are read. Plain text can't prove its own type, so CSV, Markdown or code all show as text.",
+        "formats": {
+          "pdf": "PDF document",
+          "rtf": "Rich Text document",
+          "ps": "PostScript document",
+          "ole": "Old Microsoft Office file (Word, Excel, PowerPoint, Outlook or installer)",
+          "png": "PNG image",
+          "jpeg": "JPEG image",
+          "gif": "GIF image",
+          "webp": "WebP image",
+          "bmp": "BMP image",
+          "tiff": "TIFF image (or camera RAW)",
+          "ico": "Windows icon",
+          "psd": "Photoshop document",
+          "jxl": "JPEG XL image",
+          "avif": "AVIF image",
+          "heic": "HEIC image (iPhone photo)",
+          "heif": "HEIF image",
+          "cr3": "Canon RAW photo",
+          "mp4": "MP4 video",
+          "mov": "QuickTime video",
+          "m4a": "MPEG-4 audio",
+          "3gp": "3GP mobile video",
+          "wav": "WAV audio",
+          "avi": "AVI video",
+          "webm": "WebM video",
+          "mkv": "Matroska video",
+          "opus": "Opus audio",
+          "ogv": "Ogg video",
+          "ogg": "Ogg audio",
+          "flac": "FLAC audio",
+          "midi": "MIDI music",
+          "aiff": "AIFF audio",
+          "mp3": "MP3 audio",
+          "aac": "AAC audio",
+          "mpeg": "MPEG video",
+          "ts": "MPEG transport stream video",
+          "flv": "Flash video",
+          "zip": "ZIP archive",
+          "gzip": "GZIP compressed file",
+          "bzip2": "BZIP2 compressed file",
+          "xz": "XZ compressed file",
+          "7z": "7-Zip archive",
+          "rar": "RAR archive",
+          "zstd": "Zstandard compressed file",
+          "cab": "Windows cabinet archive",
+          "tar": "TAR archive",
+          "iso": "Disc image (ISO)",
+          "sqlite": "SQLite database",
+          "wasm": "WebAssembly module",
+          "elf": "Linux program or library (ELF)",
+          "macho": "macOS program or library (Mach-O)",
+          "class": "Java class file",
+          "exe": "Windows program or library",
+          "dex": "Android bytecode (DEX)",
+          "woff": "WOFF web font",
+          "woff2": "WOFF2 web font",
+          "otf": "OpenType font",
+          "ttf": "TrueType font",
+          "ttc": "TrueType font collection",
+          "glb": "3D model (glTF binary)",
+          "svg": "SVG vector image",
+          "xml": "XML document",
+          "html": "Web page (HTML)",
+          "json": "JSON data",
+          "ics": "Calendar (iCalendar)",
+          "vcf": "Contact card (vCard)",
+          "pem": "Certificate or key (PEM)",
+          "script": "Script (shell, Python…)",
+          "vtt": "WebVTT subtitles",
+          "text": "Plain text",
+          "epub": "EPUB e-book",
+          "odt": "OpenDocument text",
+          "ods": "OpenDocument spreadsheet",
+          "odp": "OpenDocument presentation",
+          "docx": "Word document",
+          "xlsx": "Excel spreadsheet",
+          "pptx": "PowerPoint presentation",
+          "apk": "Android app (APK)",
+          "jar": "Java archive (JAR)"
+        }
+      }
     }
   }
 }

@@ -738,3 +738,27 @@ The worker's `open` keeps returning the entry list; the skipped count comes from
 `skipped` call so the method's result type didn't change. The output format label now keeps inner
 dots (".tar.gz" shows as TAR.GZ, not TARGZ).
 
+## D-055 — ZIP ⇄ TAR converters and Detect file type (2026-12-23)
+No new dependency. **Converters** (T114, T115) reuse the readers and writers of D-054: entries are
+read from the source (inflated from a ZIP, sliced from a TAR, after gunzipping a TAR.GZ once) and
+written by the same Create ZIP / Create TAR writers, so paths get the same cleaning. Everything is
+held in memory, so input and unpacked total are both capped at 2 GB; a ZIP target also stays under
+4 GB and 65,535 files because fflate writes no ZIP64. What the target can't carry is listed after
+converting rather than dropped silently: encrypted or unsupported ZIP entries, TAR links and devices,
+and empty folders (the writers store files; folders come with their paths). ZIP to TAR offers TAR or
+TAR.GZ; TAR to ZIP accepts both, recognised by content.
+
+**Detect file type** (T119) reads only the first 40 KB of each file (enough for TAR at 257 and ISO
+9660 at 32 769) and, for ZIPs, the central directory, so files of any size are identified at once.
+Weak signatures get a second check to avoid false positives on text: BMP header size, Ogg version,
+MIDI header length, TS sync bytes every 188, font table counts, glTF version. ZIP-based formats are
+told apart by their stored `mimetype` (OpenDocument, EPUB) or the names inside (Office, APK, JAR).
+Text is decoded as strict UTF-8 (or UTF-16 by BOM) and classified only by how it starts (XML, SVG,
+HTML, JSON, iCalendar, vCard, PEM, scripts, WebVTT); anything else is "plain text", and any common
+text extension counts as matching, because content alone can't prove CSV, Markdown or code. "Save a
+copy as …" downloads the same bytes under the usual extension; the file itself is never changed.
+
+The home page's content sniffing now also recognises TAR and GZIP, so dropped archives are offered
+to the TAR, TAR.GZ and conversion tools. `ArchiveItem.offset` became optional to stay compatible with
+older local copies of the code.
+

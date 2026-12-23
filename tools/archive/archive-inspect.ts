@@ -25,7 +25,7 @@ export interface ArchiveItem {
   /** The name tries to leave the extraction folder (".." parts, absolute or drive paths). */
   unsafe: boolean;
   /** TAR: where the entry's data starts in the file. */
-  offset: number | null;
+  offset?: number | null;
 }
 
 export interface Listing {

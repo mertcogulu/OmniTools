@@ -2,6 +2,7 @@
 import { ToolError } from "@/lib/validation/errors";
 import { serveWorker } from "@/lib/workers/serve";
 import { listTarBlob } from "./archive-inspect";
+import { convertArchive } from "./convert";
 import { createTar, gunzipFile, gzipFile, tarEntries } from "./tar";
 import type { ArchiveWorkerMethods } from "./worker-api";
 import { extractEntry, listZip, type ZipEntry } from "./zip-reader";
@@ -43,4 +44,5 @@ serveWorker({
   },
   gzip: async (payload: P<"gzip">, { progress }) => ({ result: await gzipFile(payload.file, payload.name, payload.mtime, payload.level, progress) }),
   gunzip: async (payload: P<"gunzip">, { progress }) => ({ result: await gunzipFile(payload.file, payload.maxOutput, progress) }),
+  convert: async (payload: P<"convert">, { progress }) => ({ result: await convertArchive(payload.file, payload.options, progress) }),
 });
