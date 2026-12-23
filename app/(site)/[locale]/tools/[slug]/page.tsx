@@ -7,7 +7,7 @@ import { ToolCard } from "@/components/tool-ui/ToolCard";
 import { Badge, LocalBadge } from "@/components/ui/Badge";
 import { Icon } from "@/components/ui/Icon";
 import { LOCALES, isLocale } from "@/lib/i18n/config";
-import { format, formatBytes } from "@/lib/i18n/format";
+import { format, formatBytes, plural } from "@/lib/i18n/format";
 import { getMessages, getToolMessages } from "@/lib/i18n/messages";
 import { routes } from "@/lib/i18n/paths";
 import { getRelatedReleasedTools, getRoutableTool, getRoutableTools } from "@/lib/registry";
@@ -178,7 +178,11 @@ export default async function ToolPage({ params }: Props) {
                 <li>{format(m.common.limits.oneFile, { size: formatBytes(input.maxFileBytes, locale) })}</li>
               ) : (
                 <>
-                  <li>{format(m.common.limits.files, { min: input.minFiles, max: input.maxFiles.toLocaleString(locale) })}</li>
+                  <li>
+                    {input.minFiles === input.maxFiles
+                      ? plural(locale, input.maxFiles, m.common.limits.filesExact)
+                      : format(m.common.limits.files, { min: input.minFiles, max: input.maxFiles.toLocaleString(locale) })}
+                  </li>
                   <li>{format(m.common.limits.fileSize, { size: formatBytes(input.maxFileBytes, locale) })}</li>
                   <li>{format(m.common.limits.totalSize, { size: formatBytes(input.maxTotalBytes, locale) })}</li>
                 </>

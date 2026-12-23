@@ -112,8 +112,12 @@ export interface ListLimits {
   maxEntries: number;
 }
 
-/** Read the central directory. Throws `corrupt_archive` or `too_many_entries`. */
-export function listZip(data: Uint8Array, limits: ListLimits = { maxEntries: 50_000 }): ZipListing {
+/**
+ * Read the central directory. Throws `corrupt_archive` or `too_many_entries`.
+ * `base` is the file offset of `data[0]`, so the tail of a large archive (its
+ * central directory and end records) can be listed without reading the rest.
+ */
+export function listZip(data: Uint8Array, limits: ListLimits = { maxEntries: 50_000 }, base = 0): ZipListing {
   const v = new DataView(data.buffer, data.byteOffset, data.byteLength);
   const n = data.length;
   if (n < 22) corrupt("too short");
@@ -131,13 +135,14 @@ export function listZip(data: Uint8Array, limits: ListLimits = { maxEntries: 50_
 
   const loc = eocd - 20;
   if (loc >= 0 && v.getUint32(loc, true) === ZIP64_LOCATOR) {
-    const z = Number(v.getBigUint64(loc + 8, true));
-    if (z + 56 <= n && v.getUint32(z, true) === ZIP64_EOCD) {
+    const z = Number(v.getBigUint64(loc + 8, true)) - base;
+    if (z >= 0 && z + 56 <= n && v.getUint32(z, true) === ZIP64_EOCD) {
       count = Number(v.getBigUint64(z + 32, true));
       cdSize = Number(v.getBigUint64(z + 40, true));
       cdOffset = Number(v.getBigUint64(z + 48, true));
     }
   }
+  cdOffset -= base;
   if (count > limits.maxEntries) throw new ToolError("too_many_entries", { detail: String(count) });
 
   // Archives with data prepended (e.g. self-extractors) have offsets shifted.
@@ -150,7 +155,7 @@ export function listZip(data: Uint8Array, limits: ListLimits = { maxEntries: 50_
   const entries: ZipEntry[] = [];
   let p = cdOffset + prefix;
   for (let index = 0; index < count; index++) {
-    if (p + 46 > n || v.getUint32(p, true) !== CENTRAL) corrupt(`central entry ${index}`);
+    if (p < 0 || p + 46 > n || v.getUint32(p, true) !== CENTRAL) corrupt(`central entry ${index}`);
     const flags = v.getUint16(p + 8, true);
     const method = v.getUint16(p + 10, true);
     const time = v.getUint16(p + 12, true);
