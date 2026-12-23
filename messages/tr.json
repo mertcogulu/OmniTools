@@ -1116,6 +1116,52 @@
       "crop": "Kare olarak kırp",
       "upscaled": "Daha küçük bir görselden büyütüldü, yumuşak görünebilir: {sizes}",
       "changeSettings": "Ayarları değiştir"
+    },
+    "overlay": {
+      "accepted": "JPG, PNG, WebP, GIF, BMP veya AVIF — içeriğe göre kontrol edilir. En fazla 100 görsel.",
+      "defaultText": "© Adınız",
+      "text": "Metin",
+      "font": "Yazı tipi",
+      "fonts": {
+        "sans": "Sans-serif",
+        "serif": "Serif",
+        "mono": "Eş aralıklı"
+      },
+      "bold": "Kalın",
+      "textSize": "Metin boyutu",
+      "color": "Renk",
+      "outline": "Okunurluk için kontur",
+      "logo": "Filigran görseli",
+      "chooseLogo": "Filigran seç",
+      "changeLogo": "Filigranı değiştir",
+      "logoHint": "Şeffaf arka planlı bir PNG en iyi sonucu verir.",
+      "logoWidth": "Genişlik",
+      "tile": "Görselin tamamına tekrarla",
+      "position": "Konum",
+      "margin": "Kenara uzaklık",
+      "gap": "Kopyalar arası boşluk",
+      "opacity": "Opaklık",
+      "rotation": "Döndürme",
+      "preview": "Önizleme",
+      "previewLabel": "İlk görselin katmanlı önizlemesi",
+      "previewFirst": "İlk görsel gösteriliyor; aynı ayarlar {count} görselin tümüne uygulanır.",
+      "formatNote": "JPG ve WebP görseller kendi biçiminde kalır; diğer biçimler PNG olarak kaydedilir. Hareketli GIF'lerin yalnızca ilk karesi kalır.",
+      "working": "İşleniyor…",
+      "needLogo": "Devam etmek için bir filigran görseli seçin.",
+      "needText": "Devam etmek için bir metin yazın.",
+      "downloadAll": "Tümünü indir (ZIP)",
+      "changeSettings": "Ayarları değiştir",
+      "anchors": {
+        "top-left": "Sol üst",
+        "top": "Üst",
+        "top-right": "Sağ üst",
+        "left": "Sol",
+        "center": "Orta",
+        "right": "Sağ",
+        "bottom-left": "Sol alt",
+        "bottom": "Alt",
+        "bottom-right": "Sağ alt"
+      }
     }
   },
   "home": {
@@ -11901,6 +11947,94 @@
         "resultTitle": "Dönüştürülen görselleriniz hazır",
         "suffix": "donusturuldu",
         "zipName": "donusturulen-gorseller"
+      }
+    },
+    "add-text-to-image": {
+      "name": "Görsele metin ekle",
+      "short": "Fotoğraflara açıklama, isim veya telif satırı yazın.",
+      "metaTitle": "Görsele metin ekleme — fotoğraflara yazı ve telif ekleyin, gizli",
+      "metaDescription": "JPG, PNG ve WebP görsellere tarayıcınızda metin ekleyin: yazı tipi, boyut, renk, kontur, konum, opaklık ve döndürme seçin ya da metni görselin tamamına tekrarlayın. Aynı anda birçok görsel, yükleme yok.",
+      "keywords": [
+        "görsele metin ekleme",
+        "fotoğrafa yazı yazma",
+        "resme açıklama ekleme",
+        "görsele yazı filigranı",
+        "fotoğrafa telif ekleme"
+      ],
+      "howTo": [
+        "Bir veya daha fazla görsel ekleyin.",
+        "Metninizi yazın; yazı tipi, boyut, renk, konum ve opaklığı seçin. Önizleme siz değiştirdikçe güncellenir.",
+        "Metni ekleyin ve görselleri tek tek ya da hepsini ZIP olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Görsellerim yükleniyor mu?",
+          "a": "Hayır. Katmanı tarayıcınız cihazınızda çizer; ne fotoğraflarınız ne de filigranınız bir sunucuya gönderilir."
+        },
+        {
+          "q": "Aynı metni birçok fotoğrafa ekleyebilir miyim?",
+          "a": "Evet. En fazla 100 görsel ekleyin; metin her birine aynı göreli konum ve boyutta yerleştirilir, böylece büyük ve küçük fotoğraflarda aynı görünür."
+        },
+        {
+          "q": "Metin her arka planda okunur mu?",
+          "a": "Konturu açın: metin renginizle zıt olan ince siyah veya beyaz bir kenar çizer."
+        },
+        {
+          "q": "Kalite düşer mi?",
+          "a": "Görsel tam boyutunu korur. JPG yüksek kalitede (92), WebP 90 ile kaydedilir; PNG kayıpsız kalır. EXIF gibi meta veriler kopyalanmaz."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Görselleri buraya bırakın",
+        "addFiles": "Görsel seç",
+        "action": "Metni ekle",
+        "resultTitle": "Görselleriniz hazır",
+        "suffix": "-metin",
+        "zipName": "metinli-gorseller"
+      }
+    },
+    "add-image-watermark": {
+      "name": "Görsele filigran ekle",
+      "short": "Logonuzu fotoğraflara köşeye veya tamamına tekrarlayarak ekleyin.",
+      "metaTitle": "Fotoğraflara logo filigranı ekleme — toplu, gizli, yükleme yok",
+      "metaDescription": "JPG, PNG ve WebP görsellere tarayıcınızda logonuzla filigran ekleyin: boyut, konum, opaklık ve döndürme seçin ya da logoyu görselin tamamına döşeyin. Tek seferde 100 fotoğrafa kadar, yükleme yok.",
+      "keywords": [
+        "fotoğrafa filigran ekleme",
+        "logo filigranı",
+        "toplu filigran ekleme",
+        "resme logo koyma",
+        "çevrimiçi filigran"
+      ],
+      "howTo": [
+        "Filigran eklenecek fotoğrafları ekleyin.",
+        "Logonuzu seçin; boyutunu, konumunu, opaklığını ve açısını canlı önizlemede ayarlayın.",
+        "Filigranı ekleyin ve görselleri tek tek ya da hepsini ZIP olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Görsellerim yükleniyor mu?",
+          "a": "Hayır. Katmanı tarayıcınız cihazınızda çizer; ne fotoğraflarınız ne de filigranınız bir sunucuya gönderilir."
+        },
+        {
+          "q": "Hangi logo dosyasını kullanmalıyım?",
+          "a": "Yalnızca logonun görünmesi için şeffaf arka planlı bir PNG veya WebP. JPG, GIF, BMP ve AVIF de çalışır."
+        },
+        {
+          "q": "Farklı boyuttaki fotoğraflarda logo nasıl boyutlanır?",
+          "a": "Genişliği her fotoğrafın genişliğinin yüzdesidir, böylece her görselde aynı oranı kaplar."
+        },
+        {
+          "q": "Filigranın kırpılıp atılmasını nasıl zorlaştırırım?",
+          "a": "\"Görselin tamamına tekrarla\"yı açın, opaklığı düşürün ve biraz döndürün; logo böylece fotoğrafın tamamını kaplar."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Görselleri buraya bırakın",
+        "addFiles": "Görsel seç",
+        "action": "Filigranı ekle",
+        "resultTitle": "Görselleriniz hazır",
+        "suffix": "-filigranli",
+        "zipName": "filigranli-gorseller"
       }
     }
   }
