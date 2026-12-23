@@ -1289,6 +1289,7 @@
         "region": "İl/bölge",
         "postcode": "Posta kodu",
         "country": "Ülke",
+        "birthday": "Doğum günü",
         "note": "Not"
       },
       "vcardNote": "Bu kodu tarayan telefonlar kişiyi kaydetmeyi önerir. Yalnızca paylaşmak istediğiniz alanları doldurun.",
@@ -12688,6 +12689,110 @@
       ],
       "ui": {
         "fileName": "code128"
+      }
+    },
+    "placeholder-image-generator": {
+      "name": "Yer tutucu görsel oluşturucu",
+      "short": "Her boyutta, kendi renk ve metninizle yer tutucu görseller oluşturun.",
+      "metaTitle": "Yer tutucu görsel oluşturucu — her boyutta, PNG, JPG, WebP veya SVG",
+      "metaDescription": "Taslak ve sayfa düzenleri için yer tutucu görseller oluşturun: 8000 piksele kadar her boyut, kendi renkleriniz, boyut ya da kendi metniniz. PNG, JPG, WebP veya SVG indirin. Tarayıcınızda oluşturulur.",
+      "keywords": [
+        "yer tutucu görsel oluşturma",
+        "örnek görsel oluşturma",
+        "placeholder görsel png",
+        "taslak görsel boyutu",
+        "placeholder svg"
+      ],
+      "howTo": [
+        "Hazır bir boyut seçin ya da genişlik ve yüksekliği yazın.",
+        "Renkleri ve isterseniz kendi metninizi seçin.",
+        "Bir biçim seçin ve görseli indirin."
+      ],
+      "faq": [
+        {
+          "q": "Bir şey bir yere gönderiliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda oluşturulur; yazdığınız hiçbir şey cihazınızdan çıkmaz."
+        },
+        {
+          "q": "Neden bir placeholder servisine bağlantı vermiyorum?",
+          "a": "İndirilen dosya çevrimdışı da çalışır ve hangi sayfaları hazırladığınızı üçüncü bir tarafa söylemez."
+        },
+        {
+          "q": "Hangi biçimi seçmeliyim?",
+          "a": "SVG çok küçüktür ve her yakınlaştırmada keskindir; PNG metni net tutar; JPG ve WebP büyük boyutlarda daha küçüktür."
+        },
+        {
+          "q": "Görsel ne kadar büyük olabilir?",
+          "a": "8000 × 8000 piksele kadar. Çok büyük görsellerin çizilmesi biraz sürer ve telefonlarda yavaş olabilir."
+        }
+      ],
+      "ui": {
+        "preset": "Hazır boyut",
+        "custom": "Özel boyut",
+        "presets": {
+          "1200x630": "sosyal medya paylaşımı",
+          "1920x1080": "Full HD",
+          "1080x1080": "kare gönderi",
+          "800x600": "4:3",
+          "300x250": "orta dikdörtgen reklam",
+          "728x90": "üst banner reklam",
+          "150x150": "küçük resim"
+        },
+        "width": "Genişlik (px)",
+        "height": "Yükseklik (px)",
+        "sizeError": "1 ile {max} piksel arasında tam sayı kullanın.",
+        "text": "Metin (isteğe bağlı)",
+        "textHint": "Boyutu göstermek için boş bırakın. En fazla 10 satır.",
+        "background": "Arka plan",
+        "foreground": "Metin rengi",
+        "format": "Biçim",
+        "previewAlt": "Yer tutucu görsel, {width} × {height} piksel",
+        "webpFallback": "Bu tarayıcı WebP yazamıyor; görsel PNG olarak oluşturuldu.",
+        "download": "{name} indir",
+        "downloadDisabled": "İndir",
+        "fileName": "yer-tutucu"
+      }
+    },
+    "vcard-file-generator": {
+      "name": "vCard dosyası oluşturucu",
+      "short": "Paylaşmak veya içe aktarmak için .vcf kişi dosyası oluşturun.",
+      "metaTitle": "vCard dosyası oluşturucu — .vcf kartvizit oluşturun, ücretsiz ve gizli",
+      "metaDescription": "Ad, telefonlar, e-posta, şirket, web sitesi, adres, doğum günü ve notla bir vCard (.vcf) kişi dosyası oluşturun. Telefonlara, Outlook, Gmail veya Apple Kişiler'e aktarın. Tarayıcınızda oluşturulur.",
+      "keywords": [
+        "vcard oluşturma",
+        "vcf dosyası oluşturma",
+        "kartvizit dosyası oluşturma",
+        "kişi kartı dosyası",
+        "vcf oluşturucu"
+      ],
+      "howTo": [
+        "İletişim bilgilerini doldurun.",
+        "Oluşan vCard metnini kontrol edin.",
+        ".vcf dosyasını indirin ya da metni kopyalayın."
+      ],
+      "faq": [
+        {
+          "q": "Bir şey bir yere gönderiliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda oluşturulur; yazdığınız hiçbir şey cihazınızdan çıkmaz."
+        },
+        {
+          "q": "Hangi vCard sürümü?",
+          "a": "Telefonların ve e-posta uygulamalarının en güvenilir şekilde içe aktardığı vCard 3.0; UTF-8 ile yazılır, uzun satırlar standarda göre katlanır."
+        },
+        {
+          "q": "Nasıl içe aktarırım?",
+          "a": ".vcf dosyasını telefonda açın ya da Outlook, Gmail (Google Kişiler) veya Apple Kişiler'de İçe Aktar'ı kullanın."
+        },
+        {
+          "q": "Fotoğraf ekleyebilir miyim?",
+          "a": "Henüz değil. Fotoğraflar dosyayı çok büyütür ve bazı uygulamalar onları atar; iletişim bilgileri her yerde içe aktarılır."
+        }
+      ],
+      "ui": {
+        "note": "Yalnızca paylaşmak istediklerinizi doldurun. Dosya telefonlarla, Outlook, Gmail ve Apple Kişiler ile çalışır.",
+        "output": "vCard dosyası",
+        "download": ".vcf indir",
+        "fileName": "kisi"
       }
     }
   }

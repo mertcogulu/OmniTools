@@ -1289,6 +1289,7 @@
         "region": "State or region",
         "postcode": "Postcode",
         "country": "Country",
+        "birthday": "Birthday",
         "note": "Note"
       },
       "vcardNote": "Phones that scan this code offer to save the contact. Fill in only what you want to share.",
@@ -12688,6 +12689,110 @@
       ],
       "ui": {
         "fileName": "code128"
+      }
+    },
+    "placeholder-image-generator": {
+      "name": "Placeholder image generator",
+      "short": "Make placeholder images of any size, with your colours and text.",
+      "metaTitle": "Placeholder image generator — any size, PNG, JPG, WebP or SVG",
+      "metaDescription": "Create placeholder images for mockups and layouts: any size up to 8000 px, your colours, the size or your own text. Download PNG, JPG, WebP or SVG. Made in your browser.",
+      "keywords": [
+        "placeholder image generator",
+        "dummy image generator",
+        "placeholder image png",
+        "mockup image size",
+        "image placeholder svg"
+      ],
+      "howTo": [
+        "Pick a preset or type the width and height.",
+        "Choose colours and, if you like, your own text.",
+        "Pick a format and download the image."
+      ],
+      "faq": [
+        {
+          "q": "Is anything sent anywhere?",
+          "a": "No. Everything is made in your browser; nothing you type leaves your device."
+        },
+        {
+          "q": "Why not link to a placeholder service?",
+          "a": "A downloaded file keeps working offline and never tells a third party which pages you're building."
+        },
+        {
+          "q": "Which format should I pick?",
+          "a": "SVG is tiny and sharp at any zoom; PNG keeps text crisp; JPG and WebP are smaller for photos and large sizes."
+        },
+        {
+          "q": "How big can the image be?",
+          "a": "Up to 8000 × 8000 pixels. Very large images take a moment to draw and may be slow on phones."
+        }
+      ],
+      "ui": {
+        "preset": "Size preset",
+        "custom": "Custom size",
+        "presets": {
+          "1200x630": "social share",
+          "1920x1080": "Full HD",
+          "1080x1080": "square post",
+          "800x600": "4:3",
+          "300x250": "medium rectangle ad",
+          "728x90": "leaderboard ad",
+          "150x150": "thumbnail"
+        },
+        "width": "Width (px)",
+        "height": "Height (px)",
+        "sizeError": "Use whole numbers from 1 to {max} pixels.",
+        "text": "Text (optional)",
+        "textHint": "Leave empty to show the size. Up to 10 lines.",
+        "background": "Background",
+        "foreground": "Text colour",
+        "format": "Format",
+        "previewAlt": "Placeholder image, {width} × {height} pixels",
+        "webpFallback": "This browser can't write WebP, so the image is a PNG.",
+        "download": "Download {name}",
+        "downloadDisabled": "Download",
+        "fileName": "placeholder"
+      }
+    },
+    "vcard-file-generator": {
+      "name": "vCard file generator",
+      "short": "Create a .vcf contact file to share or import.",
+      "metaTitle": "vCard file generator — create a .vcf contact card, free and private",
+      "metaDescription": "Create a vCard (.vcf) contact file with name, phones, e-mail, company, website, address, birthday and note. Import it into phones, Outlook, Gmail or Apple Contacts. Made in your browser.",
+      "keywords": [
+        "vcard generator",
+        "vcf file generator",
+        "create vcard",
+        "contact card file",
+        "vcf creator"
+      ],
+      "howTo": [
+        "Fill in the contact details.",
+        "Check the vCard text as it is built.",
+        "Download the .vcf file or copy the text."
+      ],
+      "faq": [
+        {
+          "q": "Is anything sent anywhere?",
+          "a": "No. Everything is made in your browser; nothing you type leaves your device."
+        },
+        {
+          "q": "Which vCard version is it?",
+          "a": "vCard 3.0, the version phones and mail apps import most reliably, written in UTF-8 with long lines folded as the standard asks."
+        },
+        {
+          "q": "How do I import it?",
+          "a": "Open the .vcf on a phone, or use Import in Outlook, Gmail (Google Contacts) or Apple Contacts."
+        },
+        {
+          "q": "Can I add a photo?",
+          "a": "Not yet. Photos make the file much larger and some apps drop them; the contact details import everywhere."
+        }
+      ],
+      "ui": {
+        "note": "Fill in only what you want to share. The file works with phones, Outlook, Gmail and Apple Contacts.",
+        "output": "vCard file",
+        "download": "Download .vcf",
+        "fileName": "contact"
       }
     }
   }

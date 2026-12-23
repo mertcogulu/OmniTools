@@ -26,6 +26,7 @@ import {
   smsPayload,
   toSvg,
   vcardPayload,
+  VCARD_FIELD_ORDER,
   wifiPayload,
   type ErrorCorrection,
   type QrMatrix,
@@ -35,7 +36,7 @@ import {
 
 export type Content = "text" | "wifi" | "email" | "phone" | "sms" | "vcard" | "event";
 const CONTENTS: Content[] = ["text", "wifi", "email", "phone", "sms", "vcard", "event"];
-const VCARD_FIELDS: (keyof VCardFields)[] = ["firstName", "lastName", "organization", "title", "mobile", "workPhone", "email", "website", "street", "city", "region", "postcode", "country", "note"];
+const VCARD_FIELDS = VCARD_FIELD_ORDER;
 const SIZES = [256, 512, 1024, 2048] as const;
 const MARGIN = 4;
 
@@ -198,7 +199,7 @@ export function QrTool({ slug, input, messages: toolMessages, fixed }: ToolUiPro
                       <input
                         id={id}
                         className="input"
-                        type={k === "email" ? "email" : k === "website" ? "url" : k === "mobile" || k === "workPhone" ? "tel" : "text"}
+                        type={k === "email" ? "email" : k === "website" ? "url" : k === "mobile" || k === "workPhone" ? "tel" : k === "birthday" ? "date" : "text"}
                         value={card[k] ?? ""}
                         onChange={(e) => setCard((c) => ({ ...c, [k]: e.target.value }))}
                       />

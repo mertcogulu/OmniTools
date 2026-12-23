@@ -965,3 +965,12 @@ switches to C for 4+ digits at the end or 6+ in the middle, and uses set A only 
 characters. GS1-128 (FNC1) is not offered. PNG and SVG share one pixel layout, every bar on whole
 pixels, with the quiet zones the standards require. Tests decode the bars independently: unit
 tests with GS1 width tables, e2e tests from a pixel row of the downloaded PNG.
+
+## D-072 — vCard files and placeholder images; two catalog items left out (2026-12-23)
+T350 writes the same vCard 3.0 as the vCard QR generator, now with an optional birthday, plus
+the line folding RFC 2425 asks for in files (75 octets, never splitting a UTF-8 character); QR
+codes keep lines whole because scanners don't need folding. T347 draws a solid colour with the
+size or the user's text, fitted to the width and to half the height; the SVG and the canvas
+share one layout. Browsers that can't write WebP return PNG, and the file is named for what it
+is. As with T341 (D-030), the "dummy text generator" (T348) is not built: the released lorem
+ipsum generator already does it, so it stays in the backlog until it has a distinct purpose.

@@ -82,7 +82,12 @@ export interface VCardFields {
   postcode: string;
   country: string;
   note: string;
+  /** YYYY-MM-DD. */
+  birthday: string;
 }
+
+/** The order the contact fields are shown in. */
+export const VCARD_FIELD_ORDER: (keyof VCardFields)[] = ["firstName", "lastName", "organization", "title", "mobile", "workPhone", "email", "website", "street", "city", "region", "postcode", "country", "birthday", "note"];
 
 /** A vCard 3.0 contact (CRLF line endings, as the standard asks). Empty fields are left out. */
 export function vcardPayload(f: Partial<VCardFields>): string {
@@ -98,9 +103,40 @@ export function vcardPayload(f: Partial<VCardFields>): string {
   if (v("website")) lines.push(`URL:${v("website")}`);
   const adr = (["street", "city", "region", "postcode", "country"] as const).map(v);
   if (adr.some(Boolean)) lines.push(`ADR;TYPE=WORK:;;${adr.join(";")}`);
+  if (/^\d{4}-\d{2}-\d{2}$/.test((f.birthday ?? "").trim())) lines.push(`BDAY:${f.birthday!.trim()}`);
   if (v("note")) lines.push(`NOTE:${v("note")}`);
   lines.push("END:VCARD");
   return lines.join("\r\n");
+}
+
+/**
+ * Fold content lines longer than 75 octets (RFC 2425/6350): CRLF and one space,
+ * never splitting a UTF-8 character. Used for .vcf files; QR codes keep lines whole.
+ */
+export function foldLines(text: string): string {
+  const enc = new TextEncoder();
+  return text
+    .split("\r\n")
+    .map((line) => {
+      if (enc.encode(line).length <= 75) return line;
+      const parts: string[] = [];
+      let cur = "";
+      let bytes = 0;
+      for (const ch of line) {
+        const n = enc.encode(ch).length;
+        // The first line holds 75 octets; continuation lines 74 after the leading space.
+        if (bytes + n > (parts.length ? 74 : 75)) {
+          parts.push(cur);
+          cur = "";
+          bytes = 0;
+        }
+        cur += ch;
+        bytes += n;
+      }
+      parts.push(cur);
+      return parts.join("\r\n ");
+    })
+    .join("\r\n");
 }
 
 /** iCalendar text escaping. */
