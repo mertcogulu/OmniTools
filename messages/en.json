@@ -13260,6 +13260,137 @@
         "run": "Insert blank pages",
         "suffix": "-with-blanks"
       }
+    },
+    "crop-pdf-pages": {
+      "name": "Crop PDF pages",
+      "short": "Trim the margins of PDF pages, with a live preview.",
+      "metaTitle": "Crop PDF pages — free, private, with preview",
+      "metaDescription": "Crop PDF pages: cut millimetres from each side, the same on all sides or each its own, on all pages or some, with a live preview. Rotated pages crop where you see them. No upload.",
+      "keywords": [
+        "crop pdf",
+        "trim pdf margins",
+        "crop pdf pages online",
+        "cut pdf margins",
+        "pdf crop tool"
+      ],
+      "howTo": [
+        "Choose a PDF.",
+        "Set how much to cut from each side and which pages; the preview shows what stays.",
+        "Crop and download the PDF."
+      ],
+      "faq": [
+        {
+          "q": "Is my PDF uploaded?",
+          "a": "No. The pages are changed in your browser; the PDF never leaves your device."
+        },
+        {
+          "q": "Is the cropped part deleted?",
+          "a": "No. Cropping sets the area readers show and print; the rest is hidden but still in the file. To remove confidential content, use a redaction tool instead."
+        },
+        {
+          "q": "Does it work on rotated pages?",
+          "a": "Yes. “Top” is the top of the page as you see it, whatever rotation is stored in the file."
+        },
+        {
+          "q": "Does it change the quality?",
+          "a": "No. Nothing is redrawn or compressed; only the visible area of each page changes."
+        }
+      ],
+      "ui": {
+        "pages": "Pages",
+        "allPages": "All pages",
+        "somePages": "Only these:",
+        "previewAlt": "Page {page}",
+        "changeSettings": "Change settings",
+        "pagesLabel": "Pages to crop",
+        "margins": "Cut from each side",
+        "sameAll": "Same on all sides",
+        "sides": {
+          "top": "Top",
+          "right": "Right",
+          "bottom": "Bottom",
+          "left": "Left"
+        },
+        "badMargin": "Enter each margin in millimetres, 0 or more.",
+        "tooSmall": "These margins leave page {page} smaller than 10 mm.",
+        "sizeLine": "Page {page}: {from} mm → {to} mm",
+        "hiddenNote": "Cropping hides what lies outside; it does not delete it. The content stays in the file, so don't use cropping to remove confidential information.",
+        "run": "Crop pages",
+        "resultTitle": "Pages cropped",
+        "croppedSummary": "{count} of {total} pages cropped",
+        "suffix": "-cropped"
+      }
+    },
+    "resize-pdf-pages": {
+      "name": "Resize PDF pages",
+      "short": "Change the page size of a PDF to A4, Letter or any size.",
+      "metaTitle": "Resize PDF pages to A4, Letter or any size — free, private",
+      "metaDescription": "Change the paper size of PDF pages: A4, US Letter, A3, A5, Legal or a custom size, keeping each page's orientation or forcing one, with an optional margin. Content is scaled to fit. No upload.",
+      "keywords": [
+        "resize pdf",
+        "change pdf page size",
+        "pdf to a4",
+        "letter to a4 pdf",
+        "scale pdf pages"
+      ],
+      "howTo": [
+        "Choose a PDF.",
+        "Pick the new size, orientation, margin and pages.",
+        "Resize and download the PDF."
+      ],
+      "faq": [
+        {
+          "q": "Is my PDF uploaded?",
+          "a": "No. The pages are changed in your browser; the PDF never leaves your device."
+        },
+        {
+          "q": "Is anything cut off or stretched?",
+          "a": "No. Each page's content is scaled by the same amount in both directions so it fits the new size, and centred; any leftover space stays white."
+        },
+        {
+          "q": "Will text stay sharp?",
+          "a": "Yes. Text and vector graphics are scaled, not redrawn as pixels, so they stay sharp at any size; images keep their resolution."
+        },
+        {
+          "q": "What happens to links and form fields?",
+          "a": "They are moved and scaled with the content, so they stay on what they belong to."
+        }
+      ],
+      "ui": {
+        "pages": "Pages",
+        "allPages": "All pages",
+        "somePages": "Only these:",
+        "previewAlt": "Page {page}",
+        "changeSettings": "Change settings",
+        "pagesLabel": "Pages to resize",
+        "paper": "New page size",
+        "papers": {
+          "a4": "A4 (210 × 297 mm)",
+          "letter": "US Letter (8.5 × 11 in)",
+          "a3": "A3 (297 × 420 mm)",
+          "a5": "A5 (148 × 210 mm)",
+          "legal": "US Legal (8.5 × 14 in)"
+        },
+        "custom": "Custom size…",
+        "width": "Width",
+        "height": "Height",
+        "orientation": "Orientation",
+        "orientations": {
+          "auto": "Keep each page's own",
+          "portrait": "Portrait",
+          "landscape": "Landscape"
+        },
+        "margin": "Margin",
+        "noMargin": "None",
+        "badSize": "Enter a width and height between 20 and 5000 mm.",
+        "badMargin": "The margin is too large for this page size.",
+        "planLine": "Page {page}: {from} mm → {to} mm, content at {scale}%",
+        "fitNote": "Content is scaled to fit and centred; nothing is cut off or stretched.",
+        "run": "Resize pages",
+        "resultTitle": "Pages resized",
+        "resizedSummary": "{count} of {total} pages resized",
+        "suffix": "-resized"
+      }
     }
   }
 }

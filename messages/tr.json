@@ -13260,6 +13260,137 @@
         "run": "Boş sayfa ekle",
         "suffix": "-bos-sayfali"
       }
+    },
+    "crop-pdf-pages": {
+      "name": "PDF sayfalarını kırp",
+      "short": "PDF sayfalarının kenar boşluklarını canlı önizlemeyle kırpın.",
+      "metaTitle": "PDF sayfalarını kırp — ücretsiz, gizli, önizlemeli",
+      "metaDescription": "PDF sayfalarını kırpın: her kenardan milimetre kesin, tüm kenarlarda aynı veya her biri farklı, tüm sayfalarda veya bazılarında, canlı önizlemeyle. Döndürülmüş sayfalar gördüğünüz yerden kırpılır. Yükleme yok.",
+      "keywords": [
+        "pdf kırpma",
+        "pdf kenar boşluğu kırp",
+        "pdf sayfa kırp online",
+        "pdf kenarlarını kes",
+        "pdf kırpma aracı"
+      ],
+      "howTo": [
+        "Bir PDF seçin.",
+        "Her kenardan ne kadar kesileceğini ve sayfaları seçin; önizleme kalan alanı gösterir.",
+        "Kırpın ve PDF'yi indirin."
+      ],
+      "faq": [
+        {
+          "q": "PDF'im yükleniyor mu?",
+          "a": "Hayır. Sayfalar tarayıcınızda değiştirilir; PDF cihazınızdan hiç çıkmaz."
+        },
+        {
+          "q": "Kırpılan kısım silinir mi?",
+          "a": "Hayır. Kırpma, okuyucuların gösterdiği ve yazdırdığı alanı belirler; geri kalanı gizlenir ama dosyada durur. Gizli içeriği kaldırmak için karartma (redaksiyon) aracı kullanın."
+        },
+        {
+          "q": "Döndürülmüş sayfalarda çalışır mı?",
+          "a": "Evet. “Üst”, dosyada hangi döndürme kayıtlı olursa olsun sayfanın gördüğünüz üst kenarıdır."
+        },
+        {
+          "q": "Kaliteyi değiştirir mi?",
+          "a": "Hayır. Hiçbir şey yeniden çizilmez veya sıkıştırılmaz; yalnızca her sayfanın görünen alanı değişir."
+        }
+      ],
+      "ui": {
+        "pages": "Sayfalar",
+        "allPages": "Tüm sayfalar",
+        "somePages": "Yalnızca şunlar:",
+        "previewAlt": "{page}. sayfa",
+        "changeSettings": "Ayarları değiştir",
+        "pagesLabel": "Kırpılacak sayfalar",
+        "margins": "Her kenardan kesilecek",
+        "sameAll": "Tüm kenarlarda aynı",
+        "sides": {
+          "top": "Üst",
+          "right": "Sağ",
+          "bottom": "Alt",
+          "left": "Sol"
+        },
+        "badMargin": "Her kenarı milimetre olarak, 0 veya daha büyük girin.",
+        "tooSmall": "Bu kenarlar {page}. sayfayı 10 mm'den küçük bırakıyor.",
+        "sizeLine": "{page}. sayfa: {from} mm → {to} mm",
+        "hiddenNote": "Kırpma dışarıda kalanı gizler, silmez. İçerik dosyada kalır; gizli bilgiyi kaldırmak için kırpmayı kullanmayın.",
+        "run": "Sayfaları kırp",
+        "resultTitle": "Sayfalar kırpıldı",
+        "croppedSummary": "{total} sayfanın {count} tanesi kırpıldı",
+        "suffix": "-kirpildi"
+      }
+    },
+    "resize-pdf-pages": {
+      "name": "PDF sayfa boyutunu değiştir",
+      "short": "PDF sayfa boyutunu A4, Letter veya istediğiniz boyuta çevirin.",
+      "metaTitle": "PDF sayfa boyutunu A4, Letter veya özel boyuta değiştir — ücretsiz, gizli",
+      "metaDescription": "PDF sayfalarının kâğıt boyutunu değiştirin: A4, ABD Letter, A3, A5, Legal veya özel boyut; her sayfanın yönünü koruyun veya tek bir yön seçin, isteğe bağlı kenar boşluğuyla. İçerik sığacak şekilde ölçeklenir. Yükleme yok.",
+      "keywords": [
+        "pdf boyut değiştirme",
+        "pdf sayfa boyutu değiştir",
+        "pdf a4'e çevir",
+        "letter'dan a4'e pdf",
+        "pdf sayfa ölçekle"
+      ],
+      "howTo": [
+        "Bir PDF seçin.",
+        "Yeni boyutu, yönü, kenar boşluğunu ve sayfaları seçin.",
+        "Boyutu değiştirin ve PDF'yi indirin."
+      ],
+      "faq": [
+        {
+          "q": "PDF'im yükleniyor mu?",
+          "a": "Hayır. Sayfalar tarayıcınızda değiştirilir; PDF cihazınızdan hiç çıkmaz."
+        },
+        {
+          "q": "Bir şey kesilir veya esner mi?",
+          "a": "Hayır. Her sayfanın içeriği iki yönde de aynı oranda ölçeklenerek yeni boyuta sığdırılır ve ortalanır; artan alan beyaz kalır."
+        },
+        {
+          "q": "Metin net kalır mı?",
+          "a": "Evet. Metin ve vektör çizimler piksel olarak yeniden çizilmez, ölçeklenir; her boyutta net kalır. Görseller çözünürlüklerini korur."
+        },
+        {
+          "q": "Bağlantılar ve form alanları ne olur?",
+          "a": "İçerikle birlikte taşınır ve ölçeklenir; ait oldukları yerde kalırlar."
+        }
+      ],
+      "ui": {
+        "pages": "Sayfalar",
+        "allPages": "Tüm sayfalar",
+        "somePages": "Yalnızca şunlar:",
+        "previewAlt": "{page}. sayfa",
+        "changeSettings": "Ayarları değiştir",
+        "pagesLabel": "Boyutu değiştirilecek sayfalar",
+        "paper": "Yeni sayfa boyutu",
+        "papers": {
+          "a4": "A4 (210 × 297 mm)",
+          "letter": "ABD Letter (8,5 × 11 inç)",
+          "a3": "A3 (297 × 420 mm)",
+          "a5": "A5 (148 × 210 mm)",
+          "legal": "ABD Legal (8,5 × 14 inç)"
+        },
+        "custom": "Özel boyut…",
+        "width": "Genişlik",
+        "height": "Yükseklik",
+        "orientation": "Yön",
+        "orientations": {
+          "auto": "Her sayfanın kendi yönü",
+          "portrait": "Dikey",
+          "landscape": "Yatay"
+        },
+        "margin": "Kenar boşluğu",
+        "noMargin": "Yok",
+        "badSize": "20 ile 5000 mm arasında bir genişlik ve yükseklik girin.",
+        "badMargin": "Kenar boşluğu bu sayfa boyutu için çok büyük.",
+        "planLine": "{page}. sayfa: {from} mm → {to} mm, içerik %{scale}",
+        "fitNote": "İçerik sığacak şekilde ölçeklenir ve ortalanır; hiçbir şey kesilmez veya esnetilmez.",
+        "run": "Sayfa boyutunu değiştir",
+        "resultTitle": "Sayfa boyutu değişti",
+        "resizedSummary": "{total} sayfanın {count} tanesinin boyutu değişti",
+        "suffix": "-boyutlandirildi"
+      }
     }
   }
 }

@@ -1030,3 +1030,15 @@ entries are dropped from copies. A blank page takes the crop-box size and /Rotat
 sits next to, or A4 / US Letter. Results are capped at 5000 pages. Both live in tools/pdf/stamp,
 which now holds the in-place page edits, and share its frame, which gained result notes and a
 page-scope control.
+
+## D-078 — Crop and resize PDF pages: page boxes and one transformation (2026-12-23)
+T009 sets each page's crop box from margins given on the page as shown (mapped through /Rotate),
+and trims bleed, trim and art boxes to it. Cropping hides content; it does not remove it, and the
+tool and FAQ say so plainly, pointing to redaction for confidential content. T010 fits each page's
+visible area into the new size with one uniform scale, centred, by wrapping the page's content
+streams in `q cm … Q`; the content-stream list is rebuilt per page, never edited in place, because
+duplicated pages (D-077) share it. Media and crop boxes become the new size; annotation /Rect and
+/QuadPoints are transformed the same way, so links and fields stay on their content. "Keep each
+page's orientation" turns the paper to match each page as shown. Both edit the document in place.
+Unit tests measure text positions with PDF.js before and after, on pages rotated 0/90/180/270.
+The site tests' example of a planned tool moved from Crop PDF pages to Annotate PDF.

@@ -23,6 +23,8 @@ const loaders = {
   "pdf-to-text": dynamic(() => import("./pdf/page-ops/tools").then((m) => m.PdfToTextTool), { ssr: false, loading: () => <ToolLoading /> }),
   "edit-pdf-metadata": dynamic(() => import("./pdf/metadata/PdfMetadataTool").then((m) => m.EditPdfMetadataTool), { ssr: false, loading: () => <ToolLoading /> }),
   "remove-pdf-metadata": dynamic(() => import("./pdf/metadata/PdfMetadataTool").then((m) => m.RemovePdfMetadataTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "crop-pdf-pages": dynamic(() => import("./pdf/stamp/PageGeometryTools").then((m) => m.CropPdfTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "resize-pdf-pages": dynamic(() => import("./pdf/stamp/PageGeometryTools").then((m) => m.ResizePdfTool), { ssr: false, loading: () => <ToolLoading /> }),
   "duplicate-pdf-pages": dynamic(() => import("./pdf/stamp/InsertPagesTools").then((m) => m.DuplicatePagesTool), { ssr: false, loading: () => <ToolLoading /> }),
   "insert-blank-pdf-pages": dynamic(() => import("./pdf/stamp/InsertPagesTools").then((m) => m.InsertBlankPagesTool), { ssr: false, loading: () => <ToolLoading /> }),
   "add-pdf-image-watermark": dynamic(() => import("./pdf/stamp/ImageWatermarkTool").then((m) => m.ImageWatermarkTool), { ssr: false, loading: () => <ToolLoading /> }),

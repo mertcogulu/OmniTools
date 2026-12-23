@@ -88,7 +88,7 @@ export function useStampJob(slug: string, input: FileInputSpec, onRead?: (pageCo
   const pageCount = phase.kind === "ready" || phase.kind === "working" || phase.kind === "done" ? phase.pageCount : 0;
 
   /** Run one worker method on the file; `previewPage` is the 1-based page shown afterwards. */
-  async function run<K extends Exclude<keyof Methods, "inspect">>(method: K, rest: Omit<Methods[K]["payload"], "buffer">, suffix: string, previewPage: number, count: (r: Methods[K]["result"]) => number, notes?: (r: Methods[K]["result"]) => string[]) {
+  async function run<K extends Exclude<keyof Methods, "inspect" | "sizes">>(method: K, rest: Omit<Methods[K]["payload"], "buffer">, suffix: string, previewPage: number, count: (r: Methods[K]["result"]) => number, notes?: (r: Methods[K]["result"]) => string[]) {
     if (!file || phase.kind !== "ready") return;
     setPhase({ kind: "working", pageCount });
     try {
@@ -110,7 +110,11 @@ export function useStampJob(slug: string, input: FileInputSpec, onRead?: (pageCo
     }
   }
 
+  /** Sizes of the file's pages as shown, read in the worker. */
+  const readSizes = useCallback(async (f: File) => call(clientRef.current, "sizes", { buffer: await f.arrayBuffer() }), []);
+
   return {
+    readSizes,
     file,
     phase,
     pageCount,
