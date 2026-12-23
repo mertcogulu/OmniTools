@@ -346,6 +346,7 @@ export function GridTool({ slug, messages }: ToolUiProps<ValuesInputSpec>) {
           style={{ display: "grid", gridTemplateColumns: gridColumns(g), gridTemplateRows: g.rows > 0 ? `repeat(${g.rows}, auto)` : undefined, columnGap: g.columnGap, rowGap: g.rowGap, justifyItems: g.justifyItems, alignItems: g.alignItems }}
           role="img"
           aria-label={ui.preview}
+          tabIndex={0}
           data-testid="css-preview"
         >
           {Array.from({ length: items }, (_, i) => (
