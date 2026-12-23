@@ -1300,6 +1300,40 @@
       "eventDescription": "Description (optional)",
       "eventNote": "Times are saved as clock time without a time zone, so they read the same on every phone.",
       "eventInvalid": "The end is before the start."
+    },
+    "barcode": {
+      "inputLabel": {
+        "ean13": "12 or 13 digits",
+        "upca": "11 or 12 digits",
+        "code128": "Text or number"
+      },
+      "inputHint": {
+        "ean13": "Type 12 digits and the check digit is added, or all 13 to have it verified. Spaces and dashes are ignored.",
+        "upca": "Type 11 digits and the check digit is added, or all 12 to have it verified. Spaces and dashes are ignored.",
+        "code128": "Letters, digits, punctuation and control characters (ASCII), up to 80 characters. Long runs of digits are packed to keep the code short."
+      },
+      "errors": {
+        "empty": "Type something to encode.",
+        "digits_only": "Only digits can be used.",
+        "wrong_length": "Type {lengths} digits, or {more} with the check digit.",
+        "bad_check_digit": "The check digit should be {expected}, not {found}. Check the number for typos.",
+        "unsupported_character": "“{char}” can't be used in Code 128. Use letters without accents, digits and ASCII punctuation.",
+        "too_long": "Use at most {lengths} characters."
+      },
+      "checkAdded": "Check digit {digit} added.",
+      "moduleWidth": "Bar width (narrowest bar)",
+      "height": "Bar height",
+      "heights": {
+        "40": "Very short",
+        "60": "Short",
+        "80": "Standard",
+        "120": "Tall",
+        "160": "Very tall"
+      },
+      "showText": "Show the text under the bars",
+      "previewAlt": "Barcode for {value}",
+      "empty": "Type a value to see the barcode.",
+      "info": "Encoded: {value}"
     }
   },
   "home": {
@@ -12537,6 +12571,123 @@
       ],
       "ui": {
         "fileName": "event-qr"
+      }
+    },
+    "ean-13-barcode-generator": {
+      "name": "EAN-13 barcode generator",
+      "short": "Make EAN-13 product barcodes with the check digit added for you.",
+      "metaTitle": "EAN-13 barcode generator — free, with check digit, PNG and SVG",
+      "metaDescription": "Create EAN-13 barcodes for retail products and books (ISBN). The check digit is calculated or verified for you. Download a crisp PNG or SVG. Made in your browser.",
+      "keywords": [
+        "ean-13 barcode generator",
+        "ean13 barcode",
+        "product barcode generator",
+        "isbn barcode generator",
+        "ean check digit calculator"
+      ],
+      "howTo": [
+        "Type the 12-digit number, or all 13 digits to verify the check digit.",
+        "Choose the bar width and height, and whether to show the digits.",
+        "Download the PNG or the SVG for print."
+      ],
+      "faq": [
+        {
+          "q": "Is what I type sent anywhere?",
+          "a": "No. The barcode is made in your browser; nothing you type leaves your device."
+        },
+        {
+          "q": "Where do I get an EAN number?",
+          "a": "Numbers for products sold in shops come from GS1, which assigns company prefixes. This tool draws the barcode for a number you already have."
+        },
+        {
+          "q": "Can I make an ISBN barcode?",
+          "a": "Yes: an ISBN-13 such as 978… is an EAN-13. Type it without dashes."
+        },
+        {
+          "q": "How big should I print it?",
+          "a": "Keep the narrowest bar at least about 0.25 mm wide and leave the white margin around the bars empty. Download the SVG for print: it stays sharp at any size."
+        }
+      ],
+      "ui": {
+        "fileName": "ean13"
+      }
+    },
+    "upc-a-barcode-generator": {
+      "name": "UPC-A barcode generator",
+      "short": "Make UPC-A barcodes for North American retail, with the check digit.",
+      "metaTitle": "UPC-A barcode generator — free UPC barcodes, PNG and SVG",
+      "metaDescription": "Create UPC-A barcodes, the 12-digit product codes used in the US and Canada. The check digit is calculated or verified for you. PNG or SVG, made in your browser.",
+      "keywords": [
+        "upc barcode generator",
+        "upc-a barcode",
+        "upc code generator",
+        "12 digit barcode",
+        "upc check digit calculator"
+      ],
+      "howTo": [
+        "Type the 11-digit number, or all 12 digits to verify the check digit.",
+        "Choose the bar width and height, and whether to show the digits.",
+        "Download the PNG or the SVG for print."
+      ],
+      "faq": [
+        {
+          "q": "Is what I type sent anywhere?",
+          "a": "No. The barcode is made in your browser; nothing you type leaves your device."
+        },
+        {
+          "q": "What is the difference from EAN-13?",
+          "a": "UPC-A is an EAN-13 that starts with 0, drawn with its first and last digits outside the bars. Scanners everywhere read both."
+        },
+        {
+          "q": "Where do I get a UPC number?",
+          "a": "From GS1 US or your local GS1 office. This tool draws the barcode for a number you already have."
+        },
+        {
+          "q": "How big should I print it?",
+          "a": "Keep the narrowest bar at least about 0.25 mm wide and leave the white margin around the bars empty. Download the SVG for print: it stays sharp at any size."
+        }
+      ],
+      "ui": {
+        "fileName": "upc"
+      }
+    },
+    "code-128-barcode-generator": {
+      "name": "Code 128 barcode generator",
+      "short": "Make Code 128 barcodes for labels, shipping and inventory.",
+      "metaTitle": "Code 128 barcode generator — free, letters and numbers, PNG and SVG",
+      "metaDescription": "Create Code 128 barcodes from any ASCII text or number, for asset tags, shipping labels and inventory. Digit runs are packed automatically. PNG or SVG, made in your browser.",
+      "keywords": [
+        "code 128 barcode generator",
+        "code128 barcode",
+        "barcode generator for labels",
+        "inventory barcode generator",
+        "alphanumeric barcode"
+      ],
+      "howTo": [
+        "Type the text or number to encode.",
+        "Choose the bar width and height, and whether to show the text.",
+        "Download the PNG or the SVG for your labels."
+      ],
+      "faq": [
+        {
+          "q": "Is what I type sent anywhere?",
+          "a": "No. The barcode is made in your browser; nothing you type leaves your device."
+        },
+        {
+          "q": "Which characters can I use?",
+          "a": "All 128 ASCII characters: English letters, digits, punctuation and control characters. Accented letters such as ç or ş can't be encoded in Code 128."
+        },
+        {
+          "q": "Is this a GS1-128 barcode?",
+          "a": "No. GS1-128 adds special FNC1 markers and application identifiers; this tool makes plain Code 128."
+        },
+        {
+          "q": "How big should I print it?",
+          "a": "Keep the narrowest bar at least about 0.25 mm wide and leave the white margin around the bars empty. Download the SVG for print: it stays sharp at any size."
+        }
+      ],
+      "ui": {
+        "fileName": "code128"
       }
     }
   }

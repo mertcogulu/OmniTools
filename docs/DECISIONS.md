@@ -954,3 +954,14 @@ what phone cameras read: `WIFI:` with escaping, vCard 3.0 with CRLF and escaped 
 `tel:` and `mailto:`, and a bare VEVENT. Event times are floating (no time zone), so 19:30 reads
 19:30 on every phone; an all-day event's end date is exclusive, as iCalendar requires, so the
 tool adds one day. Unit and e2e tests decode every code with jsQR, an independent decoder.
+
+## D-071 — Barcode generators in our own code (2026-12-23)
+T334–T336 encode EAN-13, UPC-A and Code 128 in `tools/qr/barcode.ts` from the published symbol
+tables, with no new dependency. EAN/UPC accept the number with or without its check digit: a
+missing one is added, a wrong one is reported with the expected digit rather than silently
+corrected. Code 128 takes ASCII only (accented letters can't be encoded; FNC4 extended mode is
+rarely supported by scanners) and up to 80 characters; it starts in set C for leading digit runs,
+switches to C for 4+ digits at the end or 6+ in the middle, and uses set A only for control
+characters. GS1-128 (FNC1) is not offered. PNG and SVG share one pixel layout, every bar on whole
+pixels, with the quiet zones the standards require. Tests decode the bars independently: unit
+tests with GS1 width tables, e2e tests from a pixel row of the downloaded PNG.
