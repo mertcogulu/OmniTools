@@ -1,14 +1,16 @@
 "use client";
 
-/** CSS transform, clip-path and flexbox playgrounds with a live preview. */
+/** CSS transform, clip-path, flexbox and grid playgrounds, and the SVG path preview, with a live preview. */
 import { Plus, Trash2 } from "lucide-react";
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { format } from "@/lib/i18n/format";
 import type { ValuesInputSpec } from "@/lib/registry/types";
 import type { ToolUiProps } from "@/tools/types";
 import { Output } from "@/tools/web/SeoTools";
-import { Preview, Slider, useTouch } from "./CssTools";
-import { circleCss, CLIP_PRESETS, ellipseCss, FLEX_DEFAULT, flexCss, IDENTITY, insetCss, MAX_POINTS, polygonCss, transformCss, type Flex, type Point, type Transform } from "./playground";
+import { parseColor } from "@/tools/color/color";
+import { ColorInput, cssColor, Preview, Slider, useTouch } from "./CssTools";
+import { circleCss, CLIP_PRESETS, ellipseCss, FLEX_DEFAULT, flexCss, GRID_DEFAULT, gridColumns, gridCss, IDENTITY, insetCss, MAX_POINTS, polygonCss, transformCss, type Flex, type Grid, type Point, type Transform } from "./playground";
+import { checkPath, MAX_PATH_CHARS, svgDocument } from "./svgpath";
 
 type Ui = Record<string, string> & { presets?: Record<string, string>; values?: Record<string, string> };
 const uiOf = (messages: unknown) => (messages as { ui: Ui }).ui;
@@ -292,6 +294,189 @@ export function FlexboxTool({ slug, messages }: ToolUiProps<ValuesInputSpec>) {
           })}
         </div>
         <Output label={ui.css!} text={css} testId="css-output" download={{ ...DL, name: "flexbox.css", label: ui.download! }} />
+      </div>
+    </div>
+  );
+}
+
+/* ---------- T362 grid ---------- */
+
+const GRID_MODES = ["fr", "auto", "minmax"] as const;
+const PLACE = ["stretch", "start", "center", "end"] as const;
+
+export function GridTool({ slug, messages }: ToolUiProps<ValuesInputSpec>) {
+  const ui = uiOf(messages);
+  const touch = useTouch(slug);
+  const [g, setG] = useState<Grid>(GRID_DEFAULT);
+  const [items, setItems] = useState(7);
+  const set =
+    <K extends keyof Grid>(k: K) =>
+    (v: Grid[K]) => {
+      touch();
+      setG((s) => ({ ...s, [k]: v }));
+    };
+  const css = gridCss(g);
+
+  return (
+    <div className="space-y-4">
+      <div className="card grid gap-4 p-4 sm:grid-cols-2 sm:p-5">
+        <Select label={ui.mode!} value={g.mode} options={GRID_MODES} names={ui.values} onChange={set("mode")} testId="grid-mode" />
+        {g.mode === "minmax" ? <Slider label={ui.minWidth!} value={g.minWidth} onChange={set("minWidth")} min={40} max={400} unit="px" testId="grid-min" /> : <Slider label={ui.columns!} value={g.columns} onChange={set("columns")} min={1} max={12} testId="grid-columns" />}
+        <Slider label={ui.rows!} value={g.rows} onChange={set("rows")} min={0} max={12} testId="grid-rows" />
+        <Slider
+          label={ui.items!}
+          value={items}
+          onChange={(v) => {
+            touch();
+            setItems(v);
+          }}
+          min={1}
+          max={24}
+          testId="grid-items"
+        />
+        <Slider label="column-gap" value={g.columnGap} onChange={set("columnGap")} min={0} max={64} unit="px" testId="grid-column-gap" />
+        <Slider label="row-gap" value={g.rowGap} onChange={set("rowGap")} min={0} max={64} unit="px" testId="grid-row-gap" />
+        <Select label="justify-items" value={g.justifyItems} options={PLACE} onChange={set("justifyItems")} testId="grid-justify" />
+        <Select label="align-items" value={g.alignItems} options={PLACE} onChange={set("alignItems")} testId="grid-align" />
+        <p className="text-muted text-sm sm:col-span-2">{ui.hint}</p>
+      </div>
+      <div className="card space-y-4 p-4 sm:p-5">
+        <div
+          className="border-border-strong bg-surface-2 min-h-56 overflow-auto rounded-xl border-2 border-dashed p-2"
+          style={{ display: "grid", gridTemplateColumns: gridColumns(g), gridTemplateRows: g.rows > 0 ? `repeat(${g.rows}, auto)` : undefined, columnGap: g.columnGap, rowGap: g.rowGap, justifyItems: g.justifyItems, alignItems: g.alignItems }}
+          role="img"
+          aria-label={ui.preview}
+          tabIndex={0}
+          data-testid="css-preview"
+        >
+          {Array.from({ length: items }, (_, i) => (
+            <div key={i} className="flex min-w-10 items-center justify-center rounded-md bg-[var(--color-accent)] px-3 font-bold text-white" style={{ minHeight: 40 + (i % 3) * 16 }}>
+              {i + 1}
+            </div>
+          ))}
+        </div>
+        <Output label={ui.css!} text={css} testId="css-output" download={{ ...DL, name: "grid.css", label: ui.download! }} />
+      </div>
+    </div>
+  );
+}
+
+/* ---------- T366 SVG path preview ---------- */
+
+const SAMPLE_PATH = "M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z";
+
+export function SvgPathTool({ slug, messages }: ToolUiProps<ValuesInputSpec>) {
+  const ui = uiOf(messages);
+  const touch = useTouch(slug);
+  const [d, setD] = useState(SAMPLE_PATH);
+  const [fill, setFill] = useState("#3b82f6");
+  const [stroke, setStroke] = useState("#0f172a");
+  const [strokeWidth, setStrokeWidth] = useState(0);
+  const [box, setBox] = useState<[number, number, number, number] | null>(null);
+  const pathRef = useRef<SVGPathElement>(null);
+  const id = useId();
+  const check = checkPath(d);
+  const fillOk = fill === "none" || Boolean(parseColor(fill));
+  const strokeOk = Boolean(parseColor(stroke));
+
+  // Fit the view box to the drawn path (with room for the stroke) after each change.
+  useEffect(() => {
+    if (!check.ok || !pathRef.current) return;
+    const frame = requestAnimationFrame(() => {
+      try {
+        const b = pathRef.current!.getBBox();
+        const pad = strokeWidth / 2 + Math.max(b.width, b.height) * 0.02;
+        setBox([b.x - pad, b.y - pad, Math.max(b.width + 2 * pad, 1e-6), Math.max(b.height + 2 * pad, 1e-6)]);
+      } catch {
+        setBox(null);
+      }
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [d, check.ok, strokeWidth]);
+
+  const viewBox = box ?? [0, 0, 24, 24];
+  const svg = check.ok && fillOk && strokeOk ? svgDocument(d, viewBox, fill === "none" ? "none" : (cssColor(fill) ?? fill), cssColor(stroke) ?? stroke, strokeWidth) : "";
+  const errorText = check.ok ? null : format(ui[`error_${check.error}`] ?? check.error, { at: check.at });
+
+  return (
+    <div className="space-y-4">
+      <div className="card space-y-4 p-4 sm:p-5">
+        <div>
+          <label htmlFor={id} className="text-sm font-semibold">
+            {ui.path}
+          </label>
+          <textarea
+            id={id}
+            className="input mt-1 min-h-32 w-full py-2 font-mono text-sm"
+            value={d}
+            onChange={(e) => {
+              touch();
+              setD(e.target.value.slice(0, MAX_PATH_CHARS));
+            }}
+            spellCheck={false}
+            aria-invalid={!check.ok}
+            aria-describedby={`${id}-status`}
+            data-testid="path-input"
+          />
+          <p id={`${id}-status`} className={check.ok ? "text-muted mt-1 text-sm" : "text-danger mt-1 text-sm"} data-testid="path-status">
+            {check.ok
+              ? format(ui.stats!, {
+                  count: check.commands,
+                  list: Object.entries(check.counts)
+                    .map(([k, n]) => `${k} ×${n}`)
+                    .join(", "),
+                })
+              : errorText}
+          </p>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-3">
+          <ColorInput
+            label={ui.fill!}
+            value={fill}
+            onChange={(v) => {
+              touch();
+              setFill(v);
+            }}
+            testId="path-fill"
+            invalid={ui.invalidColor!}
+          />
+          <ColorInput
+            label={ui.stroke!}
+            value={stroke}
+            onChange={(v) => {
+              touch();
+              setStroke(v);
+            }}
+            testId="path-stroke"
+            invalid={ui.invalidColor!}
+          />
+          <Slider
+            label={ui.strokeWidth!}
+            value={strokeWidth}
+            onChange={(v) => {
+              touch();
+              setStrokeWidth(v);
+            }}
+            min={0}
+            max={20}
+            step={0.25}
+            testId="path-stroke-width"
+          />
+        </div>
+        <p className="text-muted text-xs">{ui.fillHint}</p>
+      </div>
+      <div className="card space-y-4 p-4 sm:p-5">
+        <Preview label={ui.preview!}>
+          <svg viewBox={viewBox.join(" ")} className="h-64 w-full max-w-md" data-testid="css-preview">
+            {check.ok && <path ref={pathRef} d={d} fill={fillOk ? (fill === "none" ? "none" : (cssColor(fill) ?? "none")) : "none"} stroke={strokeWidth > 0 && strokeOk ? (cssColor(stroke) ?? undefined) : undefined} strokeWidth={strokeWidth || undefined} />}
+          </svg>
+        </Preview>
+        {box && check.ok && (
+          <p className="text-muted font-mono text-xs" data-testid="path-viewbox">
+            {`viewBox="${viewBox.map((x) => Number(x.toFixed(3))).join(" ")}"`}
+          </p>
+        )}
+        <Output label={ui.svg!} text={svg} testId="svg-output" download={{ name: "path.svg", label: ui.downloadSvg!, type: "image/svg+xml" }} />
       </div>
     </div>
   );

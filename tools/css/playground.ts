@@ -83,3 +83,33 @@ export function flexCss(f: Flex, selector = ".container"): string {
   if (f.gap > 0) lines.push(`gap: ${px(f.gap)};`);
   return `${selector} {\n${lines.map((l) => `  ${l}`).join("\n")}\n}`;
 }
+
+export interface Grid {
+  columns: number;
+  rows: number;
+  /** "fr" equal columns, "auto" content-sized, "minmax" responsive auto-fill. */
+  mode: "fr" | "auto" | "minmax";
+  minWidth: number; // px, for minmax
+  columnGap: number;
+  rowGap: number;
+  justifyItems: "stretch" | "start" | "center" | "end";
+  alignItems: "stretch" | "start" | "center" | "end";
+}
+
+export const GRID_DEFAULT: Grid = { columns: 3, rows: 0, mode: "fr", minWidth: 160, columnGap: 16, rowGap: 16, justifyItems: "stretch", alignItems: "stretch" };
+
+export function gridColumns(g: Grid): string {
+  if (g.mode === "minmax") return `repeat(auto-fill, minmax(${px(g.minWidth)}, 1fr))`;
+  return `repeat(${g.columns}, ${g.mode === "fr" ? "1fr" : "auto"})`;
+}
+
+export function gridCss(g: Grid, selector = ".container"): string {
+  const lines = ["display: grid;", `grid-template-columns: ${gridColumns(g)};`];
+  if (g.rows > 0) lines.push(`grid-template-rows: repeat(${g.rows}, auto);`);
+  if (g.columnGap === g.rowGap) {
+    if (g.columnGap > 0) lines.push(`gap: ${px(g.columnGap)};`);
+  } else lines.push(`gap: ${px(g.rowGap)} ${px(g.columnGap)};`);
+  if (g.justifyItems !== "stretch") lines.push(`justify-items: ${g.justifyItems};`);
+  if (g.alignItems !== "stretch") lines.push(`align-items: ${g.alignItems};`);
+  return `${selector} {\n${lines.map((l) => `  ${l}`).join("\n")}\n}`;
+}

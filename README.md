@@ -88,10 +88,11 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **Circle, triangle, gear ratio, torque, density and scale model calculators** | ✅ released |
 | **CSS gradient, box shadow and border radius generators; aspect ratio, px ↔ rem and type scale** | ✅ released |
 | **CMYK converter, colour palette generator, CSS colour name finder; flexbox, clip-path and transform playgrounds** | ✅ released |
+| **Colour blindness simulator, image dominant colours, CSS grid playground and SVG path preview** | ✅ released |
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **262** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **238**.
+Released tools: **266** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **234**.
 
 | Tool | What it does |
 |---|---|
@@ -208,6 +209,9 @@ Released tools: **262** (PDF, PDF conversion, images, archives, text, developer,
 | CMYK converter | Approximate CMYK from any colour and back (no print profile, said on the page) |
 | Colour palette generator / CSS colour name finder | Six colour-wheel schemes plus tints and shades as CSS variables; nearest of the 148 CSS names by OKLab distance |
 | Flexbox / clip-path / transform playgrounds | Live preview; only non-default flex properties, 12 clip-path presets with editable points, shortest transform |
+| Colour blindness simulator | Protanopia, deuteranopia, tritanopia (Machado et al. 2009, linear RGB) and achromatopsia, side by side; PNG download |
+| Image dominant colours | 2–10 main colours with shares by seeded k-means on sampled opaque pixels; HEX and CSS variables |
+| CSS grid playground / SVG path preview | Equal, auto or auto-fill minmax columns; path data checked (commands, argument groups, arc flags), drawn with a fitted viewBox, saved as SVG |
 | Colour converters | HEX (with alpha), rgb()/hsl() in modern and legacy CSS syntax, colour picker |
 | Colour contrast checker | WCAG 2 ratio, AA/AAA levels, preview, nearest passing colour |
 | Savings goal, salary, fuel cost, download time | Monthly compounding; any pay period; L/100 km, km/L, US/UK mpg; bits vs bytes, SI vs binary units |
