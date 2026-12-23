@@ -1097,6 +1097,24 @@
       "changeSettings": "Ayarları değiştir",
       "skipInvalid": "Geçerli SVG olmayan dosyalar atlanır.",
       "safeNote": "Her SVG düz bir görsel olarak çizilir: betikler çalışmaz, web'e bağlantılı yazı tipleri veya görseller yüklenmez."
+    },
+    "ico": {
+      "acceptedIco": "ICO veya CUR dosyası — içeriğe göre kontrol edilir.",
+      "acceptedImage": "PNG, JPG, WebP, GIF veya BMP. En iyi sonuç için 256 px veya daha büyük kare bir görsel.",
+      "notIco": "Bu bir ICO dosyası değil.",
+      "damaged": "Bu simge bozuk veya okunamayan bir biçim kullanıyor.",
+      "found": "{name} içinde {count} görsel",
+      "downloadLargest": "{size} PNG indir",
+      "downloadAll": "Tümünü indir (ZIP)",
+      "storedPng": "PNG olarak saklanmış",
+      "storedBmp": "bitmap olarak saklanmış",
+      "sizes": "Simgedeki boyutlar",
+      "sizesHint": "16, 32 ve 48 Windows ve tarayıcı sekmelerinde, 256 büyük simgelerde kullanılır.",
+      "notSquare": "Görsel kare değil",
+      "fit": "Sığdır (şeffaf kenarlar)",
+      "crop": "Kare olarak kırp",
+      "upscaled": "Daha küçük bir görselden büyütüldü, yumuşak görünebilir: {sizes}",
+      "changeSettings": "Ayarları değiştir"
     }
   },
   "home": {
@@ -11667,6 +11685,89 @@
         "action": "WebP biçimine dönüştür",
         "resultTitle": "WebP görselleriniz hazır",
         "zipName": "svg-webp"
+      }
+    },
+    "ico-to-png": {
+      "name": "ICO'dan PNG'ye",
+      "short": "Bir ICO simgesindeki tüm görselleri PNG olarak çıkarın.",
+      "metaTitle": "ICO'dan PNG'ye dönüştürücü — tüm simge boyutlarını çıkarın, gizli",
+      "metaDescription": "ICO ve CUR simgelerini tarayıcınızda PNG'ye dönüştürün. Simgedeki her boyut şeffaflığıyla çıkarılır; PNG görseller değiştirilmeden kopyalanır. Yükleme yok.",
+      "keywords": [
+        "ico png dönüştürme",
+        "ico'yu png yap",
+        "ico'dan görsel çıkarma",
+        "favicon'u png yap",
+        "çevrimiçi ico dönüştürücü"
+      ],
+      "howTo": [
+        "Bir ICO veya CUR dosyası seçin.",
+        "Simgenin içerdiği tüm boyutları ve renk derinliklerini görün.",
+        "En büyük PNG'yi, tek bir boyutu veya hepsini ZIP olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Dosyalarım yükleniyor mu?",
+          "a": "Hayır. Tarayıcınız onları cihazınızda okur ve dönüştürür; hiçbir şey sunucuya gönderilmez."
+        },
+        {
+          "q": "Neden birden fazla görsel var?",
+          "a": "Bir simge dosyası aynı resmi birkaç boyutta (örneğin 16, 32, 48 ve 256 piksel) tutar; böylece gösterildiği her yer net olanı kullanabilir."
+        },
+        {
+          "q": "Şeffaflık korunuyor mu?",
+          "a": "Evet. Hem alfa şeffaflığı hem de eski tek bitlik şeffaflık maskesi PNG'de şeffaf piksellere dönüşür."
+        },
+        {
+          "q": "Kalite aynı mı?",
+          "a": "Evet. Simgedeki PNG görseller bayt bayt kopyalanır, bitmap görseller kayıpsız dönüştürülür."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Bir ICO dosyasını buraya bırakın",
+        "addFile": "ICO dosyası seç",
+        "resultTitle": "Simgedeki görseller"
+      }
+    },
+    "png-to-ico": {
+      "name": "PNG'den ICO'ya",
+      "short": "Bir görselden birkaç boyutlu Windows simgesi veya favicon.ico oluşturun.",
+      "metaTitle": "PNG'den ICO'ya dönüştürücü — favicon.ico ve Windows simgesi oluşturun",
+      "metaDescription": "PNG, JPG, WebP, GIF veya BMP'den tarayıcınızda ICO dosyası oluşturun; tek simgede 16, 32, 48 ve 256 px (veya 16–256 arası istediğiniz boyutlar). Şeffaflık korunur, yükleme yok.",
+      "keywords": [
+        "png ico dönüştürme",
+        "png'yi ico yap",
+        "favicon ico oluşturucu",
+        "windows simgesi yapma",
+        "çevrimiçi görselden ico"
+      ],
+      "howTo": [
+        "Tercihen kare ve en az 256 px bir görsel seçin.",
+        "Eklenecek boyutları ve kare olmayan görselin nasıl işleneceğini seçin.",
+        "ICO'yu oluşturun, önizlemelere bakın ve indirin."
+      ],
+      "faq": [
+        {
+          "q": "Dosyalarım yükleniyor mu?",
+          "a": "Hayır. Tarayıcınız onları cihazınızda okur ve dönüştürür; hiçbir şey sunucuya gönderilmez."
+        },
+        {
+          "q": "Hangi boyutları eklemeliyim?",
+          "a": "Favicon için 16, 32 ve 48 yeterlidir. Windows uygulaması veya kısayol simgesi için 256 ekleyin. Her boyut ayrı ayrı küçültülür, böylece küçükler de düzgün kalır."
+        },
+        {
+          "q": "Her yerde çalışır mı?",
+          "a": "Evet. 128'e kadar olan boyutlar her programın okuduğu 32 bit bitmap olarak, 256 ise Windows'un kendisinin yaptığı gibi PNG olarak saklanır."
+        },
+        {
+          "q": "Şeffaflık korunuyor mu?",
+          "a": "Evet. PNG, WebP ve GIF görsellerdeki şeffaf alanlar simgede de şeffaf kalır."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Bir görseli buraya bırakın",
+        "addFile": "Görsel seç",
+        "action": "ICO oluştur",
+        "resultTitle": "Simgeniz hazır"
       }
     }
   }

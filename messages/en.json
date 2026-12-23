@@ -1097,6 +1097,24 @@
       "changeSettings": "Change settings",
       "skipInvalid": "Files that aren't valid SVGs are skipped.",
       "safeNote": "Each SVG is drawn as a plain image: scripts don't run, and fonts or images it links to on the web are not loaded."
+    },
+    "ico": {
+      "acceptedIco": "ICO or CUR file — checked by content.",
+      "acceptedImage": "PNG, JPG, WebP, GIF or BMP. A square image of 256 px or more works best.",
+      "notIco": "This isn't an ICO file.",
+      "damaged": "This icon is damaged or uses a format that can't be read.",
+      "found": "{count} images in {name}",
+      "downloadLargest": "Download {size} PNG",
+      "downloadAll": "Download all (ZIP)",
+      "storedPng": "stored as PNG",
+      "storedBmp": "stored as bitmap",
+      "sizes": "Sizes in the icon",
+      "sizesHint": "16, 32 and 48 are used by Windows and browser tabs; 256 for large icons.",
+      "notSquare": "The image isn't square",
+      "fit": "Fit (transparent margins)",
+      "crop": "Crop to a square",
+      "upscaled": "Enlarged from a smaller image, may look soft: {sizes}",
+      "changeSettings": "Change settings"
     }
   },
   "home": {
@@ -11667,6 +11685,89 @@
         "action": "Convert to WebP",
         "resultTitle": "Your WebP images are ready",
         "zipName": "svg-to-webp"
+      }
+    },
+    "ico-to-png": {
+      "name": "ICO to PNG",
+      "short": "Extract every image from an ICO icon as PNG.",
+      "metaTitle": "ICO to PNG converter — extract all icon sizes online, private",
+      "metaDescription": "Convert ICO and CUR icons to PNG in your browser. Every size inside the icon is extracted with transparency; PNG images are copied unchanged. No upload.",
+      "keywords": [
+        "ico to png",
+        "convert ico to png",
+        "extract images from ico",
+        "favicon to png",
+        "ico converter online"
+      ],
+      "howTo": [
+        "Choose an ICO or CUR file.",
+        "See every size and color depth the icon contains.",
+        "Download the largest PNG, one size, or all as a ZIP."
+      ],
+      "faq": [
+        {
+          "q": "Are my files uploaded?",
+          "a": "No. Your browser reads and converts them on your device; nothing is sent to a server."
+        },
+        {
+          "q": "Why are there several images?",
+          "a": "An icon file holds the same picture in several sizes (for example 16, 32, 48 and 256 pixels), so each place it's shown can use a sharp one."
+        },
+        {
+          "q": "Is transparency kept?",
+          "a": "Yes. Both alpha transparency and the older one-bit transparency mask become transparent pixels in the PNG."
+        },
+        {
+          "q": "Is the quality the same?",
+          "a": "Yes. PNG images inside the icon are copied byte for byte, and bitmap images are converted without loss."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Drop an ICO file here",
+        "addFile": "Choose an ICO file",
+        "resultTitle": "Images in the icon"
+      }
+    },
+    "png-to-ico": {
+      "name": "PNG to ICO",
+      "short": "Create a Windows icon or favicon.ico from an image, with several sizes.",
+      "metaTitle": "PNG to ICO converter — make favicon.ico and Windows icons online",
+      "metaDescription": "Create ICO files from PNG, JPG, WebP, GIF or BMP in your browser, with 16, 32, 48 and 256 px (or any of 16–256) in one icon. Transparency kept, no upload.",
+      "keywords": [
+        "png to ico",
+        "convert png to ico",
+        "favicon ico generator",
+        "make windows icon",
+        "image to ico online"
+      ],
+      "howTo": [
+        "Choose an image, ideally square and at least 256 px.",
+        "Pick the sizes to include, and how to handle a non-square image.",
+        "Create the ICO, check the previews and download it."
+      ],
+      "faq": [
+        {
+          "q": "Are my files uploaded?",
+          "a": "No. Your browser reads and converts them on your device; nothing is sent to a server."
+        },
+        {
+          "q": "Which sizes should I include?",
+          "a": "For a favicon, 16, 32 and 48 are enough. For a Windows app or shortcut icon, add 256. Each size is resized separately so small ones stay smooth."
+        },
+        {
+          "q": "Will it work everywhere?",
+          "a": "Yes. Sizes up to 128 are stored as 32-bit bitmaps, which every program reads; 256 is stored as PNG, as Windows itself does."
+        },
+        {
+          "q": "Is transparency kept?",
+          "a": "Yes. Transparent areas of PNG, WebP and GIF images stay transparent in the icon."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Drop an image here",
+        "addFile": "Choose an image",
+        "action": "Create ICO",
+        "resultTitle": "Your icon is ready"
       }
     }
   }

@@ -46,6 +46,8 @@ const loaders = {
   "svg-to-png": dynamic(() => import("./image/SvgTool").then((m) => m.SvgToPngTool), { ssr: false, loading: () => <ToolLoading /> }),
   "svg-to-jpg": dynamic(() => import("./image/SvgTool").then((m) => m.SvgToJpgTool), { ssr: false, loading: () => <ToolLoading /> }),
   "svg-to-webp": dynamic(() => import("./image/SvgTool").then((m) => m.SvgToWebpTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "ico-to-png": dynamic(() => import("./image/IcoTools").then((m) => m.IcoToPngTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "png-to-ico": dynamic(() => import("./image/IcoTools").then((m) => m.PngToIcoTool), { ssr: false, loading: () => <ToolLoading /> }),
   "jpg-to-webp": dynamic(() => import("./image/tools").then((m) => m.ToWebpTool), { ssr: false, loading: () => <ToolLoading /> }),
   "png-to-webp": dynamic(() => import("./image/tools").then((m) => m.ToWebpTool), { ssr: false, loading: () => <ToolLoading /> }),
   "webp-to-jpg": dynamic(() => import("./image/tools").then((m) => m.PngToJpgTool), { ssr: false, loading: () => <ToolLoading /> }),
