@@ -89,10 +89,11 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **CSS gradient, box shadow and border radius generators; aspect ratio, px ↔ rem and type scale** | ✅ released |
 | **CMYK converter, colour palette generator, CSS colour name finder; flexbox, clip-path and transform playgrounds** | ✅ released |
 | **Colour blindness simulator, image dominant colours, CSS grid playground and SVG path preview** | ✅ released |
+| **Sales tax, inflation, trip cost splitter, unit price comparison, recipe scaler and recipe unit converter** | ✅ released |
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **266** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **234**.
+Released tools: **272** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **228**.
 
 | Tool | What it does |
 |---|---|
@@ -212,6 +213,9 @@ Released tools: **266** (PDF, PDF conversion, images, archives, text, developer,
 | Colour blindness simulator | Protanopia, deuteranopia, tritanopia (Machado et al. 2009, linear RGB) and achromatopsia, side by side; PNG download |
 | Image dominant colours | 2–10 main colours with shares by seeded k-means on sampled opaque pixels; HEX and CSS variables |
 | CSS grid playground / SVG path preview | Equal, auto or auto-fill minmax columns; path data checked (commands, argument groups, arc flags), drawn with a fitted viewBox, saved as SVG |
+| Sales tax / inflation calculators | Stacked state and local rates, add or remove; year-by-year prices and purchasing power with CSV |
+| Trip cost splitter / unit price comparison | Weighted shares in whole cents and greedy settle-up payments; price per kg, litre, piece or metre with multipacks |
+| Recipe scaler / recipe unit converter | Reads 1 1/2, ½, 2-3 and 1,5 and writes kitchen fractions; cups, spoons, ml, g, oz and lb with typical ingredient densities |
 | Colour converters | HEX (with alpha), rgb()/hsl() in modern and legacy CSS syntax, colour picker |
 | Colour contrast checker | WCAG 2 ratio, AA/AAA levels, preview, nearest passing colour |
 | Savings goal, salary, fuel cost, download time | Monthly compounding; any pay period; L/100 km, km/L, US/UK mpg; bits vs bytes, SI vs binary units |

@@ -1126,3 +1126,12 @@ diagnosis. Dominant colours use k-means with k-means++ seeding and a fixed seed 
 pixels of a copy at most 400 px on its long side, so the same image always gives the same result;
 mostly transparent pixels are skipped. The SVG path checker follows the SVG 2 path grammar
 (including run-together arc flags); the viewBox comes from the browser's getBBox of the drawn path.
+
+## D-088 — Everyday money and kitchen tools (2026-12-24)
+T313, T317, T320, T321, T323 and T324. Sales tax adds stacked rates (state plus local) on top of
+the price, unlike VAT, and rounds once on the whole purchase. Inflation is a scenario with one
+constant rate, not a forecast, and says so. The trip splitter works in whole cents (largest
+remainders get the leftover cents) and settles with the greedy largest-debtor/largest-creditor
+method, at most n − 1 payments. Unit prices are compared only within one kind of unit (mass,
+volume, count, length). Kitchen conversions use US cups and spoons, list a metric cup, and convert
+volume ↔ mass with typical spooned-and-levelled densities that the page labels as typical.
