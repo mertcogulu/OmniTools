@@ -13391,6 +13391,57 @@
         "resizedSummary": "{count} of {total} pages resized",
         "suffix": "-resized"
       }
+    },
+    "spin-wheel-picker": {
+      "name": "Spin wheel picker",
+      "short": "Spin a wheel of names or options to pick one at random.",
+      "metaTitle": "Spin the wheel — random name and option picker, free and private",
+      "metaDescription": "Type names or options, spin the wheel and get a fair random pick: classroom turns, giveaways, decisions. Optionally remove each winner. No sign-up; the list stays on your device.",
+      "keywords": [
+        "spin the wheel",
+        "wheel of names",
+        "random wheel picker",
+        "wheel spinner",
+        "decision wheel"
+      ],
+      "howTo": [
+        "Type the entries, one per line.",
+        "Click Spin; the wheel stops on the pick.",
+        "Spin again, optionally removing each winner first."
+      ],
+      "faq": [
+        {
+          "q": "Is anything sent or saved?",
+          "a": "No. The wheel is drawn and spun in your browser; the list disappears when you close the page."
+        },
+        {
+          "q": "Is the wheel fair?",
+          "a": "Yes. The pick is drawn first with your browser's cryptographic random generator, every entry with exactly the same chance; the spin only shows where it lands."
+        },
+        {
+          "q": "How many entries can it hold?",
+          "a": "Up to 100. Labels are drawn on the wheel up to 60 entries; beyond that the slices are too thin to read, but the pick is still shown below the wheel."
+        },
+        {
+          "q": "Can each winner be picked only once?",
+          "a": "Yes. Turn on “Remove the winner after each spin” and each pick is taken off the list once it is shown."
+        }
+      ],
+      "ui": {
+        "sample": "Ada\nBerk\nCan\nDeniz\nEce\nFırat",
+        "entriesLabel": "Entries",
+        "entriesPlaceholder": "One entry per line",
+        "entriesCount": "Entries on the wheel: {count}",
+        "tooMany": "only the first {max} lines are used",
+        "tooFew": "add at least 2 to spin",
+        "spin": "Spin",
+        "spinning": "Spinning…",
+        "winner": "🎉 {name}",
+        "wheelLabel": "Wheel with {count} entries",
+        "removeWinner": "Remove the winner after each spin",
+        "history": "Earlier picks",
+        "clearHistory": "Clear"
+      }
     }
   }
 }

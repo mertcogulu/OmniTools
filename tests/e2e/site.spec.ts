@@ -16,7 +16,7 @@ test.describe("site", () => {
 
   test("home shows real counts and only released tools", async ({ page }) => {
     await page.goto("/en/");
-    await expect(page.getByText("233 tools ready to use · 267 more on the roadmap")).toBeVisible();
+    await expect(page.getByText("234 tools ready to use · 266 more on the roadmap")).toBeVisible();
     await expect(page.getByRole("link", { name: /Merge PDF/ }).first()).toBeVisible();
     // Planned tools are never links.
     await expect(page.locator('a[href*="/tools/annotate-pdf"]')).toHaveCount(0);
@@ -187,6 +187,11 @@ test.describe("site", () => {
     await page.getByTestId("file-input").setInputFiles("tests/fixtures/b-3-pages.pdf");
     await page.getByTestId("watermark-image-input").setInputFiles("tests/fixtures/graphic-alpha.png");
     await expect(page.getByTestId("watermark-image-thumb")).toBeVisible();
+    await expectNoSeriousA11yViolations(page);
+    await page.goto("/en/tools/spin-wheel-picker/");
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.getByTestId("wheel-spin").click();
+    await expect(page.getByTestId("wheel-history")).toBeVisible();
     await expectNoSeriousA11yViolations(page);
     for (const slug of ["crop-pdf-pages", "resize-pdf-pages"]) {
       await page.goto(`/en/tools/${slug}/`);

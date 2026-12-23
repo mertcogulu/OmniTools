@@ -1042,3 +1042,14 @@ duplicated pages (D-077) share it. Media and crop boxes become the new size; ann
 page's orientation" turns the paper to match each page as shown. Both edit the document in place.
 Unit tests measure text positions with PDF.js before and after, on pages rotated 0/90/180/270.
 The site tests' example of a planned tool moved from Crop PDF pages to Annotate PDF.
+
+## D-079 — Spin wheel picker: draw first, then animate (2026-12-23)
+T344 is built as its own page, unlike T341 (D-030): the released name picker gives a list, while
+the wheel is a visual draw for a room or a projector, with removal of each winner. The winner is
+drawn first with `randomBelow` (crypto.getRandomValues with rejection sampling), and the point
+inside its slice is random too; the animation then turns the wheel so that point stops under the
+pointer. The result never depends on frame timing or on where the animation happens to end. Unit
+tests check that every target lands on the drawn slice and run a chi-square test on 40,000 spins;
+the e2e test reads the final angle and checks that the announced winner is under the pointer.
+With reduced motion the wheel turns without animation. Labels are drawn up to 60 entries (100 at
+most); the winner is announced in a live region. Nothing is stored.
