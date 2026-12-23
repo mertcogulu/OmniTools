@@ -1335,6 +1335,35 @@
       "previewAlt": "{value} için barkod",
       "empty": "Barkodu görmek için bir değer yazın.",
       "info": "Kodlanan: {value}"
+    },
+    "pdfMeta": {
+      "dropTitle": "PDF'yi buraya bırakın",
+      "addFile": "PDF seç",
+      "hint": "Tek bir PDF; cihazınızda okunur ve yeniden yazılır.",
+      "pages": "{count} sayfa",
+      "reading": "Meta veriler okunuyor…",
+      "found": "Bu dosyadaki meta veriler",
+      "after": "Yeni dosyadaki meta veriler",
+      "none": "—",
+      "fields": {
+        "title": "Başlık",
+        "author": "Yazar",
+        "subject": "Konu",
+        "keywords": "Anahtar kelimeler",
+        "creator": "Oluşturan uygulama",
+        "producer": "PDF üreticisi",
+        "created": "Oluşturulma",
+        "modified": "Değiştirilme"
+      },
+      "otherKeys": "Diğer girdiler",
+      "xmp": "XMP paketleri",
+      "pieceInfo": "Uygulamaya özel veriler",
+      "removedSummary": "{info} bilgi girdisi, {xmp} XMP paketi ve {piece} uygulama verisi bloğu kaldırıldı.",
+      "removeNote": "Sayfa içeriği, yazı tipleri, görseller, bağlantılar, form alanları ve yer imleri korunur. Dosyanın içindeki önceki kayıt sürümleri de atılır.",
+      "editNote": "Bir alanı kaldırmak için boş bırakın. Okuyucuların bu değerleri göstermesi için dosyanın XMP meta verisi kaldırılır.",
+      "otherKept": "Olduğu gibi korunanlar: {keys}.",
+      "now": "Şimdi",
+      "working": "İşleniyor…"
     }
   },
   "home": {
@@ -12793,6 +12822,88 @@
         "output": "vCard dosyası",
         "download": ".vcf indir",
         "fileName": "kisi"
+      }
+    },
+    "edit-pdf-metadata": {
+      "name": "PDF meta verilerini düzenle",
+      "short": "PDF'nin başlığını, yazarını, konusunu, anahtar kelimelerini ve tarihlerini değiştirin.",
+      "metaTitle": "PDF meta verilerini düzenle — başlık, yazar ve anahtar kelimeler, ücretsiz ve gizli",
+      "metaDescription": "PDF'de kayıtlı başlık, yazar, konu, anahtar kelimeler, oluşturan uygulama, üretici ve tarihleri değiştirin. Boş alanlar kaldırılır. Ücretsiz, yükleme yok: PDF tarayıcınızda düzenlenir.",
+      "keywords": [
+        "pdf meta veri düzenleme",
+        "pdf başlığını değiştirme",
+        "pdf yazarını değiştirme",
+        "pdf özellikleri düzenleyici",
+        "pdf anahtar kelime düzenleme"
+      ],
+      "howTo": [
+        "Bir PDF seçin; mevcut meta verileri doldurulur.",
+        "İstediğiniz alanları değiştirin, ekleyin ya da temizleyin.",
+        "PDF'yi kaydedin ve indirin."
+      ],
+      "faq": [
+        {
+          "q": "PDF'im yükleniyor mu?",
+          "a": "Hayır. PDF tarayıcınızda okunur ve yeniden yazılır; cihazınızdan hiç çıkmaz."
+        },
+        {
+          "q": "PDF okuyucum neden farklı bir başlık gösteriyor?",
+          "a": "Bazı okuyucular, PDF başlığını göstermeyi istemedikçe sekmede dosya adını gösterir; başlık yine de Belge Özellikleri'ndedir."
+        },
+        {
+          "q": "Sayfa içeriği değişiyor mu?",
+          "a": "Hayır. Yalnızca belge bilgileri ve XMP meta verisi değişir; sayfalar, yazı tipleri, bağlantılar ve formlar aynı kalır."
+        },
+        {
+          "q": "XMP meta verisi neden kaldırılıyor?",
+          "a": "Okuyucular XMP'yi klasik alanlara tercih eder; eski bir XMP paketi eski değerleri göstermeye devam ederdi."
+        }
+      ],
+      "ui": {
+        "suffix": "-duzenlendi",
+        "resultTitle": "Meta veriler güncellendi",
+        "run": "PDF'yi kaydet"
+      }
+    },
+    "remove-pdf-metadata": {
+      "name": "PDF meta verilerini kaldır",
+      "short": "PDF'den yazarı, yazılımı, tarihleri ve gizli XMP verisini temizleyin.",
+      "metaTitle": "PDF meta verilerini kaldır — yazar, tarih ve XMP temizleme, ücretsiz ve gizli",
+      "metaDescription": "Paylaşmadan önce PDF'deki yazar, başlık, yazılım, tarihler, XMP paketleri ve uygulama verilerini kaldırın. Sayfalar, bağlantılar ve formlar korunur. Yükleme yok: tarayıcınızda yapılır.",
+      "keywords": [
+        "pdf meta veri kaldırma",
+        "pdf meta veri temizleme",
+        "pdf yazarını silme",
+        "pdf meta veri silici",
+        "pdf anonimleştirme"
+      ],
+      "howTo": [
+        "Bir PDF seçin ve hangi meta verileri taşıdığını görün.",
+        "Meta verileri kaldırın.",
+        "Sonucu kontrol edin ve temiz PDF'yi indirin."
+      ],
+      "faq": [
+        {
+          "q": "PDF'im yükleniyor mu?",
+          "a": "Hayır. PDF tarayıcınızda okunur ve yeniden yazılır; cihazınızdan hiç çıkmaz."
+        },
+        {
+          "q": "Tam olarak ne kaldırılıyor?",
+          "a": "Belge bilgileri (başlık, yazar, konu, anahtar kelimeler, yazılım, tarihler ve özel girdiler), görsel ve yazı tiplerindekiler dahil tüm XMP paketleri ve uygulamaya özel veriler."
+        },
+        {
+          "q": "Sayfalarda yazan isimleri de kaldırır mı?",
+          "a": "Hayır. Sayfalardaki metin ve görseller, yorumlar ve form değerleri meta veri değil içeriktir; bunları ayrıca gözden geçirin."
+        },
+        {
+          "q": "Dosya neden bazen küçülüyor?",
+          "a": "Dosyanın içinde kalmış eski kayıt sürümleri ve kullanılmayan nesneler de atılır."
+        }
+      ],
+      "ui": {
+        "suffix": "-temiz",
+        "resultTitle": "Meta veriler kaldırıldı",
+        "run": "Meta verileri kaldır"
       }
     }
   }

@@ -21,6 +21,8 @@ const loaders = {
   "rotate-pdf-pages": dynamic(() => import("./pdf/page-ops/tools").then((m) => m.RotatePdfPagesTool), { ssr: false, loading: () => <ToolLoading /> }),
   "pdf-to-png": dynamic(() => import("./pdf/page-ops/tools").then((m) => m.PdfToPngTool), { ssr: false, loading: () => <ToolLoading /> }),
   "pdf-to-text": dynamic(() => import("./pdf/page-ops/tools").then((m) => m.PdfToTextTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "edit-pdf-metadata": dynamic(() => import("./pdf/metadata/PdfMetadataTool").then((m) => m.EditPdfMetadataTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "remove-pdf-metadata": dynamic(() => import("./pdf/metadata/PdfMetadataTool").then((m) => m.RemovePdfMetadataTool), { ssr: false, loading: () => <ToolLoading /> }),
   "jpg-to-pdf": dynamic(() => import("./pdf/images-to-pdf/ImagesToPdfTool").then((m) => m.ImagesToPdfTool), { ssr: false, loading: () => <ToolLoading /> }),
   "png-to-pdf": dynamic(() => import("./pdf/images-to-pdf/ImagesToPdfTool").then((m) => m.ImagesToPdfTool), { ssr: false, loading: () => <ToolLoading /> }),
   "jpg-to-png": dynamic(() => import("./image/tools").then((m) => m.JpgToPngTool), { ssr: false, loading: () => <ToolLoading /> }),

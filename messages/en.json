@@ -1335,6 +1335,35 @@
       "previewAlt": "Barcode for {value}",
       "empty": "Type a value to see the barcode.",
       "info": "Encoded: {value}"
+    },
+    "pdfMeta": {
+      "dropTitle": "Drop a PDF here",
+      "addFile": "Choose a PDF",
+      "hint": "One PDF, read and rewritten on your device.",
+      "pages": "{count} pages",
+      "reading": "Reading the metadata…",
+      "found": "Metadata in this file",
+      "after": "Metadata in the new file",
+      "none": "—",
+      "fields": {
+        "title": "Title",
+        "author": "Author",
+        "subject": "Subject",
+        "keywords": "Keywords",
+        "creator": "Created with (creator)",
+        "producer": "PDF producer",
+        "created": "Created",
+        "modified": "Modified"
+      },
+      "otherKeys": "Other entries",
+      "xmp": "XMP packets",
+      "pieceInfo": "Application private data",
+      "removedSummary": "Removed — information entries: {info}, XMP packets: {xmp}, application data blocks: {piece}.",
+      "removeNote": "Page content, fonts, images, links, form fields and bookmarks are kept. Earlier saved versions inside the file are dropped too.",
+      "editNote": "Leave a field empty to remove it. The file's XMP metadata is removed so that readers show these values.",
+      "otherKept": "Kept as they are: {keys}.",
+      "now": "Now",
+      "working": "Working…"
     }
   },
   "home": {
@@ -12793,6 +12822,88 @@
         "output": "vCard file",
         "download": "Download .vcf",
         "fileName": "contact"
+      }
+    },
+    "edit-pdf-metadata": {
+      "name": "Edit PDF metadata",
+      "short": "Change a PDF's title, author, subject, keywords and dates.",
+      "metaTitle": "Edit PDF metadata — change title, author and keywords, free and private",
+      "metaDescription": "Change the title, author, subject, keywords, creator, producer and dates stored in a PDF. Empty fields are removed. Free, no upload: the PDF is edited in your browser.",
+      "keywords": [
+        "edit pdf metadata",
+        "change pdf title",
+        "change pdf author",
+        "pdf properties editor",
+        "pdf keywords editor"
+      ],
+      "howTo": [
+        "Choose a PDF; its current metadata is filled in.",
+        "Change, add or clear the fields you want.",
+        "Save the PDF and download it."
+      ],
+      "faq": [
+        {
+          "q": "Is my PDF uploaded?",
+          "a": "No. The PDF is read and rewritten in your browser; it never leaves your device."
+        },
+        {
+          "q": "Why does my PDF reader show a different title?",
+          "a": "Some readers show the file name in the tab unless the PDF asks for its title; the title is still in Document Properties."
+        },
+        {
+          "q": "Is the page content changed?",
+          "a": "No. Only the document information and XMP metadata change; pages, fonts, links and forms stay the same."
+        },
+        {
+          "q": "Why is the XMP metadata removed?",
+          "a": "Readers prefer XMP over the classic fields, so an old XMP packet would keep showing the old values."
+        }
+      ],
+      "ui": {
+        "suffix": "-edited",
+        "resultTitle": "Metadata updated",
+        "run": "Save PDF"
+      }
+    },
+    "remove-pdf-metadata": {
+      "name": "Remove PDF metadata",
+      "short": "Strip author, software, dates and hidden XMP data from a PDF.",
+      "metaTitle": "Remove PDF metadata — strip author, dates and XMP, free and private",
+      "metaDescription": "Remove the author, title, software, dates, XMP packets and application data hidden in a PDF before you share it. Pages, links and forms are kept. No upload: done in your browser.",
+      "keywords": [
+        "remove pdf metadata",
+        "strip pdf metadata",
+        "delete pdf author",
+        "pdf metadata remover",
+        "anonymize pdf"
+      ],
+      "howTo": [
+        "Choose a PDF and see what metadata it carries.",
+        "Remove the metadata.",
+        "Check the result and download the clean PDF."
+      ],
+      "faq": [
+        {
+          "q": "Is my PDF uploaded?",
+          "a": "No. The PDF is read and rewritten in your browser; it never leaves your device."
+        },
+        {
+          "q": "What exactly is removed?",
+          "a": "The document information (title, author, subject, keywords, software, dates and any custom entries), every XMP packet, including those on images and fonts, and application private data."
+        },
+        {
+          "q": "Does it remove names written on the pages?",
+          "a": "No. Text and images on the pages, comments and form values are content, not metadata; review them separately."
+        },
+        {
+          "q": "Why is the file sometimes smaller?",
+          "a": "Older saved versions and unused objects that were still inside the file are dropped as well."
+        }
+      ],
+      "ui": {
+        "suffix": "-clean",
+        "resultTitle": "Metadata removed",
+        "run": "Remove metadata"
       }
     }
   }
