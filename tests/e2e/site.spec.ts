@@ -16,7 +16,7 @@ test.describe("site", () => {
 
   test("home shows real counts and only released tools", async ({ page }) => {
     await page.goto("/en/");
-    await expect(page.getByText("173 tools ready to use · 327 more on the roadmap")).toBeVisible();
+    await expect(page.getByText("176 tools ready to use · 324 more on the roadmap")).toBeVisible();
     await expect(page.getByRole("link", { name: /Merge PDF/ }).first()).toBeVisible();
     // Planned tools are never links.
     await expect(page.locator('a[href*="/tools/crop-pdf-pages"]')).toHaveCount(0);
@@ -159,6 +159,14 @@ test.describe("site", () => {
     await page.getByTestId("time-input").fill("1700000000");
     await expect(page.getByTestId("time-iso")).toBeVisible();
     await expectNoSeriousA11yViolations(page);
+  });
+
+  test("no serious accessibility violations in the split, join and rename tools", async ({ page }) => {
+    for (const path of ["/en/tools/split-binary-file/", "/tr/tools/join-binary-file-chunks/", "/ru/tools/bulk-rename-files/"]) {
+      await page.goto(path);
+      await expect(page.getByTestId("file-input")).toBeAttached();
+      await expectNoSeriousA11yViolations(page);
+    }
   });
 
   test("no serious accessibility violations in the archive converters and file type detector", async ({ page }) => {

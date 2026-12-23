@@ -164,7 +164,8 @@
       "privacyBodyGenerated": "Bu araç {engine} kullanarak tamamen tarayıcınızda çalışır. Hiçbir şey gönderilmez, saklanmaz veya kimse tarafından görülmez. Sayfa yüklendikten sonra internet bağlantınızı kesseniz bile çalışmaya devam eder.",
       "noInput": "Yüklenecek bir şey yok: yalnızca ayarlar",
       "valuesInput": "Yazdığınız sayılar",
-      "privacyBodyValues": "Bu araç tamamen tarayıcınızda {engine} ile çalışır. Yazdığınız sayılar asla gönderilmez, saklanmaz veya kimse tarafından görülmez. Sayfa yüklendikten sonra internet bağlantınızı kesebilirsiniz; araç çalışmaya devam eder."
+      "privacyBodyValues": "Bu araç tamamen tarayıcınızda {engine} ile çalışır. Yazdığınız sayılar asla gönderilmez, saklanmaz veya kimse tarafından görülmez. Sayfa yüklendikten sonra internet bağlantınızı kesebilirsiniz; araç çalışmaya devam eder.",
+      "originalFile": "Yeniden oluşturulan özgün dosya"
     },
     "footer": {
       "tagline": "Tarayıcınızda çalışan ücretsiz, açık ve gizlilik odaklı araçlar.",
@@ -10173,6 +10174,230 @@
           "apk": "Android uygulaması (APK)",
           "jar": "Java arşivi (JAR)"
         }
+      }
+    },
+    "split-binary-file": {
+      "name": "Dosya böl",
+      "short": "Büyük bir dosyayı numaralı küçük parçalara ayırın.",
+      "metaTitle": "Dosya böl — büyük bir dosyayı çevrimiçi parçalara ayırın, ücretsiz",
+      "metaDescription": "Herhangi bir dosyayı seçtiğiniz boyutta veya sayıda parçaya bölün; parçalar .001, .002… diye adlandırılır ve 7-Zip, copy /b veya cat ile yeniden birleşir. Her boyutta dosya, hiçbir şey yüklenmez.",
+      "keywords": [
+        "dosya bölme",
+        "büyük dosyayı parçalara ayırma",
+        "dosya bölücü çevrimiçi",
+        "e-posta için dosya bölme",
+        "hjsplit"
+      ],
+      "howTo": [
+        "Dosyayı ekleyin.",
+        "Parça boyutunu (veya parça sayısını) seçin.",
+        "Parçaları indirin veya bir klasöre kaydedin."
+      ],
+      "faq": [
+        {
+          "q": "Parçaları nasıl yeniden birleştiririm?",
+          "a": "Bu sitedeki Dosya parçalarını birleştir aracını, 7-Zip'i (.001 dosyasını açıp Birleştir'i seçin) ya da bölmeden sonra gösterilen komutları kullanın: Windows'ta copy /b, macOS ve Linux'ta cat."
+        },
+        {
+          "q": "Boyut sınırı var mı?",
+          "a": "Pratikte yok: parçalar özgün dosyanın dilimleridir, belleğe hiçbir şey kopyalanmaz. Gigabaytlarca büyüklükteki dosyaları 1.000 parçaya kadar bölebilirsiniz."
+        },
+        {
+          "q": "Parçalar sıkıştırılıyor mu?",
+          "a": "Hayır. Özgün dosyanın birebir parçalarıdır; birleştirince aynı dosya geri gelir. Küçültmek de istiyorsanız önce ZIP oluştur veya GZIP oluştur ile sıkıştırın."
+        },
+        {
+          "q": "Dosyalarım yükleniyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda olur; hiçbir şey sunucuya gönderilmez ve sayfa yüklendikten sonra çevrimdışı da çalışır."
+        }
+      ],
+      "ui": {
+        "addFiles": "Dosya ekle",
+        "dropTitle": "Bölünecek dosyayı buraya bırakın",
+        "hint": "Her türden ve her boyutta bir dosya. Parçalar onun dilimleridir: hiçbir şey kopyalanmaz veya yüklenmez.",
+        "splitBy": "Bölme ölçütü",
+        "by": {
+          "size": "Parça boyutu",
+          "count": "Parça sayısı"
+        },
+        "partSize": "Her parçanın boyutu",
+        "unit": "Birim",
+        "parts": "Parça sayısı",
+        "preview": {
+          "one": "En fazla {size} boyutunda {count} parça",
+          "other": "En fazla {size} boyutunda {count} parça"
+        },
+        "errors": {
+          "too_small": "Parçalar en az {min} olmalı.",
+          "too_many": "Bu, {max} parçadan fazlası demek. Daha büyük parçalar seçin.",
+          "one_part": "Dosya tek parçaya sığıyor: daha küçük veya daha çok parça seçin."
+        },
+        "action": "Böl",
+        "resultTitle": {
+          "one": "{count} parça hazır",
+          "other": "{count} parça hazır"
+        },
+        "resultHint": "Parçaları tek tek indirin veya hepsini bir klasöre kaydedin.",
+        "noFolder": "Tarayıcınız bir klasöre kaydedemiyor; parçaları tek tek indirin. Chrome ve Edge hepsini birden kaydedebilir.",
+        "change": "Bölmeyi değiştir",
+        "moreParts": "…ve {count} parça daha. Hepsini almak için “Tümünü bir klasöre kaydet”i kullanın.",
+        "joinTitle": "Parçaları birleştirme",
+        "joinHint": "Tüm parçaları tek bir klasöre koyun ve bu sitedeki Dosya parçalarını birleştir aracını, 7-Zip'i ya da o klasörde şu komutlardan birini kullanın:"
+      }
+    },
+    "join-binary-file-chunks": {
+      "name": "Dosya parçalarını birleştir",
+      "short": "Bölünmüş parçaları (.001, .002…) yeniden tek dosyada birleştirin.",
+      "metaTitle": "Dosya parçalarını birleştir — .001 .002 bölünmüş dosyaları çevrimiçi birleştirin",
+      "metaDescription": ".001, .002… ya da .part1, .part2 olarak bölünmüş dosyaları doğru sırayla ve eksik parça kontrolüyle yeniden birleştirin. Her boyut, hiçbir şey yüklenmez.",
+      "keywords": [
+        "bölünmüş dosya birleştirme",
+        "001 dosyalarını birleştirme",
+        "dosya parçalarını birleştir",
+        ".001 .002 birleştirme",
+        "parçalı dosya birleştirme"
+      ],
+      "howTo": [
+        "Tüm parçaları ekleyin.",
+        "Sırayı ve uyarıları kontrol edin.",
+        "Birleştirin ve dosyayı indirin."
+      ],
+      "faq": [
+        {
+          "q": "Hangi parça adları anlaşılıyor?",
+          "a": "Adın sonundaki bir numara: movie.mp4.001, backup.part2, data_03 veya file-4. Parçalar bu numaraya göre sıralanır; yani .010, .001'den değil .009'dan sonra gelir."
+        },
+        {
+          "q": "Bir parça eksikse ne olur?",
+          "a": "Numaralardaki boşluklar birleştirmeden önce gösterilir. Tüm parçaları olmadan birleştirilen dosya bozuk olur; önce eksikleri bulun."
+        },
+        {
+          "q": "RAR veya 7-Zip ciltlerini birleştirebilir mi?",
+          "a": "Düz bölünmüş dosyaları birleştirir; 7-Zip'in .001 ile yaptığı “Ciltlere böl” çıktısı da budur. Çok ciltli RAR arşivleri (.part1.rar) bir arşiv programıyla açılmalıdır."
+        },
+        {
+          "q": "Dosyalarım yükleniyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda olur; hiçbir şey sunucuya gönderilmez ve sayfa yüklendikten sonra çevrimdışı da çalışır."
+        }
+      ],
+      "ui": {
+        "addFiles": "Parça ekle",
+        "dropTitle": "Birleştirilecek parçaları buraya bırakın",
+        "hint": "movie.mp4.001, .002…, backup.part1 veya data_01 gibi parçalar numaralarına göre sıralanır.",
+        "partsCount": {
+          "one": "{count} parça",
+          "other": "{count} parça"
+        },
+        "warnings": {
+          "missing": "Eksik parçalar var gibi görünüyor: {list}.",
+          "duplicates": "Bu parça numaraları birden çok kez geçiyor: {list}.",
+          "mixed": "Parçaların adları farklı: aynı dosyaya ait olduklarını kontrol edin.",
+          "startsLate": "İlk parça 1 (veya 0) numaralı değil: önceki parçalar eksik olabilir.",
+          "unnumbered": {
+            "one": "{count} dosyanın parça numarası yok; sona eklenir.",
+            "other": "{count} dosyanın parça numarası yok; sona eklenir."
+          }
+        },
+        "outputName": "Birleştirilen dosyanın adı",
+        "action": "Birleştir",
+        "resultTitle": "Dosyanız hazır"
+      }
+    },
+    "bulk-rename-files": {
+      "name": "Toplu dosya yeniden adlandırma",
+      "short": "Birçok dosyayı bul-değiştir, numaralandırma ve daha fazlasıyla tek seferde yeniden adlandırın.",
+      "metaTitle": "Toplu dosya yeniden adlandırma — önizlemeli çevrimiçi toplu ad değiştirme",
+      "metaDescription": "Birçok dosyayı tek seferde yeniden adlandırın: bul ve değiştir (düzenli ifadelerle), numara, ön ek ve son ek ekleme, harf durumu ve uzantı değiştirme. Canlı önizleme; yeniden adlandırılmış kopyalar ZIP olarak veya bir klasöre. Gizli, tarayıcınızda.",
+      "keywords": [
+        "toplu dosya adı değiştirme",
+        "çoklu dosya yeniden adlandırma",
+        "dosya adlarına numara ekleme",
+        "toplu fotoğraf adı değiştirme",
+        "dosya adı değiştirici"
+      ],
+      "howTo": [
+        "Dosyaları veya bir klasörü ekleyin.",
+        "Kuralları ayarlayın ve önizlemeyi kontrol edin.",
+        "Yeniden adlandırılan dosyaları ZIP olarak indirin veya bir klasöre kaydedin."
+      ],
+      "faq": [
+        {
+          "q": "Özgün dosyalarım yeniden adlandırılıyor mu?",
+          "a": "Hayır. Bir web sayfası diskinizdeki dosyaların adını değiştiremez; yeniden adlandırılmış kopyaları alırsınız: bir ZIP içinde ya da seçtiğiniz bir klasöre yazılmış olarak (Chrome ve Edge)."
+        },
+        {
+          "q": "Kurallar hangi sırayla uygulanıyor?",
+          "a": "Önce bul ve değiştir, sonra harf durumu, boşluklar, numaralandırma, başa ve sona eklenen metin, en son da uzantı. Uzantı yalnızca uzantı ayarıyla değişir."
+        },
+        {
+          "q": "İki dosya aynı adı alırsa ne olur?",
+          "a": "İkincisinin uzantısından önce “ (2)”, üçüncüsüne “ (3)” eklenir; böylece hiçbir dosya kaybolmaz. Windows, macOS veya Linux'un adlarda izin vermediği karakterler _ ile değiştirilir."
+        },
+        {
+          "q": "Dosyalarım yükleniyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda olur; hiçbir şey sunucuya gönderilmez ve sayfa yüklendikten sonra çevrimdışı da çalışır."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Yeniden adlandırılacak dosyaları buraya bırakın",
+        "find": "Bul",
+        "replace": "Şununla değiştir",
+        "matchCase": "Büyük/küçük harf duyarlı",
+        "regex": "Düzenli ifade",
+        "prefix": "Başa ekle",
+        "suffix": "Sona ekle (uzantıdan önce)",
+        "caseLabel": "Harf durumu",
+        "caseModes": {
+          "keep": "Koru",
+          "lower": "küçük harf",
+          "upper": "BÜYÜK HARF",
+          "title": "Baş Harfler Büyük"
+        },
+        "spacesLabel": "Boşluklar",
+        "spaceModes": {
+          "keep": "Koru",
+          "underscore": "_ ile değiştir",
+          "dash": "- ile değiştir",
+          "remove": "Kaldır"
+        },
+        "extensionLabel": "Uzantı",
+        "extensionModes": {
+          "keep": "Koru",
+          "lower": "küçük harf",
+          "upper": "BÜYÜK HARF",
+          "set": "Şuna değiştir…",
+          "remove": "Kaldır"
+        },
+        "newExtension": "Yeni uzantı",
+        "numbering": "Numara ekle",
+        "position": "Konum",
+        "positions": {
+          "prefix": "Addan önce",
+          "suffix": "Addan sonra",
+          "replace": "Adın yerine"
+        },
+        "start": "Başlangıç",
+        "step": "Artış",
+        "digits": "Basamak",
+        "separator": "Ayırıcı",
+        "orderLabel": "Sıra (numaralandırma için)",
+        "orders": {
+          "added": "Eklendiği sıra",
+          "name": "Ada göre",
+          "modified": "Değiştirilme tarihine göre",
+          "size": "Boyuta göre"
+        },
+        "badRegex": "Düzenli ifade geçerli değil: {detail}",
+        "changedCount": {
+          "one": "{count} dosya yeniden adlandırılacak.",
+          "other": "{count} dosya yeniden adlandırılacak."
+        },
+        "preview": "Yeni adların önizlemesi",
+        "before": "Şimdiki ad",
+        "after": "Yeni ad",
+        "downloadZip": "ZIP olarak indir",
+        "note": "Özgün dosyalarınız değişmez: tarayıcılar diskinizdeki dosyaları yeniden adlandıramaz. Yeniden adlandırılmış kopyaları bir ZIP içinde (sıkıştırılmadan) ya da seçtiğiniz bir klasöre yazılmış olarak alırsınız. Klasör yapısı korunur.",
+        "csv": "Eski ve yeni adlar (CSV)"
       }
     }
   }
