@@ -65,10 +65,11 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **Compress WebP, Image to grayscale PNG, Round image corners, Add border to image** | ✅ released |
 | **Image to Base64, Base64 to image, Image color picker** | ✅ released |
 | **View EXIF metadata, Remove EXIF metadata** | ✅ released |
+| **SVG to PNG, SVG to JPG, SVG to WebP** | ✅ released |
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **200** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **300**.
+Released tools: **203** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **297**.
 
 | Tool | What it does |
 |---|---|
@@ -88,6 +89,7 @@ Released tools: **200** (PDF, PDF conversion, images, archives, text, developer,
 | Compress WebP, grayscale PNG, round corners, border | WebP never made bigger; corners transparent (JPG becomes PNG); border added outside, transparency inside kept |
 | Image ⇄ Base64, color picker | Data URI, HTML, CSS or Markdown snippets; pasted data checked by content; exact full-size pixel colors as HEX, RGB, HSL, keyboard picking |
 | View and remove EXIF | Camera, exposure, dates, GPS, serials, thumbnails with a privacy summary; lossless removal from JPG, PNG and WebP, keeping orientation and color profile by default |
+| SVG to PNG / JPG / WebP | Drawn directly at 1×, 2×, 4× or any width (sharp, not upscaled); transparent or colored background; scripts and linked resources never load |
 | Resize image | JPG/PNG/WebP by percent, width, height, box or exact size; batch, keeps format |
 | Crop image | Draggable frame, aspect presets, exact pixels, keyboard support |
 | Compress JPG | Quality and optional longest side; never makes a file bigger |

@@ -46,6 +46,31 @@ const imageFiles = (kinds: readonly (keyof typeof IMAGE_EXTENSIONS)[], maxFiles 
   maxFileBytes: 50 * MB,
   maxTotalBytes: maxFiles === 1 ? 50 * MB : 500 * MB,
 });
+const SVG_INPUT: ToolDefinition["input"] = {
+  type: "files",
+  kinds: ["svg"],
+  extensions: [".svg"],
+  mimeTypes: ["image/svg+xml"],
+  minFiles: 1,
+  maxFiles: 100,
+  maxFileBytes: 10 * MB,
+  maxTotalBytes: 200 * MB,
+};
+const SVG_ENGINE: ToolDefinition["engine"] = { library: "Browser SVG renderer · Canvas API · fflate 0.8.4", license: "Web standard · MIT", worker: false };
+const svgTool = (id: string, slug: string, fmt: "png" | "jpeg" | "webp", related: string[]): ToolDefinition => ({
+  id,
+  slug,
+  category: "image-conversion",
+  status: "released",
+  processing: "local",
+  privacyVerified: true, // tests/e2e/svg-to-raster.spec.ts
+  icon: "FileImage",
+  input: SVG_INPUT,
+  output: { type: "file", mimeType: `image/${fmt}`, extension: fmt === "jpeg" ? ".jpg" : `.${fmt}` },
+  engine: SVG_ENGINE,
+  related,
+  tests: ["tests/unit/image-svg.test.ts", "tests/e2e/svg-to-raster.spec.ts"],
+});
 const imageToolTests = (slug: string) => ["tests/unit/image-geometry.test.ts", `tests/e2e/${slug}.spec.ts`];
 const pageToolTests = (slug: string) => [
   "tests/unit/page-ops.engine.test.ts",
@@ -628,6 +653,9 @@ export const TOOLS: readonly ToolDefinition[] = [
     related: ["view-exif-metadata", "compress-jpg", "resize-image", "rotate-image"],
     tests: ["tests/unit/image-metadata.test.ts", "tests/e2e/image-metadata.spec.ts"],
   },
+  svgTool("T066", "svg-to-png", "png", ["svg-to-jpg", "svg-to-webp", "resize-image", "png-to-jpg"]),
+  svgTool("T067", "svg-to-jpg", "jpeg", ["svg-to-png", "svg-to-webp", "compress-jpg", "resize-image"]),
+  svgTool("T068", "svg-to-webp", "webp", ["svg-to-png", "svg-to-jpg", "compress-webp", "resize-image"]),
   {
     id: "T101",
     slug: "create-zip",

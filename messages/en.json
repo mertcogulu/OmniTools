@@ -1078,6 +1078,25 @@
       "keepColor": "Keep color profile",
       "keepColorHint": "Keeps colors exact (for example on iPhone photos); a profile holds no personal data.",
       "losslessNote": "The pixels are copied unchanged: no re-compression, no quality loss."
+    },
+    "svgRaster": {
+      "accepted": "SVG files, up to 10 MB each — checked by content.",
+      "notSvg": "This isn't an SVG file.",
+      "guessed": "no size in the file, using 300 × 150",
+      "size": "Output size",
+      "original": "Original size",
+      "customWidth": "Width",
+      "widthLabel": "Output width in pixels",
+      "transparent": "Transparent background",
+      "background": "Background color",
+      "jpegNote": "JPG has no transparency, so transparent areas get this color.",
+      "quality": "Quality",
+      "tooBig": "The output would be larger than {side} pixels on a side or {pixels} megapixels. Choose a smaller size.",
+      "tainted": "Your browser won't export this SVG (it contains HTML via <foreignObject>). Try Chrome or Firefox.",
+      "downloadAll": "Download all (ZIP)",
+      "changeSettings": "Change settings",
+      "skipInvalid": "Files that aren't valid SVGs are skipped.",
+      "safeNote": "Each SVG is drawn as a plain image: scripts don't run, and fonts or images it links to on the web are not loaded."
     }
   },
   "home": {
@@ -11519,6 +11538,135 @@
         "resultTitle": "Your cleaned photos are ready",
         "suffix": "clean",
         "zipName": "clean-photos"
+      }
+    },
+    "svg-to-png": {
+      "name": "SVG to PNG",
+      "short": "Turn SVG vector graphics into PNG images at any size.",
+      "metaTitle": "SVG to PNG converter — online, sharp at any size, private",
+      "metaDescription": "Convert SVG files to PNG in your browser at the original size, 2×, 4× or any width. PNG keeps transparent areas, which suits logos and icons. Batch with ZIP download, no upload.",
+      "keywords": [
+        "svg to png",
+        "convert svg to png",
+        "svg to png online",
+        "svg png converter",
+        "export svg as png"
+      ],
+      "howTo": [
+        "Add one or more SVG files.",
+        "Choose the size and background.",
+        "Convert and download the PNG files, or all of them as one ZIP."
+      ],
+      "faq": [
+        {
+          "q": "Are my SVG files uploaded?",
+          "a": "No. Your browser draws and converts them on your device; nothing is sent to a server."
+        },
+        {
+          "q": "Will the PNG be blurry?",
+          "a": "No. It isn't scaled up afterwards: the SVG is drawn directly at the size you choose, so 2× or 4× gives sharp results for high-resolution screens."
+        },
+        {
+          "q": "Why does the text look different?",
+          "a": "Fonts the SVG links to on the web are not loaded, for privacy. Text uses fonts installed on your device, or convert the text to outlines in your design app first."
+        },
+        {
+          "q": "What size is \"original\"?",
+          "a": "The width and height written in the SVG (converted from units like pt or mm at 96 pixels per inch), or its viewBox. Without either, browsers use 300 × 150."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Drop SVG files here",
+        "addFiles": "Add SVG files",
+        "action": "Convert to PNG",
+        "resultTitle": "Your PNG images are ready",
+        "zipName": "svg-to-png"
+      }
+    },
+    "svg-to-jpg": {
+      "name": "SVG to JPG",
+      "short": "Turn SVG vector graphics into JPG images at any size.",
+      "metaTitle": "SVG to JPG converter — online, sharp at any size, private",
+      "metaDescription": "Convert SVG files to JPG in your browser at the original size, 2×, 4× or any width. JPG has no transparency, so choose the color that fills transparent areas (white by default). Batch with ZIP download, no upload.",
+      "keywords": [
+        "svg to jpg",
+        "convert svg to jpg",
+        "svg to jpg online",
+        "svg jpg converter",
+        "export svg as jpg"
+      ],
+      "howTo": [
+        "Add one or more SVG files.",
+        "Choose the size, quality and background.",
+        "Convert and download the JPG files, or all of them as one ZIP."
+      ],
+      "faq": [
+        {
+          "q": "Are my SVG files uploaded?",
+          "a": "No. Your browser draws and converts them on your device; nothing is sent to a server."
+        },
+        {
+          "q": "Will the JPG be blurry?",
+          "a": "No. It isn't scaled up afterwards: the SVG is drawn directly at the size you choose, so 2× or 4× gives sharp results for high-resolution screens."
+        },
+        {
+          "q": "Why does the text look different?",
+          "a": "Fonts the SVG links to on the web are not loaded, for privacy. Text uses fonts installed on your device, or convert the text to outlines in your design app first."
+        },
+        {
+          "q": "What size is \"original\"?",
+          "a": "The width and height written in the SVG (converted from units like pt or mm at 96 pixels per inch), or its viewBox. Without either, browsers use 300 × 150."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Drop SVG files here",
+        "addFiles": "Add SVG files",
+        "action": "Convert to JPG",
+        "resultTitle": "Your JPG images are ready",
+        "zipName": "svg-to-jpg"
+      }
+    },
+    "svg-to-webp": {
+      "name": "SVG to WebP",
+      "short": "Turn SVG vector graphics into WebP images at any size.",
+      "metaTitle": "SVG to WebP converter — online, sharp at any size, private",
+      "metaDescription": "Convert SVG files to WebP in your browser at the original size, 2×, 4× or any width. WebP files are usually smaller than PNG or JPG at the same quality, and keep transparency. Batch with ZIP download, no upload.",
+      "keywords": [
+        "svg to webp",
+        "convert svg to webp",
+        "svg to webp online",
+        "svg webp converter",
+        "export svg as webp"
+      ],
+      "howTo": [
+        "Add one or more SVG files.",
+        "Choose the size, quality and background.",
+        "Convert and download the WebP files, or all of them as one ZIP."
+      ],
+      "faq": [
+        {
+          "q": "Are my SVG files uploaded?",
+          "a": "No. Your browser draws and converts them on your device; nothing is sent to a server."
+        },
+        {
+          "q": "Will the WebP be blurry?",
+          "a": "No. It isn't scaled up afterwards: the SVG is drawn directly at the size you choose, so 2× or 4× gives sharp results for high-resolution screens."
+        },
+        {
+          "q": "Why does the text look different?",
+          "a": "Fonts the SVG links to on the web are not loaded, for privacy. Text uses fonts installed on your device, or convert the text to outlines in your design app first."
+        },
+        {
+          "q": "What size is \"original\"?",
+          "a": "The width and height written in the SVG (converted from units like pt or mm at 96 pixels per inch), or its viewBox. Without either, browsers use 300 × 150."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Drop SVG files here",
+        "addFiles": "Add SVG files",
+        "action": "Convert to WebP",
+        "resultTitle": "Your WebP images are ready",
+        "zipName": "svg-to-webp"
       }
     }
   }
