@@ -11,6 +11,7 @@
  *   which avoids the aliasing a single large step causes in some browsers.
  */
 import { ToolError } from "@/lib/validation/errors";
+import { applyFilter, orientMatrix, rotatedSize, type PixelFilter, type Rotation } from "./filters";
 import { fitsCanvas, MAX_INPUT_PIXELS, MIME, type OutputFormat, type Rect, type Size } from "./geometry";
 
 export interface ImageJob {
@@ -24,8 +25,15 @@ export interface ImageJob {
   background?: string;
   /** Region of the upright image to keep. */
   crop?: Rect;
-  /** Output size; defaults to the (cropped) image size. */
+  /** Output size before rotating; defaults to the (cropped) image size. */
   size?: Size;
+  /** Quarter turns clockwise, after cropping and resizing. */
+  rotate?: Rotation;
+  /** Mirror left–right / top–bottom (before rotating). */
+  flipX?: boolean;
+  flipY?: boolean;
+  /** Colour change applied to the finished pixels. */
+  filter?: PixelFilter;
 }
 
 export interface ImageResult {
@@ -89,7 +97,9 @@ export async function processImage(job: ImageJob): Promise<ImageResult> {
     if (bitmap.width * bitmap.height > MAX_INPUT_PIXELS) throw new ToolError("image_too_large");
     const crop = job.crop ?? { x: 0, y: 0, width: bitmap.width, height: bitmap.height };
     const target = job.size ?? { width: crop.width, height: crop.height };
-    if (!fitsCanvas(target)) throw new ToolError("output_too_large");
+    const rotate = job.rotate ?? 0;
+    const final = rotatedSize(target, rotate);
+    if (!fitsCanvas(final)) throw new ToolError("output_too_large");
 
     // Step down by halves while the remaining factor is above 2.
     let source: CanvasImageSource = bitmap;
@@ -109,18 +119,25 @@ export async function processImage(job: ImageJob): Promise<ImageResult> {
       [sx, sy, sw, sh] = [0, 0, w, h];
     }
 
-    const out = makeCanvas(target.width, target.height);
+    const out = makeCanvas(final.width, final.height);
     const ctx = context(out);
     if (job.format === "jpeg" || job.background) {
       ctx.fillStyle = job.background ?? "#ffffff";
-      ctx.fillRect(0, 0, target.width, target.height);
+      ctx.fillRect(0, 0, final.width, final.height);
     }
+    if (rotate || job.flipX || job.flipY) ctx.setTransform(...orientMatrix(target, rotate, !!job.flipX, !!job.flipY));
     ctx.drawImage(source, sx, sy, sw, sh, 0, 0, target.width, target.height);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
     if (step) step.width = step.height = 0;
+    if (job.filter) {
+      const pixels = ctx.getImageData(0, 0, final.width, final.height);
+      applyFilter(pixels.data, job.filter);
+      ctx.putImageData(pixels, 0, 0);
+    }
 
     const blob = await encode(out, job.format, job.format === "png" ? undefined : job.quality);
     out.width = out.height = 0;
-    return { buffer: await blob.arrayBuffer(), width: target.width, height: target.height, mime: blob.type };
+    return { buffer: await blob.arrayBuffer(), width: final.width, height: final.height, mime: blob.type };
   } finally {
     bitmap.close();
   }

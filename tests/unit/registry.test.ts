@@ -77,7 +77,7 @@ describe("tool registry", () => {
       // Images to PDF (ImagesToPdfTool).
       ["jpg-to-pdf", "png-to-pdf"],
       // Image tools (ImageTool).
-      ["jpg-to-png", "png-to-jpg", "resize-image", "crop-image", "compress-jpg", "jpg-to-webp", "png-to-webp", "webp-to-jpg", "webp-to-png", "bmp-to-png", "gif-to-png"],
+      ["jpg-to-png", "png-to-jpg", "resize-image", "crop-image", "compress-jpg", "jpg-to-webp", "png-to-webp", "webp-to-jpg", "webp-to-png", "bmp-to-png", "gif-to-png", "rotate-image", "flip-image", "convert-image-to-grayscale", "invert-image-colors"],
       // GCD and LCM (GcdLcmTool).
       ["gcd-calculator", "lcm-calculator"],
       // Primes (PrimeTool).

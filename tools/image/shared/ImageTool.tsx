@@ -19,6 +19,7 @@ import { sniffBlob } from "@/lib/validation/signatures";
 import { zipFiles } from "@/tools/pdf/shared/zip";
 import type { ToolUiProps } from "@/tools/types";
 import { ImageProcessor } from "./client";
+import { rotatedSize, type Rotation } from "./filters";
 import {
   capLongestSide,
   centredRect,
@@ -36,7 +37,7 @@ import {
   type Size,
 } from "./geometry";
 
-export type ImageToolMode = "to-png" | "to-jpg" | "to-webp" | "resize" | "compress" | "crop";
+export type ImageToolMode = "to-png" | "to-jpg" | "to-webp" | "resize" | "compress" | "crop" | "rotate" | "flip" | "grayscale" | "invert";
 
 type ImageKind = "jpeg" | "png" | "webp" | "gif" | "bmp";
 const IMAGE_KINDS: readonly string[] = ["jpeg", "png", "webp", "gif", "bmp"];
@@ -44,6 +45,9 @@ const KIND_LABEL: Record<ImageKind, string> = { jpeg: "JPG", png: "PNG", webp: "
 const KIND_MIME: Record<ImageKind, string> = { jpeg: "image/jpeg", png: "image/png", webp: "image/webp", gif: "image/gif", bmp: "image/bmp" };
 /** Modes whose output name is the input's with a new extension, and whose size never changes. */
 const CONVERT_MODES: readonly ImageToolMode[] = ["to-png", "to-jpg", "to-webp"];
+/** Modes whose output size differs from the input's, shown as "→ W × H". */
+const SIZE_MODES: readonly ImageToolMode[] = ["resize", "compress", "crop", "rotate"];
+type FlipAxis = "x" | "y" | "both";
 
 interface Output {
   url: string;
@@ -119,6 +123,8 @@ export function ImageTool({ mode, slug, input, messages: toolMessages }: ToolUiP
   const [maxSide, setMaxSide] = useState<(typeof MAX_SIDES)[number]>(0);
   const [aspect, setAspect] = useState("free");
   const [crop, setCrop] = useState<Rect | null>(null);
+  const [rotation, setRotation] = useState<Exclude<Rotation, 0>>(90);
+  const [flip, setFlip] = useState<FlipAxis>("x");
 
   const processorRef = useRef<ImageProcessor | null>(null);
   const abortRef = useRef<AbortController | null>(null);
@@ -268,6 +274,20 @@ export function ImageTool({ mode, slug, input, messages: toolMessages }: ToolUiP
     if (mode === "crop") return crop ? { width: crop.width, height: crop.height } : null;
     return item.size;
   };
+  /** The size shown for an item's result: after rotating, when the mode rotates. */
+  const shownSize = (item: Item): Size | null => {
+    const target = targetFor(item);
+    return target && mode === "rotate" ? rotatedSize(target, rotation) : target;
+  };
+  /** CSS preview of rotate, flip and filter modes on the thumbnails. */
+  const previewStyle =
+    mode === "rotate"
+      ? { transform: `rotate(${rotation}deg)` }
+      : mode === "flip"
+        ? { transform: `scale(${flip === "y" ? 1 : -1}, ${flip === "x" ? 1 : -1})` }
+        : mode === "grayscale" || mode === "invert"
+          ? { filter: `${mode}(1)` }
+          : undefined;
 
   const oversized = valid.some((x) => {
     const target = targetFor(x);
@@ -305,6 +325,10 @@ export function ImageTool({ mode, slug, input, messages: toolMessages }: ToolUiP
             background: fmt === "jpeg" ? background : undefined,
             crop: mode === "crop" && crop ? crop : undefined,
             size: target,
+            rotate: mode === "rotate" ? rotation : undefined,
+            flipX: mode === "flip" && flip !== "y",
+            flipY: mode === "flip" && flip !== "x",
+            filter: mode === "grayscale" || mode === "invert" ? mode : undefined,
           },
           controller.signal,
         );
@@ -470,7 +494,7 @@ export function ImageTool({ mode, slug, input, messages: toolMessages }: ToolUiP
                     <ImageIcon size={22} aria-hidden="true" className="text-danger" />
                   ) : (
                     // eslint-disable-next-line @next/next/no-img-element -- local blob: preview
-                    <img src={item.url} alt="" className="max-h-full max-w-full object-contain" draggable={false} />
+                    <img src={item.url} alt="" className="max-h-full max-w-full object-contain transition-transform" style={previewStyle} draggable={false} />
                   )}
                 </div>
                 <div className="min-w-0 flex-1">
@@ -483,10 +507,10 @@ export function ImageTool({ mode, slug, input, messages: toolMessages }: ToolUiP
                       <>
                         {" "}
                         · {item.size.width} × {item.size.height} px
-                        {!CONVERT_MODES.includes(mode) && targetFor(item) && (
+                        {SIZE_MODES.includes(mode) && shownSize(item) && (
                           <>
                             {" "}
-                            → {targetFor(item)!.width} × {targetFor(item)!.height} px
+                            → {shownSize(item)!.width} × {shownSize(item)!.height} px
                           </>
                         )}
                       </>
@@ -544,8 +568,36 @@ export function ImageTool({ mode, slug, input, messages: toolMessages }: ToolUiP
       {items.length > 0 && (
         <div className="card space-y-5 p-4 sm:p-5">
           {mode === "to-png" && <p className="text-muted text-sm">{accept.includes("jpeg") ? t.pngNote : t.losslessNote}</p>}
-          {accept.includes("gif") && <p className="text-muted text-sm">{t.gifNote}</p>}
+          {(accept.join() === "gif" || valid.some((x) => x.kind === "gif")) && <p className="text-muted text-sm">{t.gifNote}</p>}
           {mode === "to-webp" && <p className="text-muted text-sm">{t.webpNote}</p>}
+
+          {mode === "rotate" && (
+            <fieldset disabled={working}>
+              <legend className="mb-2 text-sm font-semibold">{t.rotateBy}</legend>
+              <div className="flex flex-wrap gap-x-5 gap-y-2">
+                {([90, 180, 270] as const).map((r) => (
+                  <label key={r} className="flex items-center gap-2 text-sm">
+                    <input type="radio" name="rotation" checked={rotation === r} onChange={() => setRotation(r)} className="accent-[var(--color-accent)] size-4" />
+                    {t.rotations[r]}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          )}
+
+          {mode === "flip" && (
+            <fieldset disabled={working}>
+              <legend className="mb-2 text-sm font-semibold">{t.flipLabel}</legend>
+              <div className="flex flex-wrap gap-x-5 gap-y-2">
+                {(["x", "y", "both"] as const).map((f) => (
+                  <label key={f} className="flex items-center gap-2 text-sm">
+                    <input type="radio" name="flip" checked={flip === f} onChange={() => setFlip(f)} className="accent-[var(--color-accent)] size-4" />
+                    {t.flips[f]}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          )}
 
           {mode === "resize" && (
             <fieldset disabled={working} className="space-y-3">

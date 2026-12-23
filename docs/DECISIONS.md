@@ -803,3 +803,14 @@ named .webp, the encoder already refuses a mismatched result (`unsupported_outpu
 tools say which browsers can save WebP. The PNG note no longer says the PNG is "larger than the JPG"
 when the input isn't a JPG.
 
+## D-058 — Rotate, flip, grayscale and invert (2026-12-23)
+Four image edits (T078, T079, T090, T091) are new modes of the D-016 image tool. Rotation and
+flipping are one canvas transform (`orientMatrix` in `tools/image/shared/filters.ts`), applied
+after the photo is turned upright from its camera orientation, so what the thumbnail shows is what
+is rotated; quarter turns are exact, so PNG results are pixel-for-pixel. Grayscale uses the Rec. 709
+luma weights and invert replaces each channel by 255 minus it; both run on `getImageData` in the
+image worker rather than through the canvas `filter` property, so the numbers are exact, unit-tested
+and the same in every browser, and both keep alpha. The output keeps the input's format (GIF and BMP become PNG, as in
+D-057). Thumbnails preview the edit with CSS. The GIF note now shows only on the GIF tool or when a
+GIF is added.
+
