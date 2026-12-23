@@ -14,7 +14,6 @@ export function SiteHeader({ locale }: { locale: Locale }) {
   const m = getMessages(locale);
   const links = [
     { href: routes.allTools(locale), label: m.common.nav.allTools },
-    { href: routes.roadmap(locale), label: m.common.nav.roadmap },
     { href: routes.about(locale), label: m.common.nav.about },
   ];
   return (

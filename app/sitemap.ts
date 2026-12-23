@@ -23,7 +23,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...entry(routes.home),
     ...entry(routes.allTools),
-    ...entry(routes.roadmap),
     ...entry(routes.about),
     ...CATEGORIES.filter((c) => getReleasedToolsInCategory(c.id).length > 0).flatMap((c) =>
       entry((l) => routes.category(l, c.id)),

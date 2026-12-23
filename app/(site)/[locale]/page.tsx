@@ -12,7 +12,7 @@ import { format, plural } from "@/lib/i18n/format";
 import { getMessages, getToolMessages } from "@/lib/i18n/messages";
 import { routes } from "@/lib/i18n/paths";
 import { resolveLocale } from "@/lib/i18n/server";
-import { CATEGORIES, getCategoryStats, getReleasedTools } from "@/lib/registry";
+import { getActiveCategories, getReleasedTools, getReleasedToolsInCategory } from "@/lib/registry";
 import { buildSearchIndex } from "@/lib/search/index-builder";
 import { pageMetadata } from "@/lib/seo";
 
@@ -29,8 +29,6 @@ export default async function HomePage({ params }: Props) {
   const locale = await resolveLocale(params);
   const m = getMessages(locale);
   const released = getReleasedTools();
-  const stats = getCategoryStats();
-  const plannedTotal = stats.reduce((n, s) => n + s.planned, 0);
 
   const dropTargets = released.flatMap((t) => {
     const tm = getToolMessages(locale, t.slug);
@@ -77,10 +75,7 @@ export default async function HomePage({ params }: Props) {
           <div>
             <h2 id="available-title" className="text-2xl font-bold tracking-tight">{m.home.availableTitle}</h2>
             <p className="text-muted mt-1 text-sm">
-              {format(m.home.availableSubtitle, {
-                released: plural(locale, released.length, m.common.counts.tools),
-                planned: plannedTotal,
-              })}
+              {format(m.home.availableSubtitle, { released: plural(locale, released.length, m.common.counts.tools) })}
             </p>
           </div>
           <Link href={routes.allTools(locale)} className="text-accent-text inline-flex items-center gap-1 text-sm font-semibold">
@@ -99,18 +94,15 @@ export default async function HomePage({ params }: Props) {
       <section className="container-page mt-14" aria-labelledby="categories-title">
         <h2 id="categories-title" className="text-2xl font-bold tracking-tight">{m.home.categoriesTitle}</h2>
         <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {CATEGORIES.map((c) => {
-            const s = stats.find((x) => x.id === c.id)!;
-            return (
-              <li key={c.id}>
-                <CategoryCard category={c} locale={locale} released={s.released} planned={s.planned} />
-              </li>
-            );
-          })}
+          {getActiveCategories().map((c) => (
+            <li key={c.id}>
+              <CategoryCard category={c} locale={locale} released={getReleasedToolsInCategory(c.id).length} />
+            </li>
+          ))}
         </ul>
       </section>
 
-      <section className="container-page mt-14 grid gap-4 lg:grid-cols-2">
+      <section className="container-page mt-14">
         <div className="card p-6">
           <h2 className="text-xl font-bold">{m.home.privacyTitle}</h2>
           <ul className="mt-4 space-y-2.5">
@@ -123,13 +115,6 @@ export default async function HomePage({ params }: Props) {
           </ul>
           <Link href={routes.about(locale)} className="text-accent-text mt-4 inline-flex items-center gap-1 text-sm font-semibold">
             {m.common.nav.about} <ArrowRight size={16} aria-hidden="true" />
-          </Link>
-        </div>
-        <div className="card p-6">
-          <h2 className="text-xl font-bold">{m.home.roadmapTitle}</h2>
-          <p className="text-muted mt-3">{m.home.roadmapBody}</p>
-          <Link href={routes.roadmap(locale)} className="btn btn-secondary mt-5">
-            {m.home.roadmapLink} <ArrowRight size={16} aria-hidden="true" />
           </Link>
         </div>
       </section>

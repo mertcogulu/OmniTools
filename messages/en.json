@@ -1375,7 +1375,7 @@
     "universalUnknown": "We don't have a tool for this file type yet.",
     "universalSuggestions": "Tools for these files",
     "availableTitle": "Available tools",
-    "availableSubtitle": "{released} ready to use · {planned} more on the roadmap",
+    "availableSubtitle": "{released} ready to use",
     "categoriesTitle": "Browse by category",
     "privacyTitle": "Private by design",
     "privacyPoints": [

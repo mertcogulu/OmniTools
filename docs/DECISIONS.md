@@ -1062,3 +1062,13 @@ only from a plain email address (no `?`, `&` or `=`, so no extra mailto: headers
 text. "Copy signature" writes text/html and text/plain with the Clipboard API, falling back to
 copying the preview selection. Logos and photos are left out: recipients only see images hosted
 online, and the tool uploads nothing. The preview is always on white, as in most email programs.
+
+## D-081 — No public roadmap on the site (2026-12-23)
+The owner decided that the site shows only what works: visitors come to get a task done, not to
+read our plans. The roadmap page, its links in the header, footer and search, the "N more on the
+roadmap" count on the home page and the planned-tool lists on category pages are removed.
+Categories without a released tool are hidden everywhere (home, footer, sitemap) and have no page;
+each appears on its own once its first tool ships. The backlog stays in the repository
+(catalog/tool-catalog.json, docs/FEATURES.md, docs/ROADMAP.md) and the README counts, for us
+only. `/roadmap/` now returns 404; nothing was published, so no redirect is needed. The `planned`
+prop of CategoryCard and the unused message keys stay for older callers and are ignored.

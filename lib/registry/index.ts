@@ -30,6 +30,11 @@ export function getPlannedInCategory(category: CategoryId): CatalogEntry[] {
   return catalogEntriesForCategory(category).filter((e) => !implemented.has(e.slug));
 }
 
+/** Categories shown on the site: those with at least one released tool. Empty ones appear once a tool ships. */
+export function getActiveCategories() {
+  return CATEGORIES.filter((c) => getReleasedToolsInCategory(c.id).length > 0);
+}
+
 export function getCategoryStats() {
   return CATEGORIES.map((c) => ({
     id: c.id,
