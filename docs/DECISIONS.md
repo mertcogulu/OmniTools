@@ -1017,3 +1017,16 @@ page draws the same object, so the file grows by about the image's size whatever
 The width is a share of the page width, reduced when the turned image would not fit inside the
 margins. Unit tests follow PDF.js's operator list and transformation matrices to measure where
 each image is shown on plain, rotated and cropped pages.
+
+## D-077 — Duplicate and insert blank pages: added to the original document (2026-12-23)
+T007 and T008 edit the document in place, unlike Extract or Reorder, which copy pages into a new
+file and lose bookmarks and form fields (D-011). A duplicate is a new page dictionary
+that points to the original's content streams and resources, so the file grows by a few hundred
+bytes per copy; attributes inherited from the page tree (Resources, MediaBox, CropBox, Rotate) are
+written onto the copy because it is inserted directly under the root. Link and other annotations are
+cloned with /P set to the copy; form-field widgets are not (a field on two pages would be one value
+edited in two places) and the result says which pages that affected; popups and structure-tree
+entries are dropped from copies. A blank page takes the crop-box size and /Rotate of the page it
+sits next to, or A4 / US Letter. Results are capped at 5000 pages. Both live in tools/pdf/stamp,
+which now holds the in-place page edits, and share its frame, which gained result notes and a
+page-scope control.

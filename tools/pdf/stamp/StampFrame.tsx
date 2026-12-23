@@ -6,7 +6,7 @@
  * result card with a PDF.js preview of the new file and a download.
  */
 import { CircleAlert, CircleCheck, Download, FileIcon, LoaderCircle, RotateCcw } from "lucide-react";
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { useI18n } from "@/components/layout/I18nProvider";
 import { FileDropzone } from "@/components/tool-ui/FileDropzone";
 import { takeHandedOffFiles } from "@/lib/artifacts/handoff";
@@ -16,6 +16,7 @@ import { recordRecent } from "@/lib/storage/local-prefs";
 import { ToolError, type ToolErrorCode } from "@/lib/validation/errors";
 import { sanitizeFileName } from "@/lib/validation/files";
 import { WorkerClient } from "@/lib/workers/client";
+import { parsePageRanges, rangesToPages } from "@/tools/pdf/page-ops/ranges";
 import { PdfJsDocument } from "@/tools/pdf/shared/pdfjs-document";
 import type { StampWorkerMethods } from "./worker-api";
 
@@ -27,7 +28,7 @@ async function call<K extends keyof Methods>(client: WorkerClient<Methods> | nul
   return (run[method] as (p: Methods[K]["payload"]) => Promise<Methods[K]["result"]>)(payload);
 }
 
-export type StampDone = { url: string; name: string; size: number; count: number; preview: string | null; previewPage: number };
+export type StampDone = { url: string; name: string; size: number; count: number; preview: string | null; previewPage: number; notes: string[] };
 export type StampPhase = { kind: "idle"; error?: ToolErrorCode } | { kind: "reading" } | { kind: "ready"; pageCount: number } | { kind: "working"; pageCount: number } | { kind: "done"; pageCount: number; done: StampDone };
 
 /** A stamping job's result as the tool's worker method returns it. */
@@ -87,7 +88,7 @@ export function useStampJob(slug: string, input: FileInputSpec, onRead?: (pageCo
   const pageCount = phase.kind === "ready" || phase.kind === "working" || phase.kind === "done" ? phase.pageCount : 0;
 
   /** Run one worker method on the file; `previewPage` is the 1-based page shown afterwards. */
-  async function run<K extends Exclude<keyof Methods, "inspect">>(method: K, rest: Omit<Methods[K]["payload"], "buffer">, suffix: string, previewPage: number, count: (r: Methods[K]["result"]) => number) {
+  async function run<K extends Exclude<keyof Methods, "inspect">>(method: K, rest: Omit<Methods[K]["payload"], "buffer">, suffix: string, previewPage: number, count: (r: Methods[K]["result"]) => number, notes?: (r: Methods[K]["result"]) => string[]) {
     if (!file || phase.kind !== "ready") return;
     setPhase({ kind: "working", pageCount });
     try {
@@ -102,7 +103,7 @@ export function useStampJob(slug: string, input: FileInputSpec, onRead?: (pageCo
         preview = null;
       }
       const name = sanitizeFileName(`${file.name.replace(/\.pdf$/i, "")}${suffix}`, ".pdf", "document");
-      setPhase({ kind: "done", pageCount, done: { url: URL.createObjectURL(blob), name, size: blob.size, count: count(r), preview, previewPage } });
+      setPhase({ kind: "done", pageCount, done: { url: URL.createObjectURL(blob), name, size: blob.size, count: count(r), preview, previewPage, notes: notes?.(r) ?? [] } });
       recordRecent(slug);
     } catch (err) {
       setPhase({ kind: "idle", error: ToolError.from(err).code });
@@ -194,6 +195,15 @@ export function StampResult({ job, title, summary, previewAlt, changeSettings, p
         // eslint-disable-next-line @next/next/no-img-element -- local blob: preview rendered from the new PDF
         <img src={d.preview} alt={previewAlt(d.previewPage)} className="border-border mx-auto max-h-96 w-auto rounded-md border shadow-sm" data-testid={previewTestId} />
       )}
+      {d.notes.length > 0 && (
+        <ul className="bg-surface-2 space-y-1 rounded-xl px-4 py-3 text-sm" data-testid="result-notes">
+          {d.notes.map((n) => (
+            <li key={n} className="flex items-start gap-2">
+              <CircleAlert size={16} aria-hidden="true" className="text-muted mt-0.5 shrink-0" /> {n}
+            </li>
+          ))}
+        </ul>
+      )}
       <div className="flex flex-wrap gap-3">
         <a href={d.url} download={d.name} className="btn btn-primary" data-testid="download-link">
           <Download size={18} aria-hidden="true" /> {common.actions.download}
@@ -206,5 +216,52 @@ export function StampResult({ job, title, summary, previewAlt, changeSettings, p
         </button>
       </div>
     </div>
+  );
+}
+
+/**
+ * "All pages" or a typed list of pages and ranges, with the shared range
+ * messages. Returns 0-based pages, or null for all; `error` when the list is invalid.
+ */
+export function usePageScope(pageCount: number, initial = "1") {
+  const { common } = useI18n();
+  const [all, setAll] = useState(true);
+  const [text, setText] = useState(initial);
+  const parsed = all ? null : parsePageRanges(text, pageCount);
+  const error = parsed && !parsed.ok ? format(common.pageTool.rangeErrors[parsed.error], { token: parsed.token ?? "", max: pageCount }) : null;
+  const pages = parsed?.ok ? rangesToPages(parsed.ranges) : null;
+  return { all, setAll, text, setText, error, pages, list: pages ?? Array.from({ length: pageCount }, (_, i) => i) };
+}
+
+export function PageScope({ scope, labels, prefix }: { scope: ReturnType<typeof usePageScope>; labels: { legend: string; all: string; some: string; input: string }; prefix: string }) {
+  const { common } = useI18n();
+  const id = useId();
+  return (
+    <fieldset>
+      <legend className="mb-1 text-sm font-semibold">{labels.legend}</legend>
+      <div className="flex flex-wrap gap-x-4 gap-y-1">
+        <label className="flex items-center gap-2 text-sm">
+          <input type="radio" name={`${id}-pages`} checked={scope.all} onChange={() => scope.setAll(true)} className="accent-[var(--color-accent)] size-4" />
+          {labels.all}
+        </label>
+        <label className="flex items-center gap-2 text-sm">
+          <input type="radio" name={`${id}-pages`} checked={!scope.all} onChange={() => scope.setAll(false)} className="accent-[var(--color-accent)] size-4" data-testid={`${prefix}-some-pages`} />
+          {labels.some}
+        </label>
+      </div>
+      {!scope.all && (
+        <>
+          <input className="input mt-2" value={scope.text} onChange={(e) => scope.setText(e.target.value)} aria-label={labels.input} aria-describedby={`${id}-hint`} aria-invalid={!!scope.error} data-testid={`${prefix}-pages`} />
+          <p id={`${id}-hint`} className="text-muted mt-1 text-xs">
+            {common.pageTool.pagesHint}
+          </p>
+          {scope.error && (
+            <p role="alert" className="text-danger mt-1 text-sm" data-testid={`${prefix}-pages-error`}>
+              {scope.error}
+            </p>
+          )}
+        </>
+      )}
+    </fieldset>
   );
 }
