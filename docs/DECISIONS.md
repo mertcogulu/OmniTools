@@ -878,3 +878,15 @@ when there's neither, flagged in the list). Drawing happens on the main thread b
 can't decode SVG. A canvas that a browser refuses to export (e.g. `<foreignObject>` in some
 browsers) gives a specific message.
 
+## D-064 — ICO reading and writing in our own code (2026-12-23)
+T069 and T070 add "ico" as a content-detected file kind (ICO or CUR header with a plausible
+directory). Reading (`tools/image/ico.ts`) checks every offset against the file, reads at most 256
+entries, and skips a broken entry instead of failing the whole icon. PNG entries are extracted byte
+for byte; bitmap entries (1, 4, 8, 24 and 32-bit, uncompressed) are decoded to RGBA, with the AND
+mask deciding transparency unless a 32-bit image carries its own alpha, and sides capped at 1024 px.
+Browsers can't be relied on here: they show only one image from an icon. Writing stores 16–128 px
+as 32-bit bitmaps with an empty mask, which every program reads, and 256 px as PNG, as Windows does,
+which keeps files small. Each size is drawn separately from the source with step-wise halving, so
+small sizes stay smooth. A non-square image is fitted with transparent margins (default) or
+cropped to a centred square.
+

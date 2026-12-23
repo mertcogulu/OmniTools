@@ -34,6 +34,7 @@ export function detectFileKind(bytes: Uint8Array): FileKind | null {
   if (startsWith(bytes, [0x52, 0x49, 0x46, 0x46]) && startsWith(bytes, [0x57, 0x45, 0x42, 0x50], 8)) return "webp";
   // "BM", then a DIB header whose size is one of the known versions (rules out text starting "BM").
   if (startsWith(bytes, [0x42, 0x4d]) && bytes.length > 15 && [12, 40, 52, 56, 64, 108, 124].includes(bytes[14]!) && bytes[15] === 0) return "bmp";
+  if (isIco(bytes)) return "ico";
   if (startsWith(bytes, [0x50, 0x4b, 0x03, 0x04]) || startsWith(bytes, [0x50, 0x4b, 0x05, 0x06])) return "zip";
   if (startsWith(bytes, [0x1f, 0x8b, 0x08])) return "gzip";
   // POSIX and GNU TARs say "ustar" at offset 257 of the first header.
@@ -71,4 +72,13 @@ export function isSvgStart(text: string): boolean {
 export async function sniffBlob(blob: Blob): Promise<FileKind | null> {
   const head = new Uint8Array(await blob.slice(0, SIGNATURE_PROBE_BYTES).arrayBuffer());
   return detectFileKind(head);
+}
+
+/** True for an ICO or CUR header with a plausible directory. */
+export function isIco(b: Uint8Array): boolean {
+  if (b.length < 22 || b[0] !== 0 || b[1] !== 0 || (b[2] !== 1 && b[2] !== 2) || b[3] !== 0) return false;
+  const count = b[4]! | (b[5]! << 8);
+  // First entry: reserved byte 0 and a data offset past the directory.
+  const offset = b[18]! | (b[19]! << 8) | (b[20]! << 16) | (b[21]! << 24);
+  return count > 0 && b[9] === 0 && offset >>> 0 >= 6 + count * 16;
 }
