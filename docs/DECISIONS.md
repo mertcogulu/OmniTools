@@ -1006,3 +1006,14 @@ bold standard faces (Helvetica, Times, Courier), so the same Windows-1252 limit 
 A watermark is content like any other text: it can't be switched off in a reader, but a PDF
 editor can remove it; the FAQ says so rather than promising protection. The page numbers tool now
 shares the tool frame (file, worker, preview, result) with this one in tools/pdf/stamp/StampFrame.
+
+## D-076 — PDF image watermark: original bytes when possible, stored once (2026-12-23)
+T013 shares the stamping frame and placement of D-074/D-075. PNGs (with their alpha as a soft
+mask) and JPEGs whose EXIF orientation is upright go into the PDF byte for byte, with no
+recompression. Other formats the browser can decode (WebP, GIF first frame, BMP, AVIF) and
+sideways JPEGs are drawn upright on a canvas and saved as PNG, at most 4096 px on the longer side,
+which is plenty for a mark; the tool says when it converted. The image is embedded once and every
+page draws the same object, so the file grows by about the image's size whatever the page count.
+The width is a share of the page width, reduced when the turned image would not fit inside the
+margins. Unit tests follow PDF.js's operator list and transformation matrices to measure where
+each image is shown on plain, rotated and cropped pages.

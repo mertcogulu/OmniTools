@@ -206,8 +206,22 @@ export const TOOLS: readonly ToolDefinition[] = [
     input: SINGLE_PDF,
     output: PDF_OUT,
     engine: PAGE_ENGINE,
-    related: ["add-pdf-page-numbers", "edit-pdf-metadata", "merge-pdf"],
+    related: ["add-pdf-image-watermark", "add-pdf-page-numbers", "edit-pdf-metadata"],
     tests: ["tests/unit/pdf-text-watermark.test.ts", "tests/e2e/pdf-text-watermark.spec.ts"],
+  },
+  {
+    id: "T013",
+    slug: "add-pdf-image-watermark",
+    category: "pdf",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/pdf-image-watermark.spec.ts
+    icon: "ImagePlus",
+    input: SINGLE_PDF,
+    output: PDF_OUT,
+    engine: PAGE_ENGINE,
+    related: ["add-pdf-text-watermark", "add-pdf-page-numbers", "add-image-watermark"],
+    tests: ["tests/unit/pdf-image-watermark.test.ts", "tests/e2e/pdf-image-watermark.spec.ts"],
   },
   {
     id: "T018",
