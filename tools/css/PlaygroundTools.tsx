@@ -281,6 +281,7 @@ export function FlexboxTool({ slug, messages }: ToolUiProps<ValuesInputSpec>) {
           style={{ display: "flex", flexDirection: f.direction, flexWrap: f.wrap, justifyContent: f.justify, alignItems: f.align, alignContent: f.alignContent, gap: f.gap }}
           role="img"
           aria-label={ui.preview}
+          tabIndex={0}
           data-testid="css-preview"
         >
           {Array.from({ length: items }, (_, i) => {
