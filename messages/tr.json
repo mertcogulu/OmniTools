@@ -1216,6 +1216,22 @@
       "skipped": "Hatalı dosyalar atlanır.",
       "downloadAll": "Tümünü indir (ZIP)",
       "changeSettings": "Ayarları değiştir"
+    },
+    "gifWebp": {
+      "accepted": "Hareketli veya sabit GIF dosyaları — içeriğe göre kontrol edilir. Tek seferde en fazla 20.",
+      "tooLarge": "Tarayıcı tuvali için çok büyük (kenar başına en fazla {side} px ve {pixels} megapiksel).",
+      "frames": "{count} kare",
+      "capped": "Yalnızca ilk {count} kare dönüştürülür.",
+      "quality": "Kalite",
+      "qualityHint": "80, animasyonları net ve küçük tutar. Daha düşük değerler daha küçük ama kenarları daha yumuşak dosyalar verir.",
+      "progress": "Kare {frame} / {frames}…",
+      "working": "Dönüştürülüyor…",
+      "smaller": "{before} → {after}: %{percent} daha küçük.",
+      "larger": "{before} → {after}: %{percent} daha büyük. Daha düşük bir kalite deneyin.",
+      "previewAlt": "Hareketli WebP önizlemesi",
+      "noWebp": "Bu tarayıcı WebP görsel yazamıyor (Safari yazamaz). Bu sayfayı Chrome, Edge veya Firefox'ta açın.",
+      "downloadAll": "Tümünü indir (ZIP)",
+      "changeSettings": "Ayarları değiştir"
     }
   },
   "home": {
@@ -12176,6 +12192,49 @@
         "resultTitle": "PNG dosyalarınız hazır",
         "suffix": "-sikistirilmis",
         "zipName": "sikistirilmis-png"
+      }
+    },
+    "animated-gif-to-webp": {
+      "name": "Hareketli GIF'den WebP'ye",
+      "short": "Hareketli GIF'leri, zamanlamayı ve şeffaflığı koruyarak çok daha küçük hareketli WebP'ye dönüştürün.",
+      "metaTitle": "Hareketli GIF'den WebP'ye dönüştürücü — daha küçük animasyonlar, gizli, yükleme yok",
+      "metaDescription": "Hareketli GIF'i tarayıcınızda hareketli WebP'ye dönüştürün: her kare, zamanlaması, döngü sayısı ve şeffaflığı korunur, dosya genellikle çok küçülür. ZIP ile toplu işlem, yükleme yok.",
+      "keywords": [
+        "hareketli gif webp dönüştürme",
+        "gif'i webp yap",
+        "gif'ten hareketli webp",
+        "hareketli gif sıkıştırma",
+        "çevrimiçi gif webp"
+      ],
+      "howTo": [
+        "Bir veya daha fazla GIF dosyası ekleyin.",
+        "Kaliteyi seçin; çoğu animasyon için 80 uygundur.",
+        "Dönüştürün, önizlemeye bakın ve WebP dosyalarını indirin."
+      ],
+      "faq": [
+        {
+          "q": "GIF'lerim yükleniyor mu?",
+          "a": "Hayır. Tarayıcınız onları cihazınızda çözer ve dönüştürür; hiçbir şey sunucuya gönderilmez."
+        },
+        {
+          "q": "WebP ne kadar küçüktür?",
+          "a": "Genellikle GIF'ten %50–80 daha küçüktür, çünkü WebP her kareyi çok daha iyi sıkıştırır ve 256 renk yerine tam renk saklar."
+        },
+        {
+          "q": "Zamanlama, döngü ve şeffaflık korunuyor mu?",
+          "a": "Evet. Her kare gecikmesini (tarayıcıların gösterdiği şekliyle) korur, döngü sayısı kopyalanır ve şeffaf alanlar şeffaf kalır."
+        },
+        {
+          "q": "Sonucu hangi tarayıcılar açabilir?",
+          "a": "Tüm güncel tarayıcılar ve çoğu mesajlaşma uygulaması hareketli WebP gösterir. WebP yazmak için Chrome, Edge veya Firefox gerekir; Safari görüntüleyebilir ama oluşturamaz."
+        }
+      ],
+      "ui": {
+        "dropTitle": "GIF dosyalarını buraya bırakın",
+        "addFiles": "GIF dosyası seç",
+        "action": "WebP'ye dönüştür",
+        "resultTitle": "WebP animasyonlarınız hazır",
+        "zipName": "webp-animasyonlar"
       }
     }
   }

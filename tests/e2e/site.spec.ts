@@ -16,7 +16,7 @@ test.describe("site", () => {
 
   test("home shows real counts and only released tools", async ({ page }) => {
     await page.goto("/en/");
-    await expect(page.getByText("212 tools ready to use · 288 more on the roadmap")).toBeVisible();
+    await expect(page.getByText("213 tools ready to use · 287 more on the roadmap")).toBeVisible();
     await expect(page.getByRole("link", { name: /Merge PDF/ }).first()).toBeVisible();
     // Planned tools are never links.
     await expect(page.locator('a[href*="/tools/crop-pdf-pages"]')).toHaveCount(0);
@@ -189,6 +189,13 @@ test.describe("site", () => {
     await page.getByTestId("file-input").setInputFiles("tests/fixtures/graphic-alpha.png");
     await page.getByRole("button", { name: "Compress PNG" }).click();
     await expect(page.getByTestId("png-summary")).toBeVisible();
+    await expectNoSeriousA11yViolations(page);
+  });
+
+  test("no serious accessibility violations in Animated GIF to WebP", async ({ page }) => {
+    await page.goto("/en/tools/animated-gif-to-webp/");
+    await page.getByTestId("file-input").setInputFiles({ name: "a.gif", mimeType: "image/gif", buffer: Buffer.from("R0lGODlhAQABAIAAAP8AAAAAACH5BAAAAAAALAAAAAABAAEAAAICRAEAOw==", "base64") });
+    await expect(page.getByTestId("gif-item")).toBeVisible();
     await expectNoSeriousA11yViolations(page);
   });
 

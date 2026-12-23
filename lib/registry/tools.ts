@@ -713,6 +713,20 @@ export const TOOLS: readonly ToolDefinition[] = [
     tests: ["tests/unit/image-png-quant.test.ts", "tests/e2e/compress-png.spec.ts"],
   },
   {
+    id: "T075",
+    slug: "animated-gif-to-webp",
+    category: "image-conversion",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/gif-to-webp.spec.ts
+    icon: "Film",
+    input: imageFiles(["gif"], 20),
+    output: { type: "file", mimeType: "image/webp", extension: ".webp" },
+    engine: { library: "Built-in GIF decoder and animated WebP writer · Canvas API · fflate 0.8.4", license: "Own code (project license) · Web standard · MIT", worker: false },
+    related: ["gif-to-png", "png-to-webp", "compress-webp", "jpg-to-webp"],
+    tests: ["tests/unit/image-gif-webp.test.ts", "tests/e2e/gif-to-webp.spec.ts"],
+  },
+  {
     id: "T059",
     slug: "avif-to-jpg",
     category: "image-conversion",

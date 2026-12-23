@@ -1216,6 +1216,22 @@
       "skipped": "Files with errors are skipped.",
       "downloadAll": "Download all (ZIP)",
       "changeSettings": "Change settings"
+    },
+    "gifWebp": {
+      "accepted": "GIF files, animated or still — checked by content. Up to 20 at once.",
+      "tooLarge": "Too large for a browser canvas (at most {side} px per side and {pixels} megapixels).",
+      "frames": "{count} frames",
+      "capped": "Only the first {count} frames are converted.",
+      "quality": "Quality",
+      "qualityHint": "80 keeps animations crisp and small. Lower values give smaller files with softer edges.",
+      "progress": "Frame {frame} of {frames}…",
+      "working": "Converting…",
+      "smaller": "{before} → {after}: {percent}% smaller.",
+      "larger": "{before} → {after}: {percent}% larger. Try a lower quality.",
+      "previewAlt": "Animated WebP preview",
+      "noWebp": "This browser can't write WebP images (Safari can't). Open this page in Chrome, Edge or Firefox.",
+      "downloadAll": "Download all (ZIP)",
+      "changeSettings": "Change settings"
     }
   },
   "home": {
@@ -12176,6 +12192,49 @@
         "resultTitle": "Your PNG files are ready",
         "suffix": "-compressed",
         "zipName": "compressed-png"
+      }
+    },
+    "animated-gif-to-webp": {
+      "name": "Animated GIF to WebP",
+      "short": "Convert animated GIFs to much smaller animated WebP, keeping timing and transparency.",
+      "metaTitle": "Animated GIF to WebP converter — smaller animations, private, no upload",
+      "metaDescription": "Convert animated GIF to animated WebP in your browser: every frame, its timing, loop count and transparency kept, usually much smaller. Batch with ZIP, no upload.",
+      "keywords": [
+        "animated gif to webp",
+        "convert gif to webp",
+        "gif to animated webp",
+        "compress animated gif",
+        "gif to webp online"
+      ],
+      "howTo": [
+        "Add one or more GIF files.",
+        "Choose the quality; 80 suits most animations.",
+        "Convert, check the preview and download the WebP files."
+      ],
+      "faq": [
+        {
+          "q": "Are my GIFs uploaded?",
+          "a": "No. Your browser decodes and converts them on your device; nothing is sent to a server."
+        },
+        {
+          "q": "How much smaller is WebP?",
+          "a": "Often 50–80% smaller than the GIF, because WebP compresses each frame far better and keeps full colour instead of 256 colours."
+        },
+        {
+          "q": "Are timing, looping and transparency kept?",
+          "a": "Yes. Each frame keeps its delay (as browsers show it), the loop count is copied, and transparent areas stay transparent."
+        },
+        {
+          "q": "Which browsers can open the result?",
+          "a": "Every current browser shows animated WebP, as do most chat apps. Writing WebP needs Chrome, Edge or Firefox; Safari can view but not create it."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Drop GIF files here",
+        "addFiles": "Choose GIF files",
+        "action": "Convert to WebP",
+        "resultTitle": "Your WebP animations are ready",
+        "zipName": "webp-animations"
       }
     }
   }
