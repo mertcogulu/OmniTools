@@ -63,10 +63,11 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **Rotate image, Flip image, Grayscale, Invert colors** | ✅ released |
 | **Blur, Pixelate, Brightness, Contrast, Saturation** | ✅ released |
 | **Compress WebP, Image to grayscale PNG, Round image corners, Add border to image** | ✅ released |
+| **Image to Base64, Base64 to image, Image color picker** | ✅ released |
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **195** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **305**.
+Released tools: **198** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **302**.
 
 | Tool | What it does |
 |---|---|
@@ -84,6 +85,7 @@ Released tools: **195** (PDF, PDF conversion, images, archives, text, developer,
 | Rotate, flip, grayscale, invert | Batch edits with live thumbnail previews; exact pixel results; transparency kept; JPG stays JPG, PNG stays PNG |
 | Blur, pixelate, brightness, contrast, saturation | One slider each, live thumbnail preview; CSS-filter formulas; blur and pixelate weighted by transparency |
 | Compress WebP, grayscale PNG, round corners, border | WebP never made bigger; corners transparent (JPG becomes PNG); border added outside, transparency inside kept |
+| Image ⇄ Base64, color picker | Data URI, HTML, CSS or Markdown snippets; pasted data checked by content; exact full-size pixel colors as HEX, RGB, HSL, keyboard picking |
 | Resize image | JPG/PNG/WebP by percent, width, height, box or exact size; batch, keeps format |
 | Crop image | Draggable frame, aspect presets, exact pixels, keyboard support |
 | Compress JPG | Quality and optional longest side; never makes a file bigger |
