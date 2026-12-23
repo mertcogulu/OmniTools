@@ -182,6 +182,20 @@ export const TOOLS: readonly ToolDefinition[] = [
     related: ["reorder-pdf-pages", "delete-pdf-pages", "merge-pdf", "split-pdf"],
     tests: pageToolTests("rotate-pdf-pages"),
   },  {
+    id: "T011",
+    slug: "add-pdf-page-numbers",
+    category: "pdf",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/pdf-page-numbers.spec.ts
+    icon: "ListOrdered",
+    input: SINGLE_PDF,
+    output: PDF_OUT,
+    engine: PAGE_ENGINE,
+    related: ["merge-pdf", "reorder-pdf-pages", "edit-pdf-metadata"],
+    tests: ["tests/unit/pdf-page-numbers.test.ts", "tests/e2e/pdf-page-numbers.spec.ts"],
+  },
+  {
     id: "T018",
     slug: "edit-pdf-metadata",
     category: "pdf",

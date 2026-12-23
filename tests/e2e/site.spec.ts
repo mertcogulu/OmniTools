@@ -16,7 +16,7 @@ test.describe("site", () => {
 
   test("home shows real counts and only released tools", async ({ page }) => {
     await page.goto("/en/");
-    await expect(page.getByText("226 tools ready to use · 274 more on the roadmap")).toBeVisible();
+    await expect(page.getByText("227 tools ready to use · 273 more on the roadmap")).toBeVisible();
     await expect(page.getByRole("link", { name: /Merge PDF/ }).first()).toBeVisible();
     // Planned tools are never links.
     await expect(page.locator('a[href*="/tools/crop-pdf-pages"]')).toHaveCount(0);
@@ -173,6 +173,10 @@ test.describe("site", () => {
     await page.goto("/en/tools/remove-pdf-metadata/");
     await page.getByTestId("file-input").setInputFiles("tests/fixtures/b-3-pages.pdf");
     await expect(page.getByTestId("meta-before")).toBeVisible();
+    await expectNoSeriousA11yViolations(page);
+    await page.goto("/en/tools/add-pdf-page-numbers/");
+    await page.getByTestId("file-input").setInputFiles("tests/fixtures/b-3-pages.pdf");
+    await expect(page.getByTestId("number-run")).toBeVisible();
     await expectNoSeriousA11yViolations(page);
   });
 
