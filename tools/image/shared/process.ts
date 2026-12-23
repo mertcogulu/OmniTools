@@ -11,7 +11,7 @@
  *   which avoids the aliasing a single large step causes in some browsers.
  */
 import { ToolError } from "@/lib/validation/errors";
-import { applyFilter, orientMatrix, rotatedSize, type PixelFilter, type Rotation } from "./filters";
+import { applyAdjustment, applyFilter, orientMatrix, rotatedSize, type Adjustment, type PixelFilter, type Rotation } from "./filters";
 import { fitsCanvas, MAX_INPUT_PIXELS, MIME, type OutputFormat, type Rect, type Size } from "./geometry";
 
 export interface ImageJob {
@@ -34,6 +34,8 @@ export interface ImageJob {
   flipY?: boolean;
   /** Colour change applied to the finished pixels. */
   filter?: PixelFilter;
+  /** Slider edit (brightness, blur…) applied to the finished pixels. */
+  adjust?: Adjustment;
 }
 
 export interface ImageResult {
@@ -129,9 +131,10 @@ export async function processImage(job: ImageJob): Promise<ImageResult> {
     ctx.drawImage(source, sx, sy, sw, sh, 0, 0, target.width, target.height);
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     if (step) step.width = step.height = 0;
-    if (job.filter) {
+    if (job.filter || job.adjust) {
       const pixels = ctx.getImageData(0, 0, final.width, final.height);
-      applyFilter(pixels.data, job.filter);
+      if (job.filter) applyFilter(pixels.data, job.filter);
+      if (job.adjust) applyAdjustment(pixels, job.adjust);
       ctx.putImageData(pixels, 0, 0);
     }
 

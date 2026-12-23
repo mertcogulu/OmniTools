@@ -10,6 +10,11 @@ export const RotateImageTool = (props: ToolUiProps) => <ImageTool mode="rotate" 
 export const FlipImageTool = (props: ToolUiProps) => <ImageTool mode="flip" {...props} />;
 export const GrayscaleImageTool = (props: ToolUiProps) => <ImageTool mode="grayscale" {...props} />;
 export const InvertImageTool = (props: ToolUiProps) => <ImageTool mode="invert" {...props} />;
+export const BlurImageTool = (props: ToolUiProps) => <ImageTool mode="blur" {...props} />;
+export const PixelateImageTool = (props: ToolUiProps) => <ImageTool mode="pixelate" {...props} />;
+export const BrightnessTool = (props: ToolUiProps) => <ImageTool mode="brightness" {...props} />;
+export const ContrastTool = (props: ToolUiProps) => <ImageTool mode="contrast" {...props} />;
+export const SaturationTool = (props: ToolUiProps) => <ImageTool mode="saturation" {...props} />;
 export const ResizeImageTool = (props: ToolUiProps) => <ImageTool mode="resize" {...props} />;
 export const CropImageTool = (props: ToolUiProps) => <ImageTool mode="crop" {...props} />;
 export const CompressJpgTool = (props: ToolUiProps) => <ImageTool mode="compress" {...props} />;

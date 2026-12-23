@@ -52,3 +52,124 @@ export function applyFilter(data: Uint8ClampedArray, filter: PixelFilter): void 
     data[i] = data[i + 1] = data[i + 2] = y;
   }
 }
+
+/** Slider-driven edits. Percentages run from -100 to 100; sizes are in output pixels. */
+export type Adjustment =
+  | { kind: "brightness"; amount: number }
+  | { kind: "contrast"; amount: number }
+  | { kind: "saturation"; amount: number }
+  | { kind: "blur"; radius: number }
+  | { kind: "pixelate"; size: number };
+
+export interface Pixels {
+  data: Uint8ClampedArray;
+  width: number;
+  height: number;
+}
+
+/**
+ * Apply an adjustment in place. Brightness, contrast and saturation follow the
+ * CSS filter functions (factor 1 + amount / 100). Blur is three box-blur passes
+ * (close to a Gaussian); blur and pixelate weight colours by alpha so
+ * transparent pixels don't darken edges.
+ */
+export function applyAdjustment(img: Pixels, adj: Adjustment): void {
+  const d = img.data;
+  if (adj.kind === "blur" || adj.kind === "pixelate") {
+    premultiply(d);
+    if (adj.kind === "blur") {
+      const r = Math.max(0, Math.round(adj.radius));
+      // Three passes of a box of radius r/√3 approximate a Gaussian with sigma ≈ r/2.
+      const box = Math.max(1, Math.round(r / Math.sqrt(3)));
+      if (r > 0) for (let pass = 0; pass < 3; pass++) boxBlur(img, box);
+    } else pixelate(img, Math.max(1, Math.round(adj.size)));
+    unpremultiply(d);
+    return;
+  }
+  const f = 1 + Math.max(-100, Math.min(100, adj.amount)) / 100;
+  for (let i = 0; i < d.length; i += 4) {
+    const r = d[i]!;
+    const g = d[i + 1]!;
+    const b = d[i + 2]!;
+    if (adj.kind === "brightness") {
+      d[i] = r * f;
+      d[i + 1] = g * f;
+      d[i + 2] = b * f;
+    } else if (adj.kind === "contrast") {
+      d[i] = (r - 128) * f + 128;
+      d[i + 1] = (g - 128) * f + 128;
+      d[i + 2] = (b - 128) * f + 128;
+    } else {
+      const y = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      d[i] = y + (r - y) * f;
+      d[i + 1] = y + (g - y) * f;
+      d[i + 2] = y + (b - y) * f;
+    }
+  }
+}
+
+// Premultiplied in place: a float copy would cost 4× the memory; 8-bit
+// premultiplication loses a little precision only in nearly transparent pixels.
+function premultiply(d: Uint8ClampedArray): void {
+  for (let i = 0; i < d.length; i += 4) {
+    const a = d[i + 3]! / 255;
+    if (a === 1) continue;
+    d[i] = d[i]! * a;
+    d[i + 1] = d[i + 1]! * a;
+    d[i + 2] = d[i + 2]! * a;
+  }
+}
+
+function unpremultiply(d: Uint8ClampedArray): void {
+  for (let i = 0; i < d.length; i += 4) {
+    const a = d[i + 3]!;
+    if (a === 255 || a === 0) continue;
+    const k = 255 / a;
+    d[i] = d[i]! * k;
+    d[i + 1] = d[i + 1]! * k;
+    d[i + 2] = d[i + 2]! * k;
+  }
+}
+
+/** One horizontal and one vertical box-blur pass of radius `r`, edges clamped. */
+function boxBlur({ data, width, height }: Pixels, r: number): void {
+  const line = new Float64Array(Math.max(width, height) * 4);
+  const pass = (count: number, length: number, index: (line: number, pos: number) => number) => {
+    const n = 2 * r + 1;
+    for (let l = 0; l < count; l++) {
+      for (let p = 0; p < length; p++) {
+        const s = index(l, p);
+        line[p * 4] = data[s]!;
+        line[p * 4 + 1] = data[s + 1]!;
+        line[p * 4 + 2] = data[s + 2]!;
+        line[p * 4 + 3] = data[s + 3]!;
+      }
+      const sum = [0, 0, 0, 0];
+      const at = (p: number) => Math.min(length - 1, Math.max(0, p)) * 4;
+      for (let p = -r; p <= r; p++) for (let c = 0; c < 4; c++) sum[c]! += line[at(p) + c]!;
+      for (let p = 0; p < length; p++) {
+        const t = index(l, p);
+        for (let c = 0; c < 4; c++) data[t + c] = sum[c]! / n;
+        const add = at(p + r + 1);
+        const sub = at(p - r);
+        for (let c = 0; c < 4; c++) sum[c]! += line[add + c]! - line[sub + c]!;
+      }
+    }
+  };
+  pass(height, width, (y, x) => (y * width + x) * 4);
+  pass(width, height, (x, y) => (y * width + x) * 4);
+}
+
+/** Replace each `size`×`size` block by its average colour. */
+function pixelate({ data, width, height }: Pixels, size: number): void {
+  for (let by = 0; by < height; by += size) {
+    for (let bx = 0; bx < width; bx += size) {
+      const ey = Math.min(height, by + size);
+      const ex = Math.min(width, bx + size);
+      const sum = [0, 0, 0, 0];
+      for (let y = by; y < ey; y++) for (let x = bx; x < ex; x++) for (let c = 0; c < 4; c++) sum[c]! += data[(y * width + x) * 4 + c]!;
+      const n = (ey - by) * (ex - bx);
+      for (let y = by; y < ey; y++) for (let x = bx; x < ex; x++) for (let c = 0; c < 4; c++) data[(y * width + x) * 4 + c] = sum[c]! / n;
+    }
+  }
+}
