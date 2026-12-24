@@ -17780,6 +17780,281 @@
           "no_choices": "{n}. sütun: en az bir seçenek girin."
         }
       }
+    },
+    "fill-pdf-forms": {
+      "name": "PDF form doldurma",
+      "short": "PDF formunun alanlarına yazın ve doldurulmuş PDF'i kaydedin.",
+      "metaTitle": "PDF form doldurma — ücretsiz, gizli, yüklemesiz",
+      "metaDescription": "PDF form alanlarını doldurun — metin, onay kutuları, seçenek düğmeleri, açılır listeler ve listeler — ve doldurulmuş PDF'i indirin; isterseniz değiştirilemesin diye düzleştirin. Ücretsiz, kayıt yok, yükleme yok.",
+      "keywords": [
+        "pdf form doldurma",
+        "pdf doldurma",
+        "doldurulabilir pdf",
+        "pdf formu doldur",
+        "pdf form düzenleme"
+      ],
+      "howTo": [
+        "Form alanları olan bir PDF seçin.",
+        "Adıyla listelenen alanları doldurun.",
+        "Doldurulmuş PDF'i indirin, isterseniz düzleştirilmiş olarak."
+      ],
+      "faq": [
+        {
+          "q": "PDF'im yükleniyor mu?",
+          "a": "Hayır. PDF tarayıcınızda okunur ve yazılır; cihazınızdan hiç çıkmaz."
+        },
+        {
+          "q": "Hangi formlar çalışır?",
+          "a": "Standart (AcroForm) alanlı PDF'ler. Alanı olmayan taranmış formlar ve yalnızca XFA formlar burada doldurulamaz."
+        },
+        {
+          "q": "Bazı alanlar neden yalnızca bazı görüntüleyicilerde görünüyor?",
+          "a": "Batı Avrupa dışındaki harfler (ş, ğ veya Kiril gibi) saklanır ve PDF görüntüleyiciniz tarafından çizilir; yerleşik yazı tipi bunları çizemez. Çoğu görüntüleyici çizer, bazı önizleyiciler çizmez."
+        },
+        {
+          "q": "Düzleştirme ne yapar?",
+          "a": "Doldurulmuş alanları sıradan sayfa içeriğine dönüştürür; değerler artık düzenlenemez."
+        }
+      ],
+      "ui": {
+        "dropTitle": "PDF'i buraya bırakın",
+        "addFile": "PDF seç",
+        "hint": "Tek PDF, en fazla 200 MB.",
+        "reading": "PDF okunuyor…",
+        "another": "Başka bir PDF",
+        "fields": "Form alanları",
+        "fieldCount": "Form alanı: {n}",
+        "noFields": "Bu PDF'te doldurulabilir form alanı yok.",
+        "xfa": "Dosyada tarayıcıda okunamayan bir XFA (dinamik) form da vardı; normal form alanları kullanıldı.",
+        "types": {
+          "text": "Metin",
+          "checkbox": "Onay kutusu",
+          "radio": "Seçenek düğmeleri",
+          "dropdown": "Açılır liste",
+          "list": "Liste",
+          "button": "Düğme",
+          "signature": "İmza",
+          "unknown": "Diğer"
+        },
+        "onPage": "sayfa {page}",
+        "required": "zorunlu",
+        "readOnly": "salt okunur",
+        "noChoice": "(yok)",
+        "notFillable": "Burada doldurulamaz.",
+        "flattenToo": "Doldurduktan sonra düzleştir (değerler sonradan değiştirilemez)",
+        "run": "Doldurulmuş PDF'i kaydet",
+        "resultTitle": "Doldurulmuş PDF'iniz hazır",
+        "suffix": "-doldurulmus",
+        "filledSummary": "Değişen alan: {n}",
+        "flattenedShort": "düzleştirildi",
+        "viewerDrawn": "Harfleri başka bir yazı tipi gerektirdiği için bu alanları PDF görüntüleyiciniz çizer: {fields}.",
+        "skipped": "Değiştirilmedi (salt okunur veya alanın seçeneklerinden biri değil): {fields}.",
+        "blocked": "Bu alanlarda yerleşik yazı tipinin çizemediği harfler var, bu yüzden düzleştirilemezler: {fields}. Düzleştirmeden kaydedin veya yalnızca Batı Avrupa karakterleri kullanın.",
+        "note": "Hiçbir şey imzalanmaz veya onaylanmaz. Göndermeden önce doldurulmuş PDF'i görüntüleyicinizde kontrol edin."
+      }
+    },
+    "flatten-pdf-forms": {
+      "name": "PDF formlarını düzleştirme",
+      "short": "PDF'in form alanlarını sıradan sayfa içeriğine dönüştürün.",
+      "metaTitle": "PDF formlarını düzleştirme — doldurulmuş formları düzenlenemez yapın",
+      "metaDescription": "PDF formunu düzleştirin: alanlar ve değerleri düzenlenemeyen sıradan sayfa içeriğine dönüşür ve PDF her görüntüleyicide aynı görünür. Ücretsiz, kayıt yok, yükleme yok.",
+      "keywords": [
+        "pdf düzleştirme",
+        "pdf form düzleştirme",
+        "pdf düzenlenemez yapma",
+        "pdf form alanlarını kilitleme",
+        "pdf formu sabitleme"
+      ],
+      "howTo": [
+        "Form alanları olan bir PDF seçin.",
+        "Alan listesini kontrol edin.",
+        "Düzleştirip PDF'i indirin."
+      ],
+      "faq": [
+        {
+          "q": "PDF'im yükleniyor mu?",
+          "a": "Hayır. PDF tarayıcınızda okunur ve yazılır; cihazınızdan hiç çıkmaz."
+        },
+        {
+          "q": "Düzleştirmeyi geri alabilir miyim?",
+          "a": "Hayır. Değerleri sonra değiştirmeniz gerekebilirse orijinali saklayın."
+        },
+        {
+          "q": "Değerler aynı görünür mü?",
+          "a": "Evet. Alanlar mümkün olduğunda değerlerinden yeniden çizilir; yerleşik yazı tipinin çizemediği harfler içeren alanlar dosyanın kendi görünümünü korur."
+        },
+        {
+          "q": "İmzaları kaldırır mı?",
+          "a": "İmza alanları sıradan içeriğe dönüşür ve dosya değiştiği için dijital imzalar artık geçerli olmaz."
+        }
+      ],
+      "ui": {
+        "dropTitle": "PDF'i buraya bırakın",
+        "addFile": "PDF seç",
+        "hint": "Tek PDF, en fazla 200 MB.",
+        "reading": "PDF okunuyor…",
+        "another": "Başka bir PDF",
+        "fields": "Form alanları",
+        "fieldCount": "Form alanı: {n}",
+        "noFields": "Bu PDF'te doldurulabilir form alanı yok.",
+        "xfa": "Dosyada tarayıcıda okunamayan bir XFA (dinamik) form da vardı; normal form alanları kullanıldı.",
+        "types": {
+          "text": "Metin",
+          "checkbox": "Onay kutusu",
+          "radio": "Seçenek düğmeleri",
+          "dropdown": "Açılır liste",
+          "list": "Liste",
+          "button": "Düğme",
+          "signature": "İmza",
+          "unknown": "Diğer"
+        },
+        "flattenNote": "Tüm alanlar sayfanın parçası olur ve artık düzenlenemez. Dijital imzalar geçerliliğini yitirir.",
+        "run": "PDF'i düzleştir",
+        "resultTitle": "Düzleştirilmiş PDF'iniz hazır",
+        "suffix": "-duzlestirilmis",
+        "flattenedSummary": "Düzleştirilen alan: {n}",
+        "keptAppearance": "Dosyanın kendi görünümüyle düzleştirilen alan (harfleri başka bir yazı tipi gerektiriyor): {n}."
+      }
+    },
+    "extract-pdf-form-data": {
+      "name": "PDF form verilerini çıkarma",
+      "short": "PDF formuna yazılmış değerleri JSON veya CSV olarak okuyun.",
+      "metaTitle": "PDF form verilerini çıkarma — doldurulmuş alanları JSON veya CSV'ye aktarın",
+      "metaDescription": "Doldurulmuş PDF formunun her alanını — ad, tür, değer ve sayfa — okuyun ve verileri tablolar ve betikler için JSON veya CSV olarak dışa aktarın. Ücretsiz, kayıt yok, yükleme yok.",
+      "keywords": [
+        "pdf form verisi çıkarma",
+        "pdf form json",
+        "pdf form csv",
+        "pdf form alanlarını dışa aktarma",
+        "pdf form değerlerini okuma"
+      ],
+      "howTo": [
+        "Doldurulmuş bir PDF formu seçin.",
+        "Alanları ve değerleri inceleyin.",
+        "Verileri JSON veya CSV olarak kopyalayın ya da indirin."
+      ],
+      "faq": [
+        {
+          "q": "PDF'im yükleniyor mu?",
+          "a": "Hayır. PDF tarayıcınızda okunur ve yazılır; cihazınızdan hiç çıkmaz."
+        },
+        {
+          "q": "JSON nasıl görünür?",
+          "a": "Her alan adı anahtar olan tek bir nesne: metinler dize, onay kutuları true/false, listeler dizi, boş alanlar null."
+        },
+        {
+          "q": "Düğmeler ve imzalar dahil mi?",
+          "a": "Hayır. Düğmeler veri tutmaz, imza alanları değer olarak okunamaz."
+        },
+        {
+          "q": "Taranmış formları okur mu?",
+          "a": "Hayır. Yalnızca gerçek form alanları okunur; taranmış sayfadaki yazı bir alan değildir."
+        }
+      ],
+      "ui": {
+        "dropTitle": "PDF'i buraya bırakın",
+        "addFile": "PDF seç",
+        "hint": "Tek PDF, en fazla 200 MB.",
+        "reading": "PDF okunuyor…",
+        "another": "Başka bir PDF",
+        "fields": "Form alanları",
+        "fieldCount": "Form alanı: {n}",
+        "noFields": "Bu PDF'te doldurulabilir form alanı yok.",
+        "xfa": "Dosyada tarayıcıda okunamayan bir XFA (dinamik) form da vardı; normal form alanları kullanıldı.",
+        "types": {
+          "text": "Metin",
+          "checkbox": "Onay kutusu",
+          "radio": "Seçenek düğmeleri",
+          "dropdown": "Açılır liste",
+          "list": "Liste",
+          "button": "Düğme",
+          "signature": "İmza",
+          "unknown": "Diğer"
+        },
+        "yes": "Evet",
+        "no": "Hayır",
+        "colName": "Alan",
+        "colType": "Tür",
+        "colValue": "Değer",
+        "colPage": "Sayfa"
+      }
+    },
+    "extract-pdf-links": {
+      "name": "PDF bağlantılarını çıkarma",
+      "short": "PDF'teki tüm bağlantıları listeleyin: web adresleri, e-postalar ve sayfa bağlantıları.",
+      "metaTitle": "PDF bağlantılarını çıkarma — PDF'teki tüm URL'leri listeleyin",
+      "metaDescription": "PDF'teki tüm bağlantıları — tıklanabilir web ve e-posta bağlantıları, diğer sayfalara bağlantılar ve metinde yazan adresler — sayfa sayfa listeleyin ve CSV olarak dışa aktarın. Ücretsiz, kayıt yok, yükleme yok.",
+      "keywords": [
+        "pdf bağlantı çıkarma",
+        "pdf link çıkarma",
+        "pdf url listesi",
+        "pdf köprüleri",
+        "pdf'ten link alma"
+      ],
+      "howTo": [
+        "Bir PDF seçin.",
+        "Metinde yazan adreslerin dahil edilip edilmeyeceğini seçin.",
+        "Listeyi kopyalayın veya CSV olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "PDF'im yükleniyor mu?",
+          "a": "Hayır. PDF tarayıcınızda okunur ve yazılır; cihazınızdan hiç çıkmaz."
+        },
+        {
+          "q": "Hangi bağlantılar bulunur?",
+          "a": "Tıklanabilir bağlantılar (web, e-posta, sayfalara ve diğer dosyalara) ve isteğe bağlı olarak metinde yazan web ve e-posta adresleri."
+        },
+        {
+          "q": "Bağlantılar ziyaret ediliyor mu?",
+          "a": "Hayır. Hiçbir şey açılmaz veya kontrol edilmez; adresler yalnızca listelenir. Açmak size kalmış."
+        },
+        {
+          "q": "Bazı adresler neden eksik?",
+          "a": "Görsellerin içindeki veya satırlara tuhaf bölünmüş adresler metinden okunamaz."
+        }
+      ],
+      "ui": {
+        "dropTitle": "PDF'i buraya bırakın",
+        "addFile": "PDF seç",
+        "hint": "Tek PDF, en fazla 200 MB.",
+        "reading": "PDF okunuyor…",
+        "another": "Başka bir PDF",
+        "fields": "Form alanları",
+        "fieldCount": "Form alanı: {n}",
+        "noFields": "Bu PDF'te doldurulabilir form alanı yok.",
+        "xfa": "Dosyada tarayıcıda okunamayan bir XFA (dinamik) form da vardı; normal form alanları kullanıldı.",
+        "types": {
+          "text": "Metin",
+          "checkbox": "Onay kutusu",
+          "radio": "Seçenek düğmeleri",
+          "dropdown": "Açılır liste",
+          "list": "Liste",
+          "button": "Düğme",
+          "signature": "İmza",
+          "unknown": "Diğer"
+        },
+        "pages": "Sayfa: {n}",
+        "scanText": "Metinde yazan adresleri de bul",
+        "unique": "Tekrarları gizle",
+        "found": "Bağlantı: {n} · web ve e-posta: {web}",
+        "toPage": "{page}. sayfa",
+        "colPage": "Sayfa",
+        "colKind": "Tür",
+        "colTarget": "Bağlantı",
+        "colSource": "Bulunduğu yer",
+        "kinds": {
+          "uri": "Web / e-posta",
+          "page": "Bu PDF'te sayfa",
+          "file": "Başka dosya",
+          "named": "Görüntüleyici işlemi"
+        },
+        "sourceLink": "Tıklanabilir bağlantı",
+        "sourceText": "metin",
+        "noLinks": "Bağlantı bulunamadı.",
+        "textError": "Sayfa metni okunamadı; yalnızca tıklanabilir bağlantılar listelendi.",
+        "note": "Bağlantılar yalnızca listelenir; açılmaz veya kontrol edilmez."
+      }
     }
   }
 }

@@ -96,10 +96,11 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **HTML formatter and minifier, SQL formatter, Markdown preview** | ✅ released |
 | **STL ↔ OBJ converters, 3D model dimensions, mesh triangle counter, bounding box and 3D-print material estimator** | ✅ released |
 | **Printable graph and lined paper, calendar event (.ics) generator, matrix calculator, sample CSV and JSON generators** | ✅ released |
+| **Fill PDF forms, flatten PDF forms, extract PDF form data and PDF links** | ✅ released |
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **306** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **194**.
+Released tools: **310** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **190**.
 
 | Tool | What it does |
 |---|---|
@@ -237,6 +238,8 @@ Released tools: **306** (PDF, PDF conversion, images, archives, text, developer,
 | Calendar event generator | RFC 5545 .ics with escaping and 75-octet line folding; times in UTC from the device time zone, all-day dates, repeat rules with count or end date, reminders |
 | Matrix calculator | Exact BigInt fractions up to 10 × 10: product, sum, determinant, inverse, rank, RREF, transpose, trace, integer powers |
 | Sample CSV / JSON | Seeded and repeatable; 15 column types; reserved example e-mail domains and fictional 555-01xx phones; CSV with formula protection; JSON, compact JSON or NDJSON |
+| PDF forms | Text, checkbox, radio, dropdown and list fields filled by name (pdf-lib, worker); optional flattening; values the built-in font can't draw are stored for the viewer to draw (NeedAppearances) and block flattening; form data as JSON or CSV |
+| Extract PDF links | Link annotations (web, e-mail, page, named destinations, other files) plus web and e-mail addresses in the page text (PDF.js); duplicates hidden; CSV export; nothing is opened |
 | Colour converters | HEX (with alpha), rgb()/hsl() in modern and legacy CSS syntax, colour picker |
 | Colour contrast checker | WCAG 2 ratio, AA/AAA levels, preview, nearest passing colour |
 | Savings goal, salary, fuel cost, download time | Monthly compounding; any pay period; L/100 km, km/L, US/UK mpg; bits vs bytes, SI vs binary units |

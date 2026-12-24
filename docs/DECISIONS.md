@@ -1201,3 +1201,15 @@ is generated from a seeded PRNG so the same seed and columns repeat exactly; nam
 fixed list of common first and last names, e-mail addresses use the reserved example.com/.org/.net
 domains (RFC 2606) and phone numbers the fictional 555-0100–0199 range, so no generated contact
 can reach a real person. CSV downloads protect cells starting with = + - @ from formula injection.
+
+## D-095 — PDF forms and links (2026-12-25)
+T015, T016, T030 and T031, pdf-lib in a worker plus PDF.js for page text. pdf-lib draws field
+appearances with Helvetica (Windows-1252 only). Values it can't draw, such as Turkish ş/ğ or
+Cyrillic, are still stored, and the form is marked NeedAppearances so PDF viewers draw them; those
+fields can't be flattened, so the fill tool refuses to flatten and names them instead of producing
+blank fields. Flatten PDF forms redraws fields it can draw and keeps the file's own appearance for
+the rest. Read-only fields and values that aren't one of a choice field's options are left
+unchanged and reported. XFA forms aren't supported by pdf-lib; their AcroForm fields are used and
+the page says so. Extract PDF links lists link annotations and, optionally, web and e-mail
+addresses found in the page text; links are never opened or checked. A Unicode font (pending owner
+decision) would let filled values with any letters be drawn and flattened.

@@ -16,7 +16,7 @@ test.describe("site", () => {
 
   test("home shows real counts and only released tools", async ({ page }) => {
     await page.goto("/en/");
-    await expect(page.getByText("306 tools ready to use", { exact: true })).toBeVisible();
+    await expect(page.getByText("310 tools ready to use", { exact: true })).toBeVisible();
     // No roadmap anywhere on the site (D-081): no counts of planned work, no links to it.
     await expect(page.getByText(/roadmap|planned/i)).toHaveCount(0);
     await expect(page.locator('a[href*="/roadmap"]')).toHaveCount(0);
@@ -135,6 +135,8 @@ test.describe("site", () => {
   });
 
   test("no serious accessibility violations in the text, JSON and QR tools", async ({ page }) => {
+    // This test visits dozens of tools; shared CI runners need more than the default minute.
+    test.setTimeout(240_000);
     await page.goto("/en/tools/word-counter/");
     await page.getByLabel("Your text").fill("Some text to count.");
     await expectNoSeriousA11yViolations(page);
@@ -196,6 +198,10 @@ test.describe("site", () => {
     await page.getByTestId("watermark-image-input").setInputFiles("tests/fixtures/graphic-alpha.png");
     await expect(page.getByTestId("watermark-image-thumb")).toBeVisible();
     await expectNoSeriousA11yViolations(page);
+    for (const slug of ["fill-pdf-forms", "flatten-pdf-forms", "extract-pdf-form-data", "extract-pdf-links"]) {
+      await page.goto(`/en/tools/${slug}/`);
+      await expectNoSeriousA11yViolations(page);
+    }
     for (const slug of ["printable-graph-paper", "printable-lined-paper", "calendar-event-generator", "matrix-calculator", "generate-sample-csv", "generate-sample-json"]) {
       await page.goto(`/en/tools/${slug}/`);
       await expectNoSeriousA11yViolations(page);

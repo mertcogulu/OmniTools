@@ -17780,6 +17780,281 @@
           "no_choices": "Column {n}: enter at least one choice."
         }
       }
+    },
+    "fill-pdf-forms": {
+      "name": "Fill PDF forms",
+      "short": "Type into a PDF form's fields and save the filled PDF.",
+      "metaTitle": "Fill PDF forms online — free, private, no upload",
+      "metaDescription": "Fill in PDF form fields — text, checkboxes, radio buttons, dropdowns and lists — and download the filled PDF, optionally flattened so it can't be changed. Free, no sign-up, no upload.",
+      "keywords": [
+        "fill pdf form",
+        "pdf form filler",
+        "fill out pdf",
+        "complete pdf form",
+        "fillable pdf"
+      ],
+      "howTo": [
+        "Choose a PDF with form fields.",
+        "Fill in the fields listed by name.",
+        "Download the filled PDF, flattened if you like."
+      ],
+      "faq": [
+        {
+          "q": "Is my PDF uploaded?",
+          "a": "No. The PDF is read and written in your browser; it never leaves your device."
+        },
+        {
+          "q": "Which forms work?",
+          "a": "PDFs with standard (AcroForm) fields. Scanned forms without fields and XFA-only forms can't be filled here."
+        },
+        {
+          "q": "Why do some fields show only in some viewers?",
+          "a": "Letters outside Western European characters (such as ş, ğ or Cyrillic) are stored and drawn by your PDF viewer, because the built-in font can't draw them. Most viewers do; some previewers don't."
+        },
+        {
+          "q": "What does flattening do?",
+          "a": "It turns the filled fields into ordinary page content, so the values can no longer be edited."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Drop a PDF here",
+        "addFile": "Choose PDF",
+        "hint": "One PDF, up to 200 MB.",
+        "reading": "Reading the PDF…",
+        "another": "Another PDF",
+        "fields": "Form fields",
+        "fieldCount": "Form fields: {n}",
+        "noFields": "This PDF has no fillable form fields.",
+        "xfa": "The file also contained an XFA (dynamic) form, which can't be read in the browser; its regular form fields are used.",
+        "types": {
+          "text": "Text",
+          "checkbox": "Checkbox",
+          "radio": "Radio buttons",
+          "dropdown": "Dropdown",
+          "list": "List",
+          "button": "Button",
+          "signature": "Signature",
+          "unknown": "Other"
+        },
+        "onPage": "page {page}",
+        "required": "required",
+        "readOnly": "read-only",
+        "noChoice": "(none)",
+        "notFillable": "Can't be filled here.",
+        "flattenToo": "Flatten after filling (values can't be changed afterwards)",
+        "run": "Save filled PDF",
+        "resultTitle": "Your filled PDF is ready",
+        "suffix": "-filled",
+        "filledSummary": "Fields changed: {n}",
+        "flattenedShort": "flattened",
+        "viewerDrawn": "Your PDF viewer draws these fields, because their letters need another font: {fields}.",
+        "skipped": "Left unchanged (read-only or not one of the field's options): {fields}.",
+        "blocked": "These fields contain letters the built-in font can't draw, so they can't be flattened: {fields}. Save without flattening, or use only Western European characters.",
+        "note": "Nothing is signed or certified. Check the filled PDF in your viewer before sending it."
+      }
+    },
+    "flatten-pdf-forms": {
+      "name": "Flatten PDF forms",
+      "short": "Turn a PDF's form fields into ordinary page content.",
+      "metaTitle": "Flatten PDF forms — make filled forms non-editable, free and private",
+      "metaDescription": "Flatten a PDF form so its fields and values become ordinary page content that can't be edited, and the PDF looks the same in every viewer. Free, no sign-up, no upload.",
+      "keywords": [
+        "flatten pdf",
+        "flatten pdf form",
+        "make pdf non editable",
+        "lock pdf form fields",
+        "pdf form to static"
+      ],
+      "howTo": [
+        "Choose a PDF with form fields.",
+        "Check the list of fields.",
+        "Flatten and download the PDF."
+      ],
+      "faq": [
+        {
+          "q": "Is my PDF uploaded?",
+          "a": "No. The PDF is read and written in your browser; it never leaves your device."
+        },
+        {
+          "q": "Can I undo flattening?",
+          "a": "No. Keep the original if you may need to change the values later."
+        },
+        {
+          "q": "Will the values look the same?",
+          "a": "Yes. Fields are redrawn from their values where possible; fields with letters the built-in font can't draw keep the file's own appearance."
+        },
+        {
+          "q": "Does it remove signatures?",
+          "a": "Signature fields become plain content and any digital signature is no longer valid, because the file changes."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Drop a PDF here",
+        "addFile": "Choose PDF",
+        "hint": "One PDF, up to 200 MB.",
+        "reading": "Reading the PDF…",
+        "another": "Another PDF",
+        "fields": "Form fields",
+        "fieldCount": "Form fields: {n}",
+        "noFields": "This PDF has no fillable form fields.",
+        "xfa": "The file also contained an XFA (dynamic) form, which can't be read in the browser; its regular form fields are used.",
+        "types": {
+          "text": "Text",
+          "checkbox": "Checkbox",
+          "radio": "Radio buttons",
+          "dropdown": "Dropdown",
+          "list": "List",
+          "button": "Button",
+          "signature": "Signature",
+          "unknown": "Other"
+        },
+        "flattenNote": "All fields become part of the page and can no longer be edited. Digital signatures stop being valid.",
+        "run": "Flatten PDF",
+        "resultTitle": "Your flattened PDF is ready",
+        "suffix": "-flattened",
+        "flattenedSummary": "Fields flattened: {n}",
+        "keptAppearance": "Fields flattened with the file's own appearance (their letters need another font): {n}."
+      }
+    },
+    "extract-pdf-form-data": {
+      "name": "Extract PDF form data",
+      "short": "Read the values typed into a PDF form as JSON or CSV.",
+      "metaTitle": "Extract PDF form data — export filled form fields to JSON or CSV",
+      "metaDescription": "Read every field of a filled PDF form — name, type, value and page — and export the data as JSON or CSV for spreadsheets and scripts. Free, no sign-up, no upload.",
+      "keywords": [
+        "extract pdf form data",
+        "pdf form to json",
+        "pdf form to csv",
+        "export pdf form fields",
+        "read pdf form values"
+      ],
+      "howTo": [
+        "Choose a filled PDF form.",
+        "Review the fields and values.",
+        "Copy or download the data as JSON or CSV."
+      ],
+      "faq": [
+        {
+          "q": "Is my PDF uploaded?",
+          "a": "No. The PDF is read and written in your browser; it never leaves your device."
+        },
+        {
+          "q": "What does the JSON look like?",
+          "a": "One object with each field name as a key: text as strings, checkboxes as true/false, lists as arrays, empty fields as null."
+        },
+        {
+          "q": "Are buttons and signatures included?",
+          "a": "No. Push buttons hold no data, and signature fields can't be read as values."
+        },
+        {
+          "q": "Does it read scanned forms?",
+          "a": "No. Only real form fields are read; text on a scanned page isn't a field."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Drop a PDF here",
+        "addFile": "Choose PDF",
+        "hint": "One PDF, up to 200 MB.",
+        "reading": "Reading the PDF…",
+        "another": "Another PDF",
+        "fields": "Form fields",
+        "fieldCount": "Form fields: {n}",
+        "noFields": "This PDF has no fillable form fields.",
+        "xfa": "The file also contained an XFA (dynamic) form, which can't be read in the browser; its regular form fields are used.",
+        "types": {
+          "text": "Text",
+          "checkbox": "Checkbox",
+          "radio": "Radio buttons",
+          "dropdown": "Dropdown",
+          "list": "List",
+          "button": "Button",
+          "signature": "Signature",
+          "unknown": "Other"
+        },
+        "yes": "Yes",
+        "no": "No",
+        "colName": "Field",
+        "colType": "Type",
+        "colValue": "Value",
+        "colPage": "Page"
+      }
+    },
+    "extract-pdf-links": {
+      "name": "Extract PDF links",
+      "short": "List every link in a PDF: web addresses, e-mails and page links.",
+      "metaTitle": "Extract PDF links — list all URLs in a PDF, free and private",
+      "metaDescription": "List every link in a PDF — clickable web and e-mail links, links to other pages, and addresses written in the text — by page, and export them as CSV. Free, no sign-up, no upload.",
+      "keywords": [
+        "extract links from pdf",
+        "pdf link extractor",
+        "get urls from pdf",
+        "list pdf hyperlinks",
+        "pdf url extractor"
+      ],
+      "howTo": [
+        "Choose a PDF.",
+        "Choose whether to include addresses written in the text.",
+        "Copy the list or download it as CSV."
+      ],
+      "faq": [
+        {
+          "q": "Is my PDF uploaded?",
+          "a": "No. The PDF is read and written in your browser; it never leaves your device."
+        },
+        {
+          "q": "Which links are found?",
+          "a": "Clickable links (web, e-mail, links to pages and other files) and, optionally, web and e-mail addresses written in the text."
+        },
+        {
+          "q": "Are the links visited?",
+          "a": "No. Nothing is opened or checked; addresses are only listed. Opening one is up to you."
+        },
+        {
+          "q": "Why are some addresses missing?",
+          "a": "Addresses inside images or split oddly across lines can't be read from the text."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Drop a PDF here",
+        "addFile": "Choose PDF",
+        "hint": "One PDF, up to 200 MB.",
+        "reading": "Reading the PDF…",
+        "another": "Another PDF",
+        "fields": "Form fields",
+        "fieldCount": "Form fields: {n}",
+        "noFields": "This PDF has no fillable form fields.",
+        "xfa": "The file also contained an XFA (dynamic) form, which can't be read in the browser; its regular form fields are used.",
+        "types": {
+          "text": "Text",
+          "checkbox": "Checkbox",
+          "radio": "Radio buttons",
+          "dropdown": "Dropdown",
+          "list": "List",
+          "button": "Button",
+          "signature": "Signature",
+          "unknown": "Other"
+        },
+        "pages": "Pages: {n}",
+        "scanText": "Also find addresses written in the text",
+        "unique": "Hide duplicates",
+        "found": "Links: {n} · web and e-mail: {web}",
+        "toPage": "Page {page}",
+        "colPage": "Page",
+        "colKind": "Type",
+        "colTarget": "Link",
+        "colSource": "Found as",
+        "kinds": {
+          "uri": "Web / e-mail",
+          "page": "Page in this PDF",
+          "file": "Other file",
+          "named": "Viewer action"
+        },
+        "sourceLink": "Clickable link",
+        "sourceText": "text",
+        "noLinks": "No links found.",
+        "textError": "The page text couldn't be read, so only clickable links are listed.",
+        "note": "Links are listed, never opened or checked."
+      }
     }
   }
 }
