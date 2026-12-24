@@ -15890,6 +15890,430 @@
           "unsafe_key": "Keys named __proto__, constructor or prototype can't be nested safely, so they are refused."
         }
       }
+    },
+    "aes-gcm-file-encryptor": {
+      "name": "AES-GCM file encryptor",
+      "short": "Encrypt any file with a password (AES-256-GCM), in your browser.",
+      "metaTitle": "Encrypt a file with a password — AES-256-GCM, in your browser",
+      "metaDescription": "Encrypt any file with a password using AES-256-GCM and PBKDF2-SHA-256 (600,000 rounds). Runs entirely in your browser with Web Crypto; nothing is uploaded. Free.",
+      "keywords": [
+        "encrypt file with password",
+        "aes file encryption",
+        "aes-256-gcm online",
+        "password protect file",
+        "file encryptor"
+      ],
+      "howTo": [
+        "Choose a file.",
+        "Enter a strong password twice.",
+        "Encrypt and download the .tlya file."
+      ],
+      "faq": [
+        {
+          "q": "Is my file or password uploaded?",
+          "a": "No. Encryption runs in your browser with the built-in Web Crypto API. The file and the password never leave your device."
+        },
+        {
+          "q": "How do I decrypt it?",
+          "a": "With the AES-GCM file decryptor on this site and the same password. The format is documented on the page, so other tools can decrypt it too."
+        },
+        {
+          "q": "What if I forget the password?",
+          "a": "The file can't be recovered. There is no back door and no copy of the password anywhere."
+        },
+        {
+          "q": "Is the file name hidden?",
+          "a": "The original name is encrypted inside; the encrypted file is named after it with .tlya added, so rename it if the name itself is sensitive."
+        }
+      ],
+      "ui": {
+        "password": "Password",
+        "confirm": "Repeat the password",
+        "mismatch": "The passwords don't match.",
+        "working": "Working…",
+        "reset": "Start over",
+        "tooLarge": "This file is larger than {size}, the most this tool can handle safely in your browser.",
+        "failed": "Something went wrong.",
+        "show": "Show password",
+        "hide": "Hide password",
+        "scores": {
+          "0": "Very weak",
+          "1": "Weak",
+          "2": "Fair",
+          "3": "Strong",
+          "4": "Very strong"
+        },
+        "formatTitle": "File format",
+        "format": "Tulyra's own open format: “TLYA”, version 1, PBKDF2-SHA-256 iteration count (600,000), 16-byte random salt, 12-byte random IV, then AES-256-GCM ciphertext with a 16-byte authentication tag. Inside: the original file name and the file. Any tool with PBKDF2 and AES-GCM can decrypt it with this description.",
+        "dropTitle": "Choose a file to encrypt",
+        "hint": "Any file type, up to 500 MB. It stays on your device.",
+        "run": "Encrypt",
+        "done": "Encrypted: {name} ({size})",
+        "warning": "Keep the password safe: without it the file can't be decrypted, by anyone."
+      }
+    },
+    "aes-gcm-file-decryptor": {
+      "name": "AES-GCM file decryptor",
+      "short": "Decrypt a .tlya file made with the AES-GCM file encryptor.",
+      "metaTitle": "Decrypt a password-protected .tlya file — AES-256-GCM",
+      "metaDescription": "Decrypt files made with Tulyra's AES-GCM file encryptor using the password. The original file and name are restored in your browser; nothing is uploaded. Free.",
+      "keywords": [
+        "decrypt file",
+        "aes file decryption",
+        "tlya file",
+        "decrypt aes-256-gcm",
+        "open encrypted file"
+      ],
+      "howTo": [
+        "Choose the .tlya file.",
+        "Enter the password.",
+        "Decrypt and download the original file."
+      ],
+      "faq": [
+        {
+          "q": "Is my file or password uploaded?",
+          "a": "No. Encryption runs in your browser with the built-in Web Crypto API. The file and the password never leave your device."
+        },
+        {
+          "q": "Which files can it decrypt?",
+          "a": "Files made with the AES-GCM file encryptor on this site (they start with “TLYA”). It can't open other encryption formats."
+        },
+        {
+          "q": "What does “wrong password or damaged file” mean?",
+          "a": "AES-GCM checks the data with an authentication tag, so a wrong password and a changed byte give the same error. Nothing is decrypted in either case."
+        },
+        {
+          "q": "Can it guess a forgotten password?",
+          "a": "No. Without the password the file can't be opened."
+        }
+      ],
+      "ui": {
+        "password": "Password",
+        "confirm": "Repeat the password",
+        "mismatch": "The passwords don't match.",
+        "working": "Working…",
+        "reset": "Start over",
+        "tooLarge": "This file is larger than {size}, the most this tool can handle safely in your browser.",
+        "failed": "Something went wrong.",
+        "show": "Show password",
+        "hide": "Hide password",
+        "scores": {
+          "0": "Very weak",
+          "1": "Weak",
+          "2": "Fair",
+          "3": "Strong",
+          "4": "Very strong"
+        },
+        "formatTitle": "File format",
+        "format": "Tulyra's own open format: “TLYA”, version 1, PBKDF2-SHA-256 iteration count (600,000), 16-byte random salt, 12-byte random IV, then AES-256-GCM ciphertext with a 16-byte authentication tag. Inside: the original file name and the file. Any tool with PBKDF2 and AES-GCM can decrypt it with this description.",
+        "dropTitle": "Choose a .tlya file to decrypt",
+        "hint": "Files made with the AES-GCM file encryptor, up to 500 MB.",
+        "run": "Decrypt",
+        "done": "Decrypted: {name} ({size})",
+        "errors": {
+          "not_ours": "This isn't a file made with the AES-GCM file encryptor.",
+          "version": "This file was made with a newer version of the format.",
+          "wrong_password": "Wrong password, or the file was changed or damaged."
+        }
+      }
+    },
+    "password-strength-estimator": {
+      "name": "Password strength checker",
+      "short": "How guessable a password is, with the patterns that weaken it.",
+      "metaTitle": "Password strength checker — patterns, entropy and time to crack",
+      "metaDescription": "Check how strong a password is: common passwords, leetspeak, keyboard runs, sequences, repeats and years are detected, with an estimated time to crack. Runs in your browser; nothing is sent.",
+      "keywords": [
+        "password strength checker",
+        "how strong is my password",
+        "password checker",
+        "test password strength",
+        "password crack time"
+      ],
+      "howTo": [
+        "Type or paste a password.",
+        "Read the rating, the weak spots and the estimated time to crack.",
+        "Change the password until it rates strong."
+      ],
+      "faq": [
+        {
+          "q": "Is my password sent or saved?",
+          "a": "No. It is checked in your browser as you type and is never sent, stored or logged."
+        },
+        {
+          "q": "How is the strength estimated?",
+          "a": "The password is split into recognised patterns (common passwords, sequences, keyboard runs, repeats, years and dates) and random characters, and the cheapest way to guess it is counted, similar in spirit to zxcvbn. It is an estimate, not a guarantee."
+        },
+        {
+          "q": "Does it check data breaches?",
+          "a": "No. Nothing is sent anywhere, so it can't compare with breach lists; its own list of very common passwords is short."
+        },
+        {
+          "q": "What makes a strong password?",
+          "a": "Length and randomness: a passphrase of 5–6 random words, or 14+ random characters from a password manager."
+        }
+      ],
+      "ui": {
+        "password": "Password",
+        "privacyNote": "Checked in your browser as you type; never sent or stored.",
+        "bits": "≈ {bits} bits",
+        "parts": "How it was read",
+        "note": "An estimate: a random password of this length and character set would have {naive} bits. Real attackers use smarter guess lists, so aim for “Strong” or better.",
+        "findings": {
+          "common": "Contains a very common password or word (also with letters swapped for digits like p@ssw0rd).",
+          "sequence": "Contains a sequence such as abc or 123.",
+          "keyboard": "Contains a keyboard run such as qwerty or asdf.",
+          "repeat": "Contains repeated characters or blocks.",
+          "year": "Contains a year, which is easy to guess.",
+          "date": "Contains a date, which is easy to guess.",
+          "short": "Shorter than 8 characters.",
+          "oneClass": "Uses only one kind of character."
+        },
+        "kinds": {
+          "random": "random",
+          "common": "common",
+          "sequence": "sequence",
+          "keyboard": "keyboard",
+          "repeat": "repeat",
+          "year": "year",
+          "date": "date"
+        },
+        "show": "Show password",
+        "hide": "Hide password",
+        "scores": {
+          "0": "Very weak",
+          "1": "Weak",
+          "2": "Fair",
+          "3": "Strong",
+          "4": "Very strong"
+        },
+        "units": {
+          "instant": "instantly",
+          "seconds": "{n} seconds",
+          "minutes": "{n} minutes",
+          "hours": "{n} hours",
+          "days": "{n} days",
+          "months": "{n} months",
+          "years": "{n} years",
+          "centuries": "{n}+ centuries"
+        },
+        "attacks": {
+          "onlineThrottled": "Online, rate-limited (100 guesses/hour)",
+          "online": "Online, not limited (10/second)",
+          "offlineSlow": "Offline, slow hash such as bcrypt (10 thousand/second)",
+          "offlineFast": "Offline, fast hash, many GPUs (10 billion/second)"
+        },
+        "crackTitle": "Estimated time to guess (on average)"
+      }
+    },
+    "password-entropy-estimator": {
+      "name": "Password entropy calculator",
+      "short": "Entropy in bits for random passwords and passphrases.",
+      "metaTitle": "Password entropy calculator — bits for passwords and passphrases",
+      "metaDescription": "Work out the entropy of a randomly generated password from its length and character set, or of a passphrase from its word count and word list size, with crack-time estimates. Free.",
+      "keywords": [
+        "password entropy calculator",
+        "passphrase entropy",
+        "bits of entropy",
+        "diceware entropy",
+        "password combinations"
+      ],
+      "howTo": [
+        "Choose characters or words.",
+        "Enter the length and character set, or the word count and list size.",
+        "Read the bits and the estimated time to crack."
+      ],
+      "faq": [
+        {
+          "q": "Is my password sent or saved?",
+          "a": "No. It is checked in your browser as you type and is never sent, stored or logged."
+        },
+        {
+          "q": "What does entropy mean here?",
+          "a": "For a secret chosen uniformly at random: log₂ of the number of possibilities, length × log₂(pool size). Each extra bit doubles the guesses needed."
+        },
+        {
+          "q": "Does it apply to a password I made up?",
+          "a": "No. The formula assumes true randomness. For a password you chose yourself, use the password strength checker, which looks for patterns."
+        },
+        {
+          "q": "What is 7776?",
+          "a": "The size of the Diceware word list (6⁵, five dice per word), about 12.9 bits per word."
+        }
+      ],
+      "ui": {
+        "mode": "Kind of secret",
+        "modeChars": "Random characters",
+        "modeWords": "Random words (passphrase)",
+        "length": "Length (characters)",
+        "customPool": "Custom pool size (optional)",
+        "classesLabel": "Character sets",
+        "words": "Number of words",
+        "listSize": "Word list size",
+        "listHint": "7776 for Diceware (6⁵); EFF's short lists have 1296 words.",
+        "invalid": "Enter whole numbers: length 1–1000 and a pool of at least 2, or 1–100 words from a list of at least 2.",
+        "entropy": "Entropy",
+        "note": "Assumes every character or word is picked uniformly at random, as a good generator does.",
+        "classes": {
+          "lower": "a–z ({n})",
+          "upper": "A–Z ({n})",
+          "digits": "0–9 ({n})",
+          "symbols": "Symbols ({n})"
+        },
+        "show": "Show password",
+        "hide": "Hide password",
+        "scores": {
+          "0": "Very weak",
+          "1": "Weak",
+          "2": "Fair",
+          "3": "Strong",
+          "4": "Very strong"
+        },
+        "units": {
+          "instant": "instantly",
+          "seconds": "{n} seconds",
+          "minutes": "{n} minutes",
+          "hours": "{n} hours",
+          "days": "{n} days",
+          "months": "{n} months",
+          "years": "{n} years",
+          "centuries": "{n}+ centuries"
+        },
+        "attacks": {
+          "onlineThrottled": "Online, rate-limited (100 guesses/hour)",
+          "online": "Online, not limited (10/second)",
+          "offlineSlow": "Offline, slow hash such as bcrypt (10 thousand/second)",
+          "offlineFast": "Offline, fast hash, many GPUs (10 billion/second)"
+        },
+        "crackTitle": "Estimated time to guess (on average)",
+        "bits": "{bits} bits"
+      }
+    },
+    "csp-header-builder": {
+      "name": "CSP header builder",
+      "short": "Build a Content-Security-Policy header, with warnings for risky choices.",
+      "metaTitle": "CSP header builder — Content-Security-Policy generator with checks",
+      "metaDescription": "Build a Content-Security-Policy directive by directive, import an existing policy, get warnings for unsafe-inline, missing object-src or base-uri, and copy it as a header, meta tag, nginx or Apache line.",
+      "keywords": [
+        "csp generator",
+        "content security policy builder",
+        "csp header",
+        "csp meta tag",
+        "nginx csp"
+      ],
+      "howTo": [
+        "Turn on the directives you need and add sources.",
+        "Read the warnings and fix what applies.",
+        "Copy the header, meta tag or server line."
+      ],
+      "faq": [
+        {
+          "q": "Is anything sent to a server?",
+          "a": "No. The policy is built in your browser; nothing you enter is uploaded or stored."
+        },
+        {
+          "q": "Where do I put the policy?",
+          "a": "Best as an HTTP response header from your server or host. A meta tag works for most directives, but frame-ancestors and report-uri are ignored there."
+        },
+        {
+          "q": "Why warn about 'unsafe-inline'?",
+          "a": "It lets any inline script run, which removes most of the protection against cross-site scripting. Use nonces or hashes instead."
+        },
+        {
+          "q": "How do I test without breaking the site?",
+          "a": "Send it first as Content-Security-Policy-Report-Only and watch the browser console or reports."
+        }
+      ],
+      "ui": {
+        "importTitle": "Import an existing policy",
+        "importRun": "Import",
+        "quick": "Quick sources for {directive}",
+        "sourcesOf": "Sources for {directive}",
+        "invalid": "Not valid sources, left out: {items}",
+        "header": "HTTP header",
+        "meta": "Meta tag (no frame-ancestors or report-uri)",
+        "empty": "Turn on at least one directive.",
+        "note": "Sources: keywords in quotes ('self'), schemes (https:, data:), hosts (cdn.example.com, *.example.com) and nonces or hashes ('nonce-…', 'sha256-…').",
+        "warnings": {
+          "unsafe_inline_script": "script-src allows 'unsafe-inline' without nonces, hashes or 'strict-dynamic': inline scripts are not protected.",
+          "unsafe_eval": "script-src allows 'unsafe-eval' (eval and new Function).",
+          "no_object_src": "Set object-src 'none' to block plugins.",
+          "no_base_uri": "Set base-uri (usually 'self' or 'none') so a <base> tag can't redirect relative URLs.",
+          "wildcard": "A * source allows any host.",
+          "none_mixed": "'none' can't be combined with other sources; only 'none' was kept.",
+          "meta_ignored": "frame-ancestors and report-uri only work in the HTTP header, not in a meta tag.",
+          "no_default": "Without default-src, directives you didn't set allow everything."
+        },
+        "directives": {
+          "default-src": "Fallback for the other -src directives.",
+          "script-src": "JavaScript.",
+          "style-src": "Stylesheets and inline styles.",
+          "img-src": "Images and favicons.",
+          "font-src": "Web fonts.",
+          "connect-src": "fetch, XHR, WebSocket and EventSource.",
+          "media-src": "Audio and video.",
+          "object-src": "Plugins (<object>, <embed>).",
+          "frame-src": "Pages in <iframe>.",
+          "worker-src": "Web, shared and service workers.",
+          "manifest-src": "Web app manifests.",
+          "child-src": "Frames and workers (older fallback).",
+          "frame-ancestors": "Who may embed this page (clickjacking).",
+          "base-uri": "Allowed <base> URLs.",
+          "form-action": "Where forms may submit."
+        }
+      }
+    },
+    "permissions-policy-builder": {
+      "name": "Permissions-Policy builder",
+      "short": "Allow or block browser features like camera and geolocation for your site.",
+      "metaTitle": "Permissions-Policy header builder — camera, microphone, geolocation and more",
+      "metaDescription": "Choose which browser features (camera, microphone, geolocation, payment, USB and more) your pages and embedded frames may use, and copy the Permissions-Policy header, iframe allow attribute, nginx or Apache line.",
+      "keywords": [
+        "permissions policy generator",
+        "permissions-policy header",
+        "feature policy",
+        "iframe allow attribute",
+        "disable camera header"
+      ],
+      "howTo": [
+        "Pick a setting for each feature, or start from “Block powerful features”.",
+        "For specific origins, list them (https://…).",
+        "Copy the header or the iframe allow attribute."
+      ],
+      "faq": [
+        {
+          "q": "Is anything sent to a server?",
+          "a": "No. The policy is built in your browser; nothing you enter is uploaded or stored."
+        },
+        {
+          "q": "What do the settings mean?",
+          "a": "Block: no one, not even your own page. Self: your own origin only. Everyone: any origin, including embedded frames. Specific origins: your origin if ticked plus the listed ones."
+        },
+        {
+          "q": "What happens to features I leave unset?",
+          "a": "The browser's default applies, which for most powerful features is your own origin plus frames you explicitly allow."
+        },
+        {
+          "q": "Does this replace Feature-Policy?",
+          "a": "Yes. Permissions-Policy is the current name and syntax; the old Feature-Policy header is deprecated."
+        }
+      ],
+      "ui": {
+        "lockAll": "Block powerful features",
+        "clearAll": "Clear all",
+        "originsOf": "Allowed origins for {feature}",
+        "invalid": "Not valid origins, left out: {items}",
+        "header": "HTTP header",
+        "iframe": "iframe allow attribute",
+        "empty": "Choose a setting for at least one feature.",
+        "note": "Origins must be full origins like https://example.com (no path). Support varies by browser; unknown features are ignored.",
+        "choices": {
+          "unset": "Not set (browser default)",
+          "none": "Block ()",
+          "self": "Self only (self)",
+          "all": "Everyone (*)",
+          "origins": "Specific origins…"
+        }
+      }
     }
   }
 }

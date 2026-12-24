@@ -1144,3 +1144,15 @@ HTML tables are read by a small own tokenizer (no DOM, no fetching): comments, s
 dropped, colspan/rowspan are expanded with the text in the first cell, and nested tables are listed as
 their own tables. CSV → HTML escapes every cell. Unflattening refuses clashing keys (a.b and a.b.c)
 rather than dropping data.
+
+## D-090 — Security and privacy tools (2026-12-24)
+T388, T389, T392, T393, T394 and T395. File encryption uses only the browser's Web Crypto API:
+AES-256-GCM with a key from PBKDF2-SHA-256 (600,000 iterations, 16-byte random salt, 12-byte random
+IV). The .tlya container is our own and is documented on the page (magic "TLYA", version, iteration
+count, salt, IV, ciphertext with tag; inside, the original file name and bytes) so other tools can
+read it. A wrong password and a damaged file give the same message, as GCM cannot tell them apart.
+Password strength is an estimate, not zxcvbn (a new dependency would need approval): the password is
+covered at minimum cost by recognised patterns and random characters, capped at its naive entropy;
+the common-password list is short and compiled for the project. No password is ever sent or stored,
+and there is no breach lookup. The CSP builder warns about unsafe-inline, unsafe-eval, missing
+object-src/base-uri/default-src and directives ignored in meta tags.
