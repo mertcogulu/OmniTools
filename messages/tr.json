@@ -19230,6 +19230,235 @@
         "err_corrupt": "Dosya hasarlı ve okunamadı.",
         "err_encrypted": "Bu belge parola korumalı. Önce ofis uygulamanızda parolayı kaldırın."
       }
+    },
+    "flashcard-editor": {
+      "name": "Kart düzenleyici",
+      "short": "Bilgi kartı desteleri hazırlayın; Anki, Quizlet veya yazdırma için dışa aktarın.",
+      "metaTitle": "Çevrimiçi bilgi kartı hazırlama — Anki ve Quizlet'e aktarım, ücretsiz",
+      "metaDescription": "Tarayıcınızda bilgi kartları oluşturun ve düzenleyin; Anki, Quizlet veya CSV'den içe aktarın, sekmeyle ayrılmış metin, CSV, JSON veya Markdown tablosu olarak dışa aktarın. Hemen çalışmaya başlayın. Kayıt gerekmez.",
+      "keywords": [
+        "bilgi kartı hazırlama",
+        "flashcard oluşturma",
+        "anki içe aktarma dosyası",
+        "quizlet aktarma",
+        "flashcard csv"
+      ],
+      "howTo": [
+        "Kartları yazın veya metinden ya da dosyadan içe aktarın.",
+        "Düzenleyin, sıralayın veya yüzleri değiştirin.",
+        "Desteyi indirin veya çalışmaya başlayın."
+      ],
+      "faq": [
+        {
+          "q": "Kartlarım veya sorularım bir yere gönderiliyor mu?",
+          "a": "Hayır. Her şey bu tarayıcı sekmesinde kalır; hiçbir şey yüklenmez veya kaydedilmez. Saklamak için desteyi ya da testi indirin."
+        },
+        {
+          "q": "Kartları Anki'ye nasıl aktarırım?",
+          "a": "Sekmeyle ayrılmış metin olarak indirin ve Anki'de Dosya → İçe Aktar'ı kullanın. İlk alan ön yüz, ikincisi arka yüz olur."
+        },
+        {
+          "q": "Quizlet'ten içe aktarabilir miyim?",
+          "a": "Evet. Quizlet'te Dışa aktar'ı seçin, metni (terim ve tanım arasında sekme, kartlar arasında yeni satır) kopyalayıp buraya yapıştırın."
+        },
+        {
+          "q": "Kartlarım kaydediliyor mu?",
+          "a": "Hayır. Tarayıcıda hiçbir şey tutulmaz; sekmeyi kapatmadan önce desteyi indirin."
+        }
+      ],
+      "ui": {
+        "importTitle": "Metinden veya dosyadan içe aktar",
+        "pasteLabel": "Buraya yapıştırın",
+        "openFile": "Dosya aç",
+        "importAdd": "Ekle",
+        "importReplace": "Tümünü değiştir",
+        "fileTooBig": "Dosya 5 MB'tan büyük.",
+        "moveUp": "{n}. öğeyi yukarı taşı",
+        "moveDown": "{n}. öğeyi aşağı taşı",
+        "remove": "{n}. öğeyi kaldır",
+        "notSaved": "Tarayıcıda hiçbir şey kaydedilmez: çalışmanızı saklamak için dosyayı indirin.",
+        "title": "Başlık",
+        "defaultName": "kartlar",
+        "pastePlaceholder": "ön yüz<Sekme>arka yüz, her satıra bir kart",
+        "separator": "Ayırıcı",
+        "sep_auto": "Algıla",
+        "sep_tab": "Sekme",
+        "sep_comma": "Virgül",
+        "sep_semicolon": "Noktalı virgül",
+        "imported": "{n} kart içe aktarıldı. Atlanan: {skipped}.",
+        "cardCount": "Kart: {n}",
+        "swapAll": "Ön ve arka yüzleri değiştir",
+        "frontOf": "Ön yüz {n}",
+        "backOf": "Arka yüz {n}",
+        "showAll": "{n} kartın tümünü göster",
+        "addCard": "Kart ekle",
+        "exportAs": "Dışa aktarma biçimi",
+        "fmt_tsv": "Sekmeyle ayrılmış (Anki, Quizlet)",
+        "fmt_csv": "CSV (tablolar)",
+        "fmt_json": "JSON",
+        "fmt_md": "Markdown tablosu",
+        "download": "İndir",
+        "study": "Bu kartlarla çalış"
+      }
+    },
+    "flashcard-quiz": {
+      "name": "Kart testi",
+      "short": "Bir bilgi kartı destesiyle çalışın: kartı çevirin veya yanıtı yazın, bilemediklerinizi tekrarlayın.",
+      "metaTitle": "Çevrimiçi bilgi kartı testi — Anki ve Quizlet desteleri, ücretsiz",
+      "metaDescription": "Tarayıcınızda bilgi kartlarıyla çalışın: kartı çevirip kendinizi değerlendirin veya yazım hatasına toleranslı şekilde yanıtı yazın. Bilinmeyen kartlar öğrenilene kadar geri gelir. Anki, Quizlet ve CSV desteleriyle çalışır.",
+      "keywords": [
+        "bilgi kartı testi",
+        "flashcard çalışma",
+        "kelime kartı ezber",
+        "kartlarla çalışma",
+        "csv'den test"
+      ],
+      "howTo": [
+        "Desteyi yapıştırın, dosya açın veya örneği deneyin.",
+        "Hangi yüzün gösterileceğini ve yanıtlama şeklini seçin.",
+        "Her kart bilinene kadar çalışın."
+      ],
+      "faq": [
+        {
+          "q": "Kartlarım veya sorularım bir yere gönderiliyor mu?",
+          "a": "Hayır. Her şey bu tarayıcı sekmesinde kalır; hiçbir şey yüklenmez veya kaydedilmez. Saklamak için desteyi ya da testi indirin."
+        },
+        {
+          "q": "Tekrar nasıl işliyor?",
+          "a": "Bilemediğiniz kart üç kart sonra geri gelir ve bilinene kadar tekrar eder. Puan, ilk seferde bilinen kartları sayar."
+        },
+        {
+          "q": "Yazarken ne kadar katı?",
+          "a": "Büyük/küçük harf, aksanlar ve noktalama yok sayılır; uzun yanıtlarda tek yazım hatası neredeyse doğru sayılır. Kendinizi her zaman doğru olarak işaretleyebilirsiniz."
+        },
+        {
+          "q": "İlerlemem kaydediliyor mu?",
+          "a": "Hayır. Oturum sekme açık kaldıkça sürer. Daha sonra çalışmak için bilinmeyen kartları indirin."
+        }
+      ],
+      "ui": {
+        "noCards": "Kart bulunamadı. Her satıra bir kart yazın: ön yüz, sekme veya virgül, sonra arka yüz.",
+        "fileTooBig": "Dosya 5 MB'tan büyük.",
+        "pasteDeck": "Desteyi yapıştırın",
+        "pastePlaceholder": "ön yüz<Sekme>arka yüz, her satıra bir kart",
+        "loadDeck": "Desteyi yükle",
+        "pastedDeck": "Yapıştırılan deste",
+        "openFile": "Dosya aç",
+        "trySample": "Örnek desteyi dene",
+        "sampleDeck": "Fransa\tParis\nJaponya\tTokyo\nBrezilya\tBrasília\nKenya\tNairobi\nKanada\tOttawa\nAvustralya\tCanberra\nMısır\tKahire\nNorveç\tOslo",
+        "sampleName": "Başkentler",
+        "formatsHint": "Anki ve Quizlet dışa aktarımlarıyla (sekme veya virgülle ayrılmış), CSV'yle ve Kart düzenleyici JSON desteleriyle çalışır.",
+        "deckLoaded": "{name}: {n} kart",
+        "direction": "Önce göster",
+        "dir_front": "Ön yüz",
+        "dir_back": "Arka yüz",
+        "dir_mixed": "Karışık",
+        "mode": "Yanıtlama şekli",
+        "mode_flip": "Kartı çevir ve kendini değerlendir",
+        "mode_type": "Yanıtı yaz",
+        "shuffle": "Kartları karıştır",
+        "start": "Başla",
+        "otherDeck": "Başka deste seç",
+        "progress": "Kalan: {left} · ilk seferde bilinen: {known} / {total}",
+        "again": "Tekrar",
+        "knewIt": "Bildim",
+        "showAnswer": "Yanıtı göster",
+        "yourAnswer": "Yanıtınız",
+        "verdict_exact": "Doğru!",
+        "verdict_close": "Neredeyse: bir yazım hatası.",
+        "verdict_wrong": "Tam değil.",
+        "correctWas": "Yanıt: {answer}",
+        "next": "Sonraki",
+        "check": "Kontrol et",
+        "iWasRight": "Doğru bilmiştim",
+        "stop": "Durdur",
+        "result": "Bitti! İlk seferde bilinen: {known} / {total}.",
+        "missedTitle": "Tekrar edilecek kartlar ({n})",
+        "studyMissed": "Bilinmeyenleri çalış",
+        "restart": "Baştan başla",
+        "downloadMissed": "Bilinmeyen kartları indir"
+      }
+    },
+    "multiple-choice-quiz-builder": {
+      "name": "Çoktan seçmeli test hazırlayıcı",
+      "short": "Çoktan seçmeli sorular yazın, testi çözün, Moodle veya yazdırma için dışa aktarın.",
+      "metaTitle": "Çevrimiçi çoktan seçmeli test hazırlama — Moodle Aiken, ücretsiz",
+      "metaDescription": "Tarayıcınızda tek veya birden fazla doğru yanıtlı çoktan seçmeli testler hazırlayın, anında puanla çözün; JSON, Moodle'ın Aiken biçimi veya cevap anahtarlı yazdırılabilir sayfa olarak dışa aktarın.",
+      "keywords": [
+        "çoktan seçmeli test hazırlama",
+        "test oluşturucu",
+        "aiken biçimi",
+        "moodle test aktarma",
+        "cevap anahtarlı test"
+      ],
+      "howTo": [
+        "Soruları yazıp doğru seçenekleri işaretleyin veya Aiken metni içe aktarın.",
+        "Kontrol için testi çözün.",
+        "JSON, Aiken veya yazdırılabilir sayfa olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Kartlarım veya sorularım bir yere gönderiliyor mu?",
+          "a": "Hayır. Her şey bu tarayıcı sekmesinde kalır; hiçbir şey yüklenmez veya kaydedilmez. Saklamak için desteyi ya da testi indirin."
+        },
+        {
+          "q": "Aiken biçimi nedir?",
+          "a": "Moodle'ın içe aktardığı düz metin biçimi: soru, A., B., … seçenekleri ve ANSWER: X satırı. Soru başına tek doğru yanıta izin verir."
+        },
+        {
+          "q": "Bir sorunun birden fazla doğru yanıtı olabilir mi?",
+          "a": "Evet. Hepsini işaretleyin; test çözülürken soru yalnızca tam bu seçenekler seçilirse doğru sayılır."
+        },
+        {
+          "q": "Testi daha sonra nasıl düzenlerim?",
+          "a": "JSON'u indirin ve buraya yeniden içe aktarın."
+        }
+      ],
+      "ui": {
+        "importTitle": "Metinden veya dosyadan içe aktar",
+        "pasteLabel": "Buraya yapıştırın",
+        "openFile": "Dosya aç",
+        "importAdd": "Ekle",
+        "importReplace": "Tümünü değiştir",
+        "fileTooBig": "Dosya 5 MB'tan büyük.",
+        "moveUp": "{n}. öğeyi yukarı taşı",
+        "moveDown": "{n}. öğeyi aşağı taşı",
+        "remove": "{n}. öğeyi kaldır",
+        "notSaved": "Tarayıcıda hiçbir şey kaydedilmez: çalışmanızı saklamak için dosyayı indirin.",
+        "title": "Başlık",
+        "defaultName": "test",
+        "pastePlaceholder": "Soru?\nA. Birinci seçenek\nB. İkinci seçenek\nANSWER: B",
+        "viewLabel": "Görünüm",
+        "edit": "Düzenle",
+        "take": "Testi çöz ({n})",
+        "imported": "{n} soru içe aktarıldı. Atlanan: {skipped}.",
+        "questionOf": "Soru {n}",
+        "optionsLegend": "Seçenekler (doğruları işaretleyin)",
+        "markCorrect": "{n}. sorunun {letter} seçeneği doğru",
+        "optionOf": "{n}. sorunun {letter} seçeneği",
+        "removeOption": "{n}. sorunun {letter} seçeneğini kaldır",
+        "addOption": "Seçenek ekle",
+        "issue_no_text": "Soruyu yazın.",
+        "issue_few_options": "En az iki seçenek ekleyin.",
+        "issue_empty_option": "Boş seçenekleri doldurun veya kaldırın.",
+        "issue_no_correct": "En az bir doğru seçeneği işaretleyin.",
+        "issue_duplicate_option": "İki seçenek aynı.",
+        "addQuestion": "Soru ekle",
+        "ready": "Hazır: {n} / {total} soru.",
+        "downloadJson": "JSON indir",
+        "downloadAiken": "Aiken indir (Moodle)",
+        "downloadMd": "Yazdırılabilir indir (Markdown)",
+        "answerKey": "Cevap anahtarı",
+        "aikenLeft": "Birden fazla doğru yanıtı olan {n} soru, yalnızca tek yanıta izin veren Aiken dosyasına alınmadı.",
+        "shuffleQuestions": "Soruları karıştır",
+        "chooseAll": "Uygun olanların tümünü seçin",
+        "correctOption": "Doğru seçenek",
+        "markWrong": "Tam değil: doğru seçenekler işaretlendi.",
+        "markRight": "Doğru.",
+        "score": "Puan: {right} / {total} (%{pct})",
+        "tryAgain": "Yeniden dene",
+        "checkAnswers": "Yanıtları kontrol et ({n} / {total} yanıtlandı)"
+      }
     }
   }
 }

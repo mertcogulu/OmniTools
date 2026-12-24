@@ -1294,3 +1294,23 @@ at 1 GB.
 - **Verification.** Unit tests on built JPEG/DOCX/ODT files; a DOCX written by macOS `textutil`
   was cleaned and read back by `textutil` with its text intact.
 
+## D-101 — Flashcards and multiple-choice quizzes (2026-12-25)
+
+**Tools:** T433 `flashcard-editor`, T434 `flashcard-quiz`, T435 `multiple-choice-quiz-builder`.
+
+- **Interchange formats, no storage.** Decks import and export as tab-separated text (Anki's import
+  and Quizlet's export format, with Anki `#separator:` header lines skipped), CSV with RFC 4180
+  quoting, JSON and a Markdown table. Quizzes use JSON and Moodle's Aiken text format (one correct
+  answer per question; questions with several are left out of the Aiken file and the user is told
+  how many). Following ARCHITECTURE.md, card and question text is never written to localStorage:
+  the pages say so and offer downloads. The editor hands its deck to the quiz in memory
+  (`handOffFiles`) during client-side navigation.
+- **Study method.** A missed card returns three cards later until answered correctly; the score
+  counts cards known at the first attempt. Shuffling uses `crypto.getRandomValues`. Typed answers
+  are compared after lower-casing (locale-aware), removing accents and punctuation, and treating
+  dotless ı as i; alternatives split by `;`, `/` or `·` are accepted, and one edit in answers of
+  five or more characters counts as "almost" (accepted). Users can always override a wrong verdict.
+- **Scoring.** A multiple-choice question with several correct options counts as right only when
+  exactly those options are chosen.
+- **Limits.** 2,000 cards, 500 questions, 8 options, 2,000 characters a field, 5 MB imports.
+

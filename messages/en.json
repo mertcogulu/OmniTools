@@ -19230,6 +19230,235 @@
         "err_corrupt": "The file is damaged and couldn't be read.",
         "err_encrypted": "This document is password-protected. Remove the password in your office app first."
       }
+    },
+    "flashcard-editor": {
+      "name": "Flashcard editor",
+      "short": "Make flashcard decks and export them for Anki, Quizlet or print.",
+      "metaTitle": "Flashcard maker online — export to Anki and Quizlet, free",
+      "metaDescription": "Create and edit flashcards in your browser, import from Anki, Quizlet or CSV, and export as tab-separated text, CSV, JSON or a Markdown table. Study them right away. No sign-up.",
+      "keywords": [
+        "flashcard maker",
+        "make flashcards online",
+        "anki import file",
+        "quizlet import",
+        "flashcard csv"
+      ],
+      "howTo": [
+        "Type cards or import them from text or a file.",
+        "Edit, reorder or swap sides.",
+        "Download the deck or start studying."
+      ],
+      "faq": [
+        {
+          "q": "Are my cards or questions sent anywhere?",
+          "a": "No. Everything stays in this browser tab; nothing is uploaded or saved. Download your deck or quiz to keep it."
+        },
+        {
+          "q": "How do I get the cards into Anki?",
+          "a": "Download as tab-separated text and use File → Import in Anki. The first field becomes the front, the second the back."
+        },
+        {
+          "q": "Can I import from Quizlet?",
+          "a": "Yes. In Quizlet choose Export, copy the text (tab between term and definition, new line between cards) and paste it here."
+        },
+        {
+          "q": "Are my cards saved?",
+          "a": "No. Nothing is kept in the browser, so download the deck before closing the tab."
+        }
+      ],
+      "ui": {
+        "importTitle": "Import from text or a file",
+        "pasteLabel": "Paste here",
+        "openFile": "Open file",
+        "importAdd": "Add",
+        "importReplace": "Replace all",
+        "fileTooBig": "The file is larger than 5 MB.",
+        "moveUp": "Move item {n} up",
+        "moveDown": "Move item {n} down",
+        "remove": "Remove item {n}",
+        "notSaved": "Nothing is saved in the browser: download the file to keep your work.",
+        "title": "Title",
+        "defaultName": "flashcards",
+        "pastePlaceholder": "front<Tab>back, one card per line",
+        "separator": "Separator",
+        "sep_auto": "Detect",
+        "sep_tab": "Tab",
+        "sep_comma": "Comma",
+        "sep_semicolon": "Semicolon",
+        "imported": "Imported {n} cards. Skipped: {skipped}.",
+        "cardCount": "Cards: {n}",
+        "swapAll": "Swap front and back",
+        "frontOf": "Front {n}",
+        "backOf": "Back {n}",
+        "showAll": "Show all {n} cards",
+        "addCard": "Add card",
+        "exportAs": "Export as",
+        "fmt_tsv": "Tab-separated (Anki, Quizlet)",
+        "fmt_csv": "CSV (spreadsheets)",
+        "fmt_json": "JSON",
+        "fmt_md": "Markdown table",
+        "download": "Download",
+        "study": "Study these cards"
+      }
+    },
+    "flashcard-quiz": {
+      "name": "Flashcard quiz",
+      "short": "Study a flashcard deck: flip or type answers, and repeat the ones you miss.",
+      "metaTitle": "Flashcard quiz online — study Anki and Quizlet decks, free",
+      "metaDescription": "Study flashcards in your browser: flip cards and grade yourself or type answers with typo tolerance. Missed cards come back until you know them. Works with Anki, Quizlet and CSV decks.",
+      "keywords": [
+        "flashcard quiz",
+        "study flashcards online",
+        "flashcard study app",
+        "learn vocabulary cards",
+        "quiz from csv"
+      ],
+      "howTo": [
+        "Paste a deck, open a file or try the sample.",
+        "Choose which side to show and how to answer.",
+        "Study until every card is known."
+      ],
+      "faq": [
+        {
+          "q": "Are my cards or questions sent anywhere?",
+          "a": "No. Everything stays in this browser tab; nothing is uploaded or saved. Download your deck or quiz to keep it."
+        },
+        {
+          "q": "How does repetition work?",
+          "a": "A card you miss returns three cards later, and again until you know it. The score counts cards known the first time."
+        },
+        {
+          "q": "How strict is typing?",
+          "a": "Case, accents and punctuation are ignored, and one typo in longer answers counts as almost right. You can always mark yourself right."
+        },
+        {
+          "q": "Is my progress saved?",
+          "a": "No. A session lasts while the tab is open. Download missed cards to study them later."
+        }
+      ],
+      "ui": {
+        "noCards": "No cards found. Use one card per line: front, a tab or comma, then back.",
+        "fileTooBig": "The file is larger than 5 MB.",
+        "pasteDeck": "Paste a deck",
+        "pastePlaceholder": "front<Tab>back, one card per line",
+        "loadDeck": "Load deck",
+        "pastedDeck": "Pasted deck",
+        "openFile": "Open file",
+        "trySample": "Try a sample deck",
+        "sampleDeck": "France\tParis\nJapan\tTokyo\nBrazil\tBrasília\nKenya\tNairobi\nCanada\tOttawa\nAustralia\tCanberra\nEgypt\tCairo\nNorway\tOslo",
+        "sampleName": "Capitals",
+        "formatsHint": "Works with Anki and Quizlet exports (tab or comma separated), CSV and JSON decks from the Flashcard editor.",
+        "deckLoaded": "{name}: {n} cards",
+        "direction": "Show first",
+        "dir_front": "Front",
+        "dir_back": "Back",
+        "dir_mixed": "Mixed",
+        "mode": "How to answer",
+        "mode_flip": "Flip the card and grade yourself",
+        "mode_type": "Type the answer",
+        "shuffle": "Shuffle cards",
+        "start": "Start",
+        "otherDeck": "Choose another deck",
+        "progress": "Left: {left} · known first time: {known} of {total}",
+        "again": "Again",
+        "knewIt": "Knew it",
+        "showAnswer": "Show answer",
+        "yourAnswer": "Your answer",
+        "verdict_exact": "Correct!",
+        "verdict_close": "Almost: one typo.",
+        "verdict_wrong": "Not quite.",
+        "correctWas": "Answer: {answer}",
+        "next": "Next",
+        "check": "Check",
+        "iWasRight": "I was right",
+        "stop": "Stop",
+        "result": "Done! Known the first time: {known} of {total}.",
+        "missedTitle": "Cards to review ({n})",
+        "studyMissed": "Study missed cards",
+        "restart": "Start over",
+        "downloadMissed": "Download missed cards"
+      }
+    },
+    "multiple-choice-quiz-builder": {
+      "name": "Multiple choice quiz builder",
+      "short": "Write multiple-choice questions, take the quiz and export it for Moodle or print.",
+      "metaTitle": "Multiple choice quiz maker online — Moodle Aiken export, free",
+      "metaDescription": "Build multiple-choice quizzes in your browser with one or several correct answers, take them with instant scoring, and export to JSON, Moodle's Aiken format or a printable sheet with an answer key.",
+      "keywords": [
+        "multiple choice quiz maker",
+        "quiz builder",
+        "aiken format generator",
+        "moodle quiz import",
+        "printable quiz with answer key"
+      ],
+      "howTo": [
+        "Write questions and tick the correct options, or import Aiken text.",
+        "Take the quiz to check it.",
+        "Download it as JSON, Aiken or a printable sheet."
+      ],
+      "faq": [
+        {
+          "q": "Are my cards or questions sent anywhere?",
+          "a": "No. Everything stays in this browser tab; nothing is uploaded or saved. Download your deck or quiz to keep it."
+        },
+        {
+          "q": "What is the Aiken format?",
+          "a": "A plain-text format Moodle imports: the question, options A., B., … and a line ANSWER: X. It allows one correct answer per question."
+        },
+        {
+          "q": "Can a question have several correct answers?",
+          "a": "Yes. Tick all of them; when taking the quiz, a question counts as right only if exactly those options are chosen."
+        },
+        {
+          "q": "How do I edit the quiz later?",
+          "a": "Download the JSON and import it again here."
+        }
+      ],
+      "ui": {
+        "importTitle": "Import from text or a file",
+        "pasteLabel": "Paste here",
+        "openFile": "Open file",
+        "importAdd": "Add",
+        "importReplace": "Replace all",
+        "fileTooBig": "The file is larger than 5 MB.",
+        "moveUp": "Move item {n} up",
+        "moveDown": "Move item {n} down",
+        "remove": "Remove item {n}",
+        "notSaved": "Nothing is saved in the browser: download the file to keep your work.",
+        "title": "Title",
+        "defaultName": "quiz",
+        "pastePlaceholder": "Question?\nA. First option\nB. Second option\nANSWER: B",
+        "viewLabel": "View",
+        "edit": "Edit",
+        "take": "Take the quiz ({n})",
+        "imported": "Imported {n} questions. Skipped: {skipped}.",
+        "questionOf": "Question {n}",
+        "optionsLegend": "Options (tick the correct ones)",
+        "markCorrect": "Option {letter} of question {n} is correct",
+        "optionOf": "Option {letter} of question {n}",
+        "removeOption": "Remove option {letter} of question {n}",
+        "addOption": "Add option",
+        "issue_no_text": "Write the question.",
+        "issue_few_options": "Add at least two options.",
+        "issue_empty_option": "Fill in or remove empty options.",
+        "issue_no_correct": "Tick at least one correct option.",
+        "issue_duplicate_option": "Two options are the same.",
+        "addQuestion": "Add question",
+        "ready": "Ready: {n} of {total} questions.",
+        "downloadJson": "Download JSON",
+        "downloadAiken": "Download Aiken (Moodle)",
+        "downloadMd": "Download printable (Markdown)",
+        "answerKey": "Answer key",
+        "aikenLeft": "{n} questions with more than one correct answer are left out of the Aiken file, which allows only one.",
+        "shuffleQuestions": "Shuffle questions",
+        "chooseAll": "Choose all that apply",
+        "correctOption": "Correct option",
+        "markWrong": "Not quite: the correct options are marked.",
+        "markRight": "Correct.",
+        "score": "Score: {right} of {total} ({pct}%)",
+        "tryAgain": "Try again",
+        "checkAnswers": "Check answers ({n} of {total} answered)"
+      }
     }
   }
 }
