@@ -1238,3 +1238,18 @@ distinct values are shown), with sum, count, average, min, max or distinct count
 and grand totals; non-numeric values are skipped and counted. Charts are SVG drawn by our own
 renderer, which escapes all CSV text before it reaches the page, using the Okabe–Ito palette.
 PNG export rasterises that SVG at 2× through a canvas. At most 2,000 rows are drawn.
+
+## D-098 — SVG optimizer, favicon generator, social image resizer, OG image maker (2026-12-25)
+T365, T367, T368 and T369, own code (fflate for ZIPs). The SVG optimizer uses its own small XML
+tokenizer rather than SVGO, and only makes changes that keep the drawing: it never edits text,
+`<style>` or `<script>` contents, keeps `<!--! … -->` notices, keeps a DOCTYPE that declares
+entities, removes editor data only for Inkscape/Sodipodi prefixes or prefixes bound to a known
+editor namespace URI, and leaves path data it can't fully parse untouched. Number rounding is
+the one visible change, and the precision is the user's choice. Scripts are reported, not removed.
+The favicon package has favicon.ico (16/32/48 px, uncompressed bitmaps for the widest support),
+PNGs at 16, 32, 180, 192 and 512 px, site.webmanifest and an HTML snippet. The 180 px Apple icon is
+always opaque because iOS shows transparency as black. SVG sources are rasterised in an `<img>`,
+where scripts don't run, after their size is set from the viewBox. Social sizes are listed as
+common recommendations, with a note that platforms change them, and platform names appear only as
+text. The OG image is drawn with the visitor's system fonts, so Turkish and Cyrillic text works
+without bundling a font.

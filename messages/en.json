@@ -18739,6 +18739,269 @@
         "firstRows": "Only the first {n} rows are drawn.",
         "noNumbers": "Choose at least one column with numbers."
       }
+    },
+    "svg-optimizer": {
+      "name": "SVG optimizer",
+      "short": "Make SVG files smaller without changing how they look.",
+      "metaTitle": "SVG optimizer online — minify and clean SVG files, free",
+      "metaDescription": "Optimise SVG code in your browser: remove editor data, metadata and comments, shorten paths, numbers and colours, and see the size saving with a side-by-side preview. Free, no upload.",
+      "keywords": [
+        "svg optimizer",
+        "minify svg",
+        "compress svg",
+        "clean svg code",
+        "svg minifier online"
+      ],
+      "howTo": [
+        "Paste SVG code or open a .svg file.",
+        "Choose what to remove and how many decimals to keep.",
+        "Compare the previews and download the optimised SVG."
+      ],
+      "faq": [
+        {
+          "q": "Are my files uploaded?",
+          "a": "No. Files are read and processed in your browser and never leave your device."
+        },
+        {
+          "q": "Will my drawing change?",
+          "a": "Only number rounding can move points slightly; pick more decimal places for detailed drawings. Text, styles and scripts are kept exactly."
+        },
+        {
+          "q": "What is removed?",
+          "a": "Comments, <metadata>, data added by editors such as Inkscape or Illustrator, empty groups and unused namespaces, depending on your options."
+        },
+        {
+          "q": "Does it keep accessibility text?",
+          "a": "Yes, <title> and <desc> are kept by default."
+        }
+      ],
+      "ui": {
+        "optionsLabel": "Optimisation options",
+        "options": {
+          "removeComments": "Remove comments (keeps <!--! … --> notices)",
+          "removeMetadata": "Remove <metadata>",
+          "removeEditorData": "Remove editor data (Inkscape, Sketch, Illustrator…)",
+          "removeXmlDeclaration": "Remove XML declaration",
+          "removeDoctype": "Remove DOCTYPE",
+          "keepTitleDesc": "Keep <title> and <desc> (accessibility)",
+          "collapseGroups": "Remove empty and plain groups",
+          "shortenColors": "Shorten colours",
+          "minifyPaths": "Minify path data and number lists",
+          "pretty": "Indent output for reading"
+        },
+        "precision": "Decimal places",
+        "keepNumbers": "Keep as is",
+        "notSvg": "This doesn't look like an SVG (no <svg> root element).",
+        "malformed": "The XML couldn't be read near “{near}”. Check that every tag is closed.",
+        "summary": "{before} → {after} (−{pct}%)",
+        "removed": "Removed: comments {comments} · metadata {metadata} · editor items {editor} · groups {groups}",
+        "scriptNote": "This SVG contains scripts or event handlers. They were kept unchanged; the preview doesn't run them.",
+        "before": "Original",
+        "after": "Optimised",
+        "output": "Optimised SVG",
+        "download": "Download SVG"
+      }
+    },
+    "favicon-generator": {
+      "name": "Favicon generator",
+      "short": "Create favicon.ico, app icons and a web manifest from an image or letters.",
+      "metaTitle": "Favicon generator — favicon.ico, Apple and Android icons, free",
+      "metaDescription": "Generate a complete favicon package from an image, SVG, letters or emoji: favicon.ico, PNG icons for browsers, Apple and Android, a site.webmanifest and ready-to-paste HTML. Free, private.",
+      "keywords": [
+        "favicon generator",
+        "favicon.ico maker",
+        "apple touch icon",
+        "site webmanifest",
+        "favicon from text"
+      ],
+      "howTo": [
+        "Choose letters or emoji, or add an image.",
+        "Pick a shape, colours and padding.",
+        "Download the ZIP and paste the HTML into your page's <head>."
+      ],
+      "faq": [
+        {
+          "q": "Are my files uploaded?",
+          "a": "No. Files are read and processed in your browser and never leave your device."
+        },
+        {
+          "q": "Which sizes are included?",
+          "a": "favicon.ico with 16, 32 and 48 px, PNG icons at 16, 32, 180, 192 and 512 px, and a web manifest."
+        },
+        {
+          "q": "Why is the Apple icon not transparent?",
+          "a": "iOS shows transparent areas as black, so the 180 px icon gets your background colour (or white)."
+        },
+        {
+          "q": "Can I use an SVG?",
+          "a": "Yes. SVG files are drawn at high resolution in your browser before the icons are made."
+        }
+      ],
+      "ui": {
+        "source": "Make the icon from",
+        "mode_text": "Letters or emoji",
+        "mode_image": "An image",
+        "dropTitle": "Drop an image here",
+        "addFile": "Choose image",
+        "accepted": "PNG, JPG, GIF, WebP, BMP or SVG — square images work best.",
+        "fit": "Image placement",
+        "fitWhole": "Fit the whole image",
+        "fitCrop": "Crop to a square",
+        "text": "Text (up to 4 characters)",
+        "font": "Font",
+        "font_sans": "Sans-serif",
+        "font_serif": "Serif",
+        "font_mono": "Monospace",
+        "textColor": "Text colour",
+        "shape": "Shape",
+        "shape_square": "Square",
+        "shape_rounded": "Rounded",
+        "shape_circle": "Circle",
+        "background": "Background",
+        "transparent": "Transparent background",
+        "padding": "Padding",
+        "appName": "App name (for site.webmanifest)",
+        "previewAlt": "Icon preview at {size} pixels",
+        "downloadZip": "Download favicon package (ZIP)",
+        "done": "Package ready: {n} files.",
+        "contents": "The ZIP has favicon.ico (16, 32 and 48 px), PNG icons at 16, 32, 180 (Apple, opaque), 192 and 512 px, site.webmanifest and the HTML below.",
+        "htmlLabel": "Paste into <head>"
+      }
+    },
+    "social-media-image-resizer": {
+      "name": "Social media image resizer",
+      "short": "Resize one photo for posts, stories, covers and thumbnails at once.",
+      "metaTitle": "Social media image resizer — sizes for posts, stories and covers",
+      "metaDescription": "Resize a photo to common social media sizes in one go: square and portrait posts, stories, covers, banners, thumbnails and link previews. Crop with a focus point or fit with a background. Free, no upload.",
+      "keywords": [
+        "social media image resizer",
+        "instagram size",
+        "youtube thumbnail size",
+        "resize for social media",
+        "cover photo size"
+      ],
+      "howTo": [
+        "Add a photo.",
+        "Tick the sizes you need and choose fill or fit.",
+        "Adjust the focus point and download the images."
+      ],
+      "faq": [
+        {
+          "q": "Are my files uploaded?",
+          "a": "No. Files are read and processed in your browser and never leave your device."
+        },
+        {
+          "q": "Are these the official sizes?",
+          "a": "They are widely used recommendations. Platforms change their sizes from time to time, so check their help pages for the latest."
+        },
+        {
+          "q": "What is the focus point?",
+          "a": "When the image is cropped to a different shape, the focus point decides which part stays in view."
+        },
+        {
+          "q": "Is quality reduced?",
+          "a": "Images are drawn smoothly and saved at the quality you choose; PNG keeps every pixel."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Drop a photo here",
+        "addFile": "Choose image",
+        "sizes": "Sizes",
+        "presets": {
+          "ig-square": "Square post",
+          "ig-portrait": "Portrait post",
+          "ig-story": "Story / Reels",
+          "fb-post": "Link / post image",
+          "fb-cover": "Page cover",
+          "x-post": "Post image",
+          "x-header": "Header",
+          "li-post": "Post image",
+          "li-banner": "Profile banner",
+          "yt-thumb": "Thumbnail",
+          "yt-banner": "Channel banner",
+          "pin": "Pin",
+          "tiktok": "Video cover",
+          "og": "Link preview"
+        },
+        "sizesNote": "Common recommended sizes; platforms change them from time to time.",
+        "mode": "Resize mode",
+        "fill": "Fill (crop to size)",
+        "fit": "Fit (whole image, add background)",
+        "focusX": "Focus left–right",
+        "focusY": "Focus top–bottom",
+        "zoom": "Zoom",
+        "background": "Background",
+        "blur": "Blurred image as background",
+        "format": "Format",
+        "quality": "Quality",
+        "downloadOne": "Download image",
+        "downloadZip": "Download {n} images (ZIP)"
+      }
+    },
+    "open-graph-image-maker": {
+      "name": "Open Graph image maker",
+      "short": "Design a 1200×630 link preview image with your title and logo.",
+      "metaTitle": "Open Graph image maker — create og:image link previews, free",
+      "metaDescription": "Make an Open Graph (og:image) picture for link previews: title, subtitle, site name, logo, colours or a gradient, at 1200×630. Download PNG or JPG and copy the meta tags. Free, private.",
+      "keywords": [
+        "open graph image maker",
+        "og image generator",
+        "link preview image",
+        "twitter card image",
+        "og:image 1200x630"
+      ],
+      "howTo": [
+        "Type the title, subtitle and site name.",
+        "Choose colours, alignment and an optional logo.",
+        "Download the image and copy the meta tags into your page."
+      ],
+      "faq": [
+        {
+          "q": "Are my files uploaded?",
+          "a": "No. Files are read and processed in your browser and never leave your device."
+        },
+        {
+          "q": "What size is the image?",
+          "a": "1200×630 pixels, the size most sites use for large link previews."
+        },
+        {
+          "q": "Which languages work?",
+          "a": "Any your device has fonts for, including Turkish and Cyrillic letters, because text is drawn with your system fonts."
+        },
+        {
+          "q": "Do I still need to upload the image?",
+          "a": "Yes, to your own website: link previews fetch the image from the URL in the og:image tag."
+        }
+      ],
+      "ui": {
+        "title": "Title",
+        "subtitle": "Subtitle",
+        "site": "Site name",
+        "sampleTitle": "How we cut our page load time in half",
+        "sampleSubtitle": "A practical guide to faster websites",
+        "color1": "Colour 1",
+        "color2": "Colour 2",
+        "background": "Background",
+        "gradient": "Gradient",
+        "textColor": "Text colour",
+        "align": "Alignment",
+        "alignLeft": "Left",
+        "alignCenter": "Centre",
+        "font": "Font",
+        "font_sans": "Sans-serif",
+        "font_serif": "Serif",
+        "font_mono": "Monospace",
+        "logo": "Logo (optional)",
+        "dropTitle": "Drop a logo here",
+        "addFile": "Choose logo",
+        "logoHint": "PNG, JPG, WebP or SVG.",
+        "removeLogo": "Remove logo",
+        "previewAlt": "Open Graph image preview",
+        "format": "Format",
+        "download": "Download",
+        "imageUrl": "Image URL on your site (for the tags)",
+        "tags": "Meta tags"
+      }
     }
   }
 }
