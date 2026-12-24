@@ -15586,6 +15586,310 @@
         "positive": "Enter servings above 0.",
         "sample": "200 g flour\n1 1/2 cups milk\n2 eggs\n½ tsp salt\n2-3 tbsp sugar\nButter for the pan"
       }
+    },
+    "csv-missing-value-report": {
+      "name": "CSV missing value report",
+      "short": "Count empty and N/A cells in every column of a CSV file.",
+      "metaTitle": "CSV missing value report — empty and N/A cells per column",
+      "metaDescription": "Paste or open a CSV file to count empty cells and markers like N/A, null or - in every column, with percentages and the rows that are incomplete. Free and private.",
+      "keywords": [
+        "csv missing values",
+        "count empty cells csv",
+        "csv null check",
+        "data quality report",
+        "find missing data"
+      ],
+      "howTo": [
+        "Paste the CSV or open a file.",
+        "Check the delimiter and header options.",
+        "Read the missing counts per column and the incomplete rows."
+      ],
+      "faq": [
+        {
+          "q": "Is my data uploaded?",
+          "a": "No. The data is read and processed in your browser and never leaves your device."
+        },
+        {
+          "q": "Which values count as missing?",
+          "a": "Empty cells and cells with only spaces; with the option on, also NA, N/A, NaN, null, none, -, ? and #N/A (any case)."
+        },
+        {
+          "q": "How are rows numbered?",
+          "a": "Data rows are counted from 1, not counting the header row."
+        },
+        {
+          "q": "Can I save the report?",
+          "a": "Yes, download it as CSV."
+        }
+      ],
+      "ui": {
+        "useMarkers": "Also count N/A, null, - and similar as missing",
+        "summary": "{missing} missing cells; {rows} of {total} rows are incomplete.",
+        "byColumn": "Missing values by column",
+        "column": "Column",
+        "empty": "Empty",
+        "markers": "N/A etc.",
+        "missing": "Missing",
+        "share": "Share",
+        "incompleteRows": "Incomplete rows:",
+        "markersNote": "Markers: NA, N/A, NaN, null, none, -, ?, #N/A (any case).",
+        "downloadReport": "Download report (.csv)"
+      }
+    },
+    "csv-data-profiler": {
+      "name": "CSV data profiler",
+      "short": "Column types, distinct values, ranges and top values of a CSV file.",
+      "metaTitle": "CSV data profiler — column types, statistics and top values",
+      "metaDescription": "Profile a CSV file in your browser: each column's detected type, filled and distinct counts, min, max, mean and median, date ranges and most common values. Free.",
+      "keywords": [
+        "csv profiler",
+        "csv column statistics",
+        "data profiling tool",
+        "csv summary",
+        "analyze csv"
+      ],
+      "howTo": [
+        "Paste the CSV or open a file.",
+        "Check the delimiter and header options.",
+        "Read each column's type, counts and statistics."
+      ],
+      "faq": [
+        {
+          "q": "Is my data uploaded?",
+          "a": "No. The data is read and processed in your browser and never leaves your device."
+        },
+        {
+          "q": "How is the type chosen?",
+          "a": "A column is a number only if every filled cell is a number; the same for true/false (or yes/no) and ISO dates (2024-05-31). Otherwise it is text."
+        },
+        {
+          "q": "Which numbers are understood?",
+          "a": "Plain numbers like 1234.5 or -3; thousands separators and currency signs make a cell text."
+        },
+        {
+          "q": "Can I save the profile?",
+          "a": "Yes, download it as JSON."
+        }
+      ],
+      "ui": {
+        "rows": {
+          "one": "{count} row",
+          "other": "{count} rows"
+        },
+        "columns": {
+          "one": "{count} column",
+          "other": "{count} columns"
+        },
+        "profile": "Column profile",
+        "column": "Column",
+        "type": "Type",
+        "filled": "Filled",
+        "distinct": "Distinct",
+        "stats": "Range",
+        "top": "Most common",
+        "numericStats": "min {min} · max {max} · mean {mean} · median {median}",
+        "dateStats": "{min} → {max}",
+        "lengthStats": "length {min}–{max}",
+        "note": "Empty cells are not counted in the statistics. Types: number only if every filled cell is a number.",
+        "downloadProfile": "Download profile (.json)",
+        "types": {
+          "empty": "empty",
+          "integer": "integer",
+          "number": "number",
+          "boolean": "true/false",
+          "date": "date",
+          "text": "text"
+        }
+      }
+    },
+    "csv-to-html-table": {
+      "name": "CSV to HTML table",
+      "short": "Turn CSV into a clean, escaped HTML table.",
+      "metaTitle": "CSV to HTML table converter — escaped, with thead and caption",
+      "metaDescription": "Convert CSV to an HTML table with a header row, optional caption, class and simple styling, or as a complete HTML page. Special characters are escaped. Free and private.",
+      "keywords": [
+        "csv to html",
+        "csv to html table",
+        "convert csv to table",
+        "html table generator",
+        "csv table"
+      ],
+      "howTo": [
+        "Paste the CSV or open a file.",
+        "Choose header, caption, class and styling.",
+        "Copy the HTML or download it."
+      ],
+      "faq": [
+        {
+          "q": "Is my data uploaded?",
+          "a": "No. The data is read and processed in your browser and never leaves your device."
+        },
+        {
+          "q": "Is the HTML safe to paste into a page?",
+          "a": "Cell text is escaped (&, <, >, \"), so data can't inject markup or scripts."
+        },
+        {
+          "q": "Are short rows padded?",
+          "a": "Yes, every row gets the same number of cells."
+        },
+        {
+          "q": "Can I get a complete page?",
+          "a": "Turn on the whole-page option to get a document with <!DOCTYPE html> you can open directly."
+        }
+      ],
+      "ui": {
+        "caption": "Caption (optional)",
+        "className": "CSS class (optional)",
+        "styled": "Add simple styling (<style>)",
+        "document": "Whole HTML page",
+        "outputLabel": "HTML",
+        "download": "Download .html",
+        "note": "Cell text is escaped. The first row becomes <thead> with scope=\"col\" headers when the header option is on."
+      }
+    },
+    "html-table-to-csv": {
+      "name": "HTML table to CSV",
+      "short": "Extract tables from HTML into CSV, with merged cells handled.",
+      "metaTitle": "HTML table to CSV converter — colspan and rowspan aware",
+      "metaDescription": "Paste HTML or open a saved web page to extract its tables as CSV. Merged cells (colspan, rowspan), entities and nested markup are handled. Nothing is fetched or uploaded.",
+      "keywords": [
+        "html table to csv",
+        "extract table from html",
+        "html to csv",
+        "web table to excel",
+        "convert html table"
+      ],
+      "howTo": [
+        "Paste the HTML or open an .html file.",
+        "Pick the table if there are several.",
+        "Copy the CSV or download it."
+      ],
+      "faq": [
+        {
+          "q": "Is my data uploaded?",
+          "a": "No. The data is read and processed in your browser and never leaves your device."
+        },
+        {
+          "q": "Can it read a web page by its address?",
+          "a": "No. Nothing is fetched; save the page or copy its HTML (for example from View source) and paste it."
+        },
+        {
+          "q": "What happens to merged cells?",
+          "a": "The text goes in the first cell and the cells it spans are left empty, so columns stay aligned."
+        },
+        {
+          "q": "Are links and formatting kept?",
+          "a": "Only the visible text is kept; tags are removed and entities like &amp; are decoded."
+        }
+      ],
+      "ui": {
+        "table": "Table",
+        "tableOption": "Table {n}: {caption}",
+        "size": "{rows} × {columns}",
+        "found": {
+          "one": "{count} table found",
+          "other": "{count} tables found"
+        },
+        "none": "No <table> found in this HTML.",
+        "outputLabel": "CSV",
+        "note": "Merged cells: the text goes in the first cell; spanned cells stay empty. Scripts, styles and comments are ignored."
+      }
+    },
+    "json-to-table-viewer": {
+      "name": "JSON to table viewer",
+      "short": "View a JSON array as a searchable, sortable table.",
+      "metaTitle": "JSON table viewer — search and sort JSON data as a table",
+      "metaDescription": "Paste a JSON array of objects to view it as a table you can search and sort by any column, with nested objects flattened. Download the view as CSV. Free and private.",
+      "keywords": [
+        "json table viewer",
+        "view json as table",
+        "json to table",
+        "json viewer",
+        "json grid"
+      ],
+      "howTo": [
+        "Paste the JSON or open a file.",
+        "Search, or click a column heading to sort.",
+        "Download the visible rows as CSV if needed."
+      ],
+      "faq": [
+        {
+          "q": "Is my data uploaded?",
+          "a": "No. The data is read and processed in your browser and never leaves your device."
+        },
+        {
+          "q": "Which JSON works?",
+          "a": "An array of objects, an array of arrays, a single object, or an object with one array inside (like {\"data\": [...]})."
+        },
+        {
+          "q": "How does sorting work?",
+          "a": "Click a heading once for ascending, again for descending, a third time to clear. Numbers sort as numbers."
+        },
+        {
+          "q": "Is there a size limit?",
+          "a": "The table shows the first 1000 matching rows; search, sorting and the CSV download use all of them."
+        }
+      ],
+      "ui": {
+        "search": "Search in all columns",
+        "count": "{shown} of {total} rows",
+        "table": "Table",
+        "limited": "Showing the first {n} rows; the download includes all matching rows.",
+        "downloadCsv": "Download as CSV"
+      }
+    },
+    "flatten-nested-json": {
+      "name": "Flatten nested JSON",
+      "short": "Turn nested JSON into flat key paths, or back again.",
+      "metaTitle": "Flatten nested JSON — dot or bracket paths, and unflatten",
+      "metaDescription": "Flatten nested JSON objects and arrays into single-level keys like user.address.city or roles[0], with your own separator, or rebuild the nested JSON from flat keys. Free and private.",
+      "keywords": [
+        "flatten json",
+        "json flattener",
+        "unflatten json",
+        "nested json to flat",
+        "json dot notation"
+      ],
+      "howTo": [
+        "Paste the JSON or open a file.",
+        "Choose flatten or unflatten, the separator and the array style.",
+        "Copy or download the result."
+      ],
+      "faq": [
+        {
+          "q": "Is my data uploaded?",
+          "a": "No. The data is read and processed in your browser and never leaves your device."
+        },
+        {
+          "q": "How are arrays written?",
+          "a": "As numbered keys: roles.0 with dots or roles[0] with brackets. Empty arrays and objects are kept as [] and {}."
+        },
+        {
+          "q": "Does unflatten restore the original?",
+          "a": "Yes, when the same separator and array style are used. Number keys become arrays."
+        },
+        {
+          "q": "What is a key clash?",
+          "a": "Two keys that need the same spot to be both a value and an object, such as a.b and a.b.c. The tool stops and says so instead of losing data."
+        }
+      ],
+      "ui": {
+        "mode": "Mode",
+        "flatten": "Flatten",
+        "unflatten": "Unflatten",
+        "separator": "Separator",
+        "arrays": "Arrays",
+        "arraysDot": "Numbered (a{sep}0)",
+        "arraysBracket": "Brackets (a[0])",
+        "outputLabel": "Result",
+        "download": "Download .json",
+        "errors": {
+          "not_json": "This is not valid JSON. Check it with the JSON validator.",
+          "not_object": "To unflatten, enter a flat JSON object (keys and values).",
+          "clash": "Some keys clash (for example a.b and a.b.c), so they can't be nested without losing data.",
+          "unsafe_key": "Keys named __proto__, constructor or prototype can't be nested safely, so they are refused."
+        }
+      }
     }
   }
 }

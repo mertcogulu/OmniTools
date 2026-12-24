@@ -15586,6 +15586,310 @@
         "positive": "0'dan büyük porsiyon girin.",
         "sample": "200 g un\n1 1/2 su bardağı süt\n2 yumurta\n½ çay kaşığı tuz\n2-3 yemek kaşığı şeker\nKalıp için tereyağı"
       }
+    },
+    "csv-missing-value-report": {
+      "name": "CSV eksik değer raporu",
+      "short": "CSV dosyasının her sütunundaki boş ve N/A hücreleri sayın.",
+      "metaTitle": "CSV eksik değer raporu — sütun başına boş ve N/A hücreler",
+      "metaDescription": "Bir CSV dosyasını yapıştırın veya açın; her sütundaki boş hücreleri ve N/A, null, - gibi işaretleri yüzdeleriyle ve eksik satırlarla birlikte sayın. Ücretsiz ve gizli.",
+      "keywords": [
+        "csv eksik değer",
+        "csv boş hücre sayma",
+        "csv null kontrolü",
+        "veri kalitesi raporu",
+        "eksik veri bulma"
+      ],
+      "howTo": [
+        "CSV'yi yapıştırın veya bir dosya açın.",
+        "Ayırıcı ve başlık seçeneklerini kontrol edin.",
+        "Sütun başına eksik sayılarını ve eksik satırları okuyun."
+      ],
+      "faq": [
+        {
+          "q": "Verilerim yükleniyor mu?",
+          "a": "Hayır. Veriler tarayıcınızda okunur ve işlenir; cihazınızdan hiç çıkmaz."
+        },
+        {
+          "q": "Hangi değerler eksik sayılıyor?",
+          "a": "Boş hücreler ve yalnızca boşluk içerenler; seçenek açıkken NA, N/A, NaN, null, none, -, ? ve #N/A da (büyük/küçük harf fark etmez)."
+        },
+        {
+          "q": "Satırlar nasıl numaralanıyor?",
+          "a": "Veri satırları başlık satırı hariç 1'den sayılır."
+        },
+        {
+          "q": "Raporu kaydedebilir miyim?",
+          "a": "Evet, CSV olarak indirin."
+        }
+      ],
+      "ui": {
+        "useMarkers": "N/A, null, - ve benzerlerini de eksik say",
+        "summary": "{missing} eksik hücre; {total} satırın {rows} tanesi eksik.",
+        "byColumn": "Sütuna göre eksik değerler",
+        "column": "Sütun",
+        "empty": "Boş",
+        "markers": "N/A vb.",
+        "missing": "Eksik",
+        "share": "Oran",
+        "incompleteRows": "Eksik satırlar:",
+        "markersNote": "İşaretler: NA, N/A, NaN, null, none, -, ?, #N/A (harf büyüklüğü fark etmez).",
+        "downloadReport": "Raporu indir (.csv)"
+      }
+    },
+    "csv-data-profiler": {
+      "name": "CSV veri profili",
+      "short": "CSV dosyasının sütun türleri, farklı değerleri, aralıkları ve en sık değerleri.",
+      "metaTitle": "CSV veri profili — sütun türleri, istatistikler ve en sık değerler",
+      "metaDescription": "Bir CSV dosyasının profilini tarayıcınızda çıkarın: her sütunun türü, dolu ve farklı değer sayısı, en küçük, en büyük, ortalama ve medyan, tarih aralıkları ve en sık değerler. Ücretsiz.",
+      "keywords": [
+        "csv profil",
+        "csv sütun istatistikleri",
+        "veri profilleme",
+        "csv özeti",
+        "csv analiz"
+      ],
+      "howTo": [
+        "CSV'yi yapıştırın veya bir dosya açın.",
+        "Ayırıcı ve başlık seçeneklerini kontrol edin.",
+        "Her sütunun türünü, sayılarını ve istatistiklerini okuyun."
+      ],
+      "faq": [
+        {
+          "q": "Verilerim yükleniyor mu?",
+          "a": "Hayır. Veriler tarayıcınızda okunur ve işlenir; cihazınızdan hiç çıkmaz."
+        },
+        {
+          "q": "Tür nasıl belirleniyor?",
+          "a": "Bir sütun yalnızca tüm dolu hücreleri sayıysa sayı sayılır; true/false (veya yes/no) ve ISO tarihler (2024-05-31) için de aynısı geçerli. Değilse metindir."
+        },
+        {
+          "q": "Hangi sayılar anlaşılıyor?",
+          "a": "1234.5 veya -3 gibi düz sayılar; binlik ayırıcı ve para birimi işareti hücreyi metin yapar."
+        },
+        {
+          "q": "Profili kaydedebilir miyim?",
+          "a": "Evet, JSON olarak indirin."
+        }
+      ],
+      "ui": {
+        "rows": {
+          "one": "{count} satır",
+          "other": "{count} satır"
+        },
+        "columns": {
+          "one": "{count} sütun",
+          "other": "{count} sütun"
+        },
+        "profile": "Sütun profili",
+        "column": "Sütun",
+        "type": "Tür",
+        "filled": "Dolu",
+        "distinct": "Farklı",
+        "stats": "Aralık",
+        "top": "En sık",
+        "numericStats": "min {min} · maks {max} · ort {mean} · medyan {median}",
+        "dateStats": "{min} → {max}",
+        "lengthStats": "uzunluk {min}–{max}",
+        "note": "Boş hücreler istatistiklere katılmaz. Tür: yalnızca tüm dolu hücreler sayıysa sayı.",
+        "downloadProfile": "Profili indir (.json)",
+        "types": {
+          "empty": "boş",
+          "integer": "tam sayı",
+          "number": "sayı",
+          "boolean": "doğru/yanlış",
+          "date": "tarih",
+          "text": "metin"
+        }
+      }
+    },
+    "csv-to-html-table": {
+      "name": "CSV'den HTML tabloya",
+      "short": "CSV'yi temiz, kaçışlı bir HTML tabloya çevirin.",
+      "metaTitle": "CSV'den HTML tabloya dönüştürücü — kaçışlı, thead ve başlıklı",
+      "metaDescription": "CSV'yi başlık satırı, isteğe bağlı başlık (caption), sınıf ve basit stille HTML tabloya ya da tam bir HTML sayfasına çevirin. Özel karakterler kaçışlanır. Ücretsiz ve gizli.",
+      "keywords": [
+        "csv html",
+        "csv html tablo",
+        "csv tabloya çevir",
+        "html tablo oluşturucu",
+        "csv tablo"
+      ],
+      "howTo": [
+        "CSV'yi yapıştırın veya bir dosya açın.",
+        "Başlık, caption, sınıf ve stil seçin.",
+        "HTML'i kopyalayın veya indirin."
+      ],
+      "faq": [
+        {
+          "q": "Verilerim yükleniyor mu?",
+          "a": "Hayır. Veriler tarayıcınızda okunur ve işlenir; cihazınızdan hiç çıkmaz."
+        },
+        {
+          "q": "HTML bir sayfaya yapıştırmak için güvenli mi?",
+          "a": "Hücre metni kaçışlanır (&, <, >, \"); veri biçimlendirme veya betik ekleyemez."
+        },
+        {
+          "q": "Kısa satırlar tamamlanıyor mu?",
+          "a": "Evet, her satır aynı sayıda hücre alır."
+        },
+        {
+          "q": "Tam bir sayfa alabilir miyim?",
+          "a": "Tam sayfa seçeneğini açın; doğrudan açabileceğiniz <!DOCTYPE html> içeren bir belge alırsınız."
+        }
+      ],
+      "ui": {
+        "caption": "Tablo başlığı (isteğe bağlı)",
+        "className": "CSS sınıfı (isteğe bağlı)",
+        "styled": "Basit stil ekle (<style>)",
+        "document": "Tam HTML sayfası",
+        "outputLabel": "HTML",
+        "download": ".html indir",
+        "note": "Hücre metni kaçışlanır. Başlık seçeneği açıkken ilk satır scope=\"col\" başlıklı <thead> olur."
+      }
+    },
+    "html-table-to-csv": {
+      "name": "HTML tablodan CSV'ye",
+      "short": "HTML içindeki tabloları birleşik hücreleri de işleyerek CSV'ye çıkarın.",
+      "metaTitle": "HTML tablodan CSV'ye dönüştürücü — colspan ve rowspan destekli",
+      "metaDescription": "HTML yapıştırın veya kaydedilmiş bir web sayfası açın; tablolarını CSV olarak çıkarın. Birleşik hücreler (colspan, rowspan), karakter kodları ve iç içe biçimlendirme işlenir. Hiçbir şey indirilmez veya yüklenmez.",
+      "keywords": [
+        "html tablo csv",
+        "html'den tablo çıkarma",
+        "html csv",
+        "web tablosu excel",
+        "html tablo dönüştürme"
+      ],
+      "howTo": [
+        "HTML'i yapıştırın veya bir .html dosyası açın.",
+        "Birden çok tablo varsa birini seçin.",
+        "CSV'yi kopyalayın veya indirin."
+      ],
+      "faq": [
+        {
+          "q": "Verilerim yükleniyor mu?",
+          "a": "Hayır. Veriler tarayıcınızda okunur ve işlenir; cihazınızdan hiç çıkmaz."
+        },
+        {
+          "q": "Bir web sayfasını adresinden okuyabilir mi?",
+          "a": "Hayır. Hiçbir şey indirilmez; sayfayı kaydedin veya HTML'ini (örneğin Kaynağı görüntüle'den) kopyalayıp yapıştırın."
+        },
+        {
+          "q": "Birleşik hücrelere ne oluyor?",
+          "a": "Metin ilk hücreye yazılır, kapladığı hücreler boş bırakılır; sütunlar hizalı kalır."
+        },
+        {
+          "q": "Bağlantılar ve biçim korunuyor mu?",
+          "a": "Yalnızca görünen metin korunur; etiketler kaldırılır ve &amp; gibi kodlar çözülür."
+        }
+      ],
+      "ui": {
+        "table": "Tablo",
+        "tableOption": "Tablo {n}: {caption}",
+        "size": "{rows} × {columns}",
+        "found": {
+          "one": "{count} tablo bulundu",
+          "other": "{count} tablo bulundu"
+        },
+        "none": "Bu HTML'de <table> bulunamadı.",
+        "outputLabel": "CSV",
+        "note": "Birleşik hücreler: metin ilk hücreye yazılır, kaplanan hücreler boş kalır. Betikler, stiller ve yorumlar yok sayılır."
+      }
+    },
+    "json-to-table-viewer": {
+      "name": "JSON tablo görüntüleyici",
+      "short": "Bir JSON dizisini aranabilir, sıralanabilir tablo olarak görün.",
+      "metaTitle": "JSON tablo görüntüleyici — JSON verisini tabloda arayın ve sıralayın",
+      "metaDescription": "Bir JSON nesne dizisini yapıştırın; iç içe nesneleri düzleştirilmiş, her sütuna göre aranabilir ve sıralanabilir bir tabloda görün. Görünümü CSV olarak indirin. Ücretsiz ve gizli.",
+      "keywords": [
+        "json tablo görüntüleyici",
+        "json tablo olarak görme",
+        "json tablo",
+        "json görüntüleyici",
+        "json ızgara"
+      ],
+      "howTo": [
+        "JSON'u yapıştırın veya bir dosya açın.",
+        "Arayın veya sıralamak için sütun başlığına tıklayın.",
+        "Gerekirse görünen satırları CSV olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Verilerim yükleniyor mu?",
+          "a": "Hayır. Veriler tarayıcınızda okunur ve işlenir; cihazınızdan hiç çıkmaz."
+        },
+        {
+          "q": "Hangi JSON çalışır?",
+          "a": "Nesne dizisi, dizi dizisi, tek bir nesne veya içinde tek bir dizi olan nesne ({\"data\": [...]} gibi)."
+        },
+        {
+          "q": "Sıralama nasıl çalışır?",
+          "a": "Başlığa bir kez tıklayınca artan, bir daha azalan, üçüncüde sıralama kalkar. Sayılar sayı olarak sıralanır."
+        },
+        {
+          "q": "Boyut sınırı var mı?",
+          "a": "Tablo eşleşen ilk 1000 satırı gösterir; arama, sıralama ve CSV indirme hepsini kullanır."
+        }
+      ],
+      "ui": {
+        "search": "Tüm sütunlarda ara",
+        "count": "{total} satırdan {shown} tanesi",
+        "table": "Tablo",
+        "limited": "İlk {n} satır gösteriliyor; indirme tüm eşleşen satırları içerir.",
+        "downloadCsv": "CSV olarak indir"
+      }
+    },
+    "flatten-nested-json": {
+      "name": "İç içe JSON düzleştirme",
+      "short": "İç içe JSON'u düz anahtar yollarına çevirin veya geri alın.",
+      "metaTitle": "İç içe JSON düzleştirme — nokta veya köşeli parantez yolları, geri alma",
+      "metaDescription": "İç içe JSON nesnelerini ve dizilerini user.address.city veya roles[0] gibi tek seviyeli anahtarlara kendi ayırıcınızla düzleştirin ya da düz anahtarlardan iç içe JSON'u yeniden kurun. Ücretsiz ve gizli.",
+      "keywords": [
+        "json düzleştirme",
+        "json flatten",
+        "json geri yapılandırma",
+        "iç içe json düz",
+        "json nokta gösterimi"
+      ],
+      "howTo": [
+        "JSON'u yapıştırın veya bir dosya açın.",
+        "Düzleştir veya geri al, ayırıcı ve dizi biçimini seçin.",
+        "Sonucu kopyalayın veya indirin."
+      ],
+      "faq": [
+        {
+          "q": "Verilerim yükleniyor mu?",
+          "a": "Hayır. Veriler tarayıcınızda okunur ve işlenir; cihazınızdan hiç çıkmaz."
+        },
+        {
+          "q": "Diziler nasıl yazılıyor?",
+          "a": "Numaralı anahtarlar olarak: noktayla roles.0, köşeli parantezle roles[0]. Boş diziler ve nesneler [] ve {} olarak korunur."
+        },
+        {
+          "q": "Geri alma özgün hali verir mi?",
+          "a": "Aynı ayırıcı ve dizi biçimi kullanılırsa evet. Sayı anahtarları diziye dönüşür."
+        },
+        {
+          "q": "Anahtar çakışması nedir?",
+          "a": "Aynı yerin hem değer hem nesne olmasını gerektiren iki anahtar; örneğin a.b ve a.b.c. Araç veri kaybetmek yerine durur ve bunu söyler."
+        }
+      ],
+      "ui": {
+        "mode": "Mod",
+        "flatten": "Düzleştir",
+        "unflatten": "Geri al (iç içe yap)",
+        "separator": "Ayırıcı",
+        "arrays": "Diziler",
+        "arraysDot": "Numaralı (a{sep}0)",
+        "arraysBracket": "Köşeli parantez (a[0])",
+        "outputLabel": "Sonuç",
+        "download": ".json indir",
+        "errors": {
+          "not_json": "Bu geçerli bir JSON değil. JSON doğrulayıcıyla kontrol edin.",
+          "not_object": "Geri almak için düz bir JSON nesnesi (anahtar ve değerler) girin.",
+          "clash": "Bazı anahtarlar çakışıyor (örneğin a.b ve a.b.c); veri kaybetmeden iç içe yapılamaz.",
+          "unsafe_key": "__proto__, constructor veya prototype adlı anahtarlar güvenle iç içe yapılamaz; reddedilir."
+        }
+      }
     }
   }
 }
