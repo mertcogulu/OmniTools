@@ -56,8 +56,8 @@ export async function loadIntoPageTool(page: Page, url: string, name: string, pa
 }
 
 /** Click the download link and return the saved file's path and suggested name. */
-export async function downloadResult(page: Page, file: string): Promise<{ path: string; name: string }> {
-  const [download] = await Promise.all([page.waitForEvent("download"), page.getByTestId("download-link").click()]);
+export async function downloadResult(page: Page, file: string, testId = "download-link"): Promise<{ path: string; name: string }> {
+  const [download] = await Promise.all([page.waitForEvent("download"), page.getByTestId(testId).click()]);
   const path = test.info().outputPath(file);
   await download.saveAs(path);
   return { path, name: download.suggestedFilename() };

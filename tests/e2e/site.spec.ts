@@ -17,7 +17,7 @@ test.describe("site", () => {
 
   test("home shows real counts and only released tools", async ({ page }) => {
     await page.goto("/en/");
-    await expect(page.getByText("337 tools ready to use", { exact: true })).toBeVisible();
+    await expect(page.getByText("339 tools ready to use", { exact: true })).toBeVisible();
     // No roadmap anywhere on the site (D-081): no counts of planned work, no links to it.
     await expect(page.getByText(/roadmap|planned/i)).toHaveCount(0);
     await expect(page.locator('a[href*="/roadmap"]')).toHaveCount(0);
@@ -190,6 +190,16 @@ test.describe("site", () => {
       await expect(page.getByTestId("sheet-preview")).toBeVisible();
       await expectNoSeriousA11yViolations(page);
     }
+  });
+
+  test("no serious accessibility violations in the Kanban board and project timeline", async ({ page }) => {
+    await page.goto("/en/tools/kanban-board/");
+    await expect(page.getByTestId("kb-col-0")).toBeVisible();
+    await page.getByTestId("kb-edit-0-0").click();
+    await expectNoSeriousA11yViolations(page);
+    await page.goto("/en/tools/project-timeline-maker/");
+    await expect(page.getByTestId("pt-chart")).toBeVisible();
+    await expectNoSeriousA11yViolations(page);
   });
 
   test("no serious accessibility violations in the text, JSON and QR tools", async ({ page }) => {

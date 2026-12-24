@@ -1356,3 +1356,22 @@ T441 `cornell-notes-template`, T444 `printable-calendar`.
   computed once per rate on the lines with that rate. The page states that it is a template, not a
   registered e-invoice (e-Fatura/e-Arşiv in Türkiye). Logo up to 2 MB; drafts as JSON.
 
+## D-104 — Kanban board and project timeline (2026-12-25)
+
+**Tools:** T447 `project-timeline-maker`, T448 `kanban-board`.
+
+- **Nothing kept in the browser.** Boards and plans live in memory; the page says so and offers files:
+  boards as JSON or a Markdown checklist (`## Column`, `- [ ] card (YYYY-MM-DD)`, notes indented, cards
+  in the last column ticked), which also opens back, and plans as CSV. This follows ARCHITECTURE.md
+  (only tool slugs in localStorage).
+- **Moving cards.** Native drag and drop on desktop (a drop on a card inserts before it), and buttons
+  on every card for previous/next column and up/down, which is the keyboard and touch path. Labels use
+  the Okabe–Ito palette and always carry an accessible name.
+- **Gantt chart.** Own SVG layout: the scale is days up to six weeks, weeks (Mondays) up to 245 days,
+  months beyond; a task that starts and ends on the same day is drawn as a milestone; groups share a
+  colour; an optional dashed line marks today. The on-screen chart keeps its natural size and scrolls;
+  SVG and PNG (2×) downloads use the same drawing, and printing fits it on one landscape page.
+- **CSV import.** A header naming name/task/title, start/begin and end/finish/due is required;
+  progress and group/phase are optional; comma, semicolon and tab are detected. Rows without a name or
+  valid ISO dates are skipped and counted. Up to 150 tasks.
+

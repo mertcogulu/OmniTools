@@ -322,6 +322,8 @@ const loaders = {
   "printable-calendar": dynamic(() => import("./student/PlannerTools").then((m) => m.PrintableCalendarTool), { ssr: false, loading: () => <ToolLoading /> }),
   "resume-template-builder": dynamic(() => import("./student/ResumeTool").then((m) => m.ResumeBuilderTool), { ssr: false, loading: () => <ToolLoading /> }),
   "invoice-template-builder": dynamic(() => import("./finance/InvoiceTool").then((m) => m.InvoiceBuilderTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "kanban-board": dynamic(() => import("./student/BoardTools").then((m) => m.KanbanBoardTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "project-timeline-maker": dynamic(() => import("./student/BoardTools").then((m) => m.ProjectTimelineTool), { ssr: false, loading: () => <ToolLoading /> }),
   "css-formatter": dynamic(() => import("./dev/CssTools").then((m) => m.CssFormatterTool), { ssr: false, loading: () => <ToolLoading /> }),
   "css-minifier": dynamic(() => import("./dev/CssTools").then((m) => m.CssMinifierTool), { ssr: false, loading: () => <ToolLoading /> }),
   "http-status-code-reference": dynamic(() => import("./web/HttpStatusTool").then((m) => m.HttpStatusTool), { ssr: false, loading: () => <ToolLoading /> }),
