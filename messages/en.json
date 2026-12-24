@@ -16724,6 +16724,211 @@
         "o2": "Option B",
         "o3": "Option C"
       }
+    },
+    "html-formatter": {
+      "name": "HTML formatter",
+      "short": "Indent HTML neatly so it's easy to read.",
+      "metaTitle": "HTML formatter and beautifier — indent HTML online",
+      "metaDescription": "Beautify HTML with 2-space, 4-space or tab indentation. Block elements get their own lines, inline text stays together, and pre, script and style content is kept exactly. Free and private.",
+      "keywords": [
+        "html formatter",
+        "html beautifier",
+        "format html",
+        "indent html",
+        "pretty print html"
+      ],
+      "howTo": [
+        "Paste HTML or open a file.",
+        "Choose the indentation and line width.",
+        "Copy or download the formatted HTML."
+      ],
+      "faq": [
+        {
+          "q": "Is my code uploaded?",
+          "a": "No. It is processed in your browser and never leaves your device."
+        },
+        {
+          "q": "Does formatting change how the page looks?",
+          "a": "Only whitespace between elements changes. Runs of spaces inside text collapse to one, which browsers already do; pre, textarea, script and style keep every character."
+        },
+        {
+          "q": "What about missing end tags?",
+          "a": "They are understood (for example a new <li> ends the previous one) and are not added, so the markup stays as written."
+        },
+        {
+          "q": "Is the HTML validated?",
+          "a": "No. It is formatted leniently; only unclosed comments and tags are reported."
+        }
+      ],
+      "ui": {
+        "inputLabel": "HTML",
+        "placeholder": "Paste HTML or open a file…",
+        "summary": "{elements} elements · {comments} comments",
+        "errorAt": "Line {line}:",
+        "saved": "{before} → {after} ({percent}% smaller)",
+        "indent": "Indentation",
+        "indent2": "2 spaces",
+        "indent4": "4 spaces",
+        "tab": "Tab",
+        "width": "Line width",
+        "widthOption": "{n} characters",
+        "output": "Formatted HTML",
+        "note": "Tags, attributes and text are kept as written; only whitespace between elements changes.",
+        "errors": {
+          "unclosed_comment": "a comment is opened with <!-- but never closed.",
+          "unclosed_tag": "a tag is opened with < but never closed with >."
+        }
+      }
+    },
+    "html-minifier": {
+      "name": "HTML minifier",
+      "short": "Make HTML smaller by removing comments and extra whitespace.",
+      "metaTitle": "HTML minifier — compress HTML online",
+      "metaDescription": "Minify HTML by removing comments and whitespace browsers ignore, and optionally minify inline CSS. Conditional and <!--! licence --> comments and pre, textarea and script content are kept. Free.",
+      "keywords": [
+        "html minifier",
+        "minify html",
+        "compress html",
+        "html compressor",
+        "reduce html size"
+      ],
+      "howTo": [
+        "Paste HTML or open a file.",
+        "Choose whether to remove comments and minify styles.",
+        "Copy or download the minified HTML."
+      ],
+      "faq": [
+        {
+          "q": "Is my code uploaded?",
+          "a": "No. It is processed in your browser and never leaves your device."
+        },
+        {
+          "q": "Is minifying safe?",
+          "a": "Whitespace between block elements is removed and runs of spaces collapse to one; a single space between inline elements is kept so words don't run together."
+        },
+        {
+          "q": "Which comments are kept?",
+          "a": "Conditional comments (<!--[if …]>) and comments starting with <!--!, which are often used for licences."
+        },
+        {
+          "q": "Is JavaScript minified?",
+          "a": "No. Script content is kept unchanged."
+        }
+      ],
+      "ui": {
+        "inputLabel": "HTML",
+        "placeholder": "Paste HTML or open a file…",
+        "summary": "{elements} elements · {comments} comments",
+        "errorAt": "Line {line}:",
+        "saved": "{before} → {after} ({percent}% smaller)",
+        "indent": "Indentation",
+        "indent2": "2 spaces",
+        "indent4": "4 spaces",
+        "tab": "Tab",
+        "removeComments": "Remove comments",
+        "minifyStyles": "Minify CSS in <style>",
+        "output": "Minified HTML",
+        "note": "Attributes and their quotes are kept; pre, textarea and script content is unchanged.",
+        "errors": {
+          "unclosed_comment": "a comment is opened with <!-- but never closed.",
+          "unclosed_tag": "a tag is opened with < but never closed with >."
+        }
+      }
+    },
+    "sql-formatter": {
+      "name": "SQL formatter",
+      "short": "Format SQL queries with clauses on their own lines.",
+      "metaTitle": "SQL formatter — beautify SQL queries online",
+      "metaDescription": "Format SQL with each clause (SELECT, FROM, JOIN, WHERE, GROUP BY …) on its own line, indented subqueries and upper- or lower-case keywords. Strings and comments are kept. Free and private.",
+      "keywords": [
+        "sql formatter",
+        "sql beautifier",
+        "format sql",
+        "pretty print sql",
+        "sql query formatter"
+      ],
+      "howTo": [
+        "Paste one or more SQL statements.",
+        "Choose indentation and keyword case.",
+        "Copy or download the formatted SQL."
+      ],
+      "faq": [
+        {
+          "q": "Is my code uploaded?",
+          "a": "No. It is processed in your browser and never leaves your device."
+        },
+        {
+          "q": "Which SQL dialects work?",
+          "a": "Common syntax shared by PostgreSQL, MySQL, SQLite and SQL Server: quoted identifiers, `backticks`, [brackets], :: casts and -- or /* */ comments."
+        },
+        {
+          "q": "Is the query checked or run?",
+          "a": "No. It is only re-spaced; nothing is executed or validated."
+        },
+        {
+          "q": "Does it change names or strings?",
+          "a": "No. Only keyword case and whitespace change; identifiers, strings and comments stay as written."
+        }
+      ],
+      "ui": {
+        "indent": "Indentation",
+        "indent2": "2 spaces",
+        "indent4": "4 spaces",
+        "tab": "Tab",
+        "inputLabel": "SQL",
+        "placeholder": "Paste SQL or open a file…",
+        "keywordCase": "Keyword case",
+        "preserve": "Keep as written",
+        "output": "Formatted SQL",
+        "note": "Only whitespace and keyword case change. Procedural code (functions, triggers) is formatted line by line without understanding its blocks."
+      }
+    },
+    "markdown-preview": {
+      "name": "Markdown preview",
+      "short": "See Markdown rendered as you type and export it as HTML.",
+      "metaTitle": "Markdown preview and Markdown to HTML converter",
+      "metaDescription": "Write Markdown and see it rendered live, with GitHub-style tables, task lists, strikethrough and code blocks. Copy or download the HTML, as a fragment or a full page. Free and private.",
+      "keywords": [
+        "markdown preview",
+        "markdown to html",
+        "markdown viewer",
+        "markdown editor online",
+        "md to html"
+      ],
+      "howTo": [
+        "Type or paste Markdown, or open a .md file.",
+        "Switch between the preview and the HTML.",
+        "Copy or download the HTML."
+      ],
+      "faq": [
+        {
+          "q": "Is my code uploaded?",
+          "a": "No. It is processed in your browser and never leaves your device."
+        },
+        {
+          "q": "Which Markdown features work?",
+          "a": "Headings, emphasis, links, images, lists, task lists, quotes, code blocks, tables, strikethrough and automatic links. Rare edge cases may render differently from other tools."
+        },
+        {
+          "q": "Why are images shown as links?",
+          "a": "Loading a remote image would contact another server, so the preview shows a link instead. The downloaded HTML keeps the images."
+        },
+        {
+          "q": "Is HTML inside Markdown rendered?",
+          "a": "No. It is shown as text, so pasted content can't run scripts."
+        }
+      ],
+      "ui": {
+        "inputLabel": "Markdown",
+        "placeholder": "Type Markdown or open a .md file…",
+        "viewLabel": "View",
+        "preview": "Preview",
+        "stats": "{words} words · {headings} headings",
+        "fullDoc": "Download and copy as a full HTML page",
+        "note": "Raw HTML is shown as text and only http, https, mailto and relative links are kept. Remote images appear as links in the preview.",
+        "taskDone": "Done",
+        "taskTodo": "Not done"
+      }
     }
   }
 }

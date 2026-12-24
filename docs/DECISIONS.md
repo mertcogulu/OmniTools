@@ -1166,3 +1166,14 @@ says which case each style expects. Citation wording stays in English as the sty
 uses the page locale's collation, skips leading The/A/An (and common European articles) and strips
 old numbering. Agenda times wrap past midnight. The decision matrix uses weighted sums with a
 shared rank for ties.
+
+## D-092 — HTML, SQL and Markdown tools (2026-12-24)
+T237, T241, T240 and T248, all own code. The HTML formatter and minifier change only whitespace
+and comments: missing end tags are understood but never added, and pre, textarea, script and style
+content is kept byte for byte. Conditional comments and `<!--!` comments survive minification.
+The SQL formatter re-spaces tokens only (keyword case optional) and keeps strings, quoted
+identifiers and comments; a "(" after a plain name keeps the spacing it was written with, so
+`t (a, b)` and `my_func(x)` both stay right. The Markdown renderer escapes all raw HTML, keeps only
+http, https, mailto, tel and relative links, and shows remote images as links in the preview so
+viewing never contacts another server; the exported HTML keeps them. T249 (sandboxed HTML preview)
+is not built: the site CSP sets `frame-src 'none'`, and relaxing it is an owner decision.
