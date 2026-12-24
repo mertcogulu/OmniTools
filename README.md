@@ -95,10 +95,11 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **APA, MLA and Chicago citation generators, bibliography sorter, meeting agenda maker and decision matrix** | ✅ released |
 | **HTML formatter and minifier, SQL formatter, Markdown preview** | ✅ released |
 | **STL ↔ OBJ converters, 3D model dimensions, mesh triangle counter, bounding box and 3D-print material estimator** | ✅ released |
+| **Printable graph and lined paper, calendar event (.ics) generator, matrix calculator, sample CSV and JSON generators** | ✅ released |
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **300** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **200**.
+Released tools: **306** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **194**.
 
 | Tool | What it does |
 |---|---|
@@ -232,6 +233,10 @@ Released tools: **300** (PDF, PDF conversion, images, archives, text, developer,
 | HTML formatter / minifier | Own tokenizer; implied end tags understood, never added; pre, textarea, script and style kept byte for byte; optional inline CSS minification |
 | SQL formatter / Markdown preview | Clause-per-line SQL with subquery indentation and keyword case; Markdown with GitHub tables and task lists, raw HTML shown as text, remote images as links in the preview |
 | STL ↔ OBJ / mesh measurements | Own ASCII and binary STL and OBJ reader; welded vertices, watertight and non-manifold edge checks, area and divergence-theorem volume; scaled, origin-moved or centred STL export; filament weight, length and cost estimate |
+| Graph / lined paper | Vector PDF (pdf-lib), 1–50 pages; square, dot and isometric grids fit whole cells inside the margin; narrow, college and wide ruling with margin line |
+| Calendar event generator | RFC 5545 .ics with escaping and 75-octet line folding; times in UTC from the device time zone, all-day dates, repeat rules with count or end date, reminders |
+| Matrix calculator | Exact BigInt fractions up to 10 × 10: product, sum, determinant, inverse, rank, RREF, transpose, trace, integer powers |
+| Sample CSV / JSON | Seeded and repeatable; 15 column types; reserved example e-mail domains and fictional 555-01xx phones; CSV with formula protection; JSON, compact JSON or NDJSON |
 | Colour converters | HEX (with alpha), rgb()/hsl() in modern and legacy CSS syntax, colour picker |
 | Colour contrast checker | WCAG 2 ratio, AA/AAA levels, preview, nearest passing colour |
 | Savings goal, salary, fuel cost, download time | Monthly compounding; any pay period; L/100 km, km/L, US/UK mpg; bits vs bytes, SI vs binary units |

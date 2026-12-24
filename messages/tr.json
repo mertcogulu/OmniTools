@@ -17323,6 +17323,463 @@
         "note": "Destekler, kenarlar, etekler ve temizleme çizgileri dahil değildir.",
         "resinNote": "Reçine baskıların dolu olduğu varsayılır; destekler ve fire dahil değildir."
       }
+    },
+    "printable-graph-paper": {
+      "name": "Yazdırılabilir kareli kâğıt",
+      "short": "Kareli, noktalı veya izometrik kâğıdı PDF olarak oluşturun.",
+      "metaTitle": "Yazdırılabilir kareli kâğıt PDF — kare, nokta ve izometrik",
+      "metaDescription": "Yazdırılabilir kareli kâğıdı vektörel PDF olarak oluşturun: kare, noktalı veya izometrik ızgara; aralık, çizgi kalınlığı, renk, kenar boşluğu ve kâğıt boyutunu siz seçin. Ücretsiz, kayıt yok.",
+      "keywords": [
+        "kareli kâğıt pdf",
+        "yazdırılabilir kareli kâğıt",
+        "noktalı defter sayfası",
+        "izometrik kâğıt",
+        "milimetrik kâğıt"
+      ],
+      "howTo": [
+        "Kare, noktalı veya izometrik seçin.",
+        "Aralığı, rengi, çizgi kalınlığını ve kâğıt boyutunu ayarlayın.",
+        "PDF'i indirin ve gerçek boyutta yazdırın."
+      ],
+      "faq": [
+        {
+          "q": "Bir sunucuya bir şey gönderiliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda üretilir; hiçbir şey yüklenmez veya saklanmaz."
+        },
+        {
+          "q": "Izgara baskıda net çıkar mı?",
+          "a": "Evet. Çizgiler PDF'te vektör şekillerdir; her çözünürlükte keskin basılır."
+        },
+        {
+          "q": "Kalın çizgiler nedir?",
+          "a": "Her N. çizgi daha kalın çizilir; örneğin 5 mm ızgarada her 2. çizgi 1 cm kareler verir."
+        },
+        {
+          "q": "Izgara neden kenarlara değmiyor?",
+          "a": "Çoğu yazıcı kenara kadar basamaz; ızgara kenar boşluğunun içine tam kareler sığdırılarak ortalanır."
+        }
+      ],
+      "ui": {
+        "size": "Kâğıt boyutu",
+        "sizes": {
+          "a4": "A4",
+          "letter": "ABD Letter",
+          "a5": "A5",
+          "legal": "ABD Legal"
+        },
+        "spacing": "Kare aralığı",
+        "lineSpacing": "Satır aralığı",
+        "margin": "Kenar boşluğu",
+        "weight": "Çizgi kalınlığı",
+        "dotSize": "Nokta boyutu",
+        "color": "Renk",
+        "pages": "Sayfa",
+        "landscape": "Yatay",
+        "invalid": "Aralık 1–50 mm, kenar boşluğu 0–40 mm, çizgi kalınlığı 0,05–3 pt ve 1–50 sayfa olmalı.",
+        "download": "PDF indir",
+        "preview": "Bir sayfanın önizlemesi",
+        "note": "Aralıkların tam kalması için “sayfaya sığdır” yerine %100 (gerçek boyut) yazdırın.",
+        "kind": "Izgara türü",
+        "kinds": {
+          "grid": "Kare ızgara",
+          "dot": "Noktalı",
+          "isometric": "İzometrik"
+        },
+        "major": "Kalın çizgi sıklığı (0 = yok)"
+      }
+    },
+    "printable-lined-paper": {
+      "name": "Yazdırılabilir çizgili kâğıt",
+      "short": "Çizgili defter kâğıdını PDF olarak oluşturun.",
+      "metaTitle": "Yazdırılabilir çizgili kâğıt PDF — dar, orta ve geniş aralık",
+      "metaDescription": "Yazdırılabilir çizgili kâğıdı vektörel PDF olarak oluşturun: dar, orta veya geniş satır aralığı ya da kendi aralığınız; isteğe bağlı kırmızı kenar çizgisi ve üst boşluk; A4, Letter ve diğerleri. Ücretsiz.",
+      "keywords": [
+        "çizgili kâğıt pdf",
+        "yazdırılabilir çizgili kâğıt",
+        "çizgili defter sayfası",
+        "geniş çizgili kâğıt",
+        "defter şablonu"
+      ],
+      "howTo": [
+        "Bir aralık seçin veya kendi aralığınızı girin.",
+        "Kenar çizgisini, üst boşluğu, rengi ve kâğıt boyutunu ayarlayın.",
+        "PDF'i indirin ve gerçek boyutta yazdırın."
+      ],
+      "faq": [
+        {
+          "q": "Bir sunucuya bir şey gönderiliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda üretilir; hiçbir şey yüklenmez veya saklanmaz."
+        },
+        {
+          "q": "Dar, orta ve geniş aralık nedir?",
+          "a": "Yaygın defter satır aralıkları: 6,35 mm (¼ inç), 7,1 mm (9/32 inç) ve 8,7 mm (11/32 inç)."
+        },
+        {
+          "q": "Kırmızı kenar çizgisini kaldırabilir miyim?",
+          "a": "Evet, uzaklığını 0 yapın."
+        },
+        {
+          "q": "El yazısı alıştırması için uygun mu?",
+          "a": "Evet; geniş aralık küçük yaştakilere, dar aralık daha çok satıra uygundur."
+        }
+      ],
+      "ui": {
+        "size": "Kâğıt boyutu",
+        "sizes": {
+          "a4": "A4",
+          "letter": "ABD Letter",
+          "a5": "A5",
+          "legal": "ABD Legal"
+        },
+        "spacing": "Kare aralığı",
+        "lineSpacing": "Satır aralığı",
+        "margin": "Kenar boşluğu",
+        "weight": "Çizgi kalınlığı",
+        "dotSize": "Nokta boyutu",
+        "color": "Renk",
+        "pages": "Sayfa",
+        "landscape": "Yatay",
+        "invalid": "Aralık 1–50 mm, kenar boşluğu 0–40 mm, çizgi kalınlığı 0,05–3 pt ve 1–50 sayfa olmalı.",
+        "download": "PDF indir",
+        "preview": "Bir sayfanın önizlemesi",
+        "note": "Aralıkların tam kalması için “sayfaya sığdır” yerine %100 (gerçek boyut) yazdırın.",
+        "preset": "Satır aralığı türü",
+        "narrow": "Dar",
+        "college": "Orta",
+        "wide": "Geniş",
+        "custom": "Özel",
+        "header": "Üstte boşluk",
+        "marginLine": "Soldan kenar çizgisi (0 = yok)"
+      }
+    },
+    "calendar-event-generator": {
+      "name": "Takvim etkinliği oluşturucu",
+      "short": "Paylaşmak veya içe aktarmak için .ics takvim etkinliği oluşturun.",
+      "metaTitle": "Takvim etkinliği oluşturucu — her takvim için .ics dosyası",
+      "metaDescription": "Başlık, saat, yer, bağlantı, hatırlatıcı ve tekrar kuralıyla bir .ics takvim daveti oluşturun; Google Takvim, Apple Takvim veya Outlook'a aktarın. Ücretsiz ve gizli.",
+      "keywords": [
+        "ics dosyası oluşturma",
+        "takvim etkinliği oluşturma",
+        "ics oluşturucu",
+        "takvime ekle dosyası",
+        "icalendar oluşturucu"
+      ],
+      "howTo": [
+        "Başlığı, tarihi ve saati girin.",
+        "Yer, bağlantı, açıklama, hatırlatıcı veya tekrar ekleyin.",
+        ".ics dosyasını indirip açın veya paylaşın."
+      ],
+      "faq": [
+        {
+          "q": "Bir sunucuya bir şey gönderiliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda üretilir; hiçbir şey yüklenmez veya saklanmaz."
+        },
+        {
+          "q": "Dosyayı hangi takvimler açabilir?",
+          "a": "iCalendar (.ics) destekleyen hepsi: Google Takvim, Apple Takvim, Outlook, Thunderbird ve çoğu telefon."
+        },
+        {
+          "q": "Hangi saat dilimi kullanılıyor?",
+          "a": "Girdiğiniz saatler cihazınızın saat dilimindedir ve UTC olarak saklanır; her yerde doğru görünür."
+        },
+        {
+          "q": "Etkinlik takvimime otomatik ekleniyor mu?",
+          "a": "Hayır. İndirilen dosyayı açın veya içe aktarın; hiçbir takvim hizmetine bir şey gönderilmez."
+        }
+      ],
+      "ui": {
+        "title": "Başlık",
+        "sampleTitle": "Ekip toplantısı",
+        "allDay": "Tüm gün",
+        "startDate": "Başlangıç tarihi",
+        "startTime": "Başlangıç saati",
+        "endDate": "Bitiş tarihi",
+        "endTime": "Bitiş saati",
+        "timezone": "Saatler sizin saat diliminizdedir ({tz}).",
+        "location": "Yer",
+        "link": "Bağlantı (https://…)",
+        "description": "Açıklama",
+        "repeat": "Tekrar",
+        "repeats": {
+          "none": "Tekrarlanmaz",
+          "daily": "Her gün",
+          "weekly": "Her hafta",
+          "monthly": "Her ay",
+          "yearly": "Her yıl"
+        },
+        "every": "Sıklık",
+        "ends": "Bitiş",
+        "never": "Hiç",
+        "afterCount": "Belirli sayıda sonra",
+        "onDate": "Bir tarihte",
+        "occurrences": "Kez",
+        "lastDay": "Son gün",
+        "reminder": "Hatırlatıcı",
+        "reminders": {
+          "-1": "Yok",
+          "0": "Başlangıçta",
+          "5": "5 dakika önce",
+          "10": "10 dakika önce",
+          "15": "15 dakika önce",
+          "30": "30 dakika önce",
+          "60": "1 saat önce",
+          "1440": "1 gün önce"
+        },
+        "fileTitle": "Takvim dosyası (.ics)",
+        "download": ".ics indir",
+        "errors": {
+          "no_title": "Bir başlık girin.",
+          "end_before_start": "Bitiş, başlangıçtan önce.",
+          "bad_date": "Tarih ve saatleri eksiksiz girin."
+        },
+        "note": "Dosya RFC 5545'e uygundur. Hatırlatıcılar öneridir; bazı takvimler kendi varsayılanlarını kullanır."
+      }
+    },
+    "matrix-calculator": {
+      "name": "Matris hesaplayıcı",
+      "short": "Matrisleri tam kesirlerle çarpın, tersini ve determinantını bulun.",
+      "metaTitle": "Matris hesaplayıcı — determinant, ters, çarpım, RREF ve rank",
+      "metaDescription": "Matris çarpımı, toplamı, determinant, ters matris, rank, indirgenmiş satır basamak biçimi, devrik, iz ve kuvvetleri 10 × 10'a kadar tam kesirlerle hesaplayın. Ücretsiz ve gizli.",
+      "keywords": [
+        "matris hesaplayıcı",
+        "determinant hesaplama",
+        "ters matris hesaplama",
+        "matris çarpımı",
+        "rref hesaplama"
+      ],
+      "howTo": [
+        "A matrisini (toplam ve çarpım için B'yi de) her satıra bir satır olacak şekilde yazın.",
+        "İşlemi seçin.",
+        "Sonucu kesir veya ondalık olarak okuyun ve kopyalayın."
+      ],
+      "faq": [
+        {
+          "q": "Bir sunucuya bir şey gönderiliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda üretilir; hiçbir şey yüklenmez veya saklanmaz."
+        },
+        {
+          "q": "Matrisi nasıl girerim?",
+          "a": "Her satıra bir matris satırı, öğeler boşlukla ayrılır: “1 2” sonra “3 4”. 3/4 gibi kesirler ve 0,5 gibi ondalıklar çalışır."
+        },
+        {
+          "q": "Sonuçlar tam mı?",
+          "a": "Evet. Her şey tam kesirlerle hesaplanır; ters matris 0,333 değil 1/3 gösterir."
+        },
+        {
+          "q": "RREF nedir?",
+          "a": "İndirgenmiş satır basamak biçimi: Gauss-Jordan yok etme sonucu; doğrusal sistemleri çözmek ve rankı bulmak için kullanılır."
+        }
+      ],
+      "ui": {
+        "size": "{r} × {c}",
+        "inputHint": "Her satıra bir satır; öğeleri boşlukla ayırın. 3/4 gibi kesirler olur.",
+        "operation": "İşlem",
+        "ops": {
+          "add": "A + B",
+          "sub": "A − B",
+          "mul": "A × B",
+          "scale": "k × A",
+          "det": "A'nın determinantı",
+          "inv": "A'nın tersi",
+          "transpose": "A'nın devriği",
+          "rank": "A'nın rankı",
+          "rref": "İndirgenmiş satır basamak biçimi (RREF)",
+          "power": "A'nın kuvveti",
+          "trace": "A'nın izi"
+        },
+        "exponent": "Üs",
+        "scalar": "k",
+        "display": "Gösterim",
+        "fraction": "Kesir",
+        "decimal": "Ondalık",
+        "result": "Sonuç",
+        "note": "Tam kesir aritmetiği; ondalıklar yalnızca gösterim için 6 basamağa yuvarlanır.",
+        "errors": {
+          "empty": "Bir matris girin.",
+          "bad_entry": "{row}. satır, {col}. öğe (“{text}”) bir sayı değil.",
+          "ragged": "{row}. satırda farklı sayıda öğe var.",
+          "too_big": "Matrisler en fazla 10 × 10 olabilir.",
+          "size_add": "A ({a}) ve B ({b}) aynı boyutta olmalı.",
+          "size_mul": "A {a}, B {b}: A'nın sütun sayısı B'nin satır sayısına eşit olmalı.",
+          "not_square": "Bu işlem kare matris gerektirir.",
+          "singular": "Matris tekil (determinant 0); tersi yok.",
+          "bad_power": "−50 ile 50 arasında bir tam sayı girin (k için bir sayı)."
+        }
+      }
+    },
+    "generate-sample-csv": {
+      "name": "Örnek CSV oluşturucu",
+      "short": "Test için gerçekçi sahte CSV verisi üretin.",
+      "metaTitle": "Örnek CSV oluşturucu — adlar, e-postalar ve tarihlerle sahte test verisi",
+      "metaDescription": "Adlar, e-postalar, sayılar, tarihler, ülkeler ve özel listelerle sahte CSV test verisi üretin. Sütunları, satır sayısını ve ayırıcıyı seçin; aynı tohum aynı veriyi verir. Ücretsiz, gizli.",
+      "keywords": [
+        "örnek csv",
+        "sahte csv verisi",
+        "test verisi oluşturucu",
+        "mock veri csv",
+        "deneme csv dosyası"
+      ],
+      "howTo": [
+        "Sütunları seçin ve adlandırın.",
+        "Satır sayısını, tohumu ve ayırıcıyı ayarlayın.",
+        "İlk satırları önizleyin ve CSV'yi indirin."
+      ],
+      "faq": [
+        {
+          "q": "Bir sunucuya bir şey gönderiliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda üretilir; hiçbir şey yüklenmez veya saklanmaz."
+        },
+        {
+          "q": "Veriler gerçek mi?",
+          "a": "Hayır. Adlar yaygın ad ve soyad listesinden birleştirilir, e-postalar ayrılmış örnek alan adlarını, telefonlar kurgusal bir aralığı kullanır."
+        },
+        {
+          "q": "Tohum ne işe yarar?",
+          "a": "Aynı tohum ve sütunlar her zaman aynı satırları üretir; testler tekrarlanabilir."
+        },
+        {
+          "q": "Excel doğru açar mı?",
+          "a": "Evet. Dosya bayt sıra işaretli UTF-8'dir ve = + - @ ile başlayan hücreler formül enjeksiyonuna karşı korunur."
+        }
+      ],
+      "ui": {
+        "columns": "Sütunlar",
+        "nameOf": "{n}. sütunun adı",
+        "typeOf": "{n}. sütunun türü",
+        "minOf": "{n}. sütunun en küçüğü",
+        "maxOf": "{n}. sütunun en büyüğü",
+        "digitsOf": "{n}. sütunun ondalık basamağı",
+        "wordsOf": "{n}. sütundaki kelime sayısı",
+        "choicesOf": "{n}. sütunun seçenekleri",
+        "choicesHint": "Virgülle ayrılmış değerler",
+        "blanks": "Boş",
+        "remove": "{name} sütununu kaldır",
+        "add": "Sütun ekle",
+        "rows": "Satır",
+        "seed": "Tohum",
+        "newSeed": "Yeni rastgele tohum",
+        "delimiter": "Ayırıcı",
+        "comma": "Virgül",
+        "semicolon": "Noktalı virgül",
+        "tab": "Sekme",
+        "style": "Biçim",
+        "pretty": "Girintili",
+        "compact": "Sıkışık",
+        "download": "{n} satır indir",
+        "badRows": "1 ile {max} arası satır ve tam sayı bir tohum girin.",
+        "previewTitle": "İlk {n} satır",
+        "note": "Aynı tohum ve sütunlar her zaman aynı veriyi verir. Adlar uydurmadır; e-posta adresleri ayrılmış örnek alan adlarını, telefonlar kurgusal 555-01xx aralığını kullanır.",
+        "types": {
+          "id": "Satır numarası",
+          "firstName": "Ad",
+          "lastName": "Soyad",
+          "fullName": "Ad soyad",
+          "email": "E-posta",
+          "integer": "Tam sayı",
+          "decimal": "Ondalık sayı",
+          "boolean": "Doğru/yanlış",
+          "date": "Tarih",
+          "choice": "Listeden biri",
+          "uuid": "UUID",
+          "words": "Lorem kelimeleri",
+          "city": "Şehir",
+          "country": "Ülke",
+          "phone": "Telefon numarası"
+        },
+        "errors": {
+          "bad_name": "{n}. sütunun bir adı olmalı.",
+          "duplicate_name": "{n}. sütun başka bir sütunla aynı adı taşıyor.",
+          "bad_range": "{n}. sütun: en küçük, en büyükten fazla olamaz (tam sayı sütunlarında tam sayı, tarihler YYYY-AA-GG).",
+          "no_choices": "{n}. sütun: en az bir seçenek girin."
+        }
+      }
+    },
+    "generate-sample-json": {
+      "name": "Örnek JSON oluşturucu",
+      "short": "Test için gerçekçi sahte JSON verisi üretin.",
+      "metaTitle": "Örnek JSON oluşturucu — JSON veya NDJSON sahte test verisi",
+      "metaDescription": "Adlar, e-postalar, sayılar, doğru/yanlış değerleri, tarihler ve özel listelerle sahte JSON test verisi üretin; girintili, sıkışık JSON veya NDJSON. Aynı tohum aynı veriyi verir. Ücretsiz, gizli.",
+      "keywords": [
+        "örnek json",
+        "sahte json verisi",
+        "json test verisi",
+        "mock json oluşturucu",
+        "deneme json"
+      ],
+      "howTo": [
+        "Alanları seçin ve adlandırın.",
+        "Kayıt sayısını, tohumu ve biçimi ayarlayın.",
+        "İlk kayıtları önizleyin ve dosyayı indirin."
+      ],
+      "faq": [
+        {
+          "q": "Bir sunucuya bir şey gönderiliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda üretilir; hiçbir şey yüklenmez veya saklanmaz."
+        },
+        {
+          "q": "Sayılar ve doğru/yanlış değerleri türlü mü?",
+          "a": "Evet. Sayılar ve true/false değerleri JSON sayısı ve boolean olarak, boş değerler null olarak yazılır."
+        },
+        {
+          "q": "NDJSON nedir?",
+          "a": "Satırla ayrılmış JSON: her satıra bir nesne; akış ve toplu içe aktarma için kullanışlıdır."
+        },
+        {
+          "q": "Veriler gerçek mi?",
+          "a": "Hayır. Uydurmadır; e-postalar kimseye ulaşmasın diye ayrılmış örnek alan adlarını kullanır."
+        }
+      ],
+      "ui": {
+        "columns": "Sütunlar",
+        "nameOf": "{n}. sütunun adı",
+        "typeOf": "{n}. sütunun türü",
+        "minOf": "{n}. sütunun en küçüğü",
+        "maxOf": "{n}. sütunun en büyüğü",
+        "digitsOf": "{n}. sütunun ondalık basamağı",
+        "wordsOf": "{n}. sütundaki kelime sayısı",
+        "choicesOf": "{n}. sütunun seçenekleri",
+        "choicesHint": "Virgülle ayrılmış değerler",
+        "blanks": "Boş",
+        "remove": "{name} sütununu kaldır",
+        "add": "Sütun ekle",
+        "rows": "Satır",
+        "seed": "Tohum",
+        "newSeed": "Yeni rastgele tohum",
+        "delimiter": "Ayırıcı",
+        "comma": "Virgül",
+        "semicolon": "Noktalı virgül",
+        "tab": "Sekme",
+        "style": "Biçim",
+        "pretty": "Girintili",
+        "compact": "Sıkışık",
+        "download": "{n} satır indir",
+        "badRows": "1 ile {max} arası satır ve tam sayı bir tohum girin.",
+        "previewTitle": "İlk {n} satır",
+        "note": "Aynı tohum ve sütunlar her zaman aynı veriyi verir. Adlar uydurmadır; e-posta adresleri ayrılmış örnek alan adlarını, telefonlar kurgusal 555-01xx aralığını kullanır.",
+        "types": {
+          "id": "Satır numarası",
+          "firstName": "Ad",
+          "lastName": "Soyad",
+          "fullName": "Ad soyad",
+          "email": "E-posta",
+          "integer": "Tam sayı",
+          "decimal": "Ondalık sayı",
+          "boolean": "Doğru/yanlış",
+          "date": "Tarih",
+          "choice": "Listeden biri",
+          "uuid": "UUID",
+          "words": "Lorem kelimeleri",
+          "city": "Şehir",
+          "country": "Ülke",
+          "phone": "Telefon numarası"
+        },
+        "errors": {
+          "bad_name": "{n}. sütunun bir adı olmalı.",
+          "duplicate_name": "{n}. sütun başka bir sütunla aynı adı taşıyor.",
+          "bad_range": "{n}. sütun: en küçük, en büyükten fazla olamaz (tam sayı sütunlarında tam sayı, tarihler YYYY-AA-GG).",
+          "no_choices": "{n}. sütun: en az bir seçenek girin."
+        }
+      }
     }
   }
 }
