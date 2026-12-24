@@ -16314,6 +16314,416 @@
           "origins": "Specific origins…"
         }
       }
+    },
+    "citation-formatter-apa": {
+      "name": "APA citation generator",
+      "short": "Format books, articles, web pages and chapters in APA 7 style.",
+      "metaTitle": "APA 7 citation generator — books, articles, websites, chapters",
+      "metaDescription": "Create APA 7 references for books, journal articles, web pages and book chapters, with italics you can paste into Word or Google Docs. Free, private, no sign-up.",
+      "keywords": [
+        "apa citation generator",
+        "apa reference",
+        "apa format",
+        "apa bibliography",
+        "cite a website"
+      ],
+      "howTo": [
+        "Choose the source type.",
+        "Fill in authors, title and the other details you have.",
+        "Copy the citation with italics, as plain text or as Markdown."
+      ],
+      "faq": [
+        {
+          "q": "Is anything I type sent anywhere?",
+          "a": "No. Everything is formatted in your browser; nothing is uploaded or stored."
+        },
+        {
+          "q": "Which APA edition is used?",
+          "a": "APA 7. Authors become initials, the year follows in brackets, and journal volumes are italic."
+        },
+        {
+          "q": "Why aren't titles changed to the right case?",
+          "a": "Automatic case changes break names and acronyms, so the title stays as you type it. The field hint says which case the style expects."
+        },
+        {
+          "q": "How do I paste it with italics?",
+          "a": "Use “Copy with italics” and paste into a word processor; the plain-text copy has no formatting."
+        }
+      ],
+      "ui": {
+        "result": "Citation",
+        "copyFormatted": "Copy with italics",
+        "copied": "Copied",
+        "plainText": "Plain text",
+        "needTitle": "Enter at least a title.",
+        "note": "Check the result against your style guide: rules for special cases (translators, reprints, many editors) are not covered. Citation wording stays in English, as the styles define it.",
+        "fields": {
+          "type": "Source type",
+          "authors": "Authors (one per line)",
+          "authorsHint": "“Last, First” or “First Last”. Leave empty if an organisation is the author.",
+          "organization": "Organisation as author",
+          "organizationHint": "Used only when no people are listed.",
+          "title": "Title",
+          "titleHint": "Capitalised as you type it: APA uses sentence case, MLA and Chicago title case.",
+          "journal": "Journal",
+          "site": "Website name",
+          "book": "Book title",
+          "editors": "Editors (one per line)",
+          "publisher": "Publisher",
+          "city": "City of publication",
+          "edition": "Edition",
+          "editionHint": "For example 2nd; leave empty for the first edition.",
+          "volume": "Volume",
+          "issue": "Issue",
+          "pages": "Pages",
+          "year": "Year",
+          "month": "Month (1–12)",
+          "day": "Day",
+          "accessed": "Accessed on"
+        },
+        "types": {
+          "book": "Book",
+          "article": "Journal article",
+          "website": "Web page",
+          "chapter": "Book chapter"
+        }
+      }
+    },
+    "citation-formatter-mla": {
+      "name": "MLA citation generator",
+      "short": "Format books, articles, web pages and chapters in MLA 9 style.",
+      "metaTitle": "MLA 9 citation generator — books, articles, websites, chapters",
+      "metaDescription": "Create MLA 9 references for books, journal articles, web pages and book chapters, with italics you can paste into Word or Google Docs. Free, private, no sign-up.",
+      "keywords": [
+        "mla citation generator",
+        "mla reference",
+        "mla format",
+        "mla bibliography",
+        "cite a website"
+      ],
+      "howTo": [
+        "Choose the source type.",
+        "Fill in authors, title and the other details you have.",
+        "Copy the citation with italics, as plain text or as Markdown."
+      ],
+      "faq": [
+        {
+          "q": "Is anything I type sent anywhere?",
+          "a": "No. Everything is formatted in your browser; nothing is uploaded or stored."
+        },
+        {
+          "q": "Which MLA edition is used?",
+          "a": "MLA 9. Up to two authors are listed; three or more become “et al.”; containers are italic."
+        },
+        {
+          "q": "Why aren't titles changed to the right case?",
+          "a": "Automatic case changes break names and acronyms, so the title stays as you type it. The field hint says which case the style expects."
+        },
+        {
+          "q": "How do I paste it with italics?",
+          "a": "Use “Copy with italics” and paste into a word processor; the plain-text copy has no formatting."
+        }
+      ],
+      "ui": {
+        "result": "Citation",
+        "copyFormatted": "Copy with italics",
+        "copied": "Copied",
+        "plainText": "Plain text",
+        "needTitle": "Enter at least a title.",
+        "note": "Check the result against your style guide: rules for special cases (translators, reprints, many editors) are not covered. Citation wording stays in English, as the styles define it.",
+        "fields": {
+          "type": "Source type",
+          "authors": "Authors (one per line)",
+          "authorsHint": "“Last, First” or “First Last”. Leave empty if an organisation is the author.",
+          "organization": "Organisation as author",
+          "organizationHint": "Used only when no people are listed.",
+          "title": "Title",
+          "titleHint": "Capitalised as you type it: APA uses sentence case, MLA and Chicago title case.",
+          "journal": "Journal",
+          "site": "Website name",
+          "book": "Book title",
+          "editors": "Editors (one per line)",
+          "publisher": "Publisher",
+          "city": "City of publication",
+          "edition": "Edition",
+          "editionHint": "For example 2nd; leave empty for the first edition.",
+          "volume": "Volume",
+          "issue": "Issue",
+          "pages": "Pages",
+          "year": "Year",
+          "month": "Month (1–12)",
+          "day": "Day",
+          "accessed": "Accessed on"
+        },
+        "types": {
+          "book": "Book",
+          "article": "Journal article",
+          "website": "Web page",
+          "chapter": "Book chapter"
+        }
+      }
+    },
+    "citation-formatter-chicago": {
+      "name": "Chicago citation generator",
+      "short": "Format books, articles, web pages and chapters in Chicago 17 style.",
+      "metaTitle": "Chicago 17 citation generator — books, articles, websites, chapters",
+      "metaDescription": "Create Chicago 17 references for books, journal articles, web pages and book chapters, with italics you can paste into Word or Google Docs. Free, private, no sign-up.",
+      "keywords": [
+        "chicago citation generator",
+        "chicago reference",
+        "chicago format",
+        "chicago bibliography",
+        "cite a website"
+      ],
+      "howTo": [
+        "Choose the source type.",
+        "Fill in authors, title and the other details you have.",
+        "Copy the citation with italics, as plain text or as Markdown."
+      ],
+      "faq": [
+        {
+          "q": "Is anything I type sent anywhere?",
+          "a": "No. Everything is formatted in your browser; nothing is uploaded or stored."
+        },
+        {
+          "q": "Which Chicago edition is used?",
+          "a": "Chicago 17. Bibliography style: the first author is inverted, up to ten authors are listed, and books include the city."
+        },
+        {
+          "q": "Why aren't titles changed to the right case?",
+          "a": "Automatic case changes break names and acronyms, so the title stays as you type it. The field hint says which case the style expects."
+        },
+        {
+          "q": "How do I paste it with italics?",
+          "a": "Use “Copy with italics” and paste into a word processor; the plain-text copy has no formatting."
+        }
+      ],
+      "ui": {
+        "result": "Citation",
+        "copyFormatted": "Copy with italics",
+        "copied": "Copied",
+        "plainText": "Plain text",
+        "needTitle": "Enter at least a title.",
+        "note": "Check the result against your style guide: rules for special cases (translators, reprints, many editors) are not covered. Citation wording stays in English, as the styles define it.",
+        "fields": {
+          "type": "Source type",
+          "authors": "Authors (one per line)",
+          "authorsHint": "“Last, First” or “First Last”. Leave empty if an organisation is the author.",
+          "organization": "Organisation as author",
+          "organizationHint": "Used only when no people are listed.",
+          "title": "Title",
+          "titleHint": "Capitalised as you type it: APA uses sentence case, MLA and Chicago title case.",
+          "journal": "Journal",
+          "site": "Website name",
+          "book": "Book title",
+          "editors": "Editors (one per line)",
+          "publisher": "Publisher",
+          "city": "City of publication",
+          "edition": "Edition",
+          "editionHint": "For example 2nd; leave empty for the first edition.",
+          "volume": "Volume",
+          "issue": "Issue",
+          "pages": "Pages",
+          "year": "Year",
+          "month": "Month (1–12)",
+          "day": "Day",
+          "accessed": "Accessed on"
+        },
+        "types": {
+          "book": "Book",
+          "article": "Journal article",
+          "website": "Web page",
+          "chapter": "Book chapter"
+        }
+      }
+    },
+    "bibliography-sorter": {
+      "name": "Bibliography sorter",
+      "short": "Sort a reference list alphabetically and remove duplicates.",
+      "metaTitle": "Bibliography sorter — alphabetize references and remove duplicates",
+      "metaDescription": "Paste a reference list to sort it alphabetically by author, skipping leading articles like “The”, with accented letters in the right place, duplicates removed and optional numbering. Free.",
+      "keywords": [
+        "bibliography sorter",
+        "alphabetize references",
+        "sort citations",
+        "reference list sorter",
+        "alphabetical bibliography"
+      ],
+      "howTo": [
+        "Paste the references, one per line (or separated by blank lines).",
+        "Choose duplicates, articles and numbering options.",
+        "Copy or download the sorted list."
+      ],
+      "faq": [
+        {
+          "q": "Is anything I type sent anywhere?",
+          "a": "No. Everything is formatted in your browser; nothing is uploaded or stored."
+        },
+        {
+          "q": "How are entries compared?",
+          "a": "By their text, ignoring case, punctuation and old numbering, using the alphabet of your page language, so Ç, É and Ö sort correctly."
+        },
+        {
+          "q": "Why skip “The” or “A”?",
+          "a": "Most styles alphabetize by the first significant word, so “The Royal Society” files under R."
+        },
+        {
+          "q": "Are entries reformatted?",
+          "a": "No. Only the order changes; use a citation generator to format them."
+        }
+      ],
+      "ui": {
+        "input": "References",
+        "blank": "Entries separated by blank lines",
+        "dedupe": "Remove duplicates",
+        "articles": "Ignore leading The, A, An",
+        "numberingLabel": "Numbering",
+        "output": "Sorted list",
+        "download": "Download .txt",
+        "note": "Duplicates are matched ignoring case and spacing. Existing numbers like “1.” or “[2]” are removed before sorting.",
+        "numbering": {
+          "none": "None",
+          "numbers": "1. 2. 3.",
+          "brackets": "[1] [2] [3]"
+        },
+        "entries": {
+          "one": "{count} entry",
+          "other": "{count} entries"
+        },
+        "removed": {
+          "one": "{count} duplicate removed",
+          "other": "{count} duplicates removed"
+        }
+      }
+    },
+    "meeting-agenda-maker": {
+      "name": "Meeting agenda maker",
+      "short": "Plan a meeting agenda with times worked out for every item.",
+      "metaTitle": "Meeting agenda maker — timed agenda as Markdown",
+      "metaDescription": "List the topics, owners and minutes for a meeting and get a timed agenda with start and end times for each item, the total length and a Markdown copy to share. Free and private.",
+      "keywords": [
+        "meeting agenda template",
+        "agenda maker",
+        "meeting planner",
+        "timed agenda",
+        "agenda generator"
+      ],
+      "howTo": [
+        "Enter the title, date and start time.",
+        "Add topics with owners and minutes; reorder as needed.",
+        "Copy or download the Markdown agenda."
+      ],
+      "faq": [
+        {
+          "q": "Is anything I type sent anywhere?",
+          "a": "No. Everything is formatted in your browser; nothing is uploaded or stored."
+        },
+        {
+          "q": "Where can I paste the Markdown?",
+          "a": "In tools that read Markdown, such as GitHub, Notion, Slack, Obsidian or many wikis; it's readable as plain text too."
+        },
+        {
+          "q": "Can a meeting run past midnight?",
+          "a": "Yes; times continue after 00:00."
+        },
+        {
+          "q": "Is the agenda saved?",
+          "a": "No. Copy or download it before leaving the page."
+        }
+      ],
+      "ui": {
+        "items": "Agenda items",
+        "topicOf": "Topic of item {n}",
+        "ownerOf": "Owner of item {n}",
+        "minutesOf": "Minutes for item {n}",
+        "moveUp": "Move item {n} up",
+        "moveDown": "Move item {n} down",
+        "remove": "Remove item {n}",
+        "add": "Add item",
+        "withNotes": "Add a notes line under each item",
+        "badMinutes": "Enter whole minutes from 0 to 600 for every item.",
+        "summary": "{total} minutes, {start}–{end}",
+        "total": "Total",
+        "min": "min",
+        "notesLabel": "Notes",
+        "download": "Download .md",
+        "sampleTitle": "Weekly team meeting",
+        "sample1": "Welcome and goals",
+        "sample2": "Project updates",
+        "sample3": "Next steps",
+        "fields": {
+          "title": "Meeting title",
+          "date": "Date",
+          "start": "Start time",
+          "location": "Location or link",
+          "attendees": "Attendees",
+          "goal": "Goal",
+          "owner": "Owner"
+        }
+      }
+    },
+    "decision-matrix": {
+      "name": "Decision matrix",
+      "short": "Compare options with weighted criteria and see which scores best.",
+      "metaTitle": "Decision matrix — weighted scoring to compare options",
+      "metaDescription": "Score options against criteria you weight by importance, and get weighted totals, percentages and a ranking. Add up to 10 options and 10 criteria, and download the matrix as CSV. Free.",
+      "keywords": [
+        "decision matrix",
+        "weighted decision matrix",
+        "pugh matrix",
+        "compare options",
+        "weighted scoring"
+      ],
+      "howTo": [
+        "Name the criteria and give each a weight.",
+        "Name the options and score each criterion.",
+        "Read the ranking and download the CSV if needed."
+      ],
+      "faq": [
+        {
+          "q": "Is anything I type sent anywhere?",
+          "a": "No. Everything is formatted in your browser; nothing is uploaded or stored."
+        },
+        {
+          "q": "How is the total worked out?",
+          "a": "For each option, every score is multiplied by its criterion's weight and the products are added. The percentage compares that with the best possible total."
+        },
+        {
+          "q": "What weights should I use?",
+          "a": "Any non-negative numbers; only their proportions matter. 3, 2, 1 means the first criterion counts three times as much as the last."
+        },
+        {
+          "q": "What about criteria where lower is better, such as price?",
+          "a": "Score them so that higher is always better (a cheap option gets a high score)."
+        }
+      ],
+      "ui": {
+        "scale": "Score scale",
+        "scaleOption": "0 to {max}",
+        "addCriterion": "Add criterion",
+        "addOption": "Add option",
+        "tableLabel": "Decision matrix",
+        "optionHeader": "Option",
+        "weight": "Weight",
+        "total": "Total",
+        "rank": "Rank",
+        "criterion": "Criterion {n}",
+        "option": "Option {n}",
+        "criterionName": "Name of criterion {n}",
+        "optionName": "Name of option {n}",
+        "removeCriterion": "Remove criterion {name}",
+        "removeOption": "Remove option {name}",
+        "scoreOf": "Score of {option} for {criterion}",
+        "invalid": "Use weights from 0 to 100 (at least one above 0) and scores from 0 to {max}.",
+        "note": "Weights as shares: {weights}. Higher scores are better for every criterion.",
+        "download": "Download CSV",
+        "c1": "Cost",
+        "c2": "Quality",
+        "c3": "Speed",
+        "o1": "Option A",
+        "o2": "Option B",
+        "o3": "Option C"
+      }
     }
   }
 }

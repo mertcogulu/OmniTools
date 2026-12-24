@@ -16314,6 +16314,416 @@
           "origins": "Belirli kaynaklar…"
         }
       }
+    },
+    "citation-formatter-apa": {
+      "name": "APA kaynak gösterme oluşturucu",
+      "short": "Kitap, makale, web sayfası ve bölümleri APA 7 stilinde biçimlendirin.",
+      "metaTitle": "APA 7 kaynak gösterme oluşturucu — kitap, makale, web sitesi, bölüm",
+      "metaDescription": "Kitaplar, dergi makaleleri, web sayfaları ve kitap bölümleri için APA 7 kaynakları oluşturun; italiklerle Word veya Google Docs'a yapıştırın. Ücretsiz, gizli, kayıt yok.",
+      "keywords": [
+        "apa kaynak gösterme",
+        "apa kaynakça",
+        "apa formatı",
+        "apa atıf",
+        "web sitesi kaynak gösterme"
+      ],
+      "howTo": [
+        "Kaynak türünü seçin.",
+        "Yazarları, başlığı ve elinizdeki diğer bilgileri girin.",
+        "Kaynağı italikle, düz metin veya Markdown olarak kopyalayın."
+      ],
+      "faq": [
+        {
+          "q": "Yazdıklarım bir yere gönderiliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda biçimlendirilir; hiçbir şey yüklenmez veya saklanmaz."
+        },
+        {
+          "q": "Hangi APA sürümü kullanılıyor?",
+          "a": "APA 7. Yazar adları baş harflere dönüşür, yıl parantez içinde gelir, dergi cilt numaraları italiktir."
+        },
+        {
+          "q": "Başlıklar neden doğru büyük/küçük harfe çevrilmiyor?",
+          "a": "Otomatik dönüşüm özel adları ve kısaltmaları bozar; başlık yazdığınız gibi kalır. Alan ipucu stilin hangi düzeni beklediğini söyler."
+        },
+        {
+          "q": "İtalikle nasıl yapıştırırım?",
+          "a": "“İtalikle kopyala”yı kullanıp bir kelime işlemciye yapıştırın; düz metin kopyasında biçim yoktur."
+        }
+      ],
+      "ui": {
+        "result": "Kaynak gösterimi",
+        "copyFormatted": "İtalikle kopyala",
+        "copied": "Kopyalandı",
+        "plainText": "Düz metin",
+        "needTitle": "En azından bir başlık girin.",
+        "note": "Sonucu stil kılavuzunuzla karşılaştırın: özel durumlar (çevirmenler, yeniden basımlar, çok sayıda editör) kapsanmaz. Kaynak gösterim kalıpları stillerin tanımladığı gibi İngilizce kalır.",
+        "fields": {
+          "type": "Kaynak türü",
+          "authors": "Yazarlar (her satıra bir)",
+          "authorsHint": "“Soyad, Ad” veya “Ad Soyad”. Yazar bir kurumsa boş bırakın.",
+          "organization": "Yazar olarak kurum",
+          "organizationHint": "Yalnızca kişi listelenmemişse kullanılır.",
+          "title": "Başlık",
+          "titleHint": "Yazdığınız gibi kalır: APA cümle düzeni, MLA ve Chicago başlık düzeni kullanır.",
+          "journal": "Dergi",
+          "site": "Web sitesi adı",
+          "book": "Kitap adı",
+          "editors": "Editörler (her satıra bir)",
+          "publisher": "Yayınevi",
+          "city": "Yayın yeri (şehir)",
+          "edition": "Baskı",
+          "editionHint": "Örneğin 2nd; ilk baskı için boş bırakın.",
+          "volume": "Cilt",
+          "issue": "Sayı",
+          "pages": "Sayfalar",
+          "year": "Yıl",
+          "month": "Ay (1–12)",
+          "day": "Gün",
+          "accessed": "Erişim tarihi"
+        },
+        "types": {
+          "book": "Kitap",
+          "article": "Dergi makalesi",
+          "website": "Web sayfası",
+          "chapter": "Kitap bölümü"
+        }
+      }
+    },
+    "citation-formatter-mla": {
+      "name": "MLA kaynak gösterme oluşturucu",
+      "short": "Kitap, makale, web sayfası ve bölümleri MLA 9 stilinde biçimlendirin.",
+      "metaTitle": "MLA 9 kaynak gösterme oluşturucu — kitap, makale, web sitesi, bölüm",
+      "metaDescription": "Kitaplar, dergi makaleleri, web sayfaları ve kitap bölümleri için MLA 9 kaynakları oluşturun; italiklerle Word veya Google Docs'a yapıştırın. Ücretsiz, gizli, kayıt yok.",
+      "keywords": [
+        "mla kaynak gösterme",
+        "mla kaynakça",
+        "mla formatı",
+        "mla atıf",
+        "web sitesi kaynak gösterme"
+      ],
+      "howTo": [
+        "Kaynak türünü seçin.",
+        "Yazarları, başlığı ve elinizdeki diğer bilgileri girin.",
+        "Kaynağı italikle, düz metin veya Markdown olarak kopyalayın."
+      ],
+      "faq": [
+        {
+          "q": "Yazdıklarım bir yere gönderiliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda biçimlendirilir; hiçbir şey yüklenmez veya saklanmaz."
+        },
+        {
+          "q": "Hangi MLA sürümü kullanılıyor?",
+          "a": "MLA 9. En fazla iki yazar listelenir; üç ve üzeri “et al.” olur; kapsayıcı adlar italiktir."
+        },
+        {
+          "q": "Başlıklar neden doğru büyük/küçük harfe çevrilmiyor?",
+          "a": "Otomatik dönüşüm özel adları ve kısaltmaları bozar; başlık yazdığınız gibi kalır. Alan ipucu stilin hangi düzeni beklediğini söyler."
+        },
+        {
+          "q": "İtalikle nasıl yapıştırırım?",
+          "a": "“İtalikle kopyala”yı kullanıp bir kelime işlemciye yapıştırın; düz metin kopyasında biçim yoktur."
+        }
+      ],
+      "ui": {
+        "result": "Kaynak gösterimi",
+        "copyFormatted": "İtalikle kopyala",
+        "copied": "Kopyalandı",
+        "plainText": "Düz metin",
+        "needTitle": "En azından bir başlık girin.",
+        "note": "Sonucu stil kılavuzunuzla karşılaştırın: özel durumlar (çevirmenler, yeniden basımlar, çok sayıda editör) kapsanmaz. Kaynak gösterim kalıpları stillerin tanımladığı gibi İngilizce kalır.",
+        "fields": {
+          "type": "Kaynak türü",
+          "authors": "Yazarlar (her satıra bir)",
+          "authorsHint": "“Soyad, Ad” veya “Ad Soyad”. Yazar bir kurumsa boş bırakın.",
+          "organization": "Yazar olarak kurum",
+          "organizationHint": "Yalnızca kişi listelenmemişse kullanılır.",
+          "title": "Başlık",
+          "titleHint": "Yazdığınız gibi kalır: APA cümle düzeni, MLA ve Chicago başlık düzeni kullanır.",
+          "journal": "Dergi",
+          "site": "Web sitesi adı",
+          "book": "Kitap adı",
+          "editors": "Editörler (her satıra bir)",
+          "publisher": "Yayınevi",
+          "city": "Yayın yeri (şehir)",
+          "edition": "Baskı",
+          "editionHint": "Örneğin 2nd; ilk baskı için boş bırakın.",
+          "volume": "Cilt",
+          "issue": "Sayı",
+          "pages": "Sayfalar",
+          "year": "Yıl",
+          "month": "Ay (1–12)",
+          "day": "Gün",
+          "accessed": "Erişim tarihi"
+        },
+        "types": {
+          "book": "Kitap",
+          "article": "Dergi makalesi",
+          "website": "Web sayfası",
+          "chapter": "Kitap bölümü"
+        }
+      }
+    },
+    "citation-formatter-chicago": {
+      "name": "Chicago kaynak gösterme oluşturucu",
+      "short": "Kitap, makale, web sayfası ve bölümleri Chicago 17 stilinde biçimlendirin.",
+      "metaTitle": "Chicago 17 kaynak gösterme oluşturucu — kitap, makale, web sitesi, bölüm",
+      "metaDescription": "Kitaplar, dergi makaleleri, web sayfaları ve kitap bölümleri için Chicago 17 kaynakları oluşturun; italiklerle Word veya Google Docs'a yapıştırın. Ücretsiz, gizli, kayıt yok.",
+      "keywords": [
+        "chicago kaynak gösterme",
+        "chicago kaynakça",
+        "chicago formatı",
+        "chicago atıf",
+        "web sitesi kaynak gösterme"
+      ],
+      "howTo": [
+        "Kaynak türünü seçin.",
+        "Yazarları, başlığı ve elinizdeki diğer bilgileri girin.",
+        "Kaynağı italikle, düz metin veya Markdown olarak kopyalayın."
+      ],
+      "faq": [
+        {
+          "q": "Yazdıklarım bir yere gönderiliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda biçimlendirilir; hiçbir şey yüklenmez veya saklanmaz."
+        },
+        {
+          "q": "Hangi Chicago sürümü kullanılıyor?",
+          "a": "Chicago 17. Kaynakça stili: ilk yazar ters çevrilir, on yazara kadar listelenir, kitaplarda şehir yer alır."
+        },
+        {
+          "q": "Başlıklar neden doğru büyük/küçük harfe çevrilmiyor?",
+          "a": "Otomatik dönüşüm özel adları ve kısaltmaları bozar; başlık yazdığınız gibi kalır. Alan ipucu stilin hangi düzeni beklediğini söyler."
+        },
+        {
+          "q": "İtalikle nasıl yapıştırırım?",
+          "a": "“İtalikle kopyala”yı kullanıp bir kelime işlemciye yapıştırın; düz metin kopyasında biçim yoktur."
+        }
+      ],
+      "ui": {
+        "result": "Kaynak gösterimi",
+        "copyFormatted": "İtalikle kopyala",
+        "copied": "Kopyalandı",
+        "plainText": "Düz metin",
+        "needTitle": "En azından bir başlık girin.",
+        "note": "Sonucu stil kılavuzunuzla karşılaştırın: özel durumlar (çevirmenler, yeniden basımlar, çok sayıda editör) kapsanmaz. Kaynak gösterim kalıpları stillerin tanımladığı gibi İngilizce kalır.",
+        "fields": {
+          "type": "Kaynak türü",
+          "authors": "Yazarlar (her satıra bir)",
+          "authorsHint": "“Soyad, Ad” veya “Ad Soyad”. Yazar bir kurumsa boş bırakın.",
+          "organization": "Yazar olarak kurum",
+          "organizationHint": "Yalnızca kişi listelenmemişse kullanılır.",
+          "title": "Başlık",
+          "titleHint": "Yazdığınız gibi kalır: APA cümle düzeni, MLA ve Chicago başlık düzeni kullanır.",
+          "journal": "Dergi",
+          "site": "Web sitesi adı",
+          "book": "Kitap adı",
+          "editors": "Editörler (her satıra bir)",
+          "publisher": "Yayınevi",
+          "city": "Yayın yeri (şehir)",
+          "edition": "Baskı",
+          "editionHint": "Örneğin 2nd; ilk baskı için boş bırakın.",
+          "volume": "Cilt",
+          "issue": "Sayı",
+          "pages": "Sayfalar",
+          "year": "Yıl",
+          "month": "Ay (1–12)",
+          "day": "Gün",
+          "accessed": "Erişim tarihi"
+        },
+        "types": {
+          "book": "Kitap",
+          "article": "Dergi makalesi",
+          "website": "Web sayfası",
+          "chapter": "Kitap bölümü"
+        }
+      }
+    },
+    "bibliography-sorter": {
+      "name": "Kaynakça sıralayıcı",
+      "short": "Kaynak listesini alfabetik sıralayın ve tekrarları kaldırın.",
+      "metaTitle": "Kaynakça sıralayıcı — kaynakları alfabetik sıralayın, tekrarları kaldırın",
+      "metaDescription": "Kaynak listenizi yapıştırın; “The” gibi baştaki artikelleri atlayarak, aksanlı harfleri doğru yere koyarak yazara göre alfabetik sıralayın, tekrarları kaldırın ve isterseniz numaralayın. Ücretsiz.",
+      "keywords": [
+        "kaynakça sıralama",
+        "kaynakları alfabetik sıralama",
+        "atıf sıralama",
+        "kaynak listesi",
+        "alfabetik kaynakça"
+      ],
+      "howTo": [
+        "Kaynakları her satıra bir (veya boş satırla ayırarak) yapıştırın.",
+        "Tekrar, artikel ve numaralama seçeneklerini seçin.",
+        "Sıralanmış listeyi kopyalayın veya indirin."
+      ],
+      "faq": [
+        {
+          "q": "Yazdıklarım bir yere gönderiliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda biçimlendirilir; hiçbir şey yüklenmez veya saklanmaz."
+        },
+        {
+          "q": "Kaynaklar nasıl karşılaştırılıyor?",
+          "a": "Metinlerine göre; büyük/küçük harf, noktalama ve eski numaralar yok sayılır ve sayfa dilinin alfabesi kullanılır, böylece Ç, Ğ, Ö ve Ş doğru yere gider."
+        },
+        {
+          "q": "“The” veya “A” neden atlanıyor?",
+          "a": "Çoğu stil ilk anlamlı kelimeye göre sıralar; “The Royal Society” R altına girer."
+        },
+        {
+          "q": "Kaynaklar yeniden biçimlendiriliyor mu?",
+          "a": "Hayır. Yalnızca sıra değişir; biçimlendirmek için kaynak gösterme oluşturucuyu kullanın."
+        }
+      ],
+      "ui": {
+        "input": "Kaynaklar",
+        "blank": "Kaynaklar boş satırla ayrılmış",
+        "dedupe": "Tekrarları kaldır",
+        "articles": "Baştaki The, A, An'i yok say",
+        "numberingLabel": "Numaralama",
+        "output": "Sıralı liste",
+        "download": ".txt indir",
+        "note": "Tekrarlar büyük/küçük harf ve boşluk farkı gözetmeden eşleştirilir. “1.” veya “[2]” gibi mevcut numaralar sıralamadan önce kaldırılır.",
+        "numbering": {
+          "none": "Yok",
+          "numbers": "1. 2. 3.",
+          "brackets": "[1] [2] [3]"
+        },
+        "entries": {
+          "one": "{count} kaynak",
+          "other": "{count} kaynak"
+        },
+        "removed": {
+          "one": "{count} tekrar kaldırıldı",
+          "other": "{count} tekrar kaldırıldı"
+        }
+      }
+    },
+    "meeting-agenda-maker": {
+      "name": "Toplantı gündemi oluşturucu",
+      "short": "Her madde için süreleri hesaplanmış bir toplantı gündemi planlayın.",
+      "metaTitle": "Toplantı gündemi oluşturucu — süreli gündem, Markdown",
+      "metaDescription": "Toplantının konularını, sorumlularını ve sürelerini girin; her maddenin başlangıç ve bitiş saatleri, toplam süre ve paylaşmak için Markdown kopyası olan süreli bir gündem alın. Ücretsiz ve gizli.",
+      "keywords": [
+        "toplantı gündemi şablonu",
+        "gündem oluşturucu",
+        "toplantı planlayıcı",
+        "süreli gündem",
+        "gündem hazırlama"
+      ],
+      "howTo": [
+        "Başlığı, tarihi ve başlangıç saatini girin.",
+        "Sorumlu ve süreleriyle konular ekleyin; gerekirse sıralayın.",
+        "Markdown gündemi kopyalayın veya indirin."
+      ],
+      "faq": [
+        {
+          "q": "Yazdıklarım bir yere gönderiliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda biçimlendirilir; hiçbir şey yüklenmez veya saklanmaz."
+        },
+        {
+          "q": "Markdown'ı nereye yapıştırabilirim?",
+          "a": "GitHub, Notion, Slack, Obsidian veya birçok wiki gibi Markdown okuyan araçlara; düz metin olarak da okunur."
+        },
+        {
+          "q": "Toplantı gece yarısını geçebilir mi?",
+          "a": "Evet; saatler 00:00'dan sonra devam eder."
+        },
+        {
+          "q": "Gündem kaydediliyor mu?",
+          "a": "Hayır. Sayfadan çıkmadan önce kopyalayın veya indirin."
+        }
+      ],
+      "ui": {
+        "items": "Gündem maddeleri",
+        "topicOf": "{n}. maddenin konusu",
+        "ownerOf": "{n}. maddenin sorumlusu",
+        "minutesOf": "{n}. madde için dakika",
+        "moveUp": "{n}. maddeyi yukarı taşı",
+        "moveDown": "{n}. maddeyi aşağı taşı",
+        "remove": "{n}. maddeyi kaldır",
+        "add": "Madde ekle",
+        "withNotes": "Her maddenin altına not satırı ekle",
+        "badMinutes": "Her madde için 0–600 arası tam dakika girin.",
+        "summary": "{total} dakika, {start}–{end}",
+        "total": "Toplam",
+        "min": "dk",
+        "notesLabel": "Notlar",
+        "download": ".md indir",
+        "sampleTitle": "Haftalık ekip toplantısı",
+        "sample1": "Açılış ve hedefler",
+        "sample2": "Proje güncellemeleri",
+        "sample3": "Sonraki adımlar",
+        "fields": {
+          "title": "Toplantı başlığı",
+          "date": "Tarih",
+          "start": "Başlangıç saati",
+          "location": "Yer veya bağlantı",
+          "attendees": "Katılımcılar",
+          "goal": "Amaç",
+          "owner": "Sorumlu"
+        }
+      }
+    },
+    "decision-matrix": {
+      "name": "Karar matrisi",
+      "short": "Seçenekleri ağırlıklı ölçütlerle karşılaştırın ve en iyisini görün.",
+      "metaTitle": "Karar matrisi — seçenekleri ağırlıklı puanlamayla karşılaştırın",
+      "metaDescription": "Seçenekleri önemine göre ağırlıklandırdığınız ölçütlere göre puanlayın; ağırlıklı toplamları, yüzdeleri ve sıralamayı görün. 10 seçenek ve 10 ölçüte kadar ekleyin, matrisi CSV olarak indirin. Ücretsiz.",
+      "keywords": [
+        "karar matrisi",
+        "ağırlıklı karar matrisi",
+        "pugh matrisi",
+        "seçenek karşılaştırma",
+        "ağırlıklı puanlama"
+      ],
+      "howTo": [
+        "Ölçütleri adlandırın ve her birine ağırlık verin.",
+        "Seçenekleri adlandırın ve her ölçütü puanlayın.",
+        "Sıralamayı okuyun ve gerekirse CSV'yi indirin."
+      ],
+      "faq": [
+        {
+          "q": "Yazdıklarım bir yere gönderiliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda biçimlendirilir; hiçbir şey yüklenmez veya saklanmaz."
+        },
+        {
+          "q": "Toplam nasıl hesaplanıyor?",
+          "a": "Her seçenek için her puan ölçütün ağırlığıyla çarpılır ve çarpımlar toplanır. Yüzde, bunu olası en yüksek toplamla karşılaştırır."
+        },
+        {
+          "q": "Hangi ağırlıkları kullanmalıyım?",
+          "a": "Negatif olmayan herhangi sayılar; yalnızca oranları önemlidir. 3, 2, 1 ilk ölçütün sonuncunun üç katı sayıldığı anlamına gelir."
+        },
+        {
+          "q": "Fiyat gibi düşük olanın iyi olduğu ölçütler?",
+          "a": "Yüksek puan hep iyi olacak şekilde puanlayın (ucuz seçenek yüksek puan alır)."
+        }
+      ],
+      "ui": {
+        "scale": "Puan ölçeği",
+        "scaleOption": "0 ile {max} arası",
+        "addCriterion": "Ölçüt ekle",
+        "addOption": "Seçenek ekle",
+        "tableLabel": "Karar matrisi",
+        "optionHeader": "Seçenek",
+        "weight": "Ağırlık",
+        "total": "Toplam",
+        "rank": "Sıra",
+        "criterion": "{n}. ölçüt",
+        "option": "{n}. seçenek",
+        "criterionName": "{n}. ölçütün adı",
+        "optionName": "{n}. seçeneğin adı",
+        "removeCriterion": "Ölçütü kaldır: {name}",
+        "removeOption": "Seçeneği kaldır: {name}",
+        "scoreOf": "{option} için {criterion} puanı",
+        "invalid": "Ağırlıklar 0–100 (en az biri 0'dan büyük), puanlar 0–{max} arasında olmalı.",
+        "note": "Ağırlık payları: {weights}. Her ölçütte yüksek puan daha iyidir.",
+        "download": "CSV indir",
+        "c1": "Maliyet",
+        "c2": "Kalite",
+        "c3": "Hız",
+        "o1": "A seçeneği",
+        "o2": "B seçeneği",
+        "o3": "C seçeneği"
+      }
     }
   }
 }
