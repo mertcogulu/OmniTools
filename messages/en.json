@@ -18557,6 +18557,188 @@
         "embedded": "One .gltf file (data embedded)",
         "separate": "ZIP: .gltf, .bin and textures as files"
       }
+    },
+    "scientific-calculator": {
+      "name": "Scientific calculator",
+      "short": "Calculate with trigonometry, logarithms, powers and factorials.",
+      "metaTitle": "Scientific calculator online — sin, cos, log, powers, free",
+      "metaDescription": "A free online scientific calculator: type or tap expressions with sin, cos, tan, logarithms, roots, powers, factorials and constants, in degrees or radians, with a history.",
+      "keywords": [
+        "scientific calculator",
+        "online calculator",
+        "trigonometry calculator",
+        "log calculator",
+        "calculator with history"
+      ],
+      "howTo": [
+        "Type an expression or use the keys.",
+        "Choose degrees or radians.",
+        "Press = or Enter; tap a past result to reuse it."
+      ],
+      "faq": [
+        {
+          "q": "Is my data sent anywhere?",
+          "a": "No. Everything is calculated in your browser; nothing is uploaded or stored."
+        },
+        {
+          "q": "Does it follow the order of operations?",
+          "a": "Yes: powers first (right to left, so 2^3^2 = 512), then multiplication and division, then addition and subtraction. −2^2 is −4."
+        },
+        {
+          "q": "Why is sin 180 exactly 0?",
+          "a": "Common angles in degrees are calculated exactly, so you don't see tiny rounding errors such as 1.2e−16."
+        },
+        {
+          "q": "How precise is it?",
+          "a": "Results use double-precision numbers and are shown with up to 12 significant digits."
+        }
+      ],
+      "ui": {
+        "angle": "Angle unit",
+        "deg": "Degrees",
+        "rad": "Radians",
+        "expression": "Expression",
+        "keypad": "Calculator keys",
+        "divide": "divide",
+        "squareRoot": "square root",
+        "square": "squared",
+        "power": "to the power",
+        "factorial": "factorial",
+        "percent": "percent",
+        "decimal": "decimal point",
+        "multiply": "multiply",
+        "ans": "previous answer",
+        "argSep": "argument separator",
+        "reciprocal": "reciprocal",
+        "minus": "minus",
+        "plus": "plus",
+        "backspace": "Delete last character",
+        "history": "History",
+        "clearHistory": "Clear history",
+        "noHistory": "Results appear here. History is kept only until you leave the page.",
+        "note": "Functions: sin, cos, tan, asin, acos, atan, sinh…, sqrt, cbrt, root(x{sep} n), ln, log, log(x{sep} base), log2, exp, abs, round(x{sep} digits), floor, ceil, min, max, nCr, nPr, mod. Constants: π, e, φ, ans. % divides by 100.",
+        "errors": {
+          "empty": "Enter an expression.",
+          "syntax": "Check the expression near character {pos}.",
+          "unknown_name": "Unknown name “{name}”.",
+          "div_zero": "Division by zero.",
+          "domain": "Outside the function's domain (for example √ of a negative number).",
+          "overflow": "The result is too large.",
+          "bad_args": "Wrong number of values for {name}.",
+          "parens": "A parenthesis is missing or extra."
+        }
+      }
+    },
+    "csv-pivot-table": {
+      "name": "CSV pivot table",
+      "short": "Summarise CSV data by groups: sums, counts and averages.",
+      "metaTitle": "CSV pivot table online — group and summarise CSV data, free",
+      "metaDescription": "Make a pivot table from CSV: group rows by one or two columns, spread another across columns, and sum, count, average or find the min and max, with totals. Download as CSV. Free, private.",
+      "keywords": [
+        "csv pivot table",
+        "pivot table online",
+        "summarize csv",
+        "group by csv",
+        "csv sum by category"
+      ],
+      "howTo": [
+        "Paste CSV or open a file.",
+        "Choose the row groups, the column field and the calculation.",
+        "Copy the table or download it as CSV."
+      ],
+      "faq": [
+        {
+          "q": "Is my data sent anywhere?",
+          "a": "No. Everything is calculated in your browser; nothing is uploaded or stored."
+        },
+        {
+          "q": "Which numbers are understood?",
+          "a": "Numbers like 1234.5, 1,234.5, 1.234,5 and 12%. Text in a value column is skipped and counted."
+        },
+        {
+          "q": "Can I group by two columns?",
+          "a": "Yes. Choose a second row field to nest groups, such as region then product."
+        },
+        {
+          "q": "How big can the file be?",
+          "a": "Up to 5 million characters of CSV; at most 100 distinct column values are shown."
+        }
+      ],
+      "ui": {
+        "rows": "Rows",
+        "rows2": "Then by",
+        "none": "(none)",
+        "columns": "Columns",
+        "aggregate": "Calculate",
+        "aggregates": {
+          "sum": "Sum",
+          "count": "Count of rows",
+          "avg": "Average",
+          "min": "Minimum",
+          "max": "Maximum",
+          "distinct": "Count of distinct values"
+        },
+        "values": "Of column",
+        "summary": "Row groups: {rows} · columns: {cols}",
+        "tableLabel": "Pivot table",
+        "total": "Total",
+        "blank": "(blank)",
+        "nonNumeric": "Values that aren't numbers were skipped: {n}.",
+        "dropped": "Only the first 100 column values are shown; {n} more were left out."
+      }
+    },
+    "chart-from-csv": {
+      "name": "Chart from CSV",
+      "short": "Turn CSV columns into a bar, line, pie or scatter chart.",
+      "metaTitle": "Chart from CSV — make bar, line and pie charts online, free",
+      "metaDescription": "Make a chart from CSV data: bar, line, pie or scatter, with several series, a title and a colour-blind-safe palette. Download as PNG or SVG. Free, no sign-up, no upload.",
+      "keywords": [
+        "chart from csv",
+        "csv to chart",
+        "make bar chart online",
+        "csv graph maker",
+        "pie chart from csv"
+      ],
+      "howTo": [
+        "Paste CSV or open a file.",
+        "Choose the chart type, the label column and the value columns.",
+        "Download the chart as PNG or SVG."
+      ],
+      "faq": [
+        {
+          "q": "Is my data sent anywhere?",
+          "a": "No. Everything is calculated in your browser; nothing is uploaded or stored."
+        },
+        {
+          "q": "Which colours are used?",
+          "a": "The Okabe–Ito palette, chosen to stay distinguishable for people with common colour-vision deficiencies."
+        },
+        {
+          "q": "What happens with repeated labels?",
+          "a": "By default rows with the same label are added up; turn that off to draw every row."
+        },
+        {
+          "q": "Can I edit the SVG?",
+          "a": "Yes. The SVG uses plain shapes and text, so it opens in vector editors."
+        }
+      ],
+      "ui": {
+        "type": "Chart type",
+        "types": {
+          "bar": "Bar",
+          "line": "Line",
+          "pie": "Pie",
+          "scatter": "Scatter (x–y)"
+        },
+        "labelColumn": "Labels from",
+        "xColumn": "X values from",
+        "title": "Title",
+        "valueColumn": "Values from",
+        "valueColumns": "Values from",
+        "sumRepeated": "Add up rows with the same label",
+        "firstRows": "Only the first {n} rows are drawn.",
+        "noNumbers": "Choose at least one column with numbers."
+      }
     }
   }
 }
