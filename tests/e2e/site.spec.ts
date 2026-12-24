@@ -135,6 +135,8 @@ test.describe("site", () => {
   });
 
   test("no serious accessibility violations in the text, JSON and QR tools", async ({ page }) => {
+    // This test visits dozens of tools; shared CI runners need more than the default minute.
+    test.setTimeout(240_000);
     await page.goto("/en/tools/word-counter/");
     await page.getByLabel("Your text").fill("Some text to count.");
     await expectNoSeriousA11yViolations(page);
