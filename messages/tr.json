@@ -19746,6 +19746,204 @@
         "eventHint": "Her satıra bir tane: 2026-12-31 Yılbaşı gecesi veya her yıl için 12-31 Doğum günü.",
         "badEvents": "{n} satır okunamadı. YYYY-AA-GG veya AA-GG, ardından metni yazın."
       }
+    },
+    "resume-template-builder": {
+      "name": "Özgeçmiş oluşturucu",
+      "short": "Özgeçmişinizi yazın, şablon seçin, yazdırın veya PDF olarak kaydedin.",
+      "metaTitle": "Ücretsiz özgeçmiş oluşturucu — şablonlar, PDF, kayıt yok",
+      "metaDescription": "Tarayıcınızda klasik, modern ve sıkı şablonlarla, isteğe bağlı fotoğraf ve tıklanabilir bağlantılarla özgeçmiş hazırlayın. Yazdırın veya PDF olarak kaydedin; sonra düzenlemek için taslağı kaydedin. Kayıt ve filigran yok.",
+      "keywords": [
+        "özgeçmiş oluşturucu",
+        "cv hazırlama",
+        "özgeçmiş şablonu pdf",
+        "ücretsiz cv oluşturma",
+        "yazdırılabilir özgeçmiş"
+      ],
+      "howTo": [
+        "Bilgilerinizi doldurun veya örnekten başlayın.",
+        "Bölümler ekleyin, şablon ve renk seçin.",
+        "Yazdırın veya PDF olarak kaydedin; sonra düzenlemek için taslağı kaydedin."
+      ],
+      "faq": [
+        {
+          "q": "Bilgilerim yükleniyor mu?",
+          "a": "Hayır. Her şey bu tarayıcı sekmesinde kalır ve tarayıcınız tarafından yazdırılır. Hiçbir şey gönderilmez veya kaydedilmez; kopya saklamak için Taslağı kaydet'i kullanın."
+        },
+        {
+          "q": "Nasıl PDF alırım?",
+          "a": "Yazdır'ı seçin ve yazıcı olarak “PDF olarak kaydet”i seçin. Tarayıcınız ekliyorsa üst ve alt bilgileri kapatın."
+        },
+        {
+          "q": "PDF'deki metin aday takip sistemleri için seçilebilir mi?",
+          "a": "Evet. Tarayıcı resim değil gerçek metin basar; metin seçilebilir ve okunabilir."
+        },
+        {
+          "q": "Daha sonra dönüp düzenleyebilir miyim?",
+          "a": "Taslağı JSON dosyası olarak kaydedin ve bir dahaki sefere burada yeniden açın."
+        }
+      ],
+      "ui": {
+        "clear": "Temizle",
+        "saveDraft": "Taslağı kaydet (JSON)",
+        "openDraft": "Taslak aç",
+        "openError": "Bu dosya, bu araçla kaydedilmiş bir taslak değil.",
+        "paper": "Kâğıt",
+        "print": "Yazdır veya PDF olarak kaydet",
+        "printHint": "Dosya almak için yazdırma penceresinde “PDF olarak kaydet”i seçin. Önizlemedeki turuncu çizgiler sayfa sonlarını gösterir.",
+        "preview": "Baskı önizlemesi",
+        "example": "Örnekle doldur",
+        "defaultName": "ozgecmis",
+        "name": "Ad soyad",
+        "headline": "Unvan",
+        "contact": "İletişim (her satıra bir)",
+        "summary": "Özet",
+        "addPhoto": "Fotoğraf ekle",
+        "changePhoto": "Fotoğrafı değiştir",
+        "removePhoto": "Fotoğrafı kaldır",
+        "photoNote": "İsteğe bağlı. Birçok işveren fotoğrafsız özgeçmişi tercih eder.",
+        "photoError": "5 MB'a kadar JPEG, PNG veya WebP resim seçin.",
+        "sectionHeading": "{n}. bölüm başlığı",
+        "sectionN": "{n}. bölüm",
+        "moveUp": "{what} öğesini yukarı taşı",
+        "moveDown": "{what} öğesini aşağı taşı",
+        "remove": "{what} öğesini kaldır",
+        "items": "Öğeler (her satıra bir veya virgülle ayrılmış)",
+        "entryTitle": "Pozisyon veya derece",
+        "entryOrg": "Şirket veya okul",
+        "entryPlace": "Konum",
+        "entryDates": "Tarihler",
+        "entryDetails": "Ayrıntılar (her satıra bir madde)",
+        "entryN": "{n}. kayıt",
+        "addEntry": "Kayıt ekle",
+        "newSection": "Yeni bölüm",
+        "newList": "Yeni liste",
+        "addSection": "Bölüm ekle",
+        "addList": "Liste bölümü ekle",
+        "template": "Şablon",
+        "t_classic": "Klasik",
+        "t_modern": "Modern (kenar çubuklu)",
+        "t_compact": "Sıkı",
+        "accent": "Vurgu rengi",
+        "accentN": "{n}. vurgu rengi",
+        "s_name": "Deniz Aydın",
+        "s_headline": "Ürün tasarımcısı",
+        "s_contact": "deniz.aydin@example.com\n+90 555 010 01 99\nİzmir, Türkiye\nportfolyo.example.com",
+        "s_summary": "Araştırmaları web ve mobil için sade, erişilebilir arayüzlere dönüştüren, altı yıllık deneyime sahip ürün tasarımcısı.",
+        "s_experience": "Deneyim",
+        "s_education": "Eğitim",
+        "s_skills": "Beceriler",
+        "s_languages": "Diller",
+        "s_job1_title": "Kıdemli ürün tasarımcısı",
+        "s_job1_org": "Kuzey Yazılım",
+        "s_job1_place": "İzmir",
+        "s_job1_dates": "2022 – günümüz",
+        "s_job1_details": "Ödeme akışının yeniden tasarımını yönettim; tamamlanma oranı %18 arttı\nŞirketin tasarım sistemini kurup belgeledim\nÜç genç tasarımcıya mentorluk yaptım",
+        "s_job2_title": "Ürün tasarımcısı",
+        "s_job2_org": "Mavi Liman Stüdyo",
+        "s_job2_place": "Uzaktan",
+        "s_job2_dates": "2019 – 2022",
+        "s_job2_details": "400.000 kişinin kullandığı bir bankacılık uygulamasının ilk kullanım deneyimini tasarladım\nHer sprintte kullanılabilirlik testleri yürüttüm",
+        "s_school_title": "Grafik Tasarım Lisans",
+        "s_school_org": "Güzel Sanatlar Üniversitesi",
+        "s_school_place": "İstanbul",
+        "s_school_dates": "2015 – 2019",
+        "s_skill_items": "Kullanıcı araştırması, Prototipleme, Figma, Erişilebilirlik (WCAG), HTML ve CSS",
+        "s_language_items": "Türkçe (ana dil)\nİngilizce (ileri)\nAlmanca (orta)"
+      }
+    },
+    "invoice-template-builder": {
+      "name": "Fatura oluşturucu",
+      "short": "Kalemler, indirim ve vergiyle fatura hazırlayın; yazdırın veya PDF olarak kaydedin.",
+      "metaTitle": "Ücretsiz fatura oluşturucu — PDF, KDV ve indirim, kayıt yok",
+      "metaDescription": "Tarayıcınızda fatura hazırlayın: logonuz, kalemler, indirim, oran bazında vergi ve her para biriminde kesin hesaplanan toplamlar. Yazdırın veya PDF olarak kaydedin; bir sonraki sefer için taslağı saklayın.",
+      "keywords": [
+        "fatura oluşturucu",
+        "fatura şablonu pdf",
+        "ücretsiz fatura hazırlama",
+        "çevrimiçi fatura",
+        "yazdırılabilir fatura"
+      ],
+      "howTo": [
+        "Bilgilerinizi, alıcıyı ve kalemleri doldurun.",
+        "Vergi oranlarını ve indirimi girin; toplamlar siz yazarken güncellenir.",
+        "Yazdırın veya PDF olarak kaydedin; bilgilerinizi yeniden kullanmak için taslağı kaydedin."
+      ],
+      "faq": [
+        {
+          "q": "Bilgilerim yükleniyor mu?",
+          "a": "Hayır. Her şey bu tarayıcı sekmesinde kalır ve tarayıcınız tarafından yazdırılır. Hiçbir şey gönderilmez veya kaydedilmez; kopya saklamak için Taslağı kaydet'i kullanın."
+        },
+        {
+          "q": "Nasıl PDF alırım?",
+          "a": "Yazdır'ı seçin ve yazıcı olarak “PDF olarak kaydet”i seçin. Tarayıcınız ekliyorsa üst ve alt bilgileri kapatın."
+        },
+        {
+          "q": "Vergi nasıl hesaplanıyor?",
+          "a": "Her satır para biriminin en küçük birimine yuvarlanır; vergi, kesin ondalık aritmetikle her oran için o orandaki satırlar üzerinden bir kez hesaplanır."
+        },
+        {
+          "q": "Bu yasal bir e-Fatura mı?",
+          "a": "Hayır. Yazdırılabilir bir şablondur; e-Fatura ve e-Arşiv için kayıtlı sistemler gerekir."
+        }
+      ],
+      "ui": {
+        "clear": "Temizle",
+        "saveDraft": "Taslağı kaydet (JSON)",
+        "openDraft": "Taslak aç",
+        "openError": "Bu dosya, bu araçla kaydedilmiş bir taslak değil.",
+        "paper": "Kâğıt",
+        "print": "Yazdır veya PDF olarak kaydet",
+        "printHint": "Dosya almak için yazdırma penceresinde “PDF olarak kaydet”i seçin. Önizlemedeki turuncu çizgiler sayfa sonlarını gösterir.",
+        "preview": "Baskı önizlemesi",
+        "addLogo": "Logo ekle",
+        "changeLogo": "Logoyu değiştir",
+        "removeLogo": "Logoyu kaldır",
+        "logoError": "2 MB'a kadar JPEG, PNG veya WebP resim seçin.",
+        "fileWord": "fatura",
+        "number": "Fatura numarası",
+        "currency": "Para birimi",
+        "issueDate": "Düzenleme tarihi",
+        "dueDate": "Son ödeme tarihi",
+        "seller": "Düzenleyen (bilgileriniz)",
+        "client": "Alıcı",
+        "items": "Kalemler",
+        "itemDescription": "{n}. kalem açıklaması",
+        "colQty": "Miktar",
+        "colPrice": "Birim fiyat",
+        "taxPercent": "Vergi %",
+        "colAmount": "Tutar",
+        "err_quantity": "Miktarı kontrol edin",
+        "err_price": "Fiyatı kontrol edin",
+        "err_tax": "Vergi 0–100 olmalı",
+        "err_discount": "İndirim %0 ile %100 arasında olmalı.",
+        "moveUp": "{n}. kalemi yukarı taşı",
+        "moveDown": "{n}. kalemi aşağı taşı",
+        "remove": "{n}. kalemi kaldır",
+        "addItem": "Kalem ekle",
+        "discount": "İndirim %",
+        "taxLabel": "Vergi adı",
+        "total": "Toplam",
+        "payment": "Ödeme bilgileri",
+        "notes": "Notlar",
+        "disclaimer": "Bu bir şablondur. Türkiye'de birçok işletme için e-Fatura veya e-Arşiv zorunludur; göndermeden önce yasal gereklilikleri kontrol edin.",
+        "invoiceWord": "FATURA",
+        "numberShort": "No:",
+        "issued": "Tarih",
+        "due": "Son ödeme",
+        "billTo": "Alıcı",
+        "colDescription": "Açıklama",
+        "subtotal": "Ara toplam",
+        "discountRow": "İndirim %{pct}",
+        "net": "Matrah",
+        "paymentTitle": "Ödeme",
+        "defaultTaxLabel": "KDV",
+        "defaultCurrency": "TRY",
+        "sampleSeller": "Stüdyonuz Ltd. Şti.\nAtatürk Cad. No: 12\nİzmir\nVergi No: 0000000000",
+        "sampleClient": "Müşteri A.Ş.\nMuhasebe Birimi\nCumhuriyet Mah. 500. Sk.\nAnkara",
+        "sampleItem1": "Tasarım hizmeti (saat)",
+        "sampleItem2": "Stok fotoğraf lisansı",
+        "sampleTax": "20"
+      }
     }
   }
 }

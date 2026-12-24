@@ -104,10 +104,11 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **Remove photo location and document metadata (DOCX, XLSX, PPTX, ODF)** | ✅ released |
 | **Flashcard editor, flashcard quiz and multiple-choice quiz builder** | ✅ released |
 | **Printable weekly planner, daily checklist, habit tracker, Cornell notes and calendar** | ✅ released |
+| **Resume builder and invoice builder (print or save as PDF)** | ✅ released |
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **335** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **165**.
+Released tools: **337** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **163**.
 
 | Tool | What it does |
 |---|---|

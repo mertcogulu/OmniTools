@@ -17,7 +17,7 @@ test.describe("site", () => {
 
   test("home shows real counts and only released tools", async ({ page }) => {
     await page.goto("/en/");
-    await expect(page.getByText("335 tools ready to use", { exact: true })).toBeVisible();
+    await expect(page.getByText("337 tools ready to use", { exact: true })).toBeVisible();
     // No roadmap anywhere on the site (D-081): no counts of planned work, no links to it.
     await expect(page.getByText(/roadmap|planned/i)).toHaveCount(0);
     await expect(page.locator('a[href*="/roadmap"]')).toHaveCount(0);
@@ -178,6 +178,14 @@ test.describe("site", () => {
 
   test("no serious accessibility violations in the printable planners", async ({ page }) => {
     for (const slug of ["weekly-planner", "daily-task-checklist", "habit-tracker", "cornell-notes-template", "printable-calendar"]) {
+      await page.goto(`/en/tools/${slug}/`);
+      await expect(page.getByTestId("sheet-preview")).toBeVisible();
+      await expectNoSeriousA11yViolations(page);
+    }
+  });
+
+  test("no serious accessibility violations in the resume and invoice builders", async ({ page }) => {
+    for (const slug of ["resume-template-builder", "invoice-template-builder"]) {
       await page.goto(`/en/tools/${slug}/`);
       await expect(page.getByTestId("sheet-preview")).toBeVisible();
       await expectNoSeriousA11yViolations(page);

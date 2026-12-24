@@ -240,5 +240,8 @@ body {
   [data-print-root] .sheet-page:last-of-type {
     break-after: auto;
   }
+  [data-print-root] .keep {
+    break-inside: avoid;
+  }
 }
 

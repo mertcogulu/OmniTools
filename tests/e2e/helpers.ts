@@ -97,3 +97,17 @@ export async function pixels(page: Page, bytes: Uint8Array, points: [number, num
 export function near(actual: number[], expected: number[], tolerance = 40): boolean {
   return expected.every((v, i) => Math.abs(actual[i] - v) <= tolerance);
 }
+
+/** Prints the page as the browser would (print CSS, @page size) and returns page sizes in points and page texts. */
+export async function printToPdf(page: Page): Promise<{ sizes: number[][]; texts: string[] }> {
+  const bytes = new Uint8Array(await page.pdf({ preferCSSPageSize: true, printBackground: true }));
+  const { PDFDocument } = await import("pdf-lib");
+  const doc = await PDFDocument.load(bytes);
+  const sizes = doc.getPages().map((p) => {
+    const { width, height } = p.getSize();
+    return [Math.round(width), Math.round(height)];
+  });
+  const { pageTexts } = await readPdfBytes(bytes);
+  // Some system fonts map Cyrillic "к" to the look-alike "ĸ" in the PDF text layer; the printed glyph is right.
+  return { sizes, texts: pageTexts.map((t) => t.replace(/\s+/g, " ").replace(/ĸ/g, "к")) };
+}

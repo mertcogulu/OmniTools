@@ -19746,6 +19746,204 @@
         "eventHint": "One per line: 2026-12-31 New Year's Eve, or 12-31 Birthday for every year.",
         "badEvents": "{n} lines couldn't be read. Use YYYY-MM-DD or MM-DD, then the text."
       }
+    },
+    "resume-template-builder": {
+      "name": "Resume builder",
+      "short": "Write a resume, pick a template and print it or save it as PDF.",
+      "metaTitle": "Free resume builder — templates, PDF, no sign-up",
+      "metaDescription": "Build a resume in your browser with classic, modern and compact templates, optional photo and clickable links. Print or save as PDF, and save a draft to edit later. No sign-up, no watermark.",
+      "keywords": [
+        "resume builder",
+        "cv maker",
+        "resume template pdf",
+        "free resume maker",
+        "printable resume"
+      ],
+      "howTo": [
+        "Fill in your details or start from the example.",
+        "Add sections and choose a template and colour.",
+        "Print or save as PDF, and save the draft to edit later."
+      ],
+      "faq": [
+        {
+          "q": "Is my information uploaded?",
+          "a": "No. Everything stays in this browser tab and is printed by your browser. Nothing is sent or saved; use Save draft to keep a copy."
+        },
+        {
+          "q": "How do I get a PDF?",
+          "a": "Choose Print, then pick “Save as PDF” as the printer. Turn off headers and footers if your browser adds them."
+        },
+        {
+          "q": "Is the text in the PDF selectable for applicant tracking systems?",
+          "a": "Yes. The browser prints real text, not an image, so it can be selected and parsed."
+        },
+        {
+          "q": "Can I come back and edit it later?",
+          "a": "Save the draft as a JSON file and open it here again next time."
+        }
+      ],
+      "ui": {
+        "clear": "Clear",
+        "saveDraft": "Save draft (JSON)",
+        "openDraft": "Open draft",
+        "openError": "This file isn't a draft saved by this tool.",
+        "paper": "Paper",
+        "print": "Print or save as PDF",
+        "printHint": "In the print dialog choose “Save as PDF” to get a file. Orange lines in the preview show where pages break.",
+        "preview": "Print preview",
+        "example": "Fill with example",
+        "defaultName": "resume",
+        "name": "Full name",
+        "headline": "Headline",
+        "contact": "Contact (one per line)",
+        "summary": "Summary",
+        "addPhoto": "Add photo",
+        "changePhoto": "Change photo",
+        "removePhoto": "Remove photo",
+        "photoNote": "Optional. Many employers prefer resumes without photos.",
+        "photoError": "Choose a JPEG, PNG or WebP image up to 5 MB.",
+        "sectionHeading": "Section {n} heading",
+        "sectionN": "section {n}",
+        "moveUp": "Move {what} up",
+        "moveDown": "Move {what} down",
+        "remove": "Remove {what}",
+        "items": "Items (one per line, or separated by commas)",
+        "entryTitle": "Role or degree",
+        "entryOrg": "Company or school",
+        "entryPlace": "Location",
+        "entryDates": "Dates",
+        "entryDetails": "Details (one bullet per line)",
+        "entryN": "entry {n}",
+        "addEntry": "Add entry",
+        "newSection": "New section",
+        "newList": "New list",
+        "addSection": "Add section",
+        "addList": "Add list section",
+        "template": "Template",
+        "t_classic": "Classic",
+        "t_modern": "Modern (sidebar)",
+        "t_compact": "Compact",
+        "accent": "Accent colour",
+        "accentN": "Accent colour {n}",
+        "s_name": "Alex Morgan",
+        "s_headline": "Product designer",
+        "s_contact": "alex.morgan@example.com\n+1 555 010 0199\nLisbon, Portugal\nportfolio.example.com",
+        "s_summary": "Product designer with six years of experience turning research into simple, accessible interfaces for web and mobile.",
+        "s_experience": "Experience",
+        "s_education": "Education",
+        "s_skills": "Skills",
+        "s_languages": "Languages",
+        "s_job1_title": "Senior product designer",
+        "s_job1_org": "Northwind Apps",
+        "s_job1_place": "Lisbon",
+        "s_job1_dates": "2022 – present",
+        "s_job1_details": "Led the redesign of the checkout, raising completion by 18%\nBuilt and documented the company design system\nMentored three junior designers",
+        "s_job2_title": "Product designer",
+        "s_job2_org": "Blue Harbor Studio",
+        "s_job2_place": "Remote",
+        "s_job2_dates": "2019 – 2022",
+        "s_job2_details": "Designed onboarding for a banking app used by 400,000 people\nRan usability tests every sprint",
+        "s_school_title": "BA in Graphic Design",
+        "s_school_org": "University of the Arts",
+        "s_school_place": "London",
+        "s_school_dates": "2015 – 2019",
+        "s_skill_items": "User research, Prototyping, Figma, Accessibility (WCAG), HTML and CSS",
+        "s_language_items": "English (native)\nPortuguese (fluent)\nSpanish (intermediate)"
+      }
+    },
+    "invoice-template-builder": {
+      "name": "Invoice builder",
+      "short": "Make an invoice with items, discount and tax, then print it or save it as PDF.",
+      "metaTitle": "Free invoice maker — PDF, tax and discount, no sign-up",
+      "metaDescription": "Create an invoice in your browser: your logo, line items, discount, tax per rate and totals in any currency, calculated exactly. Print or save as PDF and keep a draft for next time.",
+      "keywords": [
+        "invoice maker",
+        "invoice template pdf",
+        "free invoice generator",
+        "create invoice online",
+        "printable invoice"
+      ],
+      "howTo": [
+        "Fill in your details, the client and the items.",
+        "Set tax rates and any discount; totals update as you type.",
+        "Print or save as PDF, and save the draft to reuse your details."
+      ],
+      "faq": [
+        {
+          "q": "Is my information uploaded?",
+          "a": "No. Everything stays in this browser tab and is printed by your browser. Nothing is sent or saved; use Save draft to keep a copy."
+        },
+        {
+          "q": "How do I get a PDF?",
+          "a": "Choose Print, then pick “Save as PDF” as the printer. Turn off headers and footers if your browser adds them."
+        },
+        {
+          "q": "How is tax calculated?",
+          "a": "Each line is rounded to the currency's smallest unit, then tax is calculated once per rate on the lines with that rate, with exact decimal arithmetic."
+        },
+        {
+          "q": "Is this a legal e-invoice?",
+          "a": "No. It's a printable template; some countries require registered e-invoicing systems."
+        }
+      ],
+      "ui": {
+        "clear": "Clear",
+        "saveDraft": "Save draft (JSON)",
+        "openDraft": "Open draft",
+        "openError": "This file isn't a draft saved by this tool.",
+        "paper": "Paper",
+        "print": "Print or save as PDF",
+        "printHint": "In the print dialog choose “Save as PDF” to get a file. Orange lines in the preview show where pages break.",
+        "preview": "Print preview",
+        "addLogo": "Add logo",
+        "changeLogo": "Change logo",
+        "removeLogo": "Remove logo",
+        "logoError": "Choose a JPEG, PNG or WebP image up to 2 MB.",
+        "fileWord": "invoice",
+        "number": "Invoice number",
+        "currency": "Currency",
+        "issueDate": "Issue date",
+        "dueDate": "Due date",
+        "seller": "From (your details)",
+        "client": "Bill to",
+        "items": "Items",
+        "itemDescription": "Item {n} description",
+        "colQty": "Qty",
+        "colPrice": "Unit price",
+        "taxPercent": "Tax %",
+        "colAmount": "Amount",
+        "err_quantity": "Check the quantity",
+        "err_price": "Check the price",
+        "err_tax": "Tax must be 0–100",
+        "err_discount": "The discount must be between 0 and 100%.",
+        "moveUp": "Move item {n} up",
+        "moveDown": "Move item {n} down",
+        "remove": "Remove item {n}",
+        "addItem": "Add item",
+        "discount": "Discount %",
+        "taxLabel": "Tax name",
+        "total": "Total",
+        "payment": "Payment details",
+        "notes": "Notes",
+        "disclaimer": "This is a template. Check what your country requires on invoices (tax numbers, numbering, e-invoicing) before sending it.",
+        "invoiceWord": "INVOICE",
+        "numberShort": "No.",
+        "issued": "Issued",
+        "due": "Due",
+        "billTo": "Bill to",
+        "colDescription": "Description",
+        "subtotal": "Subtotal",
+        "discountRow": "Discount {pct}%",
+        "net": "Net",
+        "paymentTitle": "Payment",
+        "defaultTaxLabel": "Tax",
+        "defaultCurrency": "USD",
+        "sampleSeller": "Your Studio LLC\n12 Market Street\nSpringfield\nTax ID 000-00-0000",
+        "sampleClient": "Client Company Inc.\nAttn: Accounts payable\n500 Main Avenue\nRiverside",
+        "sampleItem1": "Design work (hours)",
+        "sampleItem2": "Stock photo licence",
+        "sampleTax": "8"
+      }
     }
   }
 }

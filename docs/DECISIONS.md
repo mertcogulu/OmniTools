@@ -1336,3 +1336,23 @@ T441 `cornell-notes-template`, T444 `printable-calendar`.
 - **Verification.** End-to-end tests print each tool with Chromium's PDF printer and check page
   count, page size and text (including Turkish and Russian), and that site navigation isn't printed.
 
+## D-103 — Resume and invoice builders (2026-12-25)
+
+**Tools:** T449 `resume-template-builder`, T450 `invoice-template-builder`.
+
+- **Flowing print documents.** The print sheet from D-102 moves to
+  `components/tool-ui/PrintSheet.tsx` and gains a "flow" mode: the document is one block at paper
+  width with 14 mm `@page` margins, so the browser paginates it; entries and invoice rows carry
+  `break-inside: avoid`, table headers repeat, and the preview marks page breaks. Paper sizes live in
+  `lib/print/paper.ts`. Printed text stays real text (selectable, readable by applicant tracking
+  systems), and contact lines that are e-mail addresses, phone numbers or web addresses become links.
+- **Resume.** Three templates (classic, modern with a sidebar for list sections, compact), four accent
+  colours, optional photo (JPEG/PNG/WebP up to 5 MB, kept as a data URL in memory), free sections of
+  entries or lists, and a localized example. Drafts are saved to and opened from JSON files; nothing
+  is stored in the browser.
+- **Invoice arithmetic.** Quantities, prices, rates and the discount are read as decimals in the page
+  locale and held as BigInts scaled by 10^6. Each line is rounded half away from zero to the
+  currency's minor unit (from `Intl`: 2 for EUR, 0 for JPY, 3 for KWD) after the discount; tax is
+  computed once per rate on the lines with that rate. The page states that it is a template, not a
+  registered e-invoice (e-Fatura/e-Arşiv in Türkiye). Logo up to 2 MB; drafts as JSON.
+
