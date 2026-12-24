@@ -1188,3 +1188,16 @@ so tools ask for the model unit (millimetres by default). Binary STL headers nev
 plus infill of the rest) and excludes supports, brims and purge lines; densities are typical values.
 A tool page now lists the accepted extensions when a tool takes any file kind but names
 extensions, instead of "Any file".
+
+## D-094 — Paper, calendar, matrix and sample data generators (2026-12-24)
+T442, T443, T325, T286, T273 and T274, own code plus pdf-lib (already a dependency). Paper is drawn
+as vector lines in a PDF, so it prints sharply at any size; grids fit whole cells inside the
+margin and are centred, and the page notes that it must be printed at 100 %. The calendar tool
+reads the form's date and time in the device time zone and writes UTC instants, so imports show
+the right time anywhere; all-day events use date values with an exclusive end, as RFC 5545
+requires. Text is escaped and folded at 75 octets without splitting UTF-8 characters. Matrices use
+the exact fraction type of the fraction calculator; decimals are only a display mode. Sample data
+is generated from a seeded PRNG so the same seed and columns repeat exactly; names come from a
+fixed list of common first and last names, e-mail addresses use the reserved example.com/.org/.net
+domains (RFC 2606) and phone numbers the fictional 555-0100–0199 range, so no generated contact
+can reach a real person. CSV downloads protect cells starting with = + - @ from formula injection.

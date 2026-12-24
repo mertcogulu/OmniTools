@@ -17323,6 +17323,463 @@
         "note": "Supports, brims, skirts and purge lines are not included.",
         "resinNote": "Resin prints are assumed solid; supports and waste are not included."
       }
+    },
+    "printable-graph-paper": {
+      "name": "Printable graph paper",
+      "short": "Make square, dot or isometric grid paper as a PDF.",
+      "metaTitle": "Printable graph paper PDF — square, dot and isometric grids",
+      "metaDescription": "Create printable graph paper as a vector PDF: square grid, dot grid or isometric, with the spacing, line width, colour, margins and paper size you choose. Free, no sign-up.",
+      "keywords": [
+        "graph paper pdf",
+        "printable graph paper",
+        "dot grid paper",
+        "isometric paper",
+        "grid paper template"
+      ],
+      "howTo": [
+        "Choose square, dot or isometric.",
+        "Set the spacing, colour, line width and paper size.",
+        "Download the PDF and print it at actual size."
+      ],
+      "faq": [
+        {
+          "q": "Is anything sent to a server?",
+          "a": "No. Everything is generated in your browser; nothing is uploaded or stored."
+        },
+        {
+          "q": "Is the grid sharp when printed?",
+          "a": "Yes. Lines are vector shapes in the PDF, so they print crisply at any resolution."
+        },
+        {
+          "q": "What are major lines?",
+          "a": "Every Nth line is drawn thicker, for example every 2nd line on a 5 mm grid gives 1 cm squares."
+        },
+        {
+          "q": "Why does the grid not touch the edges?",
+          "a": "Most printers can't print to the edge, so the grid fits whole squares inside the margin and is centred."
+        }
+      ],
+      "ui": {
+        "size": "Paper size",
+        "sizes": {
+          "a4": "A4",
+          "letter": "US Letter",
+          "a5": "A5",
+          "legal": "US Legal"
+        },
+        "spacing": "Grid spacing",
+        "lineSpacing": "Line spacing",
+        "margin": "Margin",
+        "weight": "Line width",
+        "dotSize": "Dot size",
+        "color": "Colour",
+        "pages": "Pages",
+        "landscape": "Landscape",
+        "invalid": "Use spacing 1–50 mm, margins 0–40 mm, line width 0.05–3 pt and 1–50 pages.",
+        "download": "Download PDF",
+        "preview": "Preview of one page",
+        "note": "Print at 100 % (actual size), not “fit to page”, to keep the spacing exact.",
+        "kind": "Grid type",
+        "kinds": {
+          "grid": "Square grid",
+          "dot": "Dot grid",
+          "isometric": "Isometric"
+        },
+        "major": "Thicker line every (0 = none)"
+      }
+    },
+    "printable-lined-paper": {
+      "name": "Printable lined paper",
+      "short": "Make ruled notebook paper as a PDF.",
+      "metaTitle": "Printable lined paper PDF — narrow, college and wide ruled",
+      "metaDescription": "Create printable lined paper as a vector PDF with narrow, college or wide ruling or your own spacing, an optional red margin line and header space, in A4, Letter and more. Free.",
+      "keywords": [
+        "lined paper pdf",
+        "printable lined paper",
+        "college ruled paper",
+        "wide ruled paper",
+        "notebook paper template"
+      ],
+      "howTo": [
+        "Choose a ruling or enter your own spacing.",
+        "Set the margin line, header space, colour and paper size.",
+        "Download the PDF and print it at actual size."
+      ],
+      "faq": [
+        {
+          "q": "Is anything sent to a server?",
+          "a": "No. Everything is generated in your browser; nothing is uploaded or stored."
+        },
+        {
+          "q": "What are narrow, college and wide ruling?",
+          "a": "Common notebook line spacings: 6.35 mm (¼ in), 7.1 mm (9/32 in) and 8.7 mm (11/32 in)."
+        },
+        {
+          "q": "Can I remove the red margin line?",
+          "a": "Yes, set its distance to 0."
+        },
+        {
+          "q": "Is it suitable for handwriting practice?",
+          "a": "Yes; wider spacing suits younger writers, narrower spacing fits more lines."
+        }
+      ],
+      "ui": {
+        "size": "Paper size",
+        "sizes": {
+          "a4": "A4",
+          "letter": "US Letter",
+          "a5": "A5",
+          "legal": "US Legal"
+        },
+        "spacing": "Grid spacing",
+        "lineSpacing": "Line spacing",
+        "margin": "Margin",
+        "weight": "Line width",
+        "dotSize": "Dot size",
+        "color": "Colour",
+        "pages": "Pages",
+        "landscape": "Landscape",
+        "invalid": "Use spacing 1–50 mm, margins 0–40 mm, line width 0.05–3 pt and 1–50 pages.",
+        "download": "Download PDF",
+        "preview": "Preview of one page",
+        "note": "Print at 100 % (actual size), not “fit to page”, to keep the spacing exact.",
+        "preset": "Ruling",
+        "narrow": "Narrow",
+        "college": "College",
+        "wide": "Wide",
+        "custom": "Custom",
+        "header": "Space at the top",
+        "marginLine": "Margin line from the left (0 = none)"
+      }
+    },
+    "calendar-event-generator": {
+      "name": "Calendar event generator",
+      "short": "Create an .ics calendar event to share or import.",
+      "metaTitle": "Calendar event generator — create .ics files for any calendar",
+      "metaDescription": "Create an .ics calendar invite with a title, time, place, link, reminder and repeat rule, and import it into Google Calendar, Apple Calendar or Outlook. Free and private.",
+      "keywords": [
+        "ics file generator",
+        "create calendar event",
+        "ics maker",
+        "add to calendar file",
+        "icalendar generator"
+      ],
+      "howTo": [
+        "Enter the title, date and time.",
+        "Add a place, link, description, reminder or repeat.",
+        "Download the .ics file and open or share it."
+      ],
+      "faq": [
+        {
+          "q": "Is anything sent to a server?",
+          "a": "No. Everything is generated in your browser; nothing is uploaded or stored."
+        },
+        {
+          "q": "Which calendars can open the file?",
+          "a": "Any that supports iCalendar (.ics): Google Calendar, Apple Calendar, Outlook, Thunderbird and most phones."
+        },
+        {
+          "q": "Which time zone is used?",
+          "a": "The times you enter are in your device's time zone and are stored in UTC, so they show correctly everywhere."
+        },
+        {
+          "q": "Is the event added to my calendar automatically?",
+          "a": "No. Open or import the downloaded file; nothing is sent to any calendar service."
+        }
+      ],
+      "ui": {
+        "title": "Title",
+        "sampleTitle": "Team meeting",
+        "allDay": "All-day event",
+        "startDate": "Start date",
+        "startTime": "Start time",
+        "endDate": "End date",
+        "endTime": "End time",
+        "timezone": "Times are in your time zone ({tz}).",
+        "location": "Location",
+        "link": "Link (https://…)",
+        "description": "Description",
+        "repeat": "Repeat",
+        "repeats": {
+          "none": "Does not repeat",
+          "daily": "Daily",
+          "weekly": "Weekly",
+          "monthly": "Monthly",
+          "yearly": "Yearly"
+        },
+        "every": "Every",
+        "ends": "Ends",
+        "never": "Never",
+        "afterCount": "After a number of times",
+        "onDate": "On a date",
+        "occurrences": "Times",
+        "lastDay": "Last day",
+        "reminder": "Reminder",
+        "reminders": {
+          "-1": "None",
+          "0": "At start time",
+          "5": "5 minutes before",
+          "10": "10 minutes before",
+          "15": "15 minutes before",
+          "30": "30 minutes before",
+          "60": "1 hour before",
+          "1440": "1 day before"
+        },
+        "fileTitle": "Calendar file (.ics)",
+        "download": "Download .ics",
+        "errors": {
+          "no_title": "Enter a title.",
+          "end_before_start": "The end is before the start.",
+          "bad_date": "Enter complete dates and times."
+        },
+        "note": "The file follows RFC 5545. Reminders are suggestions; some calendars use their own defaults."
+      }
+    },
+    "matrix-calculator": {
+      "name": "Matrix calculator",
+      "short": "Multiply, invert and find determinants of matrices with exact fractions.",
+      "metaTitle": "Matrix calculator — determinant, inverse, multiply, RREF and rank",
+      "metaDescription": "Calculate matrix products, sums, determinants, inverses, rank, reduced row echelon form, transposes, traces and powers with exact fractions, up to 10 × 10. Free and private.",
+      "keywords": [
+        "matrix calculator",
+        "determinant calculator",
+        "inverse matrix calculator",
+        "matrix multiplication",
+        "rref calculator"
+      ],
+      "howTo": [
+        "Type matrix A (and B for sums and products), one row per line.",
+        "Choose the operation.",
+        "Read the result as fractions or decimals and copy it."
+      ],
+      "faq": [
+        {
+          "q": "Is anything sent to a server?",
+          "a": "No. Everything is generated in your browser; nothing is uploaded or stored."
+        },
+        {
+          "q": "How do I enter a matrix?",
+          "a": "One row per line, entries separated by spaces: “1 2” then “3 4”. Fractions like 3/4 and decimals like 0.5 work."
+        },
+        {
+          "q": "Are results exact?",
+          "a": "Yes. Everything is computed with exact fractions, so an inverse shows 1/3, not 0.333."
+        },
+        {
+          "q": "What is RREF?",
+          "a": "Reduced row echelon form: the result of Gauss-Jordan elimination, used to solve linear systems and find the rank."
+        }
+      ],
+      "ui": {
+        "size": "{r} × {c}",
+        "inputHint": "One row per line; separate entries with spaces. Fractions like 3/4 are fine.",
+        "operation": "Operation",
+        "ops": {
+          "add": "A + B",
+          "sub": "A − B",
+          "mul": "A × B",
+          "scale": "k × A",
+          "det": "Determinant of A",
+          "inv": "Inverse of A",
+          "transpose": "Transpose of A",
+          "rank": "Rank of A",
+          "rref": "Reduced row echelon form (RREF)",
+          "power": "A to a power",
+          "trace": "Trace of A"
+        },
+        "exponent": "Exponent",
+        "scalar": "k",
+        "display": "Display",
+        "fraction": "Fractions",
+        "decimal": "Decimals",
+        "result": "Result",
+        "note": "Exact fraction arithmetic; decimals are rounded to 6 places for display only.",
+        "errors": {
+          "empty": "Enter a matrix.",
+          "bad_entry": "Row {row}, entry {col} (“{text}”) isn't a number.",
+          "ragged": "Row {row} has a different number of entries.",
+          "too_big": "Matrices can be up to 10 × 10.",
+          "size_add": "A ({a}) and B ({b}) must have the same size.",
+          "size_mul": "A has {a} and B has {b}: the columns of A must equal the rows of B.",
+          "not_square": "This needs a square matrix.",
+          "singular": "The matrix is singular (determinant 0), so it has no inverse.",
+          "bad_power": "Enter a whole number from −50 to 50 (or a number for k)."
+        }
+      }
+    },
+    "generate-sample-csv": {
+      "name": "Sample CSV generator",
+      "short": "Generate realistic fake CSV data for testing.",
+      "metaTitle": "Sample CSV generator — fake test data with names, e-mails and dates",
+      "metaDescription": "Generate fake CSV test data with names, e-mails, numbers, dates, countries and custom lists. Choose the columns, rows and delimiter; the same seed gives the same data. Free, private.",
+      "keywords": [
+        "sample csv",
+        "fake csv data",
+        "test data generator",
+        "mock data csv",
+        "dummy csv file"
+      ],
+      "howTo": [
+        "Choose and name the columns.",
+        "Set the number of rows, the seed and the delimiter.",
+        "Preview the first rows and download the CSV."
+      ],
+      "faq": [
+        {
+          "q": "Is anything sent to a server?",
+          "a": "No. Everything is generated in your browser; nothing is uploaded or stored."
+        },
+        {
+          "q": "Is the data real?",
+          "a": "No. Names are combined from a list of common first and last names, e-mails use reserved example domains, and phone numbers use a fictional range."
+        },
+        {
+          "q": "What is the seed for?",
+          "a": "The same seed and columns always produce the same rows, so tests can be repeated."
+        },
+        {
+          "q": "Will Excel open it correctly?",
+          "a": "Yes. The file is UTF-8 with a byte-order mark, and cells starting with = + - @ are protected from formula injection."
+        }
+      ],
+      "ui": {
+        "columns": "Columns",
+        "nameOf": "Name of column {n}",
+        "typeOf": "Type of column {n}",
+        "minOf": "Minimum of column {n}",
+        "maxOf": "Maximum of column {n}",
+        "digitsOf": "Decimal places of column {n}",
+        "wordsOf": "Words in column {n}",
+        "choicesOf": "Choices for column {n}",
+        "choicesHint": "Values separated by commas",
+        "blanks": "Empty",
+        "remove": "Remove column {name}",
+        "add": "Add column",
+        "rows": "Rows",
+        "seed": "Seed",
+        "newSeed": "New random seed",
+        "delimiter": "Delimiter",
+        "comma": "Comma",
+        "semicolon": "Semicolon",
+        "tab": "Tab",
+        "style": "Format",
+        "pretty": "Indented",
+        "compact": "Compact",
+        "download": "Download {n} rows",
+        "badRows": "Enter 1 to {max} rows and a whole-number seed.",
+        "previewTitle": "First {n} rows",
+        "note": "The same seed and columns always give the same data. Names are made up; e-mail addresses use reserved example domains and phone numbers the fictional 555-01xx range.",
+        "types": {
+          "id": "Row number",
+          "firstName": "First name",
+          "lastName": "Last name",
+          "fullName": "Full name",
+          "email": "E-mail",
+          "integer": "Whole number",
+          "decimal": "Decimal number",
+          "boolean": "True/false",
+          "date": "Date",
+          "choice": "One of a list",
+          "uuid": "UUID",
+          "words": "Lorem words",
+          "city": "City",
+          "country": "Country",
+          "phone": "Phone number"
+        },
+        "errors": {
+          "bad_name": "Column {n} needs a name.",
+          "duplicate_name": "Column {n} has the same name as another column.",
+          "bad_range": "Column {n}: the minimum must not be above the maximum (whole numbers for whole-number columns, dates as YYYY-MM-DD).",
+          "no_choices": "Column {n}: enter at least one choice."
+        }
+      }
+    },
+    "generate-sample-json": {
+      "name": "Sample JSON generator",
+      "short": "Generate realistic fake JSON data for testing.",
+      "metaTitle": "Sample JSON generator — fake test data as JSON or NDJSON",
+      "metaDescription": "Generate fake JSON test data with names, e-mails, numbers, booleans, dates and custom lists, as indented JSON, compact JSON or NDJSON. The same seed gives the same data. Free, private.",
+      "keywords": [
+        "sample json",
+        "fake json data",
+        "json test data",
+        "mock json generator",
+        "dummy json"
+      ],
+      "howTo": [
+        "Choose and name the fields.",
+        "Set the number of records, the seed and the format.",
+        "Preview the first records and download the file."
+      ],
+      "faq": [
+        {
+          "q": "Is anything sent to a server?",
+          "a": "No. Everything is generated in your browser; nothing is uploaded or stored."
+        },
+        {
+          "q": "Are numbers and booleans typed?",
+          "a": "Yes. Numbers and true/false values are written as JSON numbers and booleans, and empty values as null."
+        },
+        {
+          "q": "What is NDJSON?",
+          "a": "Newline-delimited JSON: one object per line, handy for streaming and bulk imports."
+        },
+        {
+          "q": "Is the data real?",
+          "a": "No. It is made up; e-mails use reserved example domains so they never reach anyone."
+        }
+      ],
+      "ui": {
+        "columns": "Columns",
+        "nameOf": "Name of column {n}",
+        "typeOf": "Type of column {n}",
+        "minOf": "Minimum of column {n}",
+        "maxOf": "Maximum of column {n}",
+        "digitsOf": "Decimal places of column {n}",
+        "wordsOf": "Words in column {n}",
+        "choicesOf": "Choices for column {n}",
+        "choicesHint": "Values separated by commas",
+        "blanks": "Empty",
+        "remove": "Remove column {name}",
+        "add": "Add column",
+        "rows": "Rows",
+        "seed": "Seed",
+        "newSeed": "New random seed",
+        "delimiter": "Delimiter",
+        "comma": "Comma",
+        "semicolon": "Semicolon",
+        "tab": "Tab",
+        "style": "Format",
+        "pretty": "Indented",
+        "compact": "Compact",
+        "download": "Download {n} rows",
+        "badRows": "Enter 1 to {max} rows and a whole-number seed.",
+        "previewTitle": "First {n} rows",
+        "note": "The same seed and columns always give the same data. Names are made up; e-mail addresses use reserved example domains and phone numbers the fictional 555-01xx range.",
+        "types": {
+          "id": "Row number",
+          "firstName": "First name",
+          "lastName": "Last name",
+          "fullName": "Full name",
+          "email": "E-mail",
+          "integer": "Whole number",
+          "decimal": "Decimal number",
+          "boolean": "True/false",
+          "date": "Date",
+          "choice": "One of a list",
+          "uuid": "UUID",
+          "words": "Lorem words",
+          "city": "City",
+          "country": "Country",
+          "phone": "Phone number"
+        },
+        "errors": {
+          "bad_name": "Column {n} needs a name.",
+          "duplicate_name": "Column {n} has the same name as another column.",
+          "bad_range": "Column {n}: the minimum must not be above the maximum (whole numbers for whole-number columns, dates as YYYY-MM-DD).",
+          "no_choices": "Column {n}: enter at least one choice."
+        }
+      }
     }
   }
 }

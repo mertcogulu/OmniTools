@@ -1034,7 +1034,21 @@ export const TOOLS: readonly ToolDefinition[] = [
     engine: { library: "JavaScript numbers (double precision)", license: "Own code (project license)", worker: false },
     related: ["cooking-portion-scaler", "volume-converter", "mass-converter"],
     tests: ["tests/unit/daily-tools.test.ts", "tests/e2e/daily-tools.spec.ts"],
+  },  {
+    id: "T325",
+    slug: "calendar-event-generator",
+    category: "daily-finance",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/generators-mix.spec.ts
+    icon: "CalendarPlus",
+    input: { type: "none", maxCount: 1 },
+    output: { type: "file", mimeType: "text/calendar", extension: ".ics" },
+    engine: { library: "Tulyra iCalendar writer", license: "Own code (project license)", worker: false },
+    related: ["date-difference-calculator", "time-zone-converter", "meeting-agenda-maker"],
+    tests: ["tests/unit/generators-mix.test.ts", "tests/e2e/generators-mix.spec.ts"],
   },
+
   {
     id: "T326",
     slug: "qr-code-generator",
@@ -2532,7 +2546,35 @@ export const TOOLS: readonly ToolDefinition[] = [
     engine: { library: "Tulyra citation and planning tools", license: "Own code (project license)", worker: false },
     related: ["meeting-agenda-maker", "weighted-grade-calculator", "percentage-calculator"],
     tests: ["tests/unit/study-tools.test.ts", "tests/e2e/study-tools.spec.ts"],
+  },  {
+    id: "T442",
+    slug: "printable-graph-paper",
+    category: "student-productivity",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/generators-mix.spec.ts
+    icon: "Grid3x3",
+    input: { type: "none", maxCount: 50 },
+    output: { type: "file", mimeType: "application/pdf", extension: ".pdf" },
+    engine: { library: "pdf-lib", license: "pdf-lib (MIT)", worker: false },
+    related: ["printable-lined-paper", "decision-matrix", "meeting-agenda-maker"],
+    tests: ["tests/unit/generators-mix.test.ts", "tests/e2e/generators-mix.spec.ts"],
   },
+  {
+    id: "T443",
+    slug: "printable-lined-paper",
+    category: "student-productivity",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/generators-mix.spec.ts
+    icon: "NotebookPen",
+    input: { type: "none", maxCount: 50 },
+    output: { type: "file", mimeType: "application/pdf", extension: ".pdf" },
+    engine: { library: "pdf-lib", license: "pdf-lib (MIT)", worker: false },
+    related: ["printable-graph-paper", "meeting-agenda-maker", "bibliography-sorter"],
+    tests: ["tests/unit/generators-mix.test.ts", "tests/e2e/generators-mix.spec.ts"],
+  },
+
 
   {
     id: "T344",
@@ -2981,7 +3023,21 @@ export const TOOLS: readonly ToolDefinition[] = [
     engine: { library: "JavaScript numbers (double precision)", license: "Own code (project license)", worker: false },
     related: ["fraction-calculator", "statistics-calculator", "prime-factorization"],
     tests: ["tests/unit/rational.test.ts", "tests/e2e/algebra.spec.ts"],
+  },  {
+    id: "T286",
+    slug: "matrix-calculator",
+    category: "math-units",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/generators-mix.spec.ts
+    icon: "Grid2x2",
+    input: { type: "values", precision: "exact" },
+    output: { type: "report" },
+    engine: { library: "Exact fractions with BigInt (own code)", license: "Own code (project license)", worker: false },
+    related: ["fraction-calculator", "quadratic-equation-solver", "statistics-calculator"],
+    tests: ["tests/unit/generators-mix.test.ts", "tests/e2e/generators-mix.spec.ts"],
   },
+
   {
     id: "T401",
     slug: "url-parser",
@@ -3401,7 +3457,35 @@ export const TOOLS: readonly ToolDefinition[] = [
     engine: { library: "Tulyra CSV parser and table tools", license: "Own code (project license)", worker: false },
     related: ["json-to-table-viewer", "json-to-csv", "json-formatter"],
     tests: ["tests/unit/data-inspect.test.ts", "tests/e2e/data-inspect.spec.ts"],
+  },  {
+    id: "T273",
+    slug: "generate-sample-csv",
+    category: "data-spreadsheet",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/generators-mix.spec.ts
+    icon: "Sheet",
+    input: { type: "none", maxCount: 100_000 },
+    output: { type: "file", mimeType: "text/csv", extension: ".csv" },
+    engine: { library: "Tulyra sample data generator", license: "Own code (project license)", worker: false },
+    related: ["generate-sample-json", "csv-data-profiler", "csv-to-json"],
+    tests: ["tests/unit/generators-mix.test.ts", "tests/e2e/generators-mix.spec.ts"],
   },
+  {
+    id: "T274",
+    slug: "generate-sample-json",
+    category: "data-spreadsheet",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/generators-mix.spec.ts
+    icon: "Braces",
+    input: { type: "none", maxCount: 100_000 },
+    output: { type: "file", mimeType: "application/json", extension: ".json" },
+    engine: { library: "Tulyra sample data generator", license: "Own code (project license)", worker: false },
+    related: ["generate-sample-csv", "json-formatter", "json-to-table-viewer"],
+    tests: ["tests/unit/generators-mix.test.ts", "tests/e2e/generators-mix.spec.ts"],
+  },
+
   {
     id: "T251",
     slug: "csv-to-json",
