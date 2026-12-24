@@ -18055,6 +18055,508 @@
         "textError": "Sayfa metni okunamadı; yalnızca tıklanabilir bağlantılar listelendi.",
         "note": "Bağlantılar yalnızca listelenir; açılmaz veya kontrol edilmez."
       }
+    },
+    "stl-viewer": {
+      "name": "STL görüntüleyici",
+      "short": "Bir STL 3B modelini tarayıcınızda açın ve döndürün.",
+      "metaTitle": "Çevrimiçi STL görüntüleyici — 3B modelleri tarayıcıda görün, ücretsiz",
+      "metaDescription": "STL dosyalarını (ASCII veya ikili) açın, modeli 3B olarak döndürün, yakınlaştırın ve üçgen sayısıyla boyutunu inceleyin. PNG görüntüsü kaydedin. Ücretsiz, kayıt yok, yükleme yok.",
+      "keywords": [
+        "stl görüntüleyici",
+        "stl dosyası açma",
+        "online stl görüntüleme",
+        "stl açma",
+        "3b baskı dosyası görüntüleme"
+      ],
+      "howTo": [
+        "Bir STL dosyası seçin.",
+        "Döndürmek için sürükleyin, yakınlaştırmak için kaydırın.",
+        "Boyutu ve üçgen sayısını kontrol edin veya PNG kaydedin."
+      ],
+      "faq": [
+        {
+          "q": "Modelim yükleniyor mu?",
+          "a": "Hayır. Dosya tarayıcınızda okunur ve çizilir; cihazınızdan hiç çıkmaz."
+        },
+        {
+          "q": "Hangi STL dosyaları çalışır?",
+          "a": "2 milyon üçgene kadar ASCII ve ikili STL dosyaları."
+        },
+        {
+          "q": "Model neden yan yatmış görünüyor?",
+          "a": "CAD ve dilimleyici STL dosyaları genellikle Z'yi yukarı kullanır. Dosyanız Y kullanıyorsa yukarı eksenini değiştirin."
+        },
+        {
+          "q": "Boyut hangi birimde?",
+          "a": "STL dosyaları birim saklamaz; çoğu milimetre kullanır."
+        }
+      ],
+      "ui": {
+        "hint": "En fazla {size}.",
+        "reading": "Model okunuyor…",
+        "download": "İndir",
+        "file": "Dosya",
+        "triangles": "Üçgen",
+        "objects": "Nesne",
+        "size": "Boyut (genişlik × derinlik × yükseklik)",
+        "units": "birim",
+        "meshes": "Örgü",
+        "primitives": "{n} parça",
+        "nodes": "Düğüm",
+        "materials": "Malzeme",
+        "texturesImages": "{t} doku, {i} görsel",
+        "animations": "Animasyon",
+        "skins": "{n} iskelet",
+        "extensions": "Uzantılar",
+        "generator": "Oluşturan",
+        "canvas": "Modelin 3B görünümü",
+        "instructions": "Döndürmek için sürükleyin, yakınlaştırmak için kaydırın veya iki parmakla sıkıştırın. Görünüm odaktayken: ok tuşları döndürür, + ve − yakınlaştırır, 0 sıfırlar.",
+        "resetView": "Görünümü sıfırla",
+        "snapshot": "PNG kaydet",
+        "color": "Renk",
+        "up": "Yukarı ekseni",
+        "upZ": "Z yukarı (CAD, 3B baskı)",
+        "upY": "Y yukarı (oyunlar, glTF)",
+        "noWebgl": "Bu tarayıcı 3B grafik gösteremiyor (WebGL kapalı veya yok).",
+        "errors": {
+          "too_large": "Dosya {size} boyutundan büyük.",
+          "empty": "Dosyada üçgen yok.",
+          "too_many": "Modelde {max} üçgenden fazlası var; burada göstermek için çok fazla.",
+          "not_stl": "Bu bir STL dosyası değil.",
+          "not_obj": "Bu bir OBJ dosyası değil.",
+          "truncated": "Dosya kesik veya bozuk.",
+          "bad_index": "Bir yüz, var olmayan bir köşeye başvuruyor.",
+          "not_glb": "Bu bir GLB dosyası değil.",
+          "bad_version": "Yalnızca GLB sürüm 2 desteklenir.",
+          "bad_json": "glTF verisi geçerli JSON değil.",
+          "not_gltf2": "Yalnızca glTF 2.0 dosyaları desteklenir.",
+          "bad_reference": "Dosya var olmayan verilere başvuruyor.",
+          "no_main": ".gltf dosyasını (.bin ve doku dosyalarıyla birlikte) ekleyin.",
+          "missing": "Şu dosyalar gerekli ama eklenmedi: {files}.",
+          "unknown": "Dosya okunamadı."
+        },
+        "dropTitle": "STL dosyasını buraya bırakın"
+      }
+    },
+    "obj-viewer": {
+      "name": "OBJ görüntüleyici",
+      "short": "Bir OBJ 3B modelini tarayıcınızda açın ve döndürün.",
+      "metaTitle": "Çevrimiçi OBJ görüntüleyici — Wavefront OBJ modelleri, ücretsiz",
+      "metaDescription": "Wavefront OBJ dosyalarını açın, modeli 3B olarak döndürün, yakınlaştırın ve nesne, üçgen sayısı ve boyutuyla inceleyin. PNG görüntüsü kaydedin. Ücretsiz, kayıt yok, yükleme yok.",
+      "keywords": [
+        "obj görüntüleyici",
+        "obj dosyası açma",
+        "online obj görüntüleme",
+        "obj 3b açma",
+        "wavefront obj görüntüleyici"
+      ],
+      "howTo": [
+        "Bir OBJ dosyası seçin.",
+        "Döndürmek için sürükleyin, yakınlaştırmak için kaydırın.",
+        "Boyutu ve üçgen sayısını kontrol edin veya PNG kaydedin."
+      ],
+      "faq": [
+        {
+          "q": "Modelim yükleniyor mu?",
+          "a": "Hayır. Dosya tarayıcınızda okunur ve çizilir; cihazınızdan hiç çıkmaz."
+        },
+        {
+          "q": "Malzemeler ve dokular gösteriliyor mu?",
+          "a": "Hayır. Geometri tek renkte gösterilir; .mtl dosyaları ve dokular yüklenmez."
+        },
+        {
+          "q": "Hangi yüzler çalışır?",
+          "a": "Üçgenler ve çokgenler (üçgenlere bölünür), negatif indisler dahil."
+        },
+        {
+          "q": "Model neden ters veya yan?",
+          "a": "OBJ dosyaları genellikle Y'yi yukarı kullanır; CAD'den geldiyse Z yukarıya geçin."
+        }
+      ],
+      "ui": {
+        "hint": "En fazla {size}.",
+        "reading": "Model okunuyor…",
+        "download": "İndir",
+        "file": "Dosya",
+        "triangles": "Üçgen",
+        "objects": "Nesne",
+        "size": "Boyut (genişlik × derinlik × yükseklik)",
+        "units": "birim",
+        "meshes": "Örgü",
+        "primitives": "{n} parça",
+        "nodes": "Düğüm",
+        "materials": "Malzeme",
+        "texturesImages": "{t} doku, {i} görsel",
+        "animations": "Animasyon",
+        "skins": "{n} iskelet",
+        "extensions": "Uzantılar",
+        "generator": "Oluşturan",
+        "canvas": "Modelin 3B görünümü",
+        "instructions": "Döndürmek için sürükleyin, yakınlaştırmak için kaydırın veya iki parmakla sıkıştırın. Görünüm odaktayken: ok tuşları döndürür, + ve − yakınlaştırır, 0 sıfırlar.",
+        "resetView": "Görünümü sıfırla",
+        "snapshot": "PNG kaydet",
+        "color": "Renk",
+        "up": "Yukarı ekseni",
+        "upZ": "Z yukarı (CAD, 3B baskı)",
+        "upY": "Y yukarı (oyunlar, glTF)",
+        "noWebgl": "Bu tarayıcı 3B grafik gösteremiyor (WebGL kapalı veya yok).",
+        "errors": {
+          "too_large": "Dosya {size} boyutundan büyük.",
+          "empty": "Dosyada üçgen yok.",
+          "too_many": "Modelde {max} üçgenden fazlası var; burada göstermek için çok fazla.",
+          "not_stl": "Bu bir STL dosyası değil.",
+          "not_obj": "Bu bir OBJ dosyası değil.",
+          "truncated": "Dosya kesik veya bozuk.",
+          "bad_index": "Bir yüz, var olmayan bir köşeye başvuruyor.",
+          "not_glb": "Bu bir GLB dosyası değil.",
+          "bad_version": "Yalnızca GLB sürüm 2 desteklenir.",
+          "bad_json": "glTF verisi geçerli JSON değil.",
+          "not_gltf2": "Yalnızca glTF 2.0 dosyaları desteklenir.",
+          "bad_reference": "Dosya var olmayan verilere başvuruyor.",
+          "no_main": ".gltf dosyasını (.bin ve doku dosyalarıyla birlikte) ekleyin.",
+          "missing": "Şu dosyalar gerekli ama eklenmedi: {files}.",
+          "unknown": "Dosya okunamadı."
+        },
+        "dropTitle": "OBJ dosyasını buraya bırakın"
+      }
+    },
+    "gltf-viewer": {
+      "name": "glTF görüntüleyici",
+      "short": "Bir .gltf 3B modelini .bin ve doku dosyalarıyla açın.",
+      "metaTitle": "Çevrimiçi glTF görüntüleyici — .gltf 3B modelleri tarayıcıda görün",
+      "metaDescription": "Bir glTF 2.0 modelini (.bin ve doku dosyalarıyla ya da gömülü veriyle .gltf) açın, 3B olarak döndürüp yakınlaştırın; örgülerini, malzemelerini, animasyonlarını ve uzantılarını görün. Ücretsiz, yükleme yok.",
+      "keywords": [
+        "gltf görüntüleyici",
+        "gltf dosyası açma",
+        "online gltf görüntüleme",
+        "gltf açma",
+        "gltf 2.0 görüntüleyici"
+      ],
+      "howTo": [
+        "Gltf dosyasını .bin ve doku dosyalarıyla birlikte seçin.",
+        "Döndürmek için sürükleyin, yakınlaştırmak için kaydırın.",
+        "Sahne özetini kontrol edin veya PNG kaydedin."
+      ],
+      "faq": [
+        {
+          "q": "Modelim yükleniyor mu?",
+          "a": "Hayır. Dosya tarayıcınızda okunur ve çizilir; cihazınızdan hiç çıkmaz."
+        },
+        {
+          "q": "Hangi dosyalar gerekli?",
+          "a": ".gltf dosyası ve başvurduğu .bin ve görsel dosyaları. Hepsini birlikte seçin. Gömülü veri içeren dosyalar için yalnızca .gltf yeter."
+        },
+        {
+          "q": "Dokular ve animasyonlar gösteriliyor mu?",
+          "a": "Hayır. Her malzemenin temel rengi basit ışıkla gösterilir; özet dokuları ve animasyonları listeler."
+        },
+        {
+          "q": "Draco ile sıkıştırılmış modeller destekleniyor mu?",
+          "a": "Sıkıştırılmış örgüler burada çizilemez; modelin geri kalanı gösterilir."
+        }
+      ],
+      "ui": {
+        "hint": "En fazla {size}.",
+        "reading": "Model okunuyor…",
+        "download": "İndir",
+        "file": "Dosya",
+        "triangles": "Üçgen",
+        "objects": "Nesne",
+        "size": "Boyut (genişlik × derinlik × yükseklik)",
+        "units": "birim",
+        "meshes": "Örgü",
+        "primitives": "{n} parça",
+        "nodes": "Düğüm",
+        "materials": "Malzeme",
+        "texturesImages": "{t} doku, {i} görsel",
+        "animations": "Animasyon",
+        "skins": "{n} iskelet",
+        "extensions": "Uzantılar",
+        "generator": "Oluşturan",
+        "canvas": "Modelin 3B görünümü",
+        "instructions": "Döndürmek için sürükleyin, yakınlaştırmak için kaydırın veya iki parmakla sıkıştırın. Görünüm odaktayken: ok tuşları döndürür, + ve − yakınlaştırır, 0 sıfırlar.",
+        "resetView": "Görünümü sıfırla",
+        "snapshot": "PNG kaydet",
+        "color": "Renk",
+        "up": "Yukarı ekseni",
+        "upZ": "Z yukarı (CAD, 3B baskı)",
+        "upY": "Y yukarı (oyunlar, glTF)",
+        "noWebgl": "Bu tarayıcı 3B grafik gösteremiyor (WebGL kapalı veya yok).",
+        "errors": {
+          "too_large": "Dosya {size} boyutundan büyük.",
+          "empty": "Dosyada üçgen yok.",
+          "too_many": "Modelde {max} üçgenden fazlası var; burada göstermek için çok fazla.",
+          "not_stl": "Bu bir STL dosyası değil.",
+          "not_obj": "Bu bir OBJ dosyası değil.",
+          "truncated": "Dosya kesik veya bozuk.",
+          "bad_index": "Bir yüz, var olmayan bir köşeye başvuruyor.",
+          "not_glb": "Bu bir GLB dosyası değil.",
+          "bad_version": "Yalnızca GLB sürüm 2 desteklenir.",
+          "bad_json": "glTF verisi geçerli JSON değil.",
+          "not_gltf2": "Yalnızca glTF 2.0 dosyaları desteklenir.",
+          "bad_reference": "Dosya var olmayan verilere başvuruyor.",
+          "no_main": ".gltf dosyasını (.bin ve doku dosyalarıyla birlikte) ekleyin.",
+          "missing": "Şu dosyalar gerekli ama eklenmedi: {files}.",
+          "unknown": "Dosya okunamadı."
+        },
+        "dropTitle": ".gltf ve dosyalarını buraya bırakın",
+        "note": "Her malzemenin temel rengi ve düz gölgelendirmeyle gösterilir; dokular, animasyonlar ve sıkıştırılmış (Draco) örgüler çizilmez.",
+        "skipped": "Çizilmeyen parça (nokta, çizgi veya sıkıştırılmış veri): {n}."
+      }
+    },
+    "glb-viewer": {
+      "name": "GLB görüntüleyici",
+      "short": "Bir GLB 3B modelini tarayıcınızda açın ve döndürün.",
+      "metaTitle": "Çevrimiçi GLB görüntüleyici — ikili glTF modelleri tarayıcıda görün",
+      "metaDescription": "Bir GLB (ikili glTF 2.0) modelini açın, 3B olarak döndürüp yakınlaştırın; örgülerini, malzemelerini, animasyonlarını ve uzantılarını görün. PNG görüntüsü kaydedin. Ücretsiz, kayıt yok, yükleme yok.",
+      "keywords": [
+        "glb görüntüleyici",
+        "glb dosyası açma",
+        "online glb görüntüleme",
+        "glb açma",
+        "3b model görüntüleyici"
+      ],
+      "howTo": [
+        "Bir GLB dosyası seçin.",
+        "Döndürmek için sürükleyin, yakınlaştırmak için kaydırın.",
+        "Sahne özetini kontrol edin veya PNG kaydedin."
+      ],
+      "faq": [
+        {
+          "q": "Modelim yükleniyor mu?",
+          "a": "Hayır. Dosya tarayıcınızda okunur ve çizilir; cihazınızdan hiç çıkmaz."
+        },
+        {
+          "q": "GLB dosyası nedir?",
+          "a": "Tek bir ikili dosyaya paketlenmiş glTF 2.0 modeli; web, AR ve oyun varlıklarında yaygındır."
+        },
+        {
+          "q": "Dokular ve animasyonlar gösteriliyor mu?",
+          "a": "Hayır. Her malzemenin temel rengi basit ışıkla gösterilir; özet dokuları ve animasyonları listeler."
+        },
+        {
+          "q": "Draco ile sıkıştırılmış modeller destekleniyor mu?",
+          "a": "Sıkıştırılmış örgüler burada çizilemez; modelin geri kalanı gösterilir."
+        }
+      ],
+      "ui": {
+        "hint": "En fazla {size}.",
+        "reading": "Model okunuyor…",
+        "download": "İndir",
+        "file": "Dosya",
+        "triangles": "Üçgen",
+        "objects": "Nesne",
+        "size": "Boyut (genişlik × derinlik × yükseklik)",
+        "units": "birim",
+        "meshes": "Örgü",
+        "primitives": "{n} parça",
+        "nodes": "Düğüm",
+        "materials": "Malzeme",
+        "texturesImages": "{t} doku, {i} görsel",
+        "animations": "Animasyon",
+        "skins": "{n} iskelet",
+        "extensions": "Uzantılar",
+        "generator": "Oluşturan",
+        "canvas": "Modelin 3B görünümü",
+        "instructions": "Döndürmek için sürükleyin, yakınlaştırmak için kaydırın veya iki parmakla sıkıştırın. Görünüm odaktayken: ok tuşları döndürür, + ve − yakınlaştırır, 0 sıfırlar.",
+        "resetView": "Görünümü sıfırla",
+        "snapshot": "PNG kaydet",
+        "color": "Renk",
+        "up": "Yukarı ekseni",
+        "upZ": "Z yukarı (CAD, 3B baskı)",
+        "upY": "Y yukarı (oyunlar, glTF)",
+        "noWebgl": "Bu tarayıcı 3B grafik gösteremiyor (WebGL kapalı veya yok).",
+        "errors": {
+          "too_large": "Dosya {size} boyutundan büyük.",
+          "empty": "Dosyada üçgen yok.",
+          "too_many": "Modelde {max} üçgenden fazlası var; burada göstermek için çok fazla.",
+          "not_stl": "Bu bir STL dosyası değil.",
+          "not_obj": "Bu bir OBJ dosyası değil.",
+          "truncated": "Dosya kesik veya bozuk.",
+          "bad_index": "Bir yüz, var olmayan bir köşeye başvuruyor.",
+          "not_glb": "Bu bir GLB dosyası değil.",
+          "bad_version": "Yalnızca GLB sürüm 2 desteklenir.",
+          "bad_json": "glTF verisi geçerli JSON değil.",
+          "not_gltf2": "Yalnızca glTF 2.0 dosyaları desteklenir.",
+          "bad_reference": "Dosya var olmayan verilere başvuruyor.",
+          "no_main": ".gltf dosyasını (.bin ve doku dosyalarıyla birlikte) ekleyin.",
+          "missing": "Şu dosyalar gerekli ama eklenmedi: {files}.",
+          "unknown": "Dosya okunamadı."
+        },
+        "dropTitle": "GLB dosyasını buraya bırakın",
+        "note": "Her malzemenin temel rengi ve düz gölgelendirmeyle gösterilir; dokular, animasyonlar ve sıkıştırılmış (Draco) örgüler çizilmez.",
+        "skipped": "Çizilmeyen parça (nokta, çizgi veya sıkıştırılmış veri): {n}."
+      }
+    },
+    "gltf-to-glb": {
+      "name": "glTF'den GLB'ye",
+      "short": "Bir .gltf'i .bin ve dokularıyla tek bir .glb dosyasına paketleyin.",
+      "metaTitle": "glTF'den GLB'ye dönüştürücü — modeli tek ikili dosyaya paketleyin",
+      "metaDescription": "Bir glTF 2.0 modelini (.bin ve doku dosyalarıyla .gltf) tek bir GLB dosyasına dönüştürün. Tamponlar ve görseller içine paketlenir; örgüler, malzemeler ve animasyonlar değişmez. Ücretsiz, yükleme yok.",
+      "keywords": [
+        "gltf glb dönüştürme",
+        "gltf'den glb'ye",
+        "gltf paketleme",
+        "gltf ikili dosya",
+        "gltf dokuları paketleme"
+      ],
+      "howTo": [
+        "Gltf dosyasını .bin ve doku dosyalarıyla birlikte seçin.",
+        "Hangi dosyaların paketlendiğini kontrol edin.",
+        ".glb dosyasını indirin."
+      ],
+      "faq": [
+        {
+          "q": "Modelim yükleniyor mu?",
+          "a": "Hayır. Dosya tarayıcınızda okunur ve çizilir; cihazınızdan hiç çıkmaz."
+        },
+        {
+          "q": "Model değişiyor mu?",
+          "a": "Hayır. Yalnızca verinin saklandığı yer değişir; örgüler, malzemeler, animasyonlar ve uzantılar olduğu gibi kopyalanır."
+        },
+        {
+          "q": "Bir doku eksikse ne olur?",
+          "a": "GLB yine oluşturulur ve eksik doku dosya başvurusunu korur; paketlemek için dosyayı ekleyin. Eksik .bin dönüştürmeyi durdurur."
+        },
+        {
+          "q": "Sıkıştırılıyor mu?",
+          "a": "Hayır. Paketleme sıkıştırmaz; GLB yaklaşık olarak orijinal dosyaların toplamı kadardır."
+        }
+      ],
+      "ui": {
+        "hint": "En fazla {size}.",
+        "reading": "Model okunuyor…",
+        "download": "İndir",
+        "file": "Dosya",
+        "triangles": "Üçgen",
+        "objects": "Nesne",
+        "size": "Boyut (genişlik × derinlik × yükseklik)",
+        "units": "birim",
+        "meshes": "Örgü",
+        "primitives": "{n} parça",
+        "nodes": "Düğüm",
+        "materials": "Malzeme",
+        "texturesImages": "{t} doku, {i} görsel",
+        "animations": "Animasyon",
+        "skins": "{n} iskelet",
+        "extensions": "Uzantılar",
+        "generator": "Oluşturan",
+        "canvas": "Modelin 3B görünümü",
+        "instructions": "Döndürmek için sürükleyin, yakınlaştırmak için kaydırın veya iki parmakla sıkıştırın. Görünüm odaktayken: ok tuşları döndürür, + ve − yakınlaştırır, 0 sıfırlar.",
+        "resetView": "Görünümü sıfırla",
+        "snapshot": "PNG kaydet",
+        "color": "Renk",
+        "up": "Yukarı ekseni",
+        "upZ": "Z yukarı (CAD, 3B baskı)",
+        "upY": "Y yukarı (oyunlar, glTF)",
+        "noWebgl": "Bu tarayıcı 3B grafik gösteremiyor (WebGL kapalı veya yok).",
+        "errors": {
+          "too_large": "Dosya {size} boyutundan büyük.",
+          "empty": "Dosyada üçgen yok.",
+          "too_many": "Modelde {max} üçgenden fazlası var; burada göstermek için çok fazla.",
+          "not_stl": "Bu bir STL dosyası değil.",
+          "not_obj": "Bu bir OBJ dosyası değil.",
+          "truncated": "Dosya kesik veya bozuk.",
+          "bad_index": "Bir yüz, var olmayan bir köşeye başvuruyor.",
+          "not_glb": "Bu bir GLB dosyası değil.",
+          "bad_version": "Yalnızca GLB sürüm 2 desteklenir.",
+          "bad_json": "glTF verisi geçerli JSON değil.",
+          "not_gltf2": "Yalnızca glTF 2.0 dosyaları desteklenir.",
+          "bad_reference": "Dosya var olmayan verilere başvuruyor.",
+          "no_main": ".gltf dosyasını (.bin ve doku dosyalarıyla birlikte) ekleyin.",
+          "missing": "Şu dosyalar gerekli ama eklenmedi: {files}.",
+          "unknown": "Dosya okunamadı."
+        },
+        "dropTitle": ".gltf ve dosyalarını buraya bırakın",
+        "embedded": "Paketlenen görsel: {n}",
+        "missingImages": "Şu dokular eklenmedi ve dış başvuru olarak kalıyor: {files}.",
+        "unused": "Modelin kullanmadığı eklenen dosya: {n}."
+      }
+    },
+    "glb-to-gltf": {
+      "name": "GLB'den glTF'ye",
+      "short": "Bir .glb'yi düzenlenebilir .gltf dosyasına açın.",
+      "metaTitle": "GLB'den glTF'ye dönüştürücü — ikili glTF'yi JSON'a açın, ücretsiz",
+      "metaDescription": "Bir GLB dosyasını glTF 2.0'a dönüştürün: verisi gömülü tek bir .gltf ya da .gltf, .bin ve her dokuyu ayrı dosya olarak içeren bir ZIP. Örgüler, malzemeler ve animasyonlar değişmez. Ücretsiz, yükleme yok.",
+      "keywords": [
+        "glb gltf dönüştürme",
+        "glb'den gltf'ye",
+        "glb açma",
+        "glb dokularını çıkarma",
+        "glb json"
+      ],
+      "howTo": [
+        "Bir GLB dosyası seçin.",
+        "Gömülü veriyle tek dosya veya ayrı dosyalar seçin.",
+        ".gltf'i veya ZIP'i indirin."
+      ],
+      "faq": [
+        {
+          "q": "Modelim yükleniyor mu?",
+          "a": "Hayır. Dosya tarayıcınızda okunur ve çizilir; cihazınızdan hiç çıkmaz."
+        },
+        {
+          "q": "Hangi çıktıyı seçmeliyim?",
+          "a": "Tek .gltf paylaşmak için en kolayıdır. Ayrı dosyalar JSON'u ve dokuları doğrudan düzenlemenizi sağlar."
+        },
+        {
+          "q": "Model değişiyor mu?",
+          "a": "Hayır. Yalnızca verinin saklandığı yer değişir."
+        },
+        {
+          "q": "Gömülü dosya neden daha büyük?",
+          "a": "Gömülü veri base64 metin olarak yazılır; ikiliden yaklaşık üçte bir büyüktür."
+        }
+      ],
+      "ui": {
+        "hint": "En fazla {size}.",
+        "reading": "Model okunuyor…",
+        "download": "İndir",
+        "file": "Dosya",
+        "triangles": "Üçgen",
+        "objects": "Nesne",
+        "size": "Boyut (genişlik × derinlik × yükseklik)",
+        "units": "birim",
+        "meshes": "Örgü",
+        "primitives": "{n} parça",
+        "nodes": "Düğüm",
+        "materials": "Malzeme",
+        "texturesImages": "{t} doku, {i} görsel",
+        "animations": "Animasyon",
+        "skins": "{n} iskelet",
+        "extensions": "Uzantılar",
+        "generator": "Oluşturan",
+        "canvas": "Modelin 3B görünümü",
+        "instructions": "Döndürmek için sürükleyin, yakınlaştırmak için kaydırın veya iki parmakla sıkıştırın. Görünüm odaktayken: ok tuşları döndürür, + ve − yakınlaştırır, 0 sıfırlar.",
+        "resetView": "Görünümü sıfırla",
+        "snapshot": "PNG kaydet",
+        "color": "Renk",
+        "up": "Yukarı ekseni",
+        "upZ": "Z yukarı (CAD, 3B baskı)",
+        "upY": "Y yukarı (oyunlar, glTF)",
+        "noWebgl": "Bu tarayıcı 3B grafik gösteremiyor (WebGL kapalı veya yok).",
+        "errors": {
+          "too_large": "Dosya {size} boyutundan büyük.",
+          "empty": "Dosyada üçgen yok.",
+          "too_many": "Modelde {max} üçgenden fazlası var; burada göstermek için çok fazla.",
+          "not_stl": "Bu bir STL dosyası değil.",
+          "not_obj": "Bu bir OBJ dosyası değil.",
+          "truncated": "Dosya kesik veya bozuk.",
+          "bad_index": "Bir yüz, var olmayan bir köşeye başvuruyor.",
+          "not_glb": "Bu bir GLB dosyası değil.",
+          "bad_version": "Yalnızca GLB sürüm 2 desteklenir.",
+          "bad_json": "glTF verisi geçerli JSON değil.",
+          "not_gltf2": "Yalnızca glTF 2.0 dosyaları desteklenir.",
+          "bad_reference": "Dosya var olmayan verilere başvuruyor.",
+          "no_main": ".gltf dosyasını (.bin ve doku dosyalarıyla birlikte) ekleyin.",
+          "missing": "Şu dosyalar gerekli ama eklenmedi: {files}.",
+          "unknown": "Dosya okunamadı."
+        },
+        "dropTitle": "GLB dosyasını buraya bırakın",
+        "output": "Çıktı",
+        "embedded": "Tek .gltf dosyası (veri gömülü)",
+        "separate": "ZIP: .gltf, .bin ve dokular ayrı dosyalar"
+      }
     }
   }
 }
