@@ -101,10 +101,11 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **Scientific calculator, CSV pivot table and chart from CSV** | ✅ released |
 | **SVG optimizer, favicon generator, social media image resizer and Open Graph image maker** | ✅ released |
 | **Create and extract password-protected ZIP (AES-256, ZipCrypto)** | ✅ released |
+| **Remove photo location and document metadata (DOCX, XLSX, PPTX, ODF)** | ✅ released |
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **325** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **175**.
+Released tools: **327** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **173**.
 
 | Tool | What it does |
 |---|---|

@@ -310,6 +310,8 @@ const loaders = {
   "open-graph-image-maker": dynamic(() => import("./image/DesignAssetTools").then((m) => m.OgImageMakerTool), { ssr: false, loading: () => <ToolLoading /> }),
   "create-encrypted-zip": dynamic(() => import("./archive/EncryptedZipTools").then((m) => m.CreateEncryptedZipTool), { ssr: false, loading: () => <ToolLoading /> }),
   "extract-encrypted-zip-with-password": dynamic(() => import("./archive/EncryptedZipTools").then((m) => m.ExtractEncryptedZipTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "remove-image-location-metadata": dynamic(() => import("./privacy/MetadataCleanTools").then((m) => m.RemoveLocationTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "remove-document-metadata": dynamic(() => import("./privacy/MetadataCleanTools").then((m) => m.RemoveDocumentMetadataTool), { ssr: false, loading: () => <ToolLoading /> }),
   "css-formatter": dynamic(() => import("./dev/CssTools").then((m) => m.CssFormatterTool), { ssr: false, loading: () => <ToolLoading /> }),
   "css-minifier": dynamic(() => import("./dev/CssTools").then((m) => m.CssMinifierTool), { ssr: false, loading: () => <ToolLoading /> }),
   "http-status-code-reference": dynamic(() => import("./web/HttpStatusTool").then((m) => m.HttpStatusTool), { ssr: false, loading: () => <ToolLoading /> }),

@@ -19125,6 +19125,111 @@
         "fail_unsupported": "“{name}” uses a compression method or encryption this tool can't open.",
         "fail_corrupt": "“{name}” is damaged and couldn't be extracted."
       }
+    },
+    "remove-image-location-metadata": {
+      "name": "Remove location from photos",
+      "short": "Strip GPS location from photos and keep everything else.",
+      "metaTitle": "Remove GPS location from photos online — free, private",
+      "metaDescription": "Remove GPS coordinates and place names from JPEG, PNG and WebP photos in your browser, keeping camera details, dates and image quality. Batch, no upload.",
+      "keywords": [
+        "remove gps from photo",
+        "remove location from photo",
+        "strip geotag",
+        "delete photo location",
+        "remove exif gps"
+      ],
+      "howTo": [
+        "Add one or more photos.",
+        "Choose whether to remove place names too.",
+        "Download the photos without location."
+      ],
+      "faq": [
+        {
+          "q": "Are my files uploaded?",
+          "a": "No. Files are read and rewritten in your browser; they never leave your device and aren't stored."
+        },
+        {
+          "q": "What else stays in the photo?",
+          "a": "Everything else: camera model, date taken, orientation, colour profile and the image itself, copied byte for byte."
+        },
+        {
+          "q": "Does it re-encode the image?",
+          "a": "No. Only the location fields are blanked or dropped, so there is no quality loss."
+        },
+        {
+          "q": "Where is location stored?",
+          "a": "In EXIF GPS tags, and sometimes in XMP or IPTC. This tool cleans all three."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Drop photos here",
+        "addFiles": "Choose photos",
+        "hint": "JPEG, PNG or WebP. Only location is removed; camera, date and other details stay.",
+        "places": "Also remove place names (city, country, location)",
+        "keepsNote": "Image pixels and other metadata are copied byte for byte, so quality doesn't change.",
+        "summary": "Photos: {n} · location removed from: {cleaned}",
+        "clear": "Clear",
+        "downloadOne": "Download photo",
+        "downloadZip": "Download {n} photos (ZIP)",
+        "wasAt": "Location was {coords}",
+        "removed": "Removed {n} location fields.",
+        "noLocation": "No location found. The file is unchanged.",
+        "untouched": "Location may remain in {what}, which this tool can't edit. Use Remove EXIF metadata to strip everything.",
+        "notSupported": "Not a JPEG, PNG or WebP file, or the file is damaged."
+      }
+    },
+    "remove-document-metadata": {
+      "name": "Remove document metadata",
+      "short": "Remove author, company and other hidden properties from Office and OpenDocument files.",
+      "metaTitle": "Remove metadata from Word, Excel, PowerPoint files online — free",
+      "metaDescription": "See and remove author, last editor, company, template, editing time and custom properties from DOCX, XLSX, PPTX and OpenDocument files in your browser. Content is untouched.",
+      "keywords": [
+        "remove document metadata",
+        "remove author from word",
+        "docx metadata remover",
+        "clean office file properties",
+        "remove hidden data excel"
+      ],
+      "howTo": [
+        "Add a document.",
+        "Review the properties it contains.",
+        "Remove them and download the clean copy."
+      ],
+      "faq": [
+        {
+          "q": "Are my files uploaded?",
+          "a": "No. Files are read and rewritten in your browser; they never leave your device and aren't stored."
+        },
+        {
+          "q": "What does it remove?",
+          "a": "Author, last modified by, company, manager, template, total editing time, dates, revision number, custom properties and, optionally, the preview picture."
+        },
+        {
+          "q": "Does it change my document?",
+          "a": "Only the property parts are rewritten. Text, formatting, images and formulas are copied unchanged."
+        },
+        {
+          "q": "What about comments and tracked changes?",
+          "a": "They are content, not metadata. The tool tells you when names appear there so you can remove them in your office app."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Drop a document here",
+        "addFile": "Choose document",
+        "hint": "Word, Excel and PowerPoint (DOCX, XLSX, PPTX) or OpenDocument (ODT, ODS, ODP, ODG).",
+        "found": "{name}: {n} properties found.",
+        "tableLabel": "Document properties",
+        "property": "Property",
+        "value": "Value",
+        "keepTitle": "Keep the title and subject",
+        "removeThumbnail": "Remove the preview picture of the first page",
+        "reviewers": "Names also appear in comments or tracked changes ({names}). They are part of the content: accept or delete them in your office app.",
+        "clean": "Remove metadata and download",
+        "done": "Done: {n} properties removed. Content and layout are unchanged.",
+        "err_not_document": "This isn't a DOCX, XLSX, PPTX or OpenDocument file. Older .doc and .xls files aren't supported.",
+        "err_corrupt": "The file is damaged and couldn't be read.",
+        "err_encrypted": "This document is password-protected. Remove the password in your office app first."
+      }
     }
   }
 }

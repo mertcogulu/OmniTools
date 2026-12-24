@@ -1269,3 +1269,28 @@ bsdtar and Python's zipfile, and archives made by 7-Zip are test fixtures. Extra
 and the CRC, and refuses PKWARE strong encryption. File names stay readable, as the ZIP format
 requires, and the page says so. The archive is built in memory without ZIP64, so input is capped
 at 1 GB.
+
+## D-100 — Remove photo location and document metadata (2026-12-25)
+
+**Tools:** T396 `remove-image-location-metadata`, T397 `remove-document-metadata`.
+
+- **Location only, byte for byte.** T396 complements Remove EXIF metadata (which drops everything).
+  It removes the EXIF GPS IFD in place (the pointer is dropped from IFD0, the GPS entries and their
+  values are zeroed, so block lengths and offsets of other tags stay valid), blanks GPS properties
+  in XMP with spaces (packet length unchanged) and, by default, blanks place names in XMP and the
+  IPTC-IIM city, sublocation, province and country datasets. PNG chunk CRCs are recomputed. Pixels
+  and all other metadata are copied unchanged, so there is no quality loss. Compressed XMP (PNG
+  zTXt-style iTXt) and JPEG extended XMP can't be edited in place; the tool says so and points to
+  Remove EXIF metadata.
+- **Document properties, not content.** T397 rewrites only `docProps/core.xml`, the private fields
+  of `docProps/app.xml` (Company, Manager, Template, TotalTime, HyperlinkBase, Application,
+  AppVersion, DocSecurity; statistics stay), `docProps/custom.xml` (removed with its relationship
+  and content-type override), Apple's `docProps/meta.xml`, and ODF `meta.xml`. The preview
+  thumbnail is removed by default. Every other part is copied unchanged; ODF keeps `mimetype` first
+  and stored. Title and subject can be kept. Names in comments and tracked changes are content: the
+  tool lists them and asks the user to resolve them in their office app instead of editing
+  documents it can't render. Password-protected (OLE) and legacy .doc/.xls files are refused with
+  a clear reason.
+- **Verification.** Unit tests on built JPEG/DOCX/ODT files; a DOCX written by macOS `textutil`
+  was cleaned and read back by `textutil` with its text intact.
+

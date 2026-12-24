@@ -19125,6 +19125,111 @@
         "fail_unsupported": "“{name}” bu aracın açamadığı bir sıkıştırma yöntemi veya şifreleme kullanıyor.",
         "fail_corrupt": "“{name}” hasarlı ve çıkarılamadı."
       }
+    },
+    "remove-image-location-metadata": {
+      "name": "Fotoğraflardan konumu sil",
+      "short": "Fotoğraflardan GPS konumunu silin, gerisini koruyun.",
+      "metaTitle": "Fotoğraftan GPS konumu silme — ücretsiz, gizli",
+      "metaDescription": "JPEG, PNG ve WebP fotoğraflardan GPS koordinatlarını ve yer adlarını tarayıcınızda silin; kamera bilgileri, tarihler ve görüntü kalitesi korunur. Toplu işlem, yükleme yok.",
+      "keywords": [
+        "fotoğraftan gps silme",
+        "fotoğraf konum silme",
+        "coğrafi etiket kaldırma",
+        "fotoğraf konumu kaldırma",
+        "exif gps silme"
+      ],
+      "howTo": [
+        "Bir veya daha fazla fotoğraf ekleyin.",
+        "Yer adlarının da silinip silinmeyeceğini seçin.",
+        "Konumsuz fotoğrafları indirin."
+      ],
+      "faq": [
+        {
+          "q": "Dosyalarım yükleniyor mu?",
+          "a": "Hayır. Dosyalar tarayıcınızda okunur ve yeniden yazılır; cihazınızdan hiç çıkmaz ve saklanmaz."
+        },
+        {
+          "q": "Fotoğrafta başka neler kalır?",
+          "a": "Geri kalan her şey: kamera modeli, çekim tarihi, yön, renk profili ve görüntünün kendisi bayt bayt kopyalanır."
+        },
+        {
+          "q": "Görüntü yeniden kodlanıyor mu?",
+          "a": "Hayır. Yalnızca konum alanları boşaltılır veya çıkarılır; kalite kaybı olmaz."
+        },
+        {
+          "q": "Konum nerede saklanır?",
+          "a": "EXIF GPS etiketlerinde, bazen de XMP veya IPTC'de. Bu araç üçünü de temizler."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Fotoğrafları buraya bırakın",
+        "addFiles": "Fotoğraf seç",
+        "hint": "JPEG, PNG veya WebP. Yalnızca konum silinir; kamera, tarih ve diğer bilgiler kalır.",
+        "places": "Yer adlarını da sil (şehir, ülke, konum)",
+        "keepsNote": "Görüntü pikselleri ve diğer meta veriler bayt bayt kopyalanır; kalite değişmez.",
+        "summary": "Fotoğraf: {n} · konumu silinen: {cleaned}",
+        "clear": "Temizle",
+        "downloadOne": "Fotoğrafı indir",
+        "downloadZip": "{n} fotoğrafı indir (ZIP)",
+        "wasAt": "Konum: {coords}",
+        "removed": "{n} konum alanı silindi.",
+        "noLocation": "Konum bulunamadı. Dosya değişmedi.",
+        "untouched": "Konum, bu aracın düzenleyemediği {what} içinde kalmış olabilir. Hepsini silmek için EXIF meta verilerini kaldır aracını kullanın.",
+        "notSupported": "JPEG, PNG veya WebP dosyası değil ya da dosya hasarlı."
+      }
+    },
+    "remove-document-metadata": {
+      "name": "Belge meta verilerini sil",
+      "short": "Office ve OpenDocument dosyalarından yazar, şirket ve diğer gizli özellikleri silin.",
+      "metaTitle": "Word, Excel, PowerPoint dosyalarından meta veri silme — ücretsiz",
+      "metaDescription": "DOCX, XLSX, PPTX ve OpenDocument dosyalarındaki yazar, son düzenleyen, şirket, şablon, düzenleme süresi ve özel özellikleri tarayıcınızda görün ve silin. İçeriğe dokunulmaz.",
+      "keywords": [
+        "belge meta verisi silme",
+        "word yazar adı silme",
+        "docx meta veri temizleme",
+        "office dosya özellikleri temizleme",
+        "excel gizli veri silme"
+      ],
+      "howTo": [
+        "Bir belge ekleyin.",
+        "İçerdiği özellikleri inceleyin.",
+        "Silin ve temiz kopyayı indirin."
+      ],
+      "faq": [
+        {
+          "q": "Dosyalarım yükleniyor mu?",
+          "a": "Hayır. Dosyalar tarayıcınızda okunur ve yeniden yazılır; cihazınızdan hiç çıkmaz ve saklanmaz."
+        },
+        {
+          "q": "Neler silinir?",
+          "a": "Yazar, son değiştiren, şirket, yönetici, şablon, toplam düzenleme süresi, tarihler, düzeltme numarası, özel özellikler ve isteğe bağlı olarak önizleme resmi."
+        },
+        {
+          "q": "Belgem değişir mi?",
+          "a": "Yalnızca özellik bölümleri yeniden yazılır. Metin, biçim, resimler ve formüller değişmeden kopyalanır."
+        },
+        {
+          "q": "Yorumlar ve izlenen değişiklikler ne olacak?",
+          "a": "Bunlar meta veri değil, içeriktir. Adlar orada geçiyorsa araç sizi uyarır; ofis uygulamanızda silebilirsiniz."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Belgeyi buraya bırakın",
+        "addFile": "Belge seç",
+        "hint": "Word, Excel ve PowerPoint (DOCX, XLSX, PPTX) veya OpenDocument (ODT, ODS, ODP, ODG).",
+        "found": "{name}: {n} özellik bulundu.",
+        "tableLabel": "Belge özellikleri",
+        "property": "Özellik",
+        "value": "Değer",
+        "keepTitle": "Başlığı ve konuyu koru",
+        "removeThumbnail": "İlk sayfanın önizleme resmini sil",
+        "reviewers": "Adlar yorumlarda veya izlenen değişikliklerde de geçiyor ({names}). Bunlar içeriğin parçasıdır: ofis uygulamanızda kabul edin veya silin.",
+        "clean": "Meta verileri sil ve indir",
+        "done": "Tamam: {n} özellik silindi. İçerik ve düzen değişmedi.",
+        "err_not_document": "Bu bir DOCX, XLSX, PPTX veya OpenDocument dosyası değil. Eski .doc ve .xls dosyaları desteklenmez.",
+        "err_corrupt": "Dosya hasarlı ve okunamadı.",
+        "err_encrypted": "Bu belge parola korumalı. Önce ofis uygulamanızda parolayı kaldırın."
+      }
     }
   }
 }
