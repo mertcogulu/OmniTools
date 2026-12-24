@@ -19459,6 +19459,293 @@
         "tryAgain": "Yeniden dene",
         "checkAnswers": "Yanıtları kontrol et ({n} / {total} yanıtlandı)"
       }
+    },
+    "weekly-planner": {
+      "name": "Haftalık planlayıcı",
+      "short": "Her gün için bir kutu ve not alanı olan haftalık planlayıcı yazdırın.",
+      "metaTitle": "Yazdırılabilir haftalık planlayıcı — ücretsiz, A4 veya Letter",
+      "metaDescription": "Herhangi bir hafta için yazdırılabilir haftalık planlayıcı: tarihli yedi çizgili gün kutusu, not kutusu, isteğe bağlı önceden doldurulmuş planlar, pazartesi veya pazar başlangıcı. Yazdırın veya PDF olarak kaydedin.",
+      "keywords": [
+        "haftalık planlayıcı yazdır",
+        "haftalık plan pdf",
+        "haftalık program şablonu",
+        "yazdırılabilir haftalık takvim",
+        "haftalık yapılacaklar listesi"
+      ],
+      "howTo": [
+        "Haftayı ve kaç hafta yazdırılacağını seçin.",
+        "İsterseniz her gün için planları doldurun.",
+        "Yazdırın veya PDF olarak kaydedin."
+      ],
+      "faq": [
+        {
+          "q": "Yazdıklarım bir yere yükleniyor mu?",
+          "a": "Hayır. Sayfa tarayıcınızda hazırlanır ve yazdırılır; hiçbir şey gönderilmez veya kaydedilmez."
+        },
+        {
+          "q": "Nasıl PDF alırım?",
+          "a": "Yazdır'ı seçin ve yazıcı olarak “PDF olarak kaydet”i seçin. Tarayıcınız gösteriyorsa kenar boşluklarını “yok” yapın, üst ve alt bilgileri kapatın."
+        },
+        {
+          "q": "Birden fazla haftayı birlikte yazdırabilir miyim?",
+          "a": "Evet, her sayfada bir hafta olmak üzere art arda 12 haftaya kadar."
+        },
+        {
+          "q": "Kendi dilimde çalışıyor mu?",
+          "a": "Gün ve ay adları sayfa diline göre yazılır; yazdığınız her metin gördüğünüz gibi basılır."
+        }
+      ],
+      "ui": {
+        "print": "Yazdır veya PDF olarak kaydet",
+        "pages": "Sayfa: {n}",
+        "printHint": "Dosya almak için yazdırma penceresinde “PDF olarak kaydet”i seçin. En iyi sonuç için kenar boşluklarını kaldırın, üst ve alt bilgileri kapatın.",
+        "paper": "Kâğıt",
+        "firstDay": "Hafta başlangıcı",
+        "preview": "Baskı önizlemesi",
+        "title": "Başlık",
+        "date": "Tarih",
+        "notes": "Notlar",
+        "defaultTitle": "Haftalık plan",
+        "weekOf": "Hafta",
+        "weeks": "Hafta sayısı",
+        "prefill": "İlk hafta için planları doldurun (isteğe bağlı)"
+      }
+    },
+    "daily-task-checklist": {
+      "name": "Günlük görev listesi",
+      "short": "Onay kutulu günlük yapılacaklar listesi, saatlik program ve notlar yazdırın.",
+      "metaTitle": "Yazdırılabilir günlük yapılacaklar listesi ve program — ücretsiz",
+      "metaDescription": "Yazdırılabilir günlük kontrol listesi: onay kutulu görevleriniz, doldurulacak boş satırlar, saatlik program ve not kutusu. Tek gün veya bir aylık sayfa yazdırın.",
+      "keywords": [
+        "günlük kontrol listesi yazdır",
+        "günlük yapılacaklar pdf",
+        "günlük planlayıcı şablonu",
+        "yazdırılabilir görev listesi",
+        "saatlik program yazdır"
+      ],
+      "howTo": [
+        "Görevlerinizi her satıra bir tane yazın.",
+        "Program saatlerini ve gün sayısını seçin.",
+        "Yazdırın veya PDF olarak kaydedin."
+      ],
+      "faq": [
+        {
+          "q": "Yazdıklarım bir yere yükleniyor mu?",
+          "a": "Hayır. Sayfa tarayıcınızda hazırlanır ve yazdırılır; hiçbir şey gönderilmez veya kaydedilmez."
+        },
+        {
+          "q": "Nasıl PDF alırım?",
+          "a": "Yazdır'ı seçin ve yazıcı olarak “PDF olarak kaydet”i seçin. Tarayıcınız gösteriyorsa kenar boşluklarını “yok” yapın, üst ve alt bilgileri kapatın."
+        },
+        {
+          "q": "Aynı görevleri her gün tekrarlayabilir miyim?",
+          "a": "Evet. Gün sayısını ayarlayın; her sayfa aynı görevlerle sonraki tarihi alır."
+        },
+        {
+          "q": "Program 12 mi 24 saat mi?",
+          "a": "Sayfa diline uyar: İngilizcede 12 saat, Türkçe ve Rusçada 24 saat."
+        }
+      ],
+      "ui": {
+        "print": "Yazdır veya PDF olarak kaydet",
+        "pages": "Sayfa: {n}",
+        "printHint": "Dosya almak için yazdırma penceresinde “PDF olarak kaydet”i seçin. En iyi sonuç için kenar boşluklarını kaldırın, üst ve alt bilgileri kapatın.",
+        "paper": "Kâğıt",
+        "firstDay": "Hafta başlangıcı",
+        "preview": "Baskı önizlemesi",
+        "title": "Başlık",
+        "date": "Tarih",
+        "notes": "Notlar",
+        "defaultTitle": "Bugün",
+        "days": "Gün sayısı",
+        "tasks": "Görevler",
+        "taskList": "Yazdırılacak görevler",
+        "taskHint": "Her satıra bir görev. Sayfanın geri kalanı boş onay kutularıyla dolar.",
+        "sampleTasks": "E-postaları kontrol et\nGünü planla\nEgzersiz\n20 sayfa oku",
+        "schedule": "Program",
+        "showSchedule": "Saatlik program",
+        "fromHour": "Başlangıç saati",
+        "toHour": "Bitiş saati",
+        "showNotes": "Not kutusu"
+      }
+    },
+    "habit-tracker": {
+      "name": "Alışkanlık takibi",
+      "short": "Alışkanlıklarınızla aylık alışkanlık takip tablosu yazdırın.",
+      "metaTitle": "Yazdırılabilir alışkanlık takibi — aylık tablo, ücretsiz",
+      "metaDescription": "Yazdırılabilir aylık alışkanlık takibi: yanda alışkanlıklarınız, karşısında ayın her günü, hafta sonları gölgeli. Bir ay veya tüm yılı yazdırın.",
+      "keywords": [
+        "alışkanlık takibi yazdır",
+        "aylık alışkanlık takibi pdf",
+        "alışkanlık çizelgesi",
+        "günlük alışkanlık tablosu",
+        "hedef takip çizelgesi"
+      ],
+      "howTo": [
+        "Alışkanlıklarınızı her satıra bir tane yazın.",
+        "Ayı ve kaç ay yazdırılacağını seçin.",
+        "Yazdırın ve alışkanlığı sürdürdüğünüz her gün bir kutuyu işaretleyin."
+      ],
+      "faq": [
+        {
+          "q": "Yazdıklarım bir yere yükleniyor mu?",
+          "a": "Hayır. Sayfa tarayıcınızda hazırlanır ve yazdırılır; hiçbir şey gönderilmez veya kaydedilmez."
+        },
+        {
+          "q": "Nasıl PDF alırım?",
+          "a": "Yazdır'ı seçin ve yazıcı olarak “PDF olarak kaydet”i seçin. Tarayıcınız gösteriyorsa kenar boşluklarını “yok” yapın, üst ve alt bilgileri kapatın."
+        },
+        {
+          "q": "Kaç alışkanlık sığar?",
+          "a": "Sayfa başına 25'e kadar; daha az olduğunda satırlar uzar."
+        },
+        {
+          "q": "Tüm yılı yazdırabilir miyim?",
+          "a": "Evet. 12 ay seçin; her ay doğru gün sayısıyla kendi sayfasını alır."
+        }
+      ],
+      "ui": {
+        "print": "Yazdır veya PDF olarak kaydet",
+        "pages": "Sayfa: {n}",
+        "printHint": "Dosya almak için yazdırma penceresinde “PDF olarak kaydet”i seçin. En iyi sonuç için kenar boşluklarını kaldırın, üst ve alt bilgileri kapatın.",
+        "paper": "Kâğıt",
+        "firstDay": "Hafta başlangıcı",
+        "preview": "Baskı önizlemesi",
+        "title": "Başlık",
+        "date": "Tarih",
+        "notes": "Notlar",
+        "sheetTitle": "Alışkanlık takibi",
+        "month": "Ay",
+        "months": "Ay sayısı",
+        "habits": "Alışkanlıklar",
+        "habitHint": "Her satıra bir alışkanlık, en fazla 25.",
+        "sampleHabits": "8 bardak su iç\n30 dakika yürü\nKitap oku\n22:00'den sonra telefon yok",
+        "blankRows": "Ek boş satır",
+        "habit": "Alışkanlık"
+      }
+    },
+    "cornell-notes-template": {
+      "name": "Cornell not şablonu",
+      "short": "İpucu, not ve özet alanları olan Cornell not sayfaları yazdırın.",
+      "metaTitle": "Yazdırılabilir Cornell not şablonu — ücretsiz, çizgili",
+      "metaDescription": "Yazdırılabilir Cornell not sayfaları: ders, konu ve tarih alanları, ipucu sütunu, not alanı ve özet kutusu; dar veya geniş çizgi aralığı. Yazdırın veya PDF olarak kaydedin.",
+      "keywords": [
+        "cornell not şablonu",
+        "cornell not alma pdf",
+        "yazdırılabilir not şablonu",
+        "cornell yöntemi kâğıdı",
+        "ders notu şablonu"
+      ],
+      "howTo": [
+        "İsterseniz ders, konu ve tarihi doldurun.",
+        "Çizgi aralığını, ipucu sütunu genişliğini ve özet boyutunu seçin.",
+        "İhtiyacınız kadar sayfa yazdırın."
+      ],
+      "faq": [
+        {
+          "q": "Yazdıklarım bir yere yükleniyor mu?",
+          "a": "Hayır. Sayfa tarayıcınızda hazırlanır ve yazdırılır; hiçbir şey gönderilmez veya kaydedilmez."
+        },
+        {
+          "q": "Nasıl PDF alırım?",
+          "a": "Yazdır'ı seçin ve yazıcı olarak “PDF olarak kaydet”i seçin. Tarayıcınız gösteriyorsa kenar boşluklarını “yok” yapın, üst ve alt bilgileri kapatın."
+        },
+        {
+          "q": "Cornell yöntemi nasıl işler?",
+          "a": "Derste sağ tarafa not alın, sonra ipucu sütununa sorular ve anahtar kelimeler yazın, sayfayı alttaki özetle toparlayın."
+        },
+        {
+          "q": "Alanları boş bırakabilir miyim?",
+          "a": "Evet. Boş alanlar elle doldurulacak çizgiler olarak basılır."
+        }
+      ],
+      "ui": {
+        "print": "Yazdır veya PDF olarak kaydet",
+        "pages": "Sayfa: {n}",
+        "printHint": "Dosya almak için yazdırma penceresinde “PDF olarak kaydet”i seçin. En iyi sonuç için kenar boşluklarını kaldırın, üst ve alt bilgileri kapatın.",
+        "paper": "Kâğıt",
+        "firstDay": "Hafta başlangıcı",
+        "preview": "Baskı önizlemesi",
+        "title": "Başlık",
+        "date": "Tarih",
+        "notes": "Notlar",
+        "subject": "Ders",
+        "topic": "Konu",
+        "pageCount": "Sayfa sayısı",
+        "lines": "Çizgiler",
+        "lines_college": "Dar aralık (7,1 mm)",
+        "lines_wide": "Geniş aralık (8,7 mm)",
+        "lines_none": "Çizgisiz",
+        "cueWidth": "İpucu sütunu",
+        "cue_narrow": "Dar",
+        "cue_wide": "Geniş",
+        "summaryHeight": "Özet alanı",
+        "summary_short": "Kısa",
+        "summary_tall": "Uzun",
+        "cues": "İpuçları / sorular",
+        "notesArea": "Notlar",
+        "summary": "Özet"
+      }
+    },
+    "printable-calendar": {
+      "name": "Yazdırılabilir takvim",
+      "short": "Kendi etkinliklerinizle aylık veya yıllık takvim yazdırın.",
+      "metaTitle": "Yazdırılabilir takvim — her ay veya yıl, ücretsiz, A4 veya Letter",
+      "metaDescription": "Herhangi bir ay veya yıl için yazdırılabilir takvim: tek ay, her sayfada bir ay veya tüm yıl tek sayfada; hafta numaraları, pazartesi veya pazar başlangıcı ve kendi etkinlikleriniz.",
+      "keywords": [
+        "yazdırılabilir takvim",
+        "aylık takvim pdf",
+        "yıllık takvim yazdır",
+        "2027 takvimi",
+        "hafta numaralı takvim"
+      ],
+      "howTo": [
+        "Düzeni, yılı ve ayı seçin.",
+        "İsterseniz her satıra bir etkinlik ekleyin.",
+        "Yazdırın veya PDF olarak kaydedin."
+      ],
+      "faq": [
+        {
+          "q": "Yazdıklarım bir yere yükleniyor mu?",
+          "a": "Hayır. Sayfa tarayıcınızda hazırlanır ve yazdırılır; hiçbir şey gönderilmez veya kaydedilmez."
+        },
+        {
+          "q": "Nasıl PDF alırım?",
+          "a": "Yazdır'ı seçin ve yazıcı olarak “PDF olarak kaydet”i seçin. Tarayıcınız gösteriyorsa kenar boşluklarını “yok” yapın, üst ve alt bilgileri kapatın."
+        },
+        {
+          "q": "Resmî tatiller dahil mi?",
+          "a": "Hayır. İhtiyacınız olan tarihleri etkinlik olarak ekleyin; gün kutularına basılır."
+        },
+        {
+          "q": "Hafta numaraları nasıl sayılır?",
+          "a": "ISO 8601: haftalar pazartesi başlar ve 1. hafta yılın ilk perşembesini içerir."
+        }
+      ],
+      "ui": {
+        "print": "Yazdır veya PDF olarak kaydet",
+        "pages": "Sayfa: {n}",
+        "printHint": "Dosya almak için yazdırma penceresinde “PDF olarak kaydet”i seçin. En iyi sonuç için kenar boşluklarını kaldırın, üst ve alt bilgileri kapatın.",
+        "paper": "Kâğıt",
+        "firstDay": "Hafta başlangıcı",
+        "preview": "Baskı önizlemesi",
+        "title": "Başlık",
+        "date": "Tarih",
+        "notes": "Notlar",
+        "view": "Düzen",
+        "view_month": "Tek ay",
+        "view_months": "Tüm yıl, her sayfada bir ay",
+        "view_year": "Tüm yıl tek sayfada",
+        "year": "Yıl",
+        "month": "Ay",
+        "orientation": "Yön",
+        "landscape": "Yatay",
+        "portrait": "Dikey",
+        "weekNumbers": "ISO hafta numaralarını göster",
+        "events": "Etkinlikler (isteğe bağlı)",
+        "eventHint": "Her satıra bir tane: 2026-12-31 Yılbaşı gecesi veya her yıl için 12-31 Doğum günü.",
+        "badEvents": "{n} satır okunamadı. YYYY-AA-GG veya AA-GG, ardından metni yazın."
+      }
     }
   }
 }
