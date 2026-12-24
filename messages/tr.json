@@ -16929,6 +16929,400 @@
         "taskDone": "Tamamlandı",
         "taskTodo": "Tamamlanmadı"
       }
+    },
+    "stl-to-obj": {
+      "name": "STL'den OBJ'ye",
+      "short": "Bir STL modelini ortak köşeli OBJ'ye dönüştürün.",
+      "metaTitle": "STL'den OBJ'ye dönüştürücü — ücretsiz, tarayıcınızda",
+      "metaDescription": "ASCII veya ikili STL dosyalarını OBJ'ye dönüştürün. Aynı köşeler ortak noktalarda birleştirilir; OBJ daha küçük ve düzenlemesi kolay olur. Ücretsiz, gizli, yükleme yok.",
+      "keywords": [
+        "stl obj dönüştürme",
+        "stl'den obj'ye",
+        "stl dönüştürücü",
+        "stl obj",
+        "3d dosya dönüştürücü"
+      ],
+      "howTo": [
+        "Bir STL dosyası seçin.",
+        "Köşe ve üçgen sayısını kontrol edin.",
+        "OBJ'yi indirin."
+      ],
+      "faq": [
+        {
+          "q": "Modelim yükleniyor mu?",
+          "a": "Hayır. Dosya tarayıcınızda okunur ve işlenir; cihazınızdan hiç çıkmaz."
+        },
+        {
+          "q": "Renkler veya dokular korunuyor mu?",
+          "a": "STL'de doku yoktur; OBJ yalnızca geometri içerir: köşeler ve üçgen yüzler."
+        },
+        {
+          "q": "OBJ'de neden daha az köşe var?",
+          "a": "STL her köşeyi her üçgen için tekrarlar; OBJ her noktayı bir kez saklar ve ona başvurur."
+        },
+        {
+          "q": "Birimler değişiyor mu?",
+          "a": "Hayır. Koordinatlar olduğu gibi kopyalanır; iki biçim de birim saklamaz."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Bir STL veya OBJ dosyası seçin",
+        "hint": "ASCII veya ikili STL ya da OBJ. Cihazınızda işlenir.",
+        "reading": "Model okunuyor…",
+        "tooLarge": "Dosya {size} boyutundan büyük.",
+        "another": "Başka dosya seç",
+        "triangleCount": "{n} üçgen",
+        "modelUnit": "Model birimi",
+        "unit_mm": "Milimetre",
+        "unit_cm": "Santimetre",
+        "unit_m": "Metre",
+        "unit_in": "İnç",
+        "errors": {
+          "empty": "Dosyada üçgen yok.",
+          "not_stl": "Bu bir STL dosyasına benzemiyor.",
+          "not_obj": "Bu OBJ dosyasında yüz bulunamadı.",
+          "truncated": "Dosya eksik veya bozuk.",
+          "bad_index": "Bir yüz, var olmayan bir köşeye başvuruyor."
+        },
+        "summary": "{vertices} benzersiz köşe · {triangles} üçgen",
+        "download": "OBJ indir",
+        "note": "Koordinatlar, STL'nin 32 bit sayılarının hassasiyeti olan 7 anlamlı basamakla yazılır."
+      }
+    },
+    "obj-to-stl": {
+      "name": "OBJ'den STL'ye",
+      "short": "Bir OBJ modelini 3B baskı için ikili veya ASCII STL'ye dönüştürün.",
+      "metaTitle": "OBJ'den STL'ye dönüştürücü — ikili veya ASCII STL",
+      "metaDescription": "OBJ dosyalarını dilimleyiciler ve 3B baskı için STL'ye dönüştürün. Çokgenler üçgenlere bölünür, normaller hesaplanır; kompakt ikili veya okunabilir ASCII STL seçebilirsiniz. Ücretsiz ve gizli.",
+      "keywords": [
+        "obj stl dönüştürme",
+        "obj'den stl'ye",
+        "obj dönüştürücü",
+        "obj stl 3b baskı",
+        "çevrimiçi obj stl"
+      ],
+      "howTo": [
+        "Bir OBJ dosyası seçin.",
+        "İkili veya ASCII STL seçin.",
+        "STL'yi indirin."
+      ],
+      "faq": [
+        {
+          "q": "Modelim yükleniyor mu?",
+          "a": "Hayır. Dosya tarayıcınızda okunur ve işlenir; cihazınızdan hiç çıkmaz."
+        },
+        {
+          "q": "Dörtgenlere ve çokgenlere ne olur?",
+          "a": "İlk köşelerinden üçgenlere bölünürler; düz ve dışbükey yüzler için doğrudur."
+        },
+        {
+          "q": "İkili mi ASCII mi?",
+          "a": "İkili yaklaşık beş kat küçüktür ve her dilimleyicide çalışır; ASCII okunabilir metindir."
+        },
+        {
+          "q": "Malzemeler ve dokular korunuyor mu?",
+          "a": "Hayır. STL yalnızca üçgen saklar; .mtl malzemeleri ve doku koordinatları atılır."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Bir STL veya OBJ dosyası seçin",
+        "hint": "ASCII veya ikili STL ya da OBJ. Cihazınızda işlenir.",
+        "reading": "Model okunuyor…",
+        "tooLarge": "Dosya {size} boyutundan büyük.",
+        "another": "Başka dosya seç",
+        "triangleCount": "{n} üçgen",
+        "modelUnit": "Model birimi",
+        "unit_mm": "Milimetre",
+        "unit_cm": "Santimetre",
+        "unit_m": "Metre",
+        "unit_in": "İnç",
+        "errors": {
+          "empty": "Dosyada üçgen yok.",
+          "not_stl": "Bu bir STL dosyasına benzemiyor.",
+          "not_obj": "Bu OBJ dosyasında yüz bulunamadı.",
+          "truncated": "Dosya eksik veya bozuk.",
+          "bad_index": "Bir yüz, var olmayan bir köşeye başvuruyor."
+        },
+        "summary": "{vertices} köşe · {triangles} üçgen",
+        "format": "STL biçimi",
+        "binary": "İkili (daha küçük)",
+        "ascii": "ASCII (metin)",
+        "download": "STL indir",
+        "note": "Yüz normalleri köşe sırasından hesaplanır (saat yönünün tersindeki yüzler dışa bakar)."
+      }
+    },
+    "3d-model-dimensions": {
+      "name": "3B model boyutları",
+      "short": "Bir STL veya OBJ modelinin genişlik, derinlik ve yüksekliğini ölçün.",
+      "metaTitle": "3B model boyutları — STL ve OBJ ölçüsü",
+      "metaDescription": "Bir STL veya OBJ modelinin boyutunu milimetre, santimetre ve inç olarak görün; hedef boyuta ulaşmak için gereken ölçeği hesaplayın ve ölçeklenmiş STL'yi indirin. Ücretsiz ve gizli.",
+      "keywords": [
+        "stl boyutları",
+        "3b model boyutu",
+        "stl ölçme",
+        "obj boyutları",
+        "stl ölçekleme"
+      ],
+      "howTo": [
+        "Bir STL veya OBJ dosyası seçin.",
+        "Modelin yapıldığı birimi seçin.",
+        "İsterseniz hedef boyut girip ölçeği ve ölçeklenmiş STL'yi alın."
+      ],
+      "faq": [
+        {
+          "q": "Modelim yükleniyor mu?",
+          "a": "Hayır. Dosya tarayıcınızda okunur ve işlenir; cihazınızdan hiç çıkmaz."
+        },
+        {
+          "q": "Dosyam hangi birimi kullanıyor?",
+          "a": "STL ve OBJ birim saklamaz. 3B baskı modellerinin çoğu milimetredir; bazı araçlar metre veya inç kullanır."
+        },
+        {
+          "q": "Boyut nasıl ölçülüyor?",
+          "a": "Modelin sınırlayıcı kutusunun X, Y ve Z eksenleri boyunca."
+        },
+        {
+          "q": "Ölçeklenen model bozuluyor mu?",
+          "a": "Hayır. Üç eksen de aynı oranla ölçeklenir."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Bir STL veya OBJ dosyası seçin",
+        "hint": "ASCII veya ikili STL ya da OBJ. Cihazınızda işlenir.",
+        "reading": "Model okunuyor…",
+        "tooLarge": "Dosya {size} boyutundan büyük.",
+        "another": "Başka dosya seç",
+        "triangleCount": "{n} üçgen",
+        "modelUnit": "Model birimi",
+        "unit_mm": "Milimetre",
+        "unit_cm": "Santimetre",
+        "unit_m": "Metre",
+        "unit_in": "İnç",
+        "errors": {
+          "empty": "Dosyada üçgen yok.",
+          "not_stl": "Bu bir STL dosyasına benzemiyor.",
+          "not_obj": "Bu OBJ dosyasında yüz bulunamadı.",
+          "truncated": "Dosya eksik veya bozuk.",
+          "bad_index": "Bir yüz, var olmayan bir köşeye başvuruyor."
+        },
+        "sizeXYZ": "Boyut (X × Y × Z)",
+        "longest": "En uzun kenar",
+        "footprint": "Taban alanı (X × Y)",
+        "scaleAxis": "Şu ekseni ölçekle",
+        "target": "ölçüsü",
+        "scaleResult": "Ölçek %{percent} → {dims}",
+        "downloadScaled": "Ölçeklenmiş STL indir",
+        "note": "Boyutlar tüm köşelerin eksenlere hizalı sınırlayıcı kutusundan gelir."
+      }
+    },
+    "mesh-triangle-counter": {
+      "name": "Ağ üçgen sayacı",
+      "short": "Üçgenleri ve köşeleri sayın, ağın kapalı (su geçirmez) olup olmadığını kontrol edin.",
+      "metaTitle": "Ağ üçgen sayacı — poligon sayısı ve kapalılık kontrolü",
+      "metaDescription": "Bir STL veya OBJ modelinin üçgen, köşe ve kenar sayılarını görün, 3B baskı için kapalı olup olmadığını kontrol edin, yüzey alanını ve hacmini öğrenin. Ücretsiz ve gizli.",
+      "keywords": [
+        "üçgen sayısı",
+        "stl poligon sayısı",
+        "su geçirmezlik kontrolü",
+        "ağ analizi",
+        "stl denetleyici"
+      ],
+      "howTo": [
+        "Bir STL veya OBJ dosyası seçin.",
+        "Sayıları ve kapalılık kontrolünü okuyun.",
+        "Alan ve hacim için model birimini seçin."
+      ],
+      "faq": [
+        {
+          "q": "Modelim yükleniyor mu?",
+          "a": "Hayır. Dosya tarayıcınızda okunur ve işlenir; cihazınızdan hiç çıkmaz."
+        },
+        {
+          "q": "Kapalı (su geçirmez) ne demek?",
+          "a": "Her kenarı tam iki üçgen paylaşır; yüzey kapalıdır. Dilimleyiciler içeriyi bilmek için buna ihtiyaç duyar."
+        },
+        {
+          "q": "Açık ve manifold olmayan kenar nedir?",
+          "a": "Açık kenar tek üçgene aittir (delik); manifold olmayan kenar üç veya daha fazla üçgene aittir (çakışan yüzeyler)."
+        },
+        {
+          "q": "Hacim nasıl hesaplanıyor?",
+          "a": "Kapalı yüzeyden diverjans teoremiyle; açık ağlarda yalnızca yaklaşıktır."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Bir STL veya OBJ dosyası seçin",
+        "hint": "ASCII veya ikili STL ya da OBJ. Cihazınızda işlenir.",
+        "reading": "Model okunuyor…",
+        "tooLarge": "Dosya {size} boyutundan büyük.",
+        "another": "Başka dosya seç",
+        "triangleCount": "{n} üçgen",
+        "modelUnit": "Model birimi",
+        "unit_mm": "Milimetre",
+        "unit_cm": "Santimetre",
+        "unit_m": "Metre",
+        "unit_in": "İnç",
+        "errors": {
+          "empty": "Dosyada üçgen yok.",
+          "not_stl": "Bu bir STL dosyasına benzemiyor.",
+          "not_obj": "Bu OBJ dosyasında yüz bulunamadı.",
+          "truncated": "Dosya eksik veya bozuk.",
+          "bad_index": "Bir yüz, var olmayan bir köşeye başvuruyor."
+        },
+        "watertight": "Kapalı: ağ su geçirmez.",
+        "notWatertight": "Kapalı değil: {open} açık ve {nonManifold} manifold olmayan kenar.",
+        "triangles": "Üçgen",
+        "vertices": "Benzersiz köşe",
+        "edges": "Kenar",
+        "objects": "Nesne veya grup",
+        "openEdges": "Açık kenar",
+        "nonManifold": "Manifold olmayan kenar",
+        "degenerate": "Sıfır alanlı üçgen",
+        "area": "Yüzey alanı",
+        "volume": "Hacim",
+        "note": "Koordinatları tam olarak eşit olan köşeler aynı sayılır."
+      }
+    },
+    "3d-bounding-box-calculator": {
+      "name": "3B sınırlayıcı kutu hesaplayıcı",
+      "short": "Bir STL veya OBJ modelinin sınırlayıcı kutusunu, merkezini ve boyutunu bulun.",
+      "metaTitle": "STL ve OBJ için 3B sınırlayıcı kutu hesaplayıcı",
+      "metaDescription": "Bir STL veya OBJ modelinin sınırlayıcı kutusunun en küçük ve en büyük köşelerini, merkezini, boyutunu ve köşegenini görün; orijine taşınmış veya ortalanmış bir kopyasını indirin. Ücretsiz ve gizli.",
+      "keywords": [
+        "stl sınırlayıcı kutu",
+        "3b sınırlayıcı kutu",
+        "model merkezi",
+        "stl orijin",
+        "stl ortalama"
+      ],
+      "howTo": [
+        "Bir STL veya OBJ dosyası seçin.",
+        "Köşeleri, merkezi, boyutu ve köşegeni okuyun.",
+        "Orijine taşınmış veya ortalanmış kopyayı indirin."
+      ],
+      "faq": [
+        {
+          "q": "Modelim yükleniyor mu?",
+          "a": "Hayır. Dosya tarayıcınızda okunur ve işlenir; cihazınızdan hiç çıkmaz."
+        },
+        {
+          "q": "Sınırlayıcı kutu nedir?",
+          "a": "Tüm köşeleri içeren, X, Y ve Z eksenlerine hizalı en küçük kutu."
+        },
+        {
+          "q": "“Doluluk” ne demek?",
+          "a": "Model hacminin kutunun ne kadarını kapladığı; paketleme veya malzeme tahmini için kullanışlıdır."
+        },
+        {
+          "q": "Model neden orijine taşınır?",
+          "a": "Bazı araçlar modeli koordinatlarına göre yerleştirir; 0, 0, 0'dan başlamak modeli baskı tablasının köşesine koyar."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Bir STL veya OBJ dosyası seçin",
+        "hint": "ASCII veya ikili STL ya da OBJ. Cihazınızda işlenir.",
+        "reading": "Model okunuyor…",
+        "tooLarge": "Dosya {size} boyutundan büyük.",
+        "another": "Başka dosya seç",
+        "triangleCount": "{n} üçgen",
+        "modelUnit": "Model birimi",
+        "unit_mm": "Milimetre",
+        "unit_cm": "Santimetre",
+        "unit_m": "Metre",
+        "unit_in": "İnç",
+        "errors": {
+          "empty": "Dosyada üçgen yok.",
+          "not_stl": "Bu bir STL dosyasına benzemiyor.",
+          "not_obj": "Bu OBJ dosyasında yüz bulunamadı.",
+          "truncated": "Dosya eksik veya bozuk.",
+          "bad_index": "Bir yüz, var olmayan bir köşeye başvuruyor."
+        },
+        "min": "En küçük köşe",
+        "max": "En büyük köşe",
+        "center": "Merkez",
+        "size": "Boyut",
+        "diagonal": "Köşegen",
+        "boxVolume": "Kutu hacmi",
+        "fill": "Modelin doluluğu",
+        "unitsNote": "Değerler modelin kendi birimindedir.",
+        "place": "Modeli şöyle taşı:",
+        "placeOrigin": "kutusu 0, 0, 0'dan başlasın",
+        "placeCenter": "kutusu 0, 0, 0'da ortalansın",
+        "download": "STL indir"
+      }
+    },
+    "3d-print-material-estimator": {
+      "name": "3B baskı malzeme hesaplayıcı",
+      "short": "Bir 3B baskı için filament ağırlığını, uzunluğunu ve maliyetini tahmin edin.",
+      "metaTitle": "3B baskı malzeme hesaplayıcı — filament ağırlığı, uzunluğu ve maliyeti",
+      "metaDescription": "Bir STL veya OBJ modelinden ya da girdiğiniz hacimden baskının ne kadar filament gerektirdiğini tahmin edin: PLA, PETG, ABS ve diğerleri için gram, metre ve maliyet; doluluk ve duvar kalınlığıyla. Ücretsiz.",
+      "keywords": [
+        "filament hesaplayıcı",
+        "3b baskı maliyeti",
+        "filament ağırlığı",
+        "stl filament tahmini",
+        "pla kullanım hesaplama"
+      ],
+      "howTo": [
+        "Bir model seçin veya hacmini ve yüzey alanını girin.",
+        "Malzemeyi, doluluğu, duvar kalınlığını ve filament çapını seçin.",
+        "Ağırlığı, uzunluğu ve maliyeti okuyun."
+      ],
+      "faq": [
+        {
+          "q": "Modelim yükleniyor mu?",
+          "a": "Hayır. Dosya tarayıcınızda okunur ve işlenir; cihazınızdan hiç çıkmaz."
+        },
+        {
+          "q": "Tahmin ne kadar doğru?",
+          "a": "Geometrik bir tahmindir: duvarlar yüzey alanı × kalınlık, kalanı seçtiğiniz dolulukla doldurulur. Destekler, kenar ve temizleme çizgileri dahil değildir; dilimleyiciler genellikle biraz daha fazla gösterir."
+        },
+        {
+          "q": "Hangi yoğunluk kullanılıyor?",
+          "a": "Tipik değerler (PLA 1,24 g/cm³, PETG 1,27, ABS 1,04 …); filamentinizin teknik belgesine bakın."
+        },
+        {
+          "q": "Maliyete neler dahil?",
+          "a": "Yalnızca malzeme; girdiğiniz kilogram fiyatından."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Bir STL veya OBJ dosyası seçin",
+        "hint": "ASCII veya ikili STL ya da OBJ. Cihazınızda işlenir.",
+        "reading": "Model okunuyor…",
+        "tooLarge": "Dosya {size} boyutundan büyük.",
+        "another": "Başka dosya seç",
+        "triangleCount": "{n} üçgen",
+        "modelUnit": "Model birimi",
+        "unit_mm": "Milimetre",
+        "unit_cm": "Santimetre",
+        "unit_m": "Metre",
+        "unit_in": "İnç",
+        "errors": {
+          "empty": "Dosyada üçgen yok.",
+          "not_stl": "Bu bir STL dosyasına benzemiyor.",
+          "not_obj": "Bu OBJ dosyasında yüz bulunamadı.",
+          "truncated": "Dosya eksik veya bozuk.",
+          "bad_index": "Bir yüz, var olmayan bir köşeye başvuruyor."
+        },
+        "volume": "Parça hacmi",
+        "area": "Yüzey alanı",
+        "manualHint": "Dosya yok mu? Parça hacmini ve yüzey alanını girin.",
+        "material": "Malzeme",
+        "infill": "Doluluk",
+        "shell": "Duvarlar, üst ve alt",
+        "diameter": "Filament çapı",
+        "pricePerKg": "Kilogram fiyatı",
+        "pricePerLiterKg": "Reçine kilogram fiyatı",
+        "length": "Filament uzunluğu",
+        "printed": "Basılan plastik",
+        "partVolume": "Parça hacmi",
+        "cost": "Malzeme maliyeti",
+        "invalid": "0'dan büyük hacim, 0–100 % doluluk ve negatif olmayan değerler girin.",
+        "openWarning": "Model kapalı değil; hacmi yalnızca yaklaşıktır.",
+        "note": "Destekler, kenarlar, etekler ve temizleme çizgileri dahil değildir.",
+        "resinNote": "Reçine baskıların dolu olduğu varsayılır; destekler ve fire dahil değildir."
+      }
     }
   }
 }

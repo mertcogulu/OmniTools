@@ -1177,3 +1177,14 @@ identifiers and comments; a "(" after a plain name keeps the spacing it was writ
 http, https, mailto, tel and relative links, and shows remote images as links in the preview so
 viewing never contacts another server; the exported HTML keeps them. T249 (sandboxed HTML preview)
 is not built: the site CSP sets `frame-src 'none'`, and relaxing it is an owner decision.
+
+## D-093 — 3D mesh tools (2026-12-24)
+T480, T481, T484, T485, T486 and T487, own code. STL is read as binary when the file size matches
+the triangle count in its header, otherwise as ASCII; OBJ polygons are fanned into triangles and
+negative indices are supported. Vertices are welded only when their coordinates are exactly
+equal, so watertight checks never merge nearby but distinct points. Neither format stores units,
+so tools ask for the model unit (millimetres by default). Binary STL headers never start with
+"solid". The material estimate is geometric (shell = area × wall thickness, capped at the volume,
+plus infill of the rest) and excludes supports, brims and purge lines; densities are typical values.
+A tool page now lists the accepted extensions when a tool takes any file kind but names
+extensions, instead of "Any file".
