@@ -16724,6 +16724,209 @@
         "o2": "B seçeneği",
         "o3": "C seçeneği"
       }
+    },
+    "html-formatter": {
+      "name": "HTML biçimlendirici",
+      "short": "HTML'i okunması kolay olacak şekilde düzgünce girintileyin.",
+      "metaTitle": "HTML biçimlendirici ve güzelleştirici — çevrimiçi HTML girintileme",
+      "metaDescription": "HTML'i 2 boşluk, 4 boşluk veya sekmeyle güzelleştirin. Blok öğeler kendi satırına geçer, satır içi metin bir arada kalır; pre, script ve style içeriği aynen korunur. Ücretsiz ve gizli.",
+      "keywords": [
+        "html biçimlendirici",
+        "html güzelleştirici",
+        "html düzenleme",
+        "html girintileme",
+        "html formatlama"
+      ],
+      "howTo": [
+        "HTML yapıştırın veya bir dosya açın.",
+        "Girintiyi ve satır genişliğini seçin.",
+        "Biçimlendirilmiş HTML'i kopyalayın veya indirin."
+      ],
+      "faq": [
+        {
+          "q": "Kodum yükleniyor mu?",
+          "a": "Hayır. Tarayıcınızda işlenir ve cihazınızdan hiç çıkmaz."
+        },
+        {
+          "q": "Biçimlendirme sayfanın görünüşünü değiştirir mi?",
+          "a": "Yalnızca öğeler arasındaki boşluklar değişir. Metindeki ardışık boşluklar teke iner; tarayıcılar bunu zaten yapar. pre, textarea, script ve style her karakteri korur."
+        },
+        {
+          "q": "Eksik kapanış etiketleri ne olur?",
+          "a": "Anlaşılır (örneğin yeni bir <li> öncekini bitirir) ama eklenmez; işaretleme yazıldığı gibi kalır."
+        },
+        {
+          "q": "HTML doğrulanıyor mu?",
+          "a": "Hayır. Esnek biçimlendirilir; yalnızca kapanmamış yorum ve etiketler bildirilir."
+        }
+      ],
+      "ui": {
+        "inputLabel": "HTML",
+        "placeholder": "HTML yapıştırın veya bir dosya açın…",
+        "summary": "{elements} öğe · {comments} yorum",
+        "errorAt": "Satır {line}:",
+        "saved": "{before} → {after} (%{percent} daha küçük)",
+        "indent": "Girinti",
+        "indent2": "2 boşluk",
+        "indent4": "4 boşluk",
+        "tab": "Sekme",
+        "width": "Satır genişliği",
+        "widthOption": "{n} karakter",
+        "output": "Biçimlendirilmiş HTML",
+        "note": "Etiketler, öznitelikler ve metin yazıldığı gibi kalır; yalnızca öğeler arasındaki boşluklar değişir.",
+        "errors": {
+          "unclosed_comment": "bir yorum <!-- ile açılmış ama kapatılmamış.",
+          "unclosed_tag": "bir etiket < ile açılmış ama > ile kapatılmamış."
+        }
+      }
+    },
+    "html-minifier": {
+      "name": "HTML küçültücü",
+      "short": "Yorumları ve fazla boşlukları kaldırarak HTML'i küçültün.",
+      "metaTitle": "HTML küçültücü — çevrimiçi HTML sıkıştırma",
+      "metaDescription": "Yorumları ve tarayıcıların yok saydığı boşlukları kaldırarak HTML'i küçültün, isterseniz satır içi CSS'i de küçültün. Koşullu ve <!--! lisans --> yorumları ile pre, textarea ve script içeriği korunur. Ücretsiz.",
+      "keywords": [
+        "html küçültücü",
+        "html minify",
+        "html sıkıştırma",
+        "html boyut küçültme",
+        "html sıkıştırıcı"
+      ],
+      "howTo": [
+        "HTML yapıştırın veya bir dosya açın.",
+        "Yorumların kaldırılıp stillerin küçültülmesini seçin.",
+        "Küçültülmüş HTML'i kopyalayın veya indirin."
+      ],
+      "faq": [
+        {
+          "q": "Kodum yükleniyor mu?",
+          "a": "Hayır. Tarayıcınızda işlenir ve cihazınızdan hiç çıkmaz."
+        },
+        {
+          "q": "Küçültme güvenli mi?",
+          "a": "Blok öğeler arasındaki boşluklar kaldırılır ve ardışık boşluklar teke iner; satır içi öğeler arasındaki tek boşluk kelimeler birleşmesin diye korunur."
+        },
+        {
+          "q": "Hangi yorumlar korunur?",
+          "a": "Koşullu yorumlar (<!--[if …]>) ve genellikle lisanslar için kullanılan <!--! ile başlayanlar."
+        },
+        {
+          "q": "JavaScript küçültülüyor mu?",
+          "a": "Hayır. Script içeriği değişmeden kalır."
+        }
+      ],
+      "ui": {
+        "inputLabel": "HTML",
+        "placeholder": "HTML yapıştırın veya bir dosya açın…",
+        "summary": "{elements} öğe · {comments} yorum",
+        "errorAt": "Satır {line}:",
+        "saved": "{before} → {after} (%{percent} daha küçük)",
+        "indent": "Girinti",
+        "indent2": "2 boşluk",
+        "indent4": "4 boşluk",
+        "tab": "Sekme",
+        "removeComments": "Yorumları kaldır",
+        "minifyStyles": "<style> içindeki CSS'i küçült",
+        "output": "Küçültülmüş HTML",
+        "note": "Öznitelikler ve tırnakları korunur; pre, textarea ve script içeriği değişmez.",
+        "errors": {
+          "unclosed_comment": "bir yorum <!-- ile açılmış ama kapatılmamış.",
+          "unclosed_tag": "bir etiket < ile açılmış ama > ile kapatılmamış."
+        }
+      }
+    },
+    "sql-formatter": {
+      "name": "SQL biçimlendirici",
+      "short": "SQL sorgularını her cümle ayrı satırda olacak şekilde biçimlendirin.",
+      "metaTitle": "SQL biçimlendirici — çevrimiçi SQL sorgu güzelleştirme",
+      "metaDescription": "SQL'i her cümle (SELECT, FROM, JOIN, WHERE, GROUP BY …) kendi satırında, alt sorgular girintili ve anahtar kelimeler büyük veya küçük harf olacak şekilde biçimlendirin. Metinler ve yorumlar korunur. Ücretsiz.",
+      "keywords": [
+        "sql biçimlendirici",
+        "sql güzelleştirici",
+        "sql düzenleme",
+        "sql formatlama",
+        "sql sorgu biçimlendirme"
+      ],
+      "howTo": [
+        "Bir veya daha fazla SQL ifadesi yapıştırın.",
+        "Girintiyi ve anahtar kelime harf düzenini seçin.",
+        "Biçimlendirilmiş SQL'i kopyalayın veya indirin."
+      ],
+      "faq": [
+        {
+          "q": "Kodum yükleniyor mu?",
+          "a": "Hayır. Tarayıcınızda işlenir ve cihazınızdan hiç çıkmaz."
+        },
+        {
+          "q": "Hangi SQL lehçeleri çalışır?",
+          "a": "PostgreSQL, MySQL, SQLite ve SQL Server'ın ortak sözdizimi: tırnaklı adlar, `ters tırnak`, [köşeli parantez], :: dönüşümleri ve -- veya /* */ yorumları."
+        },
+        {
+          "q": "Sorgu denetleniyor veya çalıştırılıyor mu?",
+          "a": "Hayır. Yalnızca boşlukları düzenlenir; hiçbir şey çalıştırılmaz veya doğrulanmaz."
+        },
+        {
+          "q": "Adları veya metinleri değiştirir mi?",
+          "a": "Hayır. Yalnızca anahtar kelime harf düzeni ve boşluklar değişir; adlar, metinler ve yorumlar yazıldığı gibi kalır."
+        }
+      ],
+      "ui": {
+        "indent": "Girinti",
+        "indent2": "2 boşluk",
+        "indent4": "4 boşluk",
+        "tab": "Sekme",
+        "inputLabel": "SQL",
+        "placeholder": "SQL yapıştırın veya bir dosya açın…",
+        "keywordCase": "Anahtar kelime harfi",
+        "preserve": "Yazıldığı gibi",
+        "output": "Biçimlendirilmiş SQL",
+        "note": "Yalnızca boşluklar ve anahtar kelime harfi değişir. Yordamsal kod (fonksiyonlar, tetikleyiciler) bloklarını anlamadan satır satır biçimlendirilir."
+      }
+    },
+    "markdown-preview": {
+      "name": "Markdown önizleme",
+      "short": "Markdown'ı yazarken işlenmiş haliyle görün ve HTML olarak dışa aktarın.",
+      "metaTitle": "Markdown önizleme ve Markdown'dan HTML'e dönüştürücü",
+      "metaDescription": "Markdown yazın ve GitHub tarzı tablolar, görev listeleri, üstü çizili metin ve kod bloklarıyla canlı önizleyin. HTML'i parça veya tam sayfa olarak kopyalayın ya da indirin. Ücretsiz ve gizli.",
+      "keywords": [
+        "markdown önizleme",
+        "markdown html dönüştürme",
+        "markdown görüntüleyici",
+        "çevrimiçi markdown editörü",
+        "md to html"
+      ],
+      "howTo": [
+        "Markdown yazın, yapıştırın veya bir .md dosyası açın.",
+        "Önizleme ile HTML arasında geçiş yapın.",
+        "HTML'i kopyalayın veya indirin."
+      ],
+      "faq": [
+        {
+          "q": "Kodum yükleniyor mu?",
+          "a": "Hayır. Tarayıcınızda işlenir ve cihazınızdan hiç çıkmaz."
+        },
+        {
+          "q": "Hangi Markdown özellikleri çalışır?",
+          "a": "Başlıklar, vurgu, bağlantılar, görseller, listeler, görev listeleri, alıntılar, kod blokları, tablolar, üstü çizili metin ve otomatik bağlantılar. Nadir uç durumlar başka araçlardan farklı görünebilir."
+        },
+        {
+          "q": "Görseller neden bağlantı olarak gösteriliyor?",
+          "a": "Uzak bir görseli yüklemek başka bir sunucuya bağlanmak demektir; önizleme bunun yerine bağlantı gösterir. İndirilen HTML görselleri korur."
+        },
+        {
+          "q": "Markdown içindeki HTML işleniyor mu?",
+          "a": "Hayır. Metin olarak gösterilir; böylece yapıştırılan içerik betik çalıştıramaz."
+        }
+      ],
+      "ui": {
+        "inputLabel": "Markdown",
+        "placeholder": "Markdown yazın veya bir .md dosyası açın…",
+        "viewLabel": "Görünüm",
+        "preview": "Önizleme",
+        "stats": "{words} kelime · {headings} başlık",
+        "fullDoc": "Tam HTML sayfası olarak indir ve kopyala",
+        "note": "Ham HTML metin olarak gösterilir ve yalnızca http, https, mailto ve göreli bağlantılar korunur. Uzak görseller önizlemede bağlantı olarak görünür."
+      }
     }
   }
 }
