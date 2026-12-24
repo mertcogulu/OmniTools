@@ -94,10 +94,11 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **AES-GCM file encryptor and decryptor, password strength and entropy, CSP and Permissions-Policy builders** | ✅ released |
 | **APA, MLA and Chicago citation generators, bibliography sorter, meeting agenda maker and decision matrix** | ✅ released |
 | **HTML formatter and minifier, SQL formatter, Markdown preview** | ✅ released |
+| **STL ↔ OBJ converters, 3D model dimensions, mesh triangle counter, bounding box and 3D-print material estimator** | ✅ released |
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **294** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **206**.
+Released tools: **300** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **200**.
 
 | Tool | What it does |
 |---|---|
@@ -230,6 +231,7 @@ Released tools: **294** (PDF, PDF conversion, images, archives, text, developer,
 | Bibliography sorter / meeting agenda / decision matrix | Locale-aware sort skipping leading articles, with dedupe and numbering; timed Markdown agenda; weighted scores, ranking and CSV |
 | HTML formatter / minifier | Own tokenizer; implied end tags understood, never added; pre, textarea, script and style kept byte for byte; optional inline CSS minification |
 | SQL formatter / Markdown preview | Clause-per-line SQL with subquery indentation and keyword case; Markdown with GitHub tables and task lists, raw HTML shown as text, remote images as links in the preview |
+| STL ↔ OBJ / mesh measurements | Own ASCII and binary STL and OBJ reader; welded vertices, watertight and non-manifold edge checks, area and divergence-theorem volume; scaled, origin-moved or centred STL export; filament weight, length and cost estimate |
 | Colour converters | HEX (with alpha), rgb()/hsl() in modern and legacy CSS syntax, colour picker |
 | Colour contrast checker | WCAG 2 ratio, AA/AAA levels, preview, nearest passing colour |
 | Savings goal, salary, fuel cost, download time | Monthly compounding; any pay period; L/100 km, km/L, US/UK mpg; bits vs bytes, SI vs binary units |

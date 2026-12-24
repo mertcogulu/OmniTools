@@ -64,7 +64,7 @@ export default async function ToolPage({ params }: Props) {
         ? m.common.tool.noInput
         : input.type === "values"
         ? m.common.tool.valuesInput
-        : input.kinds.includes("any")
+        : input.kinds.includes("any") && !input.extensions.length
         ? m.common.tool.anyFile
         : input.extensions.map((e) => e.replace(".", "").toUpperCase()).join(", ");
   const output =

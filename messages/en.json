@@ -16927,6 +16927,400 @@
         "fullDoc": "Download and copy as a full HTML page",
         "note": "Raw HTML is shown as text and only http, https, mailto and relative links are kept. Remote images appear as links in the preview."
       }
+    },
+    "stl-to-obj": {
+      "name": "STL to OBJ",
+      "short": "Convert an STL model to OBJ with shared vertices.",
+      "metaTitle": "STL to OBJ converter — free, in your browser",
+      "metaDescription": "Convert ASCII or binary STL files to OBJ. Identical corners are merged into shared vertices, so the OBJ is smaller and easy to edit. Free, private, nothing uploaded.",
+      "keywords": [
+        "stl to obj",
+        "convert stl to obj",
+        "stl converter",
+        "stl obj",
+        "3d file converter"
+      ],
+      "howTo": [
+        "Choose an STL file.",
+        "Check the vertex and triangle count.",
+        "Download the OBJ."
+      ],
+      "faq": [
+        {
+          "q": "Is my model uploaded?",
+          "a": "No. The file is read and processed in your browser and never leaves your device."
+        },
+        {
+          "q": "Are colours or textures kept?",
+          "a": "STL has no textures, so the OBJ contains geometry only: vertices and triangular faces."
+        },
+        {
+          "q": "Why does the OBJ have fewer vertices?",
+          "a": "STL repeats each corner for every triangle; the OBJ stores each point once and refers to it."
+        },
+        {
+          "q": "Are units changed?",
+          "a": "No. Coordinates are copied as they are; neither format stores units."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Choose an STL or OBJ file",
+        "hint": "ASCII or binary STL, or OBJ. Processed on your device.",
+        "reading": "Reading the model…",
+        "tooLarge": "The file is larger than {size}.",
+        "another": "Choose another file",
+        "triangleCount": "{n} triangles",
+        "modelUnit": "Model units",
+        "unit_mm": "Millimetres",
+        "unit_cm": "Centimetres",
+        "unit_m": "Metres",
+        "unit_in": "Inches",
+        "errors": {
+          "empty": "The file has no triangles.",
+          "not_stl": "This doesn't look like an STL file.",
+          "not_obj": "No faces were found in this OBJ file.",
+          "truncated": "The file is incomplete or damaged.",
+          "bad_index": "A face refers to a vertex that doesn't exist."
+        },
+        "summary": "{vertices} unique vertices · {triangles} triangles",
+        "download": "Download OBJ",
+        "note": "Coordinates keep 7 significant digits, the precision of STL's 32-bit numbers."
+      }
+    },
+    "obj-to-stl": {
+      "name": "OBJ to STL",
+      "short": "Convert an OBJ model to binary or ASCII STL for 3D printing.",
+      "metaTitle": "OBJ to STL converter — binary or ASCII STL",
+      "metaDescription": "Convert OBJ files to STL for slicers and 3D printing. Polygons are split into triangles, normals are computed, and you can choose compact binary or readable ASCII STL. Free and private.",
+      "keywords": [
+        "obj to stl",
+        "convert obj to stl",
+        "obj converter",
+        "obj stl 3d printing",
+        "obj to stl online"
+      ],
+      "howTo": [
+        "Choose an OBJ file.",
+        "Choose binary or ASCII STL.",
+        "Download the STL."
+      ],
+      "faq": [
+        {
+          "q": "Is my model uploaded?",
+          "a": "No. The file is read and processed in your browser and never leaves your device."
+        },
+        {
+          "q": "What happens to quads and polygons?",
+          "a": "They are split into triangles from their first corner, which is right for flat, convex faces."
+        },
+        {
+          "q": "Binary or ASCII?",
+          "a": "Binary is about five times smaller and works in every slicer; ASCII is readable text."
+        },
+        {
+          "q": "Are materials and textures kept?",
+          "a": "No. STL stores triangles only, so .mtl materials and texture coordinates are dropped."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Choose an STL or OBJ file",
+        "hint": "ASCII or binary STL, or OBJ. Processed on your device.",
+        "reading": "Reading the model…",
+        "tooLarge": "The file is larger than {size}.",
+        "another": "Choose another file",
+        "triangleCount": "{n} triangles",
+        "modelUnit": "Model units",
+        "unit_mm": "Millimetres",
+        "unit_cm": "Centimetres",
+        "unit_m": "Metres",
+        "unit_in": "Inches",
+        "errors": {
+          "empty": "The file has no triangles.",
+          "not_stl": "This doesn't look like an STL file.",
+          "not_obj": "No faces were found in this OBJ file.",
+          "truncated": "The file is incomplete or damaged.",
+          "bad_index": "A face refers to a vertex that doesn't exist."
+        },
+        "summary": "{vertices} vertices · {triangles} triangles",
+        "format": "STL format",
+        "binary": "Binary (smaller)",
+        "ascii": "ASCII (text)",
+        "download": "Download STL",
+        "note": "Face normals are computed from the corner order (counter-clockwise faces point outwards)."
+      }
+    },
+    "3d-model-dimensions": {
+      "name": "3D model dimensions",
+      "short": "Measure the width, depth and height of an STL or OBJ model.",
+      "metaTitle": "3D model dimensions — measure STL and OBJ size",
+      "metaDescription": "See the size of an STL or OBJ model in millimetres, centimetres and inches, and work out the scale needed to reach a target size, with a scaled STL to download. Free and private.",
+      "keywords": [
+        "stl dimensions",
+        "3d model size",
+        "measure stl",
+        "obj dimensions",
+        "scale stl"
+      ],
+      "howTo": [
+        "Choose an STL or OBJ file.",
+        "Pick the units the model was made in.",
+        "Optionally enter a target size to get the scale and a scaled STL."
+      ],
+      "faq": [
+        {
+          "q": "Is my model uploaded?",
+          "a": "No. The file is read and processed in your browser and never leaves your device."
+        },
+        {
+          "q": "Which units does my file use?",
+          "a": "STL and OBJ don't store units. Most 3D printing models are in millimetres; models from some tools use metres or inches."
+        },
+        {
+          "q": "How is the size measured?",
+          "a": "Along the X, Y and Z axes of the model's bounding box."
+        },
+        {
+          "q": "Is the scaled model distorted?",
+          "a": "No. All three axes are scaled by the same factor."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Choose an STL or OBJ file",
+        "hint": "ASCII or binary STL, or OBJ. Processed on your device.",
+        "reading": "Reading the model…",
+        "tooLarge": "The file is larger than {size}.",
+        "another": "Choose another file",
+        "triangleCount": "{n} triangles",
+        "modelUnit": "Model units",
+        "unit_mm": "Millimetres",
+        "unit_cm": "Centimetres",
+        "unit_m": "Metres",
+        "unit_in": "Inches",
+        "errors": {
+          "empty": "The file has no triangles.",
+          "not_stl": "This doesn't look like an STL file.",
+          "not_obj": "No faces were found in this OBJ file.",
+          "truncated": "The file is incomplete or damaged.",
+          "bad_index": "A face refers to a vertex that doesn't exist."
+        },
+        "sizeXYZ": "Size (X × Y × Z)",
+        "longest": "Longest side",
+        "footprint": "Footprint (X × Y)",
+        "scaleAxis": "Scale so that axis",
+        "target": "measures",
+        "scaleResult": "Scale {percent}% → {dims}",
+        "downloadScaled": "Download scaled STL",
+        "note": "Sizes come from the axis-aligned bounding box of all vertices."
+      }
+    },
+    "mesh-triangle-counter": {
+      "name": "Mesh triangle counter",
+      "short": "Count triangles and vertices and check if a mesh is watertight.",
+      "metaTitle": "Mesh triangle counter — polygon count and watertight check",
+      "metaDescription": "Count the triangles, vertices and edges of an STL or OBJ model, check whether it is watertight for 3D printing, and see its surface area and volume. Free and private.",
+      "keywords": [
+        "triangle count",
+        "polygon count stl",
+        "watertight check",
+        "mesh analyzer",
+        "stl checker"
+      ],
+      "howTo": [
+        "Choose an STL or OBJ file.",
+        "Read the counts and the watertight check.",
+        "Pick the model units to see area and volume."
+      ],
+      "faq": [
+        {
+          "q": "Is my model uploaded?",
+          "a": "No. The file is read and processed in your browser and never leaves your device."
+        },
+        {
+          "q": "What does watertight mean?",
+          "a": "Every edge is shared by exactly two triangles, so the surface is closed. Slicers need this to know what is inside."
+        },
+        {
+          "q": "What are open and non-manifold edges?",
+          "a": "An open edge belongs to one triangle (a hole); a non-manifold edge belongs to three or more (overlapping surfaces)."
+        },
+        {
+          "q": "How is the volume worked out?",
+          "a": "From the closed surface with the divergence theorem; for open meshes it is only approximate."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Choose an STL or OBJ file",
+        "hint": "ASCII or binary STL, or OBJ. Processed on your device.",
+        "reading": "Reading the model…",
+        "tooLarge": "The file is larger than {size}.",
+        "another": "Choose another file",
+        "triangleCount": "{n} triangles",
+        "modelUnit": "Model units",
+        "unit_mm": "Millimetres",
+        "unit_cm": "Centimetres",
+        "unit_m": "Metres",
+        "unit_in": "Inches",
+        "errors": {
+          "empty": "The file has no triangles.",
+          "not_stl": "This doesn't look like an STL file.",
+          "not_obj": "No faces were found in this OBJ file.",
+          "truncated": "The file is incomplete or damaged.",
+          "bad_index": "A face refers to a vertex that doesn't exist."
+        },
+        "watertight": "Watertight: the mesh is closed.",
+        "notWatertight": "Not watertight: {open} open and {nonManifold} non-manifold edges.",
+        "triangles": "Triangles",
+        "vertices": "Unique vertices",
+        "edges": "Edges",
+        "objects": "Objects or groups",
+        "openEdges": "Open edges",
+        "nonManifold": "Non-manifold edges",
+        "degenerate": "Zero-area triangles",
+        "area": "Surface area",
+        "volume": "Volume",
+        "note": "Vertices count as the same when their coordinates are exactly equal."
+      }
+    },
+    "3d-bounding-box-calculator": {
+      "name": "3D bounding box calculator",
+      "short": "Find the bounding box, centre and size of an STL or OBJ model.",
+      "metaTitle": "3D bounding box calculator for STL and OBJ",
+      "metaDescription": "Get the minimum and maximum corners, centre, size and diagonal of an STL or OBJ model's bounding box, and download a copy moved to the origin or centred on it. Free and private.",
+      "keywords": [
+        "bounding box stl",
+        "3d bounding box",
+        "model center",
+        "stl origin",
+        "center stl model"
+      ],
+      "howTo": [
+        "Choose an STL or OBJ file.",
+        "Read the corners, centre, size and diagonal.",
+        "Download a copy moved to the origin or centred."
+      ],
+      "faq": [
+        {
+          "q": "Is my model uploaded?",
+          "a": "No. The file is read and processed in your browser and never leaves your device."
+        },
+        {
+          "q": "What is the bounding box?",
+          "a": "The smallest box aligned with the X, Y and Z axes that contains every vertex."
+        },
+        {
+          "q": "What does “fill” mean?",
+          "a": "How much of the box the model's volume takes up, useful for packing or estimating material."
+        },
+        {
+          "q": "Why move a model to the origin?",
+          "a": "Some tools place models by their coordinates; starting at 0, 0, 0 puts the model on the build plate corner."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Choose an STL or OBJ file",
+        "hint": "ASCII or binary STL, or OBJ. Processed on your device.",
+        "reading": "Reading the model…",
+        "tooLarge": "The file is larger than {size}.",
+        "another": "Choose another file",
+        "triangleCount": "{n} triangles",
+        "modelUnit": "Model units",
+        "unit_mm": "Millimetres",
+        "unit_cm": "Centimetres",
+        "unit_m": "Metres",
+        "unit_in": "Inches",
+        "errors": {
+          "empty": "The file has no triangles.",
+          "not_stl": "This doesn't look like an STL file.",
+          "not_obj": "No faces were found in this OBJ file.",
+          "truncated": "The file is incomplete or damaged.",
+          "bad_index": "A face refers to a vertex that doesn't exist."
+        },
+        "min": "Minimum corner",
+        "max": "Maximum corner",
+        "center": "Centre",
+        "size": "Size",
+        "diagonal": "Diagonal",
+        "boxVolume": "Box volume",
+        "fill": "Model fills",
+        "unitsNote": "Values are in the model's own units.",
+        "place": "Move the model so that",
+        "placeOrigin": "its box starts at 0, 0, 0",
+        "placeCenter": "its box is centred on 0, 0, 0",
+        "download": "Download STL"
+      }
+    },
+    "3d-print-material-estimator": {
+      "name": "3D print material estimator",
+      "short": "Estimate filament weight, length and cost for a 3D print.",
+      "metaTitle": "3D print material estimator — filament weight, length and cost",
+      "metaDescription": "Estimate how much filament a print needs from an STL or OBJ model or a volume you enter: grams, metres and cost for PLA, PETG, ABS and more, with infill and wall thickness. Free and private.",
+      "keywords": [
+        "filament calculator",
+        "3d print cost",
+        "filament weight",
+        "stl filament estimate",
+        "pla usage calculator"
+      ],
+      "howTo": [
+        "Choose a model, or enter its volume and surface area.",
+        "Pick the material, infill, wall thickness and filament diameter.",
+        "Read the weight, length and cost."
+      ],
+      "faq": [
+        {
+          "q": "Is my model uploaded?",
+          "a": "No. The file is read and processed in your browser and never leaves your device."
+        },
+        {
+          "q": "How accurate is the estimate?",
+          "a": "It is a geometric estimate: walls are surface area × thickness and the rest is filled at your infill. Supports, brims and purge lines are not included, so slicers usually show a bit more."
+        },
+        {
+          "q": "Which density is used?",
+          "a": "Typical values (PLA 1.24 g/cm³, PETG 1.27, ABS 1.04 …); check your filament's data sheet."
+        },
+        {
+          "q": "What does the cost include?",
+          "a": "Material only, from the price per kilogram you enter."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Choose an STL or OBJ file",
+        "hint": "ASCII or binary STL, or OBJ. Processed on your device.",
+        "reading": "Reading the model…",
+        "tooLarge": "The file is larger than {size}.",
+        "another": "Choose another file",
+        "triangleCount": "{n} triangles",
+        "modelUnit": "Model units",
+        "unit_mm": "Millimetres",
+        "unit_cm": "Centimetres",
+        "unit_m": "Metres",
+        "unit_in": "Inches",
+        "errors": {
+          "empty": "The file has no triangles.",
+          "not_stl": "This doesn't look like an STL file.",
+          "not_obj": "No faces were found in this OBJ file.",
+          "truncated": "The file is incomplete or damaged.",
+          "bad_index": "A face refers to a vertex that doesn't exist."
+        },
+        "volume": "Part volume",
+        "area": "Surface area",
+        "manualHint": "No file? Enter the part volume and surface area.",
+        "material": "Material",
+        "infill": "Infill",
+        "shell": "Walls, top and bottom",
+        "diameter": "Filament diameter",
+        "pricePerKg": "Price per kg",
+        "pricePerLiterKg": "Price per kg of resin",
+        "length": "Filament length",
+        "printed": "Plastic printed",
+        "partVolume": "Part volume",
+        "cost": "Material cost",
+        "invalid": "Enter a volume above 0, infill from 0 to 100 % and non-negative values.",
+        "openWarning": "The model isn't watertight, so its volume is only approximate.",
+        "note": "Supports, brims, skirts and purge lines are not included.",
+        "resinNote": "Resin prints are assumed solid; supports and waste are not included."
+      }
     }
   }
 }
