@@ -1213,3 +1213,15 @@ unchanged and reported. XFA forms aren't supported by pdf-lib; their AcroForm fi
 the page says so. Extract PDF links lists link annotations and, optionally, web and e-mail
 addresses found in the page text; links are never opened or checked. A Unicode font (pending owner
 decision) would let filled values with any letters be drawn and flattened.
+
+## D-096 — 3D viewers and glTF converters (2026-12-25)
+T476, T477, T478, T479, T482 and T483, own code (fflate for the ZIP output). The viewers use a small
+WebGL 1 renderer written for Tulyra instead of a 3D library: flat-shaded triangles with two fixed
+lights, drawn only when the view changes, with keyboard controls for accessibility and a PNG
+snapshot. glTF models show each material's base colour; textures, animations, skins and
+Draco/meshopt-compressed meshes aren't drawn, and the page says so. Models above 2 million
+triangles aren't shown, to keep memory use bounded. Conversion between .gltf and .glb only moves
+data between containers: buffers are merged into one binary chunk with 4-byte alignment and
+buffer views re-pointed, images given by URI become buffer views, and everything else (meshes,
+materials, animations, extensions) is copied unchanged. A missing .bin stops packing; a missing
+texture keeps its external reference and is reported. No file is fetched from the network.

@@ -18055,6 +18055,508 @@
         "textError": "The page text couldn't be read, so only clickable links are listed.",
         "note": "Links are listed, never opened or checked."
       }
+    },
+    "stl-viewer": {
+      "name": "STL viewer",
+      "short": "Open and rotate an STL 3D model in your browser.",
+      "metaTitle": "STL viewer online — view 3D models in your browser, free and private",
+      "metaDescription": "Open STL files (ASCII or binary) and rotate, zoom and inspect the model in 3D, with its triangle count and size. Save a PNG snapshot. Free, no sign-up, no upload.",
+      "keywords": [
+        "stl viewer",
+        "view stl file",
+        "stl viewer online",
+        "open stl",
+        "3d print file viewer"
+      ],
+      "howTo": [
+        "Choose an STL file.",
+        "Drag to rotate and scroll to zoom.",
+        "Check the size and triangle count, or save a PNG."
+      ],
+      "faq": [
+        {
+          "q": "Is my model uploaded?",
+          "a": "No. The file is read and drawn in your browser; it never leaves your device."
+        },
+        {
+          "q": "Which STL files work?",
+          "a": "ASCII and binary STL files up to 2 million triangles."
+        },
+        {
+          "q": "Why is the model lying on its side?",
+          "a": "STL files from CAD and slicers usually use Z as up. Switch the up axis if your file uses Y."
+        },
+        {
+          "q": "What unit is the size in?",
+          "a": "STL files don't store units; most use millimetres."
+        }
+      ],
+      "ui": {
+        "hint": "Up to {size}.",
+        "reading": "Reading the model…",
+        "download": "Download",
+        "file": "File",
+        "triangles": "Triangles",
+        "objects": "Objects",
+        "size": "Size (width × depth × height)",
+        "units": "units",
+        "meshes": "Meshes",
+        "primitives": "{n} primitives",
+        "nodes": "Nodes",
+        "materials": "Materials",
+        "texturesImages": "{t} textures, {i} images",
+        "animations": "Animations",
+        "skins": "{n} skins",
+        "extensions": "Extensions",
+        "generator": "Made with",
+        "canvas": "3D view of the model",
+        "instructions": "Drag to rotate, scroll or pinch to zoom. With the view focused: arrow keys rotate, + and − zoom, 0 resets.",
+        "resetView": "Reset view",
+        "snapshot": "Save PNG",
+        "color": "Colour",
+        "up": "Up axis",
+        "upZ": "Z up (CAD, 3D printing)",
+        "upY": "Y up (games, glTF)",
+        "noWebgl": "This browser can't show 3D graphics (WebGL is off or unavailable).",
+        "errors": {
+          "too_large": "The file is larger than {size}.",
+          "empty": "The file contains no triangles.",
+          "too_many": "The model has more than {max} triangles, too many to show here.",
+          "not_stl": "This isn't an STL file.",
+          "not_obj": "This isn't an OBJ file.",
+          "truncated": "The file is cut off or damaged.",
+          "bad_index": "A face refers to a vertex that doesn't exist.",
+          "not_glb": "This isn't a GLB file.",
+          "bad_version": "Only GLB version 2 is supported.",
+          "bad_json": "The glTF data isn't valid JSON.",
+          "not_gltf2": "Only glTF 2.0 files are supported.",
+          "bad_reference": "The file refers to data that doesn't exist.",
+          "no_main": "Add the .gltf file (with its .bin and texture files).",
+          "missing": "These files are needed but weren't added: {files}.",
+          "unknown": "The file couldn't be read."
+        },
+        "dropTitle": "Drop an STL file here"
+      }
+    },
+    "obj-viewer": {
+      "name": "OBJ viewer",
+      "short": "Open and rotate an OBJ 3D model in your browser.",
+      "metaTitle": "OBJ viewer online — view Wavefront OBJ models, free and private",
+      "metaDescription": "Open Wavefront OBJ files and rotate, zoom and inspect the model in 3D, with its object, triangle count and size. Save a PNG snapshot. Free, no sign-up, no upload.",
+      "keywords": [
+        "obj viewer",
+        "view obj file",
+        "obj viewer online",
+        "open obj 3d",
+        "wavefront obj viewer"
+      ],
+      "howTo": [
+        "Choose an OBJ file.",
+        "Drag to rotate and scroll to zoom.",
+        "Check the size and triangle count, or save a PNG."
+      ],
+      "faq": [
+        {
+          "q": "Is my model uploaded?",
+          "a": "No. The file is read and drawn in your browser; it never leaves your device."
+        },
+        {
+          "q": "Are materials and textures shown?",
+          "a": "No. The geometry is shown in one colour; .mtl files and textures aren't loaded."
+        },
+        {
+          "q": "Which faces work?",
+          "a": "Triangles and polygons (split into triangles), including negative indices."
+        },
+        {
+          "q": "Why is the model upside down or sideways?",
+          "a": "OBJ files usually use Y as up; switch to Z up if yours came from CAD."
+        }
+      ],
+      "ui": {
+        "hint": "Up to {size}.",
+        "reading": "Reading the model…",
+        "download": "Download",
+        "file": "File",
+        "triangles": "Triangles",
+        "objects": "Objects",
+        "size": "Size (width × depth × height)",
+        "units": "units",
+        "meshes": "Meshes",
+        "primitives": "{n} primitives",
+        "nodes": "Nodes",
+        "materials": "Materials",
+        "texturesImages": "{t} textures, {i} images",
+        "animations": "Animations",
+        "skins": "{n} skins",
+        "extensions": "Extensions",
+        "generator": "Made with",
+        "canvas": "3D view of the model",
+        "instructions": "Drag to rotate, scroll or pinch to zoom. With the view focused: arrow keys rotate, + and − zoom, 0 resets.",
+        "resetView": "Reset view",
+        "snapshot": "Save PNG",
+        "color": "Colour",
+        "up": "Up axis",
+        "upZ": "Z up (CAD, 3D printing)",
+        "upY": "Y up (games, glTF)",
+        "noWebgl": "This browser can't show 3D graphics (WebGL is off or unavailable).",
+        "errors": {
+          "too_large": "The file is larger than {size}.",
+          "empty": "The file contains no triangles.",
+          "too_many": "The model has more than {max} triangles, too many to show here.",
+          "not_stl": "This isn't an STL file.",
+          "not_obj": "This isn't an OBJ file.",
+          "truncated": "The file is cut off or damaged.",
+          "bad_index": "A face refers to a vertex that doesn't exist.",
+          "not_glb": "This isn't a GLB file.",
+          "bad_version": "Only GLB version 2 is supported.",
+          "bad_json": "The glTF data isn't valid JSON.",
+          "not_gltf2": "Only glTF 2.0 files are supported.",
+          "bad_reference": "The file refers to data that doesn't exist.",
+          "no_main": "Add the .gltf file (with its .bin and texture files).",
+          "missing": "These files are needed but weren't added: {files}.",
+          "unknown": "The file couldn't be read."
+        },
+        "dropTitle": "Drop an OBJ file here"
+      }
+    },
+    "gltf-viewer": {
+      "name": "glTF viewer",
+      "short": "Open a .gltf 3D model with its .bin and texture files.",
+      "metaTitle": "glTF viewer online — view .gltf 3D models in your browser, free",
+      "metaDescription": "Open a glTF 2.0 model (.gltf with its .bin and texture files, or with embedded data), rotate and zoom it in 3D, and see its meshes, materials, animations and extensions. Free, no upload.",
+      "keywords": [
+        "gltf viewer",
+        "view gltf file",
+        "gltf viewer online",
+        "open gltf",
+        "gltf 2.0 viewer"
+      ],
+      "howTo": [
+        "Choose the .gltf file together with its .bin and texture files.",
+        "Drag to rotate and scroll to zoom.",
+        "Check the scene summary, or save a PNG."
+      ],
+      "faq": [
+        {
+          "q": "Is my model uploaded?",
+          "a": "No. The file is read and drawn in your browser; it never leaves your device."
+        },
+        {
+          "q": "Which files do I need?",
+          "a": "The .gltf file plus the .bin and image files it refers to. Select them all at once. Files with embedded data need only the .gltf."
+        },
+        {
+          "q": "Are textures and animations shown?",
+          "a": "No. Each material's base colour is shown with simple lighting; the summary lists textures and animations."
+        },
+        {
+          "q": "Are Draco-compressed models supported?",
+          "a": "Compressed meshes can't be drawn here; the rest of the model is shown."
+        }
+      ],
+      "ui": {
+        "hint": "Up to {size}.",
+        "reading": "Reading the model…",
+        "download": "Download",
+        "file": "File",
+        "triangles": "Triangles",
+        "objects": "Objects",
+        "size": "Size (width × depth × height)",
+        "units": "units",
+        "meshes": "Meshes",
+        "primitives": "{n} primitives",
+        "nodes": "Nodes",
+        "materials": "Materials",
+        "texturesImages": "{t} textures, {i} images",
+        "animations": "Animations",
+        "skins": "{n} skins",
+        "extensions": "Extensions",
+        "generator": "Made with",
+        "canvas": "3D view of the model",
+        "instructions": "Drag to rotate, scroll or pinch to zoom. With the view focused: arrow keys rotate, + and − zoom, 0 resets.",
+        "resetView": "Reset view",
+        "snapshot": "Save PNG",
+        "color": "Colour",
+        "up": "Up axis",
+        "upZ": "Z up (CAD, 3D printing)",
+        "upY": "Y up (games, glTF)",
+        "noWebgl": "This browser can't show 3D graphics (WebGL is off or unavailable).",
+        "errors": {
+          "too_large": "The file is larger than {size}.",
+          "empty": "The file contains no triangles.",
+          "too_many": "The model has more than {max} triangles, too many to show here.",
+          "not_stl": "This isn't an STL file.",
+          "not_obj": "This isn't an OBJ file.",
+          "truncated": "The file is cut off or damaged.",
+          "bad_index": "A face refers to a vertex that doesn't exist.",
+          "not_glb": "This isn't a GLB file.",
+          "bad_version": "Only GLB version 2 is supported.",
+          "bad_json": "The glTF data isn't valid JSON.",
+          "not_gltf2": "Only glTF 2.0 files are supported.",
+          "bad_reference": "The file refers to data that doesn't exist.",
+          "no_main": "Add the .gltf file (with its .bin and texture files).",
+          "missing": "These files are needed but weren't added: {files}.",
+          "unknown": "The file couldn't be read."
+        },
+        "dropTitle": "Drop the .gltf and its files here",
+        "note": "Shown with each material's base colour and flat shading; textures, animations and compressed (Draco) meshes aren't drawn.",
+        "skipped": "Parts not drawn (points, lines or compressed data): {n}."
+      }
+    },
+    "glb-viewer": {
+      "name": "GLB viewer",
+      "short": "Open and rotate a GLB 3D model in your browser.",
+      "metaTitle": "GLB viewer online — view binary glTF models in your browser, free",
+      "metaDescription": "Open a GLB (binary glTF 2.0) model, rotate and zoom it in 3D, and see its meshes, materials, animations and extensions. Save a PNG snapshot. Free, no sign-up, no upload.",
+      "keywords": [
+        "glb viewer",
+        "view glb file",
+        "glb viewer online",
+        "open glb",
+        "3d model viewer"
+      ],
+      "howTo": [
+        "Choose a GLB file.",
+        "Drag to rotate and scroll to zoom.",
+        "Check the scene summary, or save a PNG."
+      ],
+      "faq": [
+        {
+          "q": "Is my model uploaded?",
+          "a": "No. The file is read and drawn in your browser; it never leaves your device."
+        },
+        {
+          "q": "What is a GLB file?",
+          "a": "A glTF 2.0 model packed into one binary file, common for web, AR and game assets."
+        },
+        {
+          "q": "Are textures and animations shown?",
+          "a": "No. Each material's base colour is shown with simple lighting; the summary lists textures and animations."
+        },
+        {
+          "q": "Are Draco-compressed models supported?",
+          "a": "Compressed meshes can't be drawn here; the rest of the model is shown."
+        }
+      ],
+      "ui": {
+        "hint": "Up to {size}.",
+        "reading": "Reading the model…",
+        "download": "Download",
+        "file": "File",
+        "triangles": "Triangles",
+        "objects": "Objects",
+        "size": "Size (width × depth × height)",
+        "units": "units",
+        "meshes": "Meshes",
+        "primitives": "{n} primitives",
+        "nodes": "Nodes",
+        "materials": "Materials",
+        "texturesImages": "{t} textures, {i} images",
+        "animations": "Animations",
+        "skins": "{n} skins",
+        "extensions": "Extensions",
+        "generator": "Made with",
+        "canvas": "3D view of the model",
+        "instructions": "Drag to rotate, scroll or pinch to zoom. With the view focused: arrow keys rotate, + and − zoom, 0 resets.",
+        "resetView": "Reset view",
+        "snapshot": "Save PNG",
+        "color": "Colour",
+        "up": "Up axis",
+        "upZ": "Z up (CAD, 3D printing)",
+        "upY": "Y up (games, glTF)",
+        "noWebgl": "This browser can't show 3D graphics (WebGL is off or unavailable).",
+        "errors": {
+          "too_large": "The file is larger than {size}.",
+          "empty": "The file contains no triangles.",
+          "too_many": "The model has more than {max} triangles, too many to show here.",
+          "not_stl": "This isn't an STL file.",
+          "not_obj": "This isn't an OBJ file.",
+          "truncated": "The file is cut off or damaged.",
+          "bad_index": "A face refers to a vertex that doesn't exist.",
+          "not_glb": "This isn't a GLB file.",
+          "bad_version": "Only GLB version 2 is supported.",
+          "bad_json": "The glTF data isn't valid JSON.",
+          "not_gltf2": "Only glTF 2.0 files are supported.",
+          "bad_reference": "The file refers to data that doesn't exist.",
+          "no_main": "Add the .gltf file (with its .bin and texture files).",
+          "missing": "These files are needed but weren't added: {files}.",
+          "unknown": "The file couldn't be read."
+        },
+        "dropTitle": "Drop a GLB file here",
+        "note": "Shown with each material's base colour and flat shading; textures, animations and compressed (Draco) meshes aren't drawn.",
+        "skipped": "Parts not drawn (points, lines or compressed data): {n}."
+      }
+    },
+    "gltf-to-glb": {
+      "name": "glTF to GLB",
+      "short": "Pack a .gltf with its .bin and textures into one .glb file.",
+      "metaTitle": "glTF to GLB converter — pack a model into one binary file, free",
+      "metaDescription": "Convert a glTF 2.0 model (.gltf with .bin and texture files) into a single GLB file. Buffers and images are packed in; meshes, materials and animations stay unchanged. Free, no upload.",
+      "keywords": [
+        "gltf to glb",
+        "convert gltf to glb",
+        "gltf packer",
+        "gltf to binary",
+        "pack gltf textures"
+      ],
+      "howTo": [
+        "Choose the .gltf file together with its .bin and texture files.",
+        "Check which files were packed.",
+        "Download the .glb."
+      ],
+      "faq": [
+        {
+          "q": "Is my model uploaded?",
+          "a": "No. The file is read and drawn in your browser; it never leaves your device."
+        },
+        {
+          "q": "Is the model changed?",
+          "a": "No. Only where the data is stored changes; meshes, materials, animations and extensions are copied as they are."
+        },
+        {
+          "q": "What if a texture is missing?",
+          "a": "The GLB is still made and the missing texture keeps its file reference; add the file to pack it in. A missing .bin stops the conversion."
+        },
+        {
+          "q": "Is it compressed?",
+          "a": "No. Packing doesn't compress; the GLB is about the size of the original files together."
+        }
+      ],
+      "ui": {
+        "hint": "Up to {size}.",
+        "reading": "Reading the model…",
+        "download": "Download",
+        "file": "File",
+        "triangles": "Triangles",
+        "objects": "Objects",
+        "size": "Size (width × depth × height)",
+        "units": "units",
+        "meshes": "Meshes",
+        "primitives": "{n} primitives",
+        "nodes": "Nodes",
+        "materials": "Materials",
+        "texturesImages": "{t} textures, {i} images",
+        "animations": "Animations",
+        "skins": "{n} skins",
+        "extensions": "Extensions",
+        "generator": "Made with",
+        "canvas": "3D view of the model",
+        "instructions": "Drag to rotate, scroll or pinch to zoom. With the view focused: arrow keys rotate, + and − zoom, 0 resets.",
+        "resetView": "Reset view",
+        "snapshot": "Save PNG",
+        "color": "Colour",
+        "up": "Up axis",
+        "upZ": "Z up (CAD, 3D printing)",
+        "upY": "Y up (games, glTF)",
+        "noWebgl": "This browser can't show 3D graphics (WebGL is off or unavailable).",
+        "errors": {
+          "too_large": "The file is larger than {size}.",
+          "empty": "The file contains no triangles.",
+          "too_many": "The model has more than {max} triangles, too many to show here.",
+          "not_stl": "This isn't an STL file.",
+          "not_obj": "This isn't an OBJ file.",
+          "truncated": "The file is cut off or damaged.",
+          "bad_index": "A face refers to a vertex that doesn't exist.",
+          "not_glb": "This isn't a GLB file.",
+          "bad_version": "Only GLB version 2 is supported.",
+          "bad_json": "The glTF data isn't valid JSON.",
+          "not_gltf2": "Only glTF 2.0 files are supported.",
+          "bad_reference": "The file refers to data that doesn't exist.",
+          "no_main": "Add the .gltf file (with its .bin and texture files).",
+          "missing": "These files are needed but weren't added: {files}.",
+          "unknown": "The file couldn't be read."
+        },
+        "dropTitle": "Drop the .gltf and its files here",
+        "embedded": "Images packed in: {n}",
+        "missingImages": "These textures weren't added and stay as external references: {files}.",
+        "unused": "Added files not used by the model: {n}."
+      }
+    },
+    "glb-to-gltf": {
+      "name": "GLB to glTF",
+      "short": "Unpack a .glb into an editable .gltf file.",
+      "metaTitle": "GLB to glTF converter — unpack binary glTF to JSON, free and private",
+      "metaDescription": "Convert a GLB file to glTF 2.0: one .gltf with the data embedded, or a ZIP with the .gltf, a .bin and every texture as its own file. Meshes, materials and animations stay unchanged. Free, no upload.",
+      "keywords": [
+        "glb to gltf",
+        "convert glb to gltf",
+        "unpack glb",
+        "extract glb textures",
+        "glb to json"
+      ],
+      "howTo": [
+        "Choose a GLB file.",
+        "Choose one file with embedded data, or separate files.",
+        "Download the .gltf or the ZIP."
+      ],
+      "faq": [
+        {
+          "q": "Is my model uploaded?",
+          "a": "No. The file is read and drawn in your browser; it never leaves your device."
+        },
+        {
+          "q": "Which output should I choose?",
+          "a": "One .gltf is easiest to share. Separate files let you edit the JSON and textures directly."
+        },
+        {
+          "q": "Is the model changed?",
+          "a": "No. Only where the data is stored changes."
+        },
+        {
+          "q": "Why is the embedded file bigger?",
+          "a": "Embedded data is written as base64 text, about a third larger than binary."
+        }
+      ],
+      "ui": {
+        "hint": "Up to {size}.",
+        "reading": "Reading the model…",
+        "download": "Download",
+        "file": "File",
+        "triangles": "Triangles",
+        "objects": "Objects",
+        "size": "Size (width × depth × height)",
+        "units": "units",
+        "meshes": "Meshes",
+        "primitives": "{n} primitives",
+        "nodes": "Nodes",
+        "materials": "Materials",
+        "texturesImages": "{t} textures, {i} images",
+        "animations": "Animations",
+        "skins": "{n} skins",
+        "extensions": "Extensions",
+        "generator": "Made with",
+        "canvas": "3D view of the model",
+        "instructions": "Drag to rotate, scroll or pinch to zoom. With the view focused: arrow keys rotate, + and − zoom, 0 resets.",
+        "resetView": "Reset view",
+        "snapshot": "Save PNG",
+        "color": "Colour",
+        "up": "Up axis",
+        "upZ": "Z up (CAD, 3D printing)",
+        "upY": "Y up (games, glTF)",
+        "noWebgl": "This browser can't show 3D graphics (WebGL is off or unavailable).",
+        "errors": {
+          "too_large": "The file is larger than {size}.",
+          "empty": "The file contains no triangles.",
+          "too_many": "The model has more than {max} triangles, too many to show here.",
+          "not_stl": "This isn't an STL file.",
+          "not_obj": "This isn't an OBJ file.",
+          "truncated": "The file is cut off or damaged.",
+          "bad_index": "A face refers to a vertex that doesn't exist.",
+          "not_glb": "This isn't a GLB file.",
+          "bad_version": "Only GLB version 2 is supported.",
+          "bad_json": "The glTF data isn't valid JSON.",
+          "not_gltf2": "Only glTF 2.0 files are supported.",
+          "bad_reference": "The file refers to data that doesn't exist.",
+          "no_main": "Add the .gltf file (with its .bin and texture files).",
+          "missing": "These files are needed but weren't added: {files}.",
+          "unknown": "The file couldn't be read."
+        },
+        "dropTitle": "Drop a GLB file here",
+        "output": "Output",
+        "embedded": "One .gltf file (data embedded)",
+        "separate": "ZIP: .gltf, .bin and textures as files"
+      }
     }
   }
 }

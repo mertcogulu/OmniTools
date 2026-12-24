@@ -97,10 +97,11 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **STL ↔ OBJ converters, 3D model dimensions, mesh triangle counter, bounding box and 3D-print material estimator** | ✅ released |
 | **Printable graph and lined paper, calendar event (.ics) generator, matrix calculator, sample CSV and JSON generators** | ✅ released |
 | **Fill PDF forms, flatten PDF forms, extract PDF form data and PDF links** | ✅ released |
+| **STL, OBJ, glTF and GLB viewers; glTF ↔ GLB converters** | ✅ released |
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **310** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **190**.
+Released tools: **316** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **184**.
 
 | Tool | What it does |
 |---|---|
@@ -240,6 +241,8 @@ Released tools: **310** (PDF, PDF conversion, images, archives, text, developer,
 | Sample CSV / JSON | Seeded and repeatable; 15 column types; reserved example e-mail domains and fictional 555-01xx phones; CSV with formula protection; JSON, compact JSON or NDJSON |
 | PDF forms | Text, checkbox, radio, dropdown and list fields filled by name (pdf-lib, worker); optional flattening; values the built-in font can't draw are stored for the viewer to draw (NeedAppearances) and block flattening; form data as JSON or CSV |
 | Extract PDF links | Link annotations (web, e-mail, page, named destinations, other files) plus web and e-mail addresses in the page text (PDF.js); duplicates hidden; CSV export; nothing is opened |
+| 3D viewers | Own WebGL 1 renderer: flat shading, orbit by drag or arrow keys, wheel/pinch/keyboard zoom, Z-up or Y-up, PNG snapshot; glTF node transforms, strips and fans, quantized attributes and material base colours; up to 2 million triangles |
+| glTF ↔ GLB | Container-level conversion: external and data-URI buffers merged into one GLB chunk, textures packed in; GLB unpacked to one embedded .gltf or a ZIP with .gltf, .bin and textures |
 | Colour converters | HEX (with alpha), rgb()/hsl() in modern and legacy CSS syntax, colour picker |
 | Colour contrast checker | WCAG 2 ratio, AA/AAA levels, preview, nearest passing colour |
 | Savings goal, salary, fuel cost, download time | Monthly compounding; any pay period; L/100 km, km/L, US/UK mpg; bits vs bytes, SI vs binary units |
