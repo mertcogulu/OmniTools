@@ -1135,3 +1135,12 @@ remainders get the leftover cents) and settles with the greedy largest-debtor/la
 method, at most n − 1 payments. Unit prices are compared only within one kind of unit (mass,
 volume, count, length). Kitchen conversions use US cups and spoons, list a metric cup, and convert
 volume ↔ mass with typical spooned-and-levelled densities that the page labels as typical.
+
+## D-089 — Data inspection tools (2026-12-24)
+T266, T267, T269, T270, T271 and T272. Missing values count empty or whitespace-only cells, and
+optionally NA, N/A, NaN, null, none, -, ? and #N/A (case-insensitive). The profiler calls a column
+numeric, true/false or date only when every filled cell fits; anything else is text, and it says so.
+HTML tables are read by a small own tokenizer (no DOM, no fetching): comments, scripts and styles are
+dropped, colspan/rowspan are expanded with the text in the first cell, and nested tables are listed as
+their own tables. CSV → HTML escapes every cell. Unflattening refuses clashing keys (a.b and a.b.c)
+rather than dropping data.
