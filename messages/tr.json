@@ -16925,7 +16925,9 @@
         "preview": "Önizleme",
         "stats": "{words} kelime · {headings} başlık",
         "fullDoc": "Tam HTML sayfası olarak indir ve kopyala",
-        "note": "Ham HTML metin olarak gösterilir ve yalnızca http, https, mailto ve göreli bağlantılar korunur. Uzak görseller önizlemede bağlantı olarak görünür."
+        "note": "Ham HTML metin olarak gösterilir ve yalnızca http, https, mailto ve göreli bağlantılar korunur. Uzak görseller önizlemede bağlantı olarak görünür.",
+        "taskDone": "Tamamlandı",
+        "taskTodo": "Tamamlanmadı"
       }
     },
     "stl-to-obj": {
