@@ -205,8 +205,8 @@ export function MarkdownPreviewTool({ slug, input, messages }: ToolUiProps<TextI
     },
     [],
   );
-  const preview = useMemo(() => renderMarkdown(text, { remoteImages: "link" }), [text]);
-  const exported = useMemo(() => renderMarkdown(text, { remoteImages: "keep" }).html, [text]);
+  const preview = useMemo(() => renderMarkdown(text, { remoteImages: "link", taskLabels: [ui.taskDone!, ui.taskTodo!] }), [text]);
+  const exported = useMemo(() => renderMarkdown(text, { remoteImages: "keep", taskLabels: [ui.taskDone!, ui.taskTodo!] }).html, [text]);
   const title = preview.headings[0]?.text ?? "Document";
   const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
   const html = fullDoc

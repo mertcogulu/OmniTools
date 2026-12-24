@@ -41,6 +41,7 @@ test.describe("HTML, SQL and Markdown tools", () => {
     const preview = page.getByTestId("md-preview");
     await expect(preview.locator("h1")).toHaveText("Project notes");
     await expect(preview.locator("input[type=checkbox]:checked")).toHaveCount(1);
+    await expect(preview.getByRole("checkbox", { name: "Not done" })).toHaveCount(2);
     await expect(preview.locator("table th")).toHaveText(["Tool", "Runs in", "Price"]);
     await expect(preview.locator("del")).toHaveText("Old idea");
     await page.getByTestId("text-input").fill('# Hi\n\n<img src=x onerror="window.__x=1"> ![cat](https://example.com/cat.png)');

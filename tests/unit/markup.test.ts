@@ -102,7 +102,7 @@ describe("Markdown", () => {
     expect(md("# Title\n\nSome *em* and **strong** and `co*de`.\n\n---\n\n> quote\n> more")).toBe('<h1 id="title">Title</h1>\n<p>Some <em>em</em> and <strong>strong</strong> and <code>co*de</code>.</p>\n<hr>\n<blockquote>\n<p>quote\nmore</p>\n</blockquote>\n');
     expect(md("- one\n- two\n  - nested\n\n1. a\n2. b")).toBe("<ul>\n<li>one</li>\n<li>two\n<ul>\n<li>nested</li>\n</ul></li>\n</ul>\n<ol>\n<li>a</li>\n<li>b</li>\n</ol>\n");
     expect(md("3. x\n4. y")).toContain('<ol start="3">');
-    expect(md("- [x] done\n- [ ] todo")).toBe('<ul class="contains-task-list">\n<li class="task-list-item"><input type="checkbox" disabled checked> done</li>\n<li class="task-list-item"><input type="checkbox" disabled> todo</li>\n</ul>\n');
+    expect(md("- [x] done\n- [ ] todo")).toBe('<ul class="contains-task-list">\n<li class="task-list-item"><input type="checkbox" disabled checked aria-label="Done"> done</li>\n<li class="task-list-item"><input type="checkbox" disabled aria-label="Not done"> todo</li>\n</ul>\n');
     expect(md("```js\nlet a = 1 < 2;\n```")).toBe('<pre><code class="language-js">let a = 1 &lt; 2;\n</code></pre>\n');
     expect(md("| A | B |\n|:--|--:|\n| 1 | 2 \\| 3 |")).toBe('<table>\n<thead>\n<tr><th style="text-align:left">A</th><th style="text-align:right">B</th></tr>\n</thead>\n<tbody>\n<tr><td style="text-align:left">1</td><td style="text-align:right">2 | 3</td></tr>\n</tbody>\n</table>\n');
     expect(md("Title\n===\nSub\n---")).toBe('<h1 id="title">Title</h1>\n<h2 id="sub">Sub</h2>\n');

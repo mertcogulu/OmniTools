@@ -539,6 +539,8 @@ export interface MarkdownOptions {
    * server; only data: images are shown. The exported HTML keeps the original <img>.
    */
   remoteImages: "link" | "keep";
+  /** Accessible names for task-list checkboxes: done, not done. */
+  taskLabels?: [string, string];
 }
 
 function findClose(s: string, from: number, open: string, close: string): number {
@@ -806,7 +808,8 @@ export function renderMarkdown(src: string, o: MarkdownOptions): MarkdownResult 
           let task = "";
           const tm = /^\[([ xX])\][ \t]+/.exec(first);
           if (tm) {
-            task = `<input type="checkbox" disabled${tm[1] !== " " ? " checked" : ""}> `;
+            const [doneLabel, todoLabel] = o.taskLabels ?? ["Done", "Not done"];
+            task = `<input type="checkbox" disabled${tm[1] !== " " ? ` checked aria-label="${escHtml(doneLabel)}"` : ` aria-label="${escHtml(todoLabel)}"`}> `;
             first = first.slice(tm[0].length);
           }
           const inner = blocks([first, ...body.slice(1)], !loose);

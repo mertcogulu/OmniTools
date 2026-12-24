@@ -16925,7 +16925,9 @@
         "preview": "Preview",
         "stats": "{words} words · {headings} headings",
         "fullDoc": "Download and copy as a full HTML page",
-        "note": "Raw HTML is shown as text and only http, https, mailto and relative links are kept. Remote images appear as links in the preview."
+        "note": "Raw HTML is shown as text and only http, https, mailto and relative links are kept. Remote images appear as links in the preview.",
+        "taskDone": "Done",
+        "taskTodo": "Not done"
       }
     }
   }
