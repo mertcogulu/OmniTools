@@ -278,7 +278,35 @@ export const TOOLS: readonly ToolDefinition[] = [
     engine: PAGE_ENGINE,
     related: ["add-pdf-text-watermark", "add-pdf-page-numbers", "add-image-watermark"],
     tests: ["tests/unit/pdf-image-watermark.test.ts", "tests/e2e/pdf-image-watermark.spec.ts"],
+  },  {
+    id: "T015",
+    slug: "fill-pdf-forms",
+    category: "pdf",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/pdf-forms.spec.ts
+    icon: "TextCursorInput",
+    input: SINGLE_PDF,
+    output: PDF_OUT,
+    engine: IMAGE_ENGINE,
+    related: ["flatten-pdf-forms", "extract-pdf-form-data", "edit-pdf-metadata"],
+    tests: ["tests/unit/pdf-forms.test.ts", "tests/e2e/pdf-forms.spec.ts"],
   },
+  {
+    id: "T016",
+    slug: "flatten-pdf-forms",
+    category: "pdf",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/pdf-forms.spec.ts
+    icon: "Layers",
+    input: SINGLE_PDF,
+    output: PDF_OUT,
+    engine: IMAGE_ENGINE,
+    related: ["fill-pdf-forms", "extract-pdf-form-data", "add-pdf-text-watermark"],
+    tests: ["tests/unit/pdf-forms.test.ts", "tests/e2e/pdf-forms.spec.ts"],
+  },
+
   {
     id: "T018",
     slug: "edit-pdf-metadata",
@@ -335,7 +363,35 @@ export const TOOLS: readonly ToolDefinition[] = [
     engine: { ...PDFJS_ENGINE, library: "PDF.js 6.5 · pdf-lib 1.17.1 (checks)", license: "Apache-2.0 · MIT" },
     related: ["pdf-to-png", "extract-pdf-pages", "split-pdf", "merge-pdf"],
     tests: ["tests/unit/pdf-convert.test.ts", "tests/integration/pdf-to-text.fixtures.test.ts", "tests/e2e/pdf-to-text.spec.ts"],
+  },  {
+    id: "T030",
+    slug: "extract-pdf-links",
+    category: "pdf-conversion",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/pdf-forms.spec.ts
+    icon: "Link",
+    input: SINGLE_PDF,
+    output: { type: "file", mimeType: "text/csv", extension: ".csv" },
+    engine: { ...IMAGE_ENGINE, library: "pdf-lib 1.17.1 · PDF.js 6.5 (text)", license: "MIT · Apache-2.0" },
+    related: ["pdf-to-text", "extract-pdf-form-data", "extract-urls"],
+    tests: ["tests/unit/pdf-forms.test.ts", "tests/e2e/pdf-forms.spec.ts"],
   },
+  {
+    id: "T031",
+    slug: "extract-pdf-form-data",
+    category: "pdf-conversion",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/pdf-forms.spec.ts
+    icon: "ListChecks",
+    input: SINGLE_PDF,
+    output: { type: "file", mimeType: "application/json", extension: ".json" },
+    engine: IMAGE_ENGINE,
+    related: ["fill-pdf-forms", "flatten-pdf-forms", "pdf-to-text"],
+    tests: ["tests/unit/pdf-forms.test.ts", "tests/e2e/pdf-forms.spec.ts"],
+  },
+
   {
     id: "T034",
     slug: "jpg-to-pdf",
