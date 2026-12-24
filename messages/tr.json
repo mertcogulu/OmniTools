@@ -15890,6 +15890,430 @@
           "unsafe_key": "__proto__, constructor veya prototype adlı anahtarlar güvenle iç içe yapılamaz; reddedilir."
         }
       }
+    },
+    "aes-gcm-file-encryptor": {
+      "name": "AES-GCM dosya şifreleyici",
+      "short": "Herhangi bir dosyayı parolayla (AES-256-GCM) tarayıcınızda şifreleyin.",
+      "metaTitle": "Dosyayı parolayla şifreleme — AES-256-GCM, tarayıcınızda",
+      "metaDescription": "Herhangi bir dosyayı AES-256-GCM ve PBKDF2-SHA-256 (600.000 tur) ile parolayla şifreleyin. Tamamen tarayıcınızda Web Crypto ile çalışır; hiçbir şey yüklenmez. Ücretsiz.",
+      "keywords": [
+        "dosya şifreleme parola",
+        "aes dosya şifreleme",
+        "aes-256-gcm",
+        "dosyaya şifre koyma",
+        "dosya şifreleyici"
+      ],
+      "howTo": [
+        "Bir dosya seçin.",
+        "Güçlü bir parolayı iki kez girin.",
+        "Şifreleyin ve .tlya dosyasını indirin."
+      ],
+      "faq": [
+        {
+          "q": "Dosyam veya parolam yükleniyor mu?",
+          "a": "Hayır. Şifreleme tarayıcınızın yerleşik Web Crypto API'siyle çalışır. Dosya ve parola cihazınızdan hiç çıkmaz."
+        },
+        {
+          "q": "Nasıl çözerim?",
+          "a": "Bu sitedeki AES-GCM dosya çözücü ve aynı parolayla. Biçim sayfada açıklandığı için başka araçlar da çözebilir."
+        },
+        {
+          "q": "Parolayı unutursam?",
+          "a": "Dosya kurtarılamaz. Arka kapı yoktur ve parolanın hiçbir yerde kopyası yoktur."
+        },
+        {
+          "q": "Dosya adı gizleniyor mu?",
+          "a": "Özgün ad içeride şifrelenir; şifreli dosya bu adın sonuna .tlya eklenerek adlandırılır. Ad hassassa dosyayı yeniden adlandırın."
+        }
+      ],
+      "ui": {
+        "password": "Parola",
+        "confirm": "Parolayı tekrar yazın",
+        "mismatch": "Parolalar eşleşmiyor.",
+        "working": "Çalışıyor…",
+        "reset": "Baştan başla",
+        "tooLarge": "Bu dosya {size} sınırından büyük; araç tarayıcıda en fazla bu kadarını güvenle işleyebilir.",
+        "failed": "Bir şeyler ters gitti.",
+        "show": "Parolayı göster",
+        "hide": "Parolayı gizle",
+        "scores": {
+          "0": "Çok zayıf",
+          "1": "Zayıf",
+          "2": "Orta",
+          "3": "Güçlü",
+          "4": "Çok güçlü"
+        },
+        "formatTitle": "Dosya biçimi",
+        "format": "Tulyra'nın kendi açık biçimi: “TLYA”, sürüm 1, PBKDF2-SHA-256 yineleme sayısı (600.000), 16 baytlık rastgele salt, 12 baytlık rastgele IV, ardından 16 baytlık doğrulama etiketiyle AES-256-GCM şifreli metin. İçinde: özgün dosya adı ve dosya. PBKDF2 ve AES-GCM destekleyen her araç bu tarifle çözebilir.",
+        "dropTitle": "Şifrelenecek dosyayı seçin",
+        "hint": "Her dosya türü, en fazla 500 MB. Cihazınızda kalır.",
+        "run": "Şifrele",
+        "done": "Şifrelendi: {name} ({size})",
+        "warning": "Parolayı güvende tutun: parola olmadan dosyayı kimse çözemez."
+      }
+    },
+    "aes-gcm-file-decryptor": {
+      "name": "AES-GCM dosya çözücü",
+      "short": "AES-GCM dosya şifreleyiciyle yapılmış bir .tlya dosyasını çözün.",
+      "metaTitle": "Parolalı .tlya dosyasını çözme — AES-256-GCM",
+      "metaDescription": "Tulyra'nın AES-GCM dosya şifreleyicisiyle yapılmış dosyaları parolayla çözün. Özgün dosya ve adı tarayıcınızda geri gelir; hiçbir şey yüklenmez. Ücretsiz.",
+      "keywords": [
+        "dosya şifre çözme",
+        "aes dosya çözme",
+        "tlya dosyası",
+        "aes-256-gcm çözme",
+        "şifreli dosya açma"
+      ],
+      "howTo": [
+        "Bir .tlya dosyası seçin.",
+        "Parolayı girin.",
+        "Çözün ve özgün dosyayı indirin."
+      ],
+      "faq": [
+        {
+          "q": "Dosyam veya parolam yükleniyor mu?",
+          "a": "Hayır. Şifreleme tarayıcınızın yerleşik Web Crypto API'siyle çalışır. Dosya ve parola cihazınızdan hiç çıkmaz."
+        },
+        {
+          "q": "Hangi dosyaları çözebilir?",
+          "a": "Bu sitedeki AES-GCM dosya şifreleyiciyle yapılmış dosyaları (“TLYA” ile başlar). Başka şifreleme biçimlerini açamaz."
+        },
+        {
+          "q": "“Yanlış parola veya bozuk dosya” ne demek?",
+          "a": "AES-GCM veriyi bir doğrulama etiketiyle kontrol eder; yanlış parola da değişmiş bir bayt da aynı hatayı verir. İki durumda da hiçbir şey çözülmez."
+        },
+        {
+          "q": "Unutulan parolayı tahmin edebilir mi?",
+          "a": "Hayır. Parola olmadan dosya açılamaz."
+        }
+      ],
+      "ui": {
+        "password": "Parola",
+        "confirm": "Parolayı tekrar yazın",
+        "mismatch": "Parolalar eşleşmiyor.",
+        "working": "Çalışıyor…",
+        "reset": "Baştan başla",
+        "tooLarge": "Bu dosya {size} sınırından büyük; araç tarayıcıda en fazla bu kadarını güvenle işleyebilir.",
+        "failed": "Bir şeyler ters gitti.",
+        "show": "Parolayı göster",
+        "hide": "Parolayı gizle",
+        "scores": {
+          "0": "Çok zayıf",
+          "1": "Zayıf",
+          "2": "Orta",
+          "3": "Güçlü",
+          "4": "Çok güçlü"
+        },
+        "formatTitle": "Dosya biçimi",
+        "format": "Tulyra'nın kendi açık biçimi: “TLYA”, sürüm 1, PBKDF2-SHA-256 yineleme sayısı (600.000), 16 baytlık rastgele salt, 12 baytlık rastgele IV, ardından 16 baytlık doğrulama etiketiyle AES-256-GCM şifreli metin. İçinde: özgün dosya adı ve dosya. PBKDF2 ve AES-GCM destekleyen her araç bu tarifle çözebilir.",
+        "dropTitle": "Çözülecek .tlya dosyasını seçin",
+        "hint": "AES-GCM dosya şifreleyiciyle yapılmış dosyalar, en fazla 500 MB.",
+        "run": "Çöz",
+        "done": "Çözüldü: {name} ({size})",
+        "errors": {
+          "not_ours": "Bu, AES-GCM dosya şifreleyiciyle yapılmış bir dosya değil.",
+          "version": "Bu dosya biçimin daha yeni bir sürümüyle yapılmış.",
+          "wrong_password": "Parola yanlış ya da dosya değişmiş veya bozulmuş."
+        }
+      }
+    },
+    "password-strength-estimator": {
+      "name": "Parola gücü ölçer",
+      "short": "Bir parolanın ne kadar tahmin edilebilir olduğu ve onu zayıflatan desenler.",
+      "metaTitle": "Parola gücü ölçer — desenler, entropi ve kırılma süresi",
+      "metaDescription": "Parolanızın gücünü kontrol edin: yaygın parolalar, leet yazımı, klavye sıraları, diziler, tekrarlar ve yıllar bulunur, tahmini kırılma süresiyle birlikte. Tarayıcınızda çalışır; hiçbir şey gönderilmez.",
+      "keywords": [
+        "parola gücü",
+        "şifrem ne kadar güçlü",
+        "şifre kontrol",
+        "parola testi",
+        "şifre kırılma süresi"
+      ],
+      "howTo": [
+        "Bir parola yazın veya yapıştırın.",
+        "Puanı, zayıf noktaları ve tahmini kırılma süresini okuyun.",
+        "Güçlü çıkana kadar parolayı değiştirin."
+      ],
+      "faq": [
+        {
+          "q": "Parolam gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Siz yazarken tarayıcınızda kontrol edilir; asla gönderilmez, saklanmaz veya kaydedilmez."
+        },
+        {
+          "q": "Güç nasıl tahmin ediliyor?",
+          "a": "Parola tanınan desenlere (yaygın parolalar, diziler, klavye sıraları, tekrarlar, yıllar ve tarihler) ve rastgele karakterlere ayrılır; onu tahmin etmenin en ucuz yolu hesaplanır, zxcvbn'e benzer bir yaklaşımla. Bu bir tahmindir, garanti değildir."
+        },
+        {
+          "q": "Veri sızıntılarını kontrol ediyor mu?",
+          "a": "Hayır. Hiçbir şey gönderilmediği için sızıntı listeleriyle karşılaştıramaz; kendi çok yaygın parolalar listesi kısadır."
+        },
+        {
+          "q": "Güçlü parola nedir?",
+          "a": "Uzunluk ve rastgelelik: 5–6 rastgele kelimelik bir parola cümlesi veya bir parola yöneticisinden 14+ rastgele karakter."
+        }
+      ],
+      "ui": {
+        "password": "Parola",
+        "privacyNote": "Siz yazarken tarayıcınızda kontrol edilir; asla gönderilmez veya saklanmaz.",
+        "bits": "≈ {bits} bit",
+        "parts": "Nasıl okundu",
+        "note": "Bir tahmindir: bu uzunlukta ve karakter kümesinde rastgele bir parola {naive} bit olurdu. Gerçek saldırganlar daha akıllı tahmin listeleri kullanır; “Güçlü” veya üstünü hedefleyin.",
+        "findings": {
+          "common": "Çok yaygın bir parola veya kelime içeriyor (harfleri rakamla değiştirilmiş p@ssw0rd gibi haller de).",
+          "sequence": "abc veya 123 gibi bir dizi içeriyor.",
+          "keyboard": "qwerty veya asdf gibi bir klavye sırası içeriyor.",
+          "repeat": "Tekrarlanan karakterler veya bloklar içeriyor.",
+          "year": "Tahmini kolay bir yıl içeriyor.",
+          "date": "Tahmini kolay bir tarih içeriyor.",
+          "short": "8 karakterden kısa.",
+          "oneClass": "Yalnızca tek tür karakter kullanıyor."
+        },
+        "kinds": {
+          "random": "rastgele",
+          "common": "yaygın",
+          "sequence": "dizi",
+          "keyboard": "klavye",
+          "repeat": "tekrar",
+          "year": "yıl",
+          "date": "tarih"
+        },
+        "show": "Parolayı göster",
+        "hide": "Parolayı gizle",
+        "scores": {
+          "0": "Çok zayıf",
+          "1": "Zayıf",
+          "2": "Orta",
+          "3": "Güçlü",
+          "4": "Çok güçlü"
+        },
+        "units": {
+          "instant": "anında",
+          "seconds": "{n} saniye",
+          "minutes": "{n} dakika",
+          "hours": "{n} saat",
+          "days": "{n} gün",
+          "months": "{n} ay",
+          "years": "{n} yıl",
+          "centuries": "{n}+ yüzyıl"
+        },
+        "attacks": {
+          "onlineThrottled": "Çevrimiçi, sınırlı (saatte 100 deneme)",
+          "online": "Çevrimiçi, sınırsız (saniyede 10)",
+          "offlineSlow": "Çevrimdışı, bcrypt gibi yavaş özet (saniyede 10 bin)",
+          "offlineFast": "Çevrimdışı, hızlı özet, çok GPU (saniyede 10 milyar)"
+        },
+        "crackTitle": "Tahmini kırılma süresi (ortalama)"
+      }
+    },
+    "password-entropy-estimator": {
+      "name": "Parola entropi hesaplayıcı",
+      "short": "Rastgele parolalar ve parola cümleleri için bit cinsinden entropi.",
+      "metaTitle": "Parola entropi hesaplayıcı — parola ve parola cümlesi için bit",
+      "metaDescription": "Rastgele üretilmiş bir parolanın entropisini uzunluk ve karakter kümesinden, bir parola cümlesininkini kelime sayısı ve liste boyutundan, kırılma süresi tahminleriyle hesaplayın. Ücretsiz.",
+      "keywords": [
+        "parola entropi",
+        "parola cümlesi entropi",
+        "entropi biti",
+        "diceware entropi",
+        "parola kombinasyon"
+      ],
+      "howTo": [
+        "Karakter veya kelime seçin.",
+        "Uzunluk ve karakter kümesini ya da kelime sayısı ve liste boyutunu girin.",
+        "Biti ve tahmini kırılma süresini okuyun."
+      ],
+      "faq": [
+        {
+          "q": "Parolam gönderiliyor veya kaydediliyor mu?",
+          "a": "Hayır. Siz yazarken tarayıcınızda kontrol edilir; asla gönderilmez, saklanmaz veya kaydedilmez."
+        },
+        {
+          "q": "Entropi burada ne demek?",
+          "a": "Tamamen rastgele seçilmiş bir sır için olasılık sayısının log₂'si: uzunluk × log₂(küme boyutu). Her ek bit gereken tahmin sayısını ikiye katlar."
+        },
+        {
+          "q": "Kendi uydurduğum parolaya uygulanır mı?",
+          "a": "Hayır. Formül gerçek rastgelelik varsayar. Kendi seçtiğiniz parola için desenlere bakan parola gücü ölçeri kullanın."
+        },
+        {
+          "q": "7776 nedir?",
+          "a": "Diceware kelime listesinin boyutu (6⁵, kelime başına beş zar); kelime başına yaklaşık 12,9 bit."
+        }
+      ],
+      "ui": {
+        "mode": "Sır türü",
+        "modeChars": "Rastgele karakterler",
+        "modeWords": "Rastgele kelimeler (parola cümlesi)",
+        "length": "Uzunluk (karakter)",
+        "customPool": "Özel küme boyutu (isteğe bağlı)",
+        "classesLabel": "Karakter kümeleri",
+        "words": "Kelime sayısı",
+        "listSize": "Kelime listesi boyutu",
+        "listHint": "Diceware için 7776 (6⁵); EFF'nin kısa listeleri 1296 kelimedir.",
+        "invalid": "Tam sayılar girin: uzunluk 1–1000 ve en az 2'lik küme, ya da en az 2 kelimelik listeden 1–100 kelime.",
+        "entropy": "Entropi",
+        "note": "Her karakterin veya kelimenin iyi bir üretecin yaptığı gibi tamamen rastgele seçildiğini varsayar.",
+        "classes": {
+          "lower": "a–z ({n})",
+          "upper": "A–Z ({n})",
+          "digits": "0–9 ({n})",
+          "symbols": "Semboller ({n})"
+        },
+        "show": "Parolayı göster",
+        "hide": "Parolayı gizle",
+        "scores": {
+          "0": "Çok zayıf",
+          "1": "Zayıf",
+          "2": "Orta",
+          "3": "Güçlü",
+          "4": "Çok güçlü"
+        },
+        "units": {
+          "instant": "anında",
+          "seconds": "{n} saniye",
+          "minutes": "{n} dakika",
+          "hours": "{n} saat",
+          "days": "{n} gün",
+          "months": "{n} ay",
+          "years": "{n} yıl",
+          "centuries": "{n}+ yüzyıl"
+        },
+        "attacks": {
+          "onlineThrottled": "Çevrimiçi, sınırlı (saatte 100 deneme)",
+          "online": "Çevrimiçi, sınırsız (saniyede 10)",
+          "offlineSlow": "Çevrimdışı, bcrypt gibi yavaş özet (saniyede 10 bin)",
+          "offlineFast": "Çevrimdışı, hızlı özet, çok GPU (saniyede 10 milyar)"
+        },
+        "crackTitle": "Tahmini kırılma süresi (ortalama)",
+        "bits": "{bits} bit"
+      }
+    },
+    "csp-header-builder": {
+      "name": "CSP başlığı oluşturucu",
+      "short": "Riskli seçimler için uyarılarla bir Content-Security-Policy başlığı oluşturun.",
+      "metaTitle": "CSP başlığı oluşturucu — denetimli Content-Security-Policy üretici",
+      "metaDescription": "Content-Security-Policy'yi yönerge yönerge oluşturun, mevcut bir politikayı içe aktarın, unsafe-inline, eksik object-src veya base-uri için uyarı alın; başlık, meta etiketi, nginx veya Apache satırı olarak kopyalayın.",
+      "keywords": [
+        "csp oluşturucu",
+        "content security policy",
+        "csp başlığı",
+        "csp meta etiketi",
+        "nginx csp"
+      ],
+      "howTo": [
+        "Gereken yönergeleri açın ve kaynak ekleyin.",
+        "Uyarıları okuyun ve geçerli olanları düzeltin.",
+        "Başlığı, meta etiketini veya sunucu satırını kopyalayın."
+      ],
+      "faq": [
+        {
+          "q": "Sunucuya bir şey gönderiliyor mu?",
+          "a": "Hayır. Politika tarayıcınızda oluşturulur; girdiğiniz hiçbir şey yüklenmez veya saklanmaz."
+        },
+        {
+          "q": "Politikayı nereye koyarım?",
+          "a": "En iyisi sunucunuzdan veya barındırıcınızdan HTTP yanıt başlığı olarak. Meta etiketi çoğu yönerge için çalışır ama frame-ancestors ve report-uri orada yok sayılır."
+        },
+        {
+          "q": "'unsafe-inline' için neden uyarı var?",
+          "a": "Her satır içi betiğin çalışmasına izin verir; siteler arası betik çalıştırmaya karşı korumanın çoğunu kaldırır. Bunun yerine nonce veya hash kullanın."
+        },
+        {
+          "q": "Siteyi bozmadan nasıl test ederim?",
+          "a": "Önce Content-Security-Policy-Report-Only olarak gönderin ve tarayıcı konsolunu veya raporları izleyin."
+        }
+      ],
+      "ui": {
+        "importTitle": "Mevcut bir politikayı içe aktar",
+        "importRun": "İçe aktar",
+        "quick": "{directive} için hızlı kaynaklar",
+        "sourcesOf": "{directive} kaynakları",
+        "invalid": "Geçerli olmayan kaynaklar, dışarıda bırakıldı: {items}",
+        "header": "HTTP başlığı",
+        "meta": "Meta etiketi (frame-ancestors ve report-uri olmadan)",
+        "empty": "En az bir yönergeyi açın.",
+        "note": "Kaynaklar: tırnak içinde anahtar sözcükler ('self'), şemalar (https:, data:), alan adları (cdn.example.com, *.example.com) ve nonce veya hash ('nonce-…', 'sha256-…').",
+        "warnings": {
+          "unsafe_inline_script": "script-src, nonce, hash veya 'strict-dynamic' olmadan 'unsafe-inline' izni veriyor: satır içi betikler korunmuyor.",
+          "unsafe_eval": "script-src 'unsafe-eval' izni veriyor (eval ve new Function).",
+          "no_object_src": "Eklentileri engellemek için object-src 'none' ayarlayın.",
+          "no_base_uri": "Bir <base> etiketinin göreli adresleri yönlendirememesi için base-uri ayarlayın (genelde 'self' veya 'none').",
+          "wildcard": "* kaynağı her alan adına izin verir.",
+          "none_mixed": "'none' diğer kaynaklarla birleştirilemez; yalnızca 'none' tutuldu.",
+          "meta_ignored": "frame-ancestors ve report-uri yalnızca HTTP başlığında çalışır, meta etiketinde değil.",
+          "no_default": "default-src olmadan ayarlamadığınız yönergeler her şeye izin verir."
+        },
+        "directives": {
+          "default-src": "Diğer -src yönergeleri için yedek.",
+          "script-src": "JavaScript.",
+          "style-src": "Stil sayfaları ve satır içi stiller.",
+          "img-src": "Görseller ve favicon'lar.",
+          "font-src": "Web fontları.",
+          "connect-src": "fetch, XHR, WebSocket ve EventSource.",
+          "media-src": "Ses ve video.",
+          "object-src": "Eklentiler (<object>, <embed>).",
+          "frame-src": "<iframe> içindeki sayfalar.",
+          "worker-src": "Web, paylaşılan ve service worker'lar.",
+          "manifest-src": "Web uygulaması manifestleri.",
+          "child-src": "Çerçeveler ve worker'lar (eski yedek).",
+          "frame-ancestors": "Bu sayfayı kimlerin gömebileceği (clickjacking).",
+          "base-uri": "İzin verilen <base> adresleri.",
+          "form-action": "Formların gönderilebileceği yerler."
+        }
+      }
+    },
+    "permissions-policy-builder": {
+      "name": "Permissions-Policy oluşturucu",
+      "short": "Siteniz için kamera ve konum gibi tarayıcı özelliklerine izin verin veya engelleyin.",
+      "metaTitle": "Permissions-Policy başlığı oluşturucu — kamera, mikrofon, konum ve dahası",
+      "metaDescription": "Sayfalarınızın ve gömülü çerçevelerin hangi tarayıcı özelliklerini (kamera, mikrofon, konum, ödeme, USB ve dahası) kullanabileceğini seçin; Permissions-Policy başlığını, iframe allow özniteliğini, nginx veya Apache satırını kopyalayın.",
+      "keywords": [
+        "permissions policy oluşturucu",
+        "permissions-policy başlığı",
+        "feature policy",
+        "iframe allow",
+        "kamera engelleme başlığı"
+      ],
+      "howTo": [
+        "Her özellik için bir ayar seçin veya “Güçlü özellikleri engelle” ile başlayın.",
+        "Belirli kaynaklar için onları listeleyin (https://…).",
+        "Başlığı veya iframe allow özniteliğini kopyalayın."
+      ],
+      "faq": [
+        {
+          "q": "Sunucuya bir şey gönderiliyor mu?",
+          "a": "Hayır. Politika tarayıcınızda oluşturulur; girdiğiniz hiçbir şey yüklenmez veya saklanmaz."
+        },
+        {
+          "q": "Ayarlar ne anlama geliyor?",
+          "a": "Engelle: kimse, kendi sayfanız bile. Yalnızca kendi: yalnızca kendi kaynağınız. Herkes: gömülü çerçeveler dahil her kaynak. Belirli kaynaklar: işaretliyse kendi kaynağınız ve listelenenler."
+        },
+        {
+          "q": "Ayarlamadığım özelliklere ne oluyor?",
+          "a": "Tarayıcının varsayılanı geçerli olur; çoğu güçlü özellik için bu kendi kaynağınız ve açıkça izin verdiğiniz çerçevelerdir."
+        },
+        {
+          "q": "Feature-Policy'nin yerini alıyor mu?",
+          "a": "Evet. Permissions-Policy güncel ad ve sözdizimidir; eski Feature-Policy başlığı kullanımdan kalktı."
+        }
+      ],
+      "ui": {
+        "lockAll": "Güçlü özellikleri engelle",
+        "clearAll": "Hepsini temizle",
+        "originsOf": "{feature} için izin verilen kaynaklar",
+        "invalid": "Geçerli olmayan kaynaklar, dışarıda bırakıldı: {items}",
+        "header": "HTTP başlığı",
+        "iframe": "iframe allow özniteliği",
+        "empty": "En az bir özellik için ayar seçin.",
+        "note": "Kaynaklar https://example.com gibi tam kaynak olmalı (yol olmadan). Destek tarayıcıya göre değişir; bilinmeyen özellikler yok sayılır.",
+        "choices": {
+          "unset": "Ayarlanmadı (tarayıcı varsayılanı)",
+          "none": "Engelle ()",
+          "self": "Yalnızca kendi (self)",
+          "all": "Herkes (*)",
+          "origins": "Belirli kaynaklar…"
+        }
+      }
     }
   }
 }

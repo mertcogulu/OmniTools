@@ -91,10 +91,11 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **Colour blindness simulator, image dominant colours, CSS grid playground and SVG path preview** | ✅ released |
 | **Sales tax, inflation, trip cost splitter, unit price comparison, recipe scaler and recipe unit converter** | ✅ released |
 | **CSV missing value report, CSV data profiler, CSV ↔ HTML table, JSON table viewer and JSON flattener** | ✅ released |
+| **AES-GCM file encryptor and decryptor, password strength and entropy, CSP and Permissions-Policy builders** | ✅ released |
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **278** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **222**.
+Released tools: **284** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **216**.
 
 | Tool | What it does |
 |---|---|
@@ -220,6 +221,9 @@ Released tools: **278** (PDF, PDF conversion, images, archives, text, developer,
 | CSV missing value report / data profiler | Empty cells and N/A-style markers per column with incomplete rows; column types, distinct counts, numeric and date ranges, top values |
 | CSV to HTML table / HTML table to CSV | Escaped table with thead, caption and optional page; own HTML table reader with colspan/rowspan, entities and nested tables |
 | JSON table viewer / flatten nested JSON | Searchable, sortable table with CSV download; dot or bracket key paths with lossless unflatten and clash detection |
+| AES-GCM file encryptor / decryptor | Web Crypto AES-256-GCM with PBKDF2-SHA-256 (600,000 rounds); documented open .tlya format that keeps the file name |
+| Password strength / entropy | Pattern-aware estimate (common passwords, leetspeak, keyboard runs, sequences, repeats, years, dates) with crack times; pure entropy for random characters or words |
+| CSP / Permissions-Policy builders | Directive editor with import, source validation and warnings; feature table; header, meta or iframe allow, nginx and Apache output |
 | Colour converters | HEX (with alpha), rgb()/hsl() in modern and legacy CSS syntax, colour picker |
 | Colour contrast checker | WCAG 2 ratio, AA/AAA levels, preview, nearest passing colour |
 | Savings goal, salary, fuel cost, download time | Monthly compounding; any pay period; L/100 km, km/L, US/UK mpg; bits vs bytes, SI vs binary units |
