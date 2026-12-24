@@ -92,10 +92,11 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **Sales tax, inflation, trip cost splitter, unit price comparison, recipe scaler and recipe unit converter** | ✅ released |
 | **CSV missing value report, CSV data profiler, CSV ↔ HTML table, JSON table viewer and JSON flattener** | ✅ released |
 | **AES-GCM file encryptor and decryptor, password strength and entropy, CSP and Permissions-Policy builders** | ✅ released |
+| **APA, MLA and Chicago citation generators, bibliography sorter, meeting agenda maker and decision matrix** | ✅ released |
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **284** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **216**.
+Released tools: **290** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **210**.
 
 | Tool | What it does |
 |---|---|
@@ -224,6 +225,8 @@ Released tools: **284** (PDF, PDF conversion, images, archives, text, developer,
 | AES-GCM file encryptor / decryptor | Web Crypto AES-256-GCM with PBKDF2-SHA-256 (600,000 rounds); documented open .tlya format that keeps the file name |
 | Password strength / entropy | Pattern-aware estimate (common passwords, leetspeak, keyboard runs, sequences, repeats, years, dates) with crack times; pure entropy for random characters or words |
 | CSP / Permissions-Policy builders | Directive editor with import, source validation and warnings; feature table; header, meta or iframe allow, nginx and Apache output |
+| APA / MLA / Chicago citation generators | Books, journal articles, web pages and chapters; author lists per style; copy with italics (HTML), plain text or Markdown |
+| Bibliography sorter / meeting agenda / decision matrix | Locale-aware sort skipping leading articles, with dedupe and numbering; timed Markdown agenda; weighted scores, ranking and CSV |
 | Colour converters | HEX (with alpha), rgb()/hsl() in modern and legacy CSS syntax, colour picker |
 | Colour contrast checker | WCAG 2 ratio, AA/AAA levels, preview, nearest passing colour |
 | Savings goal, salary, fuel cost, download time | Monthly compounding; any pay period; L/100 km, km/L, US/UK mpg; bits vs bytes, SI vs binary units |

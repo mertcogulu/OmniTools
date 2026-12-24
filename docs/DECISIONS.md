@@ -1156,3 +1156,13 @@ covered at minimum cost by recognised patterns and random characters, capped at 
 the common-password list is short and compiled for the project. No password is ever sent or stored,
 and there is no breach lookup. The CSP builder warns about unsafe-inline, unsafe-eval, missing
 object-src/base-uri/default-src and directives ignored in meta tags.
+
+## D-091 — Citation, agenda and decision tools (2026-12-24)
+T436, T437, T438, T439, T445 and T446. Citations follow APA 7, MLA 9 and Chicago 17
+(notes-bibliography, bibliography entries) for books, journal articles, web pages and chapters.
+Titles are never re-cased automatically, because that breaks names and acronyms; the field hint
+says which case each style expects. Citation wording stays in English as the styles define it.
+"Copy with italics" puts HTML and plain text on the clipboard together. The bibliography sorter
+uses the page locale's collation, skips leading The/A/An (and common European articles) and strips
+old numbering. Agenda times wrap past midnight. The decision matrix uses weighted sums with a
+shared rank for ties.
