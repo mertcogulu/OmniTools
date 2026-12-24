@@ -19002,6 +19002,129 @@
         "imageUrl": "Image URL on your site (for the tags)",
         "tags": "Meta tags"
       }
+    },
+    "create-encrypted-zip": {
+      "name": "Create encrypted ZIP",
+      "short": "Password-protect files in a ZIP with AES-256 encryption.",
+      "metaTitle": "Create a password-protected ZIP online — AES-256, free, private",
+      "metaDescription": "Make a password-protected ZIP in your browser with AES-256 (WinZip AES) encryption, or legacy ZipCrypto for Windows Explorer. Files and password never leave your device.",
+      "keywords": [
+        "encrypted zip",
+        "password protect zip",
+        "zip with password",
+        "aes-256 zip",
+        "secure zip online"
+      ],
+      "howTo": [
+        "Add files or folders.",
+        "Type a password twice and choose the encryption.",
+        "Create the ZIP and share the password separately."
+      ],
+      "faq": [
+        {
+          "q": "Are my files or password sent anywhere?",
+          "a": "No. Files are encrypted and decrypted in your browser; neither they nor the password leave your device or are stored."
+        },
+        {
+          "q": "Which apps can open it?",
+          "a": "AES-256 ZIPs open in 7-Zip, WinRAR, WinZip, Keka, PeaZip and most archive apps. Windows Explorer and macOS Archive Utility only open ZipCrypto."
+        },
+        {
+          "q": "Are file names hidden?",
+          "a": "No. The ZIP format encrypts contents only; anyone can see the names and sizes of files inside."
+        },
+        {
+          "q": "How strong is it?",
+          "a": "AES-256 is strong if the password is. Each file gets its own random salt and an integrity check. ZipCrypto is weak and should not protect sensitive data."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Drop files or folders here",
+        "addFiles": "Choose files",
+        "hint": "Any files, up to {size} in total.",
+        "selected": "Files: {n} · {size}",
+        "clearAll": "Remove all",
+        "fileList": "Files to encrypt",
+        "remove": "Remove {name}",
+        "password": "Password",
+        "confirm": "Repeat password",
+        "showPassword": "Show password",
+        "hidePassword": "Hide password",
+        "mismatch": "The passwords don't match.",
+        "weak": "Short passwords are easy to guess. Use at least 8 characters, or better, several words.",
+        "encryption": "Encryption",
+        "enc_aes256": "AES-256 (recommended)",
+        "enc_aes256_note": "Strong. Opens in 7-Zip, WinRAR, WinZip, Keka, PeaZip and most archive apps, but not in the built-in Windows or macOS extractors.",
+        "enc_zipcrypto": "ZipCrypto (legacy)",
+        "enc_zipcrypto_note": "Weak and breakable with free tools: use it only when the recipient must open the file with Windows Explorer and the content isn't sensitive.",
+        "compression": "Compression",
+        "level_normal": "Normal",
+        "level_max": "Maximum",
+        "level_store": "None (store)",
+        "name": "Archive name",
+        "defaultName": "encrypted",
+        "create": "Create encrypted ZIP",
+        "working": "Encrypting… {pct}%",
+        "done": "Encrypted ZIP ready: {size}.",
+        "remember": "File names inside a ZIP are not encrypted, only the contents. Keep the password safe: it can't be recovered."
+      }
+    },
+    "extract-encrypted-zip-with-password": {
+      "name": "Extract encrypted ZIP",
+      "short": "Open a password-protected ZIP (AES or ZipCrypto) and unpack its files.",
+      "metaTitle": "Extract a password-protected ZIP online — AES and ZipCrypto, free",
+      "metaDescription": "Unlock a password-protected ZIP in your browser: AES-128/192/256 (WinZip AES) and ZipCrypto archives, with integrity checks. Download single files or everything as a ZIP without a password.",
+      "keywords": [
+        "extract encrypted zip",
+        "open password protected zip",
+        "unzip with password",
+        "aes zip extract",
+        "zip password opener"
+      ],
+      "howTo": [
+        "Add the ZIP file.",
+        "Type its password and choose Unlock.",
+        "Download single files or all of them."
+      ],
+      "faq": [
+        {
+          "q": "Are my files or password sent anywhere?",
+          "a": "No. Files are encrypted and decrypted in your browser; neither they nor the password leave your device or are stored."
+        },
+        {
+          "q": "I forgot the password. Can you recover it?",
+          "a": "No. This tool needs the correct password; it doesn't guess or crack passwords."
+        },
+        {
+          "q": "Which archives work?",
+          "a": "ZIPs encrypted with WinZip AES (made by 7-Zip, WinRAR, WinZip and others) or traditional ZipCrypto, compressed with store or deflate."
+        },
+        {
+          "q": "How do I know the files weren't changed?",
+          "a": "AES archives carry an authentication code for every file; the tool refuses files that fail it."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Drop a ZIP file here",
+        "addFile": "Choose ZIP",
+        "hint": "ZIP files protected with AES (128, 192 or 256-bit) or ZipCrypto.",
+        "summary": "Files: {n} · encrypted: {enc}",
+        "notEncrypted": "This ZIP has no encrypted files; you can still unpack it here.",
+        "password": "Password",
+        "showPassword": "Show password",
+        "hidePassword": "Hide password",
+        "unlock": "Unlock",
+        "unlocked": "Unlocked: {n} files.",
+        "downloadAll": "Download all (ZIP without password)",
+        "fileList": "Files in the archive",
+        "otherEnc": "other encryption",
+        "downloadOne": "Download {name}",
+        "more": "…and {n} more files (included in the download).",
+        "fail_wrong_password": "Wrong password.",
+        "fail_tampered": "“{name}” failed the integrity check: the file is damaged or was changed.",
+        "fail_unsupported": "“{name}” uses a compression method or encryption this tool can't open.",
+        "fail_corrupt": "“{name}” is damaged and couldn't be extracted."
+      }
     }
   }
 }

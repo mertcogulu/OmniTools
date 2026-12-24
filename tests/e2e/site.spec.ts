@@ -16,7 +16,7 @@ test.describe("site", () => {
 
   test("home shows real counts and only released tools", async ({ page }) => {
     await page.goto("/en/");
-    await expect(page.getByText("323 tools ready to use", { exact: true })).toBeVisible();
+    await expect(page.getByText("325 tools ready to use", { exact: true })).toBeVisible();
     // No roadmap anywhere on the site (D-081): no counts of planned work, no links to it.
     await expect(page.getByText(/roadmap|planned/i)).toHaveCount(0);
     await expect(page.locator('a[href*="/roadmap"]')).toHaveCount(0);
@@ -131,6 +131,18 @@ test.describe("site", () => {
     await page.getByTestId("file-input").setInputFiles(fixture("text-3-pages.pdf"));
     await page.getByRole("button", { name: /^Extract text/ }).click();
     await expect(page.getByTestId("text-preview")).toBeVisible();
+    await expectNoSeriousA11yViolations(page);
+  });
+
+  test("no serious accessibility violations in the encrypted ZIP tools", async ({ page }) => {
+    for (const slug of ["create-encrypted-zip", "extract-encrypted-zip-with-password"]) {
+      await page.goto(`/en/tools/${slug}/`);
+      await expectNoSeriousA11yViolations(page);
+    }
+    await page.getByTestId("file-input").setInputFiles(fixture("7zip-aes256.zip"));
+    await page.getByTestId("dz-password").fill("Secret123");
+    await page.getByTestId("dz-unlock").click();
+    await expect(page.getByTestId("dz-unlocked")).toBeVisible();
     await expectNoSeriousA11yViolations(page);
   });
 

@@ -19002,6 +19002,129 @@
         "imageUrl": "Sitenizdeki görsel adresi (etiketler için)",
         "tags": "Meta etiketleri"
       }
+    },
+    "create-encrypted-zip": {
+      "name": "Şifreli ZIP oluştur",
+      "short": "Dosyaları AES-256 şifrelemeli, parolalı bir ZIP'e koyun.",
+      "metaTitle": "Çevrimiçi parolalı ZIP oluşturma — AES-256, ücretsiz, gizli",
+      "metaDescription": "Tarayıcınızda AES-256 (WinZip AES) veya Windows Gezgini için eski ZipCrypto şifrelemesiyle parolalı ZIP oluşturun. Dosyalar ve parola cihazınızdan hiç çıkmaz.",
+      "keywords": [
+        "şifreli zip",
+        "zip parola koyma",
+        "parolalı zip",
+        "aes-256 zip",
+        "güvenli zip"
+      ],
+      "howTo": [
+        "Dosya veya klasör ekleyin.",
+        "Parolayı iki kez yazın ve şifrelemeyi seçin.",
+        "ZIP'i oluşturun ve parolayı ayrı bir yoldan paylaşın."
+      ],
+      "faq": [
+        {
+          "q": "Dosyalarım veya parolam bir yere gönderiliyor mu?",
+          "a": "Hayır. Dosyalar tarayıcınızda şifrelenir ve çözülür; ne dosyalar ne de parola cihazınızdan çıkar veya saklanır."
+        },
+        {
+          "q": "Hangi uygulamalar açabilir?",
+          "a": "AES-256 ZIP'ler 7-Zip, WinRAR, WinZip, Keka, PeaZip ve çoğu arşiv uygulamasında açılır. Windows Gezgini ve macOS Arşiv İzlencesi yalnızca ZipCrypto'yu açar."
+        },
+        {
+          "q": "Dosya adları gizleniyor mu?",
+          "a": "Hayır. ZIP biçimi yalnızca içeriği şifreler; içerideki dosyaların adlarını ve boyutlarını herkes görebilir."
+        },
+        {
+          "q": "Ne kadar güçlü?",
+          "a": "Parola güçlüyse AES-256 güçlüdür. Her dosya kendi rastgele tuzunu ve bütünlük denetimini alır. ZipCrypto zayıftır; hassas verileri korumamalıdır."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Dosya veya klasörleri buraya bırakın",
+        "addFiles": "Dosya seç",
+        "hint": "Her tür dosya, toplam en fazla {size}.",
+        "selected": "Dosya: {n} · {size}",
+        "clearAll": "Tümünü kaldır",
+        "fileList": "Şifrelenecek dosyalar",
+        "remove": "{name} öğesini kaldır",
+        "password": "Parola",
+        "confirm": "Parolayı tekrarlayın",
+        "showPassword": "Parolayı göster",
+        "hidePassword": "Parolayı gizle",
+        "mismatch": "Parolalar eşleşmiyor.",
+        "weak": "Kısa parolalar kolay tahmin edilir. En az 8 karakter, daha iyisi birkaç kelime kullanın.",
+        "encryption": "Şifreleme",
+        "enc_aes256": "AES-256 (önerilen)",
+        "enc_aes256_note": "Güçlü. 7-Zip, WinRAR, WinZip, Keka, PeaZip ve çoğu arşiv uygulamasında açılır; Windows veya macOS'un yerleşik açıcılarında açılmaz.",
+        "enc_zipcrypto": "ZipCrypto (eski)",
+        "enc_zipcrypto_note": "Zayıf ve ücretsiz araçlarla kırılabilir: yalnızca alıcının dosyayı Windows Gezgini ile açması gerekiyorsa ve içerik hassas değilse kullanın.",
+        "compression": "Sıkıştırma",
+        "level_normal": "Normal",
+        "level_max": "En yüksek",
+        "level_store": "Yok (sakla)",
+        "name": "Arşiv adı",
+        "defaultName": "sifreli",
+        "create": "Şifreli ZIP oluştur",
+        "working": "Şifreleniyor… %{pct}",
+        "done": "Şifreli ZIP hazır: {size}.",
+        "remember": "ZIP içindeki dosya adları şifrelenmez, yalnızca içerik şifrelenir. Parolayı güvenle saklayın: kurtarılamaz."
+      }
+    },
+    "extract-encrypted-zip-with-password": {
+      "name": "Şifreli ZIP'i aç",
+      "short": "Parolalı bir ZIP'i (AES veya ZipCrypto) açın ve dosyalarını çıkarın.",
+      "metaTitle": "Çevrimiçi parolalı ZIP açma — AES ve ZipCrypto, ücretsiz",
+      "metaDescription": "Parolalı ZIP'in kilidini tarayıcınızda açın: AES-128/192/256 (WinZip AES) ve ZipCrypto arşivleri, bütünlük denetimiyle. Tek tek dosyaları veya hepsini parolasız bir ZIP olarak indirin.",
+      "keywords": [
+        "şifreli zip açma",
+        "parolalı zip açma",
+        "parola ile unzip",
+        "aes zip çıkarma",
+        "zip parola açıcı"
+      ],
+      "howTo": [
+        "ZIP dosyasını ekleyin.",
+        "Parolasını yazın ve Kilidi aç'ı seçin.",
+        "Tek tek dosyaları veya hepsini indirin."
+      ],
+      "faq": [
+        {
+          "q": "Dosyalarım veya parolam bir yere gönderiliyor mu?",
+          "a": "Hayır. Dosyalar tarayıcınızda şifrelenir ve çözülür; ne dosyalar ne de parola cihazınızdan çıkar veya saklanır."
+        },
+        {
+          "q": "Parolayı unuttum. Kurtarabilir misiniz?",
+          "a": "Hayır. Bu araç doğru parolayı gerektirir; parola tahmin etmez veya kırmaz."
+        },
+        {
+          "q": "Hangi arşivler çalışır?",
+          "a": "WinZip AES (7-Zip, WinRAR, WinZip ve diğerleri) veya geleneksel ZipCrypto ile şifrelenmiş, store veya deflate ile sıkıştırılmış ZIP'ler."
+        },
+        {
+          "q": "Dosyaların değiştirilmediğini nasıl bilirim?",
+          "a": "AES arşivleri her dosya için bir doğrulama kodu taşır; araç bu denetimden geçemeyen dosyaları reddeder."
+        }
+      ],
+      "ui": {
+        "dropTitle": "ZIP dosyasını buraya bırakın",
+        "addFile": "ZIP seç",
+        "hint": "AES (128, 192 veya 256 bit) ya da ZipCrypto ile korunan ZIP dosyaları.",
+        "summary": "Dosya: {n} · şifreli: {enc}",
+        "notEncrypted": "Bu ZIP'te şifreli dosya yok; yine de burada açabilirsiniz.",
+        "password": "Parola",
+        "showPassword": "Parolayı göster",
+        "hidePassword": "Parolayı gizle",
+        "unlock": "Kilidi aç",
+        "unlocked": "Kilit açıldı: {n} dosya.",
+        "downloadAll": "Tümünü indir (parolasız ZIP)",
+        "fileList": "Arşivdeki dosyalar",
+        "otherEnc": "başka şifreleme",
+        "downloadOne": "{name} indir",
+        "more": "…ve {n} dosya daha (indirmeye dahil).",
+        "fail_wrong_password": "Yanlış parola.",
+        "fail_tampered": "“{name}” bütünlük denetiminden geçemedi: dosya hasarlı veya değiştirilmiş.",
+        "fail_unsupported": "“{name}” bu aracın açamadığı bir sıkıştırma yöntemi veya şifreleme kullanıyor.",
+        "fail_corrupt": "“{name}” hasarlı ve çıkarılamadı."
+      }
     }
   }
 }

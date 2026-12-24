@@ -25,3 +25,4 @@ JPEG and PNG fixtures are written by the small encoders in `scripts/lib/image-en
 | `photo-large.jpg` | 1600×1200 JPEG with varied block colours stored at maximum quality; Compress JPG must shrink it. |
 | `archive.zip` | Folders, a Turkish UTF-8 name, macOS metadata, a `../escape.txt` entry and an entry flagged as encrypted (Extract ZIP). |
 | `folder/` | Two small text files, one in a subfolder, for Create ZIP's "Add a folder". |
+| `7zip-aes256.zip`, `7zip-zipcrypto.zip` | Made by 7-Zip 26.01 (`7zz a -tzip -p… -mem=AES256` / `-mem=ZipCrypto`), password `Secret123`: a folder, `docs/report.txt` (deflated) and `small.txt` (stored), for Extract encrypted ZIP. |
