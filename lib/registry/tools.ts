@@ -1947,6 +1947,20 @@ export const TOOLS: readonly ToolDefinition[] = [
     tests: ["tests/unit/units.test.ts", "tests/e2e/unit-converters.spec.ts"],
   },
   {
+    id: "T276",
+    slug: "scientific-calculator",
+    category: "math-units",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/data-calc.spec.ts
+    icon: "Calculator",
+    input: { type: "values", precision: "double" },
+    output: { type: "report" },
+    engine: { library: "Tulyra expression parser", license: "Own code (project license)", worker: false },
+    related: ["fraction-calculator", "matrix-calculator", "statistics-calculator"],
+    tests: ["tests/unit/data-calc.test.ts", "tests/e2e/data-calc.spec.ts"],
+  },
+  {
     id: "T277",
     slug: "percentage-calculator",
     category: "math-units",
@@ -3541,7 +3555,21 @@ export const TOOLS: readonly ToolDefinition[] = [
     engine: { library: "Tulyra CSV parser and table tools", license: "Own code (project license)", worker: false },
     related: ["csv-missing-value-report", "csv-sorter", "csv-to-json"],
     tests: ["tests/unit/data-inspect.test.ts", "tests/e2e/data-inspect.spec.ts"],
+  },  {
+    id: "T268",
+    slug: "csv-pivot-table",
+    category: "data-spreadsheet",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/data-calc.spec.ts
+    icon: "Table2",
+    input: { type: "text", maxChars: 5_000_000 },
+    output: { type: "file", mimeType: "text/csv", extension: ".csv" },
+    engine: { library: "Tulyra CSV parser (RFC 4180) and pivot engine", license: "Own code (project license)", worker: false },
+    related: ["chart-from-csv", "csv-data-profiler", "csv-sorter"],
+    tests: ["tests/unit/data-calc.test.ts", "tests/e2e/data-calc.spec.ts"],
   },
+
   {
     id: "T269",
     slug: "csv-to-html-table",
@@ -3624,7 +3652,21 @@ export const TOOLS: readonly ToolDefinition[] = [
     engine: { library: "Tulyra sample data generator", license: "Own code (project license)", worker: false },
     related: ["generate-sample-csv", "json-formatter", "json-to-table-viewer"],
     tests: ["tests/unit/generators-mix.test.ts", "tests/e2e/generators-mix.spec.ts"],
+  },  {
+    id: "T275",
+    slug: "chart-from-csv",
+    category: "data-spreadsheet",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/data-calc.spec.ts
+    icon: "ChartPie",
+    input: { type: "text", maxChars: 5_000_000 },
+    output: { type: "file", mimeType: "image/png", extension: ".png" },
+    engine: { library: "Tulyra CSV parser and SVG chart renderer", license: "Own code (project license)", worker: false },
+    related: ["csv-pivot-table", "csv-data-profiler", "statistics-calculator"],
+    tests: ["tests/unit/data-calc.test.ts", "tests/e2e/data-calc.spec.ts"],
   },
+
 
   {
     id: "T251",

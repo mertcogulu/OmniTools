@@ -18557,6 +18557,188 @@
         "embedded": "Tek .gltf dosyası (veri gömülü)",
         "separate": "ZIP: .gltf, .bin ve dokular ayrı dosyalar"
       }
+    },
+    "scientific-calculator": {
+      "name": "Bilimsel hesap makinesi",
+      "short": "Trigonometri, logaritma, üs ve faktöriyelle hesaplayın.",
+      "metaTitle": "Çevrimiçi bilimsel hesap makinesi — sin, cos, log, üs, ücretsiz",
+      "metaDescription": "Ücretsiz çevrimiçi bilimsel hesap makinesi: sin, cos, tan, logaritma, kök, üs, faktöriyel ve sabitlerle ifadeleri yazın veya tuşlayın; derece veya radyan, geçmişle.",
+      "keywords": [
+        "bilimsel hesap makinesi",
+        "online hesap makinesi",
+        "trigonometri hesaplama",
+        "logaritma hesaplama",
+        "geçmişli hesap makinesi"
+      ],
+      "howTo": [
+        "Bir ifade yazın veya tuşları kullanın.",
+        "Derece veya radyan seçin.",
+        "= veya Enter'a basın; önceki bir sonuca dokunarak yeniden kullanın."
+      ],
+      "faq": [
+        {
+          "q": "Verilerim bir yere gönderiliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda hesaplanır; hiçbir şey yüklenmez veya saklanmaz."
+        },
+        {
+          "q": "İşlem önceliğine uyuyor mu?",
+          "a": "Evet: önce üsler (sağdan sola, yani 2^3^2 = 512), sonra çarpma ve bölme, sonra toplama ve çıkarma. −2^2 = −4."
+        },
+        {
+          "q": "sin 180 neden tam 0?",
+          "a": "Derece cinsinden yaygın açılar tam hesaplanır; 1,2e−16 gibi küçük yuvarlama hataları görmezsiniz."
+        },
+        {
+          "q": "Ne kadar hassas?",
+          "a": "Sonuçlar çift duyarlıklı sayılarla hesaplanır ve en fazla 12 anlamlı basamakla gösterilir."
+        }
+      ],
+      "ui": {
+        "angle": "Açı birimi",
+        "deg": "Derece",
+        "rad": "Radyan",
+        "expression": "İfade",
+        "keypad": "Hesap makinesi tuşları",
+        "divide": "bölü",
+        "squareRoot": "karekök",
+        "square": "kare",
+        "power": "üssü",
+        "factorial": "faktöriyel",
+        "percent": "yüzde",
+        "decimal": "ondalık ayırıcı",
+        "multiply": "çarpı",
+        "ans": "önceki sonuç",
+        "argSep": "bağımsız değişken ayırıcı",
+        "reciprocal": "çarpmaya göre ters",
+        "minus": "eksi",
+        "plus": "artı",
+        "backspace": "Son karakteri sil",
+        "history": "Geçmiş",
+        "clearHistory": "Geçmişi temizle",
+        "noHistory": "Sonuçlar burada görünür. Geçmiş yalnızca sayfadan ayrılana kadar tutulur.",
+        "note": "Fonksiyonlar: sin, cos, tan, asin, acos, atan, sinh…, sqrt, cbrt, root(x{sep} n), ln, log, log(x{sep} taban), log2, exp, abs, round(x{sep} basamak), floor, ceil, min, max, nCr, nPr, mod. Sabitler: π, e, φ, ans. % 100'e böler.",
+        "errors": {
+          "empty": "Bir ifade girin.",
+          "syntax": "{pos}. karakterin yakınını kontrol edin.",
+          "unknown_name": "Bilinmeyen ad “{name}”.",
+          "div_zero": "Sıfıra bölme.",
+          "domain": "Fonksiyonun tanım kümesi dışında (örneğin negatif sayının karekökü).",
+          "overflow": "Sonuç çok büyük.",
+          "bad_args": "{name} için yanlış sayıda değer.",
+          "parens": "Bir parantez eksik veya fazla."
+        }
+      }
+    },
+    "csv-pivot-table": {
+      "name": "CSV özet tablo",
+      "short": "CSV verilerini gruplara göre özetleyin: toplam, sayı ve ortalama.",
+      "metaTitle": "Çevrimiçi CSV özet tablo (pivot) — verileri gruplayın ve özetleyin",
+      "metaDescription": "CSV'den özet tablo oluşturun: satırları bir veya iki sütuna göre gruplayın, başka bir sütunu sütunlara yayın; toplam, sayı, ortalama, en küçük ve en büyük değerleri toplamlarla birlikte bulun. CSV olarak indirin. Ücretsiz, gizli.",
+      "keywords": [
+        "csv özet tablo",
+        "pivot tablo online",
+        "csv özetleme",
+        "csv gruplama",
+        "kategoriye göre toplam"
+      ],
+      "howTo": [
+        "CSV yapıştırın veya bir dosya açın.",
+        "Satır gruplarını, sütun alanını ve hesaplamayı seçin.",
+        "Tabloyu kopyalayın veya CSV olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Verilerim bir yere gönderiliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda hesaplanır; hiçbir şey yüklenmez veya saklanmaz."
+        },
+        {
+          "q": "Hangi sayılar anlaşılır?",
+          "a": "1234.5, 1,234.5, 1.234,5 ve %12 gibi sayılar. Değer sütunundaki metinler atlanır ve sayılır."
+        },
+        {
+          "q": "İki sütuna göre gruplayabilir miyim?",
+          "a": "Evet. Grupları iç içe koymak için ikinci bir satır alanı seçin; örneğin önce bölge, sonra ürün."
+        },
+        {
+          "q": "Dosya ne kadar büyük olabilir?",
+          "a": "En fazla 5 milyon karakter CSV; en fazla 100 farklı sütun değeri gösterilir."
+        }
+      ],
+      "ui": {
+        "rows": "Satırlar",
+        "rows2": "Sonra",
+        "none": "(yok)",
+        "columns": "Sütunlar",
+        "aggregate": "Hesapla",
+        "aggregates": {
+          "sum": "Toplam",
+          "count": "Satır sayısı",
+          "avg": "Ortalama",
+          "min": "En küçük",
+          "max": "En büyük",
+          "distinct": "Farklı değer sayısı"
+        },
+        "values": "Sütunu",
+        "summary": "Satır grubu: {rows} · sütun: {cols}",
+        "tableLabel": "Özet tablo",
+        "total": "Toplam",
+        "blank": "(boş)",
+        "nonNumeric": "Sayı olmayan değerler atlandı: {n}.",
+        "dropped": "Yalnızca ilk 100 sütun değeri gösteriliyor; {n} tanesi dışarıda kaldı."
+      }
+    },
+    "chart-from-csv": {
+      "name": "CSV'den grafik",
+      "short": "CSV sütunlarını sütun, çizgi, pasta veya dağılım grafiğine dönüştürün.",
+      "metaTitle": "CSV'den grafik — çevrimiçi sütun, çizgi ve pasta grafik, ücretsiz",
+      "metaDescription": "CSV verisinden grafik oluşturun: sütun, çizgi, pasta veya dağılım; birden çok seri, başlık ve renk körlüğüne uygun palet. PNG veya SVG olarak indirin. Ücretsiz, kayıt yok, yükleme yok.",
+      "keywords": [
+        "csv'den grafik",
+        "csv grafik",
+        "online sütun grafik",
+        "csv grafik oluşturucu",
+        "csv pasta grafik"
+      ],
+      "howTo": [
+        "CSV yapıştırın veya bir dosya açın.",
+        "Grafik türünü, etiket sütununu ve değer sütunlarını seçin.",
+        "Grafiği PNG veya SVG olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Verilerim bir yere gönderiliyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda hesaplanır; hiçbir şey yüklenmez veya saklanmaz."
+        },
+        {
+          "q": "Hangi renkler kullanılıyor?",
+          "a": "Yaygın renk görme eksikliği olan kişiler için ayırt edilebilir kalacak şekilde seçilmiş Okabe–Ito paleti."
+        },
+        {
+          "q": "Tekrarlanan etiketlere ne olur?",
+          "a": "Varsayılan olarak aynı etiketli satırlar toplanır; her satırı çizmek için kapatın."
+        },
+        {
+          "q": "SVG'yi düzenleyebilir miyim?",
+          "a": "Evet. SVG sade şekiller ve metin kullanır; vektör düzenleyicilerde açılır."
+        }
+      ],
+      "ui": {
+        "type": "Grafik türü",
+        "types": {
+          "bar": "Sütun",
+          "line": "Çizgi",
+          "pie": "Pasta",
+          "scatter": "Dağılım (x–y)"
+        },
+        "labelColumn": "Etiketler",
+        "xColumn": "X değerleri",
+        "title": "Başlık",
+        "valueColumn": "Değerler",
+        "valueColumns": "Değerler",
+        "sumRepeated": "Aynı etiketli satırları topla",
+        "firstRows": "Yalnızca ilk {n} satır çizilir.",
+        "noNumbers": "Sayı içeren en az bir sütun seçin."
+      }
     }
   }
 }

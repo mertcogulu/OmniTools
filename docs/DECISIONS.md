@@ -1225,3 +1225,16 @@ data between containers: buffers are merged into one binary chunk with 4-byte al
 buffer views re-pointed, images given by URI become buffer views, and everything else (meshes,
 materials, animations, extensions) is copied unchanged. A missing .bin stops packing; a missing
 texture keeps its external reference and is reported. No file is fetched from the network.
+
+## D-097 — Scientific calculator, CSV pivot table and chart from CSV (2026-12-25)
+T276, T268 and T275, own code with no new dependencies. The calculator parses expressions with a
+small recursive-descent parser and never uses `eval` or `Function`. Powers bind tighter than unary
+minus and are right-associative (−2^2 = −4, 2^3^2 = 512), juxtaposition multiplies (2π, 3(4)),
+and sin, cos and tan of common angles in degrees return exact values. Results are rounded to 14
+significant digits to hide floating-point noise and shown with up to 12. Turkish and Russian pages
+take a decimal comma, with `;` separating function arguments; history lives only in page memory.
+The pivot table groups by one or two row columns and optionally one column field (at most 100
+distinct values are shown), with sum, count, average, min, max or distinct count, and row, column
+and grand totals; non-numeric values are skipped and counted. Charts are SVG drawn by our own
+renderer, which escapes all CSV text before it reaches the page, using the Okabe–Ito palette.
+PNG export rasterises that SVG at 2× through a canvas. At most 2,000 rows are drawn.
