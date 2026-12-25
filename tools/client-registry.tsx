@@ -351,6 +351,8 @@ const loaders = {
   "weekly-planner": dynamic(() => import("./student/PlannerTools").then((m) => m.WeeklyPlannerTool), { ssr: false, loading: () => <ToolLoading /> }),
   "daily-task-checklist": dynamic(() => import("./student/PlannerTools").then((m) => m.DailyChecklistTool), { ssr: false, loading: () => <ToolLoading /> }),
   "habit-tracker": dynamic(() => import("./student/PlannerTools").then((m) => m.HabitTrackerTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "study-schedule-maker": dynamic(() => import("./student/PlannerTools").then((m) => m.StudyScheduleTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "reading-progress-tracker": dynamic(() => import("./student/PlannerTools").then((m) => m.ReadingTrackerTool), { ssr: false, loading: () => <ToolLoading /> }),
   "cornell-notes-template": dynamic(() => import("./student/PlannerTools").then((m) => m.CornellNotesTool), { ssr: false, loading: () => <ToolLoading /> }),
   "printable-calendar": dynamic(() => import("./student/PlannerTools").then((m) => m.PrintableCalendarTool), { ssr: false, loading: () => <ToolLoading /> }),
   "resume-template-builder": dynamic(() => import("./student/ResumeTool").then((m) => m.ResumeBuilderTool), { ssr: false, loading: () => <ToolLoading /> }),

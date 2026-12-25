@@ -25152,6 +25152,145 @@
         "done": "7z arşivi hazır: {size} ({files}, sıkıştırmadan önce {original}).",
         "remember": "Parolayı güvenli bir yerde tutun: kurtarılamaz ve o olmadan dosyalar açılamaz."
       }
+    },
+    "study-schedule-maker": {
+      "name": "Ders çalışma programı",
+      "short": "Sınavlarınızı ve ayırabildiğiniz saatleri gün gün bir çalışma planına çevirin.",
+      "metaTitle": "Ders çalışma programı hazırlama — sınav planı, yazdırılabilir ve takvime, ücretsiz",
+      "metaDescription": "Derslerinizi, her birinin gerektirdiği saati ve sınav tarihlerini girin: boş zamanınıza sığan, tekrar oturumlu, gün gün bir çalışma programı alın. Yazdırın ya da takviminize ekleyin.",
+      "keywords": [
+        "ders çalışma programı",
+        "sınav çalışma planı",
+        "haftalık ders programı",
+        "çalışma planlayıcı",
+        "çalışma takvimi"
+      ],
+      "howTo": [
+        "Derslerinizi, gereken saatleri ve sınav tarihleriyle listeleyin.",
+        "Hafta içi her gün kaç saat çalışabileceğinizi, oturum süresini ve başlangıç saatini belirleyin.",
+        "Planı yazdırın ya da takvim uygulamanız için indirin."
+      ],
+      "faq": [
+        {
+          "q": "Oturumlar nasıl dağıtılıyor?",
+          "a": "Her oturum, en az zamanı kalan derse gider: hâlâ gereken çalışma, sınavından önce kalan çalışma süresiyle karşılaştırılır. Önce gelen sınavlara önce çalışılır, sınav günü ve sonrasına hiçbir şey konmaz, ve dersler gün içinde sırayla gelir."
+        },
+        {
+          "q": "Zamanım yetmezse ne olur?",
+          "a": "Plan verdiğiniz tüm zamanı kullanır ve ardından her ders için sınavdan önce ne kadarının sığmadığını söyler. Bazı günlere saat ekleyin, daha erken başlayın ya da gereken saatleri azaltın."
+        },
+        {
+          "q": "Takvimime ekleyebilir miyim?",
+          "a": "Evet. “Takvim için indir” her oturum için gösterilen saatlerde bir etkinlik içeren bir .ics dosyası verir. Google Takvim, Apple Takvim ve Outlook içe aktarır; saatler kendi saat diliminizde aynı kalır."
+        },
+        {
+          "q": "Planım kaydediliyor veya bir yere gönderiliyor mu?",
+          "a": "Hayır. Cihazınızda hesaplanır ve saklanmaz: sayfayı kapatmadan önce yazdırın ya da takvim dosyasını indirin."
+        }
+      ],
+      "ui": {
+        "subjects": "Dersler",
+        "subjectName": "Ders",
+        "hoursNeeded": "Gereken saat",
+        "examDate": "Sınav tarihi",
+        "removeSubject": "{name} dersini kaldır",
+        "addSubject": "Ders ekle",
+        "subjectHint": "Ad, gereken çalışma saati ve sınav tarihi (planın sonunda teslim edilecek işler için tarihi boş bırakın).",
+        "sample1": "Matematik",
+        "sample2": "Tarih",
+        "sample3": "Ödev",
+        "start": "Başlangıç",
+        "end": "Planın sonu (tarihsiz dersler için)",
+        "hoursPerDay": "Çalışabileceğiniz saat",
+        "session": "Oturum süresi",
+        "pause": "Oturumlar arası mola",
+        "startTime": "İlk oturum başlangıcı",
+        "reviewDayBefore": "Her sınavdan önceki gün tekrar oturumu",
+        "noSubjects": "Planı görmek için saatiyle birlikte bir ders ekleyin.",
+        "summary": "{days} günde {sessions} oturum.",
+        "missing": "{name}: {total} içinden {time} sınavdan önce sığmıyor.",
+        "review": "tekrar",
+        "examOn": "Sınav: {date}",
+        "downloadIcs": "Takvim için indir (.ics)",
+        "sheetTitle": "Çalışma planı",
+        "print": "Yazdır veya PDF olarak kaydet",
+        "printHint": "Dosya almak için yazdırma penceresinde “PDF olarak kaydet”i seçin. En iyi sonuç için kenar boşluklarını kaldırın, üst ve alt bilgileri kapatın.",
+        "pages": "Sayfa: {n}",
+        "paper": "Kâğıt",
+        "preview": "Baskı önizlemesi",
+        "hoursShort": "{h} sa",
+        "minutesShort": "{m} dk",
+        "hoursMinutes": "{h} sa {m} dk"
+      }
+    },
+    "reading-progress-tracker": {
+      "name": "Okuma ilerleme takibi",
+      "short": "Bir kitabı bitirmek için günde kaç sayfa okumanız gerektiğini planlayın ve okuma çizelgesi yazdırın.",
+      "metaTitle": "Okuma ilerleme takibi — günlük sayfa planı ve yazdırılabilir okuma çizelgesi, ücretsiz",
+      "metaDescription": "Kitabın sayfa sayısını ve hedef tarihinizi ya da günlük temponuzu girin: günde kaç sayfa gerektiğini, ne zaman bitireceğinizi görün ve her günün sayfalarını gösteren bir okuma çizelgesi yazdırın.",
+      "keywords": [
+        "okuma takibi",
+        "günde kaç sayfa okumalıyım",
+        "okuma çizelgesi",
+        "okuma hedefi planlayıcı",
+        "kitap okuma programı"
+      ],
+      "howTo": [
+        "Kitabın toplam sayfasını ve ne kadar okuduğunuzu girin.",
+        "Bir bitiş tarihi ya da günlük sayfa sayısı ve okuduğunuz günleri seçin.",
+        "Günlük sayfalarınızı görün ve her günü işaretlemek için çizelgeyi yazdırın."
+      ],
+      "faq": [
+        {
+          "q": "Günlük miktar nasıl hesaplanıyor?",
+          "a": "Kalan sayfalar bitiş tarihinize kadarki okuma günlerine eşit dağıtılır, böylece her gün aşağı yukarı aynıdır; çizelge her günün tam olarak hangi sayfaları kapsadığını gösterir ve son sayfada biter."
+        },
+        {
+          "q": "Bazı günleri atlayabilir miyim?",
+          "a": "Evet. Okumadığınız günlerin işaretini kaldırın; plan yalnızca kalan günleri kullanır."
+        },
+        {
+          "q": "İlerlememi güncelleyebilir miyim?",
+          "a": "“Okunan sayfa”yı ve başlangıç tarihini bugün olarak değiştirin: plan ve çizelge bulunduğunuz yerden yeniden hesaplanır."
+        },
+        {
+          "q": "Bir şey kaydediliyor mu?",
+          "a": "Hayır. Hiçbir şey saklanmaz veya gönderilmez: saklamak için çizelgeyi yazdırın ya da PDF olarak kaydedin."
+        }
+      ],
+      "ui": {
+        "bookTitle": "Kitap adı (isteğe bağlı)",
+        "totalPages": "Toplam sayfa",
+        "pagesRead": "Okunan sayfa",
+        "start": "Başlangıç tarihi",
+        "goal": "Hedef",
+        "goalDate": "Bir tarihe kadar bitir",
+        "goalPace": "Günde belirli sayıda sayfa oku",
+        "finishBy": "Bitiş tarihi",
+        "pagesPerDay": "Günlük sayfa",
+        "readingDays": "Okuma günleri",
+        "progress": "{total} sayfanın {done} sayfası okundu",
+        "resultDate": "{date} tarihinde bitirmek için {days} okuma gününde günde yaklaşık {pace} sayfa okuyun.",
+        "resultPace": "Günde {pace} sayfayla {days} okuma günü sonra, {date} tarihinde bitirirsiniz.",
+        "error_no_pages": "Okunacak sayfa kalmadı.",
+        "error_no_days": "Bu dönemde okuma günü yok. Daha fazla gün ya da daha ileri bir tarih seçin.",
+        "error_date_before_start": "Bitiş tarihi başlangıç tarihinden önce.",
+        "error_too_long": "Bu plan çok uzun: 1.000'den fazla okuma günü sürer.",
+        "sheetTitle": "Okuma çizelgesi",
+        "sheetSummary": "{pages} sayfa kaldı · günde yaklaşık {pace} · bitiş {date}",
+        "colDate": "Tarih",
+        "colPages": "Sayfalar",
+        "colDone": "✓",
+        "colNotes": "Notlar",
+        "print": "Yazdır veya PDF olarak kaydet",
+        "printHint": "Dosya almak için yazdırma penceresinde “PDF olarak kaydet”i seçin. En iyi sonuç için kenar boşluklarını kaldırın, üst ve alt bilgileri kapatın.",
+        "pages": "Sayfa: {n}",
+        "paper": "Kâğıt",
+        "preview": "Baskı önizlemesi",
+        "hoursShort": "{h} sa",
+        "minutesShort": "{m} dk",
+        "hoursMinutes": "{h} sa {m} dk"
+      }
     }
   }
 }

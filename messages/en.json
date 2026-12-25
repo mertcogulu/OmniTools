@@ -25152,6 +25152,145 @@
         "done": "7z archive ready: {size} ({files}, {original} before compression).",
         "remember": "Keep the password safe: it can't be recovered, and without it the files can't be opened."
       }
+    },
+    "study-schedule-maker": {
+      "name": "Study schedule maker",
+      "short": "Turn your exams and the hours you have into a day-by-day study plan.",
+      "metaTitle": "Study schedule maker — exam study plan, printable and for your calendar, free",
+      "metaDescription": "Enter your subjects, the hours each needs and the exam dates: get a day-by-day study timetable that fits your free time, with review sessions. Print it or add it to your calendar.",
+      "keywords": [
+        "study schedule maker",
+        "exam study plan",
+        "revision timetable",
+        "study planner",
+        "study calendar"
+      ],
+      "howTo": [
+        "List your subjects with the hours each needs and its exam date.",
+        "Set how many hours you can study on each weekday, the session length and start time.",
+        "Print the plan or download it for your calendar app."
+      ],
+      "faq": [
+        {
+          "q": "How are sessions shared out?",
+          "a": "Each session goes to the subject with the least time to spare: the work it still needs compared with the study time left before its exam. Earlier exams get studied first, nothing is planned on or after an exam day, and subjects take turns within a day."
+        },
+        {
+          "q": "What if my time isn't enough?",
+          "a": "The plan uses all the time you gave and then says, per subject, how much doesn't fit before its exam. Add hours on some days, start earlier or lower the hours needed."
+        },
+        {
+          "q": "Can I put it in my calendar?",
+          "a": "Yes. “Download for calendar” gives an .ics file with one event per session at the times shown. Google Calendar, Apple Calendar and Outlook import it; the times stay at those hours in your own time zone."
+        },
+        {
+          "q": "Is my plan saved or sent anywhere?",
+          "a": "No. It is worked out on your device and isn't stored: print it or download the calendar file before closing the page."
+        }
+      ],
+      "ui": {
+        "subjects": "Subjects",
+        "subjectName": "Subject",
+        "hoursNeeded": "Hours needed",
+        "examDate": "Exam date",
+        "removeSubject": "Remove {name}",
+        "addSubject": "Add subject",
+        "subjectHint": "Name, study hours it needs, and exam date (leave the date empty for work due at the end of the plan).",
+        "sample1": "Mathematics",
+        "sample2": "History",
+        "sample3": "Essay",
+        "start": "Start",
+        "end": "Plan until (for subjects without a date)",
+        "hoursPerDay": "Hours you can study",
+        "session": "Session length",
+        "pause": "Break between sessions",
+        "startTime": "First session starts at",
+        "reviewDayBefore": "Review session the day before each exam",
+        "noSubjects": "Add a subject with its hours to see the plan.",
+        "summary": "{sessions} sessions over {days} days.",
+        "missing": "{name}: {time} of {total} doesn't fit before the exam.",
+        "review": "review",
+        "examOn": "Exam: {date}",
+        "downloadIcs": "Download for calendar (.ics)",
+        "sheetTitle": "Study plan",
+        "print": "Print or save as PDF",
+        "printHint": "In the print dialog choose “Save as PDF” to get a file. Use no margins and turn off headers and footers for the best fit.",
+        "pages": "Pages: {n}",
+        "paper": "Paper",
+        "preview": "Print preview",
+        "hoursShort": "{h} h",
+        "minutesShort": "{m} min",
+        "hoursMinutes": "{h} h {m} min"
+      }
+    },
+    "reading-progress-tracker": {
+      "name": "Reading progress tracker",
+      "short": "Plan how many pages to read each day to finish a book, and print a reading log.",
+      "metaTitle": "Reading progress tracker — pages per day plan and printable reading log, free",
+      "metaDescription": "Enter a book's pages and your goal date or daily pace: see how many pages a day you need, when you'll finish, and print a reading log with the pages for each day.",
+      "keywords": [
+        "reading progress tracker",
+        "pages per day calculator",
+        "reading log printable",
+        "reading goal planner",
+        "book reading schedule"
+      ],
+      "howTo": [
+        "Enter the book's total pages and how far you've read.",
+        "Choose a finish date or a number of pages per day, and the days you read.",
+        "Read off your daily pages and print the log to tick off each day."
+      ],
+      "faq": [
+        {
+          "q": "How is the daily amount worked out?",
+          "a": "The pages you have left are shared evenly over the reading days up to your finish date, so every day is about the same; the log shows exactly which pages each day covers, ending on the last page."
+        },
+        {
+          "q": "Can I skip some days?",
+          "a": "Yes. Untick the weekdays you don't read; the plan only uses the days you keep."
+        },
+        {
+          "q": "Can I update my progress?",
+          "a": "Change “Pages already read” and the start date to today: the plan and log are worked out again from where you are."
+        },
+        {
+          "q": "Is anything saved?",
+          "a": "No. Nothing is stored or sent: print the log or save it as PDF to keep it."
+        }
+      ],
+      "ui": {
+        "bookTitle": "Book title (optional)",
+        "totalPages": "Total pages",
+        "pagesRead": "Pages already read",
+        "start": "Start date",
+        "goal": "Goal",
+        "goalDate": "Finish by a date",
+        "goalPace": "Read a number of pages a day",
+        "finishBy": "Finish by",
+        "pagesPerDay": "Pages per day",
+        "readingDays": "Reading days",
+        "progress": "{done} of {total} pages read",
+        "resultDate": "Read about {pace} pages a day on {days} reading days to finish on {date}.",
+        "resultPace": "At {pace} pages a day you'll finish on {date}, after {days} reading days.",
+        "error_no_pages": "There are no pages left to read.",
+        "error_no_days": "There are no reading days in that period. Choose more days or a later date.",
+        "error_date_before_start": "The finish date is before the start date.",
+        "error_too_long": "That plan is too long: it would take more than 1,000 reading days.",
+        "sheetTitle": "Reading log",
+        "sheetSummary": "{pages} pages to go · about {pace} a day · finish {date}",
+        "colDate": "Date",
+        "colPages": "Pages",
+        "colDone": "✓",
+        "colNotes": "Notes",
+        "print": "Print or save as PDF",
+        "printHint": "In the print dialog choose “Save as PDF” to get a file. Use no margins and turn off headers and footers for the best fit.",
+        "pages": "Pages: {n}",
+        "paper": "Paper",
+        "preview": "Print preview",
+        "hoursShort": "{h} h",
+        "minutesShort": "{m} min",
+        "hoursMinutes": "{h} h {m} min"
+      }
     }
   }
 }
