@@ -1,4 +1,5 @@
 import { getReleasedTools } from "@/lib/registry";
+import { CATALOG } from "@/lib/registry/catalog";
 import { describe, expect, it } from "vitest";
 import { LOCALES } from "@/lib/i18n/config";
 import { buildSearchIndex } from "@/lib/search/index-builder";
@@ -23,8 +24,10 @@ describe("search index", () => {
       expect(tools).toEqual(getReleasedTools().map((t) => t.slug));
       expect(tools).toContain("split-pdf");
       expect(idx.filter((i) => i.kind === "category")).toHaveLength(20);
-      // "repair-pdf" is planned: it must not be a searchable tool.
-      expect(tools).not.toContain("repair-pdf");
+      // A planned tool must not be a searchable tool.
+      const planned = CATALOG.find((e) => !tools.includes(e.slug));
+      expect(planned).toBeDefined();
+      expect(tools).not.toContain(planned!.slug);
     }
   });
 

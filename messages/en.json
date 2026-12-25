@@ -22885,6 +22885,68 @@
         "tryAgain": "Try another level",
         "suffix": "-compressed"
       }
+    },
+    "repair-pdf": {
+      "name": "Repair PDF",
+      "short": "Fix a damaged PDF that won't open, and get a clean copy.",
+      "metaTitle": "Repair PDF — fix a corrupted or damaged PDF, free and private",
+      "metaDescription": "Repair a damaged PDF in your browser: broken cross-reference tables, cut-off downloads and broken page lists are rebuilt from what survives. No upload.",
+      "keywords": [
+        "repair pdf",
+        "fix corrupted pdf",
+        "recover pdf",
+        "fix damaged pdf",
+        "pdf repair tool"
+      ],
+      "howTo": [
+        "Choose the damaged PDF.",
+        "Select Repair PDF.",
+        "Read what was fixed and download the repaired copy."
+      ],
+      "faq": [
+        {
+          "q": "Is my PDF uploaded?",
+          "a": "No. The PDF is read and written again in your browser. Nothing is sent to a server."
+        },
+        {
+          "q": "What kind of damage can it fix?",
+          "a": "A broken or missing cross-reference table or trailer, wrong stream lengths, files cut off during a download or copy, a broken page list, links to parts that are missing, unreadable parts and pages without a size. The PDF is read part by part and written again in a standard form."
+        },
+        {
+          "q": "Can it bring back lost content?",
+          "a": "No. Content that is no longer in the file can't be recreated: a page whose content was lost comes out blank, and the report says what was missing. Keep your original file."
+        },
+        {
+          "q": "Why does it say my file is too damaged?",
+          "a": "When not a single page can be read — for example when only the first few bytes of the file are left — there is nothing to rebuild from."
+        },
+        {
+          "q": "Does it work on password-protected PDFs?",
+          "a": "No. A locked PDF can't be read without its password, so it is refused."
+        }
+      ],
+      "ui": {
+        "run": "Repair PDF",
+        "note": "The PDF is read as far as possible and written again cleanly. Content that is missing from the file can't be brought back.",
+        "resultTitle": "Your PDF was repaired",
+        "cleanTitle": "No damage found",
+        "cleanText": "This PDF could be read without problems. A freshly written copy is ready if you want it.",
+        "fixesTitle": "What was done",
+        "pagesLine": "{count} pages · {size}",
+        "fixes": {
+          "xref": "Rebuilt the cross-reference table that points to each part of the file.",
+          "trailer": "Found the document's starting point without its missing trailer.",
+          "truncated": "The file was cut off; everything up to the break was recovered.",
+          "invalid": "Unreadable parts dropped: {count}",
+          "lengths": "Data stream lengths corrected: {count}",
+          "tree": "Rebuilt the list of pages.",
+          "missing": "Links to missing parts removed: {count}",
+          "sizes": "Pages given a standard size (US Letter): {count}"
+        },
+        "lossNote": "Parts of the file were missing. Pages whose content was lost may be blank; compare with your original.",
+        "tooDamaged": "This file is too damaged to repair: no page could be read from it.",
+        "suffix": "-repaired"
+      }
     }
   }
 }

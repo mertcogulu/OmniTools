@@ -1812,3 +1812,32 @@ dependency. The catalog marks this tool H ("try local first"); it runs locally o
 - Progress (images done of total) and a real cancel that stops the worker. Encrypted PDFs are
   refused like everywhere else.
 
+## D-124 — Repair PDF from what survives (2026-12-25)
+
+**Tool:** T021 `repair-pdf`. Engine `tools/pdf/repair/repair.ts` (pdf-lib) in its own worker. No
+new dependency. The catalog marks this tool H ("try local first"); it runs locally only.
+
+- **What it repairs.** pdf-lib reads the objects themselves instead of trusting the
+  cross-reference table and finds stream ends by `endstream`, so a wrong `startxref`, broken
+  offsets, a missing trailer (the catalog is found by its type) and wrong stream lengths are
+  rebuilt. A file cut off inside an object (an interrupted download) is read again up to its last
+  complete `endobj`. Unreadable objects are dropped; links to missing or unreadable objects are
+  removed, so a page whose content was lost comes out blank instead of breaking the file. Pages
+  with no valid size get US Letter.
+- **Page list.** The page tree is walked in order and written again flat, with the inherited
+  resources, sizes and rotation copied onto each page. If the tree is lost, every surviving page
+  object is used in object-number order. Page objects whose parent still exists but that the tree
+  no longer lists were deleted on purpose (pdf-lib and incremental saves leave them in the file),
+  so they are not brought back.
+- **Numbering bug found while testing.** After a cut, the next free object number can equal the
+  number of a lost object that is still referenced; a new object with that number would silently
+  take its place (the lost content stream of a page pointed at the new page tree). New objects are
+  numbered above every number used or referenced anywhere.
+- **Output.** Unused objects are removed and the copy is written with a classic cross-reference
+  table. The result lists what was done; if nothing was wrong it says "No damage found" and still
+  offers the rewritten copy. When anything was lost, a warning says pages may be blank. Files with
+  no readable page (the `truncated.pdf` fixture) and encrypted files are refused with an
+  explanation. It never invents content.
+- The search unit test used `compress-pdf`, then `repair-pdf`, as its example of a planned tool;
+  it now picks any catalog tool that is not released, so releasing tools no longer breaks it.
+

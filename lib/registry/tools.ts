@@ -380,6 +380,20 @@ export const TOOLS: readonly ToolDefinition[] = [
     related: ["compress-jpg", "remove-pdf-metadata", "pdf-to-jpg", "merge-pdf"],
     tests: ["tests/unit/pdf-compress.test.ts", "tests/e2e/pdf-compress.spec.ts"],
   },
+  {
+    id: "T021",
+    slug: "repair-pdf",
+    category: "pdf",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/pdf-repair.spec.ts
+    icon: "Wrench",
+    input: SINGLE_PDF,
+    output: PDF_OUT,
+    engine: IMAGE_ENGINE,
+    related: ["compress-pdf", "remove-pdf-metadata", "merge-pdf", "pdf-to-jpg"],
+    tests: ["tests/unit/pdf-repair.test.ts", "tests/e2e/pdf-repair.spec.ts"],
+  },
 
   {
     id: "T026",

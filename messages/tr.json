@@ -22885,6 +22885,68 @@
         "tryAgain": "Başka seviye dene",
         "suffix": "-sikistirilmis"
       }
+    },
+    "repair-pdf": {
+      "name": "PDF onar",
+      "short": "Açılmayan, hasarlı bir PDF'i onarın ve temiz bir kopyasını alın.",
+      "metaTitle": "PDF onar — bozuk veya hasarlı PDF'i düzelt, ücretsiz ve gizli",
+      "metaDescription": "Hasarlı bir PDF'i tarayıcınızda onarın: bozuk çapraz başvuru tabloları, yarıda kesilmiş indirmeler ve bozuk sayfa listeleri sağlam kalan kısımlardan yeniden kurulur. Yükleme yok.",
+      "keywords": [
+        "pdf onar",
+        "bozuk pdf düzelt",
+        "pdf kurtar",
+        "hasarlı pdf onarma",
+        "pdf onarım aracı"
+      ],
+      "howTo": [
+        "Hasarlı PDF'i seçin.",
+        "PDF'i onar'ı seçin.",
+        "Neyin düzeltildiğini okuyun ve onarılan kopyayı indirin."
+      ],
+      "faq": [
+        {
+          "q": "PDF'im yükleniyor mu?",
+          "a": "Hayır. PDF tarayıcınızda okunur ve yeniden yazılır. Hiçbir şey bir sunucuya gönderilmez."
+        },
+        {
+          "q": "Ne tür hasarları düzeltebilir?",
+          "a": "Bozuk veya eksik çapraz başvuru tablosu ya da trailer, yanlış akış uzunlukları, indirme veya kopyalama sırasında yarıda kesilmiş dosyalar, bozuk sayfa listesi, eksik parçalara giden bağlantılar, okunamayan parçalar ve boyutu olmayan sayfalar. PDF parça parça okunur ve standart bir biçimde yeniden yazılır."
+        },
+        {
+          "q": "Kaybolan içeriği geri getirebilir mi?",
+          "a": "Hayır. Artık dosyada olmayan içerik yeniden oluşturulamaz: içeriği kaybolan bir sayfa boş çıkar ve rapor neyin eksik olduğunu söyler. Özgün dosyanızı saklayın."
+        },
+        {
+          "q": "Neden dosyamın çok hasarlı olduğunu söylüyor?",
+          "a": "Tek bir sayfa bile okunamadığında — örneğin dosyanın yalnızca ilk birkaç baytı kaldığında — yeniden kurulacak bir şey yoktur."
+        },
+        {
+          "q": "Parola korumalı PDF'lerde çalışır mı?",
+          "a": "Hayır. Kilitli bir PDF parolası olmadan okunamaz, bu yüzden reddedilir."
+        }
+      ],
+      "ui": {
+        "run": "PDF'i onar",
+        "note": "PDF mümkün olduğunca okunur ve temiz biçimde yeniden yazılır. Dosyada olmayan içerik geri getirilemez.",
+        "resultTitle": "PDF'iniz onarıldı",
+        "cleanTitle": "Hasar bulunamadı",
+        "cleanText": "Bu PDF sorunsuz okunabildi. İsterseniz yeniden yazılmış bir kopyası hazır.",
+        "fixesTitle": "Yapılanlar",
+        "pagesLine": "{count} sayfa · {size}",
+        "fixes": {
+          "xref": "Dosyanın her parçasını gösteren çapraz başvuru tablosu yeniden kuruldu.",
+          "trailer": "Eksik trailer olmadan belgenin başlangıç noktası bulundu.",
+          "truncated": "Dosya yarıda kesilmişti; kesildiği yere kadar her şey kurtarıldı.",
+          "invalid": "Atılan okunamayan parça: {count}",
+          "lengths": "Düzeltilen veri akışı uzunluğu: {count}",
+          "tree": "Sayfa listesi yeniden kuruldu.",
+          "missing": "Kaldırılan eksik parça bağlantısı: {count}",
+          "sizes": "Standart boyut (US Letter) verilen sayfa: {count}"
+        },
+        "lossNote": "Dosyanın bazı parçaları eksikti. İçeriği kaybolan sayfalar boş olabilir; özgün dosyanızla karşılaştırın.",
+        "tooDamaged": "Bu dosya onarılamayacak kadar hasarlı: hiçbir sayfası okunamadı.",
+        "suffix": "-onarilmis"
+      }
     }
   }
 }
