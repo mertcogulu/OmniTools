@@ -24564,6 +24564,157 @@
         "noSound": "None of the clips has sound.",
         "silent": "Silence was added for {count} clip(s) without sound."
       }
+    },
+    "compress-audio": {
+      "name": "Compress Audio",
+      "short": "Make MP3, WAV, OGG and FLAC files smaller as Opus (.ogg) or AAC (.m4a), with the quality you choose.",
+      "metaTitle": "Compress Audio — smaller MP3, WAV and FLAC as Opus or AAC, free and private",
+      "metaDescription": "Shrink MP3, WAV, OGG and FLAC audio in your browser: encode it as Opus or AAC at the quality you pick, optionally in mono. See the size first. No upload.",
+      "keywords": [
+        "compress audio",
+        "reduce audio file size",
+        "audio compressor",
+        "compress mp3",
+        "shrink wav"
+      ],
+      "howTo": [
+        "Choose an audio file.",
+        "Pick the format and quality; the page shows about how big the new file will be.",
+        "Compress it, listen to the result and download it."
+      ],
+      "faq": [
+        {
+          "q": "Is my audio uploaded?",
+          "a": "No. Your browser decodes the file and encodes it again with its own built-in encoder, on your device. Nothing is sent anywhere, and the page works offline once loaded."
+        },
+        {
+          "q": "Opus or AAC?",
+          "a": "Opus (.ogg) gives the smallest files for the same quality and plays in browsers, on Android and in VLC. AAC (.m4a) plays on every phone and computer, including iPhones and iTunes. AAC is offered when this browser can encode it."
+        },
+        {
+          "q": "How much smaller does it get?",
+          "a": "That depends on the original. A WAV or FLAC usually ends up 85–95% smaller; an MP3 at 320 kbps about half the size at the balanced setting. An already small file may not shrink, and the page says so."
+        },
+        {
+          "q": "Does compressing lose quality?",
+          "a": "Yes, a little: these formats leave out what the ear hardly notices. At the high setting most people hear no difference; the small setting is meant for speech."
+        },
+        {
+          "q": "Are tags like title and artist kept?",
+          "a": "No. The new file holds only the sound. Use Edit audio metadata to add tags to an MP3."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Drop an audio file here",
+        "addFile": "Choose audio",
+        "reading": "Reading the audio…",
+        "info": "{duration} · {channels} · {rate} Hz",
+        "mono": "mono",
+        "stereo": "stereo",
+        "channelsN": "{n} channels",
+        "quality": "Quality",
+        "estimate": "About {size}",
+        "monoMix": "Make it mono",
+        "monoHint": "Half the size; fine for speech and podcasts.",
+        "working": "Encoding… {percent}%",
+        "unsupported": "This browser can't encode audio. Use a recent Chrome, Edge, Firefox or Safari.",
+        "resultTitle": "Your audio is ready",
+        "sizes": "{before} → {after}.",
+        "smaller": "{percent}% smaller.",
+        "larger": "{percent}% larger: the original was already small. Choose a lower quality.",
+        "err_decode": "This audio couldn't be decoded. It may be damaged, or this browser can't read its format.",
+        "err_too_long": "This audio is too long to encode in the browser's memory. Try a shorter file.",
+        "err_failed": "The encoder stopped with an error. Try again, or choose another quality.",
+        "preview": "Preview of the new audio",
+        "hint": "One MP3, WAV, OGG or FLAC file, up to 100 MB; encoded on your device.",
+        "format": "Format",
+        "formats_opus": "Opus (.ogg)",
+        "formats_opusHint": "Smallest; browsers, Android, VLC",
+        "formats_aac": "AAC (.m4a)",
+        "formats_aacHint": "Plays everywhere, iPhone too",
+        "levels_small": "Small",
+        "levels_smallHint": "For speech",
+        "levels_balanced": "Balanced",
+        "levels_balancedHint": "Music, good",
+        "levels_high": "High",
+        "levels_highHint": "Music, near the original",
+        "run": "Compress audio",
+        "formats": "MP3, WAV, OGG or FLAC"
+      }
+    },
+    "mp3-to-ogg": {
+      "name": "MP3 to OGG",
+      "short": "Convert MP3 to OGG (Opus), usually smaller at the same quality.",
+      "metaTitle": "MP3 to OGG — convert MP3 to Ogg Opus in your browser, free and private",
+      "metaDescription": "Convert MP3 files to OGG (Opus) in your browser, choosing the quality. Opus sounds as good as MP3 at a smaller size. Nothing is uploaded.",
+      "keywords": [
+        "mp3 to ogg",
+        "convert mp3 to ogg",
+        "mp3 to opus",
+        "ogg converter",
+        "mp3 ogg"
+      ],
+      "howTo": [
+        "Choose an MP3 file.",
+        "Pick the quality; the page shows about how big the OGG file will be.",
+        "Convert it, listen to the result and download it."
+      ],
+      "faq": [
+        {
+          "q": "Is my audio uploaded?",
+          "a": "No. Your browser decodes the file and encodes it again with its own built-in encoder, on your device. Nothing is sent anywhere, and the page works offline once loaded."
+        },
+        {
+          "q": "Which codec is in the OGG file?",
+          "a": "Opus, the modern codec for Ogg files: it sounds better than Vorbis or MP3 at the same size. Browsers, Android, VLC and most music apps play it."
+        },
+        {
+          "q": "Is the quality the same as the MP3?",
+          "a": "Converting between lossy formats can't add back what the MP3 left out, and loses a little more. At 128 kbps or more, Opus keeps an MP3 sounding the same to most listeners."
+        },
+        {
+          "q": "Will the file be smaller?",
+          "a": "Usually, when you choose a lower bitrate than the MP3's. The page shows the estimate before you convert and the real sizes after."
+        },
+        {
+          "q": "Are tags like title and artist kept?",
+          "a": "No. The OGG file holds only the sound."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Drop an audio file here",
+        "addFile": "Choose audio",
+        "reading": "Reading the audio…",
+        "info": "{duration} · {channels} · {rate} Hz",
+        "mono": "mono",
+        "stereo": "stereo",
+        "channelsN": "{n} channels",
+        "quality": "Quality",
+        "estimate": "About {size}",
+        "monoMix": "Make it mono",
+        "monoHint": "Half the size; fine for speech and podcasts.",
+        "working": "Encoding… {percent}%",
+        "unsupported": "This browser can't encode audio. Use a recent Chrome, Edge, Firefox or Safari.",
+        "resultTitle": "Your audio is ready",
+        "sizes": "{before} → {after}.",
+        "smaller": "{percent}% smaller.",
+        "larger": "{percent}% larger: the original was already small. Choose a lower quality.",
+        "err_decode": "This audio couldn't be decoded. It may be damaged, or this browser can't read its format.",
+        "err_too_long": "This audio is too long to encode in the browser's memory. Try a shorter file.",
+        "err_failed": "The encoder stopped with an error. Try again, or choose another quality.",
+        "preview": "Preview of the new audio",
+        "hint": "One MP3 file, up to 100 MB; converted on your device.",
+        "levels_96": "96 kbps",
+        "levels_96Hint": "Smaller",
+        "levels_128": "128 kbps",
+        "levels_128Hint": "Recommended",
+        "levels_160": "160 kbps",
+        "levels_160Hint": "High",
+        "levels_192": "192 kbps",
+        "levels_192Hint": "Highest",
+        "run": "Convert to OGG",
+        "formats": "MP3"
+      }
     }
   }
 }

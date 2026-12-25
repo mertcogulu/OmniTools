@@ -90,6 +90,8 @@ const audioTool = (id: string, slug: string, icon: ToolDefinition["icon"], kinds
   tests: ["tests/unit/audio.test.ts", "tests/e2e/audio-tools.spec.ts"],
 });
 const ANY_AUDIO: AudioKind[] = ["mp3", "wav", "ogg", "flac"];
+const OPUS_ENGINE: ToolDefinition["engine"] = { library: "Web Audio API · WebCodecs (browser) · Tulyra Ogg Opus writer (RFC 7845)", license: "Web standard · own code (project license)", worker: false };
+const OPUS_TESTS = ["tests/unit/audio-opus.test.ts", "tests/e2e/audio-opus.spec.ts"];
 const VIDEO_IN = (maxBytes: number): FileInputSpec => ({
   type: "files",
   kinds: ["mp4", "mov", "webm", "mkv", "avi"],
@@ -1242,6 +1244,20 @@ export const TOOLS: readonly ToolDefinition[] = [
     output: { type: "file", mimeType: "audio/flac", extension: ".flac" },
     engine: { library: "Web Audio API · Tulyra FLAC encoder (RFC 9639)", license: "Web standard · own code (project license)", worker: false },
     tests: ["tests/unit/flac.test.ts", "tests/e2e/flac.spec.ts"],
+  },
+  {
+    ...audioTool("T160", "compress-audio", "Minimize2", ANY_AUDIO, ["mp3-to-ogg", "convert-stereo-to-mono", "trim-audio", "compress-video"]),
+    privacyVerified: true, // tests/e2e/audio-opus.spec.ts
+    output: { type: "file", mimeType: "audio/ogg", extension: ".ogg/.m4a" },
+    engine: OPUS_ENGINE,
+    tests: OPUS_TESTS,
+  },
+  {
+    ...audioTool("T158", "mp3-to-ogg", "FileAudio", ["mp3"], ["compress-audio", "mp3-to-wav", "mp3-to-flac", "trim-audio"]),
+    privacyVerified: true, // tests/e2e/audio-opus.spec.ts
+    output: { type: "file", mimeType: "audio/ogg", extension: ".ogg" },
+    engine: OPUS_ENGINE,
+    tests: OPUS_TESTS,
   },
   audioTool("T161", "trim-audio", "Scissors", ANY_AUDIO, ["fade-audio-in-and-out", "normalize-volume", "mp3-to-wav", "reverse-audio"]),
   audioTool("T163", "normalize-volume", "Volume2", ANY_AUDIO, ["trim-audio", "fade-audio-in-and-out", "convert-stereo-to-mono", "mp3-to-wav"]),
