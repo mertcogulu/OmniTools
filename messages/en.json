@@ -22366,6 +22366,58 @@
         "err_encrypted": "{name} is password-protected. Remove the password in Word first.",
         "err_corrupt": "{name} could not be read. It may be damaged."
       }
+    },
+    "html-to-docx": {
+      "name": "HTML to DOCX",
+      "short": "Turn HTML into an editable Word document.",
+      "metaTitle": "HTML to DOCX — convert HTML to Word, free and private",
+      "metaDescription": "Convert HTML to a Word DOCX file in your browser, keeping headings, formatting, links, lists, tables and embedded images. No upload, no sign-up.",
+      "keywords": [
+        "html to docx",
+        "html to word",
+        "convert html to docx",
+        "webpage to word",
+        "html to word document"
+      ],
+      "howTo": [
+        "Paste HTML or open an .html file.",
+        "Pick the font, size and document title.",
+        "Download the DOCX and open it in Word, LibreOffice or Google Docs."
+      ],
+      "faq": [
+        {
+          "q": "Is my HTML uploaded?",
+          "a": "No. The HTML is converted to DOCX in your browser and the file is created on your device. Nothing is sent to a server."
+        },
+        {
+          "q": "What is kept?",
+          "a": "Headings become Word heading styles, so the navigation pane and table of contents work. Bold, italic, underline, strikethrough, superscript, subscript, links, nested bulleted and numbered lists, tables with merged columns, quotes, code blocks and alignment are kept."
+        },
+        {
+          "q": "Why are some images missing?",
+          "a": "Only images embedded in the HTML as data: URIs (PNG, JPEG or GIF) are included. Images that point to other web addresses are left out, because fetching them would contact other servers; their alt text is kept instead."
+        },
+        {
+          "q": "Is the page design preserved?",
+          "a": "No. CSS layout, colours, fonts, backgrounds, forms and scripts are not converted; the result is a clean document in the font you choose. Scripts are never run."
+        }
+      ],
+      "ui": {
+        "inputLabel": "HTML",
+        "placeholder": "Paste HTML here or open an .html file…",
+        "font": "Font",
+        "size": "Body text size",
+        "points": "{n} pt",
+        "docTitle": "Document title",
+        "docTitlePlaceholder": "Taken from the page title",
+        "fileName": "File name",
+        "make": "Download DOCX",
+        "stats": "{headings} headings · {paragraphs} paragraphs · {tables} tables · {images} images",
+        "empty": "Paste or open HTML to convert.",
+        "noContent": "No text found in this HTML.",
+        "skipped": "{n} images link to other addresses and were left out. Only images embedded as data: URIs are included; nothing is downloaded.",
+        "note": "Converts headings, paragraphs, bold, italic, underline, strikethrough, links, lists, tables, quotes, code and embedded images. CSS layout, colours, forms and scripts are not carried over."
+      }
     }
   }
 }

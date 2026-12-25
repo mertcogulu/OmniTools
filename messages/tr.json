@@ -22366,6 +22366,58 @@
         "err_encrypted": "{name} parolayla korunuyor. Önce Word'de parolayı kaldırın.",
         "err_corrupt": "{name} okunamadı. Hasarlı olabilir."
       }
+    },
+    "html-to-docx": {
+      "name": "HTML'den DOCX'e",
+      "short": "HTML'yi düzenlenebilir bir Word belgesine dönüştürün.",
+      "metaTitle": "HTML'den DOCX'e — HTML'yi Word'e dönüştür, ücretsiz ve gizli",
+      "metaDescription": "HTML'yi tarayıcınızda Word DOCX dosyasına dönüştürün; başlıklar, biçimlendirme, bağlantılar, listeler, tablolar ve gömülü görseller korunur. Yükleme ve kayıt yok.",
+      "keywords": [
+        "html docx dönüştürme",
+        "html word dönüştürme",
+        "html'den docx'e",
+        "web sayfasını word'e",
+        "html word belgesi"
+      ],
+      "howTo": [
+        "HTML yapıştırın veya bir .html dosyası açın.",
+        "Yazı tipini, boyutu ve belge başlığını seçin.",
+        "DOCX'i indirip Word, LibreOffice veya Google Dokümanlar'da açın."
+      ],
+      "faq": [
+        {
+          "q": "HTML'm yükleniyor mu?",
+          "a": "Hayır. HTML tarayıcınızda DOCX'e dönüştürülür ve dosya cihazınızda oluşturulur. Hiçbir şey bir sunucuya gönderilmez."
+        },
+        {
+          "q": "Neler korunuyor?",
+          "a": "Başlıklar Word başlık stillerine dönüşür; böylece gezinti bölmesi ve içindekiler çalışır. Kalın, italik, altı çizili, üstü çizili, üst simge, alt simge, bağlantılar, iç içe madde işaretli ve numaralı listeler, birleşik sütunlu tablolar, alıntılar, kod blokları ve hizalama korunur."
+        },
+        {
+          "q": "Neden bazı görseller eksik?",
+          "a": "Yalnızca HTML'ye data: URI olarak gömülü görseller (PNG, JPEG veya GIF) eklenir. Başka web adreslerini gösteren görseller dışarıda bırakılır, çünkü onları almak başka sunuculara bağlanmayı gerektirir; bunların yerine alternatif metinleri korunur."
+        },
+        {
+          "q": "Sayfa tasarımı korunuyor mu?",
+          "a": "Hayır. CSS düzeni, renkler, yazı tipleri, arka planlar, formlar ve betikler dönüştürülmez; sonuç, seçtiğiniz yazı tipinde temiz bir belgedir. Betikler asla çalıştırılmaz."
+        }
+      ],
+      "ui": {
+        "inputLabel": "HTML",
+        "placeholder": "HTML'yi buraya yapıştırın veya bir .html dosyası açın…",
+        "font": "Yazı tipi",
+        "size": "Gövde metni boyutu",
+        "points": "{n} pt",
+        "docTitle": "Belge başlığı",
+        "docTitlePlaceholder": "Sayfa başlığından alınır",
+        "fileName": "Dosya adı",
+        "make": "DOCX indir",
+        "stats": "{headings} başlık · {paragraphs} paragraf · {tables} tablo · {images} görsel",
+        "empty": "Dönüştürmek için HTML yapıştırın veya açın.",
+        "noContent": "Bu HTML'de metin bulunamadı.",
+        "skipped": "{n} görsel başka adreslere bağlantı verdiği için dışarıda bırakıldı. Yalnızca data: URI olarak gömülü görseller eklenir; hiçbir şey indirilmez.",
+        "note": "Başlıkları, paragrafları, kalın, italik, altı çizili ve üstü çizili metni, bağlantıları, listeleri, tabloları, alıntıları, kodu ve gömülü görselleri dönüştürür. CSS düzeni, renkler, formlar ve betikler aktarılmaz."
+      }
     }
   }
 }

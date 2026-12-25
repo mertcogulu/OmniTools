@@ -117,10 +117,11 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **EPUB to TXT, EPUB to HTML** | ✅ released |
 | **CSV to XLSX, XLSX to CSV** | ✅ released |
 | **Compare DOCX documents** | ✅ released |
+| **HTML to DOCX** | ✅ released |
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **370** (PDF, PDF conversion, images, audio, office documents, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **130**.
+Released tools: **371** (PDF, PDF conversion, images, audio, office documents, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **129**.
 
 | Tool | What it does |
 |---|---|

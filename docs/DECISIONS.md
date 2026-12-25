@@ -1654,3 +1654,23 @@ writing reuse `tools/data/csv.ts`. No new dependency (no SheetJS).
   in green, changed paragraphs marked), with or without the unchanged paragraphs; everything is
   escaped. The page lists at most 2,000 paragraphs; the report has all of them.
 
+## D-117 — HTML to DOCX and a general DOCX writer (2026-12-25)
+
+**Tool:** T182 `html-to-docx`. Own code: `tools/office/html-to-docx.ts` turns HTML into the document
+model the DOCX reader produces (D-113), and `tools/office/docx-writer.ts` writes that model as a DOCX
+package; no new dependency.
+
+- **Writer.** Real heading styles (`Heading1`–`Heading6` with outline levels, so Word's navigation
+  pane and table of contents work), Quote and Code paragraph styles, run formatting, hyperlinks as
+  external relationships, bulleted and numbered lists through one numbering instance per list (each
+  numbered list restarts at 1), bordered tables with column spans (short rows are padded to the grid)
+  and inline PNG, JPEG and GIF images at 96 dpi, scaled down to the text width. Fixed timestamps keep
+  the output reproducible. macOS `textutil` and our own reader both read the result back.
+- **HTML.** Parsed with the forgiving XHTML parser in HTML mode. Scripts, styles, forms, media and
+  embedded frames are dropped and never run. Only `http(s):` and `mailto:` links are kept. Images are
+  included only when they are `data:` URIs; images at other addresses are counted, reported and
+  replaced by their alt text, because fetching them would contact other servers. CSS is read only
+  for alignment, bold, italic, underline and strikethrough.
+- The document model gained optional writer-only fields (`mono` on runs, `quote` and `code` on
+  paragraphs); the reader never sets them, so existing callers are unchanged.
+

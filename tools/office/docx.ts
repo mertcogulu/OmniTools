@@ -20,6 +20,8 @@ export interface Run {
   sup?: boolean;
   sub?: boolean;
   href?: string;
+  /** Monospace (code) text; set by writers, not read from DOCX. */
+  mono?: boolean;
   /** Embedded image (path in the package) instead of text. */
   image?: { path: string; alt: string };
 }
@@ -29,6 +31,9 @@ export interface Paragraph {
   heading: number;
   list?: { ordered: boolean; level: number; numId: string };
   align?: "center" | "right" | "justify";
+  /** Block quote or preformatted code paragraph; set by writers, not read from DOCX. */
+  quote?: boolean;
+  code?: boolean;
   runs: Run[];
 }
 export interface Table {
