@@ -478,6 +478,8 @@ removed the `dark` class set by the inline theme script: the page fell back to t
 the system preference when nothing is saved) whenever it goes missing. If storage is
 unavailable it does nothing. The cause of the rare mismatch is not yet identified (it did not
 reproduce in five manual dark-mode reloads); this keeps users' theme correct whatever its cause.
+The cause was later found and fixed (D-099); the safeguard stays for mismatches we don't control,
+such as browser extensions that edit the page.
 
 ## D-038 — HMAC and JWT tools use Web Crypto only (2026-12-22)
 HMAC and JWT signature checks use the browser's Web Crypto API; no JWT or crypto library is
@@ -1238,3 +1240,18 @@ distinct values are shown), with sum, count, average, min, max or distinct count
 and grand totals; non-numeric values are skipped and counted. Charts are SVG drawn by our own
 renderer, which escapes all CSV text before it reaches the page, using the Okabe–Ito palette.
 PNG export rasterises that SVG at 2× through a canvas. At most 2,000 rows are drawn.
+
+## D-099 — Values used by Server Components never come from "use client" modules (2026-12-25)
+The rare React error #418 behind D-037 had one cause. The root layouts imported
+`THEME_INIT_SCRIPT` from `ThemeToggle.tsx`, a `"use client"` module. A Server Component that
+imports a value from such a module receives a client reference instead of the value, so the
+page's React Server Components data said "load this chunk to get the script text" (the static HTML
+still had the text, because prerendering loads client modules). When that chunk had not finished
+loading as hydration reached `<head>`, hydration of `<head>` suspended. When React resumed, it
+saved the wrong position and continued hydrating `<body>` from inside `<head>`. That failed
+with #418, so React rendered the whole document again on the client, and `<html>` lost the `dark`
+class. Under parallel test load it happened in about 1 in 60 reloads; after the fix, 0 in 1,800.
+The theme constants now live in `components/layout/theme.ts`, which has no `"use client"`.
+An end-to-end test checks that the page data carries the script as text, and the theme test fails
+on any page error during reload. Rule: a constant, helper or type value that Server Components
+need goes in a plain module; `"use client"` modules export only what client code renders or calls.

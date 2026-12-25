@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { THEME_INIT_SCRIPT } from "../../components/layout/theme";
 import { fixture } from "./helpers";
 
 async function expectNoSeriousA11yViolations(page: Page) {
@@ -96,8 +97,25 @@ test.describe("site", () => {
       await page.waitForTimeout(400);
       expect(await darkAndSaved()).toBe(true);
     }).toPass({ timeout: 30_000 });
+    // A hydration error (React #418) re-renders <html> on the client and drops the class (D-099).
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
     await page.reload();
     await expect(page.locator("html")).toHaveClass(/dark/);
+    await page.waitForLoadState("load");
+    expect(errors).toEqual([]);
+  });
+
+  test("theme script reaches the page data as text, not as a client reference", async ({ request }) => {
+    // A client reference makes hydration of <head> wait for a script chunk, which under load
+    // broke hydration of the whole page (D-099). Check the React Server Components payload.
+    const html = await (await request.get("/en/about/")).text();
+    const payload = [...html.matchAll(/self\.__next_f\.push\((\[[\s\S]*?\])\)<\/script>/g)]
+      .map((m) => JSON.parse(m[1]) as [number, string?])
+      .filter((chunk) => chunk[0] === 1)
+      .map((chunk) => chunk[1])
+      .join("");
+    expect(payload).toContain(`"__html":${JSON.stringify(THEME_INIT_SCRIPT)}`);
   });
 
   for (const path of ["/en/", "/ru/", "/en/tools/merge-pdf/", "/en/categories/pdf/", "/tr/about/"]) {
