@@ -18739,6 +18739,269 @@
         "firstRows": "Yalnızca ilk {n} satır çizilir.",
         "noNumbers": "Sayı içeren en az bir sütun seçin."
       }
+    },
+    "svg-optimizer": {
+      "name": "SVG optimize edici",
+      "short": "SVG dosyalarını görünümünü değiştirmeden küçültün.",
+      "metaTitle": "Çevrimiçi SVG optimize edici — SVG küçültme ve temizleme, ücretsiz",
+      "metaDescription": "SVG kodunu tarayıcınızda optimize edin: düzenleyici verilerini, metadata ve yorumları kaldırın; yolları, sayıları ve renkleri kısaltın; yan yana önizleme ile kazancı görün. Ücretsiz, yükleme yok.",
+      "keywords": [
+        "svg optimize",
+        "svg küçültme",
+        "svg sıkıştırma",
+        "svg kod temizleme",
+        "online svg minify"
+      ],
+      "howTo": [
+        "SVG kodunu yapıştırın veya bir .svg dosyası açın.",
+        "Neyin kaldırılacağını ve kaç ondalık tutulacağını seçin.",
+        "Önizlemeleri karşılaştırın ve optimize SVG'yi indirin."
+      ],
+      "faq": [
+        {
+          "q": "Dosyalarım yükleniyor mu?",
+          "a": "Hayır. Dosyalar tarayıcınızda okunur ve işlenir; cihazınızdan hiç çıkmaz."
+        },
+        {
+          "q": "Çizimim değişir mi?",
+          "a": "Yalnızca sayı yuvarlama noktaları çok az kaydırabilir; ayrıntılı çizimler için daha fazla ondalık seçin. Metin, stiller ve betikler aynen korunur."
+        },
+        {
+          "q": "Neler kaldırılıyor?",
+          "a": "Seçeneklerinize göre yorumlar, <metadata>, Inkscape veya Illustrator gibi düzenleyicilerin eklediği veriler, boş gruplar ve kullanılmayan ad alanları."
+        },
+        {
+          "q": "Erişilebilirlik metni korunuyor mu?",
+          "a": "Evet, <title> ve <desc> varsayılan olarak korunur."
+        }
+      ],
+      "ui": {
+        "optionsLabel": "Optimizasyon seçenekleri",
+        "options": {
+          "removeComments": "Yorumları kaldır (<!--! … --> bildirimleri kalır)",
+          "removeMetadata": "<metadata> öğesini kaldır",
+          "removeEditorData": "Düzenleyici verilerini kaldır (Inkscape, Sketch, Illustrator…)",
+          "removeXmlDeclaration": "XML bildirimini kaldır",
+          "removeDoctype": "DOCTYPE'ı kaldır",
+          "keepTitleDesc": "<title> ve <desc> öğelerini koru (erişilebilirlik)",
+          "collapseGroups": "Boş ve sade grupları kaldır",
+          "shortenColors": "Renkleri kısalt",
+          "minifyPaths": "Yol verilerini ve sayı listelerini küçült",
+          "pretty": "Okumak için girintili çıktı"
+        },
+        "precision": "Ondalık basamak",
+        "keepNumbers": "Olduğu gibi",
+        "notSvg": "Bu bir SVG'ye benzemiyor (<svg> kök öğesi yok).",
+        "malformed": "XML “{near}” yakınında okunamadı. Her etiketin kapatıldığını kontrol edin.",
+        "summary": "{before} → {after} (−%{pct})",
+        "removed": "Kaldırılan: yorum {comments} · metadata {metadata} · düzenleyici öğesi {editor} · grup {groups}",
+        "scriptNote": "Bu SVG betik veya olay işleyicileri içeriyor. Değiştirilmeden bırakıldı; önizleme bunları çalıştırmaz.",
+        "before": "Orijinal",
+        "after": "Optimize",
+        "output": "Optimize SVG",
+        "download": "SVG indir"
+      }
+    },
+    "favicon-generator": {
+      "name": "Favicon oluşturucu",
+      "short": "Görselden veya harflerden favicon.ico, uygulama simgeleri ve web manifest oluşturun.",
+      "metaTitle": "Favicon oluşturucu — favicon.ico, Apple ve Android simgeleri, ücretsiz",
+      "metaDescription": "Bir görsel, SVG, harf veya emojiden eksiksiz favicon paketi oluşturun: favicon.ico, tarayıcı, Apple ve Android için PNG simgeler, site.webmanifest ve yapıştırmaya hazır HTML. Ücretsiz, gizli.",
+      "keywords": [
+        "favicon oluşturucu",
+        "favicon.ico yapma",
+        "apple touch icon",
+        "site webmanifest",
+        "yazıdan favicon"
+      ],
+      "howTo": [
+        "Harf veya emoji seçin ya da bir görsel ekleyin.",
+        "Şekil, renkler ve kenar boşluğu seçin.",
+        "ZIP'i indirin ve HTML'i sayfanızın <head> bölümüne yapıştırın."
+      ],
+      "faq": [
+        {
+          "q": "Dosyalarım yükleniyor mu?",
+          "a": "Hayır. Dosyalar tarayıcınızda okunur ve işlenir; cihazınızdan hiç çıkmaz."
+        },
+        {
+          "q": "Hangi boyutlar var?",
+          "a": "16, 32 ve 48 px içeren favicon.ico, 16, 32, 180, 192 ve 512 px PNG simgeler ve bir web manifest."
+        },
+        {
+          "q": "Apple simgesi neden saydam değil?",
+          "a": "iOS saydam alanları siyah gösterir; bu yüzden 180 px simge arka plan renginizi (veya beyazı) alır."
+        },
+        {
+          "q": "SVG kullanabilir miyim?",
+          "a": "Evet. SVG dosyaları simgeler oluşturulmadan önce tarayıcınızda yüksek çözünürlükte çizilir."
+        }
+      ],
+      "ui": {
+        "source": "Simgeyi oluştur",
+        "mode_text": "Harf veya emojiden",
+        "mode_image": "Bir görselden",
+        "dropTitle": "Görseli buraya bırakın",
+        "addFile": "Görsel seç",
+        "accepted": "PNG, JPG, GIF, WebP, BMP veya SVG — kare görseller en iyi sonucu verir.",
+        "fit": "Görsel yerleşimi",
+        "fitWhole": "Görselin tamamını sığdır",
+        "fitCrop": "Kare olarak kırp",
+        "text": "Metin (en fazla 4 karakter)",
+        "font": "Yazı tipi",
+        "font_sans": "Sans-serif",
+        "font_serif": "Serif",
+        "font_mono": "Eş aralıklı",
+        "textColor": "Metin rengi",
+        "shape": "Şekil",
+        "shape_square": "Kare",
+        "shape_rounded": "Yuvarlatılmış",
+        "shape_circle": "Daire",
+        "background": "Arka plan",
+        "transparent": "Saydam arka plan",
+        "padding": "Kenar boşluğu",
+        "appName": "Uygulama adı (site.webmanifest için)",
+        "previewAlt": "{size} piksel simge önizlemesi",
+        "downloadZip": "Favicon paketini indir (ZIP)",
+        "done": "Paket hazır: {n} dosya.",
+        "contents": "ZIP içinde favicon.ico (16, 32 ve 48 px), 16, 32, 180 (Apple, opak), 192 ve 512 px PNG simgeler, site.webmanifest ve aşağıdaki HTML bulunur.",
+        "htmlLabel": "<head> içine yapıştırın"
+      }
+    },
+    "social-media-image-resizer": {
+      "name": "Sosyal medya görsel boyutlandırıcı",
+      "short": "Tek bir fotoğrafı gönderi, hikâye, kapak ve küçük resim boyutlarına aynı anda getirin.",
+      "metaTitle": "Sosyal medya görsel boyutlandırıcı — gönderi, hikâye ve kapak boyutları",
+      "metaDescription": "Bir fotoğrafı yaygın sosyal medya boyutlarına tek seferde getirin: kare ve dikey gönderiler, hikâyeler, kapaklar, bannerlar, küçük resimler ve bağlantı önizlemeleri. Odak noktasıyla kırpın veya arka planla sığdırın. Ücretsiz.",
+      "keywords": [
+        "sosyal medya görsel boyutlandırma",
+        "instagram boyutu",
+        "youtube küçük resim boyutu",
+        "sosyal medya için boyutlandır",
+        "kapak fotoğrafı boyutu"
+      ],
+      "howTo": [
+        "Bir fotoğraf ekleyin.",
+        "Gereken boyutları işaretleyin; doldur veya sığdır seçin.",
+        "Odak noktasını ayarlayın ve görselleri indirin."
+      ],
+      "faq": [
+        {
+          "q": "Dosyalarım yükleniyor mu?",
+          "a": "Hayır. Dosyalar tarayıcınızda okunur ve işlenir; cihazınızdan hiç çıkmaz."
+        },
+        {
+          "q": "Bunlar resmi boyutlar mı?",
+          "a": "Yaygın kullanılan önerilerdir. Platformlar boyutlarını zaman zaman değiştirir; en güncel bilgi için yardım sayfalarına bakın."
+        },
+        {
+          "q": "Odak noktası nedir?",
+          "a": "Görsel farklı bir şekle kırpıldığında hangi bölümün görünür kalacağını odak noktası belirler."
+        },
+        {
+          "q": "Kalite düşüyor mu?",
+          "a": "Görseller yumuşak biçimde çizilir ve seçtiğiniz kalitede kaydedilir; PNG her pikseli korur."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Fotoğrafı buraya bırakın",
+        "addFile": "Görsel seç",
+        "sizes": "Boyutlar",
+        "presets": {
+          "ig-square": "Kare gönderi",
+          "ig-portrait": "Dikey gönderi",
+          "ig-story": "Hikâye / Reels",
+          "fb-post": "Bağlantı / gönderi görseli",
+          "fb-cover": "Sayfa kapağı",
+          "x-post": "Gönderi görseli",
+          "x-header": "Kapak",
+          "li-post": "Gönderi görseli",
+          "li-banner": "Profil kapağı",
+          "yt-thumb": "Küçük resim",
+          "yt-banner": "Kanal kapağı",
+          "pin": "Pin",
+          "tiktok": "Video kapağı",
+          "og": "Bağlantı önizlemesi"
+        },
+        "sizesNote": "Yaygın önerilen boyutlar; platformlar bunları zaman zaman değiştirir.",
+        "mode": "Boyutlandırma",
+        "fill": "Doldur (boyuta kırp)",
+        "fit": "Sığdır (tüm görsel, arka plan ekle)",
+        "focusX": "Odak sol–sağ",
+        "focusY": "Odak üst–alt",
+        "zoom": "Yakınlaştır",
+        "background": "Arka plan",
+        "blur": "Arka plan olarak bulanık görsel",
+        "format": "Biçim",
+        "quality": "Kalite",
+        "downloadOne": "Görseli indir",
+        "downloadZip": "{n} görseli indir (ZIP)"
+      }
+    },
+    "open-graph-image-maker": {
+      "name": "Open Graph görsel oluşturucu",
+      "short": "Başlığınız ve logonuzla 1200×630 bağlantı önizleme görseli tasarlayın.",
+      "metaTitle": "Open Graph görsel oluşturucu — og:image bağlantı önizlemesi, ücretsiz",
+      "metaDescription": "Bağlantı önizlemeleri için Open Graph (og:image) görseli yapın: başlık, alt başlık, site adı, logo, renkler veya geçiş, 1200×630 boyutunda. PNG veya JPG indirin, meta etiketlerini kopyalayın. Ücretsiz, gizli.",
+      "keywords": [
+        "open graph görsel",
+        "og image oluşturucu",
+        "bağlantı önizleme görseli",
+        "twitter kart görseli",
+        "og:image 1200x630"
+      ],
+      "howTo": [
+        "Başlığı, alt başlığı ve site adını yazın.",
+        "Renkleri, hizalamayı ve isteğe bağlı bir logoyu seçin.",
+        "Görseli indirin ve meta etiketlerini sayfanıza kopyalayın."
+      ],
+      "faq": [
+        {
+          "q": "Dosyalarım yükleniyor mu?",
+          "a": "Hayır. Dosyalar tarayıcınızda okunur ve işlenir; cihazınızdan hiç çıkmaz."
+        },
+        {
+          "q": "Görsel hangi boyutta?",
+          "a": "1200×630 piksel; çoğu sitenin büyük bağlantı önizlemelerinde kullandığı boyut."
+        },
+        {
+          "q": "Hangi diller çalışır?",
+          "a": "Metin sistem yazı tiplerinizle çizildiği için cihazınızda yazı tipi olan her dil; Türkçe ve Kiril harfleri dahil."
+        },
+        {
+          "q": "Görseli yine de yüklemem gerekiyor mu?",
+          "a": "Evet, kendi web sitenize: bağlantı önizlemeleri görseli og:image etiketindeki adresten alır."
+        }
+      ],
+      "ui": {
+        "title": "Başlık",
+        "subtitle": "Alt başlık",
+        "site": "Site adı",
+        "sampleTitle": "Sayfa yükleme süresini nasıl yarıya indirdik",
+        "sampleSubtitle": "Daha hızlı web siteleri için pratik rehber",
+        "color1": "Renk 1",
+        "color2": "Renk 2",
+        "background": "Arka plan",
+        "gradient": "Geçiş",
+        "textColor": "Metin rengi",
+        "align": "Hizalama",
+        "alignLeft": "Sol",
+        "alignCenter": "Orta",
+        "font": "Yazı tipi",
+        "font_sans": "Sans-serif",
+        "font_serif": "Serif",
+        "font_mono": "Eş aralıklı",
+        "logo": "Logo (isteğe bağlı)",
+        "dropTitle": "Logoyu buraya bırakın",
+        "addFile": "Logo seç",
+        "logoHint": "PNG, JPG, WebP veya SVG.",
+        "removeLogo": "Logoyu kaldır",
+        "previewAlt": "Open Graph görseli önizlemesi",
+        "format": "Biçim",
+        "download": "İndir",
+        "imageUrl": "Sitenizdeki görsel adresi (etiketler için)",
+        "tags": "Meta etiketleri"
+      }
     }
   }
 }
