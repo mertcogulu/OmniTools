@@ -2340,3 +2340,31 @@ MP4 otherwise.
   small turned label in a corner of a 2400×1600 photo (within a time limit); and nothing from noise,
   flat pictures or a QR code. Test symbols for EAN-8, UPC-E, Code 39, ITF and Codabar are written
   from the symbology tables in `tests/helpers/linear-symbols.ts`, apart from the reader.
+
+## D-139 — TIFF to PNG (2026-12-26)
+
+- **TIFF to PNG** (T064) converts every page of a TIFF with our own reader (`tools/image/tiff.ts`)
+  and PNG writer (`tools/image/png-write.ts`), in a worker. No dependency was added: Deflate uses
+  fflate, already in the project, and JPEG-compressed strips and tiles are decoded by the browser.
+  Browsers other than Safari can't open TIFF at all, so the canvas route other converters take
+  isn't available.
+- Read: classic TIFF and BigTIFF, either byte order; every page (preview copies marked as
+  reduced-resolution are listed and skipped); strips or tiles; chunky or planar samples; 1, 2, 4,
+  8, 16 and 32-bit integer and 32-bit float samples; no compression, PackBits, LZW (with the early
+  code-width change TIFF uses), Deflate, CCITT modified Huffman, Group 3 (1-D and 2-D, with or
+  without byte-aligned end-of-line codes) and Group 4, and JPEG (shared tables joined to each
+  strip); the horizontal predictor; FillOrder 2; white-is-zero and black-is-zero grey, palette,
+  RGB, CMYK and un-subsampled YCbCr; associated and unassociated alpha; Orientation 1–8.
+- Not read, with the compression named on the page: old-style JPEG (6), JPEG 2000, JBIG, LZMA,
+  Zstandard, WebP, LERC, SGILog and others; subsampled YCbCr without JPEG; floating-point
+  predictor. A damaged page after the first keeps the rows read so far; a page that can't be
+  read is reported and the others are still converted.
+- The PNG is written by our own writer rather than a canvas, which stores colours premultiplied
+  and would change half-transparent pixels. It picks the smallest colour type that keeps every
+  pixel exactly (1-bit for fax pages, 8-bit grey, grey with alpha, RGB, RGBA), filters each row
+  adaptively, and records the TIFF's resolution in pHYs. Samples deeper than 8 bits become 8 bits.
+- Limits: one file up to 500 MB; pages up to 100 megapixels, the limit of the other image tools.
+  Samples are held as 16-bit values, half the memory of floats.
+- Test files are written by libtiff's `tiffcp` (and one by Apple's `sips`), not by our code, from
+  small pictures whose pixels are known by formula (`scripts/generate-tiff-fixtures.mjs`); the
+  unit tests compare every pixel, and the browser tests check the downloaded PNGs.

@@ -134,6 +134,7 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **MOBI to EPUB** | ✅ released |
 | **QR code reader** | ✅ released |
 | **Barcode reader** | ✅ released |
+| **TIFF to PNG** | ✅ released |
 | **Add handwritten signature to PDF** | ✅ released |
 | **Compress PDF** | ✅ released |
 | **Repair PDF** | ✅ released |
@@ -143,7 +144,7 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **411** (PDF, PDF conversion, images, audio, video, office documents, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **89**.
+Released tools: **412** (PDF, PDF conversion, images, audio, video, office documents, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **88**.
 
 | Tool | What it does |
 |---|---|
@@ -158,6 +159,7 @@ Released tools: **411** (PDF, PDF conversion, images, audio, video, office docum
 | PDF to text | Plain text of chosen pages, with preview and copy; Chinese, Japanese and Korean text included |
 | JPG to PNG, PNG to JPG | Batch conversion; phone photos upright; background colour for transparency |
 | WebP, BMP and GIF converters | JPG/PNG to WebP with a quality setting and transparency kept; WebP to JPG (background colour) or PNG; BMP and GIF (first frame) to lossless PNG; inputs checked by content |
+| TIFF to PNG | Every page of a TIFF to lossless PNG with our own reader: LZW, Deflate, PackBits, fax (CCITT Group 3 and 4) and JPEG compression, strips or tiles, 1–16-bit, float, palette, CMYK and transparency, BigTIFF; resolution kept, pictures turned upright; several pages as one ZIP |
 | Rotate, flip, grayscale, invert | Batch edits with live thumbnail previews; exact pixel results; transparency kept; JPG stays JPG, PNG stays PNG |
 | Blur, pixelate, brightness, contrast, saturation | One slider each, live thumbnail preview; CSS-filter formulas; blur and pixelate weighted by transparency |
 | Compress WebP, grayscale PNG, round corners, border | WebP never made bigger; corners transparent (JPG becomes PNG); border added outside, transparency inside kept |

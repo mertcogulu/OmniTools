@@ -103,6 +103,7 @@ const loaders = {
   "webp-to-jpg": dynamic(() => import("./image/tools").then((m) => m.PngToJpgTool), { ssr: false, loading: () => <ToolLoading /> }),
   "webp-to-png": dynamic(() => import("./image/tools").then((m) => m.JpgToPngTool), { ssr: false, loading: () => <ToolLoading /> }),
   "bmp-to-png": dynamic(() => import("./image/tools").then((m) => m.JpgToPngTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "tiff-to-png": dynamic(() => import("./image/TiffTool").then((m) => m.TiffToPngTool), { ssr: false, loading: () => <ToolLoading /> }),
   "gif-to-png": dynamic(() => import("./image/tools").then((m) => m.JpgToPngTool), { ssr: false, loading: () => <ToolLoading /> }),
   "resize-image": dynamic(() => import("./image/tools").then((m) => m.ResizeImageTool), { ssr: false, loading: () => <ToolLoading /> }),
   "crop-image": dynamic(() => import("./image/tools").then((m) => m.CropImageTool), { ssr: false, loading: () => <ToolLoading /> }),

@@ -24943,6 +24943,80 @@
         "fmt_itf14": "ITF-14",
         "fmt_codabar": "Codabar"
       }
+    },
+    "tiff-to-png": {
+      "name": "TIFF to PNG",
+      "short": "Convert every page of a TIFF to lossless PNG.",
+      "metaTitle": "TIFF to PNG converter — multi-page, fax and scanner TIFFs, free and private",
+      "metaDescription": "Convert TIFF and TIF files to PNG in your browser: every page, with LZW, Deflate, PackBits, fax (CCITT Group 3 and 4) or JPEG compression, 16-bit, CMYK and transparency. No upload.",
+      "keywords": [
+        "tiff to png",
+        "convert tif to png",
+        "multi page tiff to png",
+        "tiff converter online",
+        "fax tiff to png"
+      ],
+      "howTo": [
+        "Choose a TIFF or TIF file, for example a scan or a fax.",
+        "Each page is converted to PNG on your device; see its size, compression and resolution.",
+        "Download the PNG, or all pages as a ZIP."
+      ],
+      "faq": [
+        {
+          "q": "Are my files uploaded?",
+          "a": "No. The TIFF is read and converted by this page on your device; nothing is sent anywhere, and it works offline once loaded."
+        },
+        {
+          "q": "Is quality lost?",
+          "a": "No. PNG is lossless: every pixel is kept exactly. 16-bit and floating-point pictures are reduced to 8 bits per channel, the depth PNGs are normally viewed at."
+        },
+        {
+          "q": "What about multi-page TIFFs?",
+          "a": "Every page becomes its own PNG, and all of them come in one ZIP. Small preview copies that some programs store beside each page are skipped."
+        },
+        {
+          "q": "Which TIFFs can it read?",
+          "a": "Uncompressed, LZW, Deflate (ZIP), PackBits, CCITT Group 3 and Group 4 (fax) and JPEG compression; strips or tiles; black and white, grey, palette, RGB, CMYK and YCbCr; 1 to 16 bits and 32-bit float; with or without transparency; BigTIFF too. JPEG 2000, JBIG and old-style JPEG aren't read."
+        },
+        {
+          "q": "Is the resolution kept?",
+          "a": "Yes. The dots per inch stored in the TIFF are written into the PNG, so printing and page layout programs use the same size. The picture is also turned upright if the TIFF says it is stored rotated."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Drop a TIFF file here",
+        "addFile": "Choose a TIFF file",
+        "hint": "TIFF or TIF, up to 500 MB.",
+        "notTiff": "{name} isn't a TIFF file.",
+        "damaged": "{name} is damaged or isn't a TIFF this tool can read.",
+        "noPage": "No page of {name} could be converted:",
+        "converting": "Converting…",
+        "convertingPages": "Converting page {done} of {total}…",
+        "resultTitle": "PNG files",
+        "convertedOne": "{name} converted to PNG.",
+        "convertedAll": "All {count} pages of {name} converted to PNG.",
+        "convertedMany": "{count} of {total} pages of {name} converted to PNG.",
+        "downloadZip": "Download all {count} as ZIP",
+        "downloadPng": "Download PNG",
+        "page": "Page {n}",
+        "pageFile": "page",
+        "pageAlt": "Page {n}",
+        "bits": "{bits}-bit × {samples}",
+        "uncompressed": "uncompressed",
+        "dpi": "{dpi} dpi",
+        "colour_bilevel": "black and white",
+        "colour_grey": "greyscale",
+        "colour_grey-alpha": "greyscale with transparency",
+        "colour_rgb": "colour",
+        "colour_rgba": "colour with transparency",
+        "reasonCompression": "It uses {name} compression, which this tool can't read.",
+        "reasonTooLarge": "It is larger than 100 megapixels.",
+        "reasonFormat": "Its pixel format isn't supported ({detail}).",
+        "reasonDamaged": "Its data is damaged.",
+        "reasonMemory": "The picture is too large for this device's memory.",
+        "previewOne": "1 preview copy stored in the file was skipped.",
+        "previewMany": "{count} preview copies stored in the file were skipped."
+      }
     }
   }
 }
