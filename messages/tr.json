@@ -24865,6 +24865,84 @@
         "eventPlace": "Yer",
         "saveEvent": "Etkinliği kaydet (.ics)"
       }
+    },
+    "barcode-reader": {
+      "name": "Barkod okuyucu",
+      "short": "Bir resimdeki EAN, UPC, Code 128, Code 39 ve diğer barkodları okuyun.",
+      "metaTitle": "Barkod okuyucu — resimlerdeki EAN, UPC ve Code 128 barkodlarını okuyun, ücretsiz ve gizli",
+      "metaDescription": "Fotoğraflardaki, ekran görüntülerindeki ve yapıştırılan resimlerdeki barkodları tarayıcınızda okuyun: EAN-13, UPC-A, EAN-8, UPC-E, Code 128, GS1-128, Code 39, ITF-14 ve Codabar. Hiçbir şey yüklenmez.",
+      "keywords": [
+        "barkod okuyucu",
+        "resimden barkod okuma",
+        "online barkod tarayıcı",
+        "ean barkod okuyucu",
+        "fotoğraftan barkod okuma"
+      ],
+      "howTo": [
+        "Barkod içeren bir resmi bırakın veya seçin ya da bir ekran görüntüsü yapıştırın (Ctrl+V veya ⌘V).",
+        "Bulunan her barkodun türünü ve içerdiği numarayı ya da metni görün; resimde de işaretlenir.",
+        "Numarayı kopyalayın; örneğin bir ürünü veya kitabı aramak için."
+      ],
+      "faq": [
+        {
+          "q": "Resmim yükleniyor mu?",
+          "a": "Hayır. Resim bu sayfa tarafından cihazınızda okunur ve barkodlar orada çözülür; hiçbir şey bir yere gönderilmez ve sayfa yüklendikten sonra çevrimdışı da çalışır."
+        },
+        {
+          "q": "Hangi barkodları okur?",
+          "a": "EAN-13, UPC-A, EAN-8 ve UPC-E (ürünler ve kitaplar), Code 128 ve GS1-128 (kargo ve lojistik), Code 39, Interleaved 2 of 5 ve ITF-14 (koliler) ve Codabar (kütüphaneler). QR kodların ayrı bir okuyucusu var."
+        },
+        {
+          "q": "Birden fazla barkodu aynı anda okuyabilir mi?",
+          "a": "Evet. Resimde bulduğu her barkod, hangi açıyla durursa dursun listelenir ve resimde numaralanır."
+        },
+        {
+          "q": "Kameramı kullanabilir mi?",
+          "a": "Hayır. Bu site kamera erişimi istemez. Bunun yerine bir fotoğraf veya ekran görüntüsü alıp burada açın."
+        },
+        {
+          "q": "Barkod neden bulunmuyor?",
+          "a": "Bulanık, çok küçük veya kesilmiş barkodlar ve çok eğik açıdan çekilenler her zaman okunamaz. Barkodun resimde daha çok yer kaplamasını sağlayın, net ve düz çekin, iki yanındaki boşlukları da kadraja alın."
+        },
+        {
+          "q": "Ürünü arar mı?",
+          "a": "Hayır. Sayfa yalnızca numarayı okur, hiçbir yere göndermez. Numarayı kopyalayıp kendiniz arayabilirsiniz."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Barkod içeren resmi buraya bırakın",
+        "addFile": "Resim seç",
+        "hint": "En fazla 50 MB PNG, JPG, WebP, GIF veya BMP. Ekran görüntüsü de yapıştırabilirsiniz.",
+        "pasteNote": "İpucu: bir ekran görüntüsünü kopyalayıp bu sayfaya yapıştırın (Ctrl+V veya ⌘V).",
+        "pasted": "Yapıştırılan resim",
+        "reading": "Barkodlar okunuyor…",
+        "imageAlt": "Resim: {name}",
+        "notImage": "{name} bu tarayıcının açabildiği bir resim değil.",
+        "foundOne": "1 barkod bulundu",
+        "foundMany": "{count} barkod bulundu",
+        "copyText": "Kopyala",
+        "noneTitle": "Bu resimde okunabilen bir barkod yok.",
+        "noneTip1": "Barkodun resimde daha çok yer kaplamasını sağlayın veya daha net bir fotoğraf kullanın.",
+        "noneTip2": "Karşıdan, eşit ışıkta çekin; barkodun tamamı ve iki yanındaki açık boşluklar görünsün.",
+        "noneTip3": "Çok küçük, buruşmuş veya hasarlı barkodlar okunamayabilir.",
+        "noneQr": "QR kod mu arıyorsunuz?",
+        "qrLink": "QR kod okuyucuyu kullanın.",
+        "note_isbn": "Bir kitap numarası (ISBN-13).",
+        "note_issn": "Bir süreli yayın numarası (ISSN).",
+        "note_upce": "UPC-A {upca} numarasının kısa biçimi.",
+        "note_itf14": "Kontrol basamağı geçerli bir koli numarası (GTIN-14).",
+        "note_gs1": "GS1 verisi; ␝ bir alan ayırıcısını gösterir.",
+        "fmt_ean13": "EAN-13",
+        "fmt_upca": "UPC-A",
+        "fmt_ean8": "EAN-8",
+        "fmt_upce": "UPC-E",
+        "fmt_code128": "Code 128",
+        "fmt_gs1128": "GS1-128",
+        "fmt_code39": "Code 39",
+        "fmt_itf": "Interleaved 2 of 5 (ITF)",
+        "fmt_itf14": "ITF-14",
+        "fmt_codabar": "Codabar"
+      }
     }
   }
 }

@@ -2298,3 +2298,45 @@ MP4 otherwise.
   kanji, ECI and structured-append bit streams, and damaged symbols. They also read pictures that
   are turned, tilted in true perspective, noisy, unevenly lit, low-contrast, inverted and mirrored,
   drawn by `tests/helpers/qr-images.ts`, which the e2e tests also use to write PNGs.
+
+## D-138 — Barcode reader (2026-12-26)
+
+- **Barcode reader** (T337) reads linear barcodes from images with our own decoder
+  (`tools/qr/barcode-decode.ts`): EAN-13, UPC-A, EAN-8 and UPC-E (ISO/IEC 15420), Code 128 and
+  GS1-128 (ISO/IEC 15417), Code 39 (ISO/IEC 16388), Interleaved 2 of 5 and ITF-14 (ISO/IEC 16390)
+  and Codabar. No dependency was added. The Code 128 table and GS1 check digit are shared with the
+  barcode generators.
+- How a picture is scanned:
+  - Edge directions (Sobel at full resolution, on a grid of about 640 points across) are counted
+    for the whole picture and for each of 3×3 tiles. Where one direction holds at least 30% of a
+    region's edge strength, as bars give, lines are scanned across that region at exactly that
+    angle. Fine bars would vanish in a shrunk picture, so the picture isn't shrunk.
+  - Then lines cross the whole picture at 0°, 90°, 45° and 135°, and at four angles in between
+    while nothing has been found.
+  - Each line's brightness is sampled bilinearly and compared with the middle of its local range
+    (flat stretches count as light). Crossings are found to a fraction of a pixel, which gives bar
+    and space widths.
+- How a line is decoded: every decoder is tried at every bar, in both directions.
+  - EAN/UPC digits are matched by their four widths, scaled per digit, and each digit must be about
+    seven modules wide. Guards, quiet zones (3 modules for EAN-13/UPC-A, 5 for EAN-8 and UPC-E),
+    the parity pattern and the check digit must all hold. EAN-13 starting with 0 is reported as
+    UPC-A. UPC-E carries its check digit in its parity and is checked through the UPC-A it stands
+    for.
+  - Code 128 symbols are matched by their six widths; each must be about as wide as the one before
+    it. The stop pattern, quiet zones and the mod-103 check must hold. Sets A, B and C, shifts,
+    FNC4 and FNC1 are decoded; a leading FNC1 marks GS1-128, and later ones become U+001D.
+  - Code 39, ITF and Codabar classify narrow and wide elements by the widest few in each
+    character, and need a clear ratio between them, start and stop patterns and quiet zones.
+    Codabar's start and stop letters are not part of the text. Code 39 is read as is (no Full
+    ASCII, no optional check character), since either would change what some labels mean.
+  - Every read must come from two scan lines. A check digit catches most misreads, but across
+    thousands of tries on noisy lines one can slip through, and real symbols are crossed by many
+    lines.
+- Not read: EAN/UPC add-ons (2 and 5 digits), GS1 DataBar, PDF417, Data Matrix and other 2D codes.
+  QR codes have their own reader, which the page links to when nothing is found.
+- `tools/qr/scan-image.ts` now holds the picture decoding and paste handling both readers share.
+- Unit tests read every symbology from exact widths and from pictures that are turned, tilted in
+  perspective, blurred, noisy, dim, unevenly lit, mirrored and small; two codes in one picture; a
+  small turned label in a corner of a 2400×1600 photo (within a time limit); and nothing from noise,
+  flat pictures or a QR code. Test symbols for EAN-8, UPC-E, Code 39, ITF and Codabar are written
+  from the symbology tables in `tests/helpers/linear-symbols.ts`, apart from the reader.

@@ -1601,6 +1601,20 @@ export const TOOLS: readonly ToolDefinition[] = [
     tests: ["tests/unit/qr-decode.test.ts", "tests/e2e/qr-code-reader.spec.ts"],
   },
   {
+    id: "T337",
+    slug: "barcode-reader",
+    category: "qr-generators",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/barcode-reader.spec.ts
+    icon: "ScanLine",
+    input: imageFiles(["jpeg", "png", "webp", "gif", "bmp"], 1),
+    output: { type: "report" },
+    engine: { library: "Tulyra linear barcode decoder (ISO/IEC 15420, 15417, 16388, 16390)", license: "Own code (project license)", worker: false },
+    related: ["qr-code-reader", "ean-13-barcode-generator", "code-128-barcode-generator", "upc-a-barcode-generator"],
+    tests: ["tests/unit/barcode-decode.test.ts", "tests/e2e/barcode-reader.spec.ts"],
+  },
+  {
     id: "T334",
     slug: "ean-13-barcode-generator",
     category: "qr-generators",
