@@ -1459,3 +1459,25 @@ tools in the Audio category.
 - MP3 detection requires a layer III frame header (or ID3 tag), so AAC (ADTS) files are not taken
   for MP3. The e2e test builds valid silent MP3 frames itself, since no MP3 encoder is available.
 
+## D-109 — Test tones, waveform viewer, merge audio, remove silence (2026-12-25)
+
+**Tools:** T171 `generate-test-tone`, T172 `audio-waveform-viewer`, T162 `merge-audio`,
+T168 `remove-audio-silence`, on the audio engine of D-108 (no new dependency).
+
+- **Test tones** are calculated directly: sine, square, triangle and sawtooth (naive, not
+  band-limited, as test generators usually are) and uniform white noise from a seeded xorshift
+  generator. Sweeps are linear or logarithmic with continuous phase. A 5 ms fade at each end prevents
+  clicks. Level is the peak in dBFS; the page asks people to turn the volume down first, and
+  frequencies must stay below half the sample rate.
+- **Waveform viewer** shows a min/max waveform per channel, duration, sample rate, peak and RMS (overall
+  and per channel) and the number of samples at full scale. The waveform downloads as an SVG
+  (1600 px wide, 200 px per channel) or a PNG drawn from that SVG.
+- **Merge audio** decodes up to 20 files, converts them to the first file's sample rate with the
+  browser's resampler, copies mono to every channel when others have more, and joins them back to
+  back, with silence between, or with an equal-power crossfade (no longer than the shortest file).
+  The total stays within the D-108 memory limit.
+- **Remove silence** measures RMS over all channels in 10 ms windows. A stretch is silent when every
+  window is below the threshold (−60 to −30 dBFS) for at least the minimum length; the stretches are
+  dimmed on the waveform before anything is cut. A chosen amount (0–0.5 s) is kept at each edge next
+  to sound, and the cut can be limited to silence at the start and end.
+

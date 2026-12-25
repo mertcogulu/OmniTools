@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { detectFileKind } from "@/lib/validation/signatures";
 import { id3Size, lastOggGranule, readAudioInfo } from "@/tools/audio/audio-info";
-import { encodeWav, fade, fadeGain, formatTime, normalize, parseTime, peak, reverse, toDb, toMono, trim, waveform, type Audio } from "@/tools/audio/audio";
+import { concat, encodeWav, fade, fadeGain, formatTime, generateTone, normalize, parseTime, peak, removeSilence, reverse, silentSpans, stats, toDb, toMono, trim, waveform, type Audio } from "@/tools/audio/audio";
 
 const tone = (n: number, sampleRate = 8000, channels = 2): Audio => ({
   sampleRate,
@@ -135,5 +135,111 @@ describe("times", () => {
     expect(formatTime(75.54)).toBe("1:15.5");
     expect(formatTime(59.96)).toBe("1:00.0");
     expect(formatTime(3723)).toBe("1:02:03.0");
+  });
+});
+
+describe("generateTone", () => {
+  const base = { frequency: 1000, duration: 1, sampleRate: 48000, levelDb: -6, channels: 1 as const };
+
+  it("makes a sine at the right level and frequency, with click-free edges", () => {
+    const a = generateTone({ ...base, shape: "sine" });
+    const c = a.channels[0]!;
+    expect(c.length).toBe(48000);
+    expect(toDb(peak(a))).toBeCloseTo(-6, 1);
+    expect(c[0]).toBe(0);
+    expect(Math.abs(c[47999]!)).toBeLessThan(0.01);
+    // Count upward zero crossings in the middle half second: 500 at 1 kHz.
+    let up = 0;
+    for (let i = 12001; i < 36000; i++) if (c[i - 1]! < 0 && c[i]! >= 0) up++;
+    expect(up).toBe(500);
+  });
+
+  it("makes square, triangle, sawtooth and reproducible noise, in stereo", () => {
+    for (const shape of ["square", "triangle", "sawtooth"] as const) expect(toDb(peak(generateTone({ ...base, shape })))).toBeCloseTo(-6, 1);
+    const n1 = generateTone({ ...base, shape: "noise", channels: 2, seed: 7 });
+    const n2 = generateTone({ ...base, shape: "noise", channels: 2, seed: 7 });
+    expect(n1.channels).toHaveLength(2);
+    expect(n1.channels[0]).toEqual(n2.channels[0]);
+    expect(stats(n1).rmsDb).toBeCloseTo(-6 - 4.77, 0); // uniform noise: RMS is peak / √3
+  });
+
+  it("sweeps from one frequency to another", () => {
+    const a = generateTone({ ...base, shape: "sine", frequency: 100, endFrequency: 1000, sweep: "linear" });
+    const c = a.channels[0]!;
+    const crossings = (from: number, to: number) => {
+      let up = 0;
+      for (let i = from + 1; i < to; i++) if (c[i - 1]! < 0 && c[i]! >= 0) up++;
+      return up;
+    };
+    // Linear sweep: average frequency 550 Hz over the second.
+    expect(crossings(0, 48000)).toBeGreaterThanOrEqual(548);
+    expect(crossings(0, 48000)).toBeLessThanOrEqual(551);
+    expect(crossings(0, 4800)).toBeLessThan(crossings(43200, 48000));
+    const log = generateTone({ ...base, shape: "sine", frequency: 100, endFrequency: 1000, sweep: "log" }).channels[0]!;
+    let up = 0;
+    for (let i = 1; i < 48000; i++) if (log[i - 1]! < 0 && log[i]! >= 0) up++;
+    expect(up).toBeCloseTo(900 / Math.log(10), -1); // (f1 − f0) / ln(f1 / f0) ≈ 391
+  });
+});
+
+describe("stats", () => {
+  it("reports peak, RMS and clipped samples per channel", () => {
+    const s = stats({ sampleRate: 8000, channels: [Float32Array.of(1, -1, 0, 0), Float32Array.of(0.5, 0.5, 0.5, 0.5)] });
+    expect(s.clipped).toBe(2);
+    expect(s.channels[0]!.peakDb).toBe(0);
+    expect(s.channels[1]!.rmsDb).toBeCloseTo(-6.02, 1);
+    expect(s.peakDb).toBe(0);
+  });
+});
+
+describe("silence", () => {
+  // 1 s tone, 2 s silence, 1 s tone, 0.5 s silence at 1 kHz sample rate.
+  const rate = 1000;
+  const parts = [1, 0, 1, 0];
+  const lens = [1000, 2000, 1000, 500];
+  const c = new Float32Array(4500);
+  let o = 0;
+  parts.forEach((on, k) => {
+    for (let i = 0; i < lens[k]!; i++) c[o + i] = on ? 0.5 * Math.sin(i / 3) : 0.0001;
+    o += lens[k]!;
+  });
+  const a: Audio = { sampleRate: rate, channels: [c] };
+
+  it("finds stretches below the threshold that are long enough", () => {
+    expect(silentSpans(a, -50, 0.4)).toEqual([[1000, 3000], [4000, 4500]]);
+    expect(silentSpans(a, -50, 1)).toEqual([[1000, 3000]]);
+    expect(silentSpans(a, -90, 0.4)).toEqual([]);
+  });
+
+  it("removes silence, keeping a little at each edge, or only at the ends", () => {
+    const spans = silentSpans(a, -50, 0.4);
+    const all = removeSilence(a, spans, 0.1, false);
+    // Middle silence 2000 → 200 kept; trailing 500 → 100 kept (only the edge next to sound).
+    expect(all.removed).toBe(1800 + 400);
+    expect(all.audio.channels[0]!.length).toBe(4500 - 2200);
+    const ends = removeSilence(a, spans, 0.1, true);
+    expect(ends.removed).toBe(400);
+    expect(removeSilence(a, [], 0.1, false).removed).toBe(0);
+  });
+});
+
+describe("concat", () => {
+  const clip = (n: number, v: number, ch = 1): Audio => ({ sampleRate: 100, channels: Array.from({ length: ch }, () => new Float32Array(n).fill(v)) });
+
+  it("joins clips with a gap, upmixing mono to stereo", () => {
+    const out = concat([clip(100, 0.5), clip(50, 0.25, 2)], 0.2);
+    expect(out.channels).toHaveLength(2);
+    expect(out.channels[0]!.length).toBe(170);
+    expect(out.channels[1]![10]).toBe(0.5);
+    expect(out.channels[0]![110]).toBe(0);
+    expect(out.channels[1]![169]).toBe(0.25);
+  });
+
+  it("crossfades with equal power", () => {
+    const out = concat([clip(100, 1), clip(100, 1)], 0, 0.5);
+    expect(out.channels[0]!.length).toBe(150);
+    // In the overlap, sin² + cos² = 1 in power; the sum of gains peaks at √2 in the middle.
+    expect(out.channels[0]![75]).toBeCloseTo(Math.SQRT2, 2);
+    expect(out.channels[0]![10]).toBe(1);
   });
 });
