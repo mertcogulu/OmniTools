@@ -21644,6 +21644,76 @@
         "err_too_long": "Bu ses tarayıcıda düzenlemek için çok uzun. Sınır, 48 kHz stereo için yaklaşık 20 dakikadır (mono veya daha düşük hızlarda daha uzun).",
         "err_decode": "Tarayıcınız bu dosyayı çözemedi. Dosya bozuk olabilir veya tarayıcınızın desteklemediği bir codec kullanıyor olabilir."
       }
+    },
+    "edit-audio-metadata": {
+      "name": "Ses meta verisini düzenleme",
+      "short": "MP3, FLAC ve WAV dosyalarının başlık, sanatçı, albüm, kapak ve diğer etiketlerini değiştirin.",
+      "metaTitle": "Ses etiketlerini düzenle — MP3 ID3, FLAC ve WAV meta veri düzenleyici, ücretsiz",
+      "metaDescription": "MP3, FLAC ve WAV dosyalarının başlık, sanatçı, albüm, yıl, parça, tür, yorum ve kapak resmini düzenleyin. Yalnızca etiketler değişir; ses olduğu gibi kopyalanır. Yükleme yok.",
+      "keywords": [
+        "mp3 etiket düzenleme",
+        "id3 etiket düzenleyici",
+        "ses meta veri düzenleyici",
+        "albüm kapağı değiştirme",
+        "flac etiket düzenleyici"
+      ],
+      "howTo": [
+        "Bir MP3, FLAC veya WAV dosyası seçin; mevcut etiketleri doldurulur.",
+        "Alanları düzenleyin; kapak resmini ekleyin, değiştirin veya kaldırın.",
+        "“Etiketleri kaydet”i seçin ve dosyayı indirin."
+      ],
+      "faq": [
+        {
+          "q": "Sesim yükleniyor mu?",
+          "a": "Hayır. Dosya tarayıcınızda okunur ve yeniden yazılır. Hiçbir yere gönderilmez."
+        },
+        {
+          "q": "Kaydetmek sesi değiştirir mi?",
+          "a": "Hayır. Dosyanın yalnızca etiket kısmı yeniden yazılır; ses baytları birebir kopyalanır, yani yeniden kodlama ve kalite kaybı olmaz."
+        },
+        {
+          "q": "Hangi etiket biçimleri yazılır?",
+          "a": "MP3'e telefonların, müzik uygulamalarının ve Windows'un okuduğu ID3v2.3 etiketi yazılır (dosyada zaten varsa ID3v2.4). Sondaki eski ID3v1 etiketi kaldırılır. FLAC'a Vorbis yorumları ve ön kapak resim bloğu, WAV'a LIST/INFO bölümü yazılır."
+        },
+        {
+          "q": "Diğer etiketler korunuyor mu?",
+          "a": "Evet, mümkün olduğunca: şarkı sözleri, diğer resimler ve diğer ID3 çerçeveleri, ReplayGain gibi ek Vorbis yorumları ve diğer INFO alanları kopyalanır. Nadir eski biçimlerdeki (ID3v2.2 veya senkronize edilmemiş) etiketler dönüştürülür ve ek çerçeveleri korunmaz."
+        },
+        {
+          "q": "WAV dosyasına neden kapak ekleyemiyorum?",
+          "a": "WAV'ın standart INFO etiketlerinde resim alanı yoktur ve oynatıcılar başka bir yolda anlaşmış değildir. Kayıpsız seste kapak gerekiyorsa FLAC'a dönüştürün."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Ses dosyasını buraya bırakın",
+        "addFile": "Ses dosyası seç",
+        "hint": "Bir MP3, FLAC veya WAV dosyası, en fazla 100 MB.",
+        "formats": "MP3, FLAC veya WAV",
+        "reading": "Ses çözülüyor…",
+        "found": "Bulunan etiketler: {tags}.",
+        "foundNone": "Bu dosyada henüz etiket yok.",
+        "field_title": "Başlık",
+        "field_artist": "Sanatçı",
+        "field_album": "Albüm",
+        "field_year": "Yıl",
+        "field_track": "Parça",
+        "field_genre": "Tür",
+        "field_comment": "Yorum",
+        "cover": "Kapak resmi",
+        "coverAlt": "Mevcut kapak resmi",
+        "noCover": "Kapak resmi yok",
+        "addCover": "Kapak ekle (JPEG veya PNG)",
+        "replaceCover": "Kapağı değiştir",
+        "removeCover": "Kapağı kaldır",
+        "coverInvalid": "En fazla 10 MB'lık bir JPEG veya PNG resmi seçin.",
+        "wavNoCover": "WAV dosyaları standart etiketlerinde kapak resmi taşıyamaz.",
+        "make": "Etiketleri kaydet",
+        "clearAll": "Tüm etiketleri temizle",
+        "audioUntouched": "Yalnızca etiketler yeniden yazılır; ses değişmeden kopyalanır.",
+        "ready": "Etiketli dosya hazır ({size})",
+        "download": "WAV indir",
+        "err_corrupt": "Bu dosya hasarlı görünüyor: etiketleri veya yapısı okunamıyor."
+      }
     }
   }
 }

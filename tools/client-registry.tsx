@@ -336,6 +336,7 @@ const loaders = {
   "reverse-audio": dynamic(() => import("./audio/AudioTools").then((m) => m.AudioEditTool), { ssr: false, loading: () => <ToolLoading /> }),
   "convert-stereo-to-mono": dynamic(() => import("./audio/AudioTools").then((m) => m.AudioEditTool), { ssr: false, loading: () => <ToolLoading /> }),
   "change-audio-sample-rate": dynamic(() => import("./audio/AudioTools").then((m) => m.AudioEditTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "edit-audio-metadata": dynamic(() => import("./audio/AudioTagsTool").then((m) => m.AudioTagsTool), { ssr: false, loading: () => <ToolLoading /> }),
   "adjust-audio-speed": dynamic(() => import("./audio/AudioTools").then((m) => m.AudioEditTool), { ssr: false, loading: () => <ToolLoading /> }),
   "adjust-audio-pitch": dynamic(() => import("./audio/AudioTools").then((m) => m.AudioEditTool), { ssr: false, loading: () => <ToolLoading /> }),
   "audio-spectrum-viewer": dynamic(() => import("./audio/AudioMoreTools").then((m) => m.AudioSpectrumTool), { ssr: false, loading: () => <ToolLoading /> }),
