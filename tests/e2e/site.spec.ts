@@ -20,7 +20,7 @@ test.describe("site", () => {
 
   test("home shows real counts and only released tools", async ({ page }) => {
     await page.goto("/en/");
-    await expect(page.getByText("327 tools ready to use", { exact: true })).toBeVisible();
+    await expect(page.getByText("330 tools ready to use", { exact: true })).toBeVisible();
     // No roadmap anywhere on the site (D-081): no counts of planned work, no links to it.
     await expect(page.getByText(/roadmap|planned/i)).toHaveCount(0);
     await expect(page.locator('a[href*="/roadmap"]')).toHaveCount(0);
@@ -175,6 +175,24 @@ test.describe("site", () => {
     await page.goto("/en/tools/remove-document-metadata/");
     await page.getByTestId("file-input").setInputFiles({ name: "plan.docx", mimeType: "application/octet-stream", buffer: Buffer.from(docx()) });
     await expect(page.getByTestId("dm-table")).toBeVisible();
+    await expectNoSeriousA11yViolations(page);
+  });
+
+  test("no serious accessibility violations in the flashcard and quiz tools", async ({ page }) => {
+    await page.goto("/en/tools/flashcard-editor/");
+    await page.getByTestId("fc-import-box").locator("summary").click();
+    await expectNoSeriousA11yViolations(page);
+    await page.goto("/en/tools/flashcard-quiz/");
+    await page.getByTestId("fq-sample").click();
+    await page.getByTestId("fq-mode-type").check();
+    await page.getByTestId("fq-start").click();
+    await page.getByTestId("fq-check").click();
+    await expect(page.getByTestId("fq-verdict")).toBeVisible();
+    await expectNoSeriousA11yViolations(page);
+    await page.goto("/en/tools/multiple-choice-quiz-builder/");
+    await page.getByTestId("qb-text-0").fill("Q?");
+    await page.getByTestId("qb-opt-0-0").fill("a");
+    await page.getByTestId("qb-opt-0-1").fill("b");
     await expectNoSeriousA11yViolations(page);
   });
 
