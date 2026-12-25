@@ -1436,7 +1436,9 @@
         "encoder": "This browser can't encode video in a format this type of file can hold.",
         "codec": "This browser can't decode the video's format ({codec}).",
         "damaged": "The video couldn't be decoded to the end. It may be damaged, or this browser can't handle it."
-      }
+      },
+      "soundRemoved": "The sound was left out.",
+      "frameRate": "Frame rate: {fps} fps."
     }
   },
   "home": {
@@ -24260,6 +24262,108 @@
         },
         "result": "The result will be {width} × {height}.",
         "already": "The video is already {ratio}."
+      }
+    },
+    "change-video-speed": {
+      "name": "Change Video Speed",
+      "short": "Speed a video up or slow it down, from 0.25× to 4×, with the sound at its normal pitch.",
+      "metaTitle": "Change Video Speed — speed up or slow down MP4, MOV and WebM videos, free and private",
+      "metaDescription": "Make MP4, MOV, WebM and MKV videos faster or slower in your browser, 0.25× to 4×, keeping the sound at its normal pitch, or silent. Nothing is uploaded.",
+      "keywords": [
+        "change video speed",
+        "speed up video",
+        "slow down video",
+        "slow motion video",
+        "video speed changer"
+      ],
+      "howTo": [
+        "Choose a video.",
+        "Pick the new speed and whether to keep the sound.",
+        "Change the speed and download the new video."
+      ],
+      "faq": [
+        {
+          "q": "Is my video uploaded?",
+          "a": "No. Your browser decodes and encodes the video on your device with its built-in video codecs; nothing is sent anywhere and the page works offline once loaded."
+        },
+        {
+          "q": "Does the sound get higher or lower?",
+          "a": "No. The sound is stretched or squeezed in time with a method that keeps its pitch (WSOLA), so voices sound normal, just faster or slower. Untick Keep the sound for a silent video."
+        },
+        {
+          "q": "Is slow motion smooth?",
+          "a": "Slowing down shows each frame for longer; it doesn't invent new frames in between. A 60 fps video at 0.5× plays like 30 fps. Faster videos keep their frame rate by leaving frames out."
+        },
+        {
+          "q": "How long will the new video be?",
+          "a": "The length divided by the speed: a 1-minute video becomes 30 seconds at 2× and 2 minutes at 0.5×. The page shows the new length before you start."
+        },
+        {
+          "q": "Which format is the result?",
+          "a": "The same kind of file: MP4 and MOV become MP4 with H.264 picture, WebM stays WebM with VP9 and MKV stays MKV."
+        }
+      ],
+      "ui": {
+        "hint": "One MP4, MOV, WebM or MKV video; processed on your device.",
+        "wrongContainer": "This isn't an MP4, MOV, WebM or MKV video.",
+        "run": "Change speed",
+        "speed": "New speed",
+        "slower": "Slower",
+        "faster": "Faster",
+        "length": "Length: {before} → {after}",
+        "keepSound": "Keep the sound",
+        "keepSoundHint": "At its normal pitch. Untick for a silent video."
+      }
+    },
+    "change-video-frame-rate": {
+      "name": "Change Video Frame Rate",
+      "short": "Convert a video to 60, 50, 30, 25, 24 or 15 frames per second at the same speed.",
+      "metaTitle": "Change Video Frame Rate — convert to 30, 25 or 24 fps online, free and private",
+      "metaDescription": "Change the frame rate of MP4, MOV, WebM and MKV videos in your browser: 60, 50, 30, 25, 24 or 15 fps, same speed and length, constant rate. Nothing is uploaded.",
+      "keywords": [
+        "change video frame rate",
+        "convert video fps",
+        "60fps to 30fps",
+        "video to 24 fps",
+        "reduce video frame rate"
+      ],
+      "howTo": [
+        "Choose a video.",
+        "Pick the new frame rate.",
+        "Convert and download the new video."
+      ],
+      "faq": [
+        {
+          "q": "Is my video uploaded?",
+          "a": "No. Your browser decodes and encodes the video on your device with its built-in video codecs; nothing is sent anywhere and the page works offline once loaded."
+        },
+        {
+          "q": "Does the video get shorter or faster?",
+          "a": "No. Speed and length stay the same; only how many pictures are shown per second changes. The sound is copied unchanged where the format allows."
+        },
+        {
+          "q": "What happens with a lower frame rate?",
+          "a": "Frames are left out evenly, so the file usually gets smaller. Fast motion looks a little less smooth, as at 24 or 25 fps in films and TV."
+        },
+        {
+          "q": "And with a higher frame rate?",
+          "a": "Frames are shown more than once to fill the new rate. That suits an editor or a site that needs a set rate, but motion doesn't get smoother, since no frames are made up in between."
+        },
+        {
+          "q": "Which format is the result?",
+          "a": "The same kind of file: MP4 and MOV become MP4 with H.264 picture, WebM stays WebM with VP9 and MKV stays MKV."
+        }
+      ],
+      "ui": {
+        "hint": "One MP4, MOV, WebM or MKV video; processed on your device.",
+        "wrongContainer": "This isn't an MP4, MOV, WebM or MKV video.",
+        "run": "Change frame rate",
+        "now": "Now {fps} fps.",
+        "unknown": "The file doesn't say its frame rate.",
+        "rate": "New frame rate",
+        "rateOption": "{fps} fps",
+        "lower": "Fewer frames, smaller file",
+        "higher": "Frames repeat; not smoother"
       }
     }
   }

@@ -156,6 +156,64 @@ test.describe("Re-encoding video", () => {
     expect(near(sq.colours[0][0], BLUE, 60)).toBe(true);
   });
 
+  test("Change video speed doubles the speed and keeps the sound, re-encoded to the new length", async ({ page }) => {
+    await page.goto("/en/tools/change-video-speed/");
+    await page.getByTestId("file-input").setInputFiles(fixture("video/clip-vp9-opus.webm"));
+    await expect(page.getByTestId("speed-2")).toBeChecked();
+    await expect(page.getByTestId("speed-sound")).toBeChecked();
+    await expect(page.getByTestId("speed-length")).toHaveText(/^Length: 0:02\.\d → 0:01\.\d$/);
+    await page.getByTestId("transcode-run").click();
+    const { path, name } = await downloadResult(page, "fast.webm");
+    expect(name).toBe("clip-vp9-opus-2x.webm");
+    const out = readFileSync(path);
+    const facts = await info(out);
+    expect(facts.tracks.map((t) => t.codec)).toEqual(["VP9", "Opus"]);
+    expect(await lines(page)).toContain("Sound encoded again as Opus.");
+    // Red for the first second of the source, blue after: 0.5 s at double speed.
+    const seen = await look(page, out, "video/webm", [0.3, 0.75]);
+    expect(seen.duration).toBeCloseTo(1.04, 1);
+    expect(near(seen.colours[0][0], RED, 60)).toBe(true);
+    expect(near(seen.colours[1][0], BLUE, 60)).toBe(true);
+    const sound = await page.evaluate(async (data) => (await new AudioContext().decodeAudioData(new Uint8Array(data).buffer)).duration, Array.from(out));
+    expect(sound).toBeGreaterThan(0.95);
+    expect(sound).toBeLessThan(1.1);
+  });
+
+  test("Change video speed slows down to half and can leave the sound out", async ({ page }) => {
+    await page.goto("/en/tools/change-video-speed/");
+    await page.getByTestId("file-input").setInputFiles(fixture("video/clip-vp8-opus.webm"));
+    await page.getByTestId("speed-0.5").check();
+    await page.getByTestId("speed-sound").uncheck();
+    await page.getByTestId("transcode-run").click();
+    const { path, name } = await downloadResult(page, "slow.webm");
+    expect(name).toBe("clip-vp8-opus-0_5x.webm");
+    const out = readFileSync(path);
+    expect((await info(out)).tracks.map((t) => t.kind)).toEqual(["video"]);
+    expect(await lines(page)).toContain("The sound was left out.");
+    const seen = await look(page, out, "video/webm", [1.5, 2.6]);
+    expect(seen.duration).toBeCloseTo(4.1, 0);
+    expect(near(seen.colours[0][0], RED, 60)).toBe(true);
+    expect(near(seen.colours[1][0], BLUE, 60)).toBe(true);
+  });
+
+  test("Change frame rate makes a constant 15 fps at the same length, copying the sound", async ({ page }) => {
+    await page.goto("/en/tools/change-video-frame-rate/");
+    await page.getByTestId("file-input").setInputFiles(fixture("video/clip-vp9-opus.webm"));
+    await page.getByTestId("frame-rate-15").check();
+    await page.getByTestId("transcode-run").click();
+    const { path, name } = await downloadResult(page, "15.webm");
+    expect(name).toBe("clip-vp9-opus-15fps.webm");
+    const out = readFileSync(path);
+    const facts = await info(out);
+    expect(facts.tracks[0].frameRate).toBeCloseTo(15, 0);
+    expect(facts.tracks[0].variableFrameRate).toBeFalsy();
+    expect(await lines(page)).toEqual(expect.arrayContaining(["Frame rate: 15 fps.", "Sound copied unchanged (Opus)."]));
+    const seen = await look(page, out, "video/webm", [0.3, 1.5]);
+    expect(seen.duration).toBeCloseTo(2.07, 1);
+    expect(near(seen.colours[0][0], RED, 60)).toBe(true);
+    expect(near(seen.colours[1][0], BLUE, 60)).toBe(true);
+  });
+
   test("WebM to MP4 makes H.264 and AAC where the browser can encode them", async ({ page }) => {
     await page.goto("/en/tools/webm-to-mp4/");
     const h264 = await canEncode(page, "avc1.42e00c");
