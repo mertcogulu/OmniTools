@@ -131,6 +131,7 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **RTF to DOCX** | ✅ released |
 | **XLSX to ODS, ODS to XLSX** | ✅ released |
 | **FB2 to EPUB** | ✅ released |
+| **MOBI to EPUB** | ✅ released |
 | **Add handwritten signature to PDF** | ✅ released |
 | **Compress PDF** | ✅ released |
 | **Repair PDF** | ✅ released |
@@ -140,7 +141,7 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **408** (PDF, PDF conversion, images, audio, video, office documents, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **92**.
+Released tools: **409** (PDF, PDF conversion, images, audio, video, office documents, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **91**.
 
 | Tool | What it does |
 |---|---|

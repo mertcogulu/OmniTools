@@ -4415,6 +4415,20 @@ export const TOOLS: readonly ToolDefinition[] = [
     tests: ["tests/unit/ods.test.ts", "tests/e2e/ods-xlsx.spec.ts"],
   },
   {
+    id: "T194",
+    slug: "mobi-to-epub",
+    category: "office-documents",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/mobi-to-epub.spec.ts
+    icon: "BookOpenText",
+    input: { type: "files", kinds: ["any"], extensions: [".mobi", ".prc", ".azw"], mimeTypes: ["application/x-mobipocket-ebook"], minFiles: 1, maxFiles: 1, maxFileBytes: 200 * MB, maxTotalBytes: 200 * MB },
+    output: { type: "file", mimeType: "application/epub+zip", extension: ".epub" },
+    engine: { library: "Tulyra MOBI reader and EPUB writer", license: "Own code (project license)", worker: false },
+    related: ["fb2-to-epub", "epub-to-txt", "epub-to-html", "word-counter"],
+    tests: ["tests/unit/mobi.test.ts", "tests/e2e/mobi-to-epub.spec.ts"],
+  },
+  {
     id: "T195",
     slug: "fb2-to-epub",
     category: "office-documents",
