@@ -1464,3 +1464,25 @@ T168 `remove-audio-silence`, on the audio engine of D-108 (no new dependency).
   dimmed on the waveform before anything is cut. A chosen amount (0–0.5 s) is kept at each edge next
   to sound, and the cut can be limited to silence at the start and end.
 
+## D-110 — Audio speed, pitch and spectrum viewer (2026-12-25)
+
+**Tools:** T164 `adjust-audio-speed`, T165 `adjust-audio-pitch`, T173 `audio-spectrum-viewer`.
+Own code in `tools/audio/dsp.ts`, no new dependency.
+
+- **Speed** (0.5× to 2×) keeps the pitch by default with WSOLA: 30 ms Hann frames overlapped by half,
+  each placed within ±8 ms of its nominal position where it best correlates with the natural
+  continuation of the previous frame (searched on the channel mix, applied to every channel). The
+  "like a tape" option plays the audio at the new rate through the browser's resampler
+  (`playbackRate` in an `OfflineAudioContext`), so pitch follows speed. A phase vocoder was not
+  chosen: WSOLA keeps transients and speech clearer at these ratios and is much simpler to check.
+- **Pitch** (±1 to 12 semitones) stretches by the frequency ratio with WSOLA and then plays the
+  result back at that ratio, which moves the pitch and restores the length. It does not preserve
+  formants, and the FAQ says large shifts can sound artificial.
+- The stretch runs on the main thread but yields every 40 ms and shows a percentage, so the page
+  stays responsive; the D-108 sample limit applies to the output.
+- **Spectrum viewer** uses our own radix-2 FFT (checked against a direct DFT) with a Hann window,
+  scaled so a full-scale sine reads 0 dBFS. It draws an 800-column spectrogram of the channel mix on
+  a canvas (logarithmic or linear frequency, adjustable floor, a perceptually ordered colour map), an
+  average power spectrum, and the strongest frequency with parabolic interpolation between bins.
+  The spectrogram downloads as an 800 × 320 PNG.
+

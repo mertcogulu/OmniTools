@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { detectFileKind } from "@/lib/validation/signatures";
 import { id3Size, lastOggGranule, readAudioInfo } from "@/tools/audio/audio-info";
+import { averageSpectrum, dominantFrequency, fft, mixdown, semitoneRatio, spectrogram, timeStretch } from "@/tools/audio/dsp";
 import { concat, encodeWav, fade, fadeGain, formatTime, generateTone, normalize, parseTime, peak, removeSilence, reverse, silentSpans, stats, toDb, toMono, trim, waveform, type Audio } from "@/tools/audio/audio";
 
 const tone = (n: number, sampleRate = 8000, channels = 2): Audio => ({
@@ -241,5 +242,79 @@ describe("concat", () => {
     // In the overlap, sin² + cos² = 1 in power; the sum of gains peaks at √2 in the middle.
     expect(out.channels[0]![75]).toBeCloseTo(Math.SQRT2, 2);
     expect(out.channels[0]![10]).toBe(1);
+  });
+});
+
+describe("signal processing", () => {
+  const sine = (freq: number, seconds: number, sampleRate = 8000, amp = 1) => Float32Array.from({ length: Math.round(seconds * sampleRate) }, (_, i) => amp * Math.sin((2 * Math.PI * freq * i) / sampleRate));
+  const crossings = (x: Float32Array) => {
+    let n = 0;
+    for (let i = 1; i < x.length; i++) if (x[i - 1]! < 0 !== x[i]! < 0) n++;
+    return n;
+  };
+
+  it("FFT matches a direct DFT", () => {
+    const n = 16;
+    const x = Array.from({ length: n }, (_, i) => Math.sin(i) + 0.3 * Math.cos(3 * i));
+    const re = Float64Array.from(x);
+    const im = new Float64Array(n);
+    fft(re, im);
+    for (let k = 0; k < n; k++) {
+      let r = 0;
+      let m = 0;
+      for (let t = 0; t < n; t++) {
+        r += x[t]! * Math.cos((-2 * Math.PI * k * t) / n);
+        m += x[t]! * Math.sin((-2 * Math.PI * k * t) / n);
+      }
+      expect(re[k]).toBeCloseTo(r, 9);
+      expect(im[k]).toBeCloseTo(m, 9);
+    }
+  });
+
+  it("finds a tone's frequency and level", () => {
+    const spec = averageSpectrum(sine(1000, 1, 48000, 0.5), 4096);
+    const d = dominantFrequency(spec, 48000);
+    expect(d.frequency).toBeGreaterThan(995);
+    expect(d.frequency).toBeLessThan(1005);
+    expect(d.db).toBeGreaterThan(-6.5);
+    expect(d.db).toBeLessThan(-5.5);
+  });
+
+  it("builds a spectrogram whose loudest bin follows the tone", () => {
+    const x = new Float32Array(16000);
+    x.set(sine(500, 1), 0);
+    x.set(sine(2000, 1), 8000);
+    const bins = 256;
+    const s = spectrogram(x, 4, bins * 2);
+    const peakBin = (c: number) => {
+      let best = 0;
+      for (let b = 0; b < bins; b++) if (s[c * bins + b]! > s[c * bins + best]!) best = b;
+      return (best * 8000) / (bins * 2);
+    };
+    expect(Math.abs(peakBin(0) - 500)).toBeLessThan(20);
+    expect(Math.abs(peakBin(3) - 2000)).toBeLessThan(20);
+  });
+
+  it("mixes channels down to one", () => {
+    expect(Array.from(mixdown({ sampleRate: 8000, channels: [Float32Array.of(1, 0), Float32Array.of(0, 1)] }))).toEqual([0.5, 0.5]);
+  });
+
+  it("time-stretches without changing pitch", async () => {
+    const x = sine(440, 1);
+    for (const stretch of [0.5, 1.5, 2]) {
+      const out = await timeStretch({ sampleRate: 8000, channels: [x, x] }, stretch);
+      expect(out.channels[0]!.length).toBe(8000 * stretch);
+      expect(out.channels[1]).toEqual(out.channels[0]);
+      // 440 Hz has 880 zero crossings a second, whatever the length.
+      const perSecond = crossings(out.channels[0]!.subarray(400, -400)) / ((8000 * stretch - 800) / 8000);
+      expect(Math.abs(perSecond - 880)).toBeLessThan(880 * 0.02);
+      expect(peak(out)).toBeLessThan(1.05);
+    }
+  });
+
+  it("refuses stretches out of range and semitones map to ratios", async () => {
+    await expect(timeStretch({ sampleRate: 8000, channels: [sine(440, 0.1)] }, 5)).rejects.toThrow();
+    expect(semitoneRatio(12)).toBe(2);
+    expect(semitoneRatio(-12)).toBe(0.5);
   });
 });

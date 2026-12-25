@@ -22,7 +22,7 @@ import { duration, encodeWav, fade, formatTime, normalize, parseTime, peak, remo
 import type { AudioKind } from "./audio-info";
 
 export type Ui = Record<string, string>;
-type Mode = "convert" | "trim" | "fade" | "reverse" | "mono" | "normalize" | "rate" | "silence";
+type Mode = "convert" | "trim" | "fade" | "reverse" | "mono" | "normalize" | "rate" | "silence" | "speed" | "pitch";
 
 const MODES: Record<string, Mode> = {
   "mp3-to-wav": "convert",
@@ -33,11 +33,15 @@ const MODES: Record<string, Mode> = {
   "normalize-volume": "normalize",
   "change-audio-sample-rate": "rate",
   "remove-audio-silence": "silence",
+  "adjust-audio-speed": "speed",
+  "adjust-audio-pitch": "pitch",
 };
-const SUFFIX: Record<Mode, string> = { convert: "", trim: "-trimmed", fade: "-faded", reverse: "-reversed", mono: "-mono", normalize: "-normalized", rate: "", silence: "-no-silence" };
+const SUFFIX: Record<Mode, string> = { convert: "", trim: "-trimmed", fade: "-faded", reverse: "-reversed", mono: "-mono", normalize: "-normalized", rate: "", silence: "-no-silence", speed: "", pitch: "" };
 const THRESHOLDS = [-60, -50, -40, -30];
 const MIN_SILENCE = [0.3, 0.5, 1, 2];
 const KEEP = [0, 0.1, 0.25, 0.5];
+const SPEEDS = [0.5, 0.75, 0.8, 0.9, 1.1, 1.25, 1.5, 1.75, 2];
+const SEMITONES = [-12, -7, -5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 7, 12];
 const RATES = [8000, 11025, 16000, 22050, 32000, 44100, 48000, 88200, 96000];
 const TARGETS = [-0.1, -1, -3, -6];
 const AUDIO_KINDS: AudioKind[] = ["mp3", "wav", "ogg", "flac"];
@@ -170,6 +174,10 @@ export function AudioEditTool({ slug, input, messages }: ToolUiProps<FileInputSp
   const [minSilence, setMinSilence] = useState(0.5);
   const [keepPad, setKeepPad] = useState(0.1);
   const [edgesOnly, setEdgesOnly] = useState(false);
+  const [speed, setSpeed] = useState(1.25);
+  const [keepPitch, setKeepPitch] = useState(true);
+  const [semitones, setSemitones] = useState(2);
+  const [progress, setProgress] = useState<number | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<ToolErrorCode | null>(null);
   const [result, setResult] = useState<Result | null>(null);
@@ -237,6 +245,25 @@ export function AudioEditTool({ slug, input, messages }: ToolUiProps<FileInputSp
         const r = removeSilence(audio, spans, keepPad, edgesOnly);
         out = r.audio;
         note = format(ui.removedInfo!, { length: formatTime(r.removed / audio.sampleRate) });
+      } else if (mode === "speed") {
+        if (keepPitch) {
+          const { timeStretch } = await import("./dsp");
+          out = await timeStretch(audio, 1 / speed, setProgress);
+        } else {
+          const { varispeed } = await import("./decode");
+          out = await varispeed(audio, speed);
+        }
+        suffix = `-${String(speed).replace(".", "_")}x`;
+        note = format(ui.lengthInfo!, { before: formatTime(len), after: formatTime(duration(out)) });
+      } else if (mode === "pitch") {
+        const { semitoneRatio, timeStretch } = await import("./dsp");
+        const { varispeed } = await import("./decode");
+        const ratio = semitoneRatio(semitones);
+        // Stretch by the ratio without changing pitch, then play it back at that ratio:
+        // the length returns to the original and the pitch moves.
+        const stretched = await timeStretch(audio, ratio, setProgress);
+        out = await varispeed(stretched, ratio);
+        suffix = `-${semitones > 0 ? "up" : "down"}${Math.abs(semitones)}`;
       } else if (mode === "rate") {
         const { resample } = await import("./decode");
         out = await resample(audio, rate);
@@ -251,6 +278,7 @@ export function AudioEditTool({ slug, input, messages }: ToolUiProps<FileInputSp
       if (e.code === "unknown") console.error(`[${slug}]`, e.detail);
     } finally {
       setBusy(false);
+      setProgress(null);
     }
   }
 
@@ -328,6 +356,30 @@ export function AudioEditTool({ slug, input, messages }: ToolUiProps<FileInputSp
                 </p>
               </>
             )}
+            {mode === "speed" && (
+              <>
+                <Choice label={ui.speed!} value={speed} onChange={setSpeed} testId="au-speed" options={SPEEDS.map((v) => ({ value: v, label: `${formatNumber(v, locale)}×` }))} />
+                <Choice
+                  label={ui.pitchMode!}
+                  value={keepPitch ? "keep" : "tape"}
+                  onChange={(v) => setKeepPitch(v === "keep")}
+                  testId="au-pitch-mode"
+                  options={[
+                    { value: "keep", label: ui.keepPitch! },
+                    { value: "tape", label: ui.tapePitch! },
+                  ]}
+                />
+              </>
+            )}
+            {mode === "pitch" && (
+              <Choice
+                label={ui.semitones!}
+                value={semitones}
+                onChange={setSemitones}
+                testId="au-semitones"
+                options={SEMITONES.map((v) => ({ value: v, label: format(v > 0 ? ui.semitonesUp! : ui.semitonesDown!, { n: Math.abs(v) }) }))}
+              />
+            )}
             {mode === "normalize" && (
               <Choice label={ui.target!} value={target} onChange={setTarget} testId="au-target" options={TARGETS.map((t) => ({ value: t, label: `${dbText(t)} dBFS` }))} />
             )}
@@ -357,7 +409,7 @@ export function AudioEditTool({ slug, input, messages }: ToolUiProps<FileInputSp
 
           <button type="button" className="btn btn-primary min-h-11 px-5" onClick={() => void make()} disabled={busy || !valid} data-testid="au-make">
             {busy ? <LoaderCircle size={18} aria-hidden="true" className="animate-spin" /> : null}
-            {busy ? ui.working : ui.make}
+            {busy ? (progress !== null && progress < 1 ? format(ui.workingPercent!, { percent: Math.round(progress * 100) }) : ui.working) : ui.make}
           </button>
         </div>
       )}

@@ -1102,6 +1102,13 @@ export const TOOLS: readonly ToolDefinition[] = [
   audioTool("T167", "reverse-audio", "Rewind", ANY_AUDIO, ["trim-audio", "fade-audio-in-and-out", "mp3-to-wav", "normalize-volume"]),
   audioTool("T169", "convert-stereo-to-mono", "Combine", ANY_AUDIO, ["change-audio-sample-rate", "normalize-volume", "mp3-to-wav", "trim-audio"]),
   audioTool("T170", "change-audio-sample-rate", "AudioLines", ANY_AUDIO, ["convert-stereo-to-mono", "mp3-to-wav", "normalize-volume", "trim-audio"]),
+  audioTool("T164", "adjust-audio-speed", "Gauge", ANY_AUDIO, ["adjust-audio-pitch", "trim-audio", "remove-audio-silence", "normalize-volume"]),
+  audioTool("T165", "adjust-audio-pitch", "Music", ANY_AUDIO, ["adjust-audio-speed", "audio-spectrum-viewer", "normalize-volume", "trim-audio"]),
+  {
+    ...audioTool("T173", "audio-spectrum-viewer", "ChartSpline", ANY_AUDIO, ["audio-waveform-viewer", "generate-test-tone", "adjust-audio-pitch", "normalize-volume"]),
+    output: { type: "file", mimeType: "image/png", extension: ".png" },
+    tests: ["tests/unit/audio.test.ts", "tests/e2e/audio-more.spec.ts"],
+  },
   audioTool("T168", "remove-audio-silence", "VolumeX", ANY_AUDIO, ["trim-audio", "normalize-volume", "fade-audio-in-and-out", "merge-audio"]),
   {
     ...audioTool("T162", "merge-audio", "Merge", ANY_AUDIO, ["trim-audio", "fade-audio-in-and-out", "normalize-volume", "remove-audio-silence"]),

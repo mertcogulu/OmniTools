@@ -19,7 +19,7 @@ test.describe("site", () => {
 
   test("home shows real counts and only released tools", async ({ page }) => {
     await page.goto("/en/");
-    await expect(page.getByText("355 tools ready to use", { exact: true })).toBeVisible();
+    await expect(page.getByText("358 tools ready to use", { exact: true })).toBeVisible();
     // No roadmap anywhere on the site (D-081): no counts of planned work, no links to it.
     await expect(page.getByText(/roadmap|planned/i)).toHaveCount(0);
     await expect(page.locator('a[href*="/roadmap"]')).toHaveCount(0);
@@ -252,6 +252,15 @@ test.describe("site", () => {
     await page.goto("/en/tools/audio-waveform-viewer/");
     await page.getByTestId("file-input").setInputFiles({ name: "tone.wav", mimeType: "audio/wav", buffer: wav });
     await expect(page.getByTestId("wv-stats")).toBeVisible();
+    await expectNoSeriousA11yViolations(page);
+    await page.goto("/en/tools/audio-spectrum-viewer/");
+    await page.getByTestId("file-input").setInputFiles({ name: "tone.wav", mimeType: "audio/wav", buffer: wav });
+    await expect(page.getByTestId("sp-strongest")).toBeVisible();
+    await expectNoSeriousA11yViolations(page);
+    await page.goto("/en/tools/adjust-audio-speed/");
+    await page.getByTestId("file-input").setInputFiles({ name: "tone.wav", mimeType: "audio/wav", buffer: wav });
+    await page.getByTestId("au-make").click();
+    await expect(page.getByTestId("au-result")).toBeVisible();
     await expectNoSeriousA11yViolations(page);
     await page.goto("/en/tools/merge-audio/");
     await page.getByTestId("file-input").setInputFiles([

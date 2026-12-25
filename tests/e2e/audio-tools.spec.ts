@@ -159,6 +159,44 @@ test.describe("audio tools", () => {
     await expect(page.getByTestId("au-note")).toHaveText("Removed 0:00.0 of silence.");
   });
 
+  test("Adjust audio speed keeps the pitch, or changes it like a tape", async ({ page }) => {
+    // Zero crossings a second of channel 0, away from the edges: twice the frequency.
+    const hz = (w: ReturnType<typeof readWav>) => {
+      let n = 0;
+      for (let k = 201; k < w.frames - 200; k++) if (w.first(k - 1) < 0 !== w.first(k) < 0) n++;
+      return n / 2 / ((w.frames - 401) / w.rate);
+    };
+    await load(page, "adjust-audio-speed", "voice.wav", wav([sine(8000, 8000, 440, 0.5)], 8000));
+    await page.getByTestId("au-speed").selectOption("2");
+    const kept = await make(page, "voice-2x.wav");
+    await expect(page.getByTestId("au-note")).toHaveText("Length: 0:01.0 → 0:00.5.");
+    expect(kept.frames).toBe(4000);
+    expect(Math.abs(hz(kept) - 440)).toBeLessThan(10);
+
+    await page.getByTestId("au-pitch-mode").selectOption("tape");
+    await page.getByTestId("au-speed").selectOption("0.5");
+    const tape = await make(page, "voice-0_5x.wav");
+    expect(tape.frames).toBe(16000);
+    expect(Math.abs(hz(tape) - 220)).toBeLessThan(5);
+  });
+
+  test("Adjust audio pitch moves the pitch and keeps the length", async ({ page }) => {
+    const hz = (w: ReturnType<typeof readWav>) => {
+      let n = 0;
+      for (let k = 201; k < w.frames - 200; k++) if (w.first(k - 1) < 0 !== w.first(k) < 0) n++;
+      return n / 2 / ((w.frames - 401) / w.rate);
+    };
+    await load(page, "adjust-audio-pitch", "note.wav", wav([sine(8000, 8000, 440, 0.5)], 8000));
+    await page.getByTestId("au-semitones").selectOption("12");
+    const up = await make(page, "note-up12.wav");
+    expect(up.frames).toBe(8000);
+    expect(Math.abs(hz(up) - 880)).toBeLessThan(20);
+    await page.getByTestId("au-semitones").selectOption("-12");
+    const down = await make(page, "note-down12.wav");
+    expect(down.frames).toBe(8000);
+    expect(Math.abs(hz(down) - 220)).toBeLessThan(10);
+  });
+
   test("rejects files that aren't audio, whatever their name", async ({ page }) => {
     await page.goto("/en/tools/trim-audio/");
     await page.getByTestId("file-input").setInputFiles({ name: "song.wav", mimeType: "audio/wav", buffer: await readFile(fixture("graphic.png")) });

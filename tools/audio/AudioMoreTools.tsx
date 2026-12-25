@@ -460,3 +460,191 @@ export function AudioMergeTool({ slug, input, messages }: ToolUiProps<FileInputS
     </div>
   );
 }
+
+/* ---------- T173 Audio spectrum viewer ---------- */
+
+const FFT_SIZES = [1024, 2048, 4096, 8192];
+const FLOORS = [-120, -100, -80, -60];
+const SPEC_W = 800;
+const SPEC_H = 320;
+
+/** A perceptually ordered dark-to-bright colour map (approximates "inferno"). */
+const STOPS: [number, number, number][] = [
+  [0, 0, 4],
+  [40, 11, 84],
+  [101, 21, 110],
+  [159, 42, 99],
+  [212, 72, 66],
+  [245, 125, 21],
+  [250, 193, 39],
+  [252, 255, 164],
+];
+function colour(t: number): [number, number, number] {
+  const x = Math.min(1, Math.max(0, t)) * (STOPS.length - 1);
+  const i = Math.min(STOPS.length - 2, Math.floor(x));
+  const f = x - i;
+  const [a, b] = [STOPS[i]!, STOPS[i + 1]!];
+  return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f];
+}
+
+/** Row → frequency for the chosen scale (row 0 is the top, the highest frequency). */
+function rowFrequency(row: number, height: number, nyquist: number, log: boolean) {
+  const t = 1 - row / (height - 1);
+  return log ? 20 * (nyquist / 20) ** t : t * nyquist;
+}
+
+function freqLabel(hz: number, locale: string) {
+  return hz >= 1000 ? `${formatNumber(hz / 1000, locale)} kHz` : `${formatNumber(Math.round(hz), locale)} Hz`;
+}
+
+export function AudioSpectrumTool({ slug, input, messages }: ToolUiProps<FileInputSpec>) {
+  const ui = (messages as { ui: Ui }).ui;
+  const { common, locale } = useI18n();
+  const { file, state, pick } = useAudioFile(slug, input);
+  const audio = state.kind === "ready" ? state.audio : null;
+  const [size, setSize] = useState(2048);
+  const [scale, setScale] = useState<"linear" | "log">("log");
+  const [floor, setFloor] = useState(-100);
+  const [dsp, setDsp] = useState<typeof import("./dsp") | null>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    void import("./dsp").then((m) => setDsp(m));
+  }, []);
+
+  const mono = useMemo(() => (audio && dsp ? dsp.mixdown(audio) : null), [audio, dsp]);
+  const average = useMemo(() => (mono && dsp ? dsp.averageSpectrum(mono, size) : null), [mono, dsp, size]);
+  const columns = useMemo(() => (mono && dsp ? dsp.spectrogram(mono, SPEC_W, size) : null), [mono, dsp, size]);
+  const strongest = useMemo(() => (average && audio && dsp ? dsp.dominantFrequency(average, audio.sampleRate) : null), [average, audio, dsp]);
+  const nyquist = audio ? audio.sampleRate / 2 : 0;
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas || !columns || !audio) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    const img = ctx.createImageData(SPEC_W, SPEC_H);
+    const bins = size / 2;
+    const binHz = nyquist / bins;
+    for (let y = 0; y < SPEC_H; y++) {
+      const b = Math.min(bins - 1, Math.max(0, Math.round(rowFrequency(y, SPEC_H, nyquist, scale === "log") / binHz)));
+      for (let x = 0; x < SPEC_W; x++) {
+        const [r, g, bl] = colour((columns[x * bins + b]! - floor) / -floor);
+        const o = (y * SPEC_W + x) * 4;
+        img.data[o] = r;
+        img.data[o + 1] = g;
+        img.data[o + 2] = bl;
+        img.data[o + 3] = 255;
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+  }, [columns, audio, size, scale, floor, nyquist]);
+
+  const ticks = useMemo(() => {
+    if (!nyquist) return [];
+    const candidates = scale === "log" ? [50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000] : [0, 0.25, 0.5, 0.75, 1].map((t) => Math.round(t * nyquist));
+    return candidates
+      .filter((f) => f <= nyquist && (scale === "linear" || f >= 20))
+      .map((f) => ({ f, top: scale === "log" ? 1 - Math.log(f / 20) / Math.log(nyquist / 20) : 1 - f / nyquist }));
+  }, [nyquist, scale]);
+
+  const curve = useMemo(() => {
+    if (!average) return "";
+    const w = 800;
+    const h = 160;
+    const pts: string[] = [];
+    for (let x = 0; x < w; x++) {
+      const f = scale === "log" ? 20 * (nyquist / 20) ** (x / (w - 1)) : (x / (w - 1)) * nyquist;
+      const b = Math.min(average.length - 1, Math.round((f / nyquist) * average.length));
+      const y = Math.min(h, Math.max(0, (average[b]! / floor) * h));
+      pts.push(`${x},${y.toFixed(1)}`);
+    }
+    return pts.join(" ");
+  }, [average, nyquist, scale, floor]);
+
+  const errorText = (code: ToolErrorCode) => (code === "output_too_large" ? ui.err_too_long! : code === "corrupt" ? ui.err_decode! : format(common.errors[code], { size: formatBytes(input.maxFileBytes, locale), max: 1, min: 1, formats: ui.formats!, pixels: 0 }));
+  const base = file ? stem(file) : "audio";
+
+  return (
+    <div className="space-y-5">
+      <FileDropzone title={ui.dropTitle!} buttonLabel={ui.addFile!} hint={ui.hint!} accept={[...input.extensions, ...input.mimeTypes].join(",")} multiple={false} compact={!!file} disabled={state.kind === "reading"} onFiles={(f) => void pick(f[0])} />
+      {file && (
+        <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm" data-testid="au-file">
+          <FileAudio size={16} aria-hidden="true" className="text-muted shrink-0" />
+          <span className="min-w-0 truncate font-medium">{file.name}</span>
+          <span className="text-muted">{formatBytes(file.size, locale)}</span>
+        </p>
+      )}
+      {state.kind === "reading" && (
+        <p role="status" className="text-muted flex items-center gap-2 text-sm">
+          <LoaderCircle size={16} aria-hidden="true" className="animate-spin" /> {ui.reading}
+        </p>
+      )}
+      {state.kind === "idle" && state.error && <ErrorBox text={errorText(state.error)} />}
+      {audio && columns && (
+        <div className="space-y-4">
+          <div className="grid gap-4 sm:grid-cols-3">
+            <Choice label={ui.fftSize!} value={size} onChange={setSize} testId="sp-size" options={FFT_SIZES.map((v) => ({ value: v, label: format(ui.fftOption!, { n: formatNumber(v, locale), hz: formatNumber(Math.round((audio.sampleRate / v) * 10) / 10, locale) }) }))} />
+            <Choice
+              label={ui.scale!}
+              value={scale}
+              onChange={setScale}
+              testId="sp-scale"
+              options={[
+                { value: "log", label: ui.scaleLog! },
+                { value: "linear", label: ui.scaleLinear! },
+              ]}
+            />
+            <Choice label={ui.floor!} value={floor} onChange={setFloor} testId="sp-floor" options={FLOORS.map((v) => ({ value: v, label: `${dbLabel(v, locale)} dBFS` }))} />
+          </div>
+          {strongest && (
+            <p className="text-sm" data-testid="sp-strongest">
+              {format(ui.strongest!, { frequency: freqLabel(strongest.frequency, locale), level: dbLabel(strongest.db, locale) })}
+            </p>
+          )}
+          <figure className="space-y-1">
+            <figcaption className="text-sm font-semibold">{ui.spectrogram}</figcaption>
+            <div className="flex gap-2">
+              <div className="text-muted relative w-14 shrink-0 font-mono text-[10px]" aria-hidden="true">
+                {ticks.map((t) => (
+                  <span key={t.f} className="absolute right-0 -translate-y-1/2" style={{ top: `${t.top * 100}%` }}>
+                    {freqLabel(t.f, locale)}
+                  </span>
+                ))}
+              </div>
+              <canvas
+                ref={canvasRef}
+                width={SPEC_W}
+                height={SPEC_H}
+                className="h-auto w-full min-w-0 rounded-lg"
+                style={{ aspectRatio: `${SPEC_W} / ${SPEC_H}` }}
+                role="img"
+                aria-label={format(ui.spectrogramLabel!, { max: freqLabel(nyquist, locale), length: formatTime(duration(audio)) })}
+                data-testid="sp-canvas"
+              />
+            </div>
+            <div className="text-muted flex justify-between pl-16 font-mono text-xs" aria-hidden="true">
+              <span>0:00.0</span>
+              <span>{formatTime(duration(audio) / 2)}</span>
+              <span>{formatTime(duration(audio))}</span>
+            </div>
+          </figure>
+          <figure className="space-y-1">
+            <figcaption className="text-sm font-semibold">{ui.averageSpectrum}</figcaption>
+            <svg viewBox="0 0 800 160" preserveAspectRatio="none" className="bg-surface-2 h-32 w-full rounded-lg" role="img" aria-label={ui.averageLabel}>
+              <polyline points={curve} fill="none" stroke="var(--color-accent)" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+            </svg>
+            <div className="text-muted flex justify-between font-mono text-xs" aria-hidden="true">
+              <span>{scale === "log" ? "20 Hz" : "0 Hz"}</span>
+              <span>{freqLabel(scale === "log" ? Math.sqrt(20 * nyquist) : nyquist / 2, locale)}</span>
+              <span>{freqLabel(nyquist, locale)}</span>
+            </div>
+          </figure>
+          <button type="button" className="btn btn-primary min-h-10 px-4" onClick={() => canvasRef.current?.toBlob((b) => b && save(b, sanitizeFileName(`${base}-spectrogram`, ".png", "spectrogram")), "image/png")} data-testid="sp-png">
+            <Download size={16} aria-hidden="true" /> {ui.downloadPng}
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
