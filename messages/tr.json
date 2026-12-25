@@ -22824,6 +22824,67 @@
         "resultAlt": "İmzalı PDF'in {page}. sayfası",
         "changeSettings": "İmzayı veya konumu değiştir"
       }
+    },
+    "compress-pdf": {
+      "name": "PDF sıkıştır",
+      "short": "Fotoğraflarını yeniden kaydedip dosyayı toparlayarak PDF'i küçültün.",
+      "metaTitle": "PDF sıkıştır — PDF dosya boyutunu küçült, ücretsiz ve gizli",
+      "metaDescription": "PDF'in boyutunu tarayıcınızda küçültün: fotoğraflar yeniden kaydedilir ve küçültülür, kullanılmayan veriler kaldırılır. Metin keskin ve seçilebilir kalır. Yükleme yok.",
+      "keywords": [
+        "pdf sıkıştır",
+        "pdf boyutunu küçült",
+        "pdf küçültme",
+        "pdf boyut azaltma",
+        "pdf sıkıştırıcı"
+      ],
+      "howTo": [
+        "Bir PDF seçin.",
+        "Hafif, dengeli veya güçlü sıkıştırmayı seçin.",
+        "Sıkıştırın ve küçük PDF'i indirin."
+      ],
+      "faq": [
+        {
+          "q": "PDF'im yükleniyor mu?",
+          "a": "Hayır. PDF tarayıcınızda okunur, sıkıştırılır ve yazılır. Hiçbir şey bir sunucuya gönderilmez."
+        },
+        {
+          "q": "Dosyayı nasıl küçültüyor?",
+          "a": "Fotoğraflar seviyenin kalitesinde JPEG olarak yeniden kaydedilir ve gerekenden büyükse küçültülür; sıkıştırılmadan saklanan veriler sıkıştırılır; eski sürümler ve sayfa küçük resimleri gibi belgede hiçbir şeyin kullanmadığı artıklar kaldırılır; dosya da kompakt biçimde yazılır."
+        },
+        {
+          "q": "Metnim bulanıklaşır mı?",
+          "a": "Hayır. Metin, yazı tipleri, vektör çizimler, bağlantılar, yer imleri ve form alanlarına dokunulmaz; yalnızca fotoğraflar yeniden kaydedilir, bu yüzden özellikle güçlü seviyede biraz netlik kaybedebilirler."
+        },
+        {
+          "q": "PDF'im neden pek küçülmedi?",
+          "a": "Çoğunlukla metinden oluşan ya da fotoğrafları zaten iyi sıkıştırılmış PDF'lerde kazanılacak az şey vardır. Siyah-beyaz görüntü olarak saklanan taranmış sayfalar da olduğu gibi bırakılır. Daha küçük bir dosya yapılamazsa araç size daha büyüğünü vermek yerine bunu söyler."
+        }
+      ],
+      "ui": {
+        "level": "Sıkıştırma",
+        "levels": {
+          "light": "Hafif",
+          "balanced": "Dengeli",
+          "strong": "Güçlü"
+        },
+        "levelHints": {
+          "light": "En iyi görüntü kalitesi; fotoğraflar en fazla 2500 piksel.",
+          "balanced": "İyi kalite, çok daha küçük; fotoğraflar en fazla 1800 piksel.",
+          "strong": "En küçük dosya; fotoğraflar en fazla 1200 piksel, belirgin şekilde yumuşak."
+        },
+        "run": "PDF'i sıkıştır",
+        "working": "Sıkıştırılıyor… {total} görselden {done} tanesi",
+        "cancel": "İptal",
+        "note": "Metin, yazı tipleri, bağlantılar, yer imleri ve form alanları korunur. Fotoğraflar JPEG olarak yeniden kaydedilir, çok büyük olanlar küçültülür.",
+        "resultTitle": "PDF'iniz küçüldü",
+        "saved": "{before} → {after} · %{percent} daha küçük",
+        "imagesLine": "{total} fotoğraftan {count} tanesi yeniden kaydedildi",
+        "noImages": "Yeniden kaydedilmesi gereken fotoğraf yoktu; dosyanın kendisi kompakt hale getirildi.",
+        "unchangedTitle": "Bu PDF zaten kompakt",
+        "unchangedText": "Bu seviyede daha küçük bir sürüm yapılamadı. Daha güçlü bir seviye deneyin ya da orijinalinizi kullanın.",
+        "tryAgain": "Başka seviye dene",
+        "suffix": "-sikistirilmis"
+      }
     }
   }
 }

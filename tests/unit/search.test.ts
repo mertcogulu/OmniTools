@@ -23,8 +23,8 @@ describe("search index", () => {
       expect(tools).toEqual(getReleasedTools().map((t) => t.slug));
       expect(tools).toContain("split-pdf");
       expect(idx.filter((i) => i.kind === "category")).toHaveLength(20);
-      // "compress-pdf" is planned: it must not be a searchable tool.
-      expect(tools).not.toContain("compress-pdf");
+      // "repair-pdf" is planned: it must not be a searchable tool.
+      expect(tools).not.toContain("repair-pdf");
     }
   });
 

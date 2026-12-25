@@ -366,6 +366,20 @@ export const TOOLS: readonly ToolDefinition[] = [
     related: ["edit-pdf-metadata", "remove-exif-metadata", "merge-pdf"],
     tests: ["tests/unit/pdf-metadata.test.ts", "tests/e2e/pdf-metadata.spec.ts"],
   },
+  {
+    id: "T020",
+    slug: "compress-pdf",
+    category: "pdf",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/pdf-compress.spec.ts
+    icon: "Minimize2",
+    input: SINGLE_PDF,
+    output: PDF_OUT,
+    engine: { library: "pdf-lib 1.17.1 · fflate · browser canvas (JPEG)", license: "MIT · MIT", worker: true },
+    related: ["compress-jpg", "remove-pdf-metadata", "pdf-to-jpg", "merge-pdf"],
+    tests: ["tests/unit/pdf-compress.test.ts", "tests/e2e/pdf-compress.spec.ts"],
+  },
 
   {
     id: "T026",

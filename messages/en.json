@@ -22824,6 +22824,67 @@
         "resultAlt": "Page {page} of the signed PDF",
         "changeSettings": "Change signature or position"
       }
+    },
+    "compress-pdf": {
+      "name": "Compress PDF",
+      "short": "Make a PDF smaller by re-saving its photos and tidying the file.",
+      "metaTitle": "Compress PDF — reduce PDF file size, free and private",
+      "metaDescription": "Reduce the size of a PDF in your browser: photos are re-saved and scaled down, unused data is removed. Text stays sharp and selectable. No upload.",
+      "keywords": [
+        "compress pdf",
+        "reduce pdf size",
+        "make pdf smaller",
+        "shrink pdf",
+        "pdf compressor"
+      ],
+      "howTo": [
+        "Choose a PDF.",
+        "Pick light, balanced or strong compression.",
+        "Compress and download the smaller PDF."
+      ],
+      "faq": [
+        {
+          "q": "Is my PDF uploaded?",
+          "a": "No. The PDF is read, compressed and written in your browser. Nothing is sent to a server."
+        },
+        {
+          "q": "How does it make the file smaller?",
+          "a": "Photos are re-saved as JPEG at the level's quality and scaled down when they are larger than needed; data stored without compression is compressed; leftovers that nothing in the document uses, such as old revisions and page thumbnails, are removed; and the file is written in a compact form."
+        },
+        {
+          "q": "Will my text get blurry?",
+          "a": "No. Text, fonts, vector drawings, links, bookmarks and form fields are not touched; only photos are re-saved, so they can lose a little sharpness, more so at the strong level."
+        },
+        {
+          "q": "Why did my PDF hardly shrink?",
+          "a": "PDFs that are mostly text, or whose photos are already well compressed, have little to gain. Scanned pages stored as black-and-white images are also kept as they are. If no smaller file can be made, the tool says so instead of giving you a bigger one."
+        }
+      ],
+      "ui": {
+        "level": "Compression",
+        "levels": {
+          "light": "Light",
+          "balanced": "Balanced",
+          "strong": "Strong"
+        },
+        "levelHints": {
+          "light": "Best image quality; photos up to 2500 px.",
+          "balanced": "Good quality, much smaller; photos up to 1800 px.",
+          "strong": "Smallest file; photos up to 1200 px, visibly softer."
+        },
+        "run": "Compress PDF",
+        "working": "Compressing… {done} of {total} images",
+        "cancel": "Cancel",
+        "note": "Text, fonts, links, bookmarks and form fields are kept. Photos are re-saved as JPEG and very large ones are scaled down.",
+        "resultTitle": "Your PDF is smaller",
+        "saved": "{before} → {after} · {percent}% smaller",
+        "imagesLine": "{count} of {total} photos re-saved",
+        "noImages": "No photos needed re-saving; the file itself was compacted.",
+        "unchangedTitle": "This PDF is already compact",
+        "unchangedText": "No smaller version could be made at this level. Try a stronger level, or keep your original.",
+        "tryAgain": "Try another level",
+        "suffix": "-compressed"
+      }
     }
   }
 }

@@ -123,10 +123,11 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **XLSX to ODS, ODS to XLSX** | ✅ released |
 | **FB2 to EPUB** | ✅ released |
 | **Add handwritten signature to PDF** | ✅ released |
+| **Compress PDF** | ✅ released |
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **378** (PDF, PDF conversion, images, audio, office documents, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **122**.
+Released tools: **379** (PDF, PDF conversion, images, audio, office documents, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **121**.
 
 | Tool | What it does |
 |---|---|

@@ -1787,3 +1787,28 @@ existing PDF stamping worker; no new dependency.
 - `usePageThumb` and `useSizes` of the crop tool are now exported (with an optional thumbnail size)
   and shared with this tool.
 
+## D-123 — Compress PDF in the browser (2026-12-25)
+
+**Tool:** T020 `compress-pdf`. Engine `tools/pdf/compress/compress.ts` (pdf-lib and fflate) in its
+own worker; images are re-encoded by the browser's canvas (`canvas-recompress.ts`). No new
+dependency. The catalog marks this tool H ("try local first"); it runs locally only.
+
+- **Photos only are re-encoded.** JPEG (DCTDecode) and 8-bit Flate or unfiltered images in gray or
+  RGB (Device, Cal or ICC-based) are scaled to the level's longest side (light 2500 px, balanced
+  1800 px, strong 1200 px) and saved as JPEG (quality 0.82 / 0.70 / 0.55). PNG predictors are
+  undone by our own code. Colour values are kept as stored (no profile conversion) because the
+  PDF keeps the image's own colour space; gray images become RGB, since canvas JPEGs always have
+  three channels. Masks, images used as soft masks, CMYK, indexed, 1-bit and 16-bit images,
+  images with a Decode array and images under 150 × 150 px are left alone.
+- **Never worse.** An image is replaced only when the new one is at least 10% smaller. Sharp-edged
+  graphics can grow when scaled (found with the 1600 × 1200 block-colour fixture: 192 KB became
+  271 KB at 1200 px but 156 KB at full size), so if the scaled copy is not small enough the full
+  size is tried. If the whole file is not smaller, the original is kept and the page says the PDF
+  is already compact instead of offering a bigger file.
+- **Lossless tidying:** streams stored without compression are deflated (XMP metadata stays
+  uncompressed, as the PDF standard recommends), page thumbnails are dropped, objects nothing
+  points to (old revisions, replaced images) are removed, and the file is written with object
+  streams. Text, fonts, vector graphics, links, bookmarks and forms are not touched.
+- Progress (images done of total) and a real cancel that stops the worker. Encrypted PDFs are
+  refused like everywhere else.
+
