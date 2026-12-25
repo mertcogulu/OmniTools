@@ -4,6 +4,8 @@ import { asPayload, fixture } from "./helpers";
 import { docx, jpegWithLocation } from "../unit/meta-fixtures";
 
 async function expectNoSeriousA11yViolations(page: Page) {
+  // Tools load on demand; check the tool itself, not its loading placeholder.
+  await expect(page.locator('[aria-busy="true"]')).toHaveCount(0);
   const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(serious.map((v) => `${v.id}: ${v.help} (${v.nodes.length})`)).toEqual([]);
@@ -17,7 +19,7 @@ test.describe("site", () => {
 
   test("home shows real counts and only released tools", async ({ page }) => {
     await page.goto("/en/");
-    await expect(page.getByText("339 tools ready to use", { exact: true })).toBeVisible();
+    await expect(page.getByText("343 tools ready to use", { exact: true })).toBeVisible();
     // No roadmap anywhere on the site (D-081): no counts of planned work, no links to it.
     await expect(page.getByText(/roadmap|planned/i)).toHaveCount(0);
     await expect(page.locator('a[href*="/roadmap"]')).toHaveCount(0);
@@ -202,7 +204,27 @@ test.describe("site", () => {
     await expectNoSeriousA11yViolations(page);
   });
 
+  test("no serious accessibility violations in the PDF search, thumbnail and image tools", async ({ page }) => {
+    await page.goto("/en/tools/pdf-text-search/");
+    await page.getByTestId("file-input").setInputFiles(fixture("d-10-pages.pdf"));
+    await page.getByTestId("pi-query").fill("D-1");
+    await expect(page.getByTestId("pi-matches")).toBeVisible();
+    await expectNoSeriousA11yViolations(page);
+    await page.goto("/en/tools/pdf-page-thumbnails/");
+    await page.getByTestId("file-input").setInputFiles(fixture("b-3-pages.pdf"));
+    await page.getByTestId("pi-make").click();
+    await expect(page.getByTestId("pi-result")).toBeVisible();
+    await expectNoSeriousA11yViolations(page);
+    await page.goto("/en/tools/extract-pdf-images/");
+    await page.getByTestId("file-input").setInputFiles(fixture("image-only.pdf"));
+    await page.getByTestId("pi-extract").click();
+    await expect(page.getByTestId("pi-result")).toBeVisible();
+    await expectNoSeriousA11yViolations(page);
+  });
+
   test("no serious accessibility violations in the text, JSON and QR tools", async ({ page }) => {
+    // Visits about a hundred tools and checks each one once it has loaded.
+    test.slow();
     await page.goto("/en/tools/word-counter/");
     await page.getByLabel("Your text").fill("Some text to count.");
     await expectNoSeriousA11yViolations(page);

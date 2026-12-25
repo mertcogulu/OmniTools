@@ -2,7 +2,7 @@
 
 /**
  * Shared UI for the single-file PDF page tools: Split, Extract, Delete,
- * Reorder and Rotate, plus PDF to PNG and PDF to text. One file is loaded, its
+ * Reorder and Rotate, plus PDF to PNG, PDF to JPG and PDF to text. One file is loaded, its
  * pages are shown as thumbnails (rendered locally with PDF.js), and the mode
  * decides how pages can be changed and what runs: the page-operations worker
  * (pdf-lib) or, for the conversions, PDF.js itself.
@@ -79,6 +79,7 @@ export type PageToolMode =
   | "reorder"
   | "rotate"
   | "to-png"
+  | "to-jpg"
   | "to-text";
 
 type ResultWarning = PageOpsWarningCode | "no_text" | "downscaled";
@@ -156,7 +157,10 @@ export function PdfPageTool({
   const t = common.pageTool;
   const ui = (messages as PageToolMessages).ui;
   /** PDF to PNG / text: pages are selected for conversion, all by default. */
-  const converts = mode === "to-png" || mode === "to-text";
+  const imageMode = mode === "to-png" || mode === "to-jpg";
+  const imageExt = mode === "to-jpg" ? ".jpg" : ".png";
+  const imageType = mode === "to-jpg" ? "image/jpeg" : "image/png";
+  const converts = imageMode || mode === "to-text";
 
   const [doc, setDoc] = useState<LoadedDoc | null>(null);
   const [loadState, setLoadState] = useState<
@@ -537,7 +541,7 @@ export function PdfPageTool({
     }
   }
 
-  /** PDF to PNG / PDF to text: render or read the selected pages with PDF.js. */
+  /** PDF to PNG or JPG / PDF to text: render or read the selected pages with PDF.js. */
   async function convert() {
     if (!doc || !pdfjsRef.current) return;
     const controller = new AbortController();
@@ -546,9 +550,9 @@ export function PdfPageTool({
     const chosen = selected.map((p) => p.source).sort((a, b) => a - b);
     const total = chosen.length + 1; // one step per page, plus packaging
     setPhase({ kind: "working", done: 0, total });
-    const ext = mode === "to-png" ? ".png" : ".txt";
+    const ext = imageMode ? imageExt : ".txt";
     const base = sanitizeFileName(
-      outputName.replace(/\.(zip|png|txt)$/i, ""),
+      outputName.replace(/\.(zip|png|jpe?g|txt)$/i, ""),
       ext,
       outputBase(doc.file.name, ui.suffix),
     ).slice(0, -ext.length);
@@ -563,16 +567,16 @@ export function PdfPageTool({
       let blob: Blob;
       let name: string;
       let text: string | undefined;
-      if (mode === "to-png") {
+      if (imageMode) {
         const files: ZipEntry[] = [];
         for (const [i, source] of chosen.entries()) {
           throwIfAborted(signal);
-          const image = await pdf.renderPng(source, dpi);
+          const image = await pdf.renderImage(source, dpi, imageType);
           if (!image) throw new ToolError("aborted");
           if (image.downscaled && !warnings.includes("downscaled"))
             warnings.push("downscaled");
           files.push({
-            name: pageFileName(base, source + 1, pageCount, ".png"),
+            name: pageFileName(base, source + 1, pageCount, imageExt),
             bytes: new Uint8Array(await image.blob.arrayBuffer()),
           });
           setPhase({ kind: "working", done: i + 1, total });
@@ -580,9 +584,9 @@ export function PdfPageTool({
         throwIfAborted(signal);
         if (files.length === 1) {
           blob = new Blob([files[0].bytes as Uint8Array<ArrayBuffer>], {
-            type: "image/png",
+            type: imageType,
           });
-          name = `${base}.png`;
+          name = `${base}${imageExt}`;
         } else {
           blob = new Blob([zipFiles(files) as Uint8Array<ArrayBuffer>], {
             type: "application/zip",
@@ -613,7 +617,7 @@ export function PdfPageTool({
         name,
         size: blob.size,
         pageCount: chosen.length,
-        fileCount: mode === "to-png" ? chosen.length : 1,
+        fileCount: imageMode ? chosen.length : 1,
         warnings,
         text,
       });
@@ -942,7 +946,7 @@ export function PdfPageTool({
             </fieldset>
           )}
 
-          {mode === "to-png" && (
+          {imageMode && (
             <fieldset className="card space-y-3 p-4 sm:p-5" disabled={working}>
               <legend className="sr-only">{t.resolution}</legend>
               <p className="text-sm font-semibold" aria-hidden="true">
@@ -1326,10 +1330,10 @@ export function PdfPageTool({
                 <span className="text-muted text-sm">
                   {mode === "to-text"
                     ? ".txt"
-                    : mode === "to-png"
+                    : imageMode
                       ? selected.length > 1
                         ? ".zip"
-                        : ".png"
+                        : imageExt
                       : mode === "split" &&
                           splitPlan &&
                           "parts" in splitPlan &&

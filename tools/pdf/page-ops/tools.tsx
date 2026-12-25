@@ -9,4 +9,5 @@ export const DeletePdfPagesTool = (props: ToolUiProps) => <PdfPageTool mode="del
 export const ReorderPdfPagesTool = (props: ToolUiProps) => <PdfPageTool mode="reorder" {...props} />;
 export const RotatePdfPagesTool = (props: ToolUiProps) => <PdfPageTool mode="rotate" {...props} />;
 export const PdfToPngTool = (props: ToolUiProps) => <PdfPageTool mode="to-png" {...props} />;
+export const PdfToJpgTool = (props: ToolUiProps) => <PdfPageTool mode="to-jpg" {...props} />;
 export const PdfToTextTool = (props: ToolUiProps) => <PdfPageTool mode="to-text" {...props} />;

@@ -20094,6 +20094,239 @@
         "sampleG1": "Plan",
         "sampleG2": "Deliver"
       }
+    },
+    "pdf-to-jpg": {
+      "name": "PDF to JPG",
+      "short": "Turn PDF pages into JPG images at the resolution you choose.",
+      "metaTitle": "PDF to JPG — convert PDF pages to JPG images, free and private",
+      "metaDescription": "Convert every page of a PDF, or only the pages you pick, into JPG images at 72, 150 or 300 DPI. Smaller than PNG and accepted everywhere. Runs in your browser: no upload, no watermark.",
+      "keywords": [
+        "pdf to jpg",
+        "pdf to jpeg",
+        "convert pdf to jpg",
+        "pdf page to jpg",
+        "pdf to image"
+      ],
+      "howTo": [
+        "Add a PDF file with the button or by dragging it onto the page.",
+        "Keep all pages selected or pick the ones you need, and choose a resolution.",
+        "Choose “Convert to JPG” and download the image. Several pages come as one ZIP archive."
+      ],
+      "faq": [
+        {
+          "q": "Is my PDF uploaded?",
+          "a": "No. The PDF is opened with PDF.js, Mozilla's open-source PDF reader, right in your browser. Nothing is sent anywhere."
+        },
+        {
+          "q": "JPG or PNG?",
+          "a": "JPG makes much smaller files and suits photos and scans. PNG is lossless and keeps small text and lines perfectly sharp; use PDF to PNG for that."
+        },
+        {
+          "q": "Which resolution should I choose?",
+          "a": "72 DPI is enough for screens, 150 DPI for documents and slides, and 300 DPI for printing."
+        },
+        {
+          "q": "Why do I get a ZIP file?",
+          "a": "When you convert more than one page, the images are packed into one ZIP archive, each named after its page number."
+        }
+      ],
+      "ui": {
+        "action": "Convert to JPG",
+        "resultTitle": "Your images are ready",
+        "gridHint": "Selected pages are converted, each into one image.",
+        "blocked": "Select at least one page to convert.",
+        "suffix": "images"
+      }
+    },
+    "pdf-text-search": {
+      "name": "PDF text search",
+      "short": "Find every place a word or phrase appears in a PDF, page by page.",
+      "metaTitle": "Search text in a PDF — find words on every page, free and private",
+      "metaDescription": "Search a PDF for a word or phrase and see every match with its page, line and surrounding text. Ignore accents, match case or whole words, and export the results as CSV. No upload.",
+      "keywords": [
+        "search pdf text",
+        "find word in pdf",
+        "pdf keyword search",
+        "search inside pdf",
+        "pdf find all"
+      ],
+      "howTo": [
+        "Add a PDF; its text is read page by page.",
+        "Type what you're looking for and pick the options you need.",
+        "Review the matches by page, or copy them or download a CSV."
+      ],
+      "faq": [
+        {
+          "q": "Is my PDF uploaded?",
+          "a": "No. The PDF is opened with PDF.js, Mozilla's open-source PDF reader, right in your browser. Nothing is sent anywhere."
+        },
+        {
+          "q": "Why are there no results in a scanned PDF?",
+          "a": "Scans are pictures of pages without a text layer, so there are no words to search. The tool tells you when a PDF has no text."
+        },
+        {
+          "q": "What does “ignore accents” do?",
+          "a": "It treats letters with marks as their plain form, so “kadikoy” finds “Kadıköy” and “resume” finds “résumé”."
+        },
+        {
+          "q": "Is there a limit?",
+          "a": "Up to 5,000 matches are collected; the page shows the first 1,000 and the CSV has them all."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Drop a PDF here",
+        "addFile": "Choose PDF",
+        "hint": "One PDF, up to 200 MB.",
+        "reading": "Opening the PDF…",
+        "pages": "Pages: {n}",
+        "failed": "Something went wrong. Try again, or try a smaller file.",
+        "err_out_of_memory": "Your browser ran out of memory. Try a smaller file.",
+        "err_output_too_large": "The result would be too large for your browser. Try a smaller file.",
+        "readingPages": "Reading text: page {done} of {total}…",
+        "query": "Search for",
+        "matchCase": "Match case",
+        "wholeWord": "Whole words only",
+        "ignoreAccents": "Ignore accents (é = e, ı = i)",
+        "noText": "This PDF has no text layer (it may be a scan), so there is nothing to search.",
+        "found": "{n} matches on {pages} pages",
+        "none": "No matches.",
+        "truncated": "Only the first {n} matches are listed.",
+        "onPages": "Pages:",
+        "results": "Matches",
+        "pageLine": "Page {page}, line {line}",
+        "moreInCsv": "{n} more matches are in the CSV.",
+        "colPage": "Page",
+        "colLine": "Line",
+        "colMatch": "Match",
+        "colContext": "Context"
+      }
+    },
+    "pdf-page-thumbnails": {
+      "name": "PDF page thumbnails",
+      "short": "See every page of a PDF at a glance on one image: a contact sheet of thumbnails.",
+      "metaTitle": "PDF page thumbnails — contact sheet of all pages as PNG or JPG",
+      "metaDescription": "Make an overview image of a PDF: every page as a numbered thumbnail in a grid, saved as PNG or JPG. Choose columns, size and pages per sheet. Runs in your browser, no upload.",
+      "keywords": [
+        "pdf thumbnails",
+        "pdf contact sheet",
+        "pdf page overview",
+        "pdf pages to one image",
+        "pdf preview image"
+      ],
+      "howTo": [
+        "Add a PDF.",
+        "Choose columns, thumbnail size, pages per sheet and format.",
+        "Make the sheet and download it; long PDFs give several sheets in a ZIP."
+      ],
+      "faq": [
+        {
+          "q": "Is my PDF uploaded?",
+          "a": "No. The PDF is opened with PDF.js, Mozilla's open-source PDF reader, right in your browser. Nothing is sent anywhere."
+        },
+        {
+          "q": "What is it good for?",
+          "a": "Checking a document's layout at a glance, sharing an overview of a deck, or finding the page you need before printing."
+        },
+        {
+          "q": "Why are long PDFs split into several sheets?",
+          "a": "One very large image can exceed what browsers can draw, so pages are spread over sheets of 12 to 96 pages."
+        },
+        {
+          "q": "Are the thumbnails sharp enough to read?",
+          "a": "They're meant for overview. For readable pages use PDF to PNG or PDF to JPG."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Drop a PDF here",
+        "addFile": "Choose PDF",
+        "hint": "One PDF, up to 200 MB.",
+        "reading": "Opening the PDF…",
+        "pages": "Pages: {n}",
+        "failed": "Something went wrong. Try again, or try a smaller file.",
+        "err_out_of_memory": "Your browser ran out of memory. Try fewer pages per sheet or a smaller size.",
+        "err_output_too_large": "The image would be too large for your browser. Try fewer pages per sheet or a smaller size.",
+        "columns": "Columns",
+        "size": "Thumbnail size",
+        "small": "Small ({px} px)",
+        "medium": "Medium ({px} px)",
+        "large": "Large ({px} px)",
+        "perSheet": "Pages per sheet",
+        "perSheetN": "{n} pages",
+        "format": "Format",
+        "labels": "Page numbers",
+        "title": "File name at the top",
+        "willMake": "This makes {n} sheet(s).",
+        "make": "Make thumbnail sheet",
+        "drawing": "Drawing page {done} of {total}…",
+        "ready": "Ready: {n} sheet(s)",
+        "download": "Download image",
+        "downloadZip": "Download sheets (ZIP)",
+        "preview": "Preview of the first sheet",
+        "previewAlt": "Thumbnails of the PDF pages",
+        "sheetRange": "pages {from}–{to} of {total}"
+      }
+    },
+    "extract-pdf-images": {
+      "name": "Extract PDF images",
+      "short": "Save the pictures inside a PDF as separate PNG or JPG files.",
+      "metaTitle": "Extract images from PDF — save every picture as PNG or JPG, free",
+      "metaDescription": "Pull out the photos, logos and illustrations embedded in a PDF at their original pixel size. Skip tiny images and duplicates, preview them, and download one by one or as a ZIP. No upload.",
+      "keywords": [
+        "extract images from pdf",
+        "pdf image extractor",
+        "save pictures from pdf",
+        "get photos out of pdf",
+        "pdf to images"
+      ],
+      "howTo": [
+        "Add a PDF.",
+        "Choose PNG or JPG and whether to skip tiny images and duplicates.",
+        "Extract, preview the images, and download them one by one or as a ZIP."
+      ],
+      "faq": [
+        {
+          "q": "Is my PDF uploaded?",
+          "a": "No. The PDF is opened with PDF.js, Mozilla's open-source PDF reader, right in your browser. Nothing is sent anywhere."
+        },
+        {
+          "q": "Are images saved at full quality?",
+          "a": "They're saved at the pixel size stored in the PDF. PNG keeps those pixels exactly; JPG is smaller but re-compressed."
+        },
+        {
+          "q": "Why are some images missing?",
+          "a": "Vector drawings and text aren't images, so they aren't extracted. Very large images (over 50 megapixels) are skipped to protect your browser's memory."
+        },
+        {
+          "q": "Why is the same logo not repeated?",
+          "a": "With “Skip duplicates” on, identical images are saved once, even when they appear on many pages."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Drop a PDF here",
+        "addFile": "Choose PDF",
+        "hint": "One PDF, up to 200 MB.",
+        "reading": "Opening the PDF…",
+        "pages": "Pages: {n}",
+        "failed": "Something went wrong. Try again, or try a smaller file.",
+        "err_out_of_memory": "Your browser ran out of memory. Try a smaller file.",
+        "err_output_too_large": "The result would be too large for your browser. Try a smaller file.",
+        "format": "Save images as",
+        "fmtPng": "PNG (lossless, keeps transparency)",
+        "fmtJpg": "JPG (smaller files, white background)",
+        "skipSmall": "Skip tiny images (under 32 px)",
+        "unique": "Skip duplicates",
+        "extract": "Extract images",
+        "scanning": "Looking for images: page {done} of {total}…",
+        "foundImages": "{n} images found",
+        "noImages": "No images found in this PDF.",
+        "skippedInfo": "Skipped: {small} tiny, {dupes} duplicates",
+        "downloadAll": "Download all (ZIP, {size})",
+        "download": "Download image",
+        "imageAlt": "Image from page {page}, {w} × {h} pixels",
+        "imageInfo": "Page {page} · {w} × {h}",
+        "save": "Save",
+        "moreInZip": "{n} more images are in the ZIP."
+      }
     }
   }
 }

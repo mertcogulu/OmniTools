@@ -106,10 +106,11 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **Printable weekly planner, daily checklist, habit tracker, Cornell notes and calendar** | ✅ released |
 | **Resume builder and invoice builder (print or save as PDF)** | ✅ released |
 | **Kanban board and project timeline (Gantt chart)** | ✅ released |
+| **PDF to JPG, PDF text search, PDF page thumbnails, extract PDF images** | ✅ released |
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **339** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **161**.
+Released tools: **343** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **157**.
 
 | Tool | What it does |
 |---|---|

@@ -73,7 +73,7 @@ describe("tool registry", () => {
   it("gives tools that share a UI the same UI message keys in every locale", () => {
     const groups = [
       // Single-file PDF page tool (PdfPageTool).
-      ["split-pdf", "extract-pdf-pages", "delete-pdf-pages", "reorder-pdf-pages", "rotate-pdf-pages", "pdf-to-png", "pdf-to-text"],
+      ["split-pdf", "extract-pdf-pages", "delete-pdf-pages", "reorder-pdf-pages", "rotate-pdf-pages", "pdf-to-png", "pdf-to-jpg", "pdf-to-text"],
       // Images to PDF (ImagesToPdfTool).
       ["jpg-to-pdf", "png-to-pdf"],
       // Image tools (ImageTool).
