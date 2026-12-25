@@ -2441,3 +2441,27 @@ MP4 otherwise.
   or read at a fixed pace until the end. Plans over 1,000 reading days are refused.
 - Nothing is stored (ARCHITECTURE.md keeps only tool slugs in localStorage): the plan lives in the
   page until it is printed, saved as PDF or downloaded.
+
+## D-143 — JavaScript formatter and minifier (2026-12-26)
+
+- **JavaScript formatter** (T239) and **JavaScript minifier** (T243) use our own tokenizer
+  (`tools/dev/js.ts`); no dependency was added. "/" is read as a regular expression or division
+  from the token before it, including ")" closing an if/while/for/with head; template literals
+  with nested `${}` are followed with a brace stack; numbers, private names (#x), hashbangs and all
+  punctuators are recognised. Unclosed comments, strings, templates and regular expressions are
+  reported with their line.
+- The minifier only removes comments and whitespace: it doesn't rename, reorder or rewrite. A space
+  is kept where two tokens would otherwise merge (a + +b, 1 .x, a / /re/, keyword and name, regex
+  flags). A line break is kept wherever automatic semicolon insertion could depend on it: when the
+  token before could end a statement and the token after could start one. That keeps return/throw/
+  break/continue lines, postfix ++/--, lines starting with ( [ ` + - and code without semicolons
+  working. /*! licence */, @license and @preserve comments can be kept. Bundler minifiers that
+  rename variables get smaller results; ours aims at never changing behaviour.
+- The formatter re-indents the same tokens: blocks and object literals open on new lines, `case`
+  bodies are indented, `else`/`catch`/`finally` stay after "}", bodies of if/for/while without braces
+  get one more indent, operators and commas are spaced, and line breaks the program relies on start
+  new lines. Formatting its own output changes nothing.
+- Tests minify and format React, ReactDOM (development builds), Scheduler and fflate from
+  node_modules: the token sequence must stay identical, the code must still load with the same
+  exports, and formatting must be stable. ASI cases are run before and after minifying and their
+  results compared. TypeScript and JSX are out of scope and said so in the FAQ.

@@ -25291,6 +25291,116 @@
         "minutesShort": "{m} min",
         "hoursMinutes": "{h} h {m} min"
       }
+    },
+    "javascript-formatter": {
+      "name": "JavaScript formatter",
+      "short": "Make minified or messy JavaScript readable again, with consistent indentation.",
+      "metaTitle": "JavaScript formatter — beautify JS code online, free and private",
+      "metaDescription": "Format and beautify JavaScript in your browser: consistent indentation, one statement per line, spaced operators. Strings, regular expressions and template literals are kept exactly. Nothing is uploaded.",
+      "keywords": [
+        "javascript formatter",
+        "js beautifier",
+        "format js online",
+        "unminify javascript",
+        "pretty print javascript"
+      ],
+      "howTo": [
+        "Paste JavaScript or open a .js file.",
+        "Pick 2 spaces, 4 spaces or tabs.",
+        "Copy or download the formatted code."
+      ],
+      "faq": [
+        {
+          "q": "Does formatting change what my code does?",
+          "a": "No. Only spaces and line breaks change; every token stays as written, and line breaks the code relies on (when semicolons are left out) are kept. Our tests check this on large real libraries such as React."
+        },
+        {
+          "q": "Can it unminify code?",
+          "a": "It lays minified code out again with indentation and line breaks, which makes it readable. It can't bring back names a minifier shortened or comments it removed."
+        },
+        {
+          "q": "Does it handle modern JavaScript?",
+          "a": "Yes: template literals, arrow functions, classes with private fields, optional chaining, regular expressions and modules. TypeScript and JSX aren't supported."
+        },
+        {
+          "q": "Is my code uploaded?",
+          "a": "No. It is formatted by this page on your device and never sent anywhere."
+        }
+      ],
+      "ui": {
+        "inputLabel": "JavaScript",
+        "placeholder": "Paste JavaScript or open a file…",
+        "output": "Formatted JavaScript",
+        "note": "Only spaces and line breaks change; names, strings and regular expressions are kept exactly as written.",
+        "indent": "Indentation",
+        "indent2": "2 spaces",
+        "indent4": "4 spaces",
+        "tab": "Tab",
+        "keepLicense": "Keep /*! licence */ comments",
+        "summary": "{lines} lines · {tokens} tokens · {comments} comments",
+        "saved": "{before} → {after} ({percent}% smaller)",
+        "errorAt": "Line {line}:",
+        "error_unclosed_comment": "a comment is opened with /* but never closed.",
+        "error_unclosed_string": "a quoted string isn't closed on the same line.",
+        "error_unclosed_template": "a template literal (`…`) is never closed.",
+        "error_unclosed_regex": "a regular expression (/…/) isn't closed on the same line.",
+        "error_unexpected_char": "this character can't appear here in JavaScript."
+      }
+    },
+    "javascript-minifier": {
+      "name": "JavaScript minifier",
+      "short": "Shrink JavaScript by removing comments and whitespace, without changing what it does.",
+      "metaTitle": "JavaScript minifier — minify JS online, safe and private",
+      "metaDescription": "Minify JavaScript in your browser: comments and unneeded whitespace are removed, licence comments kept if you like, and line breaks the code relies on stay. Nothing is uploaded.",
+      "keywords": [
+        "javascript minifier",
+        "minify js",
+        "js compressor online",
+        "compress javascript",
+        "remove js comments"
+      ],
+      "howTo": [
+        "Paste JavaScript or open a .js file.",
+        "Choose whether to keep /*! licence */ comments.",
+        "Copy or download the minified code and see how much smaller it is."
+      ],
+      "faq": [
+        {
+          "q": "How much smaller does it get?",
+          "a": "Usually 30–60% smaller, depending on how many comments and how much indentation the code has. Unlike bundler minifiers it doesn't rename variables or rewrite code, so the result is larger than theirs but can't break anything."
+        },
+        {
+          "q": "Is it safe for code without semicolons?",
+          "a": "Yes. A line break is kept wherever automatic semicolon insertion could depend on it, for example before a line starting with ( [ + - or after return. Our tests run code before and after minifying and compare the results."
+        },
+        {
+          "q": "Are licence comments kept?",
+          "a": "Comments starting with /*! or containing @license or @preserve are kept when the option is on, as most licences require."
+        },
+        {
+          "q": "Is my code uploaded?",
+          "a": "No. It is minified by this page on your device and never sent anywhere."
+        }
+      ],
+      "ui": {
+        "inputLabel": "JavaScript",
+        "placeholder": "Paste JavaScript or open a file…",
+        "output": "Minified JavaScript",
+        "note": "Only comments and whitespace are removed: names, strings and regular expressions are kept exactly, and line breaks the code relies on stay.",
+        "indent": "Indentation",
+        "indent2": "2 spaces",
+        "indent4": "4 spaces",
+        "tab": "Tab",
+        "keepLicense": "Keep /*! licence */ comments",
+        "summary": "{lines} lines · {tokens} tokens · {comments} comments",
+        "saved": "{before} → {after} ({percent}% smaller)",
+        "errorAt": "Line {line}:",
+        "error_unclosed_comment": "a comment is opened with /* but never closed.",
+        "error_unclosed_string": "a quoted string isn't closed on the same line.",
+        "error_unclosed_template": "a template literal (`…`) is never closed.",
+        "error_unclosed_regex": "a regular expression (/…/) isn't closed on the same line.",
+        "error_unexpected_char": "this character can't appear here in JavaScript."
+      }
     }
   }
 }
