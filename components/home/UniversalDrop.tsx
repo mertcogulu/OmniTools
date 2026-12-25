@@ -27,7 +27,7 @@ interface Props {
   suggestionsLabel: string;
 }
 
-const KIND_LABEL: Record<FileKind, string> = { pdf: "PDF", png: "PNG", jpeg: "JPEG", gif: "GIF", webp: "WebP", bmp: "BMP", avif: "AVIF", ico: "ICO", svg: "SVG", zip: "ZIP", tar: "TAR", gzip: "GZIP", mp3: "MP3", wav: "WAV", ogg: "OGG", flac: "FLAC" };
+const KIND_LABEL: Record<FileKind, string> = { pdf: "PDF", png: "PNG", jpeg: "JPEG", gif: "GIF", webp: "WebP", bmp: "BMP", avif: "AVIF", ico: "ICO", svg: "SVG", zip: "ZIP", tar: "TAR", gzip: "GZIP", mp3: "MP3", wav: "WAV", ogg: "OGG", flac: "FLAC", mp4: "MP4", mov: "MOV", webm: "WebM", mkv: "MKV", avi: "AVI" };
 
 /**
  * Drop any files; we identify them by content signature (locally, reading only

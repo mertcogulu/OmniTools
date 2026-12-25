@@ -19,7 +19,7 @@ test.describe("site", () => {
 
   test("home shows real counts and only released tools", async ({ page }) => {
     await page.goto("/en/");
-    await expect(page.getByText("383 tools ready to use", { exact: true })).toBeVisible();
+    await expect(page.getByText("387 tools ready to use", { exact: true })).toBeVisible();
     // No roadmap anywhere on the site (D-081): no counts of planned work, no links to it.
     await expect(page.getByText(/roadmap|planned/i)).toHaveCount(0);
     await expect(page.locator('a[href*="/roadmap"]')).toHaveCount(0);
@@ -39,10 +39,13 @@ test.describe("site", () => {
     await expect(page.getByRole("link", { name: /Split PDF/ })).toBeVisible();
     await expect(page.getByText("Annotate PDF")).toHaveCount(0);
     await expect(page.getByText(/planned/i)).toHaveCount(0);
-    // Video has no released tool yet: no card on the home page, no link in the footer, no page.
+    // OCR & AI has no released tool yet: no card on the home page, no link in the footer, no page.
     await page.goto("/en/");
-    await expect(page.locator('a[href="/en/categories/video/"]')).toHaveCount(0);
-    expect((await page.goto("/en/categories/video/"))?.status()).toBe(404);
+    await expect(page.locator('a[href="/en/categories/ocr-ai/"]')).toHaveCount(0);
+    await expect(page.locator('a[href="/en/categories/video/"]').first()).toBeVisible();
+    expect((await page.goto("/en/categories/ocr-ai/"))?.status()).toBe(404);
+    await page.goto("/en/categories/video/");
+    await expect(page.getByRole("link", { name: /Video to GIF/ })).toBeVisible();
     expect((await page.goto("/en/roadmap/"))?.status()).toBe(404);
   });
 

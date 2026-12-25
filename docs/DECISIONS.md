@@ -1905,3 +1905,48 @@ and used only to open older files.
   theirs, no title), and the visual check confirmed the names and the ID number appear nowhere in
   the file, raw or inflated.
 
+
+## D-127 — First video tools: metadata, frames, GIF and audio, with no video library (2026-12-25)
+
+**Tools:** T150 `inspect-video-metadata`, T146 `extract-video-frames`, T145 `video-to-gif`,
+T144 `extract-audio-from-video`. Own code in `tools/video/`, no new dependency. FFmpeg.wasm stays
+an owner decision; these four tools do not need it.
+
+- **Reading headers ourselves.** `container.ts` reads ISO-BMFF (MP4, MOV, M4V, 3GP), Matroska/WebM
+  and AVI from byte ranges of the file (`Blob.slice`), so a 20 GB file costs a few megabytes of
+  reading. MP4 metadata comes from `mvhd`/`tkhd`/`mdhd`/`stsd`/`stts`/`stsz` and both QuickTime
+  tag styles (`keys`/`ilst` and `©xyz` in `udta`); Matroska from `Info`, `Tracks` and `Tags`, using
+  the SeekHead when tags sit after the clusters. When a live-recorded WebM has no duration, it is
+  estimated from the last cluster and shown as "about". Codec names come from the codec
+  configuration boxes (profile and level for H.264, HEVC, AV1, VP9).
+- **"What this file reveals" first.** Location (ISO 6709), device make and model, software,
+  creation date and title are shown above the technical tables, because they are what a person
+  sharing a phone video most needs to know. Each track also says whether this browser can play
+  its exact codec (`canPlayType` with the codec string we build from the file).
+- **The browser decodes, we only draw.** Frames and GIF frames come from a `<video>` element
+  seeked to each time and drawn onto a canvas (`capture.ts`). Whatever the browser can play works
+  (WebM VP8/VP9/AV1 everywhere; H.264/HEVC where the system has the decoder); when it cannot
+  decode, the error names the codec instead of failing silently. Rotation is applied by the
+  browser.
+- **Our GIF encoder.** `gif-encode.ts` builds one palette from a mosaic of up to 12 frames (the
+  existing median-cut quantizer), maps pixels with an optional 4×4 Bayer dither, writes only the
+  changed rectangle of each frame (disposal 1, transparent index for unchanged pixels) and
+  LZW-codes it in a worker. Limits: 300 frames and 60 megapixels of frames in total, so a GIF
+  cannot exhaust memory; the plan line says why before anything runs.
+- **Frames.** Count, interval or exact times (typed, or "add the current moment" from the
+  player); PNG, JPEG or WebP at the original size or 1280/640/320 px wide; at most 500 frames,
+  downloaded one by one or as a stored ZIP (fflate, no recompression).
+- **Audio.** Web Audio decodes the sound track at its own sample rate (capped at 192 kHz) and we
+  write WAV (16/24-bit) or FLAC (16/24-bit, our encoder in `tools/audio/flac.ts`). No lossy re-encoding is
+  offered, since there is no approved MP3/AAC encoder; the original codec is named on the page.
+  The existing audio sample limit applies, checked before decoding when the header gives a
+  duration.
+- **File kinds.** `detectFileKind` now knows `mp4`, `mov`, `webm`, `mkv` and `avi`, excluding the
+  HEIC/AVIF image brands and the audio-only M4A/M4B brands, so the home page drop suggests the
+  video tools for videos and nothing changes for images.
+- **Fixtures.** Synthetic clips recorded by Chromium's MediaRecorder and rewritten by macOS
+  AVFoundation; the phone-style tags in `clip-tagged.mov` are invented
+  (`scripts/generate-video-fixtures.mjs`, `scripts/video-fixture-tags.swift`). Browser tests use
+  the WebM clip, which every Chromium build decodes, and check frame colours at known times.
+- **Video category.** With these tools the Video category has a page; the site test now uses
+  OCR & AI as the example of an empty category without a page.
