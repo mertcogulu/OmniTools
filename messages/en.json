@@ -1408,6 +1408,35 @@
         "codec": "The video is in a format ({codec}) that can't go into the new container without re-encoding.",
         "empty_range": "Nothing would be left between those times. Choose a longer part."
       }
+    },
+    "transcode": {
+      "preparing": "Getting ready…",
+      "working": "Encoding… {percent}%",
+      "cancel": "Stop",
+      "stopped": "Stopped. Nothing was saved.",
+      "unsupported": "This browser can't encode video. Use a recent Chrome, Edge, Firefox or Safari.",
+      "note": "The picture is encoded again on this device. That takes a while: often less than the video's length, longer for long or 4K videos. The file never leaves your browser.",
+      "sizes": "{before} → {after}.",
+      "smaller": "{percent}% smaller.",
+      "larger": "{percent}% larger: the original was already compressed well. Try a smaller picture size or the smallest-file setting.",
+      "picture": "Picture: {codec}, {width} × {height}.",
+      "pictureCopied": "Picture copied unchanged ({codec}).",
+      "soundCopied": "Sound copied unchanged ({codec}).",
+      "soundEncoded": "Sound encoded again as {codec}.",
+      "noSound": "The video has no sound.",
+      "turned": "The phone's rotation setting is now part of the picture, so it shows upright in every player.",
+      "leftOut": "Left out: {kind} ({codec}) that this browser can't decode or this format can't hold.",
+      "kinds": {
+        "video": "a second video track",
+        "audio": "a sound track",
+        "subtitle": "subtitles",
+        "misc": "a data track"
+      },
+      "errors": {
+        "encoder": "This browser can't encode video in a format this type of file can hold.",
+        "codec": "This browser can't decode the video's format ({codec}).",
+        "damaged": "The video couldn't be decoded to the end. It may be damaged, or this browser can't handle it."
+      }
     }
   },
   "home": {
@@ -23769,7 +23798,7 @@
         },
         {
           "q": "What can't go into MP4?",
-          "a": "VP8 video, Vorbis and DTS sound and subtitle tracks have no place in MP4 without conversion: such tracks are left out and the result lists them. A file whose video is VP8, common in WebM recordings, is refused."
+          "a": "VP8 video, Vorbis and DTS sound and subtitle tracks have no place in MP4 without conversion: such tracks are left out and the result lists them. A file whose video is VP8, common in WebM recordings, is refused here: WebM to MP4 encodes it again."
         },
         {
           "q": "Does it work with screen recordings from Chrome?",
@@ -23858,6 +23887,265 @@
         "keepDate": "Keep the recording date",
         "keepDateHint": "Untick to leave the date out.",
         "rotationLost": "This video is marked to be shown turned {deg}°. MKV has no such setting, so players will show it unturned."
+      }
+    },
+    "compress-video": {
+      "name": "Compress Video",
+      "short": "Make a video file smaller by encoding it again at a lower bitrate, and optionally a smaller size.",
+      "metaTitle": "Compress Video — make MP4, MOV and WebM files smaller, free and private",
+      "metaDescription": "Shrink MP4, MOV, WebM and MKV videos in your browser: pick a smaller file or better quality and, if you like, 1080p, 720p or 480p. Nothing is uploaded.",
+      "keywords": [
+        "compress video",
+        "reduce video size",
+        "video compressor",
+        "make mp4 smaller",
+        "shrink video for email"
+      ],
+      "howTo": [
+        "Choose a video (MP4, MOV, WebM or MKV).",
+        "Pick how small it should be and, if you like, a smaller picture size.",
+        "Compress and download the smaller file."
+      ],
+      "faq": [
+        {
+          "q": "Is my video uploaded?",
+          "a": "No. Your browser decodes and encodes the video on your device with its built-in video codecs; nothing is sent anywhere and the page works offline once loaded."
+        },
+        {
+          "q": "How much smaller will it get?",
+          "a": "It depends on the video. Phone videos often shrink to a third or less on the balanced setting, and a smaller picture size helps most. Videos that are already compressed hard may barely shrink: the result shows the size before and after."
+        },
+        {
+          "q": "Does it lose quality?",
+          "a": "Some, as every compression that re-encodes does. 'Better quality' stays close to the original; 'Smallest file' trades visible detail for size. The sound is copied unchanged where the format allows."
+        },
+        {
+          "q": "Which format is the result?",
+          "a": "The same kind of file: MP4 and MOV become MP4 with H.264 picture, WebM stays WebM with VP9, MKV stays MKV. Where the browser has no H.264 encoder, VP9 goes inside the MP4."
+        },
+        {
+          "q": "Why does it take a while?",
+          "a": "Every frame is decoded and encoded again. Most devices use hardware for this and finish faster than the video plays; long or 4K videos take longer. You can stop at any time."
+        }
+      ],
+      "ui": {
+        "hint": "One MP4, MOV, WebM or MKV video; processed on your device.",
+        "wrongContainer": "This isn't an MP4, MOV, WebM or MKV video.",
+        "run": "Compress video",
+        "quality": "How small",
+        "qualities": {
+          "small": "Smallest file",
+          "balanced": "Balanced",
+          "high": "Better quality"
+        },
+        "qualityHints": {
+          "small": "Noticeably softer picture",
+          "balanced": "Good for sharing and email",
+          "high": "Close to the original"
+        },
+        "size": "Picture size",
+        "keepSize": "Keep {width} × {height}",
+        "sizeOption": "{p}p"
+      }
+    },
+    "resize-video": {
+      "name": "Resize Video",
+      "short": "Change a video's picture size, such as 1080p to 720p, keeping its shape.",
+      "metaTitle": "Resize Video — change video resolution online, free and private",
+      "metaDescription": "Scale MP4, MOV, WebM and MKV videos to 1080p, 720p, 480p or a width you choose, in your browser. The shape is kept and nothing is uploaded.",
+      "keywords": [
+        "resize video",
+        "change video resolution",
+        "video resizer",
+        "1080p to 720p",
+        "scale video"
+      ],
+      "howTo": [
+        "Choose a video.",
+        "Pick a size, or type a width: the height follows to keep the shape.",
+        "Resize and download the new video."
+      ],
+      "faq": [
+        {
+          "q": "Is my video uploaded?",
+          "a": "No. Your browser decodes and encodes the video on your device with its built-in video codecs; nothing is sent anywhere and the page works offline once loaded."
+        },
+        {
+          "q": "Can I make a video bigger?",
+          "a": "Type a larger width under Custom width. Scaling up can't add detail: it only makes the file larger and the picture softer."
+        },
+        {
+          "q": "Is the shape kept?",
+          "a": "Yes. The height follows from the width, so nothing is stretched. Sizes are rounded to even numbers, as video formats need."
+        },
+        {
+          "q": "Which format is the result?",
+          "a": "The same kind of file: MP4 and MOV become MP4 with H.264 picture, WebM stays WebM with VP9, MKV stays MKV. Where the browser has no H.264 encoder, VP9 goes inside the MP4."
+        },
+        {
+          "q": "What happens to the sound?",
+          "a": "It's copied unchanged where the format allows; otherwise it's encoded again, and the result says so."
+        }
+      ],
+      "ui": {
+        "hint": "One MP4, MOV, WebM or MKV video; processed on your device.",
+        "wrongContainer": "This isn't an MP4, MOV, WebM or MKV video.",
+        "run": "Resize video",
+        "now": "Now {width} × {height}.",
+        "size": "New size",
+        "preset": "{p}p",
+        "custom": "Custom width",
+        "width": "Width in pixels",
+        "widthRange": "Between 16 and 7680 pixels.",
+        "heightFollows": "The result will be {width} × {height}."
+      }
+    },
+    "flip-video": {
+      "name": "Flip Video",
+      "short": "Mirror a video left to right, or turn it upside down.",
+      "metaTitle": "Flip Video — mirror a video or flip it upside down, free and private",
+      "metaDescription": "Mirror MP4, MOV, WebM and MKV videos horizontally or flip them vertically in your browser, for selfie videos and upside-down recordings. Nothing is uploaded.",
+      "keywords": [
+        "flip video",
+        "mirror video",
+        "flip video horizontally",
+        "flip video upside down",
+        "unmirror selfie video"
+      ],
+      "howTo": [
+        "Choose a video.",
+        "Pick mirror, upside down or both.",
+        "Flip and download the new video."
+      ],
+      "faq": [
+        {
+          "q": "Is my video uploaded?",
+          "a": "No. Your browser decodes and encodes the video on your device with its built-in video codecs; nothing is sent anywhere and the page works offline once loaded."
+        },
+        {
+          "q": "How is this different from rotating?",
+          "a": "Rotate Video turns the picture in 90° steps and, for MP4, can do it without re-encoding by changing a setting. Flipping mirrors the picture, which needs every frame drawn again."
+        },
+        {
+          "q": "Does it lose quality?",
+          "a": "Very little: the picture is encoded again at a bitrate close to the original's. The sound is copied unchanged where the format allows."
+        },
+        {
+          "q": "Is text in the video mirrored too?",
+          "a": "Yes, everything in the picture is mirrored, as in a mirror. Choosing both directions is the same as turning by 180°."
+        },
+        {
+          "q": "Which format is the result?",
+          "a": "The same kind of file: MP4 and MOV become MP4 with H.264 picture, WebM stays WebM with VP9, MKV stays MKV. Where the browser has no H.264 encoder, VP9 goes inside the MP4."
+        }
+      ],
+      "ui": {
+        "hint": "One MP4, MOV, WebM or MKV video; processed on your device.",
+        "wrongContainer": "This isn't an MP4, MOV, WebM or MKV video.",
+        "run": "Flip video",
+        "direction": "Flip",
+        "directions": {
+          "h": "Mirror",
+          "v": "Upside down",
+          "both": "Both"
+        },
+        "directionHints": {
+          "h": "Left and right swap",
+          "v": "Top and bottom swap",
+          "both": "The same as turning 180°"
+        }
+      }
+    },
+    "webm-to-mp4": {
+      "name": "WebM to MP4",
+      "short": "Convert a WebM video to MP4 with H.264 and AAC, which play on practically every device.",
+      "metaTitle": "WebM to MP4 — convert WebM videos to MP4, free and private",
+      "metaDescription": "Convert WebM and MKV videos, such as screen and browser recordings, to MP4 with H.264 and AAC in your browser. Plays on iPhone, TVs and editors. Nothing is uploaded.",
+      "keywords": [
+        "webm to mp4",
+        "convert webm to mp4",
+        "webm converter",
+        "webm to mp4 h264",
+        "screen recording to mp4"
+      ],
+      "howTo": [
+        "Choose a WebM (or MKV) video.",
+        "Convert: the picture becomes H.264 and the sound AAC.",
+        "Download the MP4."
+      ],
+      "faq": [
+        {
+          "q": "Is my video uploaded?",
+          "a": "No. Your browser decodes and encodes the video on your device with its built-in video codecs; nothing is sent anywhere and the page works offline once loaded."
+        },
+        {
+          "q": "Why encode again instead of just repacking?",
+          "a": "WebM usually holds VP8 or VP9 picture and Opus or Vorbis sound, which many phones, TVs and editors don't play inside MP4. H.264 and AAC play almost everywhere. If you only need the container changed and the formats fit, MKV to MP4 does it without re-encoding."
+        },
+        {
+          "q": "Does it lose quality?",
+          "a": "A little, as with any re-encoding; the bitrate is chosen to keep the picture close to the original. H.264 pictures inside MKV are copied unchanged."
+        },
+        {
+          "q": "What if my browser can't encode H.264?",
+          "a": "Then VP9 and AV1 pictures are copied unchanged into the MP4 and others are encoded as VP9, which modern browsers play; sound falls back to Opus the same way. The result says which formats were used."
+        },
+        {
+          "q": "Why does it take a while?",
+          "a": "Every frame is decoded and encoded again. Most devices use hardware for this and finish faster than the video plays; long or 4K videos take longer. You can stop at any time."
+        }
+      ],
+      "ui": {
+        "hint": "One WebM or MKV video; processed on your device.",
+        "wrongContainer": "This isn't a WebM or MKV video. Choose a WebM file.",
+        "run": "Convert to MP4",
+        "what": "The picture is encoded as H.264 and the sound as AAC, which play on practically every phone, TV and computer."
+      }
+    },
+    "mp4-to-webm": {
+      "name": "MP4 to WebM",
+      "short": "Convert an MP4 or MOV video to WebM with VP9 and Opus, for the web.",
+      "metaTitle": "MP4 to WebM — convert MP4 videos to WebM, free and private",
+      "metaDescription": "Convert MP4 and MOV videos to WebM with VP9 picture and Opus sound in your browser, for websites and open formats. Nothing is uploaded.",
+      "keywords": [
+        "mp4 to webm",
+        "convert mp4 to webm",
+        "webm converter",
+        "mov to webm",
+        "vp9 webm"
+      ],
+      "howTo": [
+        "Choose an MP4 or MOV video.",
+        "Convert: the picture becomes VP9 and the sound Opus.",
+        "Download the WebM."
+      ],
+      "faq": [
+        {
+          "q": "Is my video uploaded?",
+          "a": "No. Your browser decodes and encodes the video on your device with its built-in video codecs; nothing is sent anywhere and the page works offline once loaded."
+        },
+        {
+          "q": "Why WebM?",
+          "a": "WebM is an open format made for the web: browsers play it natively, and VP9 often gives smaller files than H.264 at the same quality."
+        },
+        {
+          "q": "Does it lose quality?",
+          "a": "A little, as with any re-encoding. Sound already in Opus, and VP9 or AV1 pictures, are copied unchanged."
+        },
+        {
+          "q": "Why is it slower than other conversions?",
+          "a": "Most browsers encode VP9 in software, so it can take longer than the video plays, especially at 1080p and above. You can stop at any time."
+        },
+        {
+          "q": "Do Safari and iPhone play WebM?",
+          "a": "Recent Safari versions play WebM with VP9. For older Apple devices, MP4 is the safer choice."
+        }
+      ],
+      "ui": {
+        "hint": "One MP4 or MOV video; processed on your device.",
+        "wrongContainer": "This isn't an MP4 or MOV video. Choose an MP4 file.",
+        "run": "Convert to WebM",
+        "what": "The picture is encoded as VP9 and the sound as Opus, the formats WebM uses."
       }
     }
   }

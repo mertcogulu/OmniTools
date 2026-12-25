@@ -5,12 +5,13 @@
  * and MP4's decode times, composition offsets and edit lists.
  */
 import type { ReadAt } from "../container";
-import { Writer, type Pieces } from "./bytes";
+import { u32, Writer, type Pieces } from "./bytes";
+import { aacCodec, av1Codec, avcCodec, hevcCodec, vp9Codec } from "./codec-string";
 import * as C from "./codecs";
-import { presentation, RemuxError, type IsoMovie, type IsoTrack, type Samples, type TrackKind } from "./iso-demux";
-import { muxIso, type MuxTrack } from "./iso-mux";
-import { isoFtyp, matrixRotation } from "./iso-ops";
-import { children, concat, el, floatEl, ID, sizeBytes, strEl, uintEl, uintOf, vint, writeSegment, type MkvBlock, type MkvFile, type MkvTrack, type SegmentCluster } from "./mkv";
+import { presentation, RemuxError, type IsoMovie, type IsoTrack, type TrackKind } from "./iso-demux";
+import { matrixRotation } from "./iso-ops";
+import { children, concat, ID, uintOf, vint, type MkvBlock, type MkvFile, type MkvTrack } from "./mkv";
+import { EPOCH_GAP, writeMkv, writeMp4, type Frame, type Track } from "./tracks";
 
 export interface Left {
   kind: TrackKind;
@@ -38,14 +39,17 @@ const TE = {
   DisplayWidth: 0x54b0,
   DisplayHeight: 0x54ba,
   DisplayUnit: 0x54b2,
+  Colour: 0x55b0,
+  MatrixCoefficients: 0x55b1,
+  Range: 0x55b9,
+  TransferCharacteristics: 0x55ba,
+  Primaries: 0x55bb,
   Audio: 0xe1,
   SamplingFrequency: 0xb5,
   OutputSamplingFrequency: 0x78b5,
   Channels: 0x9f,
   BitDepth: 0x6264,
 };
-/** Seconds between 1904-01-01 (MP4) and 2001-01-01 (Matroska DateUTC). */
-const EPOCH_GAP = 2082844800 + 978307200;
 
 // ---------- Matroska to MP4 ----------
 
@@ -100,6 +104,7 @@ interface Fields {
   encoded: boolean;
   codecDelay: number;
   defaultDuration: number;
+  colour?: C.Colour;
 }
 
 const floatOf = (b: Uint8Array, from: number, to: number) => {
@@ -130,6 +135,17 @@ function fieldsOf(t: MkvTrack): Fields {
         else if (v.id === TE.DisplayWidth) f.displayWidth = n;
         else if (v.id === TE.DisplayHeight) f.displayHeight = n;
         else if (v.id === TE.DisplayUnit) displayUnit = n;
+        else if (v.id === TE.Colour) {
+          const code = { matrix: 2, range: 0, transfer: 2, primaries: 2 };
+          for (const k of children(raw, v.data, v.end)) {
+            const x = uintOf(raw, k.data, k.end);
+            if (k.id === TE.MatrixCoefficients) code.matrix = x;
+            else if (k.id === TE.Range) code.range = x;
+            else if (k.id === TE.TransferCharacteristics) code.transfer = x;
+            else if (k.id === TE.Primaries) code.primaries = x;
+          }
+          f.colour = C.colourOf(code.primaries, code.transfer, code.matrix, code.range === 1 ? false : code.range === 2 ? true : undefined);
+        }
       }
     } else if (c.id === TE.Audio) {
       for (const a of children(raw, c.data, c.end)) {
@@ -149,7 +165,7 @@ function fieldsOf(t: MkvTrack): Fields {
   return f;
 }
 
-interface Frame {
+interface MkvFrame {
   offset: number;
   size: number;
   /** Presentation time in TimecodeScale units (laced frames: filled in after reading). */
@@ -159,8 +175,8 @@ interface Frame {
   duration?: number;
 }
 
-function framesOf(f: MkvFile, track: number): Frame[] {
-  const out: Frame[] = [];
+function framesOf(f: MkvFile, track: number): MkvFrame[] {
+  const out: MkvFrame[] = [];
   const blocks = f.blocks.filter((b) => b.track === track);
   blocks.forEach((b: MkvBlock, i) => {
     const data = b.data ?? b.start;
@@ -179,51 +195,6 @@ function framesOf(f: MkvFile, track: number): Frame[] {
     });
   });
   return out;
-}
-
-const median = (v: number[]) => {
-  if (!v.length) return 0;
-  const s = [...v].sort((a, b) => a - b);
-  return s[s.length >> 1];
-};
-
-interface Timed {
-  timescale: number;
-  ticks: number[];
-  lastDuration: number;
-}
-
-/** Presentation times in a track timescale; video snaps to its frame grid when the stream has one. */
-function timeTrack(kind: TrackKind, seconds: number[], fields: Fields, frames: Frame[], unit: number, end: number): Timed {
-  const sorted = [...seconds].sort((a, b) => a - b);
-  // How long the last frame shows: its BlockDuration, else up to the segment's Duration.
-  let lastIdx = 0;
-  seconds.forEach((v, k) => v >= seconds[lastIdx] && (lastIdx = k));
-  const stated = frames[lastIdx]?.duration;
-  const tail = stated !== undefined ? stated * unit : end > 0 && end - sorted[sorted.length - 1] > 0 && end - sorted[sorted.length - 1] <= 1 ? end - sorted[sorted.length - 1] : 0;
-  const steps = sorted.slice(1).map((v, i) => v - sorted[i]).filter((d) => d > 0);
-  if (kind === "video") {
-    const dd = fields.defaultDuration ? fields.defaultDuration / 1e9 : median(steps);
-    if (dd > 0 && seconds.every((s) => Math.abs(s - Math.round(s / dd) * dd) <= unit * 1.01)) {
-      for (const ts of [90000, 24000, 30000, 60000, 48000, 120000]) {
-        const tick = dd * ts;
-        if (Math.abs(tick - Math.round(tick)) < 0.02) {
-          const frame = Math.round(tick);
-          return { timescale: ts, ticks: seconds.map((s) => Math.round(s / dd) * frame), lastDuration: tail > dd / 2 ? Math.round(tail * ts) : frame };
-        }
-      }
-    }
-    const ts = 90000;
-    const frame = dd || 1 / 30;
-    return { timescale: ts, ticks: seconds.map((s) => Math.round(s * ts)), lastDuration: Math.round((tail > frame / 2 ? tail : frame) * ts) };
-  }
-  const ts = fields.rate > 0 ? fields.rate : 48000;
-  let ticks = seconds.map((s) => Math.round(s * ts));
-  // Audio frames usually hold a fixed number of samples (1024 for AAC, 960 for Opus): use it
-  // when the millisecond timestamps agree with it everywhere, so the durations are exact.
-  const m = median(ticks.slice(1).map((v, i) => v - ticks[i]));
-  if (m > 0 && ticks.every((v, k) => Math.abs(ticks[0] + k * m - v) <= Math.ceil(ts * unit) + 1)) ticks = ticks.map((_, k) => ticks[0] + k * m);
-  return { timescale: ts, ticks, lastDuration: stated !== undefined ? Math.round(stated * unit * ts) : m || Math.round(ts * 0.02) };
 }
 
 // H.264 the way Chrome records it in WebM and MKV: start codes (Annex B) instead of NAL lengths,
@@ -280,7 +251,7 @@ function avcConfig(sps: Uint8Array[], pps: Uint8Array[]): Uint8Array {
   return w.done();
 }
 
-async function scanAnnexB(read: ReadAt, frames: Frame[]): Promise<AnnexB | null> {
+async function scanAnnexB(read: ReadAt, frames: MkvFrame[]): Promise<AnnexB | null> {
   const nalStart: number[] = [];
   const nalEnd: number[] = [];
   const nalType: number[] = [];
@@ -393,117 +364,130 @@ async function mp4Entry(t: MkvTrack, f: Fields, first: () => Promise<Uint8Array>
   if (id === "A_ALAC" && cp) return { entry: C.audioEntry("alac", f.channels, f.bits || 16, f.rate, [C.box("alac", concat([0, 0, 0, 0], cp))]), format: "alac" };
   return null;
 }
+/** Sound and picture tracks of a file, and the other tracks it has, in file order. */
+export interface Source {
+  items: (Track | Left)[];
+  /** Recording date in MP4 seconds (since 1904), 0 when the file has none. */
+  created: number;
+}
+const isLeft = (x: Track | Left): x is Left => "reason" in x;
 
-export async function mkvToMp4(file: Blob, read: ReadAt, f: MkvFile, keepTags: boolean): Promise<CrossResult> {
+// WebCodecs decoders do not see the container's colour description (a WebM's Colour element):
+// without it Chromium takes full-range recordings for limited range and the colours come out wrong.
+const withColour = (d: Track["decode"], colorSpace: C.Colour | undefined): Track["decode"] => (d && colorSpace ? { ...d, colorSpace } : d);
+
+/** How WebCodecs decodes a Matroska track, when it can. */
+function mkvDecode(id: string, cp: Uint8Array | undefined, annex: AnnexB | null, vpcc: Uint8Array | null): Track["decode"] {
+  if (id === "V_MPEG4/ISO/AVC") return annex ? { codec: avcCodec(annex.avcC) } : cp ? { codec: avcCodec(cp), description: cp } : undefined;
+  if (id === "V_MPEGH/ISO/HEVC" && cp) return { codec: hevcCodec(cp), description: cp };
+  if (id === "V_AV1" && cp) return { codec: av1Codec(cp), description: cp };
+  if (id === "V_VP9") return { codec: vpcc ? vp9Codec(vpcc.subarray(8)) : "vp09.00.10.08" };
+  if (id === "V_VP8") return { codec: "vp8" };
+  if (id === "A_OPUS" && cp) return { codec: "opus", description: cp };
+  if (id === "A_VORBIS" && cp) return { codec: "vorbis", description: cp };
+  if (id === "A_AAC" || id.startsWith("A_AAC/")) return { codec: aacCodec(cp), description: cp };
+  if (id === "A_FLAC" && cp) return { codec: "flac", description: cp };
+  if (id === "A_MPEG/L3") return { codec: "mp3" };
+  if (id === "A_AC3") return { codec: "ac-3" };
+  if (id === "A_EAC3") return { codec: "ec-3" };
+  return undefined;
+}
+
+export async function readMkv(read: ReadAt, f: MkvFile): Promise<Source> {
   const unit = f.scale / 1e9;
-  const left: Left[] = [];
-  const prepared: { t: MkvTrack; fields: Fields; frames: Frame[]; entry: Uint8Array; format: string; annex: AnnexB | null }[] = [];
-  for (const t of f.tracks) {
-    if (t.kind === "other") {
-      left.push({ kind: t.kind, codec: codecName(t.codec), reason: "data" });
-      continue;
-    }
-    const fields = fieldsOf(t);
-    const frames = framesOf(f, t.number);
-    let annex: AnnexB | null = null;
-    if (t.codec === "V_MPEG4/ISO/AVC" && !fields.codecPrivate && frames.length && !fields.encoded) {
-      annex = await scanAnnexB(read, frames);
-      if (annex) fields.codecPrivate = annex.avcC;
-    }
-    // Compressed or encrypted tracks (ContentEncodings) do not hold plain frames.
-    const entry = fields.encoded || !frames.length ? null : await mp4Entry(t, fields, async () => (await read(frames[0].offset, Math.min(frames[0].size, 4096))).slice(), annex?.format);
-    if (!entry) {
-      left.push({ kind: t.kind, codec: codecName(t.codec), reason: "codec" });
-      continue;
-    }
-    prepared.push({ t, fields, frames, ...entry, annex });
-  }
-  if (!prepared.some((p) => p.t.kind === "video")) {
-    const v = f.tracks.find((t) => t.kind === "video");
-    throw new RemuxError(v ? "codec" : "no_video", v && codecName(v.codec));
-  }
-
+  const rows: ({ t: MkvTrack; fields: Fields; frames: MkvFrame[] } | Left)[] = f.tracks.map((t) =>
+    t.kind === "video" || t.kind === "audio" ? { t, fields: fieldsOf(t), frames: framesOf(f, t.number) } : { kind: t.kind, codec: codecName(t.codec), reason: t.kind === "other" ? "data" : "codec" },
+  );
+  const times = rows.flatMap((r) => ("reason" in r ? [] : r.frames.map((fr) => fr.time)));
   // One time origin for every track: the earliest timestamp in the file.
-  const origin = Math.min(...prepared.map((p) => Math.min(...p.frames.map((fr) => fr.time)))) * unit;
+  const origin = times.length ? Math.min(...times) * unit : 0;
   let segmentEnd = 0;
-  {
-    const head = vint(f.info, 0, true);
-    const size = head && vint(f.info, head[1], false);
-    if (head && size) for (const c of children(f.info, head[1] + size[1], f.info.length)) if (c.id === ID.Duration) segmentEnd = floatOf(f.info, c.data, c.end) * unit - origin;
-  }
-  const tracks: MuxTrack[] = prepared.map((p, n) => {
-    const delay = p.format === "Opus" ? p.fields.codecDelay / 1e9 : 0;
-    const seconds = p.frames.map((fr) => fr.time * unit - origin - delay);
-    const timed = timeTrack(p.t.kind, seconds, p.fields, p.frames, unit, p.t.kind === "video" ? segmentEnd : 0);
-    const P = timed.ticks;
-    // Decode times are the presentation times in order; B-frames get composition offsets.
-    const D = [...P].sort((a, b) => a - b);
-    let offset = 0;
-    for (let k = 0; k < P.length; k++) offset = Math.max(offset, D[k] - P[k]);
-    const count = P.length;
-    const samples: Samples = {
-      count,
-      offset: new Float64Array(count),
-      size: new Uint32Array(count),
-      dts: new Float64Array(count),
-      cto: new Int32Array(count),
-      duration: new Uint32Array(count),
-      key: new Uint8Array(count),
-    };
-    let total = 0;
-    for (let k = 0; k < count; k++) {
-      samples.offset[k] = p.frames[k].offset;
-      samples.size[k] = p.annex ? p.annex.sizes[k] : p.frames[k].size;
-      samples.dts[k] = D[k] - D[0];
-      samples.cto[k] = P[k] - D[k] + offset;
-      samples.duration[k] = k + 1 < count ? D[k + 1] - D[k] : timed.lastDuration;
-      samples.key[k] = p.t.kind === "audio" || p.frames[k].key ? 1 : 0;
-      total += samples.duration[k];
-    }
-    const ts = timed.timescale;
-    const start = D[0] / ts;
-    const empty = Math.max(0, start);
-    const mediaTime = offset + (start < 0 ? -D[0] : 0);
-    const video = p.t.kind === "video";
-    const dw = p.fields.displayWidth || p.fields.width;
-    const dh = p.fields.displayHeight || p.fields.height;
-    const track: IsoTrack = {
-      id: n + 1,
-      handler: video ? "vide" : "soun",
-      kind: p.t.kind,
-      timescale: ts,
-      language: C.packLanguage(p.fields.language),
-      stsd: C.stsdBox(p.entry),
-      format: p.format,
-      tkhd: { flags: 3, layer: 0, alternateGroup: video ? 0 : 1, volume: video ? 0 : 0x100, matrix: C.identityMatrix(), width: video ? dw * 0x10000 : 0, height: video ? dh * 0x10000 : 0 },
-      matrixOffset: 0,
-      mediaStart: 0,
-      emptyStart: 0,
-      samples,
-    };
-    return { track, samples, stsd: track.stsd, empty, mediaTime, duration: (offset + total - mediaTime) / ts, pieces: p.annex?.write };
-  });
-
   let created = 0;
-  if (keepTags) {
-    const head = vint(f.info, 0, true);
-    const size = head && vint(f.info, head[1], false);
-    if (head && size) {
-      for (const c of children(f.info, head[1] + size[1], f.info.length)) {
-        if (c.id !== ID.DateUTC || c.end - c.data !== 8) continue;
+  const head = vint(f.info, 0, true);
+  const size = head && vint(f.info, head[1], false);
+  if (head && size) {
+    for (const c of children(f.info, head[1] + size[1], f.info.length)) {
+      if (c.id === ID.Duration) segmentEnd = floatOf(f.info, c.data, c.end) * unit - origin;
+      if (c.id === ID.DateUTC && c.end - c.data === 8) {
         const dv = new DataView(f.info.buffer, f.info.byteOffset + c.data, 8);
         const ns = dv.getInt32(0) * 2 ** 32 + dv.getUint32(4);
         created = Math.max(0, Math.round(ns / 1e9 + EPOCH_GAP));
       }
     }
   }
-  const movie: IsoMovie = { brand: "isom", timescale: 1000, created, modified: created, tracks: tracks.map((t) => t.track), tags: [], fragmented: false };
-  return { blob: muxIso(file, tracks, { movie, ftyp: isoFtyp(movie.tracks), keepTags, type: "video/mp4" }), left };
+  const items: (Track | Left)[] = [];
+  for (const r of rows) {
+    if ("reason" in r) {
+      items.push(r);
+      continue;
+    }
+    const { t, fields, frames } = r;
+    const kind = t.kind as "video" | "audio";
+    // Compressed or encrypted tracks (ContentEncodings) do not hold plain frames.
+    const usable = !fields.encoded && frames.length > 0;
+    const own = fields.codecPrivate;
+    let annex: AnnexB | null = null;
+    if (usable && t.codec === "V_MPEG4/ISO/AVC" && !own) {
+      annex = await scanAnnexB(read, frames);
+      if (annex) fields.codecPrivate = annex.avcC;
+    }
+    const first = async () => (await read(frames[0].offset, Math.min(frames[0].size, 4096))).slice();
+    const mp4 = usable ? await mp4Entry(t, fields, first, annex?.format) : null;
+    const vpcc = usable && t.codec === "V_VP9" ? C.vpccFromFrame(await first(), fields.width, fields.height) : null;
+    const delay = t.codec === "A_OPUS" ? fields.codecDelay / 1e9 : 0;
+    const pts = frames.map((fr) => fr.time * unit - origin - delay);
+    const order = [...pts].sort((a, b) => a - b);
+    const out: Frame[] = frames.map((fr, k) => ({
+      pts: pts[k],
+      dts: order[k],
+      dur: fr.duration !== undefined ? fr.duration * unit : undefined,
+      key: fr.key,
+      size: annex ? annex.sizes[k] : fr.size,
+      data: [fr.offset, fr.offset + fr.size],
+    }));
+    items.push({
+      kind,
+      name: codecName(t.codec),
+      frames: out,
+      precision: unit,
+      frameDuration: fields.defaultDuration ? fields.defaultDuration / 1e9 : undefined,
+      end: segmentEnd,
+      language: fields.language,
+      width: fields.width,
+      height: fields.height,
+      displayWidth: fields.displayWidth,
+      displayHeight: fields.displayHeight,
+      rate: fields.rate,
+      channels: fields.channels,
+      bits: fields.bits,
+      mp4,
+      mkv: usable ? { codec: t.codec, codecPrivate: own, codecDelay: fields.codecDelay || undefined, seekPreRoll: t.codec === "A_OPUS" ? 80_000_000 : undefined } : null,
+      pieces: annex?.write,
+      decode: usable ? withColour(mkvDecode(t.codec, own, annex, vpcc), fields.colour ?? (vpcc ? C.colourFromVpcc(vpcc.subarray(8)) : undefined)) : undefined,
+    });
+  }
+  return { items, created };
+}
+
+export async function mkvToMp4(file: Blob, read: ReadAt, f: MkvFile, keepTags: boolean): Promise<CrossResult> {
+  const src = await readMkv(read, f);
+  const left: Left[] = [];
+  const kept: Track[] = [];
+  for (const x of src.items) {
+    if (isLeft(x)) left.push(x);
+    else if (!x.mp4) left.push({ kind: x.kind, codec: x.name, reason: "codec" });
+    else kept.push(x);
+  }
+  if (!kept.some((t) => t.kind === "video")) {
+    const v = f.tracks.find((t) => t.kind === "video");
+    throw new RemuxError(v ? "codec" : "no_video", v && codecName(v.codec));
+  }
+  return { blob: writeMp4(file, kept, { created: keepTags ? src.created : 0, keepTags }), left };
 }
 
 // ---------- MP4 to Matroska ----------
 
-interface MkvEntry {
+interface IsoMkv {
   codec: string;
   codecPrivate?: Uint8Array;
   /** Nanoseconds the decoder drops at the start (Opus pre-skip). */
@@ -518,11 +502,11 @@ interface MkvEntry {
   bits?: number;
 }
 
-async function mkvEntry(t: IsoTrack, first: () => Promise<Uint8Array>): Promise<MkvEntry | null> {
+async function mkvEntry(t: IsoTrack, first: () => Promise<Uint8Array>): Promise<IsoMkv | null> {
   const e = C.readEntry(t.stsd, t.kind);
   const k = e.children;
   if (t.kind === "video") {
-    const base: MkvEntry = { codec: "", width: e.width, height: e.height };
+    const base: IsoMkv = { codec: "", width: e.width, height: e.height };
     const pasp = k.get("pasp");
     if (pasp && pasp.length >= 8) {
       const hs = (pasp[0] << 24) | (pasp[1] << 16) | (pasp[2] << 8) | pasp[3];
@@ -544,7 +528,7 @@ async function mkvEntry(t: IsoTrack, first: () => Promise<Uint8Array>): Promise<
     return null;
   }
   if (t.kind !== "audio") return null;
-  const base: MkvEntry = { codec: "", rate: e.rate || t.timescale, channels: e.channels || 2 };
+  const base: IsoMkv = { codec: "", rate: e.rate || t.timescale, channels: e.channels || 2 };
   if (e.format === "mp4a" && k.has("esds")) {
     const { oti, dsi } = C.readEsds(k.get("esds")!);
     if ((oti === 0x40 || oti === 0x66 || oti === 0x67 || oti === 0x68) && dsi) return { ...base, codec: "A_AAC", codecPrivate: dsi };
@@ -566,198 +550,91 @@ async function mkvEntry(t: IsoTrack, first: () => Promise<Uint8Array>): Promise<
   return null;
 }
 
-function trackEntry(n: number, t: IsoTrack, m: MkvEntry, defaultDuration: number): Uint8Array {
-  const parts: Uint8Array[] = [uintEl(ID.TrackNumber, n), uintEl(TE.TrackUID, n), uintEl(ID.TrackType, t.kind === "video" ? 1 : 2), uintEl(TE.FlagLacing, 0), strEl(TE.Language, C.unpackLanguage(t.language)), strEl(ID.CodecID, m.codec)];
-  if (m.codecPrivate) parts.push(el(TE.CodecPrivate, m.codecPrivate));
-  if (defaultDuration) parts.push(uintEl(ID.DefaultDuration, defaultDuration));
-  if (m.codecDelay) parts.push(uintEl(TE.CodecDelay, m.codecDelay));
-  if (m.seekPreRoll) parts.push(uintEl(TE.SeekPreRoll, m.seekPreRoll));
-  if (t.kind === "video") {
-    const v = [uintEl(TE.PixelWidth, m.width!), uintEl(TE.PixelHeight, m.height!)];
-    if (m.displayWidth) v.push(uintEl(TE.DisplayWidth, m.displayWidth), uintEl(TE.DisplayHeight, m.displayHeight!));
-    parts.push(el(TE.Video, concat(...v)));
-  } else {
-    const a = [floatEl(TE.SamplingFrequency, m.rate!), uintEl(TE.Channels, m.channels!)];
-    if (m.bits) a.push(uintEl(TE.BitDepth, m.bits));
-    parts.push(el(TE.Audio, concat(...a)));
-  }
-  return el(ID.TrackEntry, concat(...parts));
+function isoColour(t: IsoTrack): C.Colour | undefined {
+  if (t.kind !== "video") return undefined;
+  const k = C.readEntry(t.stsd, t.kind).children;
+  return (k.has("colr") ? C.colourFromColr(k.get("colr")!) : undefined) ?? (k.has("vpcC") ? C.colourFromVpcc(k.get("vpcC")!) : undefined);
 }
 
-const EBML_HEAD = el(ID.EBML, concat(uintEl(0x4286, 1), uintEl(0x42f7, 1), uintEl(0x42f2, 4), uintEl(0x42f3, 8), strEl(0x4282, "matroska"), uintEl(0x4287, 4), uintEl(0x4285, 2)));
-const CLUSTER_SPAN = 2; // seconds: clusters start at a keyframe once this long
-const CLUSTER_BYTES = 8 * 1024 * 1024;
+/** How WebCodecs decodes an MP4 track, when it can. */
+function isoDecode(t: IsoTrack): Track["decode"] {
+  const e = C.readEntry(t.stsd, t.kind);
+  const k = e.children;
+  const f = e.format;
+  if ((f === "avc1" || f === "avc3") && k.has("avcC")) return { codec: avcCodec(k.get("avcC")!), description: k.get("avcC") };
+  if ((f === "hvc1" || f === "hev1") && k.has("hvcC")) return { codec: hevcCodec(k.get("hvcC")!, f), description: k.get("hvcC") };
+  if (f === "av01" && k.has("av1C")) return { codec: av1Codec(k.get("av1C")!), description: k.get("av1C") };
+  if (f === "vp09" && k.has("vpcC")) return { codec: vp9Codec(k.get("vpcC")!) };
+  if (f === "vp08") return { codec: "vp8" };
+  if (f === "mp4a" && k.has("esds")) {
+    const { oti, dsi } = C.readEsds(k.get("esds")!);
+    if ((oti === 0x40 || oti === 0x66 || oti === 0x67 || oti === 0x68) && dsi) return { codec: aacCodec(dsi), description: dsi };
+    if (oti === 0x6b || oti === 0x69) return { codec: "mp3" };
+    return undefined;
+  }
+  if (f === "Opus" && k.has("dOps")) return { codec: "opus", description: C.opusHeadFromDops(k.get("dOps")!) };
+  if (f === "fLaC" && k.has("dfLa")) return { codec: "flac", description: concat([0x66, 0x4c, 0x61, 0x43], k.get("dfLa")!.subarray(4)) };
+  if (f === "ac-3") return { codec: "ac-3" };
+  if (f === "ec-3") return { codec: "ec-3" };
+  if (f === "ulaw") return { codec: "ulaw" };
+  if (f === "alaw") return { codec: "alaw" };
+  return undefined;
+}
 
-export async function mp4ToMkv(file: Blob, read: ReadAt, m: IsoMovie, keepTags: boolean): Promise<CrossResult> {
-  const left: Left[] = [];
-  const kept: { t: IsoTrack; entry: MkvEntry; n: number }[] = [];
+export async function readIso(read: ReadAt, m: IsoMovie): Promise<Source & { rotation: number }> {
+  const items: (Track | Left)[] = [];
+  let rotation: number | null = null;
   for (const t of m.tracks) {
-    if (t.kind === "other") {
-      left.push({ kind: t.kind, codec: t.format, reason: "data" });
+    if (t.kind !== "video" && t.kind !== "audio") {
+      items.push({ kind: t.kind, codec: t.format, reason: t.kind === "other" ? "data" : "codec" });
       continue;
     }
     const s = t.samples;
-    const entry = s.count ? await mkvEntry(t, async () => (await read(s.offset[0], Math.min(s.size[0], 64))).slice()) : null;
-    if (!entry) {
-      left.push({ kind: t.kind, codec: t.format, reason: "codec" });
-      continue;
+    const mk = s.count ? await mkvEntry(t, async () => (await read(s.offset[0], Math.min(s.size[0], 64))).slice()) : null;
+    const e = C.readEntry(t.stsd, t.kind);
+    const frames: Frame[] = [];
+    for (let i = 0; i < s.count; i++) {
+      frames.push({ pts: presentation(t, i), dts: (s.dts[i] - t.mediaStart) / t.timescale + t.emptyStart, dur: s.duration[i] / t.timescale, key: !!s.key[i], size: s.size[i], data: [s.offset[i], s.offset[i] + s.size[i]] });
     }
-    kept.push({ t, entry, n: kept.length + 1 });
+    const width = mk?.width ?? e.width;
+    const height = mk?.height ?? e.height;
+    if (t.kind === "video" && rotation === null && mk) rotation = matrixRotation(t.tkhd.matrix);
+    items.push({
+      kind: t.kind,
+      name: t.format,
+      frames,
+      timescale: t.timescale,
+      precision: 0,
+      presentEnd: t.presentEnd,
+      language: C.unpackLanguage(t.language),
+      width,
+      height,
+      displayWidth: mk?.displayWidth ?? width,
+      displayHeight: mk?.displayHeight ?? height,
+      rate: mk?.rate ?? (e.rate || t.timescale),
+      channels: mk?.channels ?? (e.channels || 2),
+      bits: mk?.bits ?? 0,
+      mp4: s.count ? { entry: t.stsd.subarray(16, 16 + u32(t.stsd, 16)), format: t.format } : null,
+      mkv: mk && { codec: mk.codec, codecPrivate: mk.codecPrivate, codecDelay: mk.codecDelay, seekPreRoll: mk.seekPreRoll },
+      decode: s.count ? withColour(isoDecode(t), isoColour(t)) : undefined,
+    });
   }
-  const video = kept.find((k) => k.t.kind === "video");
-  if (!video) {
+  return { items, created: m.created, rotation: rotation ?? 0 };
+}
+
+export async function mp4ToMkv(file: Blob, read: ReadAt, m: IsoMovie, keepTags: boolean): Promise<CrossResult> {
+  const src = await readIso(read, m);
+  const left: Left[] = [];
+  const kept: Track[] = [];
+  for (const x of src.items) {
+    if (isLeft(x)) left.push(x);
+    else if (!x.mkv) left.push({ kind: x.kind, codec: x.name, reason: "codec" });
+    else kept.push(x);
+  }
+  if (!kept.some((t) => t.kind === "video")) {
     const v = m.tracks.find((t) => t.kind === "video");
     throw new RemuxError(v ? "codec" : "no_video", v?.format);
   }
-
-  // Presentation times (Opus: plus the pre-skip, which Matroska takes out with CodecDelay).
-  const pts = kept.map(({ t, entry }) => {
-    const out = new Float64Array(t.samples.count);
-    const delay = (entry.codecDelay ?? 0) / 1e9;
-    for (let i = 0; i < t.samples.count; i++) out[i] = presentation(t, i) + delay;
-    return out;
-  });
-  // Matroska has no edit lists: start at the last video keyframe at or before the edit start,
-  // drop sound that ends before it and what an edit hides at the end (encoder padding).
-  const vt = video.t;
-  const vp = pts[kept.indexOf(video)];
-  let firstKey = 0;
-  for (let i = 0; i < vt.samples.count; i++) if (vt.samples.key[i] && vp[i] <= 1e-9) firstKey = i;
-  const cut = Math.min(0, vp[firstKey]);
-  const keep = kept.map(({ t }, k) => {
-    const s = t.samples;
-    const on = new Uint8Array(s.count);
-    const end = t.presentEnd;
-    for (let i = 0; i < s.count; i++) {
-      const p = pts[k][i];
-      if (end !== undefined && p >= end - 1e-9) continue;
-      if (t === vt) on[i] = i >= firstKey && p >= cut - 1e-9 ? 1 : 0;
-      else on[i] = p + s.duration[i] / t.timescale > cut + 1e-9 ? 1 : 0;
-    }
-    return on;
-  });
-  let base = 0;
-  kept.forEach((_, k) => keep[k].forEach((on, i) => on && (base = Math.min(base, pts[k][i]))));
-  const ms = (s: number) => Math.round((s - base) * 1000);
-
-  // Blocks in decode order per track, merged across tracks by decode time.
-  type Out = { k: number; i: number; time: number; dts: number; key: boolean };
-  const queues = kept.map(({ t }, k) => {
-    const list: Out[] = [];
-    const s = t.samples;
-    for (let i = 0; i < s.count; i++) {
-      if (!keep[k][i]) continue;
-      const dts = (s.dts[i] - t.mediaStart) / t.timescale + t.emptyStart;
-      list.push({ k, i, time: ms(pts[k][i]), dts, key: t.kind !== "video" || !!s.key[i] });
-    }
-    return list;
-  });
-  const order: Out[] = [];
-  const at = queues.map(() => 0);
-  for (;;) {
-    let pick = -1;
-    for (let k = 0; k < queues.length; k++) if (at[k] < queues[k].length && (pick < 0 || queues[k][at[k]].dts < queues[pick][at[pick]].dts)) pick = k;
-    if (pick < 0) break;
-    order.push(queues[pick][at[pick]++]);
-  }
-
-  // Clusters: a new one at a video keyframe once the current one is long enough.
-  const groups: Out[][] = [];
-  let cur: Out[] = [];
-  let curBytes = 0;
-  let curStart = 0;
-  let lo = 0;
-  let hi = 0;
-  const vIndex = kept.indexOf(video);
-  for (const b of order) {
-    const size = kept[b.k].t.samples.size[b.i];
-    const isVideoKey = b.k === vIndex && b.key;
-    const tooFar = cur.length && (Math.max(hi, b.time) - Math.min(lo, b.time) > 30000);
-    if (!cur.length || tooFar || curBytes + size > CLUSTER_BYTES || (isVideoKey && b.dts - curStart >= CLUSTER_SPAN)) {
-      if (cur.length) groups.push(cur);
-      cur = [];
-      curBytes = 0;
-      curStart = b.dts;
-      lo = hi = b.time;
-    }
-    cur.push(b);
-    curBytes += size;
-    lo = Math.min(lo, b.time);
-    hi = Math.max(hi, b.time);
-  }
-  if (cur.length) groups.push(cur);
-
-  // Each track's last frame (by time) says how long it lasts, since nothing follows it.
-  const lastOf = kept.map(() => -1);
-  for (const b of order) if (lastOf[b.k] < 0 || b.time >= order[lastOf[b.k]].time) lastOf[b.k] = order.indexOf(b);
-  const lastSet = new Set(lastOf.filter((i) => i >= 0).map((i) => order[i]));
-  const prevVideo = new Map<Out, number>();
-  {
-    let prev: number | null = null;
-    for (const b of order) {
-      if (b.k !== vIndex) continue;
-      if (prev !== null) prevVideo.set(b, prev);
-      prev = b.time;
-    }
-  }
-  let duration = 0;
-  const clusters: SegmentCluster[] = groups.map((g) => {
-    const time = Math.min(...g.map((b) => b.time));
-    const body: (Blob | Uint8Array)[] = [];
-    let size = 0;
-    for (const b of g) {
-      const t = kept[b.k].t;
-      const offset = t.samples.offset[b.i];
-      const n = t.samples.size[b.i];
-      const rel = b.time - time;
-      const dur = (t.samples.duration[b.i] / t.timescale) * 1000;
-      let head: Uint8Array;
-      if (lastSet.has(b)) {
-        const blockHead = [0x80 | kept[b.k].n, (rel >> 8) & 0xff, rel & 0xff, 0];
-        const extra = [uintEl(ID.BlockDuration, Math.max(1, Math.round(dur)))];
-        if (!b.key) {
-          const ref = Math.max(-32768, Math.min(-1, (prevVideo.get(b) ?? b.time - 1) - b.time));
-          extra.push(el(ID.ReferenceBlock, Uint8Array.of((ref >> 8) & 0xff, ref & 0xff)));
-        }
-        const after = concat(...extra);
-        const blockSize = 4 + n;
-        const blockHeader = concat([0xa1], sizeBytes(blockSize), blockHead);
-        head = concat([0xa0], sizeBytes(blockHeader.length + n + after.length), blockHeader);
-        body.push(head, file.slice(offset, offset + n), after);
-        size += head.length + n + after.length;
-      } else {
-        head = concat([0xa3], sizeBytes(4 + n), [0x80 | kept[b.k].n, (rel >> 8) & 0xff, rel & 0xff, b.key ? 0x80 : 0]);
-        body.push(head, file.slice(offset, offset + n));
-        size += head.length + n;
-      }
-      duration = Math.max(duration, b.time + dur);
-    }
-    const cueAt = g[0].k === vIndex && g[0].key ? g[0] : null;
-    return { time, body, size, cue: cueAt ? { time: cueAt.time, track: video.n } : null };
-  });
-
-  const tracks = el(
-    ID.Tracks,
-    concat(
-      ...kept.map(({ t, entry, n }) => {
-        const d = t.samples.duration;
-        const constant = t.samples.count > 1 && d.every((x) => x === d[0]) ? Math.round((d[0] / t.timescale) * 1e9) : 0;
-        return trackEntry(n, t, entry, constant);
-      }),
-    ),
-  );
-  const info: Uint8Array[] = [uintEl(ID.TimecodeScale, 1_000_000), floatEl(ID.Duration, duration)];
-  if (keepTags && m.created > EPOCH_GAP) {
-    let v = (m.created - EPOCH_GAP) * 1e9;
-    const b = new Uint8Array(8);
-    for (let i = 7; i >= 0; i--) {
-      b[i] = v % 256;
-      v = Math.floor(v / 256);
-    }
-    info.push(el(ID.DateUTC, b));
-  }
-  info.push(strEl(ID.MuxingApp, "Tulyra"), strEl(ID.WritingApp, "Tulyra"));
-  const rotation = matrixRotation(vt.tkhd.matrix);
-  const blob = writeSegment({ ebml: EBML_HEAD, info: el(ID.Info, concat(...info)), tracks, extra: [], clusters, type: "video/x-matroska" });
-  return { blob, left, rotation: rotation || undefined };
+  const blob = writeMkv(file, kept, { doc: "matroska", created: m.created, keepTags });
+  return { blob, left, rotation: src.rotation || undefined };
 }

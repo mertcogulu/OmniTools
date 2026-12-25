@@ -117,6 +117,8 @@ const videoTool = (id: string, slug: string, icon: ToolDefinition["icon"], input
 const VIDEO_TESTS = ["tests/unit/video-container.test.ts", "tests/e2e/video-tools.spec.ts"];
 const REMUX_TESTS = ["tests/unit/video-remux.test.ts", "tests/e2e/video-remux.spec.ts"];
 const CROSS_TESTS = ["tests/unit/video-cross.test.ts", "tests/e2e/video-cross.spec.ts"];
+const TRANSCODE_TESTS = ["tests/unit/video-transcode.test.ts", "tests/e2e/video-transcode.spec.ts"];
+const TRANSCODE_ENGINE: ToolDefinition["engine"] = { library: "WebCodecs (browser) · Tulyra MP4 and Matroska muxer", license: "Web standard · Own code (project license)", worker: true };
 const REMUX_ENGINE: ToolDefinition["engine"] = { library: "Tulyra MP4 and Matroska remuxer", license: "Own code (project license)", worker: true };
 const remuxIn = (kinds: FileInputSpec["kinds"], extensions: string[], mimeTypes: string[]): FileInputSpec => ({
   type: "files",
@@ -129,6 +131,9 @@ const remuxIn = (kinds: FileInputSpec["kinds"], extensions: string[], mimeTypes:
   maxTotalBytes: 8 * 1024 * MB,
 });
 const ANY_REMUX = remuxIn(["mp4", "mov", "webm", "mkv"], [".mp4", ".m4v", ".mov", ".3gp", ".webm", ".mkv"], ["video/mp4", "video/quicktime", "video/3gpp", "video/webm", "video/x-matroska", "video/matroska"]);
+/** Re-encoding keeps the new file in memory, so the limit is lower than for remuxing. */
+const transcodeIn = (kinds: FileInputSpec["kinds"], extensions: string[], mimeTypes: string[]): FileInputSpec => ({ ...remuxIn(kinds, extensions, mimeTypes), maxFileBytes: 4 * 1024 * MB, maxTotalBytes: 4 * 1024 * MB });
+const ANY_TRANSCODE = transcodeIn(["mp4", "mov", "webm", "mkv"], [".mp4", ".m4v", ".mov", ".3gp", ".webm", ".mkv"], ["video/mp4", "video/quicktime", "video/3gpp", "video/webm", "video/x-matroska", "video/matroska"]);
 const SAME_VIDEO_OUT: ToolDefinition["output"] = { type: "file", mimeType: "video/mp4", extension: ".mp4/.mov/.webm/.mkv" };
 const BROWSER_VIDEO: ToolDefinition["engine"] = { library: "HTML video, Canvas API (browser)", license: "Web standard", worker: false };
 const imageToolTests = (slug: string) => ["tests/unit/image-geometry.test.ts", `tests/e2e/${slug}.spec.ts`];
@@ -1260,6 +1265,11 @@ export const TOOLS: readonly ToolDefinition[] = [
   videoTool("T131", "mp4-to-mov", "ArrowRightLeft", remuxIn(["mp4"], [".mp4", ".m4v"], ["video/mp4"]), { type: "file", mimeType: "video/quicktime", extension: ".mov" }, REMUX_ENGINE, ["mov-to-mp4", "inspect-video-metadata", "trim-video", "rotate-video"], REMUX_TESTS),
   videoTool("T128", "mkv-to-mp4", "ArrowRightLeft", remuxIn(["mkv", "webm"], [".mkv", ".webm"], ["video/x-matroska", "video/webm"]), { type: "file", mimeType: "video/mp4", extension: ".mp4" }, REMUX_ENGINE, ["mp4-to-mkv", "mov-to-mp4", "inspect-video-metadata", "trim-video"], CROSS_TESTS),
   videoTool("T133", "mp4-to-mkv", "ArrowRightLeft", remuxIn(["mp4", "mov"], [".mp4", ".m4v", ".mov"], ["video/mp4", "video/quicktime"]), { type: "file", mimeType: "video/x-matroska", extension: ".mkv" }, REMUX_ENGINE, ["mkv-to-mp4", "mp4-to-mov", "inspect-video-metadata", "mute-video"], CROSS_TESTS),
+  videoTool("T134", "compress-video", "Minimize2", ANY_TRANSCODE, SAME_VIDEO_OUT, TRANSCODE_ENGINE, ["resize-video", "trim-video", "mute-video", "inspect-video-metadata"], TRANSCODE_TESTS),
+  videoTool("T140", "resize-video", "Scaling", ANY_TRANSCODE, SAME_VIDEO_OUT, TRANSCODE_ENGINE, ["compress-video", "flip-video", "rotate-video", "trim-video"], TRANSCODE_TESTS),
+  videoTool("T139", "flip-video", "FlipHorizontal2", ANY_TRANSCODE, SAME_VIDEO_OUT, TRANSCODE_ENGINE, ["rotate-video", "resize-video", "compress-video", "trim-video"], TRANSCODE_TESTS),
+  videoTool("T129", "webm-to-mp4", "ArrowRightLeft", transcodeIn(["webm", "mkv"], [".webm", ".mkv"], ["video/webm", "video/x-matroska", "video/matroska"]), { type: "file", mimeType: "video/mp4", extension: ".mp4" }, TRANSCODE_ENGINE, ["mkv-to-mp4", "mp4-to-webm", "compress-video", "inspect-video-metadata"], TRANSCODE_TESTS),
+  videoTool("T130", "mp4-to-webm", "ArrowRightLeft", transcodeIn(["mp4", "mov"], [".mp4", ".m4v", ".mov"], ["video/mp4", "video/quicktime"]), { type: "file", mimeType: "video/webm", extension: ".webm" }, TRANSCODE_ENGINE, ["webm-to-mp4", "mp4-to-mkv", "compress-video", "inspect-video-metadata"], TRANSCODE_TESTS),
   {
     ...audioTool("T174", "edit-audio-metadata", "Tags", ["mp3", "flac", "wav"], ["audio-waveform-viewer", "trim-audio", "mp3-to-wav", "normalize-volume"]),
     privacyVerified: true, // tests/e2e/audio-tags.spec.ts
