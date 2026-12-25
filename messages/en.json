@@ -24774,6 +24774,97 @@
         "err_drm": "{name} is protected with DRM, so it can't be converted.",
         "err_corrupt": "{name} could not be read. It may be damaged."
       }
+    },
+    "qr-code-reader": {
+      "name": "QR code reader",
+      "short": "Read a QR code from a picture or screenshot.",
+      "metaTitle": "QR code reader — scan QR codes from images in your browser, free and private",
+      "metaDescription": "Read QR codes from photos, screenshots and pasted images in your browser: links, Wi-Fi networks, contacts, events, emails and text. Nothing is uploaded.",
+      "keywords": [
+        "qr code reader",
+        "scan qr code from image",
+        "qr code scanner online",
+        "read qr code from screenshot",
+        "decode qr code"
+      ],
+      "howTo": [
+        "Drop or choose a picture with a QR code, or paste a screenshot (Ctrl+V or ⌘V).",
+        "See what the code holds: a link, a Wi-Fi network, a contact, an event or text.",
+        "Copy the text, open the link, or save the contact or event to your phone or calendar."
+      ],
+      "faq": [
+        {
+          "q": "Is my picture uploaded?",
+          "a": "No. The picture is read and the code is decoded by this page on your device; nothing is sent anywhere, and it works offline once loaded."
+        },
+        {
+          "q": "Can it use my camera?",
+          "a": "No. This site doesn't ask for camera access. Take a photo or a screenshot and open it here instead."
+        },
+        {
+          "q": "Why isn't the code found?",
+          "a": "Codes that are blurred, very small in the picture, cut off, or bent over a curved surface can't always be read. Crop the picture closer to the code, take it straight on in even light, and keep a little margin around it."
+        },
+        {
+          "q": "Is it safe to open the link?",
+          "a": "The page never opens anything on its own: it shows the address first, so you can check where a code leads before you click. Be careful with codes from unknown sources."
+        },
+        {
+          "q": "Which codes does it read?",
+          "a": "Standard QR codes of every size (versions 1 to 40) and error-correction level, including mirrored and light-on-dark ones. Micro QR, rMQR and other barcodes are not read."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Drop a picture with a QR code here",
+        "addFile": "Choose picture",
+        "hint": "PNG, JPG, WebP, GIF or BMP, up to 50 MB. You can also paste a screenshot.",
+        "pasteNote": "Tip: copy a screenshot and paste it on this page (Ctrl+V or ⌘V).",
+        "pasted": "Pasted image",
+        "reading": "Reading the code…",
+        "imageAlt": "Picture: {name}",
+        "notImage": "{name} isn't a picture this browser can open.",
+        "noneTitle": "No QR code could be read in this picture.",
+        "noneTip1": "Crop the picture closer to the code, or use a sharper one.",
+        "noneTip2": "Take it straight on, in even light, with no glare across the code.",
+        "noneTip3": "Keep a light margin around the code; a cut-off code can't be read.",
+        "copyText": "Copy text",
+        "saveText": "Save as text",
+        "info": "Version {version} ({size}×{size} modules) · error correction {level} · {chars} characters",
+        "corrected": "{count} damaged codewords corrected",
+        "sequence": "part {part} of {total}",
+        "kind_url": "Link",
+        "kind_wifi": "Wi-Fi network",
+        "kind_email": "Email",
+        "kind_phone": "Phone number",
+        "kind_sms": "Text message",
+        "kind_geo": "Place",
+        "kind_vcard": "Contact",
+        "kind_event": "Calendar event",
+        "kind_text": "Text",
+        "openLink": "Open link",
+        "linkNote": "Check the address before you open it. Opens in a new tab.",
+        "wifiName": "Network name",
+        "wifiPassword": "Password",
+        "wifiSecurity": "Security",
+        "wifiOpen": "None (open network)",
+        "wifiHidden": "Hidden network",
+        "yes": "Yes",
+        "emailTo": "To",
+        "emailSubject": "Subject",
+        "emailBody": "Message",
+        "phone": "Phone",
+        "smsMessage": "Message",
+        "geoPlace": "Coordinates",
+        "contactName": "Name",
+        "contactOrg": "Organization",
+        "contactEmail": "Email",
+        "saveContact": "Save contact (.vcf)",
+        "eventTitle": "Title",
+        "eventStart": "Starts",
+        "eventEnd": "Ends",
+        "eventPlace": "Location",
+        "saveEvent": "Save event (.ics)"
+      }
     }
   }
 }

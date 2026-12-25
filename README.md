@@ -132,6 +132,7 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **XLSX to ODS, ODS to XLSX** | ✅ released |
 | **FB2 to EPUB** | ✅ released |
 | **MOBI to EPUB** | ✅ released |
+| **QR code reader** | ✅ released |
 | **Add handwritten signature to PDF** | ✅ released |
 | **Compress PDF** | ✅ released |
 | **Repair PDF** | ✅ released |
@@ -141,7 +142,7 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **409** (PDF, PDF conversion, images, audio, video, office documents, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **91**.
+Released tools: **410** (PDF, PDF conversion, images, audio, video, office documents, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **90**.
 
 | Tool | What it does |
 |---|---|
@@ -179,6 +180,7 @@ Released tools: **409** (PDF, PDF conversion, images, audio, video, office docum
 | Word counter | Words, characters, sentences, paragraphs and reading time, in any language |
 | JSON formatter | Format, minify, sort keys, validate; exact error line and column; numbers kept exactly |
 | QR code generator | Text, links, Wi-Fi, e-mail, phone, SMS, contacts, calendar events; error correction, colours; PNG and SVG; static codes |
+| QR code reader | Reads QR codes from photos, screenshots and pasted images with our own decoder: every version and error-correction level, turned, tilted, mirrored or light-on-dark; shows links, Wi-Fi, contacts, events, e-mail, SMS, phone and places, with .vcf and .ics saving; no camera |
 | Wi-Fi, vCard, e-mail, SMS, phone and calendar QR generators | One content type each: join a network, save a contact (vCard 3.0), open a pre-filled e-mail or SMS, call a number, add an event (all-day too) |
 | EAN-13, UPC-A and Code 128 barcode generators | Check digit added or verified; Code 128 packs digit runs; bar width and height; text on or off; PNG and SVG |
 | vCard file generator | vCard 3.0 (.vcf) with name, phones, e-mail, company, website, address, birthday and note; UTF-8, folded lines |

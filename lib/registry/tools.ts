@@ -1587,6 +1587,20 @@ export const TOOLS: readonly ToolDefinition[] = [
     tests: ["tests/unit/text-tools.test.ts", "tests/e2e/qr-code-generator.spec.ts"],
   },
   {
+    id: "T327",
+    slug: "qr-code-reader",
+    category: "qr-generators",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/qr-code-reader.spec.ts
+    icon: "ScanQrCode",
+    input: imageFiles(["jpeg", "png", "webp", "gif", "bmp"], 1),
+    output: { type: "report" },
+    engine: { library: "Tulyra QR decoder (ISO/IEC 18004)", license: "Own code (project license)", worker: false },
+    related: ["qr-code-generator", "wi-fi-qr-generator", "vcard-qr-generator", "calendar-qr-generator"],
+    tests: ["tests/unit/qr-decode.test.ts", "tests/e2e/qr-code-reader.spec.ts"],
+  },
+  {
     id: "T334",
     slug: "ean-13-barcode-generator",
     category: "qr-generators",
