@@ -18,11 +18,11 @@ import { ToolError, type ToolErrorCode } from "@/lib/validation/errors";
 import { sanitizeFileName } from "@/lib/validation/files";
 import { sniffBlob } from "@/lib/validation/signatures";
 import type { ToolUiProps } from "@/tools/types";
-import { duration, encodeWav, fade, formatTime, normalize, parseTime, peak, reverse, toDb, toMono, trim, waveform, type Audio, type FadeCurve, type WavFormat } from "./audio";
+import { duration, encodeWav, fade, formatTime, normalize, parseTime, peak, removeSilence, reverse, silentSpans, toDb, toMono, trim, waveform, type Audio, type FadeCurve, type WavFormat } from "./audio";
 import type { AudioKind } from "./audio-info";
 
-type Ui = Record<string, string>;
-type Mode = "convert" | "trim" | "fade" | "reverse" | "mono" | "normalize" | "rate";
+export type Ui = Record<string, string>;
+type Mode = "convert" | "trim" | "fade" | "reverse" | "mono" | "normalize" | "rate" | "silence";
 
 const MODES: Record<string, Mode> = {
   "mp3-to-wav": "convert",
@@ -32,8 +32,12 @@ const MODES: Record<string, Mode> = {
   "convert-stereo-to-mono": "mono",
   "normalize-volume": "normalize",
   "change-audio-sample-rate": "rate",
+  "remove-audio-silence": "silence",
 };
-const SUFFIX: Record<Mode, string> = { convert: "", trim: "-trimmed", fade: "-faded", reverse: "-reversed", mono: "-mono", normalize: "-normalized", rate: "" };
+const SUFFIX: Record<Mode, string> = { convert: "", trim: "-trimmed", fade: "-faded", reverse: "-reversed", mono: "-mono", normalize: "-normalized", rate: "", silence: "-no-silence" };
+const THRESHOLDS = [-60, -50, -40, -30];
+const MIN_SILENCE = [0.3, 0.5, 1, 2];
+const KEEP = [0, 0.1, 0.25, 0.5];
 const RATES = [8000, 11025, 16000, 22050, 32000, 44100, 48000, 88200, 96000];
 const TARGETS = [-0.1, -1, -3, -6];
 const AUDIO_KINDS: AudioKind[] = ["mp3", "wav", "ogg", "flac"];
@@ -41,10 +45,10 @@ const AUDIO_KINDS: AudioKind[] = ["mp3", "wav", "ogg", "flac"];
 type Loaded = { kind: "idle"; error?: ToolErrorCode } | { kind: "reading" } | { kind: "ready"; audio: Audio };
 type Result = { url: string; name: string; size: number; note?: string };
 
-const formatNumber = (n: number, locale: string) => new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(n);
-const stem = (file: File) => file.name.replace(/\.[a-z0-9]{2,5}$/i, "") || "audio";
+export const formatNumber = (n: number, locale: string) => new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(n);
+export const stem = (file: File) => file.name.replace(/\.[a-z0-9]{2,5}$/i, "") || "audio";
 
-function useAudioFile(slug: string, input: FileInputSpec) {
+export function useAudioFile(slug: string, input: FileInputSpec) {
   const [file, setFile] = useState<File | null>(null);
   const [state, setState] = useState<Loaded>({ kind: "idle" });
   const token = useRef(0);
@@ -84,7 +88,7 @@ function useAudioFile(slug: string, input: FileInputSpec) {
 }
 
 /** Waveform as SVG; for Trim, the part that is cut away is dimmed. */
-function Waveform({ audio, label, keep }: { audio: Audio; label: string; keep?: [number, number] }) {
+export function Waveform({ audio, label, keep, dim }: { audio: Audio; label: string; keep?: [number, number]; dim?: [number, number][] }) {
   const W = 600;
   const H = 96;
   const path = useMemo(() => {
@@ -100,6 +104,10 @@ function Waveform({ audio, label, keep }: { audio: Audio; label: string; keep?: 
     <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="bg-surface-2 h-24 w-full rounded-lg" role="img" aria-label={label} data-testid="au-waveform">
       <line x1="0" x2={W} y1={H / 2} y2={H / 2} stroke="var(--color-border)" strokeWidth="1" />
       <path d={path} stroke="var(--color-accent)" strokeWidth="1" fill="none" />
+      {dim?.map(([x0, x1], i) => {
+        const n = audio.channels[0]!.length;
+        return <rect key={i} x={(x0 / n) * W} y="0" width={Math.max(0.5, ((x1 - x0) / n) * W)} height={H} fill="var(--color-surface)" opacity="0.75" />;
+      })}
       {keep && (
         <>
           <rect x="0" y="0" width={a} height={H} fill="var(--color-surface)" opacity="0.75" />
@@ -110,7 +118,7 @@ function Waveform({ audio, label, keep }: { audio: Audio; label: string; keep?: 
   );
 }
 
-function Choice<T extends string | number>({ label, value, options, onChange, testId }: { label: string; value: T; options: { value: T; label: string }[]; onChange: (v: T) => void; testId: string }) {
+export function Choice<T extends string | number>({ label, value, options, onChange, testId }: { label: string; value: T; options: { value: T; label: string }[]; onChange: (v: T) => void; testId: string }) {
   const id = useId();
   return (
     <div>
@@ -128,7 +136,7 @@ function Choice<T extends string | number>({ label, value, options, onChange, te
   );
 }
 
-function TimeField({ label, hint, value, onChange, invalid, testId }: { label: string; hint: string; value: string; onChange: (v: string) => void; invalid: boolean; testId: string }) {
+export function TimeField({ label, hint, value, onChange, invalid, testId }: { label: string; hint: string; value: string; onChange: (v: string) => void; invalid: boolean; testId: string }) {
   const id = useId();
   return (
     <div>
@@ -158,6 +166,10 @@ export function AudioEditTool({ slug, input, messages }: ToolUiProps<FileInputSp
   const [curve, setCurve] = useState<FadeCurve>("linear");
   const [target, setTarget] = useState(-1);
   const [rate, setRate] = useState(44100);
+  const [threshold, setThreshold] = useState(-50);
+  const [minSilence, setMinSilence] = useState(0.5);
+  const [keepPad, setKeepPad] = useState(0.1);
+  const [edgesOnly, setEdgesOnly] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<ToolErrorCode | null>(null);
   const [result, setResult] = useState<Result | null>(null);
@@ -191,7 +203,9 @@ export function AudioEditTool({ slug, input, messages }: ToolUiProps<FileInputSp
   const fadeOutS = Number(fadeOut.replace(",", "."));
   const fadeOk = Number.isFinite(fadeInS) && Number.isFinite(fadeOutS) && fadeInS >= 0 && fadeOutS >= 0 && fadeInS + fadeOutS > 0 && fadeInS <= len && fadeOutS <= len;
   const peakDb = useMemo(() => (audio ? toDb(peak(audio)) : -Infinity), [audio]);
-  const valid = mode === "trim" ? trimOk : mode === "fade" ? fadeOk : true;
+  const spans = useMemo(() => (audio && mode === "silence" ? silentSpans(audio, threshold, minSilence) : []), [audio, mode, threshold, minSilence]);
+  const silentFrames = spans.reduce((n, [x0, x1]) => n + x1 - x0, 0);
+  const valid = mode === "trim" ? trimOk : mode === "fade" ? fadeOk : mode === "silence" ? spans.length > 0 : true;
 
   const dbText = (db: number) => {
     if (!Number.isFinite(db)) return "−∞";
@@ -219,6 +233,10 @@ export function AudioEditTool({ slug, input, messages }: ToolUiProps<FileInputSp
         const r = normalize(audio, target);
         out = r.audio;
         note = format(ui.gainInfo!, { gain: (r.gainDb >= 0 ? "+" : "−") + formatNumber(Math.abs(Math.round(r.gainDb * 10) / 10), locale) });
+      } else if (mode === "silence") {
+        const r = removeSilence(audio, spans, keepPad, edgesOnly);
+        out = r.audio;
+        note = format(ui.removedInfo!, { length: formatTime(r.removed / audio.sampleRate) });
       } else if (mode === "rate") {
         const { resample } = await import("./decode");
         out = await resample(audio, rate);
@@ -266,7 +284,7 @@ export function AudioEditTool({ slug, input, messages }: ToolUiProps<FileInputSp
           <p className="text-muted text-sm" data-testid="au-info">
             {format(ui.info!, { duration: formatTime(len), channels: channelsText(audio.channels.length), rate: formatNumber(audio.sampleRate, locale), peak: dbText(peakDb) })}
           </p>
-          <Waveform audio={audio} label={ui.waveform!} keep={mode === "trim" && trimOk ? [startS!, endS!] : undefined} />
+          <Waveform audio={audio} label={ui.waveform!} keep={mode === "trim" && trimOk ? [startS!, endS!] : undefined} dim={mode === "silence" ? spans : undefined} />
 
           <div className="grid gap-4 sm:grid-cols-2">
             {mode === "trim" && (
@@ -288,6 +306,26 @@ export function AudioEditTool({ slug, input, messages }: ToolUiProps<FileInputSp
                     {format(ui.badFade!, { max: formatTime(len) })}
                   </p>
                 )}
+              </>
+            )}
+            {mode === "silence" && (
+              <>
+                <Choice label={ui.threshold!} value={threshold} onChange={setThreshold} testId="au-threshold" options={THRESHOLDS.map((t) => ({ value: t, label: `${dbText(t)} dBFS` }))} />
+                <Choice label={ui.minSilence!} value={minSilence} onChange={setMinSilence} testId="au-min-silence" options={MIN_SILENCE.map((t) => ({ value: t, label: format(ui.seconds!, { n: formatNumber(t, locale) }) }))} />
+                <Choice label={ui.keepPad!} value={keepPad} onChange={setKeepPad} testId="au-keep-pad" options={KEEP.map((t) => ({ value: t, label: format(ui.seconds!, { n: formatNumber(t, locale) }) }))} />
+                <Choice
+                  label={ui.scope!}
+                  value={edgesOnly ? "edges" : "all"}
+                  onChange={(v) => setEdgesOnly(v === "edges")}
+                  testId="au-scope"
+                  options={[
+                    { value: "all", label: ui.scopeAll! },
+                    { value: "edges", label: ui.scopeEdges! },
+                  ]}
+                />
+                <p className="text-sm sm:col-span-2" aria-live="polite" data-testid="au-found">
+                  {spans.length ? format(ui.found!, { n: spans.length, length: formatTime(silentFrames / audio.sampleRate) }) : ui.foundNone}
+                </p>
               </>
             )}
             {mode === "normalize" && (

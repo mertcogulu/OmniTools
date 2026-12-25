@@ -20450,7 +20450,17 @@
         "addFile": "MP3 dosyası seç",
         "hint": "Bir MP3 dosyası, en fazla 100 MB.",
         "formats": "MP3",
-        "make": "WAV'a dönüştür"
+        "make": "WAV'a dönüştür",
+        "threshold": "Sessizlik şundan kısık",
+        "minSilence": "Kaldırılacak en kısa sessizlik",
+        "keepPad": "Her kenarda bırakılacak sessizlik",
+        "seconds": "{n} sn",
+        "scope": "Kaldır",
+        "scopeAll": "Tüm sessizlikler",
+        "scopeEdges": "Yalnızca başta ve sonda",
+        "found": "{n} sessiz bölüm bulundu, toplam {length} (yukarıda soluk).",
+        "foundNone": "Bu ayarlarla sessizlik bulunamadı.",
+        "removedInfo": "{length} sessizlik kaldırıldı."
       }
     },
     "trim-audio": {
@@ -20533,7 +20543,17 @@
         "addFile": "Ses dosyası seç",
         "hint": "Bir ses dosyası: MP3, WAV, OGG veya FLAC, en fazla 100 MB.",
         "formats": "MP3, WAV, OGG veya FLAC",
-        "make": "Kırp"
+        "make": "Kırp",
+        "threshold": "Sessizlik şundan kısık",
+        "minSilence": "Kaldırılacak en kısa sessizlik",
+        "keepPad": "Her kenarda bırakılacak sessizlik",
+        "seconds": "{n} sn",
+        "scope": "Kaldır",
+        "scopeAll": "Tüm sessizlikler",
+        "scopeEdges": "Yalnızca başta ve sonda",
+        "found": "{n} sessiz bölüm bulundu, toplam {length} (yukarıda soluk).",
+        "foundNone": "Bu ayarlarla sessizlik bulunamadı.",
+        "removedInfo": "{length} sessizlik kaldırıldı."
       }
     },
     "fade-audio-in-and-out": {
@@ -20616,7 +20636,17 @@
         "addFile": "Ses dosyası seç",
         "hint": "Bir ses dosyası: MP3, WAV, OGG veya FLAC, en fazla 100 MB.",
         "formats": "MP3, WAV, OGG veya FLAC",
-        "make": "Efektleri ekle"
+        "make": "Efektleri ekle",
+        "threshold": "Sessizlik şundan kısık",
+        "minSilence": "Kaldırılacak en kısa sessizlik",
+        "keepPad": "Her kenarda bırakılacak sessizlik",
+        "seconds": "{n} sn",
+        "scope": "Kaldır",
+        "scopeAll": "Tüm sessizlikler",
+        "scopeEdges": "Yalnızca başta ve sonda",
+        "found": "{n} sessiz bölüm bulundu, toplam {length} (yukarıda soluk).",
+        "foundNone": "Bu ayarlarla sessizlik bulunamadı.",
+        "removedInfo": "{length} sessizlik kaldırıldı."
       }
     },
     "reverse-audio": {
@@ -20699,7 +20729,17 @@
         "addFile": "Ses dosyası seç",
         "hint": "Bir ses dosyası: MP3, WAV, OGG veya FLAC, en fazla 100 MB.",
         "formats": "MP3, WAV, OGG veya FLAC",
-        "make": "Ters çevir"
+        "make": "Ters çevir",
+        "threshold": "Sessizlik şundan kısık",
+        "minSilence": "Kaldırılacak en kısa sessizlik",
+        "keepPad": "Her kenarda bırakılacak sessizlik",
+        "seconds": "{n} sn",
+        "scope": "Kaldır",
+        "scopeAll": "Tüm sessizlikler",
+        "scopeEdges": "Yalnızca başta ve sonda",
+        "found": "{n} sessiz bölüm bulundu, toplam {length} (yukarıda soluk).",
+        "foundNone": "Bu ayarlarla sessizlik bulunamadı.",
+        "removedInfo": "{length} sessizlik kaldırıldı."
       }
     },
     "convert-stereo-to-mono": {
@@ -20782,7 +20822,17 @@
         "addFile": "Ses dosyası seç",
         "hint": "Bir ses dosyası: MP3, WAV, OGG veya FLAC, en fazla 100 MB.",
         "formats": "MP3, WAV, OGG veya FLAC",
-        "make": "Monoya çevir"
+        "make": "Monoya çevir",
+        "threshold": "Sessizlik şundan kısık",
+        "minSilence": "Kaldırılacak en kısa sessizlik",
+        "keepPad": "Her kenarda bırakılacak sessizlik",
+        "seconds": "{n} sn",
+        "scope": "Kaldır",
+        "scopeAll": "Tüm sessizlikler",
+        "scopeEdges": "Yalnızca başta ve sonda",
+        "found": "{n} sessiz bölüm bulundu, toplam {length} (yukarıda soluk).",
+        "foundNone": "Bu ayarlarla sessizlik bulunamadı.",
+        "removedInfo": "{length} sessizlik kaldırıldı."
       }
     },
     "normalize-volume": {
@@ -20865,7 +20915,17 @@
         "addFile": "Ses dosyası seç",
         "hint": "Bir ses dosyası: MP3, WAV, OGG veya FLAC, en fazla 100 MB.",
         "formats": "MP3, WAV, OGG veya FLAC",
-        "make": "Normalleştir"
+        "make": "Normalleştir",
+        "threshold": "Sessizlik şundan kısık",
+        "minSilence": "Kaldırılacak en kısa sessizlik",
+        "keepPad": "Her kenarda bırakılacak sessizlik",
+        "seconds": "{n} sn",
+        "scope": "Kaldır",
+        "scopeAll": "Tüm sessizlikler",
+        "scopeEdges": "Yalnızca başta ve sonda",
+        "found": "{n} sessiz bölüm bulundu, toplam {length} (yukarıda soluk).",
+        "foundNone": "Bu ayarlarla sessizlik bulunamadı.",
+        "removedInfo": "{length} sessizlik kaldırıldı."
       }
     },
     "change-audio-sample-rate": {
@@ -20948,7 +21008,312 @@
         "addFile": "Ses dosyası seç",
         "hint": "Bir ses dosyası: MP3, WAV, OGG veya FLAC, en fazla 100 MB.",
         "formats": "MP3, WAV, OGG veya FLAC",
-        "make": "Örnekleme hızını değiştir"
+        "make": "Örnekleme hızını değiştir",
+        "threshold": "Sessizlik şundan kısık",
+        "minSilence": "Kaldırılacak en kısa sessizlik",
+        "keepPad": "Her kenarda bırakılacak sessizlik",
+        "seconds": "{n} sn",
+        "scope": "Kaldır",
+        "scopeAll": "Tüm sessizlikler",
+        "scopeEdges": "Yalnızca başta ve sonda",
+        "found": "{n} sessiz bölüm bulundu, toplam {length} (yukarıda soluk).",
+        "foundNone": "Bu ayarlarla sessizlik bulunamadı.",
+        "removedInfo": "{length} sessizlik kaldırıldı."
+      }
+    },
+    "remove-audio-silence": {
+      "name": "Sesteki sessizliği kaldırma",
+      "short": "Bir ses dosyasındaki sessiz duraklamaları kesin veya yalnızca baştaki ve sondaki sessizliği kırpın.",
+      "metaTitle": "Sessizlik kaldırma — MP3, WAV, OGG veya FLAC'tan duraklamaları kesin, ücretsiz",
+      "metaDescription": "Bir kayıttaki sessiz bölümleri seçtiğiniz eşik ve en kısa süreyle bulup kaldırın ya da baştaki ve sondaki sessizliği kırpın. WAV çıkar, yükleme yok.",
+      "keywords": [
+        "sesten sessizliği kaldırma",
+        "sessizlik kesme",
+        "sessizlik kırpma",
+        "ses duraklamalarını silme",
+        "sessizlik silici"
+      ],
+      "howTo": [
+        "Bir ses dosyası seçin; sessiz bölümler dalga biçiminde soluk görünür.",
+        "Ne kadar kısık sesin sessizlik sayılacağını, kaldırılacak en kısa duraklamayı ve ne kadar bırakılacağını ayarlayın.",
+        "“Sessizliği kaldır”ı seçin, sonucu dinleyip indirin."
+      ],
+      "faq": [
+        {
+          "q": "Sesim yükleniyor mu?",
+          "a": "Hayır. Ses, tarayıcınızın Web Audio API'siyle cihazınızda çözülür ve düzenlenir. Dosya hiçbir yere gönderilmez."
+        },
+        {
+          "q": "Sessizlik nasıl algılanır?",
+          "a": "Ses 10 ms'lik pencerelerle ölçülür. Her pencere eşikten kısıksa ve bölüm seçtiğiniz en kısa süre kadar sürüyorsa sessizlik sayılır."
+        },
+        {
+          "q": "Kenarlarda neden biraz sessizlik bırakılır?",
+          "a": "Her duraklamayı tamamen kaldırmak aceleci duyulur ve kelimelerin sonunu kesebilir. Her kesimin iki yanında saniyenin onda biri kadar bırakmak konuşmayı doğal tutar."
+        },
+        {
+          "q": "Neden WAV?",
+          "a": "Tarayıcınız MP3, OGG ve FLAC'ı çözebilir ama yalnızca sıkıştırılmamış ses yazabilir; bu yüzden sonuçlar WAV dosyasıdır. Her yerde çalarlar ama daha büyüktürler: CD kalitesinde stereo için dakikada yaklaşık 10 MB."
+        },
+        {
+          "q": "Ses ne kadar uzun olabilir?",
+          "a": "48 kHz stereo için yaklaşık 20 dakika; mono veya daha düşük örnekleme hızlarında daha uzun. Daha uzun dosyalar, tarayıcıların (özellikle telefonlarda) güvenle ayırabileceğinden fazla bellek kullanır."
+        }
+      ],
+      "ui": {
+        "reading": "Ses çözülüyor…",
+        "info": "{duration} · {channels} · {rate} Hz · tepe {peak} dBFS",
+        "mono": "mono",
+        "stereo": "stereo",
+        "channelsN": "{n} kanal",
+        "waveform": "Sesin dalga biçimi",
+        "format": "WAV biçimi",
+        "f16": "16 bit PCM (her yerde çalar)",
+        "f24": "24 bit PCM",
+        "f32": "32 bit kayan nokta",
+        "start": "Başlangıç",
+        "end": "Bitiş",
+        "timeHint": "Saniye (75,5) veya dakika:saniye (1:15,5)",
+        "endHint": "En fazla {max}",
+        "keeps": "{length} ses kalır.",
+        "badTime": "Bitişten önce bir başlangıç girin; ikisi de 0:00.0 ile {max} arasında olsun.",
+        "fadeIn": "Açılış (saniye)",
+        "fadeOut": "Kapanış (saniye)",
+        "secondsHint": "Yok için 0",
+        "curve": "Geçiş biçimi",
+        "linear": "Doğrusal",
+        "smooth": "Yumuşak (S eğrisi)",
+        "badFade": "0 ile {max} arasında süreler girin; en az biri 0'dan büyük olsun.",
+        "target": "En yüksek tepe şu olsun",
+        "gainInfo": "Ses seviyesi {gain} dB değişti.",
+        "rate": "Yeni örnekleme hızı",
+        "current": "şu anki",
+        "alreadyMono": "Bu dosya zaten mono; sonuç aynı sesin WAV dosyasıdır.",
+        "sameRate": "Bu, dosyanın kendi örnekleme hızı; ses yalnızca WAV olarak yeniden yazılır.",
+        "working": "Hazırlanıyor…",
+        "ready": "Hazır: {size}",
+        "download": "WAV indir",
+        "preview": "Sonucu dinleyin",
+        "err_too_long": "Bu ses tarayıcıda düzenlemek için çok uzun. Sınır, 48 kHz stereo için yaklaşık 20 dakikadır (mono veya daha düşük hızlarda daha uzun).",
+        "err_decode": "Tarayıcınız bu dosyayı çözemedi. Dosya bozuk olabilir veya tarayıcınızın desteklemediği bir codec kullanıyor olabilir.",
+        "err_out_of_memory": "Tarayıcınızın belleği yetmedi. Daha kısa bir dosya deneyin.",
+        "threshold": "Sessizlik şundan kısık",
+        "minSilence": "Kaldırılacak en kısa sessizlik",
+        "keepPad": "Her kenarda bırakılacak sessizlik",
+        "seconds": "{n} sn",
+        "scope": "Kaldır",
+        "scopeAll": "Tüm sessizlikler",
+        "scopeEdges": "Yalnızca başta ve sonda",
+        "found": "{n} sessiz bölüm bulundu, toplam {length} (yukarıda soluk).",
+        "foundNone": "Bu ayarlarla sessizlik bulunamadı.",
+        "removedInfo": "{length} sessizlik kaldırıldı.",
+        "dropTitle": "Ses dosyasını buraya bırakın",
+        "addFile": "Ses dosyası seç",
+        "hint": "Bir ses dosyası: MP3, WAV, OGG veya FLAC, en fazla 100 MB.",
+        "formats": "MP3, WAV, OGG veya FLAC",
+        "make": "Sessizliği kaldır"
+      }
+    },
+    "generate-test-tone": {
+      "name": "Test tonu üretici",
+      "short": "Sinüs, kare, üçgen veya testere dişi tonları, taramalar ve beyaz gürültüyü WAV olarak üretin.",
+      "metaTitle": "Test tonu üretici — sinüs dalgası, tarama ve beyaz gürültü WAV, ücretsiz",
+      "metaDescription": "Hoparlör, kulaklık ve ses kontrolleri için test tonları üretin: sinüs, kare, üçgen, testere dişi, frekans taramaları ve beyaz gürültü; seçtiğiniz seviye ve hızda.",
+      "keywords": [
+        "ton üretici",
+        "sinüs dalgası üretici",
+        "test tonu",
+        "frekans taraması",
+        "beyaz gürültü üretici"
+      ],
+      "howTo": [
+        "Bir dalga biçimi ve frekansını ya da bir frekanstan diğerine taramayı seçin.",
+        "Süreyi, seviyeyi, örnekleme hızını ve kanalları ayarlayın.",
+        "“Ton üret”i seçin, düşük seste dinleyin ve WAV'ı indirin."
+      ],
+      "faq": [
+        {
+          "q": "Bir sunucuya bir şey gönderiliyor mu?",
+          "a": "Hayır. Ton tarayıcınızda hesaplanır ve cihazınıza WAV dosyası olarak kaydedilir."
+        },
+        {
+          "q": "Doğrusal mı, logaritmik tarama mı?",
+          "a": "Doğrusal tarama her hertz'e eşit süre ayırır; bu yüzden pes sesleri hızla geçer. Logaritmik tarama her oktava eşit süre ayırır; hoparlör ve işitme ölçümlerine uygundur."
+        },
+        {
+          "q": "Her uçta neden kısa bir geçiş var?",
+          "a": "Bir tonu aniden başlatmak veya durdurmak tık sesi çıkarır. Her uçtaki 5 ms'lik geçiş, tonu değiştirmeden bunu önler."
+        },
+        {
+          "q": "Ton ne kadar yüksek?",
+          "a": "Tepesi, dBFS cinsinden seçtiğiniz seviyeye ulaşır; 0, bir dosyanın taşıyabileceği en yüksek seviyedir. Sesi kısık başlatın: yüksek seviyede saf tonlar rahatsız edici olabilir, işitmeye ve hoparlörlere zarar verebilir."
+        }
+      ],
+      "ui": {
+        "volumeWarning": "Çalmadan önce sesi kısın: test tonları yüksek ve rahatsız edici olabilir.",
+        "shape": "Dalga biçimi",
+        "shape_sine": "Sinüs",
+        "shape_square": "Kare",
+        "shape_triangle": "Üçgen",
+        "shape_sawtooth": "Testere dişi",
+        "shape_noise": "Beyaz gürültü",
+        "frequency": "Frekans (Hz)",
+        "startFrequency": "Başlangıç frekansı (Hz)",
+        "endFrequency": "Bitiş frekansı (Hz)",
+        "freqHint": "1 ile {max} Hz arası",
+        "sweep": "Tarama",
+        "sweepNone": "Tarama yok",
+        "sweepLinear": "Doğrusal tarama",
+        "sweepLog": "Logaritmik tarama",
+        "length": "Süre (saniye)",
+        "lengthHint": "0,1 ile 600 saniye arası",
+        "level": "Tepe seviyesi",
+        "rate": "Örnekleme hızı",
+        "channels": "Kanallar",
+        "mono": "Mono",
+        "stereo": "Stereo",
+        "invalid": "1 ile {max} Hz arasında frekanslar ve 0,1 ile 600 saniye arasında bir süre girin.",
+        "make": "Ton üret",
+        "format": "WAV biçimi",
+        "f16": "16 bit PCM (her yerde çalar)",
+        "f24": "24 bit PCM",
+        "f32": "32 bit kayan nokta",
+        "ready": "Hazır: {size}",
+        "download": "WAV indir",
+        "preview": "Sonucu dinleyin"
+      }
+    },
+    "audio-waveform-viewer": {
+      "name": "Ses dalga biçimi görüntüleyici",
+      "short": "Bir ses dosyasının dalga biçimini, seviyelerini ve kırpılmasını görün; dalga biçimini resim olarak kaydedin.",
+      "metaTitle": "Ses dalga biçimi görüntüleyici — MP3, WAV, OGG veya FLAC dalga biçimi ve seviyeleri",
+      "metaDescription": "Her kanalın dalga biçimini süre, örnekleme hızı, tepe ve RMS seviyeleri ve kırpılmış örneklerle görün. Dalga biçimini PNG veya SVG olarak kaydedin. Hiçbir şey yüklenmez.",
+      "keywords": [
+        "ses dalga biçimi görüntüleyici",
+        "dalga biçimi oluşturucu",
+        "ses dalga formu",
+        "ses tepe seviyesi",
+        "dalga biçimi resmi"
+      ],
+      "howTo": [
+        "Bir ses dosyası seçin.",
+        "Seviyelerini okuyun ve her kanalın dalga biçimine bakın.",
+        "Resim gerekirse dalga biçimini PNG veya SVG olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Sesim yükleniyor mu?",
+          "a": "Hayır. Ses, tarayıcınızın Web Audio API'siyle cihazınızda çözülür ve düzenlenir. Dosya hiçbir yere gönderilmez."
+        },
+        {
+          "q": "Tepe ve RMS nedir?",
+          "a": "Tepe, en yüksek tek örnektir; dBFS cinsindendir (0, bir dosyanın taşıyabileceği en yüksek değerdir). RMS ortalama seviyedir ve sesin ne kadar yüksek duyulduğuna daha yakındır."
+        },
+        {
+          "q": "“Kırpılmış örnekler” ne demek?",
+          "a": "Tam ölçekteki örneklerdir. Birkaç tane zararsız olabilir; art arda çok sayıda olması genellikle kaydın fazla yüksek yapıldığını ve dalga biçiminin kesildiğini gösterir; bu da bozuk duyulur."
+        },
+        {
+          "q": "Ses ne kadar uzun olabilir?",
+          "a": "48 kHz stereo için yaklaşık 20 dakika; mono veya daha düşük örnekleme hızlarında daha uzun. Daha uzun dosyalar, tarayıcıların (özellikle telefonlarda) güvenle ayırabileceğinden fazla bellek kullanır."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Ses dosyasını buraya bırakın",
+        "addFile": "Ses dosyası seç",
+        "hint": "Bir ses dosyası: MP3, WAV, OGG veya FLAC, en fazla 100 MB.",
+        "formats": "MP3, WAV, OGG veya FLAC",
+        "reading": "Ses çözülüyor…",
+        "duration": "Süre",
+        "sampleRate": "Örnekleme hızı",
+        "channels": "Kanallar",
+        "peak": "Tepe",
+        "rms": "RMS",
+        "clipped": "Kırpılmış örnekler",
+        "clippedNote": "Bazı örnekler tam ölçekte; çok sayıdaysa kayıt bozuk duyulabilir.",
+        "left": "Sol",
+        "right": "Sağ",
+        "mono": "Mono",
+        "channelN": "Kanal {n}",
+        "channelLevels": "tepe {peak} · RMS {rms} dBFS",
+        "waveformOf": "Dalga biçimi: {channel}",
+        "downloadPng": "PNG indir",
+        "downloadSvg": "SVG indir",
+        "err_too_long": "Bu ses tarayıcıda düzenlemek için çok uzun. Sınır, 48 kHz stereo için yaklaşık 20 dakikadır (mono veya daha düşük hızlarda daha uzun).",
+        "err_decode": "Tarayıcınız bu dosyayı çözemedi. Dosya bozuk olabilir veya tarayıcınızın desteklemediği bir codec kullanıyor olabilir."
+      }
+    },
+    "merge-audio": {
+      "name": "Ses birleştirme",
+      "short": "Birkaç ses dosyasını isteğe bağlı boşluk veya geçişle tek dosyada birleştirin.",
+      "metaTitle": "Ses birleştir — MP3, WAV, OGG veya FLAC dosyalarını tek dosyada birleştirin, ücretsiz",
+      "metaDescription": "En fazla 20 ses dosyasını seçtiğiniz sırayla, arka arkaya, aralarında sessizlikle veya geçişle birleştirin. WAV çıkar. Tarayıcınızda çalışır: yükleme yok.",
+      "keywords": [
+        "ses birleştirme",
+        "ses dosyalarını birleştir",
+        "mp3 birleştirme",
+        "ses birleştirici",
+        "çevrimiçi mp3 birleştir"
+      ],
+      "howTo": [
+        "İki veya daha fazla ses dosyası ekleyip sıralayın.",
+        "Doğrudan mı, aralarında sessizlikle mi, yoksa geçişle mi birleştirileceğini seçin.",
+        "“Birleştir”i seçin, sonucu dinleyip indirin."
+      ],
+      "faq": [
+        {
+          "q": "Sesim yükleniyor mu?",
+          "a": "Hayır. Ses, tarayıcınızın Web Audio API'siyle cihazınızda çözülür ve düzenlenir. Dosya hiçbir yere gönderilmez."
+        },
+        {
+          "q": "Farklı örnekleme hızlarındaki dosyaları birleştirebilir miyim?",
+          "a": "Evet. Her dosya, tarayıcının yeniden örnekleyicisiyle ilk dosyanın örnekleme hızına dönüştürülür. Diğerleri stereo olduğunda mono dosyalar iki kanala kopyalanır."
+        },
+        {
+          "q": "Geçiş (crossfade) nedir?",
+          "a": "Bir dosyanın sonu kısılırken sonrakinin başı açılır; ikisi üst üste biner ve geçiş yumuşak olur. Eşit güç eğrisi, ses seviyesini geçiş boyunca sabit tutar."
+        },
+        {
+          "q": "Neden WAV?",
+          "a": "Tarayıcınız MP3, OGG ve FLAC'ı çözebilir ama yalnızca sıkıştırılmamış ses yazabilir; bu yüzden sonuçlar WAV dosyasıdır. Her yerde çalarlar ama daha büyüktürler: CD kalitesinde stereo için dakikada yaklaşık 10 MB."
+        },
+        {
+          "q": "Ses ne kadar uzun olabilir?",
+          "a": "48 kHz stereo için yaklaşık 20 dakika; mono veya daha düşük örnekleme hızlarında daha uzun. Daha uzun dosyalar, tarayıcıların (özellikle telefonlarda) güvenle ayırabileceğinden fazla bellek kullanır."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Ses dosyalarını buraya bırakın",
+        "addFile": "Ses dosyaları ekle",
+        "hint": "2 ile 20 dosya: MP3, WAV, OGG veya FLAC, her biri en fazla 100 MB.",
+        "formats": "MP3, WAV, OGG veya FLAC",
+        "reading": "Ses çözülüyor…",
+        "moveUp": "{name} yukarı taşı",
+        "moveDown": "{name} aşağı taşı",
+        "remove": "{name} kaldır",
+        "join": "Birleştirme",
+        "joinNone": "Arka arkaya",
+        "joinGap": "Dosyalar arasında sessizlik",
+        "joinCrossfade": "Geçiş (crossfade)",
+        "joinSeconds": "Saniye",
+        "gapHint": "En fazla 30 saniye",
+        "crossfadeHint": "En fazla {max} (en kısa dosya)",
+        "summary": "{n} dosya → {rate} Hz, {channels}.",
+        "mono": "mono",
+        "stereo": "stereo",
+        "format": "WAV biçimi",
+        "f16": "16 bit PCM (her yerde çalar)",
+        "f24": "24 bit PCM",
+        "f32": "32 bit kayan nokta",
+        "make": "Birleştir",
+        "working": "Hazırlanıyor…",
+        "ready": "Hazır: {size}",
+        "download": "WAV indir",
+        "preview": "Sonucu dinleyin",
+        "mergedInfo": "{n} dosya birleştirildi: {length}.",
+        "err_too_long": "Bu ses tarayıcıda düzenlemek için çok uzun. Sınır, 48 kHz stereo için yaklaşık 20 dakikadır (mono veya daha düşük hızlarda daha uzun).",
+        "err_decode": "Tarayıcınız bu dosyayı çözemedi. Dosya bozuk olabilir veya tarayıcınızın desteklemediği bir codec kullanıyor olabilir.",
+        "err_out_of_memory": "Tarayıcınızın belleği yetmedi. Daha kısa bir dosya deneyin."
       }
     }
   }

@@ -20450,7 +20450,17 @@
         "addFile": "Choose MP3 file",
         "hint": "One MP3 file, up to 100 MB.",
         "formats": "MP3",
-        "make": "Convert to WAV"
+        "make": "Convert to WAV",
+        "threshold": "Silence is quieter than",
+        "minSilence": "Shortest silence to remove",
+        "keepPad": "Silence to keep at each edge",
+        "seconds": "{n} s",
+        "scope": "Remove",
+        "scopeAll": "All silences",
+        "scopeEdges": "Only at the start and end",
+        "found": "{n} silent stretches found, {length} in total (dimmed above).",
+        "foundNone": "No silence found with these settings.",
+        "removedInfo": "Removed {length} of silence."
       }
     },
     "trim-audio": {
@@ -20533,7 +20543,17 @@
         "addFile": "Choose audio file",
         "hint": "One audio file: MP3, WAV, OGG or FLAC, up to 100 MB.",
         "formats": "MP3, WAV, OGG or FLAC",
-        "make": "Trim"
+        "make": "Trim",
+        "threshold": "Silence is quieter than",
+        "minSilence": "Shortest silence to remove",
+        "keepPad": "Silence to keep at each edge",
+        "seconds": "{n} s",
+        "scope": "Remove",
+        "scopeAll": "All silences",
+        "scopeEdges": "Only at the start and end",
+        "found": "{n} silent stretches found, {length} in total (dimmed above).",
+        "foundNone": "No silence found with these settings.",
+        "removedInfo": "Removed {length} of silence."
       }
     },
     "fade-audio-in-and-out": {
@@ -20616,7 +20636,17 @@
         "addFile": "Choose audio file",
         "hint": "One audio file: MP3, WAV, OGG or FLAC, up to 100 MB.",
         "formats": "MP3, WAV, OGG or FLAC",
-        "make": "Add fades"
+        "make": "Add fades",
+        "threshold": "Silence is quieter than",
+        "minSilence": "Shortest silence to remove",
+        "keepPad": "Silence to keep at each edge",
+        "seconds": "{n} s",
+        "scope": "Remove",
+        "scopeAll": "All silences",
+        "scopeEdges": "Only at the start and end",
+        "found": "{n} silent stretches found, {length} in total (dimmed above).",
+        "foundNone": "No silence found with these settings.",
+        "removedInfo": "Removed {length} of silence."
       }
     },
     "reverse-audio": {
@@ -20699,7 +20729,17 @@
         "addFile": "Choose audio file",
         "hint": "One audio file: MP3, WAV, OGG or FLAC, up to 100 MB.",
         "formats": "MP3, WAV, OGG or FLAC",
-        "make": "Reverse"
+        "make": "Reverse",
+        "threshold": "Silence is quieter than",
+        "minSilence": "Shortest silence to remove",
+        "keepPad": "Silence to keep at each edge",
+        "seconds": "{n} s",
+        "scope": "Remove",
+        "scopeAll": "All silences",
+        "scopeEdges": "Only at the start and end",
+        "found": "{n} silent stretches found, {length} in total (dimmed above).",
+        "foundNone": "No silence found with these settings.",
+        "removedInfo": "Removed {length} of silence."
       }
     },
     "convert-stereo-to-mono": {
@@ -20782,7 +20822,17 @@
         "addFile": "Choose audio file",
         "hint": "One audio file: MP3, WAV, OGG or FLAC, up to 100 MB.",
         "formats": "MP3, WAV, OGG or FLAC",
-        "make": "Convert to mono"
+        "make": "Convert to mono",
+        "threshold": "Silence is quieter than",
+        "minSilence": "Shortest silence to remove",
+        "keepPad": "Silence to keep at each edge",
+        "seconds": "{n} s",
+        "scope": "Remove",
+        "scopeAll": "All silences",
+        "scopeEdges": "Only at the start and end",
+        "found": "{n} silent stretches found, {length} in total (dimmed above).",
+        "foundNone": "No silence found with these settings.",
+        "removedInfo": "Removed {length} of silence."
       }
     },
     "normalize-volume": {
@@ -20865,7 +20915,17 @@
         "addFile": "Choose audio file",
         "hint": "One audio file: MP3, WAV, OGG or FLAC, up to 100 MB.",
         "formats": "MP3, WAV, OGG or FLAC",
-        "make": "Normalize"
+        "make": "Normalize",
+        "threshold": "Silence is quieter than",
+        "minSilence": "Shortest silence to remove",
+        "keepPad": "Silence to keep at each edge",
+        "seconds": "{n} s",
+        "scope": "Remove",
+        "scopeAll": "All silences",
+        "scopeEdges": "Only at the start and end",
+        "found": "{n} silent stretches found, {length} in total (dimmed above).",
+        "foundNone": "No silence found with these settings.",
+        "removedInfo": "Removed {length} of silence."
       }
     },
     "change-audio-sample-rate": {
@@ -20948,7 +21008,312 @@
         "addFile": "Choose audio file",
         "hint": "One audio file: MP3, WAV, OGG or FLAC, up to 100 MB.",
         "formats": "MP3, WAV, OGG or FLAC",
-        "make": "Change sample rate"
+        "make": "Change sample rate",
+        "threshold": "Silence is quieter than",
+        "minSilence": "Shortest silence to remove",
+        "keepPad": "Silence to keep at each edge",
+        "seconds": "{n} s",
+        "scope": "Remove",
+        "scopeAll": "All silences",
+        "scopeEdges": "Only at the start and end",
+        "found": "{n} silent stretches found, {length} in total (dimmed above).",
+        "foundNone": "No silence found with these settings.",
+        "removedInfo": "Removed {length} of silence."
+      }
+    },
+    "remove-audio-silence": {
+      "name": "Remove audio silence",
+      "short": "Cut out silent pauses from an audio file, or just trim silence at the ends.",
+      "metaTitle": "Remove audio silence — cut pauses from MP3, WAV, OGG or FLAC, free",
+      "metaDescription": "Find and remove silent stretches in a recording, with a threshold and minimum length you choose, or trim silence at the start and end. WAV out, no upload.",
+      "keywords": [
+        "remove silence from audio",
+        "cut silence",
+        "trim silence",
+        "remove pauses audio",
+        "silence remover"
+      ],
+      "howTo": [
+        "Choose an audio file; silent stretches are dimmed on its waveform.",
+        "Adjust how quiet counts as silence, the shortest pause to remove and how much to keep.",
+        "Choose “Remove silence”, listen to the result and download it."
+      ],
+      "faq": [
+        {
+          "q": "Is my audio uploaded?",
+          "a": "No. Your browser decodes and edits the audio on your device with the Web Audio API. The file is never sent anywhere."
+        },
+        {
+          "q": "How is silence detected?",
+          "a": "The audio is measured in 10 ms windows. A stretch counts as silence when every window is quieter than the threshold and the stretch lasts at least the shortest length you chose."
+        },
+        {
+          "q": "Why keep some silence at the edges?",
+          "a": "Removing every pause completely sounds rushed and can clip the ends of words. Keeping a tenth of a second on each side of a cut keeps speech natural."
+        },
+        {
+          "q": "Why WAV?",
+          "a": "Your browser can decode MP3, OGG and FLAC but can only write uncompressed audio, so results are WAV files. They play everywhere, but are larger: about 10 MB per minute of CD-quality stereo."
+        },
+        {
+          "q": "How long can the audio be?",
+          "a": "About 20 minutes of 48 kHz stereo, longer in mono or at lower sample rates. Longer files would use more memory than browsers, above all on phones, can safely give."
+        }
+      ],
+      "ui": {
+        "reading": "Decoding the audio…",
+        "info": "{duration} · {channels} · {rate} Hz · peak {peak} dBFS",
+        "mono": "mono",
+        "stereo": "stereo",
+        "channelsN": "{n} channels",
+        "waveform": "Waveform of the audio",
+        "format": "WAV format",
+        "f16": "16-bit PCM (plays everywhere)",
+        "f24": "24-bit PCM",
+        "f32": "32-bit float",
+        "start": "Start",
+        "end": "End",
+        "timeHint": "Seconds (75.5) or minutes:seconds (1:15.5)",
+        "endHint": "Up to {max}",
+        "keeps": "Keeps {length} of audio.",
+        "badTime": "Enter a start before the end, both between 0:00.0 and {max}.",
+        "fadeIn": "Fade in (seconds)",
+        "fadeOut": "Fade out (seconds)",
+        "secondsHint": "0 for none",
+        "curve": "Fade shape",
+        "linear": "Linear",
+        "smooth": "Smooth (S-curve)",
+        "badFade": "Enter fade lengths from 0 up to {max}, at least one above 0.",
+        "target": "Loudest peak becomes",
+        "gainInfo": "Volume changed by {gain} dB.",
+        "rate": "New sample rate",
+        "current": "current",
+        "alreadyMono": "This file is already mono; the result is the same audio as a WAV file.",
+        "sameRate": "This is the file's own sample rate; the audio is only rewritten as WAV.",
+        "working": "Working…",
+        "ready": "Ready: {size}",
+        "download": "Download WAV",
+        "preview": "Listen to the result",
+        "err_too_long": "This audio is too long to edit in the browser. The limit is about 20 minutes of 48 kHz stereo (longer in mono or at lower rates).",
+        "err_decode": "Your browser couldn't decode this file. It may be damaged, or use a codec your browser doesn't support.",
+        "err_out_of_memory": "Your browser ran out of memory. Try a shorter file.",
+        "threshold": "Silence is quieter than",
+        "minSilence": "Shortest silence to remove",
+        "keepPad": "Silence to keep at each edge",
+        "seconds": "{n} s",
+        "scope": "Remove",
+        "scopeAll": "All silences",
+        "scopeEdges": "Only at the start and end",
+        "found": "{n} silent stretches found, {length} in total (dimmed above).",
+        "foundNone": "No silence found with these settings.",
+        "removedInfo": "Removed {length} of silence.",
+        "dropTitle": "Drop an audio file here",
+        "addFile": "Choose audio file",
+        "hint": "One audio file: MP3, WAV, OGG or FLAC, up to 100 MB.",
+        "formats": "MP3, WAV, OGG or FLAC",
+        "make": "Remove silence"
+      }
+    },
+    "generate-test-tone": {
+      "name": "Test tone generator",
+      "short": "Generate sine, square, triangle or sawtooth tones, sweeps and white noise as WAV.",
+      "metaTitle": "Test tone generator — sine wave, sweep and white noise WAV, free",
+      "metaDescription": "Generate test tones for speakers, headphones and audio checks: sine, square, triangle, sawtooth, frequency sweeps and white noise, at the level and rate you choose.",
+      "keywords": [
+        "tone generator",
+        "sine wave generator",
+        "test tone",
+        "frequency sweep",
+        "white noise generator"
+      ],
+      "howTo": [
+        "Choose a waveform and its frequency, or a sweep from one frequency to another.",
+        "Set the length, level, sample rate and channels.",
+        "Choose “Generate tone”, listen at a low volume and download the WAV."
+      ],
+      "faq": [
+        {
+          "q": "Is anything sent to a server?",
+          "a": "No. The tone is calculated in your browser and saved as a WAV file on your device."
+        },
+        {
+          "q": "Linear or logarithmic sweep?",
+          "a": "A linear sweep spends equal time on every hertz, so it rushes through the low notes. A logarithmic sweep spends equal time on every octave, which suits measuring speakers and hearing."
+        },
+        {
+          "q": "Why is there a short fade at each end?",
+          "a": "Starting or stopping a tone abruptly makes a click. A 5 ms fade at each end prevents it without changing the tone."
+        },
+        {
+          "q": "How loud is the tone?",
+          "a": "Its peak reaches the level you choose in dBFS, where 0 is the loudest a file can hold. Start with your volume low: pure tones at high levels can be unpleasant and can harm hearing and speakers."
+        }
+      ],
+      "ui": {
+        "volumeWarning": "Turn your volume down before playing: test tones can be loud and unpleasant.",
+        "shape": "Waveform",
+        "shape_sine": "Sine",
+        "shape_square": "Square",
+        "shape_triangle": "Triangle",
+        "shape_sawtooth": "Sawtooth",
+        "shape_noise": "White noise",
+        "frequency": "Frequency (Hz)",
+        "startFrequency": "Start frequency (Hz)",
+        "endFrequency": "End frequency (Hz)",
+        "freqHint": "1 to {max} Hz",
+        "sweep": "Sweep",
+        "sweepNone": "No sweep",
+        "sweepLinear": "Linear sweep",
+        "sweepLog": "Logarithmic sweep",
+        "length": "Length (seconds)",
+        "lengthHint": "0.1 to 600 seconds",
+        "level": "Peak level",
+        "rate": "Sample rate",
+        "channels": "Channels",
+        "mono": "Mono",
+        "stereo": "Stereo",
+        "invalid": "Enter frequencies from 1 to {max} Hz and a length from 0.1 to 600 seconds.",
+        "make": "Generate tone",
+        "format": "WAV format",
+        "f16": "16-bit PCM (plays everywhere)",
+        "f24": "24-bit PCM",
+        "f32": "32-bit float",
+        "ready": "Ready: {size}",
+        "download": "Download WAV",
+        "preview": "Listen to the result"
+      }
+    },
+    "audio-waveform-viewer": {
+      "name": "Audio waveform viewer",
+      "short": "See an audio file's waveform, levels and clipping, and save the waveform as an image.",
+      "metaTitle": "Audio waveform viewer — see MP3, WAV, OGG or FLAC waveforms and levels",
+      "metaDescription": "View the waveform of each channel, with duration, sample rate, peak and RMS levels and clipped samples. Save the waveform as PNG or SVG. Nothing is uploaded.",
+      "keywords": [
+        "audio waveform viewer",
+        "waveform generator",
+        "see audio waveform",
+        "audio peak level",
+        "waveform image"
+      ],
+      "howTo": [
+        "Choose an audio file.",
+        "Read its levels and look at each channel's waveform.",
+        "Download the waveform as PNG or SVG if you need an image."
+      ],
+      "faq": [
+        {
+          "q": "Is my audio uploaded?",
+          "a": "No. Your browser decodes and edits the audio on your device with the Web Audio API. The file is never sent anywhere."
+        },
+        {
+          "q": "What are peak and RMS?",
+          "a": "Peak is the loudest single sample, in dBFS (0 is the most a file can hold). RMS is the average level, closer to how loud the audio sounds."
+        },
+        {
+          "q": "What does “clipped samples” mean?",
+          "a": "Samples at full scale. A few may be harmless; many in a row usually mean the recording was too loud and the waveform was cut off, which sounds distorted."
+        },
+        {
+          "q": "How long can the audio be?",
+          "a": "About 20 minutes of 48 kHz stereo, longer in mono or at lower sample rates. Longer files would use more memory than browsers, above all on phones, can safely give."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Drop an audio file here",
+        "addFile": "Choose audio file",
+        "hint": "One audio file: MP3, WAV, OGG or FLAC, up to 100 MB.",
+        "formats": "MP3, WAV, OGG or FLAC",
+        "reading": "Decoding the audio…",
+        "duration": "Duration",
+        "sampleRate": "Sample rate",
+        "channels": "Channels",
+        "peak": "Peak",
+        "rms": "RMS",
+        "clipped": "Clipped samples",
+        "clippedNote": "Some samples are at full scale; if there are many, the recording may sound distorted.",
+        "left": "Left",
+        "right": "Right",
+        "mono": "Mono",
+        "channelN": "Channel {n}",
+        "channelLevels": "peak {peak} · RMS {rms} dBFS",
+        "waveformOf": "Waveform: {channel}",
+        "downloadPng": "Download PNG",
+        "downloadSvg": "Download SVG",
+        "err_too_long": "This audio is too long to edit in the browser. The limit is about 20 minutes of 48 kHz stereo (longer in mono or at lower rates).",
+        "err_decode": "Your browser couldn't decode this file. It may be damaged, or use a codec your browser doesn't support."
+      }
+    },
+    "merge-audio": {
+      "name": "Merge audio",
+      "short": "Join several audio files into one, with optional gaps or crossfades.",
+      "metaTitle": "Merge audio — join MP3, WAV, OGG or FLAC files into one, free and private",
+      "metaDescription": "Join up to 20 audio files in the order you choose, back to back, with silence between them or with crossfades. WAV out. Runs in your browser: no upload.",
+      "keywords": [
+        "merge audio",
+        "join audio files",
+        "combine mp3",
+        "audio joiner",
+        "merge mp3 online"
+      ],
+      "howTo": [
+        "Add two or more audio files and put them in order.",
+        "Choose whether to join them directly, with silence between, or with crossfades.",
+        "Choose “Merge”, listen to the result and download it."
+      ],
+      "faq": [
+        {
+          "q": "Is my audio uploaded?",
+          "a": "No. Your browser decodes and edits the audio on your device with the Web Audio API. The file is never sent anywhere."
+        },
+        {
+          "q": "Can I merge files with different sample rates?",
+          "a": "Yes. Every file is converted to the first file's sample rate with the browser's resampler. Mono files are copied to both channels when others are stereo."
+        },
+        {
+          "q": "What is a crossfade?",
+          "a": "The end of one file fades out while the start of the next fades in, overlapping them so the change is smooth. An equal-power curve keeps the volume steady through the overlap."
+        },
+        {
+          "q": "Why WAV?",
+          "a": "Your browser can decode MP3, OGG and FLAC but can only write uncompressed audio, so results are WAV files. They play everywhere, but are larger: about 10 MB per minute of CD-quality stereo."
+        },
+        {
+          "q": "How long can the audio be?",
+          "a": "About 20 minutes of 48 kHz stereo, longer in mono or at lower sample rates. Longer files would use more memory than browsers, above all on phones, can safely give."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Drop audio files here",
+        "addFile": "Add audio files",
+        "hint": "2 to 20 files: MP3, WAV, OGG or FLAC, up to 100 MB each.",
+        "formats": "MP3, WAV, OGG or FLAC",
+        "reading": "Decoding the audio…",
+        "moveUp": "Move {name} up",
+        "moveDown": "Move {name} down",
+        "remove": "Remove {name}",
+        "join": "Join",
+        "joinNone": "Back to back",
+        "joinGap": "Silence between files",
+        "joinCrossfade": "Crossfade",
+        "joinSeconds": "Seconds",
+        "gapHint": "Up to 30 seconds",
+        "crossfadeHint": "Up to {max} (the shortest file)",
+        "summary": "{n} files → {rate} Hz, {channels}.",
+        "mono": "mono",
+        "stereo": "stereo",
+        "format": "WAV format",
+        "f16": "16-bit PCM (plays everywhere)",
+        "f24": "24-bit PCM",
+        "f32": "32-bit float",
+        "make": "Merge",
+        "working": "Working…",
+        "ready": "Ready: {size}",
+        "download": "Download WAV",
+        "preview": "Listen to the result",
+        "mergedInfo": "Merged {n} files: {length}.",
+        "err_too_long": "This audio is too long to edit in the browser. The limit is about 20 minutes of 48 kHz stereo (longer in mono or at lower rates).",
+        "err_decode": "Your browser couldn't decode this file. It may be damaged, or use a codec your browser doesn't support.",
+        "err_out_of_memory": "Your browser ran out of memory. Try a shorter file."
       }
     }
   }

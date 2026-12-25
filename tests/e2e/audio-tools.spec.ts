@@ -140,6 +140,25 @@ test.describe("audio tools", () => {
     expect(resampled).toMatchObject({ channels: 2, rate: 48000, frames: 48000 });
   });
 
+  test("Remove audio silence cuts pauses, keeping a little at each edge", async ({ page }) => {
+    // 1 s tone, 2 s near-silence, 1 s tone at 8 kHz.
+    const rate = 8000;
+    const c = new Float32Array(4 * rate);
+    for (let i = 0; i < c.length; i++) c[i] = i < rate || i >= 3 * rate ? 0.5 * Math.sin(i / 3) : 0;
+    await load(page, "remove-audio-silence", "talk.wav", wav([c], rate));
+    await expect(page.getByTestId("au-found")).toHaveText("1 silent stretches found, 0:02.0 in total (dimmed above).");
+    await page.getByTestId("au-keep-pad").selectOption("0.1");
+    const out = await make(page, "talk-no-silence.wav");
+    await expect(page.getByTestId("au-note")).toHaveText("Removed 0:01.8 of silence.");
+    expect(out.frames).toBe(2.2 * rate);
+    await page.getByTestId("au-scope").selectOption("edges");
+    await page.getByTestId("au-threshold").selectOption("-30");
+    await expect(page.getByTestId("au-found")).toHaveText("1 silent stretches found, 0:02.0 in total (dimmed above).");
+    await page.getByTestId("au-make").click();
+    // Only start and end count, and there is no silence there: nothing removed.
+    await expect(page.getByTestId("au-note")).toHaveText("Removed 0:00.0 of silence.");
+  });
+
   test("rejects files that aren't audio, whatever their name", async ({ page }) => {
     await page.goto("/en/tools/trim-audio/");
     await page.getByTestId("file-input").setInputFiles({ name: "song.wav", mimeType: "audio/wav", buffer: await readFile(fixture("graphic.png")) });

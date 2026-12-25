@@ -1102,6 +1102,23 @@ export const TOOLS: readonly ToolDefinition[] = [
   audioTool("T167", "reverse-audio", "Rewind", ANY_AUDIO, ["trim-audio", "fade-audio-in-and-out", "mp3-to-wav", "normalize-volume"]),
   audioTool("T169", "convert-stereo-to-mono", "Combine", ANY_AUDIO, ["change-audio-sample-rate", "normalize-volume", "mp3-to-wav", "trim-audio"]),
   audioTool("T170", "change-audio-sample-rate", "AudioLines", ANY_AUDIO, ["convert-stereo-to-mono", "mp3-to-wav", "normalize-volume", "trim-audio"]),
+  audioTool("T168", "remove-audio-silence", "VolumeX", ANY_AUDIO, ["trim-audio", "normalize-volume", "fade-audio-in-and-out", "merge-audio"]),
+  {
+    ...audioTool("T162", "merge-audio", "Merge", ANY_AUDIO, ["trim-audio", "fade-audio-in-and-out", "normalize-volume", "remove-audio-silence"]),
+    input: { type: "files", kinds: ANY_AUDIO, extensions: ANY_AUDIO.flatMap((k) => AUDIO_EXTENSIONS[k]), mimeTypes: ANY_AUDIO.flatMap((k) => AUDIO_MIME[k]), minFiles: 2, maxFiles: 20, maxFileBytes: 100 * MB, maxTotalBytes: 500 * MB },
+    tests: ["tests/unit/audio.test.ts", "tests/e2e/audio-more.spec.ts"],
+  },
+  {
+    ...audioTool("T172", "audio-waveform-viewer", "Activity", ANY_AUDIO, ["normalize-volume", "trim-audio", "remove-audio-silence", "generate-test-tone"]),
+    output: { type: "file", mimeType: "image/png", extension: ".png/.svg" },
+    tests: ["tests/unit/audio.test.ts", "tests/e2e/audio-more.spec.ts"],
+  },
+  {
+    ...audioTool("T171", "generate-test-tone", "Radio", ANY_AUDIO, ["audio-waveform-viewer", "change-audio-sample-rate", "normalize-volume", "trim-audio"]),
+    input: { type: "none", maxCount: 1 },
+    privacyVerified: true, // tests/e2e/audio-more.spec.ts
+    tests: ["tests/unit/audio.test.ts", "tests/e2e/audio-more.spec.ts"],
+  },
   {
     id: "T201",
     slug: "word-counter",
