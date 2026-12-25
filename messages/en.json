@@ -23740,6 +23740,125 @@
           "misc": "Data"
         }
       }
+    },
+    "mkv-to-mp4": {
+      "name": "MKV to MP4",
+      "short": "Turn an MKV or WebM video into MP4 without re-encoding, when its formats fit.",
+      "metaTitle": "MKV to MP4 — convert without re-encoding, free and private",
+      "metaDescription": "Convert MKV and WebM videos with H.264, HEVC, AV1 or VP9 to MP4 in your browser. The picture and sound are copied as they are: no quality loss, nothing uploaded.",
+      "keywords": [
+        "mkv to mp4",
+        "convert mkv to mp4",
+        "mkv converter",
+        "matroska to mp4",
+        "webm h264 to mp4"
+      ],
+      "howTo": [
+        "Choose an MKV (or WebM) video.",
+        "Convert: every video and sound track MP4 can hold is moved across.",
+        "Download the MP4."
+      ],
+      "faq": [
+        {
+          "q": "Is my video uploaded?",
+          "a": "No. Your browser rewrites the file on your device; nothing is sent anywhere and the page works offline once loaded."
+        },
+        {
+          "q": "Is the video re-encoded?",
+          "a": "No. H.264, HEVC (H.265), AV1 and VP9 video and AAC, Opus, FLAC, MP3, AC-3 and E-AC-3 sound move into the MP4 as they are, so nothing is lost and it takes seconds."
+        },
+        {
+          "q": "What can't go into MP4?",
+          "a": "VP8 video, Vorbis and DTS sound and subtitle tracks have no place in MP4 without conversion: such tracks are left out and the result lists them. A file whose video is VP8, common in WebM recordings, is refused."
+        },
+        {
+          "q": "Does it work with screen recordings from Chrome?",
+          "a": "Yes. Chrome records H.264 into MKV and WebM in a form MP4 doesn't accept as it is (start codes, with the settings inside the stream); the tool rewrites only that framing, not the picture."
+        },
+        {
+          "q": "What happens to chapters, attachments and tags?",
+          "a": "Chapters, attached fonts and Matroska tags stay behind. The recording date is kept unless you untick it."
+        }
+      ],
+      "ui": {
+        "hint": "One MKV or WebM video; read on your device.",
+        "wrongContainer": "This isn't an MKV or WebM file. Choose an MKV video.",
+        "what": "The picture and sound are moved into an MP4 file as they are.",
+        "run": "Convert to MP4",
+        "leftTitle": "Left out",
+        "reasons": {
+          "codec": "{kind} ({codec}): MP4 can't hold this format",
+          "data": "{kind} ({codec}): not a video or sound track"
+        },
+        "kinds": {
+          "video": "Video",
+          "audio": "Sound",
+          "subtitle": "Subtitles",
+          "misc": "Data"
+        },
+        "keepDate": "Keep the recording date",
+        "keepDateHint": "Untick to leave the date out."
+      }
+    },
+    "mp4-to-mkv": {
+      "name": "MP4 to MKV",
+      "short": "Put the video and sound of an MP4 or MOV file into MKV without re-encoding.",
+      "metaTitle": "MP4 to MKV — convert without re-encoding, free and private",
+      "metaDescription": "Convert MP4 and MOV videos to MKV (Matroska) in your browser. The picture and sound are copied as they are: no quality loss, nothing uploaded.",
+      "keywords": [
+        "mp4 to mkv",
+        "convert mp4 to mkv",
+        "mov to mkv",
+        "matroska converter",
+        "remux mp4 to mkv"
+      ],
+      "howTo": [
+        "Choose an MP4 or MOV video.",
+        "Convert: every video and sound track moves into Matroska.",
+        "Download the MKV."
+      ],
+      "faq": [
+        {
+          "q": "Is my video uploaded?",
+          "a": "No. Your browser rewrites the file on your device; nothing is sent anywhere and the page works offline once loaded."
+        },
+        {
+          "q": "Is the video re-encoded?",
+          "a": "No. H.264, HEVC, AV1 and VP9 video and AAC, Opus, FLAC, ALAC, MP3, AC-3 and E-AC-3 sound are copied as they are, with the timing of B-frames kept."
+        },
+        {
+          "q": "What is left out?",
+          "a": "Timecode and metadata tracks, MP4's own text subtitles and uncompressed PCM sound. The result lists anything that was left out."
+        },
+        {
+          "q": "Is the rotation kept?",
+          "a": "MKV has no rotation setting that players follow. If the MP4 is marked to be shown turned, as phone videos often are, the MKV plays unturned, and the result warns you."
+        },
+        {
+          "q": "Are the tags kept?",
+          "a": "The recording date is kept unless you untick it. The location and other MP4 tags have no MKV equivalent and are left out."
+        }
+      ],
+      "ui": {
+        "hint": "One MP4 or MOV video; read on your device.",
+        "wrongContainer": "This isn't an MP4 or MOV file. Choose an MP4 video.",
+        "what": "The picture and sound are moved into an MKV file as they are.",
+        "run": "Convert to MKV",
+        "leftTitle": "Left out",
+        "reasons": {
+          "codec": "{kind} ({codec}): this tool can't move this format into MKV",
+          "data": "{kind} ({codec}): a data track (timecode or metadata)"
+        },
+        "kinds": {
+          "video": "Video",
+          "audio": "Sound",
+          "subtitle": "Subtitles",
+          "misc": "Data"
+        },
+        "keepDate": "Keep the recording date",
+        "keepDateHint": "Untick to leave the date out.",
+        "rotationLost": "This video is marked to be shown turned {deg}°. MKV has no such setting, so players will show it unturned."
+      }
     }
   }
 }

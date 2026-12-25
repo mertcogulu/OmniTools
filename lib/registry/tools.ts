@@ -116,6 +116,7 @@ const videoTool = (id: string, slug: string, icon: ToolDefinition["icon"], input
 });
 const VIDEO_TESTS = ["tests/unit/video-container.test.ts", "tests/e2e/video-tools.spec.ts"];
 const REMUX_TESTS = ["tests/unit/video-remux.test.ts", "tests/e2e/video-remux.spec.ts"];
+const CROSS_TESTS = ["tests/unit/video-cross.test.ts", "tests/e2e/video-cross.spec.ts"];
 const REMUX_ENGINE: ToolDefinition["engine"] = { library: "Tulyra MP4 and Matroska remuxer", license: "Own code (project license)", worker: true };
 const remuxIn = (kinds: FileInputSpec["kinds"], extensions: string[], mimeTypes: string[]): FileInputSpec => ({
   type: "files",
@@ -1257,6 +1258,8 @@ export const TOOLS: readonly ToolDefinition[] = [
   videoTool("T138", "rotate-video", "RotateCw", remuxIn(["mp4", "mov"], [".mp4", ".m4v", ".mov", ".3gp"], ["video/mp4", "video/quicktime", "video/3gpp"]), { type: "file", mimeType: "video/mp4", extension: ".mp4/.mov" }, REMUX_ENGINE, ["trim-video", "mute-video", "mov-to-mp4", "inspect-video-metadata"], REMUX_TESTS),
   videoTool("T126", "mov-to-mp4", "ArrowRightLeft", remuxIn(["mov"], [".mov", ".qt"], ["video/quicktime"]), { type: "file", mimeType: "video/mp4", extension: ".mp4" }, REMUX_ENGINE, ["mp4-to-mov", "inspect-video-metadata", "trim-video", "mute-video"], REMUX_TESTS),
   videoTool("T131", "mp4-to-mov", "ArrowRightLeft", remuxIn(["mp4"], [".mp4", ".m4v"], ["video/mp4"]), { type: "file", mimeType: "video/quicktime", extension: ".mov" }, REMUX_ENGINE, ["mov-to-mp4", "inspect-video-metadata", "trim-video", "rotate-video"], REMUX_TESTS),
+  videoTool("T128", "mkv-to-mp4", "ArrowRightLeft", remuxIn(["mkv", "webm"], [".mkv", ".webm"], ["video/x-matroska", "video/webm"]), { type: "file", mimeType: "video/mp4", extension: ".mp4" }, REMUX_ENGINE, ["mp4-to-mkv", "mov-to-mp4", "inspect-video-metadata", "trim-video"], CROSS_TESTS),
+  videoTool("T133", "mp4-to-mkv", "ArrowRightLeft", remuxIn(["mp4", "mov"], [".mp4", ".m4v", ".mov"], ["video/mp4", "video/quicktime"]), { type: "file", mimeType: "video/x-matroska", extension: ".mkv" }, REMUX_ENGINE, ["mkv-to-mp4", "mp4-to-mov", "inspect-video-metadata", "mute-video"], CROSS_TESTS),
   {
     ...audioTool("T174", "edit-audio-metadata", "Tags", ["mp3", "flac", "wav"], ["audio-waveform-viewer", "trim-audio", "mp3-to-wav", "normalize-volume"]),
     privacyVerified: true, // tests/e2e/audio-tags.spec.ts

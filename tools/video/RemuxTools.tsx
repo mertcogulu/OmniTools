@@ -85,14 +85,14 @@ function useRemuxTool(slug: string, input: FileInputSpec) {
 }
 type Tool = ReturnType<typeof useRemuxTool>;
 
-function KeepTags({ tool }: { tool: Tool }) {
+function KeepTags({ tool, label, hint }: { tool: Tool; label?: string; hint?: string }) {
   const { common } = useI18n();
   return (
     <label className="flex items-start gap-2 text-sm">
       <input type="checkbox" className="mt-0.5 size-4 accent-[var(--color-accent)]" checked={tool.keepTags} onChange={(e) => tool.setKeepTags(e.target.checked)} disabled={!!tool.busy} data-testid="remux-keep-tags" />
       <span>
-        {common.remux.keepTags}
-        <span className="text-muted block text-xs">{common.remux.keepTagsHint}</span>
+        {label ?? common.remux.keepTags}
+        <span className="text-muted block text-xs">{hint ?? common.remux.keepTagsHint}</span>
       </span>
     </label>
   );
@@ -230,7 +230,7 @@ export function TrimVideoTool({ slug, input, messages }: ToolUiProps<FileInputSp
       if (stale) return;
       setPlanning(null);
       if (res.start !== undefined && res.end !== undefined) setCut({ start: res.start, end: res.end, asked: s! });
-      else if (res.error) setToolError(res.error === "codec" ? common.remux.errors.codec : common.remux.errors[res.error]);
+      else if (res.error) setToolError(res.error === "codec" ? format(common.remux.errors.codec, { codec: res.detail ?? "?" }) : common.remux.errors[res.error]);
     }, 250);
     return () => {
       stale = true;
@@ -348,15 +348,17 @@ export function RotateVideoTool({ slug, input, messages }: ToolUiProps<FileInput
   );
 }
 
-function ConvertTool({ slug, input, messages, target }: ToolUiProps<FileInputSpec> & { target: "mp4" | "mov" }) {
-  const ui = (messages as Messages["tools"]["mov-to-mp4"]).ui;
+type ConvertUi = Messages["tools"]["mov-to-mp4"]["ui"] & Partial<Pick<Messages["tools"]["mp4-to-mkv"]["ui"], "keepDate" | "keepDateHint" | "rotationLost">>;
+
+function ConvertTool({ slug, input, messages, target }: ToolUiProps<FileInputSpec> & { target: "mp4" | "mov" | "mkv" }) {
+  const ui = (messages as { ui: ConvertUi }).ui;
   const tool = useRemuxTool(slug, input);
   const { file, info } = tool.state;
   const leftLine = (l: LeftTrack) => format(ui.reasons[l.reason], { kind: ui.kinds[l.kind === "other" ? "misc" : l.kind], codec: l.codec.trim() });
   return (
     <Shell tool={tool} input={input} hint={ui.hint} wrong={ui.wrongContainer}>
       <p className="text-sm">{ui.what}</p>
-      <KeepTags tool={tool} />
+      <KeepTags tool={tool} label={ui.keepDate} hint={ui.keepDateHint} />
       <Run
         tool={tool}
         label={ui.run}
@@ -366,7 +368,14 @@ function ConvertTool({ slug, input, messages, target }: ToolUiProps<FileInputSpe
           file &&
           info &&
           void tool.run("convert", { file, target, keepTags: tool.keepTags }, (res) =>
-            res.blob ? { blob: res.blob, ext: target === "mov" ? ".mov" : ".mp4", suffix: "", lines: (res.left ?? []).map((l) => `${ui.leftTitle}: ${leftLine(l)}`) } : null,
+            res.blob
+              ? {
+                  blob: res.blob,
+                  ext: `.${target}`,
+                  suffix: "",
+                  lines: [...(res.left ?? []).map((l) => `${ui.leftTitle}: ${leftLine(l)}`), ...(res.rotation && ui.rotationLost ? [format(ui.rotationLost, { deg: res.rotation })] : [])],
+                }
+              : null,
           )
         }
       />
@@ -379,4 +388,10 @@ export function MovToMp4Tool(props: ToolUiProps<FileInputSpec>) {
 }
 export function Mp4ToMovTool(props: ToolUiProps<FileInputSpec>) {
   return <ConvertTool {...props} target="mov" />;
+}
+export function MkvToMp4Tool(props: ToolUiProps<FileInputSpec>) {
+  return <ConvertTool {...props} target="mp4" />;
+}
+export function Mp4ToMkvTool(props: ToolUiProps<FileInputSpec>) {
+  return <ConvertTool {...props} target="mkv" />;
 }

@@ -7,7 +7,7 @@ import type { ReadAt } from "../container";
 import { blobOf, Ranges } from "./bytes";
 import { RemuxError, type TrackKind } from "./iso-demux";
 
-const ID = {
+export const ID = {
   EBML: 0x1a45dfa3,
   Segment: 0x18538067,
   SeekHead: 0x114d9b74,
@@ -46,6 +46,7 @@ const ID = {
   BlockGroup: 0xa0,
   Block: 0xa1,
   ReferenceBlock: 0xfb,
+  BlockDuration: 0x9b,
   Void: 0xec,
   CRC32: 0xbf,
 };
@@ -63,6 +64,14 @@ export interface MkvBlock {
   key: boolean;
   /** File offset of the block's 16-bit relative timecode. */
   tcAt: number;
+  /** File offset of the coded frame (or of the first laced frame). */
+  data?: number;
+  /** File offset where the coded data ends (a BlockGroup may hold more after its Block). */
+  dataEnd?: number;
+  /** Sizes of the frames when the block holds several (lacing). */
+  lace?: number[];
+  /** BlockDuration, in TimecodeScale units, when the block states one. */
+  duration?: number;
 }
 export interface MkvCluster {
   time: number;
@@ -124,7 +133,7 @@ class Scanner {
   }
 }
 
-function vint(b: Uint8Array, p: number, keepMarker: boolean): [number, number] | null {
+export function vint(b: Uint8Array, p: number, keepMarker: boolean): [number, number] | null {
   const first = b[p];
   if (first === undefined || first === 0) return null;
   let len = 1;
@@ -135,7 +144,7 @@ function vint(b: Uint8Array, p: number, keepMarker: boolean): [number, number] |
   return [v, len];
 }
 
-function* children(b: Uint8Array, from: number, to: number): Generator<{ id: number; start: number; data: number; end: number }> {
+export function* children(b: Uint8Array, from: number, to: number): Generator<{ id: number; start: number; data: number; end: number }> {
   let p = from;
   while (p < to) {
     const id = vint(b, p, true);
@@ -149,7 +158,7 @@ function* children(b: Uint8Array, from: number, to: number): Generator<{ id: num
     p = end;
   }
 }
-const uintOf = (b: Uint8Array, from: number, to: number) => {
+export const uintOf = (b: Uint8Array, from: number, to: number) => {
   let v = 0;
   for (let i = from; i < to; i++) v = v * 256 + b[i];
   return v;
@@ -232,12 +241,20 @@ async function scanCluster(sc: Scanner, h: Head, segEnd: number, file: MkvFile):
       const tr = vint(b, 0, false);
       if (tr) {
         const rel = (b[tr[1]] << 24) >> 16 | b[tr[1] + 1];
-        pending.push({ start: c.start, end: cEnd, track: tr[0], time: rel, key: !!(b[tr[1] + 2] & 0x80), tcAt: c.data + tr[1] });
+        const flags = b[tr[1] + 2];
+        const block: MkvBlock = { start: c.start, end: cEnd, track: tr[0], time: rel, key: !!(flags & 0x80), tcAt: c.data + tr[1], data: c.data + tr[1] + 3, dataEnd: cEnd };
+        if (flags & 0x06) {
+          const at = block.data!;
+          const head = (await sc.bytes(at, Math.min(cEnd - at, 64 * 1024))).slice();
+          Object.assign(block, laceOf(head, flags, at, cEnd));
+        }
+        pending.push(block);
       }
     } else if (c.id === ID.BlockGroup) {
       const b = (await sc.bytes(c.data, Math.min(c.end - c.data, 64 * 1024))).slice();
       let block: MkvBlock | null = null;
       let referenced = false;
+      let duration: number | undefined;
       // The Block's own payload may be larger than what we read; its header is all we need.
       let p = 0;
       while (p < b.length) {
@@ -247,15 +264,20 @@ async function scanCluster(sc: Scanner, h: Head, segEnd: number, file: MkvFile):
         const data = p + id[1] + size[1];
         if (id[0] === ID.Block) {
           const tr = vint(b, data, false);
-          if (tr && data + tr[1] + 2 <= b.length) {
+          if (tr && data + tr[1] + 2 < b.length) {
             const rel = (b[data + tr[1]] << 24) >> 16 | b[data + tr[1] + 1];
-            block = { start: c.start, end: cEnd, track: tr[0], time: rel, key: true, tcAt: c.data + data + tr[1] };
+            const flags = b[data + tr[1] + 2];
+            const at = c.data + data + tr[1] + 3;
+            block = { start: c.start, end: cEnd, track: tr[0], time: rel, key: true, tcAt: c.data + data + tr[1], data: at, dataEnd: Math.min(cEnd, c.data + data + size[0]) };
+            if (flags & 0x06) Object.assign(block, laceOf(b.subarray(data + tr[1] + 3), flags, at, c.data + data + size[0]));
           }
         } else if (id[0] === ID.ReferenceBlock) referenced = true;
+        else if (id[0] === ID.BlockDuration) duration = uintOf(b, data, data + size[0]);
         p = data + size[0];
       }
       if (block) {
         block.key = !referenced;
+        if (duration !== undefined) block.duration = duration;
         pending.push(block);
       }
     }
@@ -270,14 +292,50 @@ async function scanCluster(sc: Scanner, h: Head, segEnd: number, file: MkvFile):
   return pos;
 }
 
+/** Frame sizes of a laced block. `head` starts at the lace count, file offset `at`; the block ends at `end`. */
+export function laceOf(head: Uint8Array, flags: number, at: number, end: number): { data: number; lace: number[] } {
+  const count = head[0] + 1;
+  const type = (flags >> 1) & 3;
+  const sizes: number[] = [];
+  let p = 1;
+  if (type === 2) {
+    const each = (end - at - 1) / count;
+    if (!Number.isInteger(each)) throw new RemuxError("damaged", "fixed lacing");
+    for (let i = 0; i < count; i++) sizes.push(each);
+    return { data: at + 1, lace: sizes };
+  }
+  for (let i = 0; i < count - 1; i++) {
+    if (type === 1) {
+      let n = 0;
+      let v: number;
+      do {
+        v = head[p++];
+        if (v === undefined) throw new RemuxError("damaged", "lacing");
+        n += v;
+      } while (v === 255);
+      sizes.push(n);
+    } else {
+      const v = vint(head, p, false);
+      if (!v) throw new RemuxError("damaged", "lacing");
+      sizes.push(i === 0 ? v[0] : sizes[i - 1] + v[0] - (2 ** (7 * v[1] - 1) - 1));
+      p += v[1];
+    }
+  }
+  const data = at + p;
+  const last = end - data - sizes.reduce((a, b) => a + b, 0);
+  if (last < 0 || sizes.some((n) => n < 0)) throw new RemuxError("damaged", "lacing");
+  sizes.push(last);
+  return { data, lace: sizes };
+}
+
 // ---------- writing ----------
 
-const idBytes = (id: number) => {
+export const idBytes = (id: number) => {
   const out: number[] = [];
   for (let v = id; v > 0; v = Math.floor(v / 256)) out.unshift(v & 0xff);
   return out;
 };
-function sizeBytes(n: number, width = 0): number[] {
+export function sizeBytes(n: number, width = 0): number[] {
   let len = 1;
   while (len < 8 && n >= 2 ** (7 * len) - 1) len++;
   len = Math.max(len, width);
@@ -290,7 +348,7 @@ function sizeBytes(n: number, width = 0): number[] {
   out[0] |= 0x80 >> (len - 1);
   return out;
 }
-const concat = (...parts: (Uint8Array | number[])[]) => {
+export const concat = (...parts: (Uint8Array | number[])[]) => {
   const total = parts.reduce((n, p) => n + p.length, 0);
   const out = new Uint8Array(total);
   let at = 0;
@@ -300,19 +358,19 @@ const concat = (...parts: (Uint8Array | number[])[]) => {
   }
   return out;
 };
-const el = (id: number, payload: Uint8Array) => concat(idBytes(id), sizeBytes(payload.length), payload);
-const uintEl = (id: number, v: number, width = 0) => {
+export const el = (id: number, payload: Uint8Array) => concat(idBytes(id), sizeBytes(payload.length), payload);
+export const uintEl = (id: number, v: number, width = 0) => {
   const b: number[] = [];
   for (let x = v; x > 0 || b.length === 0; x = Math.floor(x / 256)) b.unshift(x % 256);
   while (b.length < width) b.unshift(0);
   return el(id, Uint8Array.from(b));
 };
-const floatEl = (id: number, v: number) => {
+export const floatEl = (id: number, v: number) => {
   const b = new Uint8Array(8);
   new DataView(b.buffer).setFloat64(0, v);
   return el(id, b);
 };
-const strEl = (id: number, s: string) => el(id, new TextEncoder().encode(s));
+export const strEl = (id: number, s: string) => el(id, new TextEncoder().encode(s));
 
 export interface MkvPlan {
   keep: Set<number>;
@@ -366,7 +424,7 @@ export async function muxMkv(file: Blob, read: ReadAt, f: MkvFile, plan: MkvPlan
   });
 
   // Clusters: shifted by `start`; the cluster holding the cut is rebased block by block.
-  type OutCluster = { head: Uint8Array; body: (Blob | Uint8Array)[]; size: number; time: number; cue: number | null };
+  type OutCluster = { body: (Blob | Uint8Array)[]; size: number; time: number; cue: number | null };
   const clusters: OutCluster[] = [];
   let lastTime = 0;
   for (const c of f.clusters) {
@@ -395,9 +453,8 @@ export async function muxMkv(file: Blob, read: ReadAt, f: MkvFile, plan: MkvPlan
         size += bytes.length;
       }
     }
-    const tc = uintEl(ID.Timecode, time);
     const cueBlock = idx.find((i) => f.blocks[i].track === video.number && f.blocks[i].key);
-    clusters.push({ head: tc, body, size: size + tc.length, time, cue: cueBlock === undefined ? null : f.blocks[cueBlock].time - start });
+    clusters.push({ body, size, time, cue: cueBlock === undefined ? null : f.blocks[cueBlock].time - start });
     for (const i of idx) lastTime = Math.max(lastTime, f.blocks[i].time - start);
   }
 
@@ -418,7 +475,33 @@ export async function muxMkv(file: Blob, read: ReadAt, f: MkvFile, plan: MkvPlan
   }
   if (plan.keepTags && f.chapters && !plan.trimmed) extra.push([ID.Chapters, f.chapters]);
   if (f.attachments) extra.push([ID.Attachments, f.attachments]);
+  return writeSegment({
+    ebml: f.ebml,
+    info,
+    tracks,
+    extra,
+    clusters: clusters.map((c) => ({ time: c.time, body: c.body, size: c.size, cue: c.cue === null ? null : { time: c.cue, track: video.number } })),
+    type: f.doc === "webm" ? "video/webm" : "video/x-matroska",
+  });
+}
 
+export interface SegmentCluster {
+  /** Cluster timestamp, in TimecodeScale units. */
+  time: number;
+  /** The cluster's blocks, already encoded (or byte ranges of the source). */
+  body: (Blob | Uint8Array)[];
+  size: number;
+  /** A cue point for this cluster: the time and track of its first keyframe. */
+  cue: { time: number; track: number } | null;
+}
+
+/** A complete Matroska file: EBML header, then a Segment with a seek head, the head elements, the clusters and Cues. */
+export function writeSegment(o: { ebml: Uint8Array; info: Uint8Array; tracks: Uint8Array; extra: [number, Uint8Array][]; clusters: SegmentCluster[]; type: string }): Blob {
+  const { info, tracks, extra } = o;
+  const clusters = o.clusters.map((c) => {
+    const head = uintEl(ID.Timecode, c.time);
+    return { ...c, head, total: head.length + c.size };
+  });
   const seekIds = [ID.Info, ID.Tracks, ...extra.map(([id]) => id), ID.Cues];
   const seekSize = (n: number) => 4 + sizeBytes(21 * n).length + 21 * n;
   const headLen = seekSize(seekIds.length);
@@ -435,21 +518,21 @@ export async function muxMkv(file: Blob, read: ReadAt, f: MkvFile, plan: MkvPlan
   const clusterAt: number[] = [];
   for (const c of clusters) {
     clusterAt.push(at);
-    at += 4 + 8 + c.size;
+    at += 4 + 8 + c.total;
   }
   positions.set(ID.Cues, at);
   const cuePoints = clusters
-    .map((c, i) => (c.cue === null ? null : el(ID.CuePoint, concat(uintEl(ID.CueTime, Math.max(0, c.cue)), el(ID.CueTrackPositions, concat(uintEl(ID.CueTrack, video.number), uintEl(ID.CueClusterPosition, clusterAt[i])))))))
+    .map((c, i) => (c.cue === null ? null : el(ID.CuePoint, concat(uintEl(ID.CueTime, Math.max(0, c.cue.time)), el(ID.CueTrackPositions, concat(uintEl(ID.CueTrack, c.cue.track), uintEl(ID.CueClusterPosition, clusterAt[i])))))))
     .filter((x) => x !== null);
   const cues = el(ID.Cues, concat(...cuePoints));
   const segmentSize = at + cues.length;
   const seekHead = el(ID.SeekHead, concat(...seekIds.map((id) => el(ID.Seek, concat(el(ID.SeekID, Uint8Array.from(idBytes(id))), uintEl(ID.SeekPosition, positions.get(id)!, 8))))));
   if (seekHead.length !== headLen) throw new Error("seek head size");
 
-  const parts: (Blob | Uint8Array)[] = [f.ebml, concat(idBytes(ID.Segment), sizeBytes(segmentSize, 8)), seekHead, info, tracks, ...extra.map(([, raw]) => raw)];
-  for (const c of clusters) parts.push(concat(idBytes(ID.Cluster), sizeBytes(c.size, 8), c.head), ...c.body);
+  const parts: (Blob | Uint8Array)[] = [o.ebml, concat(idBytes(ID.Segment), sizeBytes(segmentSize, 8)), seekHead, info, tracks, ...extra.map(([, raw]) => raw)];
+  for (const c of clusters) parts.push(concat(idBytes(ID.Cluster), sizeBytes(c.total, 8), c.head), ...c.body);
   parts.push(cues);
-  return blobOf(parts, f.doc === "webm" ? "video/webm" : "video/x-matroska");
+  return blobOf(parts, o.type);
 }
 
 function buildInfo(f: MkvFile, duration: number, keepTags: boolean): Uint8Array {

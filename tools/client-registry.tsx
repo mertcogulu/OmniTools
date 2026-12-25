@@ -41,6 +41,8 @@ const loaders = {
   "rotate-video": dynamic(() => import("./video/RemuxTools").then((m) => m.RotateVideoTool), { ssr: false, loading: () => <ToolLoading /> }),
   "mov-to-mp4": dynamic(() => import("./video/RemuxTools").then((m) => m.MovToMp4Tool), { ssr: false, loading: () => <ToolLoading /> }),
   "mp4-to-mov": dynamic(() => import("./video/RemuxTools").then((m) => m.Mp4ToMovTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "mkv-to-mp4": dynamic(() => import("./video/RemuxTools").then((m) => m.MkvToMp4Tool), { ssr: false, loading: () => <ToolLoading /> }),
+  "mp4-to-mkv": dynamic(() => import("./video/RemuxTools").then((m) => m.Mp4ToMkvTool), { ssr: false, loading: () => <ToolLoading /> }),
   "add-handwritten-signature": dynamic(() => import("./pdf/stamp/SignatureTool").then((m) => m.SignatureTool), { ssr: false, loading: () => <ToolLoading /> }),
   "add-pdf-image-watermark": dynamic(() => import("./pdf/stamp/ImageWatermarkTool").then((m) => m.ImageWatermarkTool), { ssr: false, loading: () => <ToolLoading /> }),
   "add-pdf-text-watermark": dynamic(() => import("./pdf/stamp/TextWatermarkTool").then((m) => m.TextWatermarkTool), { ssr: false, loading: () => <ToolLoading /> }),

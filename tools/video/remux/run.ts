@@ -2,6 +2,7 @@
 import { blobReader, detectVideoContainer } from "../container";
 import { demuxIso, presentation, RemuxError, type IsoMovie } from "./iso-demux";
 import { convertIso, matrixRotation, muteIso, planIsoCut, rotateIso, trimIso } from "./iso-ops";
+import { mkvToMp4, mp4ToMkv } from "./cross";
 import { demuxMkv, muxMkv, planMkvCut, type MkvFile } from "./mkv";
 import type { RemuxCode, RemuxMethods } from "./worker-api";
 
@@ -94,9 +95,14 @@ export function trim(p: M["trim"]["payload"], progress?: Progress): Promise<M["t
 export function convert(p: M["convert"]["payload"], progress?: Progress): Promise<M["convert"]["result"]> {
   return guard(async () => {
     const parsed = await parse(p.file, progress);
-    if (parsed.kind !== "iso") throw new RemuxError("not_supported");
-    const r = convertIso(p.file, parsed.movie, p.target, p.keepTags);
-    return { blob: r.blob, left: r.left.map((l) => ({ kind: l.track.kind, codec: l.track.format, reason: l.reason })) };
+    const read = blobReader(p.file);
+    if (parsed.kind === "iso") {
+      if (p.target === "mkv") return mp4ToMkv(p.file, read, parsed.movie, p.keepTags);
+      const r = convertIso(p.file, parsed.movie, p.target, p.keepTags);
+      return { blob: r.blob, left: r.left.map((l) => ({ kind: l.track.kind, codec: l.track.format, reason: l.reason })) };
+    }
+    if (p.target !== "mp4") throw new RemuxError("not_supported");
+    return mkvToMp4(p.file, read, parsed.file, p.keepTags);
   });
 }
 
