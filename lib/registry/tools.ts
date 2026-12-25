@@ -396,6 +396,20 @@ export const TOOLS: readonly ToolDefinition[] = [
     tests: ["tests/unit/pdf-repair.test.ts", "tests/e2e/pdf-repair.spec.ts"],
   },
   {
+    id: "T023",
+    slug: "redact-pdf-securely",
+    category: "pdf",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/pdf-redact.spec.ts
+    icon: "EyeOff",
+    input: SINGLE_PDF,
+    output: PDF_OUT,
+    engine: PAGE_ENGINE,
+    related: ["remove-pdf-metadata", "password-protect-pdf", "pdf-to-jpg", "flatten-pdf-forms"],
+    tests: ["tests/unit/pdf-redact.test.ts", "tests/e2e/pdf-redact.spec.ts"],
+  },
+  {
     id: "T024",
     slug: "password-protect-pdf",
     category: "pdf",

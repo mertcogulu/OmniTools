@@ -23,8 +23,42 @@ export interface Thumbnail {
   height: number;
 }
 
+/** A piece of page text and its box as shares (0–1) of the shown page, from the top-left. */
+export interface PageTextItem {
+  str: string;
+  hasEOL?: boolean;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  vertical?: boolean;
+  /** Where each character starts, as shares of the piece's width (characters + 1 entries, 0 to 1). */
+  offsets?: number[];
+  /** Horizontal padding per side for a redaction box, as a share of the page width. */
+  padX?: number;
+}
+
+/** Relative character widths for `str` in a generic CSS family, scaled to shares 0–1 (kerning ignored). */
+function charOffsets(str: string, family: string): number[] | undefined {
+  const chars = Array.from(str);
+  if (chars.length < 2 || typeof document === "undefined") return undefined;
+  const ctx = (charOffsets.ctx ??= document.createElement("canvas").getContext("2d"));
+  if (!ctx) return undefined;
+  ctx.font = `100px ${/^[\w-]+$/.test(family) ? family : "sans-serif"}`;
+  const widths = chars.map((c) => Math.max(ctx.measureText(c).width, 1));
+  const total = widths.reduce((a, b) => a + b, 0);
+  const out = [0];
+  for (const w of widths) out.push(out[out.length - 1] + w / total);
+  out[out.length - 1] = 1;
+  return out;
+}
+charOffsets.ctx = undefined as CanvasRenderingContext2D | null | undefined;
+
 export interface PageImage extends RenderPlan {
   blob: Blob;
+  /** The shown page size in points (after /Rotate), before rounding to pixels. */
+  widthPt?: number;
+  heightPt?: number;
 }
 
 /** An image drawn on a page, decoded by PDF.js, on a canvas the caller must free. */
@@ -200,15 +234,17 @@ export class PdfJsDocument {
    * Render page `index` (0-based) as a PNG or a JPEG (quality 0.92, on white) at `dpi`, scaled down
    * only if the browser couldn't allocate the canvas (see planRender).
    */
-  renderImage(index: number, dpi: number, type: "image/png" | "image/jpeg"): Promise<PageImage | null> {
+  renderImage(index: number, dpi: number, type: "image/png" | "image/jpeg", paint?: (ctx: CanvasRenderingContext2D, width: number, height: number) => void): Promise<PageImage | null> {
     return this.enqueue(async () => {
       const canvas = document.createElement("canvas");
       let plan: RenderPlan | undefined;
       try {
-        await this.draw(index, canvas, (w, h) => (plan = planRender(w, h, dpi)));
+        const { base } = await this.draw(index, canvas, (w, h) => (plan = planRender(w, h, dpi)));
+        // Drawn over the rendered page before encoding (Redact PDF paints its boxes here).
+        if (paint) paint(canvas.getContext("2d", { alpha: false })!, canvas.width, canvas.height);
         const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, type, type === "image/jpeg" ? 0.92 : undefined));
         if (!blob) throw new Error(`${type} encoding failed`);
-        return { ...plan!, blob };
+        return { ...plan!, blob, widthPt: base.width, heightPt: base.height };
       } finally {
         // Release the pixel buffer right away; full-page canvases are large.
         canvas.width = canvas.height = 0;
@@ -258,6 +294,57 @@ export class PdfJsDocument {
           } else continue;
           const canvas = imageCanvas(data);
           if (canvas) out.push({ key, width: canvas.width, height: canvas.height, canvas });
+        }
+        return out;
+      } finally {
+        page.cleanup();
+      }
+    });
+  }
+
+  /**
+   * Text pieces of page `index` (0-based), each with its box as shares of the shown page (after
+   * /Rotate) from the top-left, for search-and-redact. Boxes are generous: from a quarter of the
+   * font size below the baseline to a full font size above it.
+   */
+  textItems(index: number): Promise<PageTextItem[] | null> {
+    return this.enqueue(async () => {
+      const page = await this.doc.getPage(index + 1);
+      try {
+        const viewport = page.getViewport({ scale: 1 });
+        const content = await page.getTextContent();
+        const out: PageTextItem[] = [];
+        for (const it of content.items) {
+          if (!("str" in it)) continue;
+          const [a, b, c, d, e, f] = it.transform as number[];
+          const lx = Math.hypot(a, b) || 1;
+          const ly = Math.hypot(c, d) || 1;
+          const ux = [a / lx, b / lx];
+          const uy = [c / ly, d / ly];
+          const size = it.height || ly;
+          const up = [uy[0] * size, uy[1] * size];
+          const down = [uy[0] * size * 0.25, uy[1] * size * 0.25];
+          const run = [ux[0] * it.width, ux[1] * it.width];
+          const corners = [
+            [e - down[0], f - down[1]],
+            [e - down[0] + run[0], f - down[1] + run[1]],
+            [e + up[0], f + up[1]],
+            [e + up[0] + run[0], f + up[1] + run[1]],
+          ].map(([x, y]) => viewport.convertToViewportPoint(x, y) as [number, number]);
+          const xs = corners.map((p) => p[0]);
+          const ys = corners.map((p) => p[1]);
+          const [dx, dy] = viewport.convertToViewportPoint(e + run[0], f + run[1]).map((v, i) => v - viewport.convertToViewportPoint(e, f)[i]);
+          out.push({
+            str: it.str,
+            hasEOL: it.hasEOL,
+            x: Math.min(...xs) / viewport.width,
+            y: Math.min(...ys) / viewport.height,
+            w: (Math.max(...xs) - Math.min(...xs)) / viewport.width,
+            h: (Math.max(...ys) - Math.min(...ys)) / viewport.height,
+            vertical: Math.abs(dy) > Math.abs(dx),
+            offsets: charOffsets(it.str, content.styles[it.fontName]?.fontFamily ?? "sans-serif"),
+            padX: (size * 0.12) / viewport.width,
+          });
         }
         return out;
       } finally {

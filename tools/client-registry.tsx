@@ -31,6 +31,7 @@ const loaders = {
   "repair-pdf": dynamic(() => import("./pdf/repair/RepairPdfTool").then((m) => m.RepairPdfTool), { ssr: false, loading: () => <ToolLoading /> }),
   "password-protect-pdf": dynamic(() => import("./pdf/crypt/PasswordTools").then((m) => m.ProtectPdfTool), { ssr: false, loading: () => <ToolLoading /> }),
   "unlock-pdf-with-known-password": dynamic(() => import("./pdf/crypt/PasswordTools").then((m) => m.UnlockPdfTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "redact-pdf-securely": dynamic(() => import("./pdf/redact/RedactPdfTool").then((m) => m.RedactPdfTool), { ssr: false, loading: () => <ToolLoading /> }),
   "add-handwritten-signature": dynamic(() => import("./pdf/stamp/SignatureTool").then((m) => m.SignatureTool), { ssr: false, loading: () => <ToolLoading /> }),
   "add-pdf-image-watermark": dynamic(() => import("./pdf/stamp/ImageWatermarkTool").then((m) => m.ImageWatermarkTool), { ssr: false, loading: () => <ToolLoading /> }),
   "add-pdf-text-watermark": dynamic(() => import("./pdf/stamp/TextWatermarkTool").then((m) => m.TextWatermarkTool), { ssr: false, loading: () => <ToolLoading /> }),
