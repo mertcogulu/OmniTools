@@ -97,7 +97,7 @@ test.describe("site", () => {
       await page.waitForTimeout(400);
       expect(await darkAndSaved()).toBe(true);
     }).toPass({ timeout: 30_000 });
-    // A hydration error (React #418) re-renders <html> on the client and drops the class (D-099).
+    // A hydration error (React #418) re-renders <html> on the client and drops the class (D-106).
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(e.message));
     await page.reload();
@@ -108,7 +108,7 @@ test.describe("site", () => {
 
   test("theme script reaches the page data as text, not as a client reference", async ({ request }) => {
     // A client reference makes hydration of <head> wait for a script chunk, which under load
-    // broke hydration of the whole page (D-099). Check the React Server Components payload.
+    // broke hydration of the whole page (D-106). Check the React Server Components payload.
     const html = await (await request.get("/en/about/")).text();
     const payload = [...html.matchAll(/self\.__next_f\.push\((\[[\s\S]*?\])\)<\/script>/g)]
       .map((m) => JSON.parse(m[1]) as [number, string?])

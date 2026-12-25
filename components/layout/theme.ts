@@ -6,7 +6,7 @@
  * resolves only after loading that module's chunk. The layouts put THEME_INIT_SCRIPT inside
  * <head>, so when the chunk was still loading, hydration of <head> suspended; React then
  * resumed hydration of <body> at the wrong node, failed with error #418, re-rendered the
- * whole document on the client and dropped the `dark` class (D-099).
+ * whole document on the client and dropped the `dark` class (D-106).
  */
 export const THEME_KEY = "tulyra:theme";
 
