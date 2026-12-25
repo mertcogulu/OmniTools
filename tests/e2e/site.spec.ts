@@ -1,7 +1,8 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { THEME_INIT_SCRIPT } from "../../components/layout/theme";
-import { fixture } from "./helpers";
+import { asPayload, fixture } from "./helpers";
+import { docx, jpegWithLocation } from "../unit/meta-fixtures";
 
 async function expectNoSeriousA11yViolations(page: Page) {
   // Tools load on demand; check the tool itself, not its loading placeholder.
@@ -19,7 +20,7 @@ test.describe("site", () => {
 
   test("home shows real counts and only released tools", async ({ page }) => {
     await page.goto("/en/");
-    await expect(page.getByText("325 tools ready to use", { exact: true })).toBeVisible();
+    await expect(page.getByText("327 tools ready to use", { exact: true })).toBeVisible();
     // No roadmap anywhere on the site (D-081): no counts of planned work, no links to it.
     await expect(page.getByText(/roadmap|planned/i)).toHaveCount(0);
     await expect(page.locator('a[href*="/roadmap"]')).toHaveCount(0);
@@ -163,6 +164,17 @@ test.describe("site", () => {
     await page.getByTestId("dz-password").fill("Secret123");
     await page.getByTestId("dz-unlock").click();
     await expect(page.getByTestId("dz-unlocked")).toBeVisible();
+    await expectNoSeriousA11yViolations(page);
+  });
+
+  test("no serious accessibility violations in the privacy metadata tools", async ({ page }) => {
+    await page.goto("/en/tools/remove-image-location-metadata/");
+    await page.getByTestId("file-input").setInputFiles([{ name: "trip.jpg", mimeType: "image/jpeg", buffer: Buffer.from(jpegWithLocation()) }, asPayload("folder/a.txt", "text/plain")]);
+    await expect(page.getByTestId("loc-summary")).toBeVisible();
+    await expectNoSeriousA11yViolations(page);
+    await page.goto("/en/tools/remove-document-metadata/");
+    await page.getByTestId("file-input").setInputFiles({ name: "plan.docx", mimeType: "application/octet-stream", buffer: Buffer.from(docx()) });
+    await expect(page.getByTestId("dm-table")).toBeVisible();
     await expectNoSeriousA11yViolations(page);
   });
 

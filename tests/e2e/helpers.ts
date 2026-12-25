@@ -1,8 +1,11 @@
+import { readFileSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { expect, test, type Page, type Request } from "@playwright/test";
 import { getDocument } from "pdfjs-dist/legacy/build/pdf.mjs";
 
 export const fixture = (name: string) => `tests/fixtures/${name}`;
+/** A fixture as an in-memory upload, for mixing with generated files in one setInputFiles call. */
+export const asPayload = (name: string, mimeType: string) => ({ name: name.split("/").pop()!, mimeType, buffer: readFileSync(fixture(name)) });
 
 /**
  * Records every request the page (and its workers) makes, so tests can prove

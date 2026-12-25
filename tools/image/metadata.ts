@@ -541,3 +541,162 @@ function pngChunk(type: string, data: Uint8Array): Uint8Array {
   v.setUint32(8 + data.length, crc32(out.subarray(4, 8 + data.length)));
   return out;
 }
+
+/* ---------- location-only removal (T396) ---------- */
+
+export interface LocationResult {
+  bytes: Uint8Array;
+  /** GPS tags removed from EXIF. */
+  gpsTags: number;
+  /** XMP properties blanked (GPS and, if asked, place names). */
+  xmpFields: number;
+  /** IPTC place fields blanked. */
+  iptcFields: number;
+  /** Location left that this tool can't edit (compressed XMP, extended XMP). */
+  untouched: string[];
+}
+
+/** Removes the GPS IFD from a TIFF/EXIF block in place, keeping its length. Returns the GPS tag count. */
+function wipeGps(tiff: Uint8Array): number {
+  if (tiff.length < 8) return 0;
+  const v = new DataView(tiff.buffer, tiff.byteOffset, tiff.byteLength);
+  const le = tiff[0] === 0x49;
+  if (!le && tiff[0] !== 0x4d) return 0;
+  const u16 = (o: number) => v.getUint16(o, le);
+  const u32 = (o: number) => v.getUint32(o, le);
+  const ifd0 = u32(4);
+  if (ifd0 + 2 > tiff.length) return 0;
+  const n = u16(ifd0);
+  if (n > MAX_ENTRIES || ifd0 + 2 + 12 * n + 4 > tiff.length) return 0;
+  let at = -1;
+  for (let i = 0; i < n; i++) if (u16(ifd0 + 2 + 12 * i) === 0x8825) at = i;
+  if (at < 0) return 0;
+  const gps = u32(ifd0 + 2 + 12 * at + 8);
+  let tags = 0;
+  if (gps + 2 <= tiff.length) {
+    const m = u16(gps);
+    if (m <= MAX_ENTRIES && gps + 2 + 12 * m <= tiff.length) {
+      tags = m;
+      for (let i = 0; i < m; i++) {
+        const e = gps + 2 + 12 * i;
+        const size = (TYPE_SIZE[u16(e + 2)] ?? 1) * u32(e + 4);
+        if (size > 4) {
+          const off = u32(e + 8);
+          if (off + size <= tiff.length) tiff.fill(0, off, off + size);
+        }
+      }
+      tiff.fill(0, gps, Math.min(tiff.length, gps + 2 + 12 * m + 4));
+    }
+  }
+  // Drop the GPS pointer from IFD0: later entries and the next-IFD offset move up by 12 bytes.
+  const base = ifd0 + 2;
+  tiff.copyWithin(base + 12 * at, base + 12 * (at + 1), base + 12 * n + 4);
+  tiff.fill(0, base + 12 * (n - 1) + 4, base + 12 * n + 4);
+  v.setUint16(ifd0, n - 1, le);
+  return Math.max(tags, 1);
+}
+
+const PLACE_PROPS = ["photoshop:City", "photoshop:State", "photoshop:Country", "Iptc4xmpCore:Location", "Iptc4xmpCore:CountryCode", "Iptc4xmpExt:LocationCreated", "Iptc4xmpExt:LocationShown"];
+
+/** Blanks GPS (and place) properties in an XMP packet with spaces, so its length doesn't change. */
+function wipeXmp(bytes: Uint8Array, places: boolean): number {
+  let s = "";
+  for (let i = 0; i < bytes.length; i += 8192) s += String.fromCharCode(...bytes.subarray(i, i + 8192));
+  const names = `[\\w-]+:GPS[A-Za-z]+${places ? `|${PLACE_PROPS.map((p) => p.replace(/[.]/g, "\\.")).join("|")}` : ""}`;
+  const patterns = [new RegExp(`<(${names})\\b[^>]*?(?:/>|>[\\s\\S]*?</\\1\\s*>)`, "g"), new RegExp(`\\s(?:${names})\\s*=\\s*(?:"[^"]*"|'[^']*')`, "g")];
+  let count = 0;
+  for (const re of patterns) {
+    for (const m of s.matchAll(re)) {
+      bytes.fill(0x20, m.index!, m.index! + m[0].length);
+      count++;
+    }
+    // Re-read so a blanked element isn't matched again as an attribute.
+    s = s.replace(re, (m) => " ".repeat(m.length));
+  }
+  return count;
+}
+
+/** Blanks IPTC-IIM place datasets (city, sublocation, province, country) in a Photoshop APP13 block. */
+function wipeIptc(data: Uint8Array): number {
+  const sig = "Photoshop 3.0\0";
+  if (ascii(data, 0, sig.length) !== sig) return 0;
+  const v = new DataView(data.buffer, data.byteOffset, data.byteLength);
+  let count = 0;
+  let p = sig.length;
+  while (p + 12 <= data.length && ascii(data, p, p + 4) === "8BIM") {
+    const id = v.getUint16(p + 4);
+    let q = p + 6;
+    const nameLen = data[q]!;
+    q += 1 + nameLen + ((1 + nameLen) & 1);
+    if (q + 4 > data.length) break;
+    const size = v.getUint32(q);
+    q += 4;
+    const end = Math.min(data.length, q + size);
+    if (id === 0x0404) {
+      for (let r = q; r + 5 <= end && data[r] === 0x1c; ) {
+        const rec = data[r + 1]!,
+          ds = data[r + 2]!;
+        const len = v.getUint16(r + 3);
+        if (len & 0x8000) break; // extended length: not used for these fields
+        if (rec === 2 && [90, 92, 95, 100, 101].includes(ds) && len > 0) {
+          data.fill(0x20, r + 5, Math.min(end, r + 5 + len));
+          count++;
+        }
+        r += 5 + len;
+      }
+    }
+    p = q + size + (size & 1);
+  }
+  return count;
+}
+
+/**
+ * Removes location from a JPEG, PNG or WebP: the EXIF GPS block, GPS properties in XMP and,
+ * with `places`, place names in XMP and IPTC. Everything else, including image data and other
+ * metadata, is copied byte for byte. Throws on unsupported or damaged files.
+ */
+export function removeLocation(input: Uint8Array, opts: { places: boolean }): LocationResult {
+  const b = input.slice();
+  const format = detectMetaFormat(b);
+  const r: LocationResult = { bytes: b, gpsTags: 0, xmpFields: 0, iptcFields: 0, untouched: [] };
+  if (format === "jpeg") {
+    for (const s of jpegSegments(b).segments) {
+      const kind = s.marker === 0xe1 ? classifyJpeg(s) : null;
+      if (kind === "exif" && ascii(s.data, 0, 6) === EXIF_HEADER) r.gpsTags += wipeGps(s.data.subarray(6));
+      else if (kind === "xmp") {
+        if (ascii(s.data, 0, XMP_EXT_HEADER.length) === XMP_EXT_HEADER) {
+          if (/GPS/.test(ascii(s.data, 0, s.data.length))) r.untouched.push("extended XMP");
+        } else r.xmpFields += wipeXmp(s.data.subarray(XMP_HEADER.length), opts.places);
+      } else if (s.marker === 0xed && opts.places) r.iptcFields += wipeIptc(s.data);
+    }
+  } else if (format === "png") {
+    const v = new DataView(b.buffer);
+    for (const c of pngChunks(b)) {
+      let changed = 0;
+      if (c.type === "eXIf") changed = wipeGps(tiffOf(c.data));
+      else if (c.type === "iTXt" && ascii(c.data, 0, 18) === "XML:com.adobe.xmp\0") {
+        if (c.data[18] !== 0) {
+          r.untouched.push("compressed XMP");
+          continue;
+        }
+        // Skip compression method, language tag and translated keyword to reach the text.
+        let t = 20;
+        t = c.data.indexOf(0, t) + 1;
+        t = c.data.indexOf(0, t) + 1;
+        if (t > 0) {
+          const n = wipeXmp(c.data.subarray(t), opts.places);
+          r.xmpFields += n;
+          changed = n;
+        }
+      }
+      if (c.type === "eXIf") r.gpsTags += changed;
+      if (changed) v.setUint32(c.end - 4, crc32(b.subarray(c.start + 4, c.end - 4)));
+    }
+  } else if (format === "webp") {
+    for (const c of webpChunks(b)) {
+      if (c.type === "EXIF") r.gpsTags += wipeGps(tiffOf(c.data));
+      else if (c.type === "XMP ") r.xmpFields += wipeXmp(c.data, opts.places);
+    }
+  } else throw new Error("format");
+  return r;
+}
