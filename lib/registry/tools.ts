@@ -5303,6 +5303,21 @@ export const TOOLS: readonly ToolDefinition[] = [
     tests: ["tests/unit/tar-gzip.test.ts", "tests/e2e/tar-gzip.spec.ts"],
   },
   {
+    id: "T109",
+    slug: "extract-7z",
+    category: "archive-files",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/extract-7z.spec.ts
+    icon: "PackageOpen",
+    // The archive is held in memory; one compressed block at a time is unpacked (at most 2 GB).
+    input: { type: "files", kinds: ["any"], extensions: [".7z"], mimeTypes: ["application/x-7z-compressed"], minFiles: 1, maxFiles: 1, maxFileBytes: 1 * GB, maxTotalBytes: 1 * GB },
+    output: { type: "file", mimeType: "application/octet-stream", extension: "*" },
+    engine: { library: "Tulyra 7z reader (LZMA, LZMA2, BCJ2 and filters, 7zAES) · Web Crypto (AES-256, SHA-256) · fflate 0.8.4 (Deflate, ZIP)", license: "Own code (project license) · Web standard · MIT", worker: true },
+    related: ["extract-zip", "create-zip", "extract-tar-gz", "extract-encrypted-zip-with-password"],
+    tests: ["tests/unit/sevenzip.test.ts", "tests/e2e/extract-7z.spec.ts"],
+  },
+  {
     id: "T112",
     slug: "create-encrypted-zip",
     category: "archive-files",

@@ -110,6 +110,7 @@ const loaders = {
   "compress-jpg": dynamic(() => import("./image/tools").then((m) => m.CompressJpgTool), { ssr: false, loading: () => <ToolLoading /> }),
   "create-zip": dynamic(() => import("./archive/CreateZipTool").then((m) => m.CreateZipTool), { ssr: false, loading: () => <ToolLoading /> }),
   "extract-zip": dynamic(() => import("./archive/ExtractZipTool").then((m) => m.ExtractZipTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "extract-7z": dynamic(() => import("./archive/Extract7zTool").then((m) => m.Extract7zTool), { ssr: false, loading: () => <ToolLoading /> }),
   "word-counter": dynamic(() => import("./text/WordCounterTool").then((m) => m.WordCounterTool), { ssr: false, loading: () => <ToolLoading /> }),
   "json-formatter": dynamic(() => import("./dev/JsonFormatterTool").then((m) => m.JsonFormatterTool), { ssr: false, loading: () => <ToolLoading /> }),
   "json-validator": dynamic(() => import("./dev/JsonFormatterTool").then((m) => m.JsonValidatorTool), { ssr: false, loading: () => <ToolLoading /> }),

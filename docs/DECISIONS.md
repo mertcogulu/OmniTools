@@ -2368,3 +2368,31 @@ MP4 otherwise.
 - Test files are written by libtiff's `tiffcp` (and one by Apple's `sips`), not by our code, from
   small pictures whose pixels are known by formula (`scripts/generate-tiff-fixtures.mjs`); the
   unit tests compare every pixel, and the browser tests check the downloaded PNGs.
+
+## D-140 — Extract 7Z (2026-12-26)
+
+- **Extract 7Z** (T109) opens 7z archives with our own reader (`tools/archive/sevenzip.ts`), LZMA
+  and LZMA2 decoders (`tools/archive/lzma.ts`) and filter decoders (`tools/archive/branch-filters.ts`),
+  in a worker. No dependency was added: Deflate and the ZIP download use fflate, already in the
+  project, and AES and SHA-256 come from Web Crypto.
+- Read: the signature header and its CRC; plain and encoded headers (compressed, and encrypted
+  with `-mhe`); folders of chained coders with bind pairs, followed from the packed streams to the
+  folder's output; solid blocks split into files; names, modification times, empty files and
+  folders, anti-items (listed, never extracted). Coders: Copy, LZMA, LZMA2, Deflate, BCJ (x86),
+  BCJ2, ARM, ARMT, ARM64, PPC, SPARC, Delta and 7zAES.
+- 7zAES: the key is SHA-256 over 2^n rounds of salt, the UTF-16LE password and a counter; the whole
+  input of that hash is built once and handed to Web Crypto (about 25 MB for a 20-character
+  password at 7-Zip's default 2^19 rounds; longer passwords cost more, up to a 512 MB limit).
+  Web Crypto's AES-CBC insists on PKCS#7 padding, which 7z doesn't use: one block that decrypts to
+  valid padding is computed with the same key and appended. A wrong password shows up as a
+  decoding error or a CRC mismatch, reported as "wrong password, or the archive is damaged".
+- Not read, with the method named on the file's row: PPMd, BZip2, Deflate64, IA64, RISC-V, filters
+  with a start offset, and multi-volume archives (an archive cut short says it is incomplete).
+- Every file is checked against its CRC. One decoded block stays cached in the worker, and "Save
+  all" and the ZIP go through files block by block, so a solid block is decoded once. A block may
+  unpack to at most 2 GB; the archive is read into memory, up to 1 GB.
+- Besides single downloads and "Save all to a folder" (Chrome, Edge), everything can be downloaded
+  as one ZIP, so browsers without folder saving get all files in one step.
+- Test archives are written by 7-Zip 26.01 from synthetic files (`scripts/generate-7z-fixtures.mjs`);
+  unit tests compare every extracted byte for each method and filter, and check passwords, damaged
+  and truncated files and the methods that aren't read.
