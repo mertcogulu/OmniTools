@@ -113,6 +113,7 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **Adjust audio speed, adjust audio pitch, audio spectrum viewer** | ✅ released |
 | **Edit audio metadata (MP3, FLAC, WAV tags and cover art)** | ✅ released |
 | **Video metadata viewer, extract video frames, video to GIF, extract audio from video** | ✅ released |
+| **Mute video, trim video, rotate video, MOV to MP4, MP4 to MOV (lossless, no re-encoding)** | ✅ released |
 | **WAV to FLAC (lossless), MP3 to FLAC** | ✅ released |
 | **DOCX to TXT, DOCX to HTML, extract DOCX images, TXT to DOCX** | ✅ released |
 | **EPUB to TXT, EPUB to HTML** | ✅ released |
@@ -132,7 +133,7 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **387** (PDF, PDF conversion, images, audio, video, office documents, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **113**.
+Released tools: **392** (PDF, PDF conversion, images, audio, video, office documents, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **108**.
 
 | Tool | What it does |
 |---|---|

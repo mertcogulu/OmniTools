@@ -1390,6 +1390,24 @@
       "decoding": "Decoding the audio",
       "badTime": "Enter a time between 0 and {max}.",
       "privacy": "The video stays on your device: it is played by your browser's own decoder from a local copy, and nothing is uploaded."
+    },
+    "remux": {
+      "keepTags": "Keep location, device and other tags",
+      "keepTagsHint": "Untick to leave them out of the new file; the creation date goes too.",
+      "reading": "Reading the file… {percent}%",
+      "working": "Writing the new file…",
+      "lossless": "Nothing is re-encoded: the picture and sound stay exactly as they were, so it takes seconds even for large files.",
+      "resultTitle": "Your new video is ready",
+      "preview": "Preview of the new video",
+      "errors": {
+        "not_supported": "This file's layout isn't supported here.",
+        "damaged": "This video looks damaged or incomplete, so it can't be rewritten.",
+        "too_big": "This video's index is too large to handle in the browser.",
+        "no_audio": "This video has no sound track.",
+        "no_video": "This file has no video track.",
+        "codec": "The video is in a format ({codec}) that can't go into the new container without re-encoding.",
+        "empty_range": "Nothing would be left between those times. Choose a longer part."
+      }
     }
   },
   "home": {
@@ -23450,6 +23468,277 @@
         "resultTitle": "Your audio is ready",
         "resultLine": "{duration} · {size}",
         "preview": "Audio preview"
+      }
+    },
+    "mute-video": {
+      "name": "Mute video",
+      "short": "Remove the sound from a video without re-encoding it.",
+      "metaTitle": "Mute video — remove audio from MP4, MOV, WebM, free and private",
+      "metaDescription": "Remove the sound track from an MP4, MOV, WebM or MKV video in your browser. The picture is not re-encoded, nothing is uploaded and it takes seconds.",
+      "keywords": [
+        "mute video",
+        "remove audio from video",
+        "remove sound from mp4",
+        "silent video",
+        "strip audio track"
+      ],
+      "howTo": [
+        "Choose a video.",
+        "Check the sound tracks that will be removed and whether to keep the tags.",
+        "Remove the sound and download the silent video."
+      ],
+      "faq": [
+        {
+          "q": "Is my video uploaded?",
+          "a": "No. Your browser rewrites the file on your device; nothing is sent anywhere and the page works offline once loaded."
+        },
+        {
+          "q": "Does the picture lose quality?",
+          "a": "No. The video frames are copied byte for byte into the new file; only the sound track is left out."
+        },
+        {
+          "q": "Which files work?",
+          "a": "MP4, M4V, MOV, 3GP, WebM and MKV. AVI files aren't supported yet."
+        },
+        {
+          "q": "Why is it so fast?",
+          "a": "Nothing is decoded or encoded: the tool only rewrites the file's index around the existing video data, so even a long film takes seconds."
+        },
+        {
+          "q": "Is the new file smaller?",
+          "a": "Yes, by the size of the sound track it no longer contains."
+        }
+      ],
+      "ui": {
+        "hint": "One MP4, MOV, WebM or MKV video; read on your device.",
+        "wrongContainer": "AVI files can't be rewritten here yet. Choose an MP4, MOV, WebM or MKV video.",
+        "audioLine": "Sound to remove: {tracks}",
+        "noAudio": "This video has no sound track, so there is nothing to remove.",
+        "run": "Remove sound",
+        "done": "Removed: {tracks}",
+        "suffix": "-muted"
+      }
+    },
+    "trim-video": {
+      "name": "Trim video",
+      "short": "Cut a part out of a video without re-encoding it.",
+      "metaTitle": "Trim video — cut MP4, MOV, WebM without re-encoding, free and private",
+      "metaDescription": "Cut the part you want from an MP4, MOV, WebM or MKV video in your browser. No re-encoding, no quality loss, nothing uploaded.",
+      "keywords": [
+        "trim video",
+        "cut video",
+        "video cutter",
+        "cut mp4 without re-encoding",
+        "shorten video"
+      ],
+      "howTo": [
+        "Choose a video and find the part you want with the player.",
+        "Set the start and end; the tool shows where the cut really starts.",
+        "Cut and download the shorter video."
+      ],
+      "faq": [
+        {
+          "q": "Is my video uploaded?",
+          "a": "No. Your browser cuts the file on your device; nothing is sent anywhere and the page works offline once loaded."
+        },
+        {
+          "q": "Why does the cut start a little earlier than I chose?",
+          "a": "Without re-encoding, a video can only start on a keyframe, a full picture the following frames are built from. The tool starts at the nearest keyframe at or before your start and tells you the exact time."
+        },
+        {
+          "q": "Is the end exact?",
+          "a": "Yes, to the frame: the new file stops showing pictures at the end you chose."
+        },
+        {
+          "q": "Does it lose quality?",
+          "a": "No. The frames and sound are copied as they are; only the file's index is rewritten."
+        },
+        {
+          "q": "Which files work?",
+          "a": "MP4, M4V, MOV, 3GP, WebM and MKV. AVI files aren't supported yet."
+        }
+      ],
+      "ui": {
+        "hint": "One MP4, MOV, WebM or MKV video; read on your device.",
+        "wrongContainer": "AVI files can't be rewritten here yet. Choose an MP4, MOV, WebM or MKV video.",
+        "start": "Start",
+        "end": "End",
+        "plan": "The new video runs from {start} to {end} ({length} s).",
+        "snapped": "It starts at {start}, the nearest keyframe at or before {asked}: without re-encoding, a video can only start on a keyframe.",
+        "badRange": "The end must come after the start.",
+        "run": "Cut video",
+        "done": "Cut from {start} to {end} of the original.",
+        "suffix": "-cut"
+      }
+    },
+    "rotate-video": {
+      "name": "Rotate video",
+      "short": "Turn a sideways or upside-down MP4 or MOV video without re-encoding it.",
+      "metaTitle": "Rotate video — turn MP4 and MOV 90° or 180°, free and private",
+      "metaDescription": "Fix a sideways or upside-down phone video: rotate MP4 or MOV files 90° or 180° in your browser, without re-encoding or uploading.",
+      "keywords": [
+        "rotate video",
+        "rotate mp4",
+        "turn video sideways",
+        "fix upside down video",
+        "rotate video 90 degrees"
+      ],
+      "howTo": [
+        "Choose an MP4 or MOV video.",
+        "Pick the turn and check the preview.",
+        "Rotate and download the video."
+      ],
+      "faq": [
+        {
+          "q": "Is my video uploaded?",
+          "a": "No. Your browser changes the file on your device; nothing is sent anywhere and the page works offline once loaded."
+        },
+        {
+          "q": "How can it rotate without re-encoding?",
+          "a": "MP4 and MOV files carry a rotation setting that players apply when they show the video, as phones use for portrait clips. The tool changes only that setting; every other byte stays the same."
+        },
+        {
+          "q": "Why only MP4 and MOV?",
+          "a": "WebM, MKV and AVI have no rotation setting that players respect, so turning those would mean re-encoding every frame."
+        },
+        {
+          "q": "Will every player show it turned?",
+          "a": "Browsers, phones, QuickTime, VLC and video sites read the setting. A rare old player might ignore it and show the video as recorded."
+        },
+        {
+          "q": "Does it lose quality?",
+          "a": "No. The picture data isn't touched at all."
+        }
+      ],
+      "ui": {
+        "hint": "One MP4 or MOV video; read on your device.",
+        "wrongContainer": "Only MP4 and MOV files have a rotation setting. WebM, MKV and AVI would need re-encoding, which this tool doesn't do.",
+        "current": "Players now show it turned {deg}°.",
+        "turn": "Turn",
+        "turns": {
+          "right": "90° right (clockwise)",
+          "left": "90° left (counter-clockwise)",
+          "half": "180° (upside down)"
+        },
+        "previewLabel": "Preview with the turn applied",
+        "note": "Only the rotation setting in the file changes; players that ignore it (rare) show the video as recorded.",
+        "run": "Rotate video",
+        "done": "Players will show it turned {deg}°.",
+        "suffix": "-rotated"
+      }
+    },
+    "mov-to-mp4": {
+      "name": "MOV to MP4",
+      "short": "Turn a MOV video, like an iPhone clip, into MP4 without re-encoding it.",
+      "metaTitle": "MOV to MP4 — convert iPhone videos without re-encoding, free and private",
+      "metaDescription": "Convert MOV videos, such as iPhone clips, to MP4 in your browser. The picture and sound are copied as they are: no quality loss, nothing uploaded.",
+      "keywords": [
+        "mov to mp4",
+        "convert mov to mp4",
+        "iphone video to mp4",
+        "quicktime to mp4",
+        "mov converter"
+      ],
+      "howTo": [
+        "Choose a MOV video.",
+        "Decide whether to keep the tags, such as the location.",
+        "Convert and download the MP4."
+      ],
+      "faq": [
+        {
+          "q": "Is my video uploaded?",
+          "a": "No. Your browser rewrites the file on your device; nothing is sent anywhere and the page works offline once loaded."
+        },
+        {
+          "q": "Is the video re-encoded?",
+          "a": "No. MOV and MP4 are close relatives; the H.264, HEVC or other video and the AAC sound are moved into the MP4 file as they are, so nothing is lost and it takes seconds."
+        },
+        {
+          "q": "What if something can't go into MP4?",
+          "a": "ProRes video can't be stored in MP4 without re-encoding, so such files are refused. Sound in uncompressed PCM, timecode and other QuickTime data tracks are left out, and the result says so."
+        },
+        {
+          "q": "Will HEVC (H.265) iPhone videos play everywhere?",
+          "a": "The MP4 keeps HEVC as it is. Most phones, Macs and recent Windows PCs play it; older devices may need H.264, which requires re-encoding."
+        },
+        {
+          "q": "Are the location and date kept?",
+          "a": "Yes by default. Untick “Keep location, device and other tags” to leave them out."
+        }
+      ],
+      "ui": {
+        "hint": "One MOV video; read on your device.",
+        "wrongContainer": "This isn't a MOV file. Choose a MOV video.",
+        "what": "The picture and sound are moved into an MP4 file as they are.",
+        "run": "Convert to MP4",
+        "leftTitle": "Left out",
+        "reasons": {
+          "codec": "{kind} ({codec}): MP4 can't hold this format",
+          "data": "{kind} ({codec}): a QuickTime data track (timecode or metadata)"
+        },
+        "kinds": {
+          "video": "Video",
+          "audio": "Sound",
+          "subtitle": "Subtitles",
+          "misc": "Data"
+        }
+      }
+    },
+    "mp4-to-mov": {
+      "name": "MP4 to MOV",
+      "short": "Turn an MP4 video into a QuickTime MOV without re-encoding it.",
+      "metaTitle": "MP4 to MOV — convert to QuickTime without re-encoding, free and private",
+      "metaDescription": "Convert MP4 videos to QuickTime MOV in your browser, for editors and workflows that ask for MOV. The picture and sound are copied as they are.",
+      "keywords": [
+        "mp4 to mov",
+        "convert mp4 to mov",
+        "mp4 to quicktime",
+        "mov for final cut",
+        "mp4 converter"
+      ],
+      "howTo": [
+        "Choose an MP4 video.",
+        "Decide whether to keep the tags.",
+        "Convert and download the MOV."
+      ],
+      "faq": [
+        {
+          "q": "Is my video uploaded?",
+          "a": "No. Your browser rewrites the file on your device; nothing is sent anywhere and the page works offline once loaded."
+        },
+        {
+          "q": "Is the video re-encoded?",
+          "a": "No. The video and sound are moved into the MOV file as they are, so nothing is lost and it takes seconds."
+        },
+        {
+          "q": "Why would I need MOV?",
+          "a": "Some editing apps, cameras and Apple workflows expect QuickTime files. The content is the same; only the container changes."
+        },
+        {
+          "q": "Will it play in QuickTime?",
+          "a": "If QuickTime can play the codec (H.264, HEVC, AAC and others), yes. A codec QuickTime doesn't know, such as VP9, is kept but may not play there."
+        },
+        {
+          "q": "Are the tags kept?",
+          "a": "Yes by default. Untick “Keep location, device and other tags” to leave them out."
+        }
+      ],
+      "ui": {
+        "hint": "One MP4 video; read on your device.",
+        "wrongContainer": "This isn't a MP4 file. Choose a MP4 video.",
+        "what": "The picture and sound are moved into an MOV file as they are.",
+        "run": "Convert to MOV",
+        "leftTitle": "Left out",
+        "reasons": {
+          "codec": "{kind} ({codec}): MOV can't hold this format",
+          "data": "{kind} ({codec}): a QuickTime data track (timecode or metadata)"
+        },
+        "kinds": {
+          "video": "Video",
+          "audio": "Sound",
+          "subtitle": "Subtitles",
+          "misc": "Data"
+        }
       }
     }
   }

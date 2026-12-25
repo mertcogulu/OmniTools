@@ -31,3 +31,5 @@ JPEG and PNG fixtures are written by the small encoders in `scripts/lib/image-en
 | `video/clip-h264.mkv`, `video/clip-recorded.mp4` | The same clip as Matroska (H.264) and as the fragmented MP4 MediaRecorder writes. |
 | `video/clip-h264-aac.mp4`, `video/clip-h264-aac.mov` | `clip-recorded.mp4` rewritten by macOS AVFoundation (`avconvert`, passthrough) into a progressive MP4 and a QuickTime file with full sample tables. |
 | `video/clip-tagged.mov` | `clip-h264-aac.mp4` with phone-style QuickTime metadata added by AVFoundation (`scripts/video-fixture-tags.swift`): location +41.0082+028.9784+039.000, make Apple, model iPhone 15 Pro, software 18.2, a creation date and a title. All values are invented. |
+| `video/clip-keys.webm` | The same clip recorded with a keyframe every half second (MediaRecorder `videoKeyFrameIntervalDuration: 500`), for cutting at keyframes. |
+| `video/clip-gop.mp4` | `clip-h264-aac.mp4` re-encoded by AVFoundation as H.264 High profile with B-frames and a keyframe every 15 frames (`scripts/video-fixture-gop.swift`): composition offsets, an edit list and an AAC edit that trims encoder padding, like phone videos. |

@@ -31,7 +31,7 @@ export function videoCodec(info: VideoInfo | null, common: VideoCommon): string 
   return info?.tracks.find((t) => t.kind === "video")?.codec ?? common.noVideoTrack;
 }
 
-export type VideoError = "not_video" | "damaged" | "too_large" | "empty";
+export type VideoError = "not_video" | "damaged" | "too_large" | "empty" | "wrong_container";
 
 export function useVideoFile(slug: string, input: FileInputSpec) {
   const [file, setFile] = useState<File | null>(null);
@@ -49,14 +49,17 @@ export function useVideoFile(slug: string, input: FileInputSpec) {
       if (f.size > input.maxFileBytes) return setError("too_large");
       setReading(true);
       try {
-        setInfo(await readVideoInfo(blobReader(f), f.size));
+        const read = await readVideoInfo(blobReader(f), f.size);
+        // Tools that rewrite the container accept only some of them.
+        if (!input.kinds.includes("any") && !(input.kinds as string[]).includes(read.container)) setError("wrong_container");
+        else setInfo(read);
       } catch (err) {
         setError(err instanceof VideoFormatError && err.message === "not a video container" ? "not_video" : "damaged");
       } finally {
         setReading(false);
       }
     },
-    [input.maxFileBytes],
+    [input.maxFileBytes, input.kinds],
   );
 
   useEffect(() => {
@@ -67,16 +70,16 @@ export function useVideoFile(slug: string, input: FileInputSpec) {
   return { file, info, error, reading, pick, reset: () => (setFile(null), setInfo(null), setError(null)) };
 }
 
-export function VideoPicker({ state, input, disabled }: { state: ReturnType<typeof useVideoFile>; input: FileInputSpec; disabled?: boolean }) {
+export function VideoPicker({ state, input, disabled, hint, wrongContainer }: { state: ReturnType<typeof useVideoFile>; input: FileInputSpec; disabled?: boolean; hint?: string; wrongContainer?: string }) {
   const { common, locale } = useI18n();
   const v = common.video;
   const { file, info, error, reading } = state;
   const messageFor = (e: VideoError) =>
-    e === "not_video" ? v.notVideo : e === "damaged" ? v.damaged : e === "empty" ? common.errors.empty_file : format(common.errors.file_too_large, { size: formatBytes(input.maxFileBytes, locale) });
+    e === "not_video" ? v.notVideo : e === "wrong_container" ? (wrongContainer ?? v.notVideo) : e === "damaged" ? v.damaged : e === "empty" ? common.errors.empty_file : format(common.errors.file_too_large, { size: formatBytes(input.maxFileBytes, locale) });
   const video = info?.tracks.find((t) => t.kind === "video");
   return (
     <div className="space-y-3">
-      <FileDropzone title={v.dropTitle} buttonLabel={v.addFile} hint={v.hint} accept={[...input.extensions, ...input.mimeTypes].join(",")} multiple={false} compact={!!file} disabled={disabled} onFiles={(f) => void state.pick(f[0])} />
+      <FileDropzone title={v.dropTitle} buttonLabel={v.addFile} hint={hint ?? v.hint} accept={[...input.extensions, ...input.mimeTypes].join(",")} multiple={false} compact={!!file} disabled={disabled} onFiles={(f) => void state.pick(f[0])} />
       {file && (
         <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm" data-testid="video-file">
           <FileVideo size={16} aria-hidden="true" className="text-muted shrink-0" />

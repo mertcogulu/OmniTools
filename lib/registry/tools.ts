@@ -115,6 +115,20 @@ const videoTool = (id: string, slug: string, icon: ToolDefinition["icon"], input
   tests,
 });
 const VIDEO_TESTS = ["tests/unit/video-container.test.ts", "tests/e2e/video-tools.spec.ts"];
+const REMUX_TESTS = ["tests/unit/video-remux.test.ts", "tests/e2e/video-remux.spec.ts"];
+const REMUX_ENGINE: ToolDefinition["engine"] = { library: "Tulyra MP4 and Matroska remuxer", license: "Own code (project license)", worker: true };
+const remuxIn = (kinds: FileInputSpec["kinds"], extensions: string[], mimeTypes: string[]): FileInputSpec => ({
+  type: "files",
+  kinds,
+  extensions,
+  mimeTypes,
+  minFiles: 1,
+  maxFiles: 1,
+  maxFileBytes: 8 * 1024 * MB,
+  maxTotalBytes: 8 * 1024 * MB,
+});
+const ANY_REMUX = remuxIn(["mp4", "mov", "webm", "mkv"], [".mp4", ".m4v", ".mov", ".3gp", ".webm", ".mkv"], ["video/mp4", "video/quicktime", "video/3gpp", "video/webm", "video/x-matroska", "video/matroska"]);
+const SAME_VIDEO_OUT: ToolDefinition["output"] = { type: "file", mimeType: "video/mp4", extension: ".mp4/.mov/.webm/.mkv" };
 const BROWSER_VIDEO: ToolDefinition["engine"] = { library: "HTML video, Canvas API (browser)", license: "Web standard", worker: false };
 const imageToolTests = (slug: string) => ["tests/unit/image-geometry.test.ts", `tests/e2e/${slug}.spec.ts`];
 const pageToolTests = (slug: string) => [
@@ -1238,6 +1252,11 @@ export const TOOLS: readonly ToolDefinition[] = [
   videoTool("T146", "extract-video-frames", "Camera", VIDEO_IN(4 * 1024 * MB), { type: "file", mimeType: "application/zip", extension: ".zip" }, BROWSER_VIDEO, ["video-to-gif", "inspect-video-metadata", "extract-audio-from-video", "jpg-to-pdf"], VIDEO_TESTS),
   videoTool("T145", "video-to-gif", "Clapperboard", VIDEO_IN(4 * 1024 * MB), { type: "file", mimeType: "image/gif", extension: ".gif" }, { library: "HTML video, Canvas API · Tulyra GIF encoder", license: "Web standard · Own code (project license)", worker: true }, ["extract-video-frames", "animated-gif-to-webp", "inspect-video-metadata", "extract-audio-from-video"], [...VIDEO_TESTS, "tests/unit/video-gif.test.ts"]),
   videoTool("T144", "extract-audio-from-video", "AudioLines", VIDEO_IN(1024 * MB), { type: "file", mimeType: "audio/wav", extension: ".wav" }, { library: "Web Audio API · Tulyra FLAC encoder", license: "Web standard · Own code (project license)", worker: false }, ["mp3-to-wav", "trim-audio", "normalize-volume", "inspect-video-metadata"], VIDEO_TESTS),
+  videoTool("T143", "mute-video", "VolumeX", ANY_REMUX, SAME_VIDEO_OUT, REMUX_ENGINE, ["trim-video", "extract-audio-from-video", "rotate-video", "inspect-video-metadata"], REMUX_TESTS),
+  videoTool("T135", "trim-video", "Scissors", ANY_REMUX, SAME_VIDEO_OUT, REMUX_ENGINE, ["mute-video", "video-to-gif", "extract-video-frames", "rotate-video"], REMUX_TESTS),
+  videoTool("T138", "rotate-video", "RotateCw", remuxIn(["mp4", "mov"], [".mp4", ".m4v", ".mov", ".3gp"], ["video/mp4", "video/quicktime", "video/3gpp"]), { type: "file", mimeType: "video/mp4", extension: ".mp4/.mov" }, REMUX_ENGINE, ["trim-video", "mute-video", "mov-to-mp4", "inspect-video-metadata"], REMUX_TESTS),
+  videoTool("T126", "mov-to-mp4", "ArrowRightLeft", remuxIn(["mov"], [".mov", ".qt"], ["video/quicktime"]), { type: "file", mimeType: "video/mp4", extension: ".mp4" }, REMUX_ENGINE, ["mp4-to-mov", "inspect-video-metadata", "trim-video", "mute-video"], REMUX_TESTS),
+  videoTool("T131", "mp4-to-mov", "ArrowRightLeft", remuxIn(["mp4"], [".mp4", ".m4v"], ["video/mp4"]), { type: "file", mimeType: "video/quicktime", extension: ".mov" }, REMUX_ENGINE, ["mov-to-mp4", "inspect-video-metadata", "trim-video", "rotate-video"], REMUX_TESTS),
   {
     ...audioTool("T174", "edit-audio-metadata", "Tags", ["mp3", "flac", "wav"], ["audio-waveform-viewer", "trim-audio", "mp3-to-wav", "normalize-volume"]),
     privacyVerified: true, // tests/e2e/audio-tags.spec.ts
