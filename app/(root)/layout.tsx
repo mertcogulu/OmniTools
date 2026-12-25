@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import "../globals.css";
-import { THEME_INIT_SCRIPT } from "@/components/layout/ThemeToggle";
+import { THEME_INIT_SCRIPT } from "@/components/layout/theme";
 import { CONTENT_SECURITY_POLICY, IS_PRODUCTION_BUILD } from "@/lib/privacy/csp";
 
 /** Root layout for "/" only: a language picker outside the locale tree. */
