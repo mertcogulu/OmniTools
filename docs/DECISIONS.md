@@ -2465,3 +2465,22 @@ MP4 otherwise.
   node_modules: the token sequence must stay identical, the code must still load with the same
   exports, and formatting must be stable. ASI cases are run before and after minifying and their
   results compared. TypeScript and JSX are out of scope and said so in the FAQ.
+
+## D-144 — User agent parser with own rules (2026-12-26)
+
+- **User agent parser** (T415) uses our own rule list (`tools/web/user-agent.ts`) instead of a
+  parser library, so no dependency approval is needed. Browsers are matched most specific first
+  (Edge, Opera, Vivaldi, Yandex, Samsung Internet, in-app browsers, then Firefox, Chrome, Safari),
+  WebView is told from Chrome by "; wv", the engine follows from the browser and platform (every iOS
+  browser is WebKit; Blink from Chrome 28), and Android device models are read from the platform
+  part with common vendor prefixes. Bots cover search engines, AI crawlers, link previews, SEO
+  crawlers, headless browsers and HTTP libraries, ending with a generic bot/crawler/spider rule.
+- The result says what can't be known: Chromium's reduced user agent (minor versions 0),
+  "Windows NT 10.0" for both Windows 10 and 11 (shown as "10 or 11"), the frozen macOS 10.15.7,
+  iPads sending the Mac user agent, and the fixed "Android 10; K". Rule lists age; the FAQ says a
+  user agent can be faked and is for statistics, not security.
+- The box starts with this browser's own user agent. "Read client hints" calls
+  `navigator.userAgentData.getHighEntropyValues` only on a click (Chromium browsers; others get a
+  plain "not offered" line), which shows the real platform version (Windows 11 = platform version
+  13 or later), architecture and model. Nothing leaves the page. Up to 200 lines are parsed at once,
+  with a JSON copy of the result.

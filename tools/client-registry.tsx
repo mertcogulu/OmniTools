@@ -280,6 +280,7 @@ const loaders = {
   "csv-transpose": dynamic(() => import("./data/tools").then((m) => m.CsvTransposeTool), { ssr: false, loading: () => <ToolLoading /> }),
   "mac-address-validator": dynamic(() => import("./web/tools").then((m) => m.MacValidatorTool), { ssr: false, loading: () => <ToolLoading /> }),
   "url-slug-generator": dynamic(() => import("./web/tools").then((m) => m.SlugGeneratorTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "user-agent-parser": dynamic(() => import("./web/UserAgentTool").then((m) => m.UserAgentParserTool), { ssr: false, loading: () => <ToolLoading /> }),
   "http-header-formatter": dynamic(() => import("./web/tools").then((m) => m.HeaderFormatterTool), { ssr: false, loading: () => <ToolLoading /> }),
   "cookie-attribute-inspector": dynamic(() => import("./web/tools").then((m) => m.CookieInspectorTool), { ssr: false, loading: () => <ToolLoading /> }),
   "pomodoro-timer": dynamic(() => import("./dates/TimeTools").then((m) => m.PomodoroTool), { ssr: false, loading: () => <ToolLoading /> }),

@@ -4709,6 +4709,20 @@ export const TOOLS: readonly ToolDefinition[] = [
     tests: ["tests/unit/web-dev.test.ts", "tests/e2e/web-dev-tools.spec.ts"],
   },
   {
+    id: "T415",
+    slug: "user-agent-parser",
+    category: "internet-network",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/user-agent-parser.spec.ts
+    icon: "MonitorSmartphone",
+    input: { type: "text", maxChars: 200_000 },
+    output: { type: "report" },
+    engine: { library: "Tulyra user agent rules", license: "Own code (project license)", worker: false },
+    related: ["http-header-formatter", "cookie-attribute-inspector", "robots-txt-generator"],
+    tests: ["tests/unit/user-agent.test.ts", "tests/e2e/user-agent-parser.spec.ts"],
+  },
+  {
     id: "T416",
     slug: "http-header-formatter",
     category: "internet-network",
