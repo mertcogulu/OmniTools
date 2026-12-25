@@ -32,6 +32,7 @@ const loaders = {
   "add-pdf-page-numbers": dynamic(() => import("./pdf/stamp/PageNumbersTool").then((m) => m.PageNumbersTool), { ssr: false, loading: () => <ToolLoading /> }),
   "jpg-to-pdf": dynamic(() => import("./pdf/images-to-pdf/ImagesToPdfTool").then((m) => m.ImagesToPdfTool), { ssr: false, loading: () => <ToolLoading /> }),
   "png-to-pdf": dynamic(() => import("./pdf/images-to-pdf/ImagesToPdfTool").then((m) => m.ImagesToPdfTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "webp-to-pdf": dynamic(() => import("./pdf/images-to-pdf/ImagesToPdfTool").then((m) => m.ImagesToPdfTool), { ssr: false, loading: () => <ToolLoading /> }),
   "jpg-to-png": dynamic(() => import("./image/tools").then((m) => m.JpgToPngTool), { ssr: false, loading: () => <ToolLoading /> }),
   "png-to-jpg": dynamic(() => import("./image/tools").then((m) => m.PngToJpgTool), { ssr: false, loading: () => <ToolLoading /> }),
   "rotate-image": dynamic(() => import("./image/tools").then((m) => m.RotateImageTool), { ssr: false, loading: () => <ToolLoading /> }),

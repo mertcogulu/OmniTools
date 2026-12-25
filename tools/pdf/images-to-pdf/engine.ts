@@ -1,10 +1,12 @@
 /**
- * Images to PDF engine (JPG to PDF, PNG to PDF).
+ * Images to PDF engine (JPG to PDF, PNG to PDF, WebP to PDF).
  *
  * Pure, environment-agnostic logic (Web Worker, main-thread fallback, Node
  * tests). Library: pdf-lib 1.17.1 (MIT). JPEGs are embedded as they are
  * (no recompression, no quality loss); PNGs are embedded losslessly, with
- * transparency kept as a soft mask. One image becomes one page.
+ * transparency kept as a soft mask. PDF has no WebP support, so WebPs are
+ * decoded by the caller's `decodeWebp` (the browser, see webp.ts) and
+ * embedded as JPEG or PNG. One image becomes one page.
  *
  * pdf-lib ignores EXIF orientation, so each image is drawn with its own
  * transformation matrix: a phone photo stored sideways appears upright, as
@@ -49,9 +51,23 @@ export interface ImageSource {
   bytes: Uint8Array;
 }
 
+/** Image kinds the engine accepts. */
+export type InputImageKind = "jpeg" | "png" | "webp";
+
+/** A WebP re-encoded as an image PDF can hold. */
+export interface DecodedWebp {
+  kind: "jpeg" | "png";
+  bytes: Uint8Array;
+}
+
+/** Turns a WebP into a JPEG or PNG; `info` says how it is compressed. */
+export type WebpDecoder = (bytes: Uint8Array, info: ImageInfo) => Promise<DecodedWebp>;
+
 export interface ImagesToPdfOptions extends Partial<LayoutOptions> {
-  /** Kinds this tool accepts (JPG to PDF: jpeg; PNG to PDF: png). */
-  accept: readonly ("jpeg" | "png")[];
+  /** Kinds this tool accepts (JPG to PDF: jpeg; PNG to PDF: png; WebP to PDF: webp). */
+  accept: readonly InputImageKind[];
+  /** Required when `accept` includes webp. */
+  decodeWebp?: WebpDecoder;
   signal?: AbortSignal;
   onProgress?: (done: number, total: number) => void;
 }
@@ -129,7 +145,7 @@ export function describeImage(bytes: Uint8Array, accept: readonly FileKind[], fi
     throw new ToolError("corrupt_image", { fileIndex, detail: err instanceof Error ? err.message : String(err) });
   }
   if (!info) throw new ToolError("corrupt_image", { fileIndex, detail: "truncated header" });
-  if (info.kind === "png" && info.width * info.height > MAX_PNG_PIXELS) throw new ToolError("image_too_large", { fileIndex });
+  if ((info.kind === "png" || info.kind === "webp") && info.width * info.height > MAX_PNG_PIXELS) throw new ToolError("image_too_large", { fileIndex });
   return info;
 }
 
@@ -149,11 +165,21 @@ export async function imagesToPdf(sources: readonly ImageSource[], options: Imag
 
   for (let i = 0; i < sources.length; i++) {
     throwIfAborted(signal);
-    const { bytes } = sources[i];
-    const info = describeImage(bytes, accept, i);
+    const info = describeImage(sources[i].bytes, accept, i);
+    let bytes = sources[i].bytes;
+    let kind = info.kind;
+    if (info.kind === "webp") {
+      if (!options.decodeWebp) throw new ToolError("worker_unavailable", { detail: "no WebP decoder" });
+      try {
+        ({ bytes, kind } = await options.decodeWebp(bytes, info));
+      } catch (err) {
+        const e = ToolError.from(err);
+        throw e.code === "unknown" ? new ToolError("corrupt_image", { fileIndex: i, detail: e.detail }) : new ToolError(e.code, { fileIndex: i, detail: e.detail });
+      }
+    }
     let image: PDFImage;
     try {
-      image = info.kind === "jpeg" ? await pdf.embedJpg(bytes) : await pdf.embedPng(bytes);
+      image = kind === "jpeg" ? await pdf.embedJpg(bytes) : await pdf.embedPng(bytes);
     } catch (err) {
       if (err instanceof RangeError) throw ToolError.from(err);
       throw new ToolError("corrupt_image", { fileIndex: i, detail: err instanceof Error ? err.message : String(err) });

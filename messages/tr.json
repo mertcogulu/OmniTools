@@ -1992,6 +1992,48 @@
         "resultTitle": "PDF'iniz hazır"
       }
     },
+    "webp-to-pdf": {
+      "name": "WebP'den PDF'e",
+      "short": "WebP görsellerini her görsel bir sayfa olacak şekilde tek bir PDF'e dönüştürün.",
+      "metaTitle": "WebP'den PDF'e — WebP görsellerini çevrimiçi PDF'e dönüştürün, ücretsiz ve gizli",
+      "metaDescription": "WebP görsellerini tek bir PDF'te birleştirin. Sırayı, sayfa boyutunu ve kenar boşluklarını seçin. Tarayıcınızda çalışır: yükleme, kayıt ve filigran yok.",
+      "keywords": [
+        "webp pdf",
+        "webp'den pdf'e",
+        "webp pdf dönüştürücü",
+        "webp görseli pdf yap",
+        "webp'yi pdf olarak kaydet"
+      ],
+      "howTo": [
+        "Bir veya daha fazla WebP görselini düğmeyle ya da sayfaya sürükleyerek ekleyin.",
+        "Sıralayın; sayfa boyutunu, yönünü ve kenar boşluğunu seçin.",
+        "“PDF oluştur”u seçip dosyayı indirin."
+      ],
+      "faq": [
+        {
+          "q": "Görsellerim yükleniyor mu?",
+          "a": "Hayır. WebP görsellerini tarayıcınız çözer, PDF'i de açık kaynaklı pdf-lib kitaplığı cihazınızda oluşturur. Hiçbir şey bir yere gönderilmez."
+        },
+        {
+          "q": "Görsel kalitesi değişir mi?",
+          "a": "PDF, WebP biçimini içeremez; bu yüzden her görsel başka bir biçimde saklanır. Kayıpsız WebP'ler ve saydamlık içeren görseller PNG olur; pikseller ve saydamlık birebir korunur. Kayıplı WebP'ler yüksek kaliteli JPEG (%92) olur, böylece PDF küçük kalır; fark neredeyse hiç görülmez."
+        },
+        {
+          "q": "Hareketli WebP'ler ne olur?",
+          "a": "PDF sayfası hareket edemez; hareketli bir WebP'nin ilk karesi kullanılır."
+        },
+        {
+          "q": "WebP'yi JPG veya PNG ile karıştırabilir miyim?",
+          "a": "Bu sayfa WebP görselleri kabul eder. Diğerleri için JPG'den PDF'e veya PNG'den PDF'e aracını kullanın, ardından PDF'leri PDF Birleştir ile birleştirin."
+        }
+      ],
+      "ui": {
+        "addFiles": "WebP görselleri ekle",
+        "dropTitle": "WebP görsellerini buraya bırakın",
+        "action": "PDF oluştur",
+        "resultTitle": "PDF'iniz hazır"
+      }
+    },
     "jpg-to-png": {
       "name": "JPG'den PNG'ye",
       "short": "JPG görsellerini kayıpsız PNG dosyalarına dönüştürün.",

@@ -1397,3 +1397,19 @@ T441 `cornell-notes-template`, T444 `printable-calendar`.
 - **Registry.** Outputs with several formats are written `.png/.jpg/.zip` so the tool page shows
   "PNG/JPG/ZIP"; the printable tools from D-102 to D-104 now list `.pdf` without an English note.
 
+## D-107 — WebP to PDF (2026-12-25)
+
+**Tool:** T036 `webp-to-pdf`, a third page of the Images to PDF tool (D-015) next to JPG and PNG to PDF.
+
+- PDF can't hold WebP, and pdf-lib has no WebP decoder. Rather than add a WebP library, the browser
+  decodes each image (createImageBitmap) and a canvas re-encodes it: **lossy WebP without
+  transparency → JPEG at quality 0.92**, everything else (lossless, or with an alpha channel) →
+  **PNG**, which keeps exact pixels and transparency (as a soft mask). The engine stays pure: it
+  takes a `decodeWebp` function, supplied by the worker or the main-thread fallback, and Node tests
+  pass a stub.
+- The WebP header is read without decoding ("VP8 ", "VP8L" and "VP8X" chunks) for the pixel size
+  shown in the list, the 50-megapixel limit shared with PNG, and the lossy/alpha choice above.
+- Animated WebPs give their first frame (the FAQ says so).
+- WebP keeps its own page rather than joining JPG/PNG to PDF, so each format keeps its own search
+  page and the existing pages are unchanged.
+

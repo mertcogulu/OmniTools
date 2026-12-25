@@ -477,6 +477,20 @@ export const TOOLS: readonly ToolDefinition[] = [
     tests: imagesToPdfTests("png-to-pdf"),
   },
   {
+    id: "T036",
+    slug: "webp-to-pdf",
+    category: "pdf-conversion",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/webp-to-pdf.spec.ts
+    icon: "FileImage",
+    input: imageFiles(["webp"], 200),
+    output: PDF_OUT,
+    engine: { library: "pdf-lib 1.17.1 · Canvas API", license: "MIT · Web standard", worker: true },
+    related: ["png-to-pdf", "jpg-to-pdf", "webp-to-jpg", "merge-pdf"],
+    tests: ["tests/unit/images-to-pdf.engine.test.ts", "tests/e2e/webp-to-pdf.spec.ts"],
+  },
+  {
     id: "T051",
     slug: "jpg-to-png",
     category: "image-conversion",

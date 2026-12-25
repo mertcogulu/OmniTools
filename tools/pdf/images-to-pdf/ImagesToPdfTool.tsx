@@ -16,11 +16,11 @@ import { ToolError, type ToolErrorCode } from "@/lib/validation/errors";
 import { sanitizeFileName, validateFileSet } from "@/lib/validation/files";
 import { WorkerClient } from "@/lib/workers/client";
 import type { ToolUiProps } from "@/tools/types";
-import { DEFAULT_LAYOUT, describeImage, type LayoutOptions, type Margin, type PageOrientation, type PageSize } from "./engine";
+import { DEFAULT_LAYOUT, describeImage, type InputImageKind, type LayoutOptions, type Margin, type PageOrientation, type PageSize } from "./engine";
 import { MAX_PNG_PIXELS, swapsAxes } from "./image-info";
 import type { ImagesToPdfWorkerMethods } from "./worker-api";
 
-type ImageKind = "jpeg" | "png";
+type ImageKind = InputImageKind;
 
 interface Item {
   id: string;
@@ -41,7 +41,7 @@ type Phase =
 
 /** Enough of a file to find the JPEG frame header behind typical EXIF/ICC data. */
 const HEAD_BYTES = 512 * 1024;
-const FORMAT_LABEL: Record<ImageKind, string> = { jpeg: "JPG", png: "PNG" };
+const FORMAT_LABEL: Record<ImageKind, string> = { jpeg: "JPG", png: "PNG", webp: "WebP" };
 
 let idCounter = 0;
 const nextId = () => `i${++idCounter}`;
@@ -70,7 +70,7 @@ export function ImagesToPdfTool({ slug, input, messages: toolMessages }: ToolUiP
   const ui = (toolMessages as Messages["tools"]["jpg-to-pdf"]).ui;
   const { locale, common } = useI18n();
   const t = common.imagesToPdf;
-  const accept = input.kinds.filter((k): k is ImageKind => k === "jpeg" || k === "png");
+  const accept = input.kinds.filter((k): k is ImageKind => k === "jpeg" || k === "png" || k === "webp");
   const formats = accept.map((k) => FORMAT_LABEL[k]).join(", ");
 
   const [items, setItems] = useState<Item[]>([]);
@@ -228,10 +228,10 @@ export function ImagesToPdfTool({ slug, input, messages: toolMessages }: ToolUiP
         );
         out = { bytes: new Uint8Array(r.buffer), pageCount: r.pageCount };
       } else {
-        const { imagesToPdf } = await import("./engine");
+        const [{ imagesToPdf }, { decodeWebp }] = await Promise.all([import("./engine"), import("./webp")]);
         const r = await imagesToPdf(
           files.map((f, i) => ({ name: f.name, bytes: new Uint8Array(buffers[i]) })),
-          { ...layout, accept, signal: controller.signal, onProgress },
+          { ...layout, accept, decodeWebp, signal: controller.signal, onProgress },
         );
         out = { bytes: r.bytes as Uint8Array<ArrayBuffer>, pageCount: r.pageCount };
       }
