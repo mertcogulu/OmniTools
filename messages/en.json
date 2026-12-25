@@ -19459,6 +19459,293 @@
         "tryAgain": "Try again",
         "checkAnswers": "Check answers ({n} of {total} answered)"
       }
+    },
+    "weekly-planner": {
+      "name": "Weekly planner",
+      "short": "Print a weekly planner with a box for each day and notes.",
+      "metaTitle": "Printable weekly planner — free, any week, A4 or Letter",
+      "metaDescription": "Make a printable weekly planner for any week: seven ruled day boxes with dates, a notes box, optional pre-filled plans, Monday or Sunday start. Print or save as PDF.",
+      "keywords": [
+        "weekly planner printable",
+        "week planner pdf",
+        "weekly schedule template",
+        "printable week calendar",
+        "weekly to do list"
+      ],
+      "howTo": [
+        "Pick the week and how many weeks to print.",
+        "Optionally fill in plans for each day.",
+        "Print or save as PDF."
+      ],
+      "faq": [
+        {
+          "q": "Is anything I type uploaded?",
+          "a": "No. The sheet is built and printed in your browser; nothing is sent or saved."
+        },
+        {
+          "q": "How do I get a PDF?",
+          "a": "Choose Print, then pick “Save as PDF” as the printer. Set margins to none and turn off headers and footers if your browser shows them."
+        },
+        {
+          "q": "Can I print several weeks at once?",
+          "a": "Yes, up to 12 consecutive weeks, one per page."
+        },
+        {
+          "q": "Does it work in my language?",
+          "a": "Day and month names follow the page language, and any text you type prints as you see it."
+        }
+      ],
+      "ui": {
+        "print": "Print or save as PDF",
+        "pages": "Pages: {n}",
+        "printHint": "In the print dialog choose “Save as PDF” to get a file. Use no margins and turn off headers and footers for the best fit.",
+        "paper": "Paper",
+        "firstDay": "Week starts on",
+        "preview": "Print preview",
+        "title": "Title",
+        "date": "Date",
+        "notes": "Notes",
+        "defaultTitle": "Weekly plan",
+        "weekOf": "Week of",
+        "weeks": "Number of weeks",
+        "prefill": "Fill in plans for the first week (optional)"
+      }
+    },
+    "daily-task-checklist": {
+      "name": "Daily task checklist",
+      "short": "Print a daily to-do list with checkboxes, an hourly schedule and notes.",
+      "metaTitle": "Printable daily to-do list and schedule — free, A4 or Letter",
+      "metaDescription": "Make a printable daily checklist: your tasks with checkboxes, empty rows to fill in, an hourly schedule and a notes box. Print one day or a whole month of pages.",
+      "keywords": [
+        "daily checklist printable",
+        "daily to do list pdf",
+        "daily planner template",
+        "printable task list",
+        "hourly schedule printable"
+      ],
+      "howTo": [
+        "Type your tasks, one per line.",
+        "Choose the schedule hours and number of days.",
+        "Print or save as PDF."
+      ],
+      "faq": [
+        {
+          "q": "Is anything I type uploaded?",
+          "a": "No. The sheet is built and printed in your browser; nothing is sent or saved."
+        },
+        {
+          "q": "How do I get a PDF?",
+          "a": "Choose Print, then pick “Save as PDF” as the printer. Set margins to none and turn off headers and footers if your browser shows them."
+        },
+        {
+          "q": "Can I repeat the same tasks every day?",
+          "a": "Yes. Set the number of days and each page gets the next date with the same tasks."
+        },
+        {
+          "q": "Does the schedule use 12- or 24-hour time?",
+          "a": "It follows the page language: 12-hour in English, 24-hour in Turkish and Russian."
+        }
+      ],
+      "ui": {
+        "print": "Print or save as PDF",
+        "pages": "Pages: {n}",
+        "printHint": "In the print dialog choose “Save as PDF” to get a file. Use no margins and turn off headers and footers for the best fit.",
+        "paper": "Paper",
+        "firstDay": "Week starts on",
+        "preview": "Print preview",
+        "title": "Title",
+        "date": "Date",
+        "notes": "Notes",
+        "defaultTitle": "Today",
+        "days": "Number of days",
+        "tasks": "Tasks",
+        "taskList": "Tasks to print",
+        "taskHint": "One task per line. Empty checkboxes fill the rest of the page.",
+        "sampleTasks": "Check email\nPlan the day\nExercise\nRead 20 pages",
+        "schedule": "Schedule",
+        "showSchedule": "Hourly schedule",
+        "fromHour": "From hour",
+        "toHour": "To hour",
+        "showNotes": "Notes box"
+      }
+    },
+    "habit-tracker": {
+      "name": "Habit tracker",
+      "short": "Print a monthly habit tracker grid with your habits.",
+      "metaTitle": "Printable habit tracker — monthly grid, free, A4 or Letter",
+      "metaDescription": "Make a printable monthly habit tracker: your habits down the side, every day of the month across, weekends shaded. Print one month or a whole year.",
+      "keywords": [
+        "habit tracker printable",
+        "monthly habit tracker pdf",
+        "habit chart template",
+        "daily habit grid",
+        "printable goal tracker"
+      ],
+      "howTo": [
+        "List your habits, one per line.",
+        "Pick the month and how many months to print.",
+        "Print and tick a box each day you keep a habit."
+      ],
+      "faq": [
+        {
+          "q": "Is anything I type uploaded?",
+          "a": "No. The sheet is built and printed in your browser; nothing is sent or saved."
+        },
+        {
+          "q": "How do I get a PDF?",
+          "a": "Choose Print, then pick “Save as PDF” as the printer. Set margins to none and turn off headers and footers if your browser shows them."
+        },
+        {
+          "q": "How many habits fit?",
+          "a": "Up to 25 on a page; rows get taller when there are fewer."
+        },
+        {
+          "q": "Can I print a whole year?",
+          "a": "Yes. Choose 12 months and each month gets its own page with the right number of days."
+        }
+      ],
+      "ui": {
+        "print": "Print or save as PDF",
+        "pages": "Pages: {n}",
+        "printHint": "In the print dialog choose “Save as PDF” to get a file. Use no margins and turn off headers and footers for the best fit.",
+        "paper": "Paper",
+        "firstDay": "Week starts on",
+        "preview": "Print preview",
+        "title": "Title",
+        "date": "Date",
+        "notes": "Notes",
+        "sheetTitle": "Habit tracker",
+        "month": "Month",
+        "months": "Number of months",
+        "habits": "Habits",
+        "habitHint": "One habit per line, up to 25.",
+        "sampleHabits": "Drink 8 glasses of water\nWalk 30 minutes\nRead\nNo phone after 10 pm",
+        "blankRows": "Extra empty rows",
+        "habit": "Habit"
+      }
+    },
+    "cornell-notes-template": {
+      "name": "Cornell notes template",
+      "short": "Print Cornell note-taking pages with cue, notes and summary areas.",
+      "metaTitle": "Printable Cornell notes template — free, lined, A4 or Letter",
+      "metaDescription": "Make printable Cornell notes pages: subject, topic and date fields, a cue column, a notes area and a summary box, with college or wide ruling. Print or save as PDF.",
+      "keywords": [
+        "cornell notes template",
+        "cornell note taking pdf",
+        "printable notes template",
+        "cornell method paper",
+        "lecture notes template"
+      ],
+      "howTo": [
+        "Optionally fill in subject, topic and date.",
+        "Choose ruling, cue column width and summary size.",
+        "Print as many pages as you need."
+      ],
+      "faq": [
+        {
+          "q": "Is anything I type uploaded?",
+          "a": "No. The sheet is built and printed in your browser; nothing is sent or saved."
+        },
+        {
+          "q": "How do I get a PDF?",
+          "a": "Choose Print, then pick “Save as PDF” as the printer. Set margins to none and turn off headers and footers if your browser shows them."
+        },
+        {
+          "q": "How does the Cornell method work?",
+          "a": "Take notes on the right during class, write questions and keywords in the cue column afterwards, and sum up the page at the bottom."
+        },
+        {
+          "q": "Can I leave the fields blank?",
+          "a": "Yes. Blank fields print as lines to fill in by hand."
+        }
+      ],
+      "ui": {
+        "print": "Print or save as PDF",
+        "pages": "Pages: {n}",
+        "printHint": "In the print dialog choose “Save as PDF” to get a file. Use no margins and turn off headers and footers for the best fit.",
+        "paper": "Paper",
+        "firstDay": "Week starts on",
+        "preview": "Print preview",
+        "title": "Title",
+        "date": "Date",
+        "notes": "Notes",
+        "subject": "Subject",
+        "topic": "Topic",
+        "pageCount": "Number of pages",
+        "lines": "Lines",
+        "lines_college": "College ruled (7.1 mm)",
+        "lines_wide": "Wide ruled (8.7 mm)",
+        "lines_none": "No lines",
+        "cueWidth": "Cue column",
+        "cue_narrow": "Narrow",
+        "cue_wide": "Wide",
+        "summaryHeight": "Summary area",
+        "summary_short": "Short",
+        "summary_tall": "Tall",
+        "cues": "Cues / questions",
+        "notesArea": "Notes",
+        "summary": "Summary"
+      }
+    },
+    "printable-calendar": {
+      "name": "Printable calendar",
+      "short": "Print a monthly or yearly calendar with your own events.",
+      "metaTitle": "Printable calendar — any month or year, free, A4 or Letter",
+      "metaDescription": "Make a printable calendar for any month or year: one month, a month per page or the whole year on one page, with week numbers, Monday or Sunday start and your own events.",
+      "keywords": [
+        "printable calendar",
+        "monthly calendar pdf",
+        "yearly calendar printable",
+        "2027 calendar",
+        "calendar with week numbers"
+      ],
+      "howTo": [
+        "Choose the layout, year and month.",
+        "Optionally add events, one per line.",
+        "Print or save as PDF."
+      ],
+      "faq": [
+        {
+          "q": "Is anything I type uploaded?",
+          "a": "No. The sheet is built and printed in your browser; nothing is sent or saved."
+        },
+        {
+          "q": "How do I get a PDF?",
+          "a": "Choose Print, then pick “Save as PDF” as the printer. Set margins to none and turn off headers and footers if your browser shows them."
+        },
+        {
+          "q": "Are public holidays included?",
+          "a": "No. Add the dates you need as events; they print in their day boxes."
+        },
+        {
+          "q": "How are week numbers counted?",
+          "a": "ISO 8601: weeks start on Monday and week 1 contains the year's first Thursday."
+        }
+      ],
+      "ui": {
+        "print": "Print or save as PDF",
+        "pages": "Pages: {n}",
+        "printHint": "In the print dialog choose “Save as PDF” to get a file. Use no margins and turn off headers and footers for the best fit.",
+        "paper": "Paper",
+        "firstDay": "Week starts on",
+        "preview": "Print preview",
+        "title": "Title",
+        "date": "Date",
+        "notes": "Notes",
+        "view": "Layout",
+        "view_month": "One month",
+        "view_months": "Whole year, a month per page",
+        "view_year": "Whole year on one page",
+        "year": "Year",
+        "month": "Month",
+        "orientation": "Orientation",
+        "landscape": "Landscape",
+        "portrait": "Portrait",
+        "weekNumbers": "Show ISO week numbers",
+        "events": "Events (optional)",
+        "eventHint": "One per line: 2026-12-31 New Year's Eve, or 12-31 Birthday for every year.",
+        "badEvents": "{n} lines couldn't be read. Use YYYY-MM-DD or MM-DD, then the text."
+      }
     }
   }
 }

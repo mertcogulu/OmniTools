@@ -213,3 +213,32 @@ body {
   white-space: nowrap;
   border: 0;
 }
+
+/* Printable sheets (planners, calendars): a copy attached to <body> is the only thing printed. */
+[data-print-root] {
+  display: none;
+}
+@media print {
+  body:has(> [data-print-root]) > :not([data-print-root]) {
+    display: none !important;
+  }
+  body:has(> [data-print-root]) {
+    margin: 0 !important;
+    background: #fff !important;
+  }
+  [data-print-root] {
+    display: block !important;
+  }
+  [data-print-root] * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  [data-print-root] .sheet-page {
+    box-shadow: none !important;
+    break-after: page;
+  }
+  [data-print-root] .sheet-page:last-of-type {
+    break-after: auto;
+  }
+}
+

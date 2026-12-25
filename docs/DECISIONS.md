@@ -1316,6 +1316,28 @@ at 1 GB.
   exactly those options are chosen.
 - **Limits.** 2,000 cards, 500 questions, 8 options, 2,000 characters a field, 5 MB imports.
 
+## D-102 — Printable planners through the browser's print engine (2026-12-25)
+
+**Tools:** T430 `weekly-planner`, T431 `daily-task-checklist`, T432 `habit-tracker`,
+T441 `cornell-notes-template`, T444 `printable-calendar`.
+
+- **Browser print instead of pdf-lib.** These sheets carry localized day and month names and user
+  text in any script. pdf-lib's standard fonts can't draw ş, ğ, ı, İ or Cyrillic, and an embedded
+  Unicode font still awaits the owner's choice (D-095). The sheets are therefore laid out in
+  millimetres as HTML and printed by the browser, whose fonts cover every script; "Save as PDF"
+  yields a PDF. This needs no new dependency and no font file.
+- **Print isolation.** A copy of the sheet is portalled to `<body>` as `[data-print-root]`; a print
+  stylesheet in `globals.css` hides every other body child only when such a root exists, sets
+  `@page` to the chosen paper (A4 or Letter, orientation per tool) with zero margins, and breaks
+  pages per sheet. On screen the same pages are shown scaled to fit as a preview. Sheets use fixed
+  ink colours, so dark mode doesn't affect printing.
+- **Dates.** Calendar arithmetic runs in UTC on plain year-month-day values; names come from `Intl`
+  in the page language; the default week start follows `Intl.Locale` week info (fallback: Sunday
+  for English, Monday otherwise) and can be changed; week numbers are ISO 8601. The default paper is
+  Letter for English and A4 otherwise. No holiday data is bundled; users add events themselves.
+- **Verification.** End-to-end tests print each tool with Chromium's PDF printer and check page
+  count, page size and text (including Turkish and Russian), and that site navigation isn't printed.
+
 ## D-106 — Values used by Server Components never come from "use client" modules (2026-12-25)
 The rare React error #418 behind D-037 had one cause. The root layouts imported
 `THEME_INIT_SCRIPT` from `ThemeToggle.tsx`, a `"use client"` module. A Server Component that
