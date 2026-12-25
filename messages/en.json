@@ -22524,6 +22524,59 @@
         "err_encrypted": "{name} is password-protected. Remove the password first.",
         "err_corrupt": "{name} could not be read. It may be damaged."
       }
+    },
+    "rtf-to-docx": {
+      "name": "RTF to DOCX",
+      "short": "Convert a Rich Text Format file to a Word document.",
+      "metaTitle": "RTF to DOCX — convert RTF to Word, free and private",
+      "metaDescription": "Convert RTF files from WordPad, TextEdit or Word to DOCX in your browser, keeping headings, formatting, lists, tables, links and images. No upload.",
+      "keywords": [
+        "rtf to docx",
+        "rtf to word",
+        "convert rtf",
+        "wordpad to word",
+        "rich text to docx"
+      ],
+      "howTo": [
+        "Choose an .rtf file.",
+        "Pick the font and text size for the Word document.",
+        "Download the DOCX."
+      ],
+      "faq": [
+        {
+          "q": "Is my document uploaded?",
+          "a": "No. The RTF file is read and the DOCX is written in your browser. Nothing is sent to a server."
+        },
+        {
+          "q": "What is kept?",
+          "a": "Paragraphs, heading styles, alignment, bold, italic, underline, strikethrough, superscript and subscript, monospace text, links, bulleted and numbered lists, tables with merged cells, and PNG and JPEG pictures. Text in any code page, including Turkish and Cyrillic, and Unicode characters are decoded."
+        },
+        {
+          "q": "What is not kept?",
+          "a": "Fonts, colours, page size and margins, headers and footers, footnotes, comments and drawing objects. Pictures stored as Windows metafiles or bitmaps are left out."
+        },
+        {
+          "q": "Which programs write RTF?",
+          "a": "WordPad, macOS TextEdit, Microsoft Word, LibreOffice and many other editors and apps can save RTF. Files from all of them are supported."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Drop an RTF file here",
+        "addFile": "Choose RTF file",
+        "hint": "One .rtf file, up to 100 MB.",
+        "titleIs": "Title: {title}",
+        "stats": "{paragraphs} paragraphs · {tables} tables · {images} images · {words} words",
+        "font": "Font",
+        "size": "Body text size",
+        "points": "{n} pt",
+        "download": "Download DOCX",
+        "skipped": "{n} pictures are in a format other than PNG or JPEG and were left out.",
+        "note": "Carries over paragraphs, heading styles, alignment, bold, italic, underline, strikethrough, superscript, subscript, links, lists, tables and PNG and JPEG pictures. Fonts, colours, page layout, headers, footers, footnotes and comments are not carried over.",
+        "err_wrong_format": "{name} isn't an RTF file.",
+        "err_legacy": "{name} is an older binary Word 97–2003 (.doc) file, which can't be read here.",
+        "err_encrypted": "{name} is password-protected. Remove the password first.",
+        "err_corrupt": "{name} could not be read. It may be damaged."
+      }
     }
   }
 }

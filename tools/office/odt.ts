@@ -9,7 +9,7 @@ import { zipSync } from "fflate";
 import { ToolError } from "@/lib/validation/errors";
 import { extractEntry, listZip, type ZipEntry } from "@/tools/archive/zip-reader";
 import { imageInfo } from "./docx-writer";
-import { mimeOf, type Block, type DocxDocument, type DocxMedia, type Paragraph, type Run, type Table } from "./docx";
+import { mimeOf, sameFormat, type Block, type DocxDocument, type DocxMedia, type Paragraph, type Run, type Table } from "./docx";
 import { elements, find, parseXml, textOf, type XNode } from "./xml";
 
 const utf8 = new TextDecoder();
@@ -122,7 +122,7 @@ export function readOdt(data: Uint8Array): DocxDocument {
       const push = (text: string, f: Format) => {
         if (!text) return;
         const last = p.runs[p.runs.length - 1];
-        if (last && !last.image && JSON.stringify({ ...last, text: "" }) === JSON.stringify({ ...f, text: "" })) last.text += text;
+        if (last && sameFormat(last, f)) last.text += text;
         else p.runs.push({ text, ...f });
       };
       const inline = (x: XNode | string, f: Format) => {

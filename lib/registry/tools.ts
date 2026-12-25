@@ -1261,6 +1261,20 @@ export const TOOLS: readonly ToolDefinition[] = [
     tests: ["tests/unit/odt.test.ts", "tests/e2e/odt-docx.spec.ts"],
   },
   {
+    id: "T180",
+    slug: "rtf-to-docx",
+    category: "office-documents",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/rtf-to-docx.spec.ts
+    icon: "FileType",
+    input: { type: "files", kinds: ["any"], extensions: [".rtf"], mimeTypes: ["application/rtf", "text/rtf"], minFiles: 1, maxFiles: 1, maxFileBytes: 100 * MB, maxTotalBytes: 100 * MB },
+    output: { type: "file", mimeType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", extension: ".docx" },
+    engine: { library: "Tulyra RTF reader and DOCX writer", license: "Own code (project license)", worker: false },
+    related: ["odt-to-docx", "html-to-docx", "txt-to-docx", "docx-to-txt"],
+    tests: ["tests/unit/rtf.test.ts", "tests/e2e/rtf-to-docx.spec.ts"],
+  },
+  {
     id: "T182",
     slug: "html-to-docx",
     category: "office-documents",

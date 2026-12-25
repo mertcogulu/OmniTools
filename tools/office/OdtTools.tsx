@@ -1,6 +1,6 @@
 "use client";
 
-/** ODT to DOCX and DOCX to ODT (own code) through one document model. */
+/** ODT to DOCX, DOCX to ODT and RTF to DOCX (own code) through one document model. */
 import { CircleAlert, Download } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useI18n } from "@/components/layout/I18nProvider";
@@ -15,6 +15,7 @@ import type { ToolUiProps } from "@/tools/types";
 import { docxStats, readDocx, type DocxDocument } from "./docx";
 import { imageInfo, writeDocx } from "./docx-writer";
 import { mediaMap, readOdt, writeOdt } from "./odt";
+import { readRtf } from "./rtf";
 
 type Ui = Record<string, string>;
 const FONTS = ["Calibri", "Arial", "Liberation Serif", "Liberation Sans", "Times New Roman", "Georgia"];
@@ -41,7 +42,7 @@ export function OdtConvertTool({ slug, input, messages }: ToolUiProps<FileInputS
         const bytes = new Uint8Array(await f.arrayBuffer());
         // Word 97–2003 (.doc) files are OLE containers, not ZIP packages.
         if (bytes[0] === 0xd0 && bytes[1] === 0xcf) return setError(format(ui.err_legacy!, { name: f.name }));
-        setFile({ name: f.name, doc: toOdt ? readDocx(bytes) : readOdt(bytes) });
+        setFile({ name: f.name, doc: toOdt ? readDocx(bytes) : slug === "rtf-to-docx" ? readRtf(bytes) : readOdt(bytes) });
         recordRecent(slug);
       } catch (e) {
         const key = e instanceof ToolError ? (e.code === "encrypted" || e.code === "encrypted_entry" ? "err_encrypted" : e.code === "wrong_format" ? "err_wrong_format" : "err_corrupt") : "err_corrupt";
@@ -57,7 +58,7 @@ export function OdtConvertTool({ slug, input, messages }: ToolUiProps<FileInputS
 
   const media = useMemo(() => (file ? mediaMap(file.doc) : new Map<string, Uint8Array>()), [file]);
   const stats = useMemo(() => (file ? docxStats(file.doc) : null), [file]);
-  const skipped = useMemo(() => [...media.values()].filter((b) => !imageInfo(b)).length, [media]);
+  const skipped = useMemo(() => [...media.values()].filter((b) => !imageInfo(b)).length + (file?.doc.skippedImages ?? 0), [media, file]);
 
   function download() {
     if (!file) return;

@@ -42,6 +42,12 @@ export interface Table {
 }
 export type Block = Paragraph | Table;
 
+const FORMAT_KEYS = ["bold", "italic", "underline", "strike", "sup", "sub", "href", "mono"] as const;
+/** Whether a text run has exactly the given formatting (so new text can join it). */
+export function sameFormat(run: Run, f: Omit<Run, "text" | "image">): boolean {
+  return !run.image && FORMAT_KEYS.every((k) => (run[k] || undefined) === (f[k] || undefined));
+}
+
 export interface DocxMedia {
   path: string;
   name: string;
@@ -55,6 +61,8 @@ export interface DocxDocument {
   media: DocxMedia[];
   /** Read a package part (e.g. an image) by path. */
   read: (path: string) => Uint8Array | null;
+  /** Pictures a reader found but could not include (unsupported formats). */
+  skippedImages?: number;
 }
 
 const MIME: Record<string, string> = { png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", gif: "image/gif", bmp: "image/bmp", tif: "image/tiff", tiff: "image/tiff", svg: "image/svg+xml", webp: "image/webp", emf: "image/emf", wmf: "image/wmf", wdp: "image/vnd.ms-photo" };
