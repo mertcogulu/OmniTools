@@ -1096,6 +1096,21 @@ export const TOOLS: readonly ToolDefinition[] = [
     tests: ["tests/unit/zip.test.ts", "tests/e2e/extract-zip.spec.ts"],
   },
   audioTool("T152", "mp3-to-wav", "FileAudio", ["mp3"], ["trim-audio", "normalize-volume", "change-audio-sample-rate", "convert-stereo-to-mono"]),
+  {
+    ...audioTool("T159", "wav-to-flac", "FileArchive", ["wav"], ["mp3-to-flac", "edit-audio-metadata", "normalize-volume", "trim-audio"]),
+    privacyVerified: true, // tests/e2e/flac.spec.ts
+    input: { type: "files", kinds: ["wav"], extensions: AUDIO_EXTENSIONS.wav, mimeTypes: AUDIO_MIME.wav, minFiles: 1, maxFiles: 1, maxFileBytes: 500 * MB, maxTotalBytes: 500 * MB },
+    output: { type: "file", mimeType: "audio/flac", extension: ".flac" },
+    engine: { library: "Tulyra FLAC encoder (RFC 9639)", license: "Own code (project license)", worker: false },
+    tests: ["tests/unit/flac.test.ts", "tests/e2e/flac.spec.ts"],
+  },
+  {
+    ...audioTool("T154", "mp3-to-flac", "FileAudio", ["mp3"], ["wav-to-flac", "mp3-to-wav", "edit-audio-metadata", "trim-audio"]),
+    privacyVerified: true, // tests/e2e/flac.spec.ts
+    output: { type: "file", mimeType: "audio/flac", extension: ".flac" },
+    engine: { library: "Web Audio API · Tulyra FLAC encoder (RFC 9639)", license: "Web standard · own code (project license)", worker: false },
+    tests: ["tests/unit/flac.test.ts", "tests/e2e/flac.spec.ts"],
+  },
   audioTool("T161", "trim-audio", "Scissors", ANY_AUDIO, ["fade-audio-in-and-out", "normalize-volume", "mp3-to-wav", "reverse-audio"]),
   audioTool("T163", "normalize-volume", "Volume2", ANY_AUDIO, ["trim-audio", "fade-audio-in-and-out", "convert-stereo-to-mono", "mp3-to-wav"]),
   audioTool("T166", "fade-audio-in-and-out", "AudioWaveform", ANY_AUDIO, ["trim-audio", "normalize-volume", "reverse-audio", "mp3-to-wav"]),

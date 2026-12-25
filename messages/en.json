@@ -21714,6 +21714,150 @@
         "download": "Download WAV",
         "err_corrupt": "This file looks damaged: its tags or structure can't be read."
       }
+    },
+    "wav-to-flac": {
+      "name": "WAV to FLAC",
+      "short": "Compress WAV audio to FLAC without losing a single sample.",
+      "metaTitle": "WAV to FLAC converter — lossless, free and private",
+      "metaDescription": "Convert WAV to FLAC in your browser: about half the size with exactly the same sound, checked by FLAC's MD5 signature. 8, 16 and 24-bit, up to 8 channels. No upload.",
+      "keywords": [
+        "wav to flac",
+        "convert wav to flac",
+        "lossless audio compression",
+        "flac converter",
+        "wav compressor"
+      ],
+      "howTo": [
+        "Choose a WAV file.",
+        "Pick standard compression or a smaller, slower setting.",
+        "Choose “Convert to FLAC” and download the file."
+      ],
+      "faq": [
+        {
+          "q": "Is my audio uploaded?",
+          "a": "No. The WAV is read and encoded to FLAC in your browser. Nothing is sent anywhere."
+        },
+        {
+          "q": "Is it really lossless?",
+          "a": "Yes. The samples are read straight from the WAV file, not through the browser's decoder, and FLAC stores them exactly. The file carries an MD5 signature of the audio that decoders use to check it. Our test files decode back bit for bit with Apple's and our own decoders."
+        },
+        {
+          "q": "How much smaller is FLAC?",
+          "a": "Usually 40–70% of the WAV size for music, less for speech with pauses, and little for noisy recordings. Compression depends on how predictable the sound is."
+        },
+        {
+          "q": "Which encoder is used?",
+          "a": "Tulyra's own FLAC encoder, written from the FLAC specification (RFC 9639): linear prediction, Rice coding and stereo decorrelation, in the streamable subset every FLAC player supports. Its file sizes are within about 1% of common encoders at their default settings."
+        },
+        {
+          "q": "What about 32-bit or float WAV files?",
+          "a": "FLAC stores whole numbers up to 24 bits, so these are converted to 24-bit, which is still far beyond what anyone can hear. The page tells you when this happens."
+        }
+      ],
+      "ui": {
+        "reading": "Decoding the audio…",
+        "info": "{duration} · {channels} · {rate} Hz · {format}",
+        "mono": "Mono",
+        "stereo": "Stereo",
+        "channelsN": "{n} channels",
+        "intBits": "{bits}-bit PCM",
+        "floatBits": "{bits}-bit float",
+        "losslessNote": "Lossless: the FLAC holds exactly the same samples as the WAV, and its built-in MD5 signature lets any player check that.",
+        "reducedNote": "FLAC stores whole numbers up to 24 bits, so this {bits}-bit file is converted to 24-bit. That is far beyond what anyone can hear.",
+        "mp3Note": "FLAC can't bring back what MP3 compression removed: the result sounds exactly like the MP3, in a larger, lossless file that edits and re-encodes without further loss.",
+        "depth": "Bit depth",
+        "depth16": "16-bit (CD quality, smaller)",
+        "depth24": "24-bit",
+        "level": "Compression",
+        "levelStandard": "Standard",
+        "levelBest": "Smaller, slower",
+        "make": "Convert to FLAC",
+        "workingPercent": "Encoding… {percent}%",
+        "ready": "FLAC ready ({size})",
+        "download": "Download FLAC",
+        "preview": "Listen to the result",
+        "ratio": "{percent}% of the original size.",
+        "err_too_long": "This audio is too long to edit in the browser. The limit is about 20 minutes of 48 kHz stereo (longer in mono or at lower rates).",
+        "err_decode": "Your browser couldn't decode this file. It may be damaged, or use a codec your browser doesn't support.",
+        "err_out_of_memory": "Your browser ran out of memory. Try a shorter file.",
+        "err_unsupported": "This WAV uses a format FLAC can't hold (compressed audio, or more than 8 channels).",
+        "dropTitle": "Drop a WAV file here",
+        "addFile": "Choose WAV file",
+        "hint": "One WAV file (PCM), up to 500 MB.",
+        "formats": "WAV"
+      }
+    },
+    "mp3-to-flac": {
+      "name": "MP3 to FLAC",
+      "short": "Convert MP3 to a lossless FLAC file for editing or archiving.",
+      "metaTitle": "MP3 to FLAC converter — free, in your browser",
+      "metaDescription": "Convert MP3 to FLAC at 16 or 24-bit. The FLAC sounds exactly like the MP3 and can be edited and re-encoded without further loss. Runs in your browser: no upload.",
+      "keywords": [
+        "mp3 to flac",
+        "convert mp3 to flac",
+        "mp3 to lossless",
+        "flac converter",
+        "mp3 converter"
+      ],
+      "howTo": [
+        "Choose an MP3 file.",
+        "Pick 16-bit or 24-bit and the compression setting.",
+        "Choose “Convert to FLAC” and download the file."
+      ],
+      "faq": [
+        {
+          "q": "Is my audio uploaded?",
+          "a": "No. Your browser decodes the MP3 and our encoder writes the FLAC on your device. Nothing is sent anywhere."
+        },
+        {
+          "q": "Will the FLAC sound better than the MP3?",
+          "a": "No. MP3 removes parts of the sound for good, and no converter can restore them. The FLAC is a lossless copy of the decoded MP3: useful when an app or device needs FLAC, or to edit without adding another round of MP3 loss."
+        },
+        {
+          "q": "16-bit or 24-bit?",
+          "a": "16-bit is CD quality and gives a smaller file; it is enough for any MP3. 24-bit keeps the decoder's extra precision, which matters only if you plan heavy processing."
+        },
+        {
+          "q": "Why is the FLAC bigger than the MP3?",
+          "a": "MP3 discards information to be small; FLAC keeps every sample of the decoded audio. A FLAC made from an MP3 is usually 3 to 6 times the size of the MP3."
+        },
+        {
+          "q": "How long can the audio be?",
+          "a": "About 20 minutes of 48 kHz stereo, longer in mono or at lower sample rates, because the whole decoded recording is held in memory while encoding."
+        }
+      ],
+      "ui": {
+        "reading": "Decoding the audio…",
+        "info": "{duration} · {channels} · {rate} Hz · {format}",
+        "mono": "Mono",
+        "stereo": "Stereo",
+        "channelsN": "{n} channels",
+        "intBits": "{bits}-bit PCM",
+        "floatBits": "{bits}-bit float",
+        "losslessNote": "Lossless: the FLAC holds exactly the same samples as the WAV, and its built-in MD5 signature lets any player check that.",
+        "reducedNote": "FLAC stores whole numbers up to 24 bits, so this {bits}-bit file is converted to 24-bit. That is far beyond what anyone can hear.",
+        "mp3Note": "FLAC can't bring back what MP3 compression removed: the result sounds exactly like the MP3, in a larger, lossless file that edits and re-encodes without further loss.",
+        "depth": "Bit depth",
+        "depth16": "16-bit (CD quality, smaller)",
+        "depth24": "24-bit",
+        "level": "Compression",
+        "levelStandard": "Standard",
+        "levelBest": "Smaller, slower",
+        "make": "Convert to FLAC",
+        "workingPercent": "Encoding… {percent}%",
+        "ready": "FLAC ready ({size})",
+        "download": "Download FLAC",
+        "preview": "Listen to the result",
+        "ratio": "{percent}% of the original size.",
+        "err_too_long": "This audio is too long to edit in the browser. The limit is about 20 minutes of 48 kHz stereo (longer in mono or at lower rates).",
+        "err_decode": "Your browser couldn't decode this file. It may be damaged, or use a codec your browser doesn't support.",
+        "err_out_of_memory": "Your browser ran out of memory. Try a shorter file.",
+        "err_unsupported": "This WAV uses a format FLAC can't hold (compressed audio, or more than 8 channels).",
+        "dropTitle": "Drop an MP3 file here",
+        "addFile": "Choose MP3 file",
+        "hint": "One MP3 file, up to 100 MB.",
+        "formats": "MP3"
+      }
     }
   }
 }

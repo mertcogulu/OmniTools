@@ -1529,3 +1529,29 @@ Own code in `tools/audio/dsp.ts`, no new dependency.
   macOS `afinfo` (CoreAudio) with all fields, including Turkish characters, and a real FLAC still
   decoded to its full length.
 
+## D-112 — Own FLAC encoder: WAV to FLAC and MP3 to FLAC (2026-12-25)
+
+**Tools:** T159 `wav-to-flac`, T154 `mp3-to-flac`. Own code in `tools/audio/flac.ts`, no new
+dependency (the MP3/FLAC encoder libraries awaiting approval are not needed for FLAC).
+
+- **Encoder.** Written from RFC 9639 and limited to the streamable subset every decoder supports:
+  fixed 4096-sample blocks, frame headers with coded sample rates, CONSTANT, VERBATIM, FIXED (orders
+  0–4) and LPC subframes (orders 2–12, Tukey-windowed autocorrelation, Levinson-Durbin, coefficients
+  quantized to 14 or 15 bits with a non-negative shift), Rice coding (parameters up to 30, RICE2 when
+  any exceeds 14) with partition orders up to 8, and the best of left/right, left/side, right/side
+  and mid/side for stereo. The candidate with the fewest estimated bits is written. STREAMINFO
+  carries the MD5 of the audio (the existing `Md5` class), and a Vorbis comment with the vendor
+  string and 1 KB of padding follow, so tags can be added later without rewriting the file.
+- **Lossless input.** WAV is read by our own PCM reader (`tools/audio/wav-pcm.ts`), not the browser's
+  decoder, so 8/16/24-bit integer WAV (including WAVE_FORMAT_EXTENSIBLE) converts bit for bit.
+  32-bit integer and float WAV become 24-bit, as FLAC stores integers up to 24 bits in the subset,
+  and the page says so. MP3 is decoded by the browser and written at 16 or 24 bits, with a plain
+  note that FLAC can't restore what MP3 removed.
+- **Verification.** Unit tests decode every output with a small independent decoder written from the
+  RFC and compare all samples and the MD5 (16/24/8-bit, silence, full-scale extremes, odd rates,
+  six channels). Files decode bit-identically with macOS `afconvert`, and e2e tests decode them with
+  Chromium. Sizes are within about 0.3% of Apple's FLAC encoder on the test music.
+- **Speed.** About 2 seconds per minute of 44.1 kHz stereo on a laptop. It runs on the main thread
+  with yields and a percentage; "Smaller, slower" tries LPC up to order 12 for about 1% smaller
+  files.
+
