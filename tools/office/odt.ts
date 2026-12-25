@@ -310,7 +310,7 @@ const clean = (s: string) => s.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\
 const MAX_WIDTH_CM = 17;
 
 /** Encode text for ODF: runs of spaces, tabs and line breaks need elements. */
-function odfText(s: string) {
+export function odfText(s: string) {
   let out = "";
   const parts = clean(s).split(/(\t|\n| {2,})/);
   parts.forEach((part, i) => {

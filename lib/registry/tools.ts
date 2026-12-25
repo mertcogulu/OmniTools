@@ -4216,6 +4216,34 @@ export const TOOLS: readonly ToolDefinition[] = [
 
 
   {
+    id: "T186",
+    slug: "xlsx-to-ods",
+    category: "office-documents",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/ods-xlsx.spec.ts
+    icon: "Sheet",
+    input: { type: "files", kinds: ["zip"], extensions: [".xlsx", ".xlsm"], mimeTypes: ["application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"], minFiles: 1, maxFiles: 1, maxFileBytes: 100 * MB, maxTotalBytes: 100 * MB },
+    output: { type: "file", mimeType: "application/vnd.oasis.opendocument.spreadsheet", extension: ".ods" },
+    engine: { library: "Tulyra SpreadsheetML and ODS reader and writer", license: "Own code (project license)", worker: false },
+    related: ["ods-to-xlsx", "xlsx-to-csv", "csv-to-xlsx", "docx-to-odt"],
+    tests: ["tests/unit/ods.test.ts", "tests/e2e/ods-xlsx.spec.ts"],
+  },
+  {
+    id: "T187",
+    slug: "ods-to-xlsx",
+    category: "office-documents",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/ods-xlsx.spec.ts
+    icon: "FileSpreadsheet",
+    input: { type: "files", kinds: ["zip"], extensions: [".ods"], mimeTypes: ["application/vnd.oasis.opendocument.spreadsheet"], minFiles: 1, maxFiles: 1, maxFileBytes: 100 * MB, maxTotalBytes: 100 * MB },
+    output: { type: "file", mimeType: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", extension: ".xlsx" },
+    engine: { library: "Tulyra SpreadsheetML and ODS reader and writer", license: "Own code (project license)", worker: false },
+    related: ["xlsx-to-ods", "xlsx-to-csv", "csv-to-xlsx", "odt-to-docx"],
+    tests: ["tests/unit/ods.test.ts", "tests/e2e/ods-xlsx.spec.ts"],
+  },
+  {
     id: "T253",
     slug: "csv-to-xlsx",
     category: "data-spreadsheet",

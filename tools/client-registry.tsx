@@ -343,6 +343,8 @@ const loaders = {
   "docx-to-odt": dynamic(() => import("./office/OdtTools").then((m) => m.OdtConvertTool), { ssr: false, loading: () => <ToolLoading /> }),
   "odt-to-docx": dynamic(() => import("./office/OdtTools").then((m) => m.OdtConvertTool), { ssr: false, loading: () => <ToolLoading /> }),
   "rtf-to-docx": dynamic(() => import("./office/OdtTools").then((m) => m.OdtConvertTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "xlsx-to-ods": dynamic(() => import("./office/OdsTools").then((m) => m.SheetConvertTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "ods-to-xlsx": dynamic(() => import("./office/OdsTools").then((m) => m.SheetConvertTool), { ssr: false, loading: () => <ToolLoading /> }),
   "html-to-docx": dynamic(() => import("./office/HtmlToDocxTool").then((m) => m.HtmlToDocxTool), { ssr: false, loading: () => <ToolLoading /> }),
   "compare-docx-documents": dynamic(() => import("./office/DocxCompareTool").then((m) => m.DocxCompareTool), { ssr: false, loading: () => <ToolLoading /> }),
   "docx-to-txt": dynamic(() => import("./office/DocxTools").then((m) => m.DocxConvertTool), { ssr: false, loading: () => <ToolLoading /> }),
