@@ -25079,6 +25079,79 @@
         "zippedWithErrors": "ZIP hazır; {failed} dosya çıkarılamadı ve içinde yok.",
         "moreEntries": "…ve {count} tane daha. “Tümünü ZIP olarak indir” veya “Tümünü bir klasöre kaydet” her dosyayı verir."
       }
+    },
+    "create-7z": {
+      "name": "7Z oluşturma",
+      "short": "Dosya ve klasörleri bir 7z arşivinde toplayın; isterseniz AES-256 parolayla.",
+      "metaTitle": "7Z oluşturma — çevrimiçi 7z arşivi yapın, parolalı, ücretsiz ve gizli",
+      "metaDescription": "Dosya ve klasörleri tarayıcınızda bir 7z arşivine paketleyin: LZMA sıkıştırma, katı ya da dosya başına, isteğe bağlı AES-256 parola ve şifreli dosya adları. Hiçbir şey yüklenmez.",
+      "keywords": [
+        "7z oluşturma",
+        "7z dosyası yapma",
+        "online 7z sıkıştırma",
+        "parolalı 7z",
+        "7z olarak sıkıştır"
+      ],
+      "howTo": [
+        "Dosya ekleyin ya da klasörleri bırakın; yapıları korunur.",
+        "Sıkıştırmayı seçin; arşiv korunacaksa bir parola belirleyin.",
+        "Arşivi oluşturun ve .7z dosyasını indirin."
+      ],
+      "faq": [
+        {
+          "q": "Dosyalarım yükleniyor mu?",
+          "a": "Hayır. Bu sayfa tarafından cihazınızda sıkıştırılır ve şifrelenir; hiçbir şey, parola bile, bir yere gönderilmez."
+        },
+        {
+          "q": "Arşiv ne kadar küçük olur?",
+          "a": "Dosyalar 7-Zip'in klasik yöntemi LZMA ile sıkıştırılır; genellikle ZIP'ten belirgin biçimde küçüktür. Kodlayıcımız 7-Zip'inkinden daha basittir; aynı dosyalar 7-Zip'in normal ayarında çoğu zaman %10–20 daha küçük çıkar. Fotoğraf, video ve zaten sıkıştırılmış dosyalar pek küçülmez: bu bloklar olduğu gibi saklanır."
+        },
+        {
+          "q": "Katı (solid) ne demek?",
+          "a": "Katı arşiv birden çok dosyayı tek akış olarak paketler; benzer dosyalar ortak yanlarını paylaşır ve arşiv küçülür. Sonra tek bir dosyayı çıkarmak, bloğunda ondan önce gelenleri de açmayı gerektirir. Bloklar 64 MB'ta bölünür."
+        },
+        {
+          "q": "Parola ne kadar güvenli?",
+          "a": "İçerik 7-Zip'teki gibi AES-256 ile şifrelenir; anahtar paroladan 2^19 tur SHA-256 ile türetilir. “Dosya adlarını şifrele” seçiliyse dosya listesi bile parolasız görülemez. Koruma parola kadar güçlüdür: uzun bir parola kullanın."
+        },
+        {
+          "q": "Arşivi hangi programlar açar?",
+          "a": "7-Zip, NanaZip, PeaZip, Keka, The Unarchiver, p7zip ve WinRAR ile kendi 7Z çıkarma aracımız. Windows 11'in yerleşik çıkarıcısı da açar, ancak parolayı yalnızca yeni sürümlerde sorar."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Dosya veya klasörleri buraya bırakın",
+        "addFiles": "Dosya seç",
+        "hint": "Her tür dosya, toplam en fazla {size}.",
+        "selected": "{files} · {size}",
+        "clearAll": "Tümünü kaldır",
+        "fileList": "Paketlenecek dosyalar",
+        "remove": "{name} dosyasını kaldır",
+        "moreFiles": "…ve {count} tane daha.",
+        "duplicates": "İki dosyanın yolu aynı. Birini kaldırın.",
+        "compression": "Sıkıştırma",
+        "level_normal": "Normal",
+        "level_max": "En yüksek (daha yavaş)",
+        "level_fast": "Hızlı",
+        "level_store": "Yok (sakla)",
+        "name": "Arşiv adı",
+        "defaultName": "arsiv",
+        "solid": "Katı arşiv",
+        "solidNote": "Daha küçük arşiv. Sonra tek dosya çıkarmak, ondan önce gelenleri de açmayı gerektirir.",
+        "protect": "Parola (isteğe bağlı)",
+        "password": "Parola",
+        "confirm": "Parolayı tekrarla",
+        "showPassword": "Parolayı göster",
+        "hidePassword": "Parolayı gizle",
+        "mismatch": "Parolalar eşleşmiyor.",
+        "weak": "Kısa parolalar kolay tahmin edilir. En az 8 karakter, daha iyisi birkaç kelime kullanın.",
+        "encryptNames": "Dosya adlarını şifrele",
+        "encryptNamesNote": "Parola olmadan kimse içinde hangi dosyaların olduğunu göremez.",
+        "create": "7z arşivi oluştur",
+        "working": "Sıkıştırılıyor… %{pct}",
+        "done": "7z arşivi hazır: {size} ({files}, sıkıştırmadan önce {original}).",
+        "remember": "Parolayı güvenli bir yerde tutun: kurtarılamaz ve o olmadan dosyalar açılamaz."
+      }
     }
   }
 }
