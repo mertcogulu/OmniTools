@@ -24506,6 +24506,64 @@
         },
         "preview": "İlk altyazı satırının karesindeki önizlemesi"
       }
+    },
+    "merge-videos": {
+      "name": "Videoları Birleştir",
+      "short": "Birden çok videoyu seçtiğiniz sırayla tek videoda birleştirin. Aynı ayarlardaki klipler yeniden kodlanmadan birleştirilir.",
+      "metaTitle": "Videoları Birleştir — MP4, MOV ve WebM klipleri tek videoda, ücretsiz ve gizli",
+      "metaDescription": "MP4, MOV, WebM ve MKV klipleri tarayıcınızda tek videoda birleştirin. Aynı ayarlardaki klipler saniyeler içinde kayıpsız birleşir; diğerleri tek boyuta kodlanır. Yükleme yok.",
+      "keywords": [
+        "video birleştirme",
+        "videoları birleştir",
+        "video ekleme",
+        "video birleştirici",
+        "mp4 birleştirme"
+      ],
+      "howTo": [
+        "İki veya daha fazla video ekleyin.",
+        "Okla sıraya koyun; sayfa yeniden kodlamadan birleştirilip birleştirilemeyeceklerini söyler.",
+        "Birleştirin ve yeni videoyu indirin."
+      ],
+      "faq": [
+        {
+          "q": "Videolarım yükleniyor mu?",
+          "a": "Hayır. Videolar cihazınızda, tarayıcınızda birleştirilir; hiçbir şey bir yere gönderilmez ve sayfa yüklendikten sonra çevrimdışı da çalışır."
+        },
+        {
+          "q": "Neden bazen anında, bazen yavaş?",
+          "a": "Aynı ayarlarla kaydedilmiş klipler (aynı kamera veya uygulama, boyut ve biçim) kareleri kopyalanarak birleştirilir; bu saniyeler sürer ve hiçbir şey kaybolmaz. Farklı klipler çözülüp tek biçimde yeniden kodlanmalıdır; bu, videoların oynatma süresi kadar, çoğu zaman daha kısa sürer."
+        },
+        {
+          "q": "Farklı şekildeki kliplere ne olur?",
+          "a": "Sonuç ilk klibin boyutundadır. Başka şekildeki klipler siyah şeritlerle içine sığdırılır; asla uzatılmaz veya kesilmez. Şeklini istediğiniz klibi başa koyun."
+        },
+        {
+          "q": "Bir klibin sesi yoksa ne olur?",
+          "a": "Kendi süresi boyunca sessizlik alır; böylece sonraki kliplerin sesi görüntüleriyle uyumlu kalır."
+        },
+        {
+          "q": "Sonuç hangi biçimde olur?",
+          "a": "Tüm klipler WebM ise WebM, tüm klipler MKV veya WebM ise MKV, aksi halde neredeyse her yerde oynayan MP4."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Videoları buraya bırakın",
+        "addFiles": "Video ekle",
+        "hint": "2 ile 20 arası MP4, MOV, WebM veya MKV video, toplam en fazla 4 GB; cihazınızda birleştirilir.",
+        "wrongContainer": "Bu bir MP4, MOV, WebM veya MKV video değil.",
+        "moveUp": "{name} yukarı taşı",
+        "moveDown": "{name} aşağı taşı",
+        "remove": "{name} kaldır",
+        "needTwo": "En az iki video ekleyin.",
+        "tooBig": "Bu videolar toplamda {size} boyutundan büyük. Birini kaldırın veya daha kısa klipler kullanın.",
+        "planCopy": "Bu klipler birbirine benziyor, büyük olasılıkla yeniden kodlanmadan birleştirilecek: hızlı ve kalite kaybı olmadan. Sonuç bir {format} dosyası.",
+        "planEncode": "Bu klipler boyut, biçim veya kodek bakımından farklı; ilk klibin boyutu olan {width} × {height} ölçüsünde yeniden kodlanacak, başka şekildeki klipler siyah şerit alacak. Sonuç bir {format} dosyası.",
+        "keepTagsHint": "İlk klipten alınır. Yeni dosyada hiç olmaması için işareti kaldırın; kayıt tarihi de çıkarılır.",
+        "run": "Videoları birleştir",
+        "joined": "{count} klip birleştirildi, süre {length}.",
+        "noSound": "Kliplerin hiçbirinde ses yok.",
+        "silent": "Sesi olmayan {count} klip için sessizlik eklendi."
+      }
     }
   }
 }

@@ -2,13 +2,15 @@
 
 /**
  * Video tools that encode the picture again: compress, resize, flip, crop, aspect ratio, speed,
- * frame rate, watermark, burned-in subtitles, WebM to MP4 and MP4 to WebM.
+ * frame rate, watermark, burned-in subtitles, merging, WebM to MP4 and MP4 to WebM.
  * The engine (tools/video/transcode) decodes and encodes with WebCodecs in a worker; sound the
  * target can hold is copied unchanged.
  */
-import { ArrowRightLeft, Captions, Crop, Download, FastForward, FlipHorizontal2, Gauge, LoaderCircle, Minimize2, Proportions, Scaling, Square, Stamp, Upload } from "lucide-react";
+import { ArrowDown, ArrowRightLeft, ArrowUp, Captions, Crop, Download, FastForward, FlipHorizontal2, Gauge, LoaderCircle, Merge, Minimize2, Proportions, Scaling, Square, Stamp, Trash2, Upload } from "lucide-react";
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { useI18n } from "@/components/layout/I18nProvider";
+import { FileDropzone } from "@/components/tool-ui/FileDropzone";
+import { takeHandedOffFiles } from "@/lib/artifacts/handoff";
 import { format, formatBytes } from "@/lib/i18n/format";
 import type { Messages } from "@/lib/i18n/messages";
 import type { FileInputSpec } from "@/lib/registry/types";
@@ -54,10 +56,18 @@ function useTranscoder() {
     client.current = c;
     return () => c?.dispose();
   }, []);
-  return async (payload: M["transcode"]["payload"], onProgress: (done: number, total: number) => void, signal: AbortSignal): Promise<Res> => {
-    if (client.current) return client.current.call("transcode", payload, { onProgress, signal });
-    const run = await import("./transcode/run");
-    return run.transcode(payload, onProgress);
+  type OnProgress = (done: number, total: number) => void;
+  return {
+    transcode: async (payload: M["transcode"]["payload"], onProgress: OnProgress, signal: AbortSignal): Promise<Res> => {
+      if (client.current) return client.current.call("transcode", payload, { onProgress, signal });
+      const run = await import("./transcode/run");
+      return run.transcode(payload, onProgress);
+    },
+    merge: async (payload: M["merge"]["payload"], onProgress: OnProgress, signal: AbortSignal): Promise<M["merge"]["result"]> => {
+      if (client.current) return client.current.call("merge", payload, { onProgress, signal });
+      const run = await import("./transcode/run");
+      return run.merge(payload, onProgress);
+    },
   };
 }
 
@@ -79,7 +89,7 @@ function useTranscodeTool(slug: string, input: FileInputSpec) {
   const { common, locale } = useI18n();
   const t = common.transcode;
   const state = useVideoFile(slug, input);
-  const call = useTranscoder();
+  const call = useTranscoder().transcode;
   const [supported, setSupported] = useState(true);
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -780,5 +790,206 @@ export function SubtitlesVideoTool({ slug, input, messages }: ToolUiProps<FileIn
       <Choice legend={ui.spot} name="subs-spot" value={where} onChange={setWhere} disabled={!!tool.busy} options={[{ value: "bottom", label: ui.spots.bottom }, { value: "top", label: ui.spots.top }]} />
       {file && shown && first && <PaintedPreview file={file} size={shown} at={at} draw={draw} label={ui.preview} />}
     </Shell>
+  );
+}
+
+interface MergeClip {
+  id: number;
+  file: File;
+  info: VideoInfo | null;
+  error: string | null;
+}
+
+/** MP4 unless every clip is WebM (then WebM) or every clip is Matroska or WebM (then MKV). */
+function mergeTarget(infos: VideoInfo[]): Target {
+  if (infos.every((i) => i.container === "webm")) return "webm";
+  if (infos.every((i) => i.container === "webm" || i.container === "mkv")) return "mkv";
+  return "mp4";
+}
+
+/** True when the clips look alike enough to be joined without encoding again. */
+function lookAlike(infos: VideoInfo[]): boolean {
+  const key = (i: VideoInfo) => {
+    const v = i.tracks.find((t) => t.kind === "video");
+    const a = i.tracks.find((t) => t.kind === "audio");
+    return JSON.stringify([i.container === "mov" ? "mp4" : i.container, v?.codec, v?.mime, v?.width, v?.height, v?.rotation ?? 0, a?.codec ?? null, a?.sampleRate ?? null, a?.channels ?? null]);
+  };
+  return infos.every((i) => key(i) === key(infos[0]));
+}
+
+type MergeUi = Messages["tools"]["merge-videos"]["ui"];
+export function MergeVideosTool({ slug, input, messages }: ToolUiProps<FileInputSpec>) {
+  const ui = (messages as { ui: MergeUi }).ui;
+  const { common, locale } = useI18n();
+  const t = common.transcode;
+  const worker = useTranscoder();
+  const [clips, setClips] = useState<MergeClip[]>([]);
+  const [supported, setSupported] = useState(true);
+  const [busy, setBusy] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [note, setNote] = useState<string | null>(null);
+  const [result, setResult] = useState<Result | null>(null);
+  const [keepTags, setKeepTags] = useState(true);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const abort = useRef<AbortController | null>(null);
+  const nextId = useRef(1);
+
+  useEffect(() => queueMicrotask(() => setSupported(canEncode())), []);
+  useEffect(() => () => void (result && URL.revokeObjectURL(result.url)), [result]);
+  useEffect(() => () => abort.current?.abort(), []);
+
+  const changed = () => (setResult(null), setNote(null), setError(null));
+  async function add(files: File[]) {
+    const room = input.maxFiles - clips.length;
+    const added = files.slice(0, Math.max(0, room)).map((file) => ({ id: nextId.current++, file, info: null, error: null }));
+    changed();
+    if (files.length > room) setError(format(common.errors.too_many_files, { max: input.maxFiles }));
+    if (!added.length) return;
+    setClips((c) => [...c, ...added]);
+    const { blobReader, readVideoInfo, VideoFormatError } = await import("./container");
+    for (const clip of added) {
+      let update: Partial<MergeClip>;
+      if (clip.file.size === 0) update = { error: common.errors.empty_file };
+      else if (clip.file.size > input.maxFileBytes) update = { error: format(common.errors.file_too_large, { size: formatBytes(input.maxFileBytes, locale) }) };
+      else {
+        try {
+          const info = await readVideoInfo(blobReader(clip.file), clip.file.size);
+          update = (input.kinds as string[]).includes(info.container) && info.tracks.some((x) => x.kind === "video") ? { info } : { error: ui.wrongContainer };
+        } catch (err) {
+          update = { error: err instanceof VideoFormatError && err.message === "not a video container" ? ui.wrongContainer : common.video.damaged };
+        }
+      }
+      setClips((c) => c.map((x) => (x.id === clip.id ? { ...x, ...update } : x)));
+    }
+  }
+  useEffect(() => {
+    const handed = takeHandedOffFiles(slug);
+    if (handed.length) queueMicrotask(() => void add(handed));
+    // Hand-off happens once, on arrival.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [slug]);
+
+  const move = (i: number, d: number) => {
+    changed();
+    setClips((c) => {
+      const n = [...c];
+      [n[i], n[i + d]] = [n[i + d]!, n[i]!];
+      return n;
+    });
+  };
+  const remove = (id: number) => {
+    changed();
+    setClips((c) => c.filter((x) => x.id !== id));
+  };
+
+  const infos = clips.map((c) => c.info).filter((x): x is VideoInfo => !!x);
+  const reading = clips.some((c) => !c.info && !c.error);
+  const bad = clips.some((c) => c.error);
+  const total = clips.reduce((n, c) => n + c.file.size, 0);
+  const tooBig = total > input.maxTotalBytes;
+  const ready = infos.length >= input.minFiles && !reading && !bad && !tooBig;
+  const target = infos.length ? mergeTarget(infos) : "mp4";
+  const frame = infos[0] ? shownSize(infos[0]) : null;
+  const alike = infos.length >= 2 && lookAlike(infos);
+
+  async function run() {
+    if (!ready) return;
+    changed();
+    setBusy(t.preparing);
+    const controller = new AbortController();
+    abort.current = controller;
+    try {
+      const res = await worker.merge({ files: clips.map((c) => c.file), options: { target, video: FAMILIES[target], keepTags } }, (done, n) => n > 0 && setBusy(format(t.working, { percent: Math.round((done / n) * 100) })), controller.signal);
+      if (res.error || !res.blob) return setError(res.error === "not_supported" && res.detail === "encoder" ? t.errors.encoder : res.error === "codec" ? format(t.errors.codec, { codec: res.detail ?? "?" }) : res.error === "damaged" || !res.error ? t.errors.damaged : res.error === "not_supported" && res.detail === "webcodecs" ? t.unsupported : common.remux.errors[res.error]);
+      const ext = `.${target}`;
+      const name = sanitizeFileName(`${stemOf(clips[0].file)}-merged${ext}`, ext, "video");
+      const lines = [format(ui.joined, { count: res.clips ?? clips.length, length: clock(res.duration ?? 0) })];
+      if (res.video) lines.push(res.video.copied ? format(t.pictureCopied, { codec: res.video.codec }) : format(t.picture, { codec: res.video.codec, width: res.video.width, height: res.video.height }));
+      if (res.audio) lines.push(format(res.audio.copied ? t.soundCopied : t.soundEncoded, { codec: res.audio.codec }));
+      else if (!(res.left ?? []).some((l) => l.kind === "audio")) lines.push(ui.noSound);
+      if (res.silent) lines.push(format(ui.silent, { count: res.silent }));
+      for (const l of res.left ?? []) lines.push(format(t.leftOut, { kind: t.kinds[l.kind === "other" ? "misc" : l.kind], codec: l.codec }));
+      setResult({ url: URL.createObjectURL(res.blob), name, size: res.blob.size, lines });
+      recordRecent(slug);
+      requestAnimationFrame(() => heading.current?.focus());
+    } catch {
+      if (controller.signal.aborted) setNote(t.stopped);
+      else setError(common.errors.unknown);
+    } finally {
+      abort.current = null;
+      setBusy(null);
+    }
+  }
+
+  return (
+    <div className="space-y-5">
+      {!supported && <ErrorLine text={t.unsupported} testId="transcode-unsupported" />}
+      <FileDropzone title={ui.dropTitle} buttonLabel={ui.addFiles} hint={ui.hint} accept={[...input.extensions, ...input.mimeTypes].join(",")} multiple compact={clips.length > 0} disabled={!!busy} onFiles={(f) => void add(f)} />
+      {clips.length > 0 && (
+        <ol className="space-y-2" data-testid="merge-list">
+          {clips.map((c, i) => {
+            const v = c.info?.tracks.find((x) => x.kind === "video");
+            const size = c.info && shownSize(c.info);
+            return (
+              <li key={c.id} className="flex flex-wrap items-center gap-2 rounded-lg border border-[var(--color-border)] px-3 py-2 text-sm" data-testid="merge-item">
+                <span className="text-muted w-6 font-mono">{i + 1}.</span>
+                <span className="min-w-0 flex-1 truncate font-medium">{c.file.name}</span>
+                <span className={c.error ? "text-danger" : "text-muted"}>{c.error ?? (c.info ? [clock(c.info.duration ?? 0), size ? `${size.width} × ${size.height}` : null, v?.codec?.split(" ")[0]].filter(Boolean).join(" · ") : common.remux.reading)}</span>
+                <span className="flex gap-1">
+                  <button type="button" className="btn btn-secondary size-9 p-0" onClick={() => move(i, -1)} disabled={i === 0 || !!busy} aria-label={format(ui.moveUp, { name: c.file.name })}>
+                    <ArrowUp size={16} aria-hidden="true" />
+                  </button>
+                  <button type="button" className="btn btn-secondary size-9 p-0" onClick={() => move(i, 1)} disabled={i === clips.length - 1 || !!busy} aria-label={format(ui.moveDown, { name: c.file.name })}>
+                    <ArrowDown size={16} aria-hidden="true" />
+                  </button>
+                  <button type="button" className="btn btn-secondary size-9 p-0" onClick={() => remove(c.id)} disabled={!!busy} aria-label={format(ui.remove, { name: c.file.name })}>
+                    <Trash2 size={16} aria-hidden="true" />
+                  </button>
+                </span>
+              </li>
+            );
+          })}
+        </ol>
+      )}
+      {tooBig && <ErrorLine text={format(ui.tooBig, { size: formatBytes(input.maxTotalBytes, locale) })} testId="merge-too-big" />}
+      {clips.length > 0 && (
+        <div className="card space-y-4 p-4 sm:p-5">
+          {infos.length < input.minFiles && !reading ? (
+            <p className="text-muted text-sm">{ui.needTwo}</p>
+          ) : (
+            infos.length >= 2 && (
+              <p className="text-sm" data-testid="merge-plan">
+                {alike ? format(ui.planCopy, { format: target.toUpperCase() === "WEBM" ? "WebM" : target.toUpperCase() }) : format(ui.planEncode, { format: target.toUpperCase() === "WEBM" ? "WebM" : target.toUpperCase(), width: frame ? evenSide(frame.width) : 0, height: frame ? evenSide(frame.height) : 0 })}
+              </p>
+            )
+          )}
+          <label className="flex items-start gap-2 text-sm">
+            <input type="checkbox" className="mt-0.5 size-4 accent-[var(--color-accent)]" checked={keepTags} onChange={(e) => setKeepTags(e.target.checked)} disabled={!!busy} data-testid="transcode-keep-tags" />
+            <span>
+              {common.remux.keepTags}
+              <span className="text-muted block text-xs">{ui.keepTagsHint}</span>
+            </span>
+          </label>
+          <div className="flex flex-wrap items-center gap-3">
+            <button type="button" className="btn btn-primary" onClick={() => void run()} disabled={!!busy || !supported || !ready} data-testid="transcode-run">
+              {busy ? <LoaderCircle size={18} aria-hidden="true" className="animate-spin" /> : <Merge size={18} aria-hidden="true" />}
+              <span aria-live="polite">{busy ?? ui.run}</span>
+            </button>
+            {busy && (
+              <button type="button" className="btn" onClick={() => abort.current?.abort()} data-testid="transcode-stop">
+                <Square size={16} aria-hidden="true" /> {t.cancel}
+              </button>
+            )}
+          </div>
+        </div>
+      )}
+      {note && (
+        <p className="text-muted text-sm" role="status" data-testid="transcode-note">
+          {note}
+        </p>
+      )}
+      {error && <ErrorLine text={error} testId="transcode-error" />}
+      <ResultCard res={result} heading={heading} />
+    </div>
   );
 }

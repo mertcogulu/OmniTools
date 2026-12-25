@@ -8,6 +8,7 @@ import { demuxIso, presentation } from "@/tools/video/remux/iso-demux";
 import { demuxMkv } from "@/tools/video/remux/mkv";
 import { writeMkv, writeMp4, type Frame, type Track } from "@/tools/video/remux/tracks";
 import { cueText, place, wrap } from "@/tools/video/transcode/paint";
+import { Resampler } from "@/tools/video/transcode/resample";
 import { TimeStretcher } from "@/tools/video/transcode/stretch";
 import { parseSubtitles } from "@/tools/video/transcode/subtitles";
 import { avcLevel, candidates, drawMatrix, geometry, padded, untouched, videoBitrate, vp9Level } from "@/tools/video/transcode/choose";
@@ -272,5 +273,55 @@ describe("Subtitles and watermarks", () => {
     expect(place("br", 1000, 500, 100, 50, 20)).toEqual({ x: 880, y: 430 });
     expect(place("tc", 1000, 500, 100, 50, 20)).toEqual({ x: 450, y: 20 });
     expect(place("ml", 1000, 500, 100, 50, 20)).toEqual({ x: 20, y: 225 });
+  });
+});
+
+describe("Resampler (merging clips with different sample rates)", () => {
+  const tone = (rate: number, hz: number, secs: number) => Float32Array.from({ length: Math.round(rate * secs) }, (_, i) => 0.5 * Math.sin((2 * Math.PI * hz * i) / rate));
+  const run = (from: number, to: number, input: Float32Array, block = 1000) => {
+    const r = new Resampler(from, to, 1);
+    const parts: Float32Array[] = [];
+    for (let i = 0; i < input.length; i += block) parts.push(r.push([input.subarray(i, i + block)])[0]);
+    parts.push(r.finish()[0]);
+    const out = new Float32Array(parts.reduce((n, p) => n + p.length, 0));
+    let o = 0;
+    for (const p of parts) {
+      out.set(p, o);
+      o += p.length;
+    }
+    return out;
+  };
+  const crossings = (p: Float32Array, rate: number) => {
+    let z = 0;
+    for (let i = 1; i < p.length; i++) if (p[i - 1] < 0 && p[i] >= 0) z++;
+    return (z * rate) / p.length;
+  };
+  const rms = (p: Float32Array) => Math.sqrt(p.reduce((s, v) => s + v * v, 0) / p.length);
+
+  it.each([
+    [44100, 48000, 1000],
+    [48000, 44100, 1000],
+    [22050, 48000, 440],
+    [48000, 16000, 440],
+  ])("%i Hz to %i Hz keeps a %i Hz tone, its loudness and the exact length", (from, to, hz) => {
+    const input = tone(from, hz, 2);
+    const out = run(from, to, input);
+    expect(out.length).toBe(Math.round((input.length * to) / from));
+    const mid = out.subarray(Math.round(to * 0.2), Math.round(to * 1.8));
+    expect(Math.abs(crossings(mid, to) - hz)).toBeLessThan(2);
+    expect(rms(mid)).toBeCloseTo(rms(input), 2);
+  });
+
+  it("filters out what the lower rate can't hold instead of folding it back", () => {
+    const out = run(48000, 16000, tone(48000, 12000, 1));
+    expect(rms(out.subarray(1600, 14400))).toBeLessThan(0.005);
+  });
+
+  it("gives the same result whatever the block sizes", () => {
+    const input = tone(44100, 700, 0.5);
+    const a = run(44100, 48000, input, 64);
+    const b = run(44100, 48000, input, 5000);
+    expect(a.length).toBe(b.length);
+    expect(Math.max(...a.map((v, i) => Math.abs(v - b[i])))).toBeLessThan(1e-5);
   });
 });

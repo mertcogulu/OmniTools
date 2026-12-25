@@ -24506,6 +24506,64 @@
         },
         "preview": "Preview of the first subtitle line on its frame"
       }
+    },
+    "merge-videos": {
+      "name": "Merge Videos",
+      "short": "Join several videos into one, in the order you choose. Clips with the same settings are joined without encoding again.",
+      "metaTitle": "Merge Videos — join MP4, MOV and WebM clips into one, free and private",
+      "metaDescription": "Join MP4, MOV, WebM and MKV clips into one video in your browser. Same-settings clips are joined in seconds with no quality loss; others are encoded to one size. No upload.",
+      "keywords": [
+        "merge videos",
+        "join videos",
+        "combine videos",
+        "video joiner",
+        "merge mp4"
+      ],
+      "howTo": [
+        "Add two or more videos.",
+        "Put them in order with the arrows; the page says whether they can be joined without encoding again.",
+        "Merge them and download the new video."
+      ],
+      "faq": [
+        {
+          "q": "Are my videos uploaded?",
+          "a": "No. The videos are joined on your device, in your browser; nothing is sent anywhere and the page works offline once loaded."
+        },
+        {
+          "q": "Why is it sometimes instant and sometimes slow?",
+          "a": "Clips recorded with the same settings (same camera or app, size and format) are joined by copying their frames, which takes seconds and loses nothing. Clips that differ have to be decoded and encoded again into one format, which takes about as long as the videos play, often less."
+        },
+        {
+          "q": "What happens to clips of different shapes?",
+          "a": "The result has the first clip's size. Clips of another shape are fitted inside it with black bars, never stretched or cut. Put the clip whose shape you want first."
+        },
+        {
+          "q": "What if a clip has no sound?",
+          "a": "It gets silence for its length, so the sound of the clips after it stays in step with their picture."
+        },
+        {
+          "q": "Which format is the result?",
+          "a": "WebM when every clip is WebM, MKV when every clip is MKV or WebM, otherwise MP4, which plays almost everywhere."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Drop videos here",
+        "addFiles": "Add videos",
+        "hint": "Two to 20 MP4, MOV, WebM or MKV videos, up to 4 GB together; joined on your device.",
+        "wrongContainer": "This isn't an MP4, MOV, WebM or MKV video.",
+        "moveUp": "Move {name} up",
+        "moveDown": "Move {name} down",
+        "remove": "Remove {name}",
+        "needTwo": "Add at least two videos.",
+        "tooBig": "These videos are larger than {size} together. Remove one or use shorter clips.",
+        "planCopy": "These clips look alike, so they'll most likely be joined without encoding again: fast, with no quality loss. The result is a {format} file.",
+        "planEncode": "These clips differ in size, format or codec, so they'll be encoded again at {width} × {height}, the first clip's size; clips of another shape get black bars. The result is a {format} file.",
+        "keepTagsHint": "Taken from the first clip. Untick so the new file has none; the recording date goes too.",
+        "run": "Merge videos",
+        "joined": "{count} clips joined, {length} long.",
+        "noSound": "None of the clips has sound.",
+        "silent": "Silence was added for {count} clip(s) without sound."
+      }
     }
   }
 }

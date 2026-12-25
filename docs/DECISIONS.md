@@ -2151,3 +2151,50 @@ stays VP9 WebM, MKV stays MKV), and the sound is copied unchanged.
   Latin, Cyrillic and Turkish.
 - Tests: the e2e reads back pixels of the encoded video, so the logo's colour is checked in the
   chosen corner, text in the top band, and a subtitle in the bottom band only during its time.
+
+## D-134 — Merge videos (2026-12-25)
+
+Merge videos (T136) joins 2 to 20 MP4, MOV, WebM or MKV clips (4 GB together) in the order the
+list shows. The result is WebM when every clip is WebM, MKV when every clip is MKV or WebM, and
+MP4 otherwise.
+
+- **Joined without encoding again** when the clips are set up the same: the target holds the
+  codec, the codec setup is byte-identical (the MP4 sample entry, or Matroska codec ID and private
+  data), and size, pixel aspect and rotation match, and no clip hides frames with an edit. The
+  files are joined as one `Blob` (no copy in memory) and only frame times and byte ranges move.
+  A clip's picture lasts to its edit's end, else its last frame's end (as everywhere in D-130).
+  MP4 keeps a shared rotation (the MP4 writer now takes a rotation for the picture's track
+  matrix), so portrait phone clips stay lossless.
+- **Copied sound at the joins.** Matroska keeps every frame's time, so frames stay where they
+  belong and only what would overlap the clip before is dropped. MP4 stores sound as a run of
+  samples, each lasting until the next, so a gap there stretches a sample and players disagree on
+  it. The MP4 sound is therefore laid out with no gap: each later clip starts with the frame that
+  lands nearest where its picture starts. The offset stays under a frame (21 ms at 48 kHz AAC) at
+  every join and doesn't add up. When no frame lands that close (a clip's sound ends noticeably
+  before its picture), the sound alone is encoded again while the picture stays copied. Measured:
+  two copied AAC clips put the second tone 8 ms late; copied Opus in WebM is exact.
+- **Encoded again otherwise** (WebCodecs, D-130): the output takes the first clip's displayed size,
+  and other shapes are fitted inside with black bars (the D-131 padding), never stretched or cut.
+  The frame rate is the highest of the clips, and the bitrate is the highest per-pixel rate of the
+  clips. The video encoder now takes a list of parts, each with its own decoder, geometry and
+  start on one timeline.
+- **One sound stream.** When the sound is encoded again, each clip's sound starts where its
+  picture starts. Gaps are filled with silence, overlaps are cut, and the stream is filled to the
+  end. Clips without sound get silence, so later clips stay in step. Clips are mixed to stereo
+  (mono doubled, 5.1 folded down as before) and resampled to the first clip's rate. The
+  resampler is our own (`tools/video/transcode/resample.ts`): windowed sinc, 32 taps, Blackman
+  window, 512 phases with linear interpolation, with the cut-off lowered when the rate goes down.
+  Tested: tones keep their pitch within 2 Hz and their loudness, a 12 kHz tone is removed when
+  going down to 16 kHz (no folding back), lengths are exact, results don't depend on block sizes,
+  and 60 s of stereo takes 0.5 s.
+- Sync measured on generated clips (red then blue at 1 s, tone from 1 s), with the tone and the
+  blue frame landing at each clip's start + 1 s:
+  - copied AAC MP4: 1.000 / 4.008;
+  - copied Opus WebM: 1.000 / 4.000;
+  - resampled 48 and 44.1 kHz with mono plus stereo: 1.000 / 4.000;
+  - a silent middle clip: 1.000 / 7.000;
+  - a silent first clip: 4.000;
+  - Opus plus AAC to MKV: 1.001 / 4.001.
+
+  AVFoundation decoded every merged MP4 to the end, and the A/V sync harness for single-file
+  re-encoding gives the same figures as before the encoder changes.
