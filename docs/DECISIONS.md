@@ -1750,3 +1750,23 @@ dependency.
   reads the result back. Also on this branch, the XLSX/ODS converter's drop area now takes a single
   file and turns compact after loading, like the other converters.
 
+## D-122 — Add handwritten signature to PDF (2026-12-25)
+
+**Tool:** T017 `add-handwritten-signature`. Engine `tools/pdf/stamp/signature.ts` (pdf-lib) in the
+existing PDF stamping worker; no new dependency.
+
+- **Three ways to make the signature:** draw it on a pad (mouse, finger or pen, with undo), type
+  it (rendered on a canvas with a handwriting or serif-italic system font), or use a scan or
+  photo through the image path of the image watermark (D-076). Drawn and typed signatures
+  become a PNG of the ink only, cropped to its bounds at three times the pad resolution, with a
+  transparent background, in black or blue ink.
+- **Placement:** a PDF.js preview of the chosen page (the last page by default); click or drag to
+  move the signature, arrow keys to nudge it (Shift for bigger steps), a slider for its width.
+  The position is the signature's centre as a share of the page as shown, so it lands where the
+  preview showed it on rotated and cropped pages too, and it is kept inside the page. Sign that
+  page only or the same spot on every page; the image is stored once.
+- **Honest wording:** the page and FAQ say it adds a picture of a signature, not a
+  certificate-based digital signature. Nothing about the signature is stored after the page closes.
+- `usePageThumb` and `useSizes` of the crop tool are now exported (with an optional thumbnail size)
+  and shared with this tool.
+

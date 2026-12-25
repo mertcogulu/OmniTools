@@ -122,10 +122,11 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **RTF to DOCX** | ✅ released |
 | **XLSX to ODS, ODS to XLSX** | ✅ released |
 | **FB2 to EPUB** | ✅ released |
+| **Add handwritten signature to PDF** | ✅ released |
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **377** (PDF, PDF conversion, images, audio, office documents, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **123**.
+Released tools: **378** (PDF, PDF conversion, images, audio, office documents, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **122**.
 
 | Tool | What it does |
 |---|---|

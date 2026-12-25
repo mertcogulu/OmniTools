@@ -27,6 +27,7 @@ const loaders = {
   "resize-pdf-pages": dynamic(() => import("./pdf/stamp/PageGeometryTools").then((m) => m.ResizePdfTool), { ssr: false, loading: () => <ToolLoading /> }),
   "duplicate-pdf-pages": dynamic(() => import("./pdf/stamp/InsertPagesTools").then((m) => m.DuplicatePagesTool), { ssr: false, loading: () => <ToolLoading /> }),
   "insert-blank-pdf-pages": dynamic(() => import("./pdf/stamp/InsertPagesTools").then((m) => m.InsertBlankPagesTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "add-handwritten-signature": dynamic(() => import("./pdf/stamp/SignatureTool").then((m) => m.SignatureTool), { ssr: false, loading: () => <ToolLoading /> }),
   "add-pdf-image-watermark": dynamic(() => import("./pdf/stamp/ImageWatermarkTool").then((m) => m.ImageWatermarkTool), { ssr: false, loading: () => <ToolLoading /> }),
   "add-pdf-text-watermark": dynamic(() => import("./pdf/stamp/TextWatermarkTool").then((m) => m.TextWatermarkTool), { ssr: false, loading: () => <ToolLoading /> }),
   "add-pdf-page-numbers": dynamic(() => import("./pdf/stamp/PageNumbersTool").then((m) => m.PageNumbersTool), { ssr: false, loading: () => <ToolLoading /> }),

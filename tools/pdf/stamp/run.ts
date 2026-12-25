@@ -4,6 +4,7 @@ import { addPageNumbers } from "./page-numbers";
 import { addImageWatermark } from "./image-watermark";
 import { duplicatePages, insertBlankPages } from "./insert-pages";
 import { cropPages, readPageSizes, resizePages } from "./page-geometry";
+import { addSignature } from "./signature";
 import { addTextWatermark } from "./text-watermark";
 import type { StampWorkerMethods } from "./worker-api";
 
@@ -43,6 +44,11 @@ export async function blank(p: M["blank"]["payload"]): Promise<M["blank"]["resul
 export async function imageWatermark(p: M["imageWatermark"]["payload"]): Promise<M["imageWatermark"]["result"]> {
   const r = await addImageWatermark(new Uint8Array(p.buffer), { bytes: new Uint8Array(p.image.buffer), kind: p.image.kind }, p.options);
   return { buffer: own(r.bytes), pageCount: r.pageCount, marked: r.marked };
+}
+
+export async function signature(p: M["signature"]["payload"]): Promise<M["signature"]["result"]> {
+  const r = await addSignature(new Uint8Array(p.buffer), { bytes: new Uint8Array(p.image.buffer), kind: p.image.kind }, p.options);
+  return { buffer: own(r.bytes), pageCount: r.pageCount, signed: r.signed };
 }
 
 export async function number(p: M["number"]["payload"]): Promise<M["number"]["result"]> {

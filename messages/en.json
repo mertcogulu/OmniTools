@@ -22742,6 +22742,88 @@
         "err_wrong_format": "{name} isn't an FB2 e-book.",
         "err_corrupt": "{name} could not be read. It may be damaged."
       }
+    },
+    "add-handwritten-signature": {
+      "name": "Add handwritten signature to PDF",
+      "short": "Draw, type or upload your signature and place it on a PDF.",
+      "metaTitle": "Sign PDF with a handwritten signature — free and private",
+      "metaDescription": "Draw your signature with a mouse or finger, type it, or use a scan, then place it anywhere on your PDF. Works in your browser; the PDF is never uploaded.",
+      "keywords": [
+        "sign pdf",
+        "add signature to pdf",
+        "handwritten signature pdf",
+        "draw signature on pdf",
+        "sign pdf online free"
+      ],
+      "howTo": [
+        "Choose a PDF.",
+        "Draw, type or upload your signature.",
+        "Pick the page, drag the signature into place, set its size and sign."
+      ],
+      "faq": [
+        {
+          "q": "Is my PDF or my signature uploaded?",
+          "a": "No. The signature is drawn and placed on the PDF in your browser. Neither the file nor the signature is sent to a server, and nothing is saved after you close the page."
+        },
+        {
+          "q": "Is this a legally valid digital signature?",
+          "a": "It adds a picture of your handwritten signature, like signing a printout. It is not a certificate-based digital signature that proves who signed or that the file was not changed. Whether a picture signature is enough depends on the document and where you live."
+        },
+        {
+          "q": "Can I sign several pages?",
+          "a": "Yes. Sign only the page you placed it on, or put it in the same spot on every page, for example as initials."
+        },
+        {
+          "q": "What image works best for an uploaded signature?",
+          "a": "A PNG with a transparent background, so the page shows through around the ink. JPG, WebP, GIF, BMP and AVIF also work; a photo of a signature on white paper keeps its white background."
+        }
+      ],
+      "ui": {
+        "signature": "Your signature",
+        "modes": {
+          "draw": "Draw",
+          "type": "Type",
+          "upload": "Image"
+        },
+        "padLabel": "Signature drawing area",
+        "drawHint": "Draw with your mouse, finger or pen.",
+        "clear": "Clear",
+        "undo": "Undo",
+        "ink": "Ink",
+        "inks": {
+          "black": "Black",
+          "blue": "Blue"
+        },
+        "typeLabel": "Your name",
+        "style": "Style",
+        "styles": {
+          "script": "Handwriting",
+          "italic": "Serif italic"
+        },
+        "typeNote": "The look depends on the fonts on your device; what you see here is what goes into the PDF.",
+        "chooseImage": "Choose image",
+        "changeImage": "Change image",
+        "imageHint": "A scan or photo of your signature: {formats}. A transparent PNG looks best.",
+        "place": "Place it on the page",
+        "page": "Page",
+        "placeHint": "Click or drag on the page to move the signature. Arrow keys move it too.",
+        "moveLabel": "Signature on page {page}. Use the arrow keys to move it.",
+        "previewAlt": "Page {page} of your PDF",
+        "size": "Size",
+        "applyTo": "Sign",
+        "apply": {
+          "this": "Only this page",
+          "all": "Same spot on every page"
+        },
+        "needSignature": "Draw, type or choose your signature first.",
+        "run": "Sign PDF",
+        "suffix": "-signed",
+        "note": "This adds a picture of your signature, not a certificate-based digital signature.",
+        "resultTitle": "Your PDF is signed",
+        "signedSummary": "signed on {count} of {total} pages",
+        "resultAlt": "Page {page} of the signed PDF",
+        "changeSettings": "Change signature or position"
+      }
     }
   }
 }

@@ -14,7 +14,7 @@ const SIDES = ["top", "right", "bottom", "left"] as const;
 const mm = (pt: number) => Math.round(pt / MM);
 
 /** Page sizes of the chosen file, read once per file. */
-function useSizes(job: ReturnType<typeof useStampJob>) {
+export function useSizes(job: ReturnType<typeof useStampJob>) {
   const [sizes, setSizes] = useState<{ file: File; sizes: ShownSize[] } | null>(null);
   const { file, pageCount, readSizes } = job;
   useEffect(() => {
@@ -30,8 +30,8 @@ function useSizes(job: ReturnType<typeof useStampJob>) {
   return sizes && sizes.file === file ? sizes.sizes : null;
 }
 
-/** A thumbnail of one page of the chosen file, for the crop preview. */
-function usePageThumb(file: File | null, index: number) {
+/** A thumbnail of one page of the chosen file (longer side `size` CSS pixels), for the crop and signature previews. */
+export function usePageThumb(file: File | null, index: number, size = 360) {
   const [thumb, setThumb] = useState<{ key: string; url: string } | null>(null);
   const key = file ? `${file.name}:${file.size}:${file.lastModified}:${index}` : "";
   useEffect(() => {
@@ -41,7 +41,7 @@ function usePageThumb(file: File | null, index: number) {
     void (async () => {
       try {
         doc = await PdfJsDocument.open(await file.arrayBuffer());
-        const t = await doc.render(index, 360);
+        const t = await doc.render(index, size);
         if (live && t) setThumb({ key, url: t.url });
       } catch {
         if (live) setThumb(null);
@@ -51,7 +51,7 @@ function usePageThumb(file: File | null, index: number) {
       live = false;
       void doc?.destroy();
     };
-  }, [file, index, key]);
+  }, [file, index, key, size]);
   return thumb && thumb.key === key ? thumb.url : null;
 }
 
