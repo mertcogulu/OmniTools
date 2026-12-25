@@ -21714,6 +21714,150 @@
         "download": "WAV indir",
         "err_corrupt": "Bu dosya hasarlı görünüyor: etiketleri veya yapısı okunamıyor."
       }
+    },
+    "wav-to-flac": {
+      "name": "WAV'dan FLAC'a",
+      "short": "WAV sesi tek bir örnek bile kaybetmeden FLAC'a sıkıştırın.",
+      "metaTitle": "WAV'dan FLAC'a dönüştürücü — kayıpsız, ücretsiz ve gizli",
+      "metaDescription": "WAV'ı tarayıcınızda FLAC'a dönüştürün: yaklaşık yarı boyut, birebir aynı ses; FLAC'ın MD5 imzasıyla doğrulanır. 8, 16 ve 24 bit, 8 kanala kadar. Yükleme yok.",
+      "keywords": [
+        "wav'dan flac'a",
+        "wav flac dönüştürme",
+        "kayıpsız ses sıkıştırma",
+        "flac dönüştürücü",
+        "wav sıkıştırıcı"
+      ],
+      "howTo": [
+        "Bir WAV dosyası seçin.",
+        "Standart sıkıştırmayı veya daha küçük, daha yavaş ayarı seçin.",
+        "“FLAC'a dönüştür”ü seçin ve dosyayı indirin."
+      ],
+      "faq": [
+        {
+          "q": "Sesim yükleniyor mu?",
+          "a": "Hayır. WAV tarayıcınızda okunur ve FLAC'a kodlanır. Hiçbir yere gönderilmez."
+        },
+        {
+          "q": "Gerçekten kayıpsız mı?",
+          "a": "Evet. Örnekler tarayıcının çözücüsünden değil, doğrudan WAV dosyasından okunur ve FLAC bunları birebir saklar. Dosya, çözücülerin doğrulama için kullandığı bir MD5 ses imzası taşır. Test dosyalarımız Apple'ın ve kendi çözücümüzle bit bit aynı geri çözülüyor."
+        },
+        {
+          "q": "FLAC ne kadar küçük?",
+          "a": "Müzikte genellikle WAV boyutunun %40–70'i; duraklamalı konuşmada daha az, gürültülü kayıtlarda ise az kazanç. Sıkıştırma, sesin ne kadar öngörülebilir olduğuna bağlıdır."
+        },
+        {
+          "q": "Hangi kodlayıcı kullanılıyor?",
+          "a": "Tulyra'nın FLAC belirtimine (RFC 9639) göre yazılmış kendi kodlayıcısı: doğrusal tahmin, Rice kodlama ve stereo ilinti giderme; her FLAC oynatıcısının desteklediği akış alt kümesinde. Dosya boyutları yaygın kodlayıcıların varsayılan ayarlarına yaklaşık %1 yakındır."
+        },
+        {
+          "q": "32 bit veya kayan noktalı WAV dosyaları ne olur?",
+          "a": "FLAC en fazla 24 bitlik tam sayı saklar; bu dosyalar 24 bite dönüştürülür, bu da duyulabilecek her şeyin çok ötesindedir. Bu olduğunda sayfa size söyler."
+        }
+      ],
+      "ui": {
+        "reading": "Ses çözülüyor…",
+        "info": "{duration} · {channels} · {rate} Hz · {format}",
+        "mono": "Mono",
+        "stereo": "Stereo",
+        "channelsN": "{n} kanal",
+        "intBits": "{bits} bit PCM",
+        "floatBits": "{bits} bit kayan noktalı",
+        "losslessNote": "Kayıpsız: FLAC, WAV ile birebir aynı örnekleri taşır; yerleşik MD5 imzası her oynatıcının bunu doğrulamasını sağlar.",
+        "reducedNote": "FLAC en fazla 24 bitlik tam sayıları saklar; bu yüzden bu {bits} bitlik dosya 24 bite dönüştürülür. Bu, duyulabilecek her şeyin çok ötesindedir.",
+        "mp3Note": "FLAC, MP3 sıkıştırmasının attığını geri getiremez: sonuç MP3 ile tamamen aynı duyulur; ancak daha büyük, kayıpsız bir dosyadır ve düzenlendiğinde veya yeniden kodlandığında ek kayıp olmaz.",
+        "depth": "Bit derinliği",
+        "depth16": "16 bit (CD kalitesi, daha küçük)",
+        "depth24": "24 bit",
+        "level": "Sıkıştırma",
+        "levelStandard": "Standart",
+        "levelBest": "Daha küçük, daha yavaş",
+        "make": "FLAC'a dönüştür",
+        "workingPercent": "Kodlanıyor… %{percent}",
+        "ready": "FLAC hazır ({size})",
+        "download": "FLAC indir",
+        "preview": "Sonucu dinleyin",
+        "ratio": "Özgün boyutun %{percent} kadarı.",
+        "err_too_long": "Bu ses tarayıcıda düzenlemek için çok uzun. Sınır, 48 kHz stereo için yaklaşık 20 dakikadır (mono veya daha düşük hızlarda daha uzun).",
+        "err_decode": "Tarayıcınız bu dosyayı çözemedi. Dosya bozuk olabilir veya tarayıcınızın desteklemediği bir codec kullanıyor olabilir.",
+        "err_out_of_memory": "Tarayıcınızın belleği yetmedi. Daha kısa bir dosya deneyin.",
+        "err_unsupported": "Bu WAV, FLAC'ın taşıyamadığı bir biçim kullanıyor (sıkıştırılmış ses veya 8'den fazla kanal).",
+        "dropTitle": "WAV dosyasını buraya bırakın",
+        "addFile": "WAV dosyası seç",
+        "hint": "Bir WAV dosyası (PCM), en fazla 500 MB.",
+        "formats": "WAV"
+      }
+    },
+    "mp3-to-flac": {
+      "name": "MP3'ten FLAC'a",
+      "short": "MP3'ü düzenleme veya arşiv için kayıpsız FLAC dosyasına dönüştürün.",
+      "metaTitle": "MP3'ten FLAC'a dönüştürücü — ücretsiz, tarayıcınızda",
+      "metaDescription": "MP3'ü 16 veya 24 bit FLAC'a dönüştürün. FLAC, MP3 ile tamamen aynı duyulur; ek kayıp olmadan düzenlenip yeniden kodlanabilir. Tarayıcınızda çalışır: yükleme yok.",
+      "keywords": [
+        "mp3'ten flac'a",
+        "mp3 flac dönüştürme",
+        "mp3'ü kayıpsıza",
+        "flac dönüştürücü",
+        "mp3 dönüştürücü"
+      ],
+      "howTo": [
+        "Bir MP3 dosyası seçin.",
+        "16 veya 24 biti ve sıkıştırma ayarını seçin.",
+        "“FLAC'a dönüştür”ü seçin ve dosyayı indirin."
+      ],
+      "faq": [
+        {
+          "q": "Sesim yükleniyor mu?",
+          "a": "Hayır. Tarayıcınız MP3'ü çözer, kodlayıcımız FLAC'ı cihazınızda yazar. Hiçbir yere gönderilmez."
+        },
+        {
+          "q": "FLAC, MP3'ten daha iyi mi duyulur?",
+          "a": "Hayır. MP3, sesin bazı kısımlarını kalıcı olarak atar ve hiçbir dönüştürücü bunları geri getiremez. FLAC, çözülmüş MP3'ün kayıpsız bir kopyasıdır: bir uygulama veya cihaz FLAC istediğinde ya da ek bir MP3 kaybı eklemeden düzenlemek için kullanışlıdır."
+        },
+        {
+          "q": "16 bit mi, 24 bit mi?",
+          "a": "16 bit CD kalitesidir ve daha küçük dosya verir; her MP3 için yeterlidir. 24 bit çözücünün ek hassasiyetini korur; yalnızca yoğun işlem yapacaksanız önemlidir."
+        },
+        {
+          "q": "FLAC neden MP3'ten büyük?",
+          "a": "MP3 küçük olmak için bilgi atar; FLAC çözülmüş sesin her örneğini saklar. MP3'ten yapılan bir FLAC genellikle MP3'ün 3 ile 6 katı boyuttadır."
+        },
+        {
+          "q": "Ses ne kadar uzun olabilir?",
+          "a": "Yaklaşık 20 dakikalık 48 kHz stereo; monoda veya düşük örnekleme hızlarında daha uzun. Çünkü kodlama sırasında çözülmüş kaydın tamamı bellekte tutulur."
+        }
+      ],
+      "ui": {
+        "reading": "Ses çözülüyor…",
+        "info": "{duration} · {channels} · {rate} Hz · {format}",
+        "mono": "Mono",
+        "stereo": "Stereo",
+        "channelsN": "{n} kanal",
+        "intBits": "{bits} bit PCM",
+        "floatBits": "{bits} bit kayan noktalı",
+        "losslessNote": "Kayıpsız: FLAC, WAV ile birebir aynı örnekleri taşır; yerleşik MD5 imzası her oynatıcının bunu doğrulamasını sağlar.",
+        "reducedNote": "FLAC en fazla 24 bitlik tam sayıları saklar; bu yüzden bu {bits} bitlik dosya 24 bite dönüştürülür. Bu, duyulabilecek her şeyin çok ötesindedir.",
+        "mp3Note": "FLAC, MP3 sıkıştırmasının attığını geri getiremez: sonuç MP3 ile tamamen aynı duyulur; ancak daha büyük, kayıpsız bir dosyadır ve düzenlendiğinde veya yeniden kodlandığında ek kayıp olmaz.",
+        "depth": "Bit derinliği",
+        "depth16": "16 bit (CD kalitesi, daha küçük)",
+        "depth24": "24 bit",
+        "level": "Sıkıştırma",
+        "levelStandard": "Standart",
+        "levelBest": "Daha küçük, daha yavaş",
+        "make": "FLAC'a dönüştür",
+        "workingPercent": "Kodlanıyor… %{percent}",
+        "ready": "FLAC hazır ({size})",
+        "download": "FLAC indir",
+        "preview": "Sonucu dinleyin",
+        "ratio": "Özgün boyutun %{percent} kadarı.",
+        "err_too_long": "Bu ses tarayıcıda düzenlemek için çok uzun. Sınır, 48 kHz stereo için yaklaşık 20 dakikadır (mono veya daha düşük hızlarda daha uzun).",
+        "err_decode": "Tarayıcınız bu dosyayı çözemedi. Dosya bozuk olabilir veya tarayıcınızın desteklemediği bir codec kullanıyor olabilir.",
+        "err_out_of_memory": "Tarayıcınızın belleği yetmedi. Daha kısa bir dosya deneyin.",
+        "err_unsupported": "Bu WAV, FLAC'ın taşıyamadığı bir biçim kullanıyor (sıkıştırılmış ses veya 8'den fazla kanal).",
+        "dropTitle": "MP3 dosyasını buraya bırakın",
+        "addFile": "MP3 dosyası seç",
+        "hint": "Bir MP3 dosyası, en fazla 100 MB.",
+        "formats": "MP3"
+      }
     }
   }
 }
