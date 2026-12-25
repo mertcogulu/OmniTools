@@ -68,3 +68,22 @@ export async function resample(audio: Audio, to: number): Promise<Audio> {
   const out = await ctx.startRendering();
   return { sampleRate: to, channels: Array.from({ length: ch }, (_, c) => out.getChannelData(c)) };
 }
+
+/**
+ * Play audio faster or slower, like changing a tape's speed: pitch moves with
+ * speed. Uses the browser's resampler through the source's playback rate.
+ */
+export async function varispeed(audio: Audio, speed: number): Promise<Audio> {
+  const n = audio.channels[0]!.length;
+  const ch = audio.channels.length;
+  const ctx = new OfflineAudioContext(ch, Math.max(1, Math.round(n / speed)), audio.sampleRate);
+  const buffer = ctx.createBuffer(ch, n, audio.sampleRate);
+  audio.channels.forEach((c, i) => buffer.copyToChannel(c as Float32Array<ArrayBuffer>, i));
+  const source = ctx.createBufferSource();
+  source.buffer = buffer;
+  source.playbackRate.value = speed;
+  source.connect(ctx.destination);
+  source.start();
+  const out = await ctx.startRendering();
+  return { sampleRate: audio.sampleRate, channels: Array.from({ length: ch }, (_, c) => out.getChannelData(c)) };
+}

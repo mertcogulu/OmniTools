@@ -20460,7 +20460,16 @@
         "scopeEdges": "Yalnızca başta ve sonda",
         "found": "{n} sessiz bölüm bulundu, toplam {length} (yukarıda soluk).",
         "foundNone": "Bu ayarlarla sessizlik bulunamadı.",
-        "removedInfo": "{length} sessizlik kaldırıldı."
+        "removedInfo": "{length} sessizlik kaldırıldı.",
+        "speed": "Hız",
+        "pitchMode": "Perde",
+        "keepPitch": "Özgün perdeyi koru",
+        "tapePitch": "Perde hızla değişsin (kaset gibi)",
+        "semitones": "Perde değişimi",
+        "semitonesUp": "{n} yarım ton yukarı",
+        "semitonesDown": "{n} yarım ton aşağı",
+        "lengthInfo": "Süre: {before} → {after}.",
+        "workingPercent": "Çalışıyor… %{percent}"
       }
     },
     "trim-audio": {
@@ -20553,7 +20562,16 @@
         "scopeEdges": "Yalnızca başta ve sonda",
         "found": "{n} sessiz bölüm bulundu, toplam {length} (yukarıda soluk).",
         "foundNone": "Bu ayarlarla sessizlik bulunamadı.",
-        "removedInfo": "{length} sessizlik kaldırıldı."
+        "removedInfo": "{length} sessizlik kaldırıldı.",
+        "speed": "Hız",
+        "pitchMode": "Perde",
+        "keepPitch": "Özgün perdeyi koru",
+        "tapePitch": "Perde hızla değişsin (kaset gibi)",
+        "semitones": "Perde değişimi",
+        "semitonesUp": "{n} yarım ton yukarı",
+        "semitonesDown": "{n} yarım ton aşağı",
+        "lengthInfo": "Süre: {before} → {after}.",
+        "workingPercent": "Çalışıyor… %{percent}"
       }
     },
     "fade-audio-in-and-out": {
@@ -20646,7 +20664,16 @@
         "scopeEdges": "Yalnızca başta ve sonda",
         "found": "{n} sessiz bölüm bulundu, toplam {length} (yukarıda soluk).",
         "foundNone": "Bu ayarlarla sessizlik bulunamadı.",
-        "removedInfo": "{length} sessizlik kaldırıldı."
+        "removedInfo": "{length} sessizlik kaldırıldı.",
+        "speed": "Hız",
+        "pitchMode": "Perde",
+        "keepPitch": "Özgün perdeyi koru",
+        "tapePitch": "Perde hızla değişsin (kaset gibi)",
+        "semitones": "Perde değişimi",
+        "semitonesUp": "{n} yarım ton yukarı",
+        "semitonesDown": "{n} yarım ton aşağı",
+        "lengthInfo": "Süre: {before} → {after}.",
+        "workingPercent": "Çalışıyor… %{percent}"
       }
     },
     "reverse-audio": {
@@ -20739,7 +20766,16 @@
         "scopeEdges": "Yalnızca başta ve sonda",
         "found": "{n} sessiz bölüm bulundu, toplam {length} (yukarıda soluk).",
         "foundNone": "Bu ayarlarla sessizlik bulunamadı.",
-        "removedInfo": "{length} sessizlik kaldırıldı."
+        "removedInfo": "{length} sessizlik kaldırıldı.",
+        "speed": "Hız",
+        "pitchMode": "Perde",
+        "keepPitch": "Özgün perdeyi koru",
+        "tapePitch": "Perde hızla değişsin (kaset gibi)",
+        "semitones": "Perde değişimi",
+        "semitonesUp": "{n} yarım ton yukarı",
+        "semitonesDown": "{n} yarım ton aşağı",
+        "lengthInfo": "Süre: {before} → {after}.",
+        "workingPercent": "Çalışıyor… %{percent}"
       }
     },
     "convert-stereo-to-mono": {
@@ -20832,7 +20868,16 @@
         "scopeEdges": "Yalnızca başta ve sonda",
         "found": "{n} sessiz bölüm bulundu, toplam {length} (yukarıda soluk).",
         "foundNone": "Bu ayarlarla sessizlik bulunamadı.",
-        "removedInfo": "{length} sessizlik kaldırıldı."
+        "removedInfo": "{length} sessizlik kaldırıldı.",
+        "speed": "Hız",
+        "pitchMode": "Perde",
+        "keepPitch": "Özgün perdeyi koru",
+        "tapePitch": "Perde hızla değişsin (kaset gibi)",
+        "semitones": "Perde değişimi",
+        "semitonesUp": "{n} yarım ton yukarı",
+        "semitonesDown": "{n} yarım ton aşağı",
+        "lengthInfo": "Süre: {before} → {after}.",
+        "workingPercent": "Çalışıyor… %{percent}"
       }
     },
     "normalize-volume": {
@@ -20925,7 +20970,16 @@
         "scopeEdges": "Yalnızca başta ve sonda",
         "found": "{n} sessiz bölüm bulundu, toplam {length} (yukarıda soluk).",
         "foundNone": "Bu ayarlarla sessizlik bulunamadı.",
-        "removedInfo": "{length} sessizlik kaldırıldı."
+        "removedInfo": "{length} sessizlik kaldırıldı.",
+        "speed": "Hız",
+        "pitchMode": "Perde",
+        "keepPitch": "Özgün perdeyi koru",
+        "tapePitch": "Perde hızla değişsin (kaset gibi)",
+        "semitones": "Perde değişimi",
+        "semitonesUp": "{n} yarım ton yukarı",
+        "semitonesDown": "{n} yarım ton aşağı",
+        "lengthInfo": "Süre: {before} → {after}.",
+        "workingPercent": "Çalışıyor… %{percent}"
       }
     },
     "change-audio-sample-rate": {
@@ -21018,7 +21072,16 @@
         "scopeEdges": "Yalnızca başta ve sonda",
         "found": "{n} sessiz bölüm bulundu, toplam {length} (yukarıda soluk).",
         "foundNone": "Bu ayarlarla sessizlik bulunamadı.",
-        "removedInfo": "{length} sessizlik kaldırıldı."
+        "removedInfo": "{length} sessizlik kaldırıldı.",
+        "speed": "Hız",
+        "pitchMode": "Perde",
+        "keepPitch": "Özgün perdeyi koru",
+        "tapePitch": "Perde hızla değişsin (kaset gibi)",
+        "semitones": "Perde değişimi",
+        "semitonesUp": "{n} yarım ton yukarı",
+        "semitonesDown": "{n} yarım ton aşağı",
+        "lengthInfo": "Süre: {before} → {after}.",
+        "workingPercent": "Çalışıyor… %{percent}"
       }
     },
     "remove-audio-silence": {
@@ -21111,7 +21174,16 @@
         "addFile": "Ses dosyası seç",
         "hint": "Bir ses dosyası: MP3, WAV, OGG veya FLAC, en fazla 100 MB.",
         "formats": "MP3, WAV, OGG veya FLAC",
-        "make": "Sessizliği kaldır"
+        "make": "Sessizliği kaldır",
+        "speed": "Hız",
+        "pitchMode": "Perde",
+        "keepPitch": "Özgün perdeyi koru",
+        "tapePitch": "Perde hızla değişsin (kaset gibi)",
+        "semitones": "Perde değişimi",
+        "semitonesUp": "{n} yarım ton yukarı",
+        "semitonesDown": "{n} yarım ton aşağı",
+        "lengthInfo": "Süre: {before} → {after}.",
+        "workingPercent": "Çalışıyor… %{percent}"
       }
     },
     "generate-test-tone": {
@@ -21314,6 +21386,263 @@
         "err_too_long": "Bu ses tarayıcıda düzenlemek için çok uzun. Sınır, 48 kHz stereo için yaklaşık 20 dakikadır (mono veya daha düşük hızlarda daha uzun).",
         "err_decode": "Tarayıcınız bu dosyayı çözemedi. Dosya bozuk olabilir veya tarayıcınızın desteklemediği bir codec kullanıyor olabilir.",
         "err_out_of_memory": "Tarayıcınızın belleği yetmedi. Daha kısa bir dosya deneyin."
+      }
+    },
+    "adjust-audio-speed": {
+      "name": "Ses hızını ayarlama",
+      "short": "Sesi hızlandırın veya yavaşlatın; perdesini koruyun ya da kaset gibi değiştirin.",
+      "metaTitle": "Ses hızını değiştir — MP3, WAV, OGG veya FLAC'ı hızlandırın veya yavaşlatın, ücretsiz",
+      "metaDescription": "Sesi hızının 0,5 ile 2 katı arasında çalın. Seslerin doğal kalması için özgün perdeyi koruyun ya da perdenin kaset gibi hızla değişmesine izin verin. WAV çıkar, yükleme yok.",
+      "keywords": [
+        "ses hızını değiştirme",
+        "sesi hızlandırma",
+        "sesi yavaşlatma",
+        "ses tempo değiştirici",
+        "mp3 oynatma hızı"
+      ],
+      "howTo": [
+        "Bir ses dosyası seçin.",
+        "Bir hız ve özgün perdenin korunup korunmayacağını seçin.",
+        "“Hızı değiştir”i seçin, sonucu dinleyip indirin."
+      ],
+      "faq": [
+        {
+          "q": "Sesim yükleniyor mu?",
+          "a": "Hayır. Ses, tarayıcınızın Web Audio API'siyle cihazınızda çözülür ve düzenlenir. Dosya hiçbir yere gönderilmez."
+        },
+        {
+          "q": "Perde nasıl korunuyor?",
+          "a": "Ses 30 ms'lik, üst üste binen kısa parçalara ayrılır; parçalar birbirine yaklaştırılır veya uzaklaştırılır ve her biri öncekiyle en iyi uyduğu yere konur (WSOLA yöntemi). Konuşma ve çoğu müzik perdesini korur; çok hızlı veya çok yavaş ayarlar hafif bir yankı ekleyebilir."
+        },
+        {
+          "q": "“Kaset gibi” ne demek?",
+          "a": "Ses yalnızca daha hızlı veya yavaş çalınır; bu yüzden perdesi, eski bir kaset veya plak gibi hızla birlikte yükselir ya da alçalır. Ses temiz kalır ama konuşmalar değişir."
+        },
+        {
+          "q": "Neden WAV?",
+          "a": "Tarayıcınız MP3, OGG ve FLAC'ı çözebilir ama yalnızca sıkıştırılmamış ses yazabilir; bu yüzden sonuçlar WAV dosyasıdır. Her yerde çalarlar ama daha büyüktürler: CD kalitesinde stereo için dakikada yaklaşık 10 MB."
+        }
+      ],
+      "ui": {
+        "reading": "Ses çözülüyor…",
+        "info": "{duration} · {channels} · {rate} Hz · tepe {peak} dBFS",
+        "mono": "mono",
+        "stereo": "stereo",
+        "channelsN": "{n} kanal",
+        "waveform": "Sesin dalga biçimi",
+        "format": "WAV biçimi",
+        "f16": "16 bit PCM (her yerde çalar)",
+        "f24": "24 bit PCM",
+        "f32": "32 bit kayan nokta",
+        "start": "Başlangıç",
+        "end": "Bitiş",
+        "timeHint": "Saniye (75.5) veya dakika:saniye (1:15.5)",
+        "endHint": "En fazla {max}",
+        "keeps": "{length} ses kalır.",
+        "badTime": "Bitişten önce bir başlangıç girin; ikisi de 0:00.0 ile {max} arasında olsun.",
+        "fadeIn": "Açılış (saniye)",
+        "fadeOut": "Kapanış (saniye)",
+        "secondsHint": "Yok için 0",
+        "curve": "Geçiş biçimi",
+        "linear": "Doğrusal",
+        "smooth": "Yumuşak (S eğrisi)",
+        "badFade": "0 ile {max} arasında süreler girin; en az biri 0'dan büyük olsun.",
+        "target": "En yüksek tepe şu olsun",
+        "gainInfo": "Ses seviyesi {gain} dB değişti.",
+        "rate": "Yeni örnekleme hızı",
+        "current": "şu anki",
+        "alreadyMono": "Bu dosya zaten mono; sonuç aynı sesin WAV dosyasıdır.",
+        "sameRate": "Bu, dosyanın kendi örnekleme hızı; ses yalnızca WAV olarak yeniden yazılır.",
+        "working": "Hazırlanıyor…",
+        "ready": "Hazır: {size}",
+        "download": "WAV indir",
+        "preview": "Sonucu dinleyin",
+        "err_too_long": "Bu ses tarayıcıda düzenlemek için çok uzun. Sınır, 48 kHz stereo için yaklaşık 20 dakikadır (mono veya daha düşük hızlarda daha uzun).",
+        "err_decode": "Tarayıcınız bu dosyayı çözemedi. Dosya bozuk olabilir veya tarayıcınızın desteklemediği bir codec kullanıyor olabilir.",
+        "err_out_of_memory": "Tarayıcınızın belleği yetmedi. Daha kısa bir dosya deneyin.",
+        "dropTitle": "Ses dosyasını buraya bırakın",
+        "addFile": "Ses dosyası seç",
+        "hint": "Bir ses dosyası: MP3, WAV, OGG veya FLAC, en fazla 100 MB.",
+        "formats": "MP3, WAV, OGG veya FLAC",
+        "make": "Hızı değiştir",
+        "threshold": "Sessizlik şundan kısık",
+        "minSilence": "Kaldırılacak en kısa sessizlik",
+        "keepPad": "Her kenarda bırakılacak sessizlik",
+        "seconds": "{n} sn",
+        "scope": "Kaldır",
+        "scopeAll": "Tüm sessizlikler",
+        "scopeEdges": "Yalnızca başta ve sonda",
+        "found": "{n} sessiz bölüm bulundu, toplam {length} (yukarıda soluk).",
+        "foundNone": "Bu ayarlarla sessizlik bulunamadı.",
+        "removedInfo": "{length} sessizlik kaldırıldı.",
+        "speed": "Hız",
+        "pitchMode": "Perde",
+        "keepPitch": "Özgün perdeyi koru",
+        "tapePitch": "Perde hızla değişsin (kaset gibi)",
+        "semitones": "Perde değişimi",
+        "semitonesUp": "{n} yarım ton yukarı",
+        "semitonesDown": "{n} yarım ton aşağı",
+        "lengthInfo": "Süre: {before} → {after}.",
+        "workingPercent": "Çalışıyor… %{percent}"
+      }
+    },
+    "adjust-audio-pitch": {
+      "name": "Ses perdesini ayarlama",
+      "short": "Sesin perdesini süresini değiştirmeden yarım tonlarla yükseltin veya alçaltın.",
+      "metaTitle": "Ses perdesini değiştir — MP3, WAV, OGG veya FLAC'ı yükseltin veya alçaltın, ücretsiz",
+      "metaDescription": "Sesi 1 ile 12 yarım ton arasında yukarı veya aşağı kaydırın ve süresini koruyun; bir şarkının tonunu veya bir sesin tınısını değiştirin. WAV çıkar, tarayıcınızda çalışır.",
+      "keywords": [
+        "ses perdesini değiştirme",
+        "perde kaydırıcı",
+        "şarkı tonunu değiştirme",
+        "mp3 perde değiştirme",
+        "ses transpoze"
+      ],
+      "howTo": [
+        "Bir ses dosyası seçin.",
+        "Kaç yarım ton yukarı veya aşağı olacağını seçin.",
+        "“Perdeyi değiştir”i seçin, sonucu dinleyip indirin."
+      ],
+      "faq": [
+        {
+          "q": "Sesim yükleniyor mu?",
+          "a": "Hayır. Ses, tarayıcınızın Web Audio API'siyle cihazınızda çözülür ve düzenlenir. Dosya hiçbir yere gönderilmez."
+        },
+        {
+          "q": "Yarım ton nedir?",
+          "a": "Pianoda bir tuştan yanındakine en küçük adımdır. On iki yarım ton bir oktav eder; frekansı iki katına çıkarır veya yarıya indirir. Bir şarkıyı birkaç yarım ton kaydırmak tonunu değiştirir."
+        },
+        {
+          "q": "Süre neden aynı kalıyor?",
+          "a": "Ses önce perdesi değişmeden uzatılır veya kısaltılır, sonra aynı oranda hızlı veya yavaş çalınır. İkinci adım perdeyi değiştirir ve süreyi eski hâline getirir."
+        },
+        {
+          "q": "Doğal duyulur mu?",
+          "a": "Birkaç yarım tonluk küçük kaydırmalar genellikle doğal duyulur. Büyük kaydırmalar sesleri yapay (“sincap” gibi veya çok kalın) yapabilir ve hafif yankı ekleyebilir; çünkü yöntem sesin yapısını modellemez."
+        },
+        {
+          "q": "Neden WAV?",
+          "a": "Tarayıcınız MP3, OGG ve FLAC'ı çözebilir ama yalnızca sıkıştırılmamış ses yazabilir; bu yüzden sonuçlar WAV dosyasıdır. Her yerde çalarlar ama daha büyüktürler: CD kalitesinde stereo için dakikada yaklaşık 10 MB."
+        }
+      ],
+      "ui": {
+        "reading": "Ses çözülüyor…",
+        "info": "{duration} · {channels} · {rate} Hz · tepe {peak} dBFS",
+        "mono": "mono",
+        "stereo": "stereo",
+        "channelsN": "{n} kanal",
+        "waveform": "Sesin dalga biçimi",
+        "format": "WAV biçimi",
+        "f16": "16 bit PCM (her yerde çalar)",
+        "f24": "24 bit PCM",
+        "f32": "32 bit kayan nokta",
+        "start": "Başlangıç",
+        "end": "Bitiş",
+        "timeHint": "Saniye (75.5) veya dakika:saniye (1:15.5)",
+        "endHint": "En fazla {max}",
+        "keeps": "{length} ses kalır.",
+        "badTime": "Bitişten önce bir başlangıç girin; ikisi de 0:00.0 ile {max} arasında olsun.",
+        "fadeIn": "Açılış (saniye)",
+        "fadeOut": "Kapanış (saniye)",
+        "secondsHint": "Yok için 0",
+        "curve": "Geçiş biçimi",
+        "linear": "Doğrusal",
+        "smooth": "Yumuşak (S eğrisi)",
+        "badFade": "0 ile {max} arasında süreler girin; en az biri 0'dan büyük olsun.",
+        "target": "En yüksek tepe şu olsun",
+        "gainInfo": "Ses seviyesi {gain} dB değişti.",
+        "rate": "Yeni örnekleme hızı",
+        "current": "şu anki",
+        "alreadyMono": "Bu dosya zaten mono; sonuç aynı sesin WAV dosyasıdır.",
+        "sameRate": "Bu, dosyanın kendi örnekleme hızı; ses yalnızca WAV olarak yeniden yazılır.",
+        "working": "Hazırlanıyor…",
+        "ready": "Hazır: {size}",
+        "download": "WAV indir",
+        "preview": "Sonucu dinleyin",
+        "err_too_long": "Bu ses tarayıcıda düzenlemek için çok uzun. Sınır, 48 kHz stereo için yaklaşık 20 dakikadır (mono veya daha düşük hızlarda daha uzun).",
+        "err_decode": "Tarayıcınız bu dosyayı çözemedi. Dosya bozuk olabilir veya tarayıcınızın desteklemediği bir codec kullanıyor olabilir.",
+        "err_out_of_memory": "Tarayıcınızın belleği yetmedi. Daha kısa bir dosya deneyin.",
+        "dropTitle": "Ses dosyasını buraya bırakın",
+        "addFile": "Ses dosyası seç",
+        "hint": "Bir ses dosyası: MP3, WAV, OGG veya FLAC, en fazla 100 MB.",
+        "formats": "MP3, WAV, OGG veya FLAC",
+        "make": "Perdeyi değiştir",
+        "threshold": "Sessizlik şundan kısık",
+        "minSilence": "Kaldırılacak en kısa sessizlik",
+        "keepPad": "Her kenarda bırakılacak sessizlik",
+        "seconds": "{n} sn",
+        "scope": "Kaldır",
+        "scopeAll": "Tüm sessizlikler",
+        "scopeEdges": "Yalnızca başta ve sonda",
+        "found": "{n} sessiz bölüm bulundu, toplam {length} (yukarıda soluk).",
+        "foundNone": "Bu ayarlarla sessizlik bulunamadı.",
+        "removedInfo": "{length} sessizlik kaldırıldı.",
+        "speed": "Hız",
+        "pitchMode": "Perde",
+        "keepPitch": "Özgün perdeyi koru",
+        "tapePitch": "Perde hızla değişsin (kaset gibi)",
+        "semitones": "Perde değişimi",
+        "semitonesUp": "{n} yarım ton yukarı",
+        "semitonesDown": "{n} yarım ton aşağı",
+        "lengthInfo": "Süre: {before} → {after}.",
+        "workingPercent": "Çalışıyor… %{percent}"
+      }
+    },
+    "audio-spectrum-viewer": {
+      "name": "Ses spektrum görüntüleyici",
+      "short": "Bir ses dosyasının zaman içinde hangi frekansları içerdiğini spektrogram ve ortalama spektrumla görün.",
+      "metaTitle": "Ses spektrum görüntüleyici — MP3, WAV, OGG, FLAC için spektrogram ve frekans analizi",
+      "metaDescription": "Bir ses dosyasının spektrogramını ve ortalama frekans spektrumunu görün, en güçlü frekansını bulun ve spektrogramı PNG olarak kaydedin. Tarayıcınızda çalışır: yükleme yok.",
+      "keywords": [
+        "ses spektrum analizörü",
+        "spektrogram",
+        "frekans analizörü",
+        "ses frekansı görüntüleyici",
+        "fft ses"
+      ],
+      "howTo": [
+        "Bir ses dosyası seçin.",
+        "FFT boyutunu, frekans ölçeğini ve en düşük seviyeyi ayarlayın.",
+        "En güçlü frekansı okuyun; gerekirse spektrogramı PNG olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Sesim yükleniyor mu?",
+          "a": "Hayır. Ses, tarayıcınızın Web Audio API'siyle cihazınızda çözülür ve düzenlenir. Dosya hiçbir yere gönderilmez."
+        },
+        {
+          "q": "Spektrogram nasıl okunur?",
+          "a": "Zaman soldan sağa, frekans aşağıdan yukarı ilerler. Parlak renkler daha yüksek sestir. Sabit bir ton yatay bir çizgi, konuşma üst üste bantlar, tarama ise yükselen veya alçalan bir çizgi olarak görünür."
+        },
+        {
+          "q": "FFT boyutu neyi değiştirir?",
+          "a": "Büyük FFT yakın frekansları daha iyi ayırır (daha ince frekans adımları) ama zamandaki hızlı değişimleri bulanıklaştırır. Küçük FFT zamanlamayı daha net, frekansları daha kaba gösterir."
+        },
+        {
+          "q": "Bir MP3'ün düşük kaliteli bir dosyadan yapılıp yapılmadığını anlayabilir mi?",
+          "a": "İpucu verebilir: MP3 kodlayıcılar genellikle bir sınırın üstündeki frekansları keser (128 kbps'de yaklaşık 16 kHz); bu, üstte koyu bir bant olarak görünür. Bu bir ipucudur, kanıt değildir."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Ses dosyasını buraya bırakın",
+        "addFile": "Ses dosyası seç",
+        "hint": "Bir ses dosyası: MP3, WAV, OGG veya FLAC, en fazla 100 MB.",
+        "formats": "MP3, WAV, OGG veya FLAC",
+        "reading": "Ses çözülüyor…",
+        "fftSize": "FFT boyutu",
+        "fftOption": "{n} ({hz} Hz adım)",
+        "scale": "Frekans ölçeği",
+        "scaleLog": "Logaritmik",
+        "scaleLinear": "Doğrusal",
+        "floor": "Gösterilen en kısık",
+        "strongest": "En güçlü frekans: {frequency}, {level} dBFS.",
+        "spectrogram": "Spektrogram",
+        "spectrogramLabel": "0 ile {max} arası, {length} boyunca spektrogram; parlak olan daha yüksek.",
+        "averageSpectrum": "Ortalama spektrum",
+        "averageLabel": "Tüm dosya boyunca her frekansın ortalama seviyesi.",
+        "downloadPng": "PNG indir",
+        "err_too_long": "Bu ses tarayıcıda düzenlemek için çok uzun. Sınır, 48 kHz stereo için yaklaşık 20 dakikadır (mono veya daha düşük hızlarda daha uzun).",
+        "err_decode": "Tarayıcınız bu dosyayı çözemedi. Dosya bozuk olabilir veya tarayıcınızın desteklemediği bir codec kullanıyor olabilir."
       }
     }
   }

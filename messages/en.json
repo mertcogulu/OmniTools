@@ -20460,7 +20460,16 @@
         "scopeEdges": "Only at the start and end",
         "found": "{n} silent stretches found, {length} in total (dimmed above).",
         "foundNone": "No silence found with these settings.",
-        "removedInfo": "Removed {length} of silence."
+        "removedInfo": "Removed {length} of silence.",
+        "speed": "Speed",
+        "pitchMode": "Pitch",
+        "keepPitch": "Keep the original pitch",
+        "tapePitch": "Change pitch with speed (like a tape)",
+        "semitones": "Pitch change",
+        "semitonesUp": "{n} semitones up",
+        "semitonesDown": "{n} semitones down",
+        "lengthInfo": "Length: {before} → {after}.",
+        "workingPercent": "Working… {percent}%"
       }
     },
     "trim-audio": {
@@ -20553,7 +20562,16 @@
         "scopeEdges": "Only at the start and end",
         "found": "{n} silent stretches found, {length} in total (dimmed above).",
         "foundNone": "No silence found with these settings.",
-        "removedInfo": "Removed {length} of silence."
+        "removedInfo": "Removed {length} of silence.",
+        "speed": "Speed",
+        "pitchMode": "Pitch",
+        "keepPitch": "Keep the original pitch",
+        "tapePitch": "Change pitch with speed (like a tape)",
+        "semitones": "Pitch change",
+        "semitonesUp": "{n} semitones up",
+        "semitonesDown": "{n} semitones down",
+        "lengthInfo": "Length: {before} → {after}.",
+        "workingPercent": "Working… {percent}%"
       }
     },
     "fade-audio-in-and-out": {
@@ -20646,7 +20664,16 @@
         "scopeEdges": "Only at the start and end",
         "found": "{n} silent stretches found, {length} in total (dimmed above).",
         "foundNone": "No silence found with these settings.",
-        "removedInfo": "Removed {length} of silence."
+        "removedInfo": "Removed {length} of silence.",
+        "speed": "Speed",
+        "pitchMode": "Pitch",
+        "keepPitch": "Keep the original pitch",
+        "tapePitch": "Change pitch with speed (like a tape)",
+        "semitones": "Pitch change",
+        "semitonesUp": "{n} semitones up",
+        "semitonesDown": "{n} semitones down",
+        "lengthInfo": "Length: {before} → {after}.",
+        "workingPercent": "Working… {percent}%"
       }
     },
     "reverse-audio": {
@@ -20739,7 +20766,16 @@
         "scopeEdges": "Only at the start and end",
         "found": "{n} silent stretches found, {length} in total (dimmed above).",
         "foundNone": "No silence found with these settings.",
-        "removedInfo": "Removed {length} of silence."
+        "removedInfo": "Removed {length} of silence.",
+        "speed": "Speed",
+        "pitchMode": "Pitch",
+        "keepPitch": "Keep the original pitch",
+        "tapePitch": "Change pitch with speed (like a tape)",
+        "semitones": "Pitch change",
+        "semitonesUp": "{n} semitones up",
+        "semitonesDown": "{n} semitones down",
+        "lengthInfo": "Length: {before} → {after}.",
+        "workingPercent": "Working… {percent}%"
       }
     },
     "convert-stereo-to-mono": {
@@ -20832,7 +20868,16 @@
         "scopeEdges": "Only at the start and end",
         "found": "{n} silent stretches found, {length} in total (dimmed above).",
         "foundNone": "No silence found with these settings.",
-        "removedInfo": "Removed {length} of silence."
+        "removedInfo": "Removed {length} of silence.",
+        "speed": "Speed",
+        "pitchMode": "Pitch",
+        "keepPitch": "Keep the original pitch",
+        "tapePitch": "Change pitch with speed (like a tape)",
+        "semitones": "Pitch change",
+        "semitonesUp": "{n} semitones up",
+        "semitonesDown": "{n} semitones down",
+        "lengthInfo": "Length: {before} → {after}.",
+        "workingPercent": "Working… {percent}%"
       }
     },
     "normalize-volume": {
@@ -20925,7 +20970,16 @@
         "scopeEdges": "Only at the start and end",
         "found": "{n} silent stretches found, {length} in total (dimmed above).",
         "foundNone": "No silence found with these settings.",
-        "removedInfo": "Removed {length} of silence."
+        "removedInfo": "Removed {length} of silence.",
+        "speed": "Speed",
+        "pitchMode": "Pitch",
+        "keepPitch": "Keep the original pitch",
+        "tapePitch": "Change pitch with speed (like a tape)",
+        "semitones": "Pitch change",
+        "semitonesUp": "{n} semitones up",
+        "semitonesDown": "{n} semitones down",
+        "lengthInfo": "Length: {before} → {after}.",
+        "workingPercent": "Working… {percent}%"
       }
     },
     "change-audio-sample-rate": {
@@ -21018,7 +21072,16 @@
         "scopeEdges": "Only at the start and end",
         "found": "{n} silent stretches found, {length} in total (dimmed above).",
         "foundNone": "No silence found with these settings.",
-        "removedInfo": "Removed {length} of silence."
+        "removedInfo": "Removed {length} of silence.",
+        "speed": "Speed",
+        "pitchMode": "Pitch",
+        "keepPitch": "Keep the original pitch",
+        "tapePitch": "Change pitch with speed (like a tape)",
+        "semitones": "Pitch change",
+        "semitonesUp": "{n} semitones up",
+        "semitonesDown": "{n} semitones down",
+        "lengthInfo": "Length: {before} → {after}.",
+        "workingPercent": "Working… {percent}%"
       }
     },
     "remove-audio-silence": {
@@ -21111,7 +21174,16 @@
         "addFile": "Choose audio file",
         "hint": "One audio file: MP3, WAV, OGG or FLAC, up to 100 MB.",
         "formats": "MP3, WAV, OGG or FLAC",
-        "make": "Remove silence"
+        "make": "Remove silence",
+        "speed": "Speed",
+        "pitchMode": "Pitch",
+        "keepPitch": "Keep the original pitch",
+        "tapePitch": "Change pitch with speed (like a tape)",
+        "semitones": "Pitch change",
+        "semitonesUp": "{n} semitones up",
+        "semitonesDown": "{n} semitones down",
+        "lengthInfo": "Length: {before} → {after}.",
+        "workingPercent": "Working… {percent}%"
       }
     },
     "generate-test-tone": {
@@ -21314,6 +21386,263 @@
         "err_too_long": "This audio is too long to edit in the browser. The limit is about 20 minutes of 48 kHz stereo (longer in mono or at lower rates).",
         "err_decode": "Your browser couldn't decode this file. It may be damaged, or use a codec your browser doesn't support.",
         "err_out_of_memory": "Your browser ran out of memory. Try a shorter file."
+      }
+    },
+    "adjust-audio-speed": {
+      "name": "Adjust audio speed",
+      "short": "Speed audio up or slow it down, keeping its pitch or changing it like a tape.",
+      "metaTitle": "Change audio speed — speed up or slow down MP3, WAV, OGG or FLAC, free",
+      "metaDescription": "Play audio from 0.5× to 2× its speed. Keep the original pitch, so voices sound natural, or let pitch follow speed like a tape. WAV out, no upload.",
+      "keywords": [
+        "change audio speed",
+        "speed up audio",
+        "slow down audio",
+        "audio tempo changer",
+        "playback speed mp3"
+      ],
+      "howTo": [
+        "Choose an audio file.",
+        "Pick a speed and whether to keep the original pitch.",
+        "Choose “Change speed”, listen to the result and download it."
+      ],
+      "faq": [
+        {
+          "q": "Is my audio uploaded?",
+          "a": "No. Your browser decodes and edits the audio on your device with the Web Audio API. The file is never sent anywhere."
+        },
+        {
+          "q": "How is the pitch kept?",
+          "a": "The audio is cut into short overlapping pieces of 30 ms that are spaced closer together or further apart, each placed where it best matches the piece before it (a method called WSOLA). Voices and most music keep their pitch; very fast or very slow settings can add a slight echo."
+        },
+        {
+          "q": "What does “like a tape” mean?",
+          "a": "The audio is simply played faster or slower, so its pitch rises or falls with the speed, like an old tape or record. This keeps the sound clean but changes voices."
+        },
+        {
+          "q": "Why WAV?",
+          "a": "Your browser can decode MP3, OGG and FLAC but can only write uncompressed audio, so results are WAV files. They play everywhere, but are larger: about 10 MB per minute of CD-quality stereo."
+        }
+      ],
+      "ui": {
+        "reading": "Decoding the audio…",
+        "info": "{duration} · {channels} · {rate} Hz · peak {peak} dBFS",
+        "mono": "mono",
+        "stereo": "stereo",
+        "channelsN": "{n} channels",
+        "waveform": "Waveform of the audio",
+        "format": "WAV format",
+        "f16": "16-bit PCM (plays everywhere)",
+        "f24": "24-bit PCM",
+        "f32": "32-bit float",
+        "start": "Start",
+        "end": "End",
+        "timeHint": "Seconds (75.5) or minutes:seconds (1:15.5)",
+        "endHint": "Up to {max}",
+        "keeps": "Keeps {length} of audio.",
+        "badTime": "Enter a start before the end, both between 0:00.0 and {max}.",
+        "fadeIn": "Fade in (seconds)",
+        "fadeOut": "Fade out (seconds)",
+        "secondsHint": "0 for none",
+        "curve": "Fade shape",
+        "linear": "Linear",
+        "smooth": "Smooth (S-curve)",
+        "badFade": "Enter fade lengths from 0 up to {max}, at least one above 0.",
+        "target": "Loudest peak becomes",
+        "gainInfo": "Volume changed by {gain} dB.",
+        "rate": "New sample rate",
+        "current": "current",
+        "alreadyMono": "This file is already mono; the result is the same audio as a WAV file.",
+        "sameRate": "This is the file's own sample rate; the audio is only rewritten as WAV.",
+        "working": "Working…",
+        "ready": "Ready: {size}",
+        "download": "Download WAV",
+        "preview": "Listen to the result",
+        "err_too_long": "This audio is too long to edit in the browser. The limit is about 20 minutes of 48 kHz stereo (longer in mono or at lower rates).",
+        "err_decode": "Your browser couldn't decode this file. It may be damaged, or use a codec your browser doesn't support.",
+        "err_out_of_memory": "Your browser ran out of memory. Try a shorter file.",
+        "dropTitle": "Drop an audio file here",
+        "addFile": "Choose audio file",
+        "hint": "One audio file: MP3, WAV, OGG or FLAC, up to 100 MB.",
+        "formats": "MP3, WAV, OGG or FLAC",
+        "make": "Change speed",
+        "threshold": "Silence is quieter than",
+        "minSilence": "Shortest silence to remove",
+        "keepPad": "Silence to keep at each edge",
+        "seconds": "{n} s",
+        "scope": "Remove",
+        "scopeAll": "All silences",
+        "scopeEdges": "Only at the start and end",
+        "found": "{n} silent stretches found, {length} in total (dimmed above).",
+        "foundNone": "No silence found with these settings.",
+        "removedInfo": "Removed {length} of silence.",
+        "speed": "Speed",
+        "pitchMode": "Pitch",
+        "keepPitch": "Keep the original pitch",
+        "tapePitch": "Change pitch with speed (like a tape)",
+        "semitones": "Pitch change",
+        "semitonesUp": "{n} semitones up",
+        "semitonesDown": "{n} semitones down",
+        "lengthInfo": "Length: {before} → {after}.",
+        "workingPercent": "Working… {percent}%"
+      }
+    },
+    "adjust-audio-pitch": {
+      "name": "Adjust audio pitch",
+      "short": "Raise or lower the pitch of audio by semitones without changing its length.",
+      "metaTitle": "Change audio pitch — shift MP3, WAV, OGG or FLAC up or down, free",
+      "metaDescription": "Shift audio up or down by 1 to 12 semitones and keep its length, to change the key of a song or the sound of a voice. WAV out, runs in your browser.",
+      "keywords": [
+        "change audio pitch",
+        "pitch shifter",
+        "change key of song",
+        "pitch shift mp3",
+        "transpose audio"
+      ],
+      "howTo": [
+        "Choose an audio file.",
+        "Pick how many semitones up or down.",
+        "Choose “Change pitch”, listen to the result and download it."
+      ],
+      "faq": [
+        {
+          "q": "Is my audio uploaded?",
+          "a": "No. Your browser decodes and edits the audio on your device with the Web Audio API. The file is never sent anywhere."
+        },
+        {
+          "q": "What is a semitone?",
+          "a": "The smallest step on a piano, from one key to the next. Twelve semitones make an octave, which doubles or halves the frequency. Moving a song by a few semitones changes its key."
+        },
+        {
+          "q": "Why does the length stay the same?",
+          "a": "The audio is first stretched or shortened without changing its pitch, then played faster or slower by the same amount. The second step moves the pitch and brings the length back."
+        },
+        {
+          "q": "Will it sound natural?",
+          "a": "Small shifts of a few semitones usually do. Large shifts can make voices sound artificial (“chipmunk” or very deep) and add a slight echo, because the method does not model the shape of a voice."
+        },
+        {
+          "q": "Why WAV?",
+          "a": "Your browser can decode MP3, OGG and FLAC but can only write uncompressed audio, so results are WAV files. They play everywhere, but are larger: about 10 MB per minute of CD-quality stereo."
+        }
+      ],
+      "ui": {
+        "reading": "Decoding the audio…",
+        "info": "{duration} · {channels} · {rate} Hz · peak {peak} dBFS",
+        "mono": "mono",
+        "stereo": "stereo",
+        "channelsN": "{n} channels",
+        "waveform": "Waveform of the audio",
+        "format": "WAV format",
+        "f16": "16-bit PCM (plays everywhere)",
+        "f24": "24-bit PCM",
+        "f32": "32-bit float",
+        "start": "Start",
+        "end": "End",
+        "timeHint": "Seconds (75.5) or minutes:seconds (1:15.5)",
+        "endHint": "Up to {max}",
+        "keeps": "Keeps {length} of audio.",
+        "badTime": "Enter a start before the end, both between 0:00.0 and {max}.",
+        "fadeIn": "Fade in (seconds)",
+        "fadeOut": "Fade out (seconds)",
+        "secondsHint": "0 for none",
+        "curve": "Fade shape",
+        "linear": "Linear",
+        "smooth": "Smooth (S-curve)",
+        "badFade": "Enter fade lengths from 0 up to {max}, at least one above 0.",
+        "target": "Loudest peak becomes",
+        "gainInfo": "Volume changed by {gain} dB.",
+        "rate": "New sample rate",
+        "current": "current",
+        "alreadyMono": "This file is already mono; the result is the same audio as a WAV file.",
+        "sameRate": "This is the file's own sample rate; the audio is only rewritten as WAV.",
+        "working": "Working…",
+        "ready": "Ready: {size}",
+        "download": "Download WAV",
+        "preview": "Listen to the result",
+        "err_too_long": "This audio is too long to edit in the browser. The limit is about 20 minutes of 48 kHz stereo (longer in mono or at lower rates).",
+        "err_decode": "Your browser couldn't decode this file. It may be damaged, or use a codec your browser doesn't support.",
+        "err_out_of_memory": "Your browser ran out of memory. Try a shorter file.",
+        "dropTitle": "Drop an audio file here",
+        "addFile": "Choose audio file",
+        "hint": "One audio file: MP3, WAV, OGG or FLAC, up to 100 MB.",
+        "formats": "MP3, WAV, OGG or FLAC",
+        "make": "Change pitch",
+        "threshold": "Silence is quieter than",
+        "minSilence": "Shortest silence to remove",
+        "keepPad": "Silence to keep at each edge",
+        "seconds": "{n} s",
+        "scope": "Remove",
+        "scopeAll": "All silences",
+        "scopeEdges": "Only at the start and end",
+        "found": "{n} silent stretches found, {length} in total (dimmed above).",
+        "foundNone": "No silence found with these settings.",
+        "removedInfo": "Removed {length} of silence.",
+        "speed": "Speed",
+        "pitchMode": "Pitch",
+        "keepPitch": "Keep the original pitch",
+        "tapePitch": "Change pitch with speed (like a tape)",
+        "semitones": "Pitch change",
+        "semitonesUp": "{n} semitones up",
+        "semitonesDown": "{n} semitones down",
+        "lengthInfo": "Length: {before} → {after}.",
+        "workingPercent": "Working… {percent}%"
+      }
+    },
+    "audio-spectrum-viewer": {
+      "name": "Audio spectrum viewer",
+      "short": "See which frequencies an audio file contains over time, with a spectrogram and an average spectrum.",
+      "metaTitle": "Audio spectrum viewer — spectrogram and frequency analyzer for MP3, WAV, OGG, FLAC",
+      "metaDescription": "View a spectrogram and the average frequency spectrum of an audio file, find its strongest frequency and save the spectrogram as PNG. Runs in your browser: no upload.",
+      "keywords": [
+        "audio spectrum analyzer",
+        "spectrogram",
+        "frequency analyzer",
+        "audio frequency viewer",
+        "fft audio"
+      ],
+      "howTo": [
+        "Choose an audio file.",
+        "Adjust the FFT size, frequency scale and level floor.",
+        "Read the strongest frequency and download the spectrogram as PNG if you need it."
+      ],
+      "faq": [
+        {
+          "q": "Is my audio uploaded?",
+          "a": "No. Your browser decodes and edits the audio on your device with the Web Audio API. The file is never sent anywhere."
+        },
+        {
+          "q": "How do I read a spectrogram?",
+          "a": "Time runs left to right and frequency from bottom to top. Brighter colours are louder. A steady tone is a horizontal line, speech shows stacked bands, and a sweep is a rising or falling line."
+        },
+        {
+          "q": "What does the FFT size change?",
+          "a": "A larger FFT separates nearby frequencies better (finer frequency steps) but blurs quick changes in time. A smaller one shows timing more sharply with coarser frequencies."
+        },
+        {
+          "q": "Can it tell whether an MP3 was made from a low-quality file?",
+          "a": "It can give a hint: MP3 encoders usually cut frequencies above a limit (about 16 kHz at 128 kbps), which shows as a dark band at the top. It is a clue, not proof."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Drop an audio file here",
+        "addFile": "Choose audio file",
+        "hint": "One audio file: MP3, WAV, OGG or FLAC, up to 100 MB.",
+        "formats": "MP3, WAV, OGG or FLAC",
+        "reading": "Decoding the audio…",
+        "fftSize": "FFT size",
+        "fftOption": "{n} ({hz} Hz steps)",
+        "scale": "Frequency scale",
+        "scaleLog": "Logarithmic",
+        "scaleLinear": "Linear",
+        "floor": "Quietest shown",
+        "strongest": "Strongest frequency: {frequency} at {level} dBFS.",
+        "spectrogram": "Spectrogram",
+        "spectrogramLabel": "Spectrogram from 0 to {max} over {length}; brighter is louder.",
+        "averageSpectrum": "Average spectrum",
+        "averageLabel": "Average level of each frequency over the whole file.",
+        "downloadPng": "Download PNG",
+        "err_too_long": "This audio is too long to edit in the browser. The limit is about 20 minutes of 48 kHz stereo (longer in mono or at lower rates).",
+        "err_decode": "Your browser couldn't decode this file. It may be damaged, or use a codec your browser doesn't support."
       }
     }
   }

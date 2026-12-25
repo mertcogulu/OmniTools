@@ -110,10 +110,11 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **WebP to PDF** | ✅ released |
 | **MP3 to WAV, trim audio, fade in and out, reverse audio, stereo to mono, normalize volume, change sample rate** | ✅ released |
 | **Test tone generator, audio waveform viewer, merge audio, remove audio silence** | ✅ released |
+| **Adjust audio speed, adjust audio pitch, audio spectrum viewer** | ✅ released |
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **355** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **145**.
+Released tools: **358** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **142**.
 
 | Tool | What it does |
 |---|---|

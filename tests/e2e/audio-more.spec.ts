@@ -83,6 +83,28 @@ test.describe("more audio tools", () => {
     expect([bytes.readUInt32BE(16), bytes.readUInt32BE(20)]).toEqual([1600, 400]);
   });
 
+  test("Audio spectrum viewer finds the strongest frequency and saves the spectrogram", async ({ page }) => {
+    await page.goto("/en/tools/audio-spectrum-viewer/");
+    await page.getByTestId("file-input").setInputFiles({ name: "beep.wav", mimeType: "audio/wav", buffer: wav([Float32Array.from({ length: 16000 }, (_, i) => 0.5 * Math.sin((2 * Math.PI * 1000 * i) / 16000))], 16000) });
+    await expect(page.getByTestId("sp-strongest")).toHaveText(/^Strongest frequency: 1(,000)? kHz at −6 dBFS\.$/);
+    await expect(page.getByRole("img", { name: "Spectrogram from 0 to 8 kHz over 0:01.0; brighter is louder." })).toBeVisible();
+    // The 1 kHz row is bright, the rest dark (log scale: 20 Hz to 8 kHz over 320 rows).
+    const rows = await page.getByTestId("sp-canvas").evaluate((c: HTMLCanvasElement) => {
+      const d = c.getContext("2d")!.getImageData(400, 0, 1, c.height).data;
+      const bright = (y: number) => d[y * 4]! + d[y * 4 + 1]! + d[y * 4 + 2]!;
+      let best = 0;
+      for (let y = 0; y < c.height; y++) if (bright(y) > bright(best)) best = y;
+      return { best, top: bright(5) };
+    });
+    expect(Math.abs(rows.best - Math.round((1 - Math.log(1000 / 20) / Math.log(8000 / 20)) * 319))).toBeLessThanOrEqual(3);
+    expect(rows.top).toBeLessThan(60);
+    await page.getByTestId("sp-size").selectOption("8192");
+    await expect(page.getByTestId("sp-strongest")).toContainText("−6 dBFS");
+    const png = await downloadResult(page, "beep-spectrogram.png", "sp-png");
+    const bytes = await readFile(png.path);
+    expect([bytes.readUInt32BE(16), bytes.readUInt32BE(20)]).toEqual([800, 320]);
+  });
+
   test("Merge audio joins files in order, resampling and upmixing", async ({ page }) => {
     await page.goto("/en/tools/merge-audio/");
     await page.getByTestId("file-input").setInputFiles([
