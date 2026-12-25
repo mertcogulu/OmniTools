@@ -1233,6 +1233,20 @@ export const TOOLS: readonly ToolDefinition[] = [
     tests: ["tests/unit/epub.test.ts", "tests/e2e/epub-tools.spec.ts"],
   },
   {
+    id: "T199",
+    slug: "compare-docx-documents",
+    category: "office-documents",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/docx-compare.spec.ts
+    icon: "GitCompareArrows",
+    input: { type: "files", kinds: ["zip"], extensions: [".docx", ".docm", ".dotx"], mimeTypes: ["application/vnd.openxmlformats-officedocument.wordprocessingml.document"], minFiles: 2, maxFiles: 2, maxFileBytes: 100 * MB, maxTotalBytes: 200 * MB },
+    output: { type: "report" },
+    engine: { library: "Tulyra DOCX reader; Tulyra diff (Myers)", license: "Own code (project license)", worker: false },
+    related: ["docx-to-txt", "docx-to-html", "text-diff", "remove-document-metadata"],
+    tests: ["tests/unit/docx-compare.test.ts", "tests/e2e/docx-compare.spec.ts"],
+  },
+  {
     id: "T201",
     slug: "word-counter",
     category: "text",
