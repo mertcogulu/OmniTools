@@ -23094,7 +23094,7 @@
         },
         {
           "q": "What happens to the rest of the document?",
-          "a": "Pages without redactions are copied unchanged, with selectable text. Redacted pages become images, so their text can no longer be selected or searched. Bookmarks, attachments, form fields, document properties and metadata are not carried over, because they can repeat the redacted text."
+          "a": "Pages without redactions are copied unchanged, with selectable text and their web links. Redacted pages become images, so their text can no longer be selected or searched. Bookmarks, attachments, form fields, comments, links inside the document, document properties and metadata are not carried over, because they can repeat or point to the redacted text."
         },
         {
           "q": "Does search find everything?",
@@ -23127,7 +23127,7 @@
           "standard": "Standard (150 DPI)",
           "high": "High (300 DPI)"
         },
-        "note": "Pages with boxes become images with solid black areas; their text can't be selected afterwards. Bookmarks, attachments, form fields and metadata are left out.",
+        "note": "Pages with boxes become images with solid black areas; their text can't be selected afterwards. Bookmarks, attachments, form fields, comments and metadata are left out.",
         "run": "Apply redactions",
         "working": "Redacting… {done} of {total}",
         "resultTitle": "Your PDF is redacted",

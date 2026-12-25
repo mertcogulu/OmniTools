@@ -1879,6 +1879,15 @@ and used only to open older files.
   pages copied in: bookmarks, named destinations, attachments, form fields, JavaScript, the Info
   dictionary and XMP metadata of the original are not carried over, because any of them can repeat
   the redacted text. The FAQ and the note before the button say so.
+- **Nothing rides along with a kept page.** `copyPages` copies everything a page references, so a
+  link on a kept page into a redacted page, or a resource dictionary shared by both, would have
+  brought the redacted page's content into the file (caught by the automated security review and
+  pinned by a unit test). Before copying: kept pages keep only an allowlist of entries (boxes,
+  rotation, contents, resources, group); their resources are pruned to the names their own content
+  mentions, recursively for forms, tiling patterns, soft-mask groups and Type 3 fonts (an unreadable
+  content stream keeps only fonts, colour spaces and graphics states); annotations are dropped
+  except links to web addresses, rebuilt from scratch; and the redacted source pages are emptied
+  of contents and resources, so anything that still points at one carries nothing.
 - **Search and mark.** `PdfJsDocument.textItems` returns each text piece with its box on the shown
   page (after /Rotate), from a quarter of the font size below the baseline to a full size above it.
   A match can span pieces and line breaks; whitespace in the query matches any whitespace. Case

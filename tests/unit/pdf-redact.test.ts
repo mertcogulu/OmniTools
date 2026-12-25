@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { PDFDocument, StandardFonts } from "pdf-lib";
+import { decodePDFRawStream, drawObject, PDFArray, PDFDict, PDFDocument, PDFName, PDFRawStream, popGraphicsState, pushGraphicsState, PDFString, StandardFonts } from "pdf-lib";
 import { assembleRedacted, findTextBoxes, normalizeBox, type TextItem } from "@/tools/pdf/redact/redact";
 import { encodePng } from "../../scripts/lib/image-encoders.mjs";
 import { readPdfWithPdfJs } from "../helpers/pdfjs";
@@ -34,6 +34,53 @@ describe("assembleRedacted", () => {
     expect(doc.catalog.get(doc.context.obj("Outlines") as never)).toBeUndefined();
     // "secret" from page 2 appears nowhere in the file.
     expect(Buffer.from(out).toString("latin1").match(/secret/g)).toBeNull();
+  });
+
+  it("carries nothing of a redacted page through links or shared resources", async () => {
+    const doc = await PDFDocument.create();
+    const font = await doc.embedFont(StandardFonts.Helvetica);
+    const [kept, redacted] = [doc.addPage([300, 200]), doc.addPage([300, 200])];
+    kept.drawText("Kept text", { x: 20, y: 100, size: 20, font });
+    const ctx = doc.context;
+    // One Resources dictionary shared by both pages, holding a form only the redacted page draws.
+    const res = kept.node.Resources()!;
+    const form = ctx.register(ctx.flateStream("BT /F1 12 Tf 10 10 Td (SECRET-FORM) Tj ET", { Type: "XObject", Subtype: "Form", BBox: [0, 0, 200, 50], Resources: res }));
+    res.set(PDFName.of("XObject"), ctx.obj({ Secret: form }));
+    const resRef = ctx.register(res);
+    kept.node.set(PDFName.of("Resources"), resRef);
+    redacted.node.set(PDFName.of("Resources"), resRef);
+    redacted.pushOperators(pushGraphicsState(), drawObject("Secret"), popGraphicsState());
+    redacted.drawText("SECRET-PAGE", { x: 20, y: 150, size: 12, font });
+    // Links on the kept page: one into the redacted page, one to the web, plus a comment.
+    const annots = [
+      ctx.obj({ Type: "Annot", Subtype: "Link", Rect: [0, 0, 50, 20], Dest: [redacted.ref, "Fit"] }),
+      ctx.obj({ Type: "Annot", Subtype: "Link", Rect: [60, 0, 120, 20], A: { S: "URI", URI: PDFString.of("https://example.org/") } }),
+      ctx.obj({ Type: "Annot", Subtype: "Text", Rect: [130, 0, 150, 20], Contents: PDFString.of("SECRET-NOTE") }),
+    ].map((a) => ctx.register(a));
+    kept.node.set(PDFName.of("Annots"), ctx.obj(annots));
+    const src = await doc.save({ useObjectStreams: false });
+
+    const out = await assembleRedacted(src, [
+      { kind: "keep", index: 0 },
+      { kind: "image", bytes: blackPng(), type: "png", widthPt: 300, heightPt: 200 },
+    ]);
+    const res2 = await PDFDocument.load(out);
+    let all = Buffer.from(out).toString("latin1");
+    for (const [, obj] of res2.context.enumerateIndirectObjects())
+      if (obj instanceof PDFRawStream) {
+        try {
+          all += Buffer.from(decodePDFRawStream(obj).decode()).toString("latin1");
+        } catch {
+          // images
+        }
+      }
+    expect(all).not.toMatch(/SECRET/);
+    expect((await readPdfWithPdfJs(out)).pageTexts).toEqual(["Kept text", ""]);
+    // The web link survives; the internal link and the comment do not.
+    const outAnnots = res2.getPage(0).node.lookupMaybe(PDFName.of("Annots"), PDFArray);
+    expect(outAnnots?.size()).toBe(1);
+    const link = res2.context.lookup(outAnnots!.get(0), PDFDict);
+    expect(link.lookup(PDFName.of("A"), PDFDict).get(PDFName.of("URI"))?.toString()).toBe("(https://example.org/)");
   });
 
   it("refuses page numbers outside the document", async () => {

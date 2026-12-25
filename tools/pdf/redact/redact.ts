@@ -12,7 +12,7 @@
  * of the original are not copied, because any of them can repeat the
  * redacted text.
  */
-import { PDFDocument } from "pdf-lib";
+import { decodePDFRawStream, PDFArray, PDFDict, PDFDocument, PDFHexString, PDFName, PDFNumber, PDFRawStream, PDFRef, PDFString, type PDFContext, type PDFObject, type PDFPage } from "pdf-lib";
 import { ToolError } from "@/lib/validation/errors";
 import { loadPdf } from "@/tools/pdf/shared/pdf-load";
 
@@ -29,11 +29,137 @@ export type PagePlan =
   /** The page as an image, already redacted, at the shown page size in points. */
   | { kind: "image"; bytes: Uint8Array; type: "jpeg" | "png"; widthPt: number; heightPt: number };
 
+/** Page entries a kept page may bring along; everything else (annotations, thumbnails, metadata, beads, actions…) stays behind. */
+const PAGE_KEYS = new Set(["Type", "Parent", "MediaBox", "CropBox", "BleedBox", "TrimBox", "ArtBox", "Rotate", "UserUnit", "Resources", "Contents", "Group"]);
+const RESOURCE_KINDS = ["Font", "XObject", "ExtGState", "ColorSpace", "Pattern", "Shading", "Properties"];
+/** Kinds that can't hold another page's drawing, kept when a content stream can't be read. */
+const SAFE_KINDS = new Set(["Font", "ColorSpace", "ExtGState"]);
+
+const decodeName = (raw: string) => raw.replace(/#([0-9a-fA-F]{2})/g, (_, h: string) => String.fromCharCode(parseInt(h, 16)));
+
+/** Every name a content stream mentions (a superset of the resources it uses), or null when it can't be decoded. */
+function namesIn(ctx: PDFContext, contents: PDFObject | undefined): Set<string> | null {
+  const streams: PDFObject[] = [];
+  const c = contents instanceof PDFRef ? ctx.lookup(contents) : contents;
+  if (c instanceof PDFArray) for (let i = 0; i < c.size(); i++) streams.push(ctx.lookup(c.get(i)) as PDFObject);
+  else if (c) streams.push(c);
+  const names = new Set<string>();
+  for (const st of streams) {
+    if (!(st instanceof PDFRawStream)) return null;
+    let text: string;
+    try {
+      text = new TextDecoder("latin1").decode(decodePDFRawStream(st).decode());
+    } catch {
+      return null;
+    }
+    for (const m of text.matchAll(/\/([^\s/[\]()<>{}%]+)/g)) names.add(decodeName(m[1]));
+  }
+  return names;
+}
+
+/**
+ * A copy of `res` holding only the entries `names` mentions. Forms, tiling patterns, soft-mask groups
+ * and Type 3 fonts it keeps get the same treatment for their own drawing, so a resource dictionary
+ * shared with a redacted page can't carry that page's images or forms along.
+ */
+function pruneResources(ctx: PDFContext, res: PDFDict | undefined, names: Set<string> | null, seen: Set<PDFObject>): PDFDict {
+  const out = ctx.obj({});
+  if (!res) return out;
+  const procSet = res.get(PDFName.of("ProcSet"));
+  if (procSet) out.set(PDFName.of("ProcSet"), procSet);
+  for (const kind of RESOURCE_KINDS) {
+    if (!names && !SAFE_KINDS.has(kind)) continue;
+    const dict = res.lookupMaybe(PDFName.of(kind), PDFDict);
+    if (!dict) continue;
+    const kept = ctx.obj({});
+    for (const [key, value] of dict.entries()) {
+      if (names && !names.has(key.decodeText())) continue;
+      kept.set(key, value);
+      pruneNested(ctx, value, res, seen);
+    }
+    if (kept.keys().length) out.set(PDFName.of(kind), kept);
+  }
+  return out;
+}
+
+/** Prune the resources of an object that draws on its own (form XObject, tiling pattern, Type 3 font, ExtGState soft mask). */
+function pruneNested(ctx: PDFContext, value: PDFObject, inherited: PDFDict, seen: Set<PDFObject>) {
+  const obj = value instanceof PDFRef ? ctx.lookup(value) : value;
+  if (!obj || seen.has(obj)) return;
+  seen.add(obj);
+  const dict = obj instanceof PDFRawStream ? obj.dict : obj instanceof PDFDict ? obj : null;
+  if (!dict) return;
+  const subtype = dict.get(PDFName.of("Subtype"));
+  const isForm = obj instanceof PDFRawStream && subtype === PDFName.of("Form");
+  const isPattern = obj instanceof PDFRawStream && dict.get(PDFName.of("PatternType")) instanceof PDFNumber;
+  if (isForm || isPattern) {
+    const own = dict.lookupMaybe(PDFName.of("Resources"), PDFDict) ?? inherited;
+    dict.set(PDFName.of("Resources"), pruneResources(ctx, own, namesIn(ctx, obj), seen));
+    for (const key of ["Metadata", "PieceInfo", "OPI", "Ref"]) dict.delete(PDFName.of(key));
+  } else if (subtype === PDFName.of("Type3")) {
+    const procs = dict.lookupMaybe(PDFName.of("CharProcs"), PDFDict);
+    const names = new Set<string>();
+    let readable = true;
+    for (const [, proc] of procs?.entries() ?? []) {
+      const n = namesIn(ctx, proc);
+      if (!n) readable = false;
+      else n.forEach((x) => names.add(x));
+    }
+    const own = dict.lookupMaybe(PDFName.of("Resources"), PDFDict);
+    if (own) dict.set(PDFName.of("Resources"), pruneResources(ctx, own, readable ? names : null, seen));
+  } else {
+    // ExtGState: a soft mask's group is a form.
+    const smask = dict.lookupMaybe(PDFName.of("SMask"), PDFDict);
+    const group = smask?.get(PDFName.of("G"));
+    if (group) pruneNested(ctx, group, inherited, seen);
+  }
+}
+
+/** Only links to web addresses survive, rebuilt from scratch so they can't point back into the document. */
+function webLinks(ctx: PDFContext, page: PDFPage): PDFArray | null {
+  const annots = page.node.lookupMaybe(PDFName.of("Annots"), PDFArray);
+  const out: PDFRef[] = [];
+  for (let i = 0; i < (annots?.size() ?? 0); i++) {
+    const a = annots!.lookup(i);
+    if (!(a instanceof PDFDict) || a.get(PDFName.of("Subtype")) !== PDFName.of("Link")) continue;
+    const action = a.lookupMaybe(PDFName.of("A"), PDFDict);
+    const uri = action?.get(PDFName.of("S")) === PDFName.of("URI") ? action.lookup(PDFName.of("URI")) : undefined;
+    const rect = a.lookupMaybe(PDFName.of("Rect"), PDFArray);
+    if (!(uri instanceof PDFString || uri instanceof PDFHexString) || !rect || rect.size() !== 4) continue;
+    const nums = rect.asArray().map((n) => (n instanceof PDFNumber ? n.asNumber() : NaN));
+    if (nums.some((n) => !Number.isFinite(n))) continue;
+    out.push(ctx.register(ctx.obj({ Type: "Annot", Subtype: "Link", Rect: nums, Border: [0, 0, 0], A: { S: "URI", URI: PDFString.of(uri.decodeText()) } })));
+  }
+  return out.length ? ctx.obj(out) : null;
+}
+
 export async function assembleRedacted(src: Uint8Array, plan: PagePlan[]): Promise<Uint8Array> {
   const source = await loadPdf(src);
   const out = await PDFDocument.create({ updateMetadata: false });
   const keep = plan.flatMap((p) => (p.kind === "keep" ? [p.index] : []));
   if (keep.some((i) => i < 0 || i >= source.getPageCount())) throw new ToolError("invalid_pages");
+  const ctx = source.context;
+  const keepSet = new Set(keep);
+  const pages = source.getPages();
+  const seen = new Set<PDFObject>();
+  // Prune kept pages first (while the page tree still lends them inherited resources), then empty the
+  // redacted ones, so that whatever still points at a redacted page carries nothing of it.
+  const prepared = pages.map((page, i) => {
+    if (!keepSet.has(i)) return null;
+    const res = page.node.Resources();
+    const contents = page.node.get(PDFName.of("Contents"));
+    return { links: webLinks(ctx, page), resources: pruneResources(ctx, res, namesIn(ctx, contents), seen) };
+  });
+  pages.forEach((page, i) => {
+    const p = prepared[i];
+    for (const key of page.node.keys()) {
+      const name = key.decodeText();
+      if (!PAGE_KEYS.has(name) || (!p && (name === "Contents" || name === "Resources" || name === "Group"))) page.node.delete(key);
+    }
+    if (!p) return;
+    page.node.set(PDFName.of("Resources"), p.resources);
+    if (p.links) page.node.set(PDFName.of("Annots"), p.links);
+  });
   const copied = await out.copyPages(source, keep);
   let k = 0;
   for (const p of plan) {

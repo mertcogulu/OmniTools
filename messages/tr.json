@@ -23094,7 +23094,7 @@
         },
         {
           "q": "Belgenin geri kalanına ne olur?",
-          "a": "Karartma olmayan sayfalar seçilebilir metinleriyle olduğu gibi kopyalanır. Karartılan sayfalar görüntüye dönüşür, bu yüzden metinleri artık seçilemez veya aranamaz. Yer imleri, ekler, form alanları, belge özellikleri ve meta veriler aktarılmaz, çünkü karartılan metni tekrar edebilirler."
+          "a": "Karartma olmayan sayfalar seçilebilir metinleri ve web bağlantılarıyla olduğu gibi kopyalanır. Karartılan sayfalar görüntüye dönüşür, bu yüzden metinleri artık seçilemez veya aranamaz. Yer imleri, ekler, form alanları, yorumlar, belge içi bağlantılar, belge özellikleri ve meta veriler aktarılmaz, çünkü karartılan metni tekrar edebilir veya ona işaret edebilirler."
         },
         {
           "q": "Arama her şeyi bulur mu?",
@@ -23127,7 +23127,7 @@
           "standard": "Standart (150 DPI)",
           "high": "Yüksek (300 DPI)"
         },
-        "note": "Kutulu sayfalar düz siyah alanlı görüntülere dönüşür; metinleri sonradan seçilemez. Yer imleri, ekler, form alanları ve meta veriler dışarıda bırakılır.",
+        "note": "Kutulu sayfalar düz siyah alanlı görüntülere dönüşür; metinleri sonradan seçilemez. Yer imleri, ekler, form alanları, yorumlar ve meta veriler dışarıda bırakılır.",
         "run": "Karartmaları uygula",
         "working": "Karartılıyor… {done} / {total}",
         "resultTitle": "PDF'iniz karartıldı",
