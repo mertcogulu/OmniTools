@@ -74,6 +74,8 @@ describe("tool registry", () => {
     const groups = [
       // Single-file PDF page tool (PdfPageTool).
       ["split-pdf", "extract-pdf-pages", "delete-pdf-pages", "reorder-pdf-pages", "rotate-pdf-pages", "pdf-to-png", "pdf-to-jpg", "pdf-to-text"],
+      // DOCX conversion (DocxConvertTool).
+      ["docx-to-txt", "docx-to-html"],
       // FLAC conversion (AudioFlacTool).
       ["wav-to-flac", "mp3-to-flac"],
       // Audio tools (AudioEditTool).

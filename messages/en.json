@@ -21858,6 +21858,229 @@
         "hint": "One MP3 file, up to 100 MB.",
         "formats": "MP3"
       }
+    },
+    "docx-to-txt": {
+      "name": "DOCX to TXT",
+      "short": "Extract the text of a Word document as a plain text file.",
+      "metaTitle": "DOCX to TXT converter — extract text from Word, free and private",
+      "metaDescription": "Convert Word DOCX to plain text in your browser. Keeps paragraphs, line breaks, lists and table rows. Copy the text or download a UTF-8 .txt file. No upload.",
+      "keywords": [
+        "docx to txt",
+        "word to text",
+        "extract text from docx",
+        "convert word to txt",
+        "docx text extractor"
+      ],
+      "howTo": [
+        "Choose a .docx file.",
+        "Check the preview and choose whether list items get “•” and “1.” markers.",
+        "Download the .txt file or copy the text."
+      ],
+      "faq": [
+        {
+          "q": "Is my document uploaded?",
+          "a": "No. The file is opened and converted in your browser. Nothing is sent anywhere, so confidential documents stay on your device."
+        },
+        {
+          "q": "What is kept?",
+          "a": "Paragraphs, line breaks, tabs, list numbering and table rows (cells separated by tabs). Formatting such as fonts, colours and bold is plain text's only casualty."
+        },
+        {
+          "q": "Which encoding is the text file in?",
+          "a": "UTF-8, which every modern editor reads, so accented letters, Cyrillic and other scripts come out right."
+        },
+        {
+          "q": "Can I use old .doc files?",
+          "a": "Not directly: Word 97–2003 .doc files use a different, binary format. Open the file in Word, LibreOffice or Pages and save it as .docx first."
+        },
+        {
+          "q": "What about headers, footnotes and comments?",
+          "a": "They sit outside the main text in a Word file and are left out, so the result reads like the body of the document. Tracked changes are shown as accepted: deletions are dropped and insertions kept."
+        }
+      ],
+      "ui": {
+        "reading": "Reading the document…",
+        "stats": "{paragraphs} paragraphs · {words} words · {tables} tables · {images} images",
+        "listMarkers": "Add “•” and “1.” in front of list items",
+        "embedImages": "Embed images in the HTML file (one self-contained file)",
+        "note": "Headers, footers, footnotes, comments and text boxes are not part of the main text and are left out. Tracked changes are shown as accepted.",
+        "empty": "This document has no text.",
+        "download": "Download",
+        "copy": "Copy text",
+        "preview": "Preview",
+        "err_wrong_format": "This isn't a Word document (DOCX).",
+        "err_legacy": "This is an older Word 97–2003 (.doc) file. Save it as .docx in Word, LibreOffice or Pages first.",
+        "err_encrypted": "This document is password-protected. Remove the password in Word first.",
+        "err_corrupt": "The document could not be read. It may be damaged.",
+        "dropTitle": "Drop a Word document here",
+        "addFile": "Choose DOCX file",
+        "hint": "One .docx file, up to 100 MB."
+      }
+    },
+    "docx-to-html": {
+      "name": "DOCX to HTML",
+      "short": "Turn a Word document into clean, semantic HTML.",
+      "metaTitle": "DOCX to HTML converter — clean HTML from Word, free and private",
+      "metaDescription": "Convert Word DOCX to clean HTML in your browser: real headings, lists, links, tables and images, without Word's styling clutter. One self-contained file. No upload.",
+      "keywords": [
+        "docx to html",
+        "word to html",
+        "convert docx to html",
+        "clean html from word",
+        "docx html converter"
+      ],
+      "howTo": [
+        "Choose a .docx file.",
+        "Check the preview and choose whether to embed the images.",
+        "Download the .html file."
+      ],
+      "faq": [
+        {
+          "q": "Is my document uploaded?",
+          "a": "No. The file is opened and converted in your browser. Nothing is sent anywhere, so confidential documents stay on your device."
+        },
+        {
+          "q": "What does the HTML look like?",
+          "a": "Clean and semantic: Word headings become <h1>–<h6>, lists become <ul> and <ol> with their nesting, plus links, tables, bold, italic, underline, strikethrough and images. Fonts, colours and spacing from Word are not copied, so the page is easy to restyle or paste into a website."
+        },
+        {
+          "q": "Are images included?",
+          "a": "Yes, by default as embedded data in the HTML file, so it is one self-contained file. PNG, JPEG, GIF, BMP and WebP images are embedded; Windows metafiles (EMF/WMF) can't be shown by browsers and are left out. Turn embedding off for a text-only file."
+        },
+        {
+          "q": "Is the HTML safe to publish?",
+          "a": "All document text is escaped, and only web (http, https) and e-mail links are kept, so the file contains no scripts or other active content from the document."
+        },
+        {
+          "q": "Can I use old .doc files?",
+          "a": "Not directly: Word 97–2003 .doc files use a different, binary format. Open the file in Word, LibreOffice or Pages and save it as .docx first."
+        }
+      ],
+      "ui": {
+        "reading": "Reading the document…",
+        "stats": "{paragraphs} paragraphs · {words} words · {tables} tables · {images} images",
+        "listMarkers": "Add “•” and “1.” in front of list items",
+        "embedImages": "Embed images in the HTML file (one self-contained file)",
+        "note": "Headers, footers, footnotes, comments and text boxes are not part of the main text and are left out. Tracked changes are shown as accepted.",
+        "empty": "This document has no text.",
+        "download": "Download",
+        "copy": "Copy text",
+        "preview": "Preview",
+        "err_wrong_format": "This isn't a Word document (DOCX).",
+        "err_legacy": "This is an older Word 97–2003 (.doc) file. Save it as .docx in Word, LibreOffice or Pages first.",
+        "err_encrypted": "This document is password-protected. Remove the password in Word first.",
+        "err_corrupt": "The document could not be read. It may be damaged.",
+        "dropTitle": "Drop a Word document here",
+        "addFile": "Choose DOCX file",
+        "hint": "One .docx file, up to 100 MB."
+      }
+    },
+    "extract-docx-images": {
+      "name": "Extract DOCX images",
+      "short": "Save every image from a Word document in its original quality.",
+      "metaTitle": "Extract images from DOCX — original quality, free and private",
+      "metaDescription": "Get all images out of a Word document in your browser, byte for byte as they were inserted. Download one or all as a ZIP. No upload, no re-compression.",
+      "keywords": [
+        "extract images from docx",
+        "save images from word",
+        "docx image extractor",
+        "word document images",
+        "download images from docx"
+      ],
+      "howTo": [
+        "Choose a .docx file.",
+        "Look through the images found in the document.",
+        "Download a single image or all of them as a ZIP."
+      ],
+      "faq": [
+        {
+          "q": "Is my document uploaded?",
+          "a": "No. The file is opened and converted in your browser. Nothing is sent anywhere, so confidential documents stay on your device."
+        },
+        {
+          "q": "Are the images re-compressed?",
+          "a": "No. Each image is saved exactly as stored inside the document, in its original format and quality."
+        },
+        {
+          "q": "Why is an image smaller than I expected?",
+          "a": "Word may have compressed pictures when they were inserted or saved (File › Compress Pictures). The extractor gives you what the document actually contains."
+        },
+        {
+          "q": "What are EMF and WMF files?",
+          "a": "Windows vector drawings, often from charts or clip art. Browsers can't preview them, but they download fine and open in Office and many image editors."
+        },
+        {
+          "q": "Can I use old .doc files?",
+          "a": "Not directly: Word 97–2003 .doc files use a different, binary format. Open the file in Word, LibreOffice or Pages and save it as .docx first."
+        }
+      ],
+      "ui": {
+        "found": "{n} images ({size})",
+        "none": "This document has no embedded images.",
+        "downloadAll": "Download all (ZIP)",
+        "download": "Download",
+        "downloadOne": "Download {name}",
+        "noPreview": "No preview for this format",
+        "err_wrong_format": "This isn't a Word document (DOCX).",
+        "err_legacy": "This is an older Word 97–2003 (.doc) file. Save it as .docx in Word, LibreOffice or Pages first.",
+        "err_encrypted": "This document is password-protected. Remove the password in Word first.",
+        "err_corrupt": "The document could not be read. It may be damaged.",
+        "dropTitle": "Drop a Word document here",
+        "addFile": "Choose DOCX file",
+        "hint": "One .docx file, up to 100 MB."
+      }
+    },
+    "txt-to-docx": {
+      "name": "TXT to DOCX",
+      "short": "Turn plain text into a Word document with your choice of font.",
+      "metaTitle": "TXT to DOCX converter — text to Word, free and private",
+      "metaDescription": "Convert plain text to a Word DOCX in your browser. Choose the font, size and how paragraphs are split; tabs and spacing are kept. Opens in Word, Pages and LibreOffice.",
+      "keywords": [
+        "txt to docx",
+        "text to word",
+        "convert txt to docx",
+        "plain text to word document",
+        "create docx online"
+      ],
+      "howTo": [
+        "Paste text or open a .txt file.",
+        "Choose the font, size and paragraph style.",
+        "Choose “Download DOCX”."
+      ],
+      "faq": [
+        {
+          "q": "Is my text uploaded?",
+          "a": "No. The Word file is built in your browser. Nothing is sent anywhere."
+        },
+        {
+          "q": "How are paragraphs made?",
+          "a": "By default a blank line starts a new paragraph and single line breaks stay inside it, which suits most prose. Choose “Every line is a paragraph” for lists, poems or code-like text."
+        },
+        {
+          "q": "Which apps open the file?",
+          "a": "Microsoft Word, Apple Pages, LibreOffice, Google Docs and other apps that read the standard .docx format. The page is A4 with 2.5 cm margins."
+        },
+        {
+          "q": "Are tabs and repeated spaces kept?",
+          "a": "Yes. Tabs become Word tabs and spaces are preserved exactly. Characters that aren't allowed in Word files, such as invisible control codes, are removed."
+        }
+      ],
+      "ui": {
+        "inputLabel": "Text",
+        "placeholder": "Type or paste text, or open a .txt file…",
+        "font": "Font",
+        "size": "Size",
+        "points": "{n} pt",
+        "paragraphs": "Paragraphs",
+        "paraBlocks": "Blank lines separate paragraphs",
+        "paraLines": "Every line is a paragraph",
+        "docTitle": "Document title (optional)",
+        "docTitlePlaceholder": "Shown in the file's properties",
+        "fileName": "File name",
+        "make": "Download DOCX",
+        "count": "{n} paragraphs",
+        "empty": "Add some text to create the document."
+      }
     }
   }
 }

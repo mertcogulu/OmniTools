@@ -1538,3 +1538,32 @@ dependency (the MP3/FLAC encoder libraries awaiting approval are not needed for 
   with yields and a percentage; "Smaller, slower" tries LPC up to order 12 for about 1% smaller
   files.
 
+## D-113 — Word documents: DOCX to TXT and HTML, extract images, TXT to DOCX (2026-12-25)
+
+**Tools:** T179 `docx-to-txt`, T183 `docx-to-html`, T200 `extract-docx-images`, T181 `txt-to-docx`, the
+first tools in the Office & documents category. Own code in `tools/office/`, no new dependency.
+
+- **Reading.** `xml.ts` is a small forgiving XML/XHTML parser (entities, CDATA, no DTDs and no
+  external entities, so nothing is ever fetched); it will also serve the EPUB tools. `docx.ts`
+  follows the package relationships to the main part and reads paragraphs, runs (bold, italic,
+  underline, strike, superscript, subscript), tabs and breaks, hyperlinks, tables with column spans,
+  content controls and inline images. Headings come from paragraph styles named "heading N" or
+  "Title", or with an outline level, following `basedOn`; lists come from numbering.xml (bullet or
+  numbered, by level). Tracked changes read as accepted, like Word's "No markup" view. Headers,
+  footers, footnotes, comments and text boxes are outside the main text and are left out; the page
+  says so. Word 97–2003 `.doc` (OLE) files get a specific message asking to save as .docx.
+- **HTML.** Semantic and escaped: `<h1>`–`<h6>`, nested `<ul>`/`<ol>`, `<table>` with `colspan`,
+  inline formatting, only `http(s):` and `mailto:` links. Raster images (PNG, JPEG, GIF, BMP, WebP)
+  are embedded as data URIs by default; SVG, EMF and WMF are left out (SVG could carry scripts,
+  metafiles don't display). Because the generator escapes everything, the in-page preview renders
+  the same body directly; the CSP already allows `data:` images.
+- **Images.** Every file in `word/media/` is offered byte for byte, singly or as a stored ZIP.
+- **Writing.** `write-docx.ts` builds a minimal valid package (content types, relationships, styles
+  with the chosen font, size and language, document, core properties) with fflate. Paragraphs come
+  from blank lines or from every line; tabs become `<w:tab/>` and spaces are preserved; characters
+  XML 1.0 forbids are removed. A4 with 2.5 cm margins. Output is reproducible (fixed timestamps).
+- **Verification.** Unit tests use a package shaped like Word's (styles, numbering, hyperlinks,
+  tables, drawing, tracked changes, content controls) and read back our own DOCX output. macOS
+  `textutil` reads our DOCX correctly, and our reader extracts the text of DOCX files written by
+  `textutil`.
+

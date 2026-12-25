@@ -21858,6 +21858,229 @@
         "hint": "Bir MP3 dosyası, en fazla 100 MB.",
         "formats": "MP3"
       }
+    },
+    "docx-to-txt": {
+      "name": "DOCX'ten TXT'ye",
+      "short": "Bir Word belgesinin metnini düz metin dosyası olarak çıkarın.",
+      "metaTitle": "DOCX'ten TXT'ye dönüştürücü — Word'den metin çıkarın, ücretsiz ve gizli",
+      "metaDescription": "Word DOCX'i tarayıcınızda düz metne dönüştürün. Paragraflar, satır sonları, listeler ve tablo satırları korunur. Metni kopyalayın veya UTF-8 .txt indirin. Yükleme yok.",
+      "keywords": [
+        "docx'ten txt'ye",
+        "word'den metne",
+        "docx metin çıkarma",
+        "word txt dönüştürme",
+        "docx metin çıkarıcı"
+      ],
+      "howTo": [
+        "Bir .docx dosyası seçin.",
+        "Önizlemeye bakın ve liste öğelerine “•” ve “1.” işaretlerinin eklenip eklenmeyeceğini seçin.",
+        ".txt dosyasını indirin veya metni kopyalayın."
+      ],
+      "faq": [
+        {
+          "q": "Belgem yükleniyor mu?",
+          "a": "Hayır. Dosya tarayıcınızda açılır ve dönüştürülür. Hiçbir yere gönderilmez; gizli belgeler cihazınızda kalır."
+        },
+        {
+          "q": "Neler korunur?",
+          "a": "Paragraflar, satır sonları, sekmeler, liste numaraları ve tablo satırları (hücreler sekmeyle ayrılır). Yazı tipi, renk ve kalın gibi biçimler düz metinde doğal olarak kaybolur."
+        },
+        {
+          "q": "Metin dosyası hangi kodlamada?",
+          "a": "Her modern düzenleyicinin okuduğu UTF-8; böylece Türkçe karakterler, Kiril ve diğer yazılar doğru çıkar."
+        },
+        {
+          "q": "Eski .doc dosyalarını kullanabilir miyim?",
+          "a": "Doğrudan değil: Word 97–2003 .doc dosyaları farklı, ikili bir biçim kullanır. Dosyayı Word, LibreOffice veya Pages'te açıp önce .docx olarak kaydedin."
+        },
+        {
+          "q": "Üst bilgi, dipnot ve yorumlar ne olur?",
+          "a": "Bunlar Word dosyasında ana metnin dışındadır ve alınmaz; sonuç belgenin gövdesi gibi okunur. İzlenen değişiklikler kabul edilmiş gösterilir: silinenler atılır, eklenenler kalır."
+        }
+      ],
+      "ui": {
+        "reading": "Belge okunuyor…",
+        "stats": "{paragraphs} paragraf · {words} sözcük · {tables} tablo · {images} görsel",
+        "listMarkers": "Liste öğelerinin başına “•” ve “1.” ekle",
+        "embedImages": "Görselleri HTML dosyasına göm (tek, bağımsız dosya)",
+        "note": "Üst bilgi, alt bilgi, dipnot, yorum ve metin kutuları ana metnin parçası değildir ve alınmaz. İzlenen değişiklikler kabul edilmiş olarak gösterilir.",
+        "empty": "Bu belgede metin yok.",
+        "download": "İndir",
+        "copy": "Metni kopyala",
+        "preview": "Önizleme",
+        "err_wrong_format": "Bu bir Word belgesi (DOCX) değil.",
+        "err_legacy": "Bu eski bir Word 97–2003 (.doc) dosyası. Önce Word, LibreOffice veya Pages'te .docx olarak kaydedin.",
+        "err_encrypted": "Bu belge parolayla korunuyor. Önce Word'de parolayı kaldırın.",
+        "err_corrupt": "Belge okunamadı. Hasarlı olabilir.",
+        "dropTitle": "Word belgesini buraya bırakın",
+        "addFile": "DOCX dosyası seç",
+        "hint": "Bir .docx dosyası, en fazla 100 MB."
+      }
+    },
+    "docx-to-html": {
+      "name": "DOCX'ten HTML'ye",
+      "short": "Bir Word belgesini temiz, anlamsal HTML'ye dönüştürün.",
+      "metaTitle": "DOCX'ten HTML'ye dönüştürücü — Word'den temiz HTML, ücretsiz ve gizli",
+      "metaDescription": "Word DOCX'i tarayıcınızda temiz HTML'ye dönüştürün: gerçek başlıklar, listeler, bağlantılar, tablolar ve görseller; Word'ün stil karmaşası olmadan. Tek dosya. Yükleme yok.",
+      "keywords": [
+        "docx'ten html'ye",
+        "word'den html'ye",
+        "docx html dönüştürme",
+        "word'den temiz html",
+        "docx html dönüştürücü"
+      ],
+      "howTo": [
+        "Bir .docx dosyası seçin.",
+        "Önizlemeye bakın ve görsellerin gömülüp gömülmeyeceğini seçin.",
+        ".html dosyasını indirin."
+      ],
+      "faq": [
+        {
+          "q": "Belgem yükleniyor mu?",
+          "a": "Hayır. Dosya tarayıcınızda açılır ve dönüştürülür. Hiçbir yere gönderilmez; gizli belgeler cihazınızda kalır."
+        },
+        {
+          "q": "HTML nasıl görünüyor?",
+          "a": "Temiz ve anlamsal: Word başlıkları <h1>–<h6>, listeler iç içe yapılarıyla <ul> ve <ol> olur; bağlantılar, tablolar, kalın, italik, altı çizili, üstü çizili ve görseller de korunur. Word'ün yazı tipi, renk ve aralıkları kopyalanmaz; sayfa kolayca yeniden biçimlendirilir veya bir siteye yapıştırılır."
+        },
+        {
+          "q": "Görseller dahil mi?",
+          "a": "Evet, varsayılan olarak HTML dosyasına gömülü veri olarak; böylece tek, bağımsız bir dosya olur. PNG, JPEG, GIF, BMP ve WebP gömülür; tarayıcıların gösteremediği Windows meta dosyaları (EMF/WMF) alınmaz. Yalnızca metin için gömmeyi kapatın."
+        },
+        {
+          "q": "HTML'yi yayımlamak güvenli mi?",
+          "a": "Belgedeki tüm metin kaçışlanır ve yalnızca web (http, https) ve e-posta bağlantıları korunur; dosya, belgeden gelen betik veya başka etkin içerik barındırmaz."
+        },
+        {
+          "q": "Eski .doc dosyalarını kullanabilir miyim?",
+          "a": "Doğrudan değil: Word 97–2003 .doc dosyaları farklı, ikili bir biçim kullanır. Dosyayı Word, LibreOffice veya Pages'te açıp önce .docx olarak kaydedin."
+        }
+      ],
+      "ui": {
+        "reading": "Belge okunuyor…",
+        "stats": "{paragraphs} paragraf · {words} sözcük · {tables} tablo · {images} görsel",
+        "listMarkers": "Liste öğelerinin başına “•” ve “1.” ekle",
+        "embedImages": "Görselleri HTML dosyasına göm (tek, bağımsız dosya)",
+        "note": "Üst bilgi, alt bilgi, dipnot, yorum ve metin kutuları ana metnin parçası değildir ve alınmaz. İzlenen değişiklikler kabul edilmiş olarak gösterilir.",
+        "empty": "Bu belgede metin yok.",
+        "download": "İndir",
+        "copy": "Metni kopyala",
+        "preview": "Önizleme",
+        "err_wrong_format": "Bu bir Word belgesi (DOCX) değil.",
+        "err_legacy": "Bu eski bir Word 97–2003 (.doc) dosyası. Önce Word, LibreOffice veya Pages'te .docx olarak kaydedin.",
+        "err_encrypted": "Bu belge parolayla korunuyor. Önce Word'de parolayı kaldırın.",
+        "err_corrupt": "Belge okunamadı. Hasarlı olabilir.",
+        "dropTitle": "Word belgesini buraya bırakın",
+        "addFile": "DOCX dosyası seç",
+        "hint": "Bir .docx dosyası, en fazla 100 MB."
+      }
+    },
+    "extract-docx-images": {
+      "name": "DOCX görsellerini çıkar",
+      "short": "Bir Word belgesindeki tüm görselleri özgün kalitesinde kaydedin.",
+      "metaTitle": "DOCX'ten görsel çıkarma — özgün kalite, ücretsiz ve gizli",
+      "metaDescription": "Bir Word belgesindeki tüm görselleri tarayıcınızda, eklendikleri gibi bayt bayt alın. Tek tek veya ZIP olarak indirin. Yükleme yok, yeniden sıkıştırma yok.",
+      "keywords": [
+        "docx'ten görsel çıkarma",
+        "word'den resim kaydetme",
+        "docx görsel çıkarıcı",
+        "word belgesi görselleri",
+        "docx resim indirme"
+      ],
+      "howTo": [
+        "Bir .docx dosyası seçin.",
+        "Belgede bulunan görsellere göz atın.",
+        "Tek bir görseli veya tümünü ZIP olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Belgem yükleniyor mu?",
+          "a": "Hayır. Dosya tarayıcınızda açılır ve dönüştürülür. Hiçbir yere gönderilmez; gizli belgeler cihazınızda kalır."
+        },
+        {
+          "q": "Görseller yeniden sıkıştırılıyor mu?",
+          "a": "Hayır. Her görsel, belgenin içinde saklandığı gibi, özgün biçimi ve kalitesiyle kaydedilir."
+        },
+        {
+          "q": "Bir görsel neden beklediğimden küçük?",
+          "a": "Word, resimleri eklerken veya kaydederken sıkıştırmış olabilir (Dosya › Resimleri Sıkıştır). Araç, belgenin gerçekte içerdiğini verir."
+        },
+        {
+          "q": "EMF ve WMF dosyaları nedir?",
+          "a": "Genellikle grafiklerden veya küçük resimlerden gelen Windows vektör çizimleri. Tarayıcılar önizleyemez, ancak sorunsuz indirilir ve Office ile birçok görsel düzenleyicide açılır."
+        },
+        {
+          "q": "Eski .doc dosyalarını kullanabilir miyim?",
+          "a": "Doğrudan değil: Word 97–2003 .doc dosyaları farklı, ikili bir biçim kullanır. Dosyayı Word, LibreOffice veya Pages'te açıp önce .docx olarak kaydedin."
+        }
+      ],
+      "ui": {
+        "found": "{n} görsel ({size})",
+        "none": "Bu belgede gömülü görsel yok.",
+        "downloadAll": "Tümünü indir (ZIP)",
+        "download": "İndir",
+        "downloadOne": "{name} indir",
+        "noPreview": "Bu biçim için önizleme yok",
+        "err_wrong_format": "Bu bir Word belgesi (DOCX) değil.",
+        "err_legacy": "Bu eski bir Word 97–2003 (.doc) dosyası. Önce Word, LibreOffice veya Pages'te .docx olarak kaydedin.",
+        "err_encrypted": "Bu belge parolayla korunuyor. Önce Word'de parolayı kaldırın.",
+        "err_corrupt": "Belge okunamadı. Hasarlı olabilir.",
+        "dropTitle": "Word belgesini buraya bırakın",
+        "addFile": "DOCX dosyası seç",
+        "hint": "Bir .docx dosyası, en fazla 100 MB."
+      }
+    },
+    "txt-to-docx": {
+      "name": "TXT'den DOCX'e",
+      "short": "Düz metni seçtiğiniz yazı tipiyle Word belgesine dönüştürün.",
+      "metaTitle": "TXT'den DOCX'e dönüştürücü — metinden Word'e, ücretsiz ve gizli",
+      "metaDescription": "Düz metni tarayıcınızda Word DOCX'e dönüştürün. Yazı tipini, boyutu ve paragraf ayrımını seçin; sekmeler ve boşluklar korunur. Word, Pages ve LibreOffice'te açılır.",
+      "keywords": [
+        "txt'den docx'e",
+        "metinden word'e",
+        "txt docx dönüştürme",
+        "düz metinden word belgesi",
+        "çevrimiçi docx oluşturma"
+      ],
+      "howTo": [
+        "Metni yapıştırın veya bir .txt dosyası açın.",
+        "Yazı tipini, boyutu ve paragraf biçimini seçin.",
+        "“DOCX indir”i seçin."
+      ],
+      "faq": [
+        {
+          "q": "Metnim yükleniyor mu?",
+          "a": "Hayır. Word dosyası tarayıcınızda oluşturulur. Hiçbir yere gönderilmez."
+        },
+        {
+          "q": "Paragraflar nasıl oluşturulur?",
+          "a": "Varsayılan olarak boş bir satır yeni paragraf başlatır, tek satır sonları paragrafın içinde kalır; bu çoğu düz yazıya uyar. Listeler, şiirler veya kod benzeri metinler için “Her satır bir paragraftır”ı seçin."
+        },
+        {
+          "q": "Dosya hangi uygulamalarda açılır?",
+          "a": "Microsoft Word, Apple Pages, LibreOffice, Google Dokümanlar ve standart .docx biçimini okuyan diğer uygulamalar. Sayfa A4, kenar boşlukları 2,5 cm'dir."
+        },
+        {
+          "q": "Sekmeler ve art arda boşluklar korunur mu?",
+          "a": "Evet. Sekmeler Word sekmesine dönüşür, boşluklar birebir korunur. Görünmez denetim kodları gibi Word dosyalarında izin verilmeyen karakterler kaldırılır."
+        }
+      ],
+      "ui": {
+        "inputLabel": "Metin",
+        "placeholder": "Metin yazın veya yapıştırın ya da bir .txt dosyası açın…",
+        "font": "Yazı tipi",
+        "size": "Boyut",
+        "points": "{n} pt",
+        "paragraphs": "Paragraflar",
+        "paraBlocks": "Boş satırlar paragrafları ayırır",
+        "paraLines": "Her satır bir paragraftır",
+        "docTitle": "Belge başlığı (isteğe bağlı)",
+        "docTitlePlaceholder": "Dosyanın özelliklerinde görünür",
+        "fileName": "Dosya adı",
+        "make": "DOCX indir",
+        "count": "{n} paragraf",
+        "empty": "Belgeyi oluşturmak için metin ekleyin."
+      }
     }
   }
 }
