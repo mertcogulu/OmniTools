@@ -1256,6 +1256,22 @@ common recommendations, with a note that platforms change them, and platform nam
 text. The OG image is drawn with the visitor's system fonts, so Turkish and Cyrillic text works
 without bundling a font.
 
+## D-099 — Create and extract encrypted ZIP (2026-12-25)
+T112 and T113, own code with no new dependency (fflate for deflate/inflate). Encryption is WinZip
+AES (AE-1, or AE-2 for files under 20 bytes) with AES-256: PBKDF2-HMAC-SHA1 with 1000 iterations,
+a random 16-byte salt per file, AES in WinZip's little-endian counter mode and a 10-byte
+HMAC-SHA1 authentication code. SHA-1 and the iteration count are fixed by the format; changing
+them would make the archive unreadable by 7-Zip, WinRAR and WinZip, so the strength rests on the
+password, and the tool warns about short ones. PBKDF2 and HMAC use Web Crypto; the AES block
+cipher is our own (checked against FIPS-197 vectors), because Web Crypto's AES-CTR only increments
+a big-endian counter. Legacy ZipCrypto can be chosen when the recipient must use Windows Explorer,
+with a plain warning that it is breakable. Archives were checked with 7-Zip, Info-ZIP unzip,
+bsdtar and Python's zipfile, and archives made by 7-Zip are test fixtures. Extraction reads AES-128/
+192/256 and ZipCrypto (store or deflate), checks the password verifier, the authentication code
+and the CRC, and refuses PKWARE strong encryption. File names stay readable, as the ZIP format
+requires, and the page says so. The archive is built in memory without ZIP64, so input is capped
+at 1 GB.
+
 ## D-106 — Values used by Server Components never come from "use client" modules (2026-12-25)
 The rare React error #418 behind D-037 had one cause. The root layouts imported
 `THEME_INIT_SCRIPT` from `ThemeToggle.tsx`, a `"use client"` module. A Server Component that
