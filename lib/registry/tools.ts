@@ -4146,6 +4146,34 @@ export const TOOLS: readonly ToolDefinition[] = [
 
 
   {
+    id: "T253",
+    slug: "csv-to-xlsx",
+    category: "data-spreadsheet",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/xlsx-tools.spec.ts
+    icon: "Sheet",
+    input: { type: "text", maxChars: 5_000_000 },
+    output: { type: "file", mimeType: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", extension: ".xlsx" },
+    engine: { library: "Tulyra CSV parser (RFC 4180); Tulyra XLSX writer (ECMA-376); fflate 0.8.4", license: "Own code (project license); MIT", worker: false },
+    related: ["xlsx-to-csv", "csv-to-json", "csv-delimiter-converter"],
+    tests: ["tests/unit/xlsx.test.ts", "tests/e2e/xlsx-tools.spec.ts"],
+  },
+  {
+    id: "T254",
+    slug: "xlsx-to-csv",
+    category: "data-spreadsheet",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/xlsx-tools.spec.ts
+    icon: "FileSpreadsheet",
+    input: { type: "files", kinds: ["zip"], extensions: [".xlsx", ".xlsm"], mimeTypes: ["application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"], minFiles: 1, maxFiles: 1, maxFileBytes: 100 * MB, maxTotalBytes: 100 * MB },
+    output: { type: "file", mimeType: "text/csv", extension: ".csv" },
+    engine: { library: "Tulyra XLSX reader (ECMA-376)", license: "Own code (project license)", worker: false },
+    related: ["csv-to-xlsx", "csv-to-json", "csv-delimiter-converter"],
+    tests: ["tests/unit/xlsx.test.ts", "tests/e2e/xlsx-tools.spec.ts"],
+  },
+  {
     id: "T251",
     slug: "csv-to-json",
     category: "data-spreadsheet",

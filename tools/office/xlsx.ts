@@ -1,0 +1,306 @@
+/**
+ * Read and write Excel workbooks (XLSX, ECMA-376 SpreadsheetML) as tables of
+ * text. Reading resolves shared strings, rich text, booleans, errors, cached
+ * formula results and dates (built-in and custom date formats, 1900 and 1904
+ * date systems). Writing makes a valid workbook with typed numbers, an
+ * optional bold, frozen header row and fitted column widths. Own code;
+ * fflate builds the ZIP package.
+ */
+import { zipSync } from "fflate";
+import { ToolError } from "@/lib/validation/errors";
+import { extractEntry, listZip, type ZipEntry } from "@/tools/archive/zip-reader";
+import { elements, find, localName, parseXml, type XNode } from "./xml";
+
+export interface Sheet {
+  name: string;
+  rows: string[][];
+}
+
+export interface XlsxBook {
+  sheets: Sheet[];
+}
+
+const utf8 = new TextDecoder();
+/** Largest number of cells read from one workbook (memory guard). */
+export const MAX_CELLS = 5_000_000;
+
+function resolve(base: string, target: string) {
+  if (target.startsWith("/")) return target.slice(1);
+  const parts = base.split("/").slice(0, -1);
+  for (const seg of target.split("/")) {
+    if (seg === "..") parts.pop();
+    else if (seg && seg !== ".") parts.push(seg);
+  }
+  return parts.join("/");
+}
+
+/** "AB12" → zero-based column 27. */
+export function columnIndex(ref: string): number {
+  let n = 0;
+  for (const ch of ref) {
+    const c = ch.charCodeAt(0);
+    if (c < 65 || c > 90) break;
+    n = n * 26 + (c - 64);
+  }
+  return n - 1;
+}
+
+export function columnName(index: number): string {
+  let s = "";
+  for (let n = index + 1; n > 0; n = Math.floor((n - 1) / 26)) s = String.fromCharCode(65 + ((n - 1) % 26)) + s;
+  return s;
+}
+
+const children = (n: XNode | undefined, name: string) => (n ? elements(n).filter((c) => localName(c.name) === name) : []);
+const first = (n: XNode | undefined, name: string) => (n ? elements(n).find((c) => localName(c.name) === name) : undefined);
+/** Text of <t> elements, skipping phonetic runs (<rPh>). */
+function richText(n: XNode): string {
+  let s = "";
+  for (const c of n.children) {
+    if (typeof c === "string") continue;
+    const name = localName(c.name);
+    if (name === "t") s += c.children.filter((x) => typeof x === "string").join("");
+    else if (name === "r") s += richText(c);
+  }
+  return s;
+}
+
+/** Built-in number formats that show dates or times (ECMA-376 §18.8.30). */
+const BUILTIN_DATES = new Set([14, 15, 16, 17, 18, 19, 20, 21, 22, 45, 46, 47]);
+
+/** Whether a custom number format code shows a date or time. */
+export function isDateFormat(code: string): boolean {
+  // Remove quoted text, escaped characters and [colour]/[condition] sections (but keep [h], [mm], [ss]).
+  const plain = code
+    .replace(/"[^"]*"/g, "")
+    .replace(/\\./g, "")
+    .replace(/\[(?![hms]+\])[^\]]*\]/gi, "")
+    .split(";")[0]!;
+  return /[dmyhs]/i.test(plain) && !/^[#0.,%E+\-\s]*$/i.test(plain);
+}
+
+function pad(n: number, w = 2) {
+  return String(n).padStart(w, "0");
+}
+
+/** Excel serial date → ISO text ("2024-03-01", "2024-03-01 14:30:00" or "14:30:00"). */
+export function serialToIso(serial: number, date1904: boolean): string {
+  // Excel's day 60 is the non-existent 1900-02-29; days before it are one off.
+  const days = date1904 ? serial + 1462 : serial < 60 ? serial + 1 : serial;
+  const ms = Math.round((days - 25569) * 86_400_000);
+  const d = new Date(ms);
+  const time = Math.round((((serial % 1) + 1) % 1) * 86400) % 86400;
+  const hh = Math.floor(time / 3600);
+  const mm = Math.floor((time % 3600) / 60);
+  const ss = time % 60;
+  const t = `${pad(hh)}:${pad(mm)}:${pad(ss)}`;
+  if (serial >= 0 && serial < 1) return t;
+  const date = `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`;
+  return time ? `${date} ${t}` : date;
+}
+
+/** Shortest text for a stored number, at Excel's 15 significant digits. */
+export function numberText(raw: string): string {
+  const n = Number(raw);
+  if (!Number.isFinite(n)) return raw;
+  const r = Number(n.toPrecision(15));
+  // Plain notation for ordinary magnitudes.
+  if (Math.abs(r) >= 1e-6 && Math.abs(r) < 1e21) return r.toLocaleString("en-US", { useGrouping: false, maximumSignificantDigits: 15 });
+  return String(r);
+}
+
+export interface ReadOptions {
+  /** Show dates as ISO text (default) or as Excel serial numbers. */
+  dates?: "iso" | "serial";
+}
+
+export function readXlsx(data: Uint8Array, o: ReadOptions = {}): XlsxBook {
+  let entries: ZipEntry[];
+  try {
+    entries = listZip(data, { maxEntries: 50_000 }).entries;
+  } catch {
+    // Password-protected workbooks are OLE files, not ZIP packages.
+    if (data[0] === 0xd0 && data[1] === 0xcf) throw new ToolError("encrypted");
+    throw new ToolError("wrong_format");
+  }
+  const byName = new Map(entries.map((e) => [e.path.toLowerCase(), e]));
+  const read = (path: string) => {
+    const e = byName.get(path.toLowerCase());
+    if (!e || e.dir) return null;
+    if (e.encrypted) throw new ToolError("encrypted");
+    return extractEntry(data, e);
+  };
+  const xml = (path: string) => {
+    const b = read(path);
+    return b ? parseXml(utf8.decode(b)) : null;
+  };
+  const rels = (part: string) => {
+    const doc = xml(resolve(part, `_rels/${part.split("/").pop()}.rels`));
+    const map = new Map<string, string>();
+    for (const r of doc ? children(first(doc, "Relationships") ?? doc, "Relationship") : []) map.set(r.attrs.Id ?? "", resolve(part, r.attrs.Target ?? ""));
+    return map;
+  };
+  const pkgRels = xml("_rels/.rels");
+  const wbTarget = children(first(pkgRels ?? undefined, "Relationships"), "Relationship").find((r) => (r.attrs.Type ?? "").endsWith("/officeDocument"))?.attrs.Target;
+  const workbookPath = wbTarget ? resolve("", wbTarget) : "xl/workbook.xml";
+  const wb = xml(workbookPath);
+  const wbRoot = wb && first(wb, "workbook");
+  if (!wbRoot) throw new ToolError("wrong_format");
+  const date1904 = ["1", "true"].includes(first(wbRoot, "workbookPr")?.attrs.date1904 ?? "");
+  const wbRels = rels(workbookPath);
+
+  // Shared strings.
+  const strings: string[] = [];
+  const sstPath = [...wbRels.entries()].find(([, t]) => /sharedStrings\.xml$/i.test(t))?.[1] ?? "xl/sharedStrings.xml";
+  const sst = xml(sstPath);
+  for (const si of sst ? children(first(sst, "sst"), "si") : []) strings.push(richText(si));
+
+  // Styles: which cell formats show dates.
+  const dateStyle: boolean[] = [];
+  const stylesPath = [...wbRels.entries()].find(([, t]) => /styles\.xml$/i.test(t))?.[1] ?? "xl/styles.xml";
+  const styles = xml(stylesPath);
+  if (styles) {
+    const root = first(styles, "styleSheet");
+    const custom = new Map<number, string>();
+    for (const f of children(first(root, "numFmts"), "numFmt")) custom.set(Number(f.attrs.numFmtId), f.attrs.formatCode ?? "");
+    for (const xf of children(first(root, "cellXfs"), "xf")) {
+      const id = Number(xf.attrs.numFmtId ?? 0);
+      dateStyle.push(custom.has(id) ? isDateFormat(custom.get(id)!) : BUILTIN_DATES.has(id));
+    }
+  }
+
+  let cells = 0;
+  const sheets: Sheet[] = [];
+  for (const s of children(first(wbRoot, "sheets"), "sheet")) {
+    const rid = s.attrs["r:id"] ?? Object.entries(s.attrs).find(([k]) => k.endsWith(":id"))?.[1] ?? "";
+    const path = wbRels.get(rid);
+    const doc = path ? xml(path) : null;
+    if (!doc) continue; // chartsheets and missing parts
+    const data = find(doc, "sheetData") ?? find(doc, "x:sheetData");
+    const rows: string[][] = [];
+    for (const row of data ? children(data, "row") : []) {
+      const r = row.attrs.r ? Number(row.attrs.r) - 1 : rows.length;
+      if (!(r >= 0) || r > 1_048_575) continue;
+      const out: string[] = [];
+      let next = 0;
+      for (const c of children(row, "c")) {
+        const col = c.attrs.r ? columnIndex(c.attrs.r) : next;
+        next = col + 1;
+        if (col < 0 || col > 16_383) continue;
+        const t = c.attrs.t ?? "n";
+        const v = first(c, "v");
+        const raw = v ? v.children.filter((x) => typeof x === "string").join("") : "";
+        let text = "";
+        if (t === "s") text = strings[Number(raw)] ?? "";
+        else if (t === "inlineStr") text = first(c, "is") ? richText(first(c, "is")!) : "";
+        else if (t === "str" || t === "e" || t === "d") text = raw;
+        else if (t === "b") text = raw === "1" ? "TRUE" : raw ? "FALSE" : "";
+        else if (raw !== "") {
+          const style = Number(c.attrs.s ?? 0);
+          text = dateStyle[style] && o.dates !== "serial" && Number.isFinite(Number(raw)) ? serialToIso(Number(raw), date1904) : numberText(raw);
+        }
+        if (text !== "") {
+          while (out.length < col) out.push("");
+          out[col] = text;
+          if (++cells > MAX_CELLS) throw new ToolError("output_too_large");
+        }
+      }
+      while (rows.length < r) rows.push([]);
+      rows[r] = out;
+    }
+    // Drop trailing empty rows and give every row the same width.
+    while (rows.length && rows[rows.length - 1]!.every((x) => x === "")) rows.pop();
+    const width = rows.reduce((w, row) => Math.max(w, row.length), 0);
+    for (const row of rows) while (row.length < width) row.push("");
+    sheets.push({ name: s.attrs.name ?? `Sheet${sheets.length + 1}`, rows });
+  }
+  if (!sheets.length) throw new ToolError("wrong_format");
+  return { sheets };
+}
+
+/* ---------- writing ---------- */
+
+export interface WriteXlsxOptions {
+  /** Store number-looking cells as numbers (leading zeros and very long digit strings stay text). */
+  numbers: boolean;
+  /** Bold, frozen first row. */
+  header: boolean;
+}
+
+const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const clean = (s: string) => s.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g, "");
+const NUMBER = /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/;
+
+/** Whether text is stored as a number: plain decimal notation that survives a round trip. */
+export function asNumber(s: string): number | null {
+  if (!NUMBER.test(s) || s.replace(/[-.]|e.*$/gi, "").length > 15) return null;
+  const n = Number(s);
+  return Number.isFinite(n) ? n : null;
+}
+
+/** A sheet name Excel accepts: at most 31 characters, none of []:*?/\, unique in the workbook. */
+export function sheetName(name: string, used: Set<string>): string {
+  let base = clean(name).replace(/[[\]:*?/\\]/g, "_").replace(/^'+|'+$/g, "").trim().slice(0, 31) || "Sheet";
+  if (base.toLowerCase() === "history") base = "History_";
+  let candidate = base;
+  for (let i = 2; used.has(candidate.toLowerCase()); i++) candidate = `${base.slice(0, 31 - String(i).length - 1)}_${i}`;
+  used.add(candidate.toLowerCase());
+  return candidate;
+}
+
+export function writeXlsx(sheets: Sheet[], o: WriteXlsxOptions): Uint8Array {
+  const strings: string[] = [];
+  const index = new Map<string, number>();
+  const sharedIndex = (s: string) => {
+    let i = index.get(s);
+    if (i === undefined) {
+      i = strings.length;
+      strings.push(s);
+      index.set(s, i);
+    }
+    return i;
+  };
+  const used = new Set<string>();
+  const names = sheets.map((s) => sheetName(s.name, used));
+  const sheetXml = sheets.map((sheet) => {
+    const widths: number[] = [];
+    const rowsXml: string[] = [];
+    sheet.rows.forEach((row, r) => {
+      const cells: string[] = [];
+      row.forEach((raw, c) => {
+        const value = clean(raw);
+        if (value === "") return;
+        widths[c] = Math.max(widths[c] ?? 0, Math.min(60, [...value].length));
+        const ref = `${columnName(c)}${r + 1}`;
+        const style = o.header && r === 0 ? ' s="1"' : "";
+        const n = o.numbers && !(o.header && r === 0) ? asNumber(value) : null;
+        if (n !== null) cells.push(`<c r="${ref}"${style}><v>${n}</v></c>`);
+        else cells.push(`<c r="${ref}"${style} t="s"><v>${sharedIndex(value)}</v></c>`);
+      });
+      if (cells.length) rowsXml.push(`<row r="${r + 1}">${cells.join("")}</row>`);
+    });
+    const cols = widths.length ? `<cols>${widths.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${Math.max(8, Math.min(60, (w ?? 0) + 2))}" customWidth="1"/>`).join("")}</cols>` : "";
+    const views = o.header && sheet.rows.length > 1 ? '<sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>' : '<sheetViews><sheetView workbookViewId="0"/></sheetViews>';
+    return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">${views}<sheetFormatPr defaultRowHeight="15"/>${cols}<sheetData>${rowsXml.join("")}</sheetData></worksheet>`;
+  });
+  const enc = new TextEncoder();
+  const files: Record<string, string> = {
+    "[Content_Types].xml": `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>${sheets.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("")}<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/><Override PartName="/xl/sharedStrings.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sharedStrings+xml"/></Types>`,
+    "_rels/.rels": `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`,
+    "xl/workbook.xml": `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView/></bookViews><sheets>${names.map((n, i) => `<sheet name="${esc(n)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join("")}</sheets></workbook>`,
+    "xl/_rels/workbook.xml.rels": `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((_, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join("")}<Relationship Id="rId${sheets.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/><Relationship Id="rId${sheets.length + 2}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/sharedStrings" Target="sharedStrings.xml"/></Relationships>`,
+    "xl/styles.xml": `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/><family val="2"/></font><font><b/><sz val="11"/><name val="Calibri"/><family val="2"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`,
+  };
+  // Built last: the shared strings are collected while writing the sheets.
+  files["xl/sharedStrings.xml"] = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<sst xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" count="${strings.length}" uniqueCount="${strings.length}">${strings.map((s) => `<si><t${/^\s|\s$|\n/.test(s) ? ' xml:space="preserve"' : ""}>${esc(s)}</t></si>`).join("")}</sst>`;
+  sheetXml.forEach((x, i) => (files[`xl/worksheets/sheet${i + 1}.xml`] = x));
+  const mtime = new Date(2020, 0, 1);
+  return zipSync(Object.fromEntries(Object.entries(files).map(([k, v]) => [k, [enc.encode(v), { mtime }]])), { level: 6 });
+}

@@ -1592,3 +1592,31 @@ from D-113; no new dependency.
   kept), whitespace, nested lists, link rewriting, sanitising and DRM; e2e tests convert a book in
   both projects and render the saved HTML in the browser.
 
+## D-115 — CSV to XLSX and XLSX to CSV with an own SpreadsheetML reader and writer (2026-12-25)
+
+**Tools:** T253 `csv-to-xlsx`, T254 `xlsx-to-csv`. Own code in `tools/office/xlsx.ts`; CSV parsing and
+writing reuse `tools/data/csv.ts`. No new dependency (no SheetJS).
+
+- **Reading.** Workbook relationships lead to the sheets (chartsheets skipped), shared strings
+  (rich text joined, phonetic runs skipped), inline strings, booleans (TRUE/FALSE), errors (#N/A…),
+  ISO dates (`t="d"`) and cached formula results. Formulas themselves are not evaluated: the value
+  Excel last saved is what the cell shows, and the page says so. Numbers are written at Excel's
+  15 significant digits (`0.30000000000000004` → `0.3`) in plain notation. Cells whose style uses
+  a built-in date format (14–22, 45–47) or a custom format with date/time tokens (outside quotes,
+  escapes and `[colour]` sections) become `YYYY-MM-DD`, `YYYY-MM-DD hh:mm:ss` or `hh:mm:ss`,
+  honouring the 1904 date system and Excel's 1900 leap-year bug; serial numbers are an option.
+  Rows are padded to a rectangle; trailing empty rows are dropped. A 5-million-cell guard protects
+  the tab. Password-protected workbooks (OLE containers) get their own message.
+- **Writing.** A minimal valid workbook: shared strings, a bold style, optional frozen header row
+  and column widths fitted to the content. With "numbers" on, only plain decimal notation of at
+  most 15 significant digits becomes a number, so IDs with leading zeros, long codes and anything
+  with separators stay text; an optional decimal-comma mode accepts `12,50` (no thousands
+  separators). Cells starting with `=` are always stored as text, never as formulas. Sheet names
+  are made valid and unique (31 characters, no `[]:*?/\`). Output is reproducible.
+- **CSV output.** RFC 4180 quoting via `writeCsv`, CRLF line ends, a UTF-8 BOM by default (Excel
+  needs it to read non-ASCII text), comma, semicolon, tab or pipe; one sheet or every sheet as a ZIP.
+- **Verification.** Unit tests use a workbook shaped like Excel's output (shared and rich strings,
+  inline strings, styles with built-in and custom date formats, formulas with cached values,
+  errors, merged cells, sparse rows, 1904 dates) and round-trip our own output; e2e tests convert in
+  both directions and back.
+
