@@ -1,9 +1,12 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { THEME_INIT_SCRIPT } from "../../components/layout/theme";
 import { asPayload, fixture } from "./helpers";
 import { docx, jpegWithLocation } from "../unit/meta-fixtures";
 
 async function expectNoSeriousA11yViolations(page: Page) {
+  // Tools load on demand; check the tool itself, not its loading placeholder.
+  await expect(page.locator('[aria-busy="true"]')).toHaveCount(0);
   const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(serious.map((v) => `${v.id}: ${v.help} (${v.nodes.length})`)).toEqual([]);
@@ -97,8 +100,25 @@ test.describe("site", () => {
       await page.waitForTimeout(400);
       expect(await darkAndSaved()).toBe(true);
     }).toPass({ timeout: 30_000 });
+    // A hydration error (React #418) re-renders <html> on the client and drops the class (D-106).
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
     await page.reload();
     await expect(page.locator("html")).toHaveClass(/dark/);
+    await page.waitForLoadState("load");
+    expect(errors).toEqual([]);
+  });
+
+  test("theme script reaches the page data as text, not as a client reference", async ({ request }) => {
+    // A client reference makes hydration of <head> wait for a script chunk, which under load
+    // broke hydration of the whole page (D-106). Check the React Server Components payload.
+    const html = await (await request.get("/en/about/")).text();
+    const payload = [...html.matchAll(/self\.__next_f\.push\((\[[\s\S]*?\])\)<\/script>/g)]
+      .map((m) => JSON.parse(m[1]) as [number, string?])
+      .filter((chunk) => chunk[0] === 1)
+      .map((chunk) => chunk[1])
+      .join("");
+    expect(payload).toContain(`"__html":${JSON.stringify(THEME_INIT_SCRIPT)}`);
   });
 
   for (const path of ["/en/", "/ru/", "/en/tools/merge-pdf/", "/en/categories/pdf/", "/tr/about/"]) {
@@ -193,6 +213,8 @@ test.describe("site", () => {
   });
 
   test("no serious accessibility violations in the text, JSON and QR tools", async ({ page }) => {
+    // This test visits dozens of tools; shared CI runners need more than the default minute.
+    test.setTimeout(240_000);
     await page.goto("/en/tools/word-counter/");
     await page.getByLabel("Your text").fill("Some text to count.");
     await expectNoSeriousA11yViolations(page);
