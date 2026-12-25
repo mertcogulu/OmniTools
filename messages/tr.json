@@ -22742,6 +22742,88 @@
         "err_wrong_format": "{name} bir FB2 e-kitabı değil.",
         "err_corrupt": "{name} okunamadı. Hasarlı olabilir."
       }
+    },
+    "add-handwritten-signature": {
+      "name": "PDF'e el yazısı imza ekle",
+      "short": "İmzanızı çizin, yazın veya yükleyin ve PDF'e yerleştirin.",
+      "metaTitle": "PDF'i el yazısı imzayla imzala — ücretsiz ve gizli",
+      "metaDescription": "İmzanızı fare veya parmağınızla çizin, yazın ya da taranmış bir görsel kullanın; sonra PDF'inizde istediğiniz yere yerleştirin. Tarayıcınızda çalışır; PDF hiç yüklenmez.",
+      "keywords": [
+        "pdf imzala",
+        "pdf'e imza ekle",
+        "el yazısı imza pdf",
+        "pdf üzerine imza çiz",
+        "ücretsiz pdf imzalama"
+      ],
+      "howTo": [
+        "Bir PDF seçin.",
+        "İmzanızı çizin, yazın veya yükleyin.",
+        "Sayfayı seçin, imzayı sürükleyerek yerleştirin, boyutunu ayarlayın ve imzalayın."
+      ],
+      "faq": [
+        {
+          "q": "PDF'im veya imzam yükleniyor mu?",
+          "a": "Hayır. İmza tarayıcınızda çizilir ve PDF'e tarayıcınızda yerleştirilir. Ne dosya ne de imza bir sunucuya gönderilir; sayfayı kapattıktan sonra hiçbir şey saklanmaz."
+        },
+        {
+          "q": "Bu yasal olarak geçerli bir dijital imza mı?",
+          "a": "Çıktı alınmış bir belgeyi imzalamak gibi, el yazısı imzanızın bir görselini ekler. Kimin imzaladığını veya dosyanın değiştirilmediğini kanıtlayan sertifikalı bir dijital imza değildir. Görsel imzanın yeterli olup olmadığı belgeye ve yaşadığınız yere bağlıdır."
+        },
+        {
+          "q": "Birden fazla sayfayı imzalayabilir miyim?",
+          "a": "Evet. Yalnızca yerleştirdiğiniz sayfayı imzalayın ya da imzayı her sayfada aynı yere koyun; örneğin paraf olarak."
+        },
+        {
+          "q": "Yüklenen imza için en iyi görsel hangisi?",
+          "a": "Arka planı saydam bir PNG; böylece mürekkebin çevresinde sayfa görünür. JPG, WebP, GIF, BMP ve AVIF de çalışır; beyaz kâğıttaki bir imzanın fotoğrafı beyaz arka planını korur."
+        }
+      ],
+      "ui": {
+        "signature": "İmzanız",
+        "modes": {
+          "draw": "Çiz",
+          "type": "Yaz",
+          "upload": "Görsel"
+        },
+        "padLabel": "İmza çizim alanı",
+        "drawHint": "Fareniz, parmağınız veya kaleminizle çizin.",
+        "clear": "Temizle",
+        "undo": "Geri al",
+        "ink": "Mürekkep",
+        "inks": {
+          "black": "Siyah",
+          "blue": "Mavi"
+        },
+        "typeLabel": "Adınız",
+        "style": "Stil",
+        "styles": {
+          "script": "El yazısı",
+          "italic": "Eğik serif"
+        },
+        "typeNote": "Görünüm cihazınızdaki yazı tiplerine bağlıdır; burada gördüğünüz PDF'e eklenir.",
+        "chooseImage": "Görsel seç",
+        "changeImage": "Görseli değiştir",
+        "imageHint": "İmzanızın taranmış hali veya fotoğrafı: {formats}. En iyi sonuç saydam PNG ile alınır.",
+        "place": "Sayfaya yerleştirin",
+        "page": "Sayfa",
+        "placeHint": "İmzayı taşımak için sayfaya tıklayın veya sürükleyin. Ok tuşları da taşır.",
+        "moveLabel": "{page}. sayfadaki imza. Taşımak için ok tuşlarını kullanın.",
+        "previewAlt": "PDF'inizin {page}. sayfası",
+        "size": "Boyut",
+        "applyTo": "İmzala",
+        "apply": {
+          "this": "Yalnızca bu sayfa",
+          "all": "Her sayfada aynı yer"
+        },
+        "needSignature": "Önce imzanızı çizin, yazın veya seçin.",
+        "run": "PDF'i imzala",
+        "suffix": "-imzali",
+        "note": "Bu işlem imzanızın bir görselini ekler; sertifikalı bir dijital imza değildir.",
+        "resultTitle": "PDF'iniz imzalandı",
+        "signedSummary": "{total} sayfanın {count} tanesi imzalandı",
+        "resultAlt": "İmzalı PDF'in {page}. sayfası",
+        "changeSettings": "İmzayı veya konumu değiştir"
+      }
     }
   }
 }

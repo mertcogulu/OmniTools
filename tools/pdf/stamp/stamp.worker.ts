@@ -1,6 +1,6 @@
 /// <reference lib="webworker" />
 import { serveWorker } from "@/lib/workers/serve";
-import { blank, crop, duplicate, imageWatermark, inspect, number, resize, sizes, textWatermark } from "./run";
+import { blank, crop, duplicate, imageWatermark, inspect, number, resize, signature, sizes, textWatermark } from "./run";
 import type { StampWorkerMethods } from "./worker-api";
 
 type P<K extends keyof StampWorkerMethods> = StampWorkerMethods[K]["payload"];
@@ -30,6 +30,10 @@ serveWorker({
   },
   imageWatermark: async (p: P<"imageWatermark">) => {
     const result = await imageWatermark(p);
+    return { result, transfer: [result.buffer] };
+  },
+  signature: async (p: P<"signature">) => {
+    const result = await signature(p);
     return { result, transfer: [result.buffer] };
   },
   textWatermark: async (p: P<"textWatermark">) => {

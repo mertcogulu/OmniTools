@@ -324,7 +324,20 @@ export const TOOLS: readonly ToolDefinition[] = [
     related: ["fill-pdf-forms", "extract-pdf-form-data", "add-pdf-text-watermark"],
     tests: ["tests/unit/pdf-forms.test.ts", "tests/e2e/pdf-forms.spec.ts"],
   },
-
+  {
+    id: "T017",
+    slug: "add-handwritten-signature",
+    category: "pdf",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/pdf-signature.spec.ts
+    icon: "Signature",
+    input: SINGLE_PDF,
+    output: PDF_OUT,
+    engine: PAGE_ENGINE,
+    related: ["add-pdf-image-watermark", "fill-pdf-forms", "flatten-pdf-forms", "add-pdf-page-numbers"],
+    tests: ["tests/unit/pdf-signature.test.ts", "tests/e2e/pdf-signature.spec.ts"],
+  },
   {
     id: "T018",
     slug: "edit-pdf-metadata",
