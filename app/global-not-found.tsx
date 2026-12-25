@@ -4,7 +4,7 @@ import "./globals.css";
 import { LOCALES, LOCALE_INFO } from "@/lib/i18n/config";
 import { getMessages } from "@/lib/i18n/messages";
 import { routes } from "@/lib/i18n/paths";
-import { THEME_INIT_SCRIPT } from "@/components/layout/ThemeToggle";
+import { THEME_INIT_SCRIPT } from "@/components/layout/theme";
 
 export const metadata: Metadata = {
   title: `404 · ${BRAND_NAME}`,
