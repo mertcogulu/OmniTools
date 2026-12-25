@@ -22687,6 +22687,61 @@
         "err_corrupt": "{name} could not be read. It may be damaged.",
         "err_too_big": "{name} has more cells than this tool can handle in the browser."
       }
+    },
+    "fb2-to-epub": {
+      "name": "FB2 to EPUB",
+      "short": "Convert a FictionBook (FB2) e-book to EPUB.",
+      "metaTitle": "FB2 to EPUB — convert FictionBook e-books, free and private",
+      "metaDescription": "Convert FB2 and FB2.ZIP e-books to EPUB 3 in your browser, with chapters, contents, footnotes, images and the cover. No upload, no sign-up.",
+      "keywords": [
+        "fb2 to epub",
+        "fictionbook to epub",
+        "convert fb2",
+        "fb2.zip to epub",
+        "fb2 converter"
+      ],
+      "howTo": [
+        "Choose an .fb2 or .fb2.zip file.",
+        "Check the title, authors and contents.",
+        "Download the EPUB."
+      ],
+      "faq": [
+        {
+          "q": "Is my book uploaded?",
+          "a": "No. The FB2 file is read and the EPUB is built in your browser. Nothing is sent to a server."
+        },
+        {
+          "q": "What is kept?",
+          "a": "Title, authors, language, annotation and cover; every section as a chapter with its headings; emphasis, links, epigraphs, poems, tables and images; and footnotes as linked endnotes. The EPUB has both an EPUB 3 contents page and an EPUB 2 table of contents for older readers."
+        },
+        {
+          "q": "Which encodings work?",
+          "a": "UTF-8, UTF-16 and the encodings named in the file's XML declaration, such as windows-1251 or KOI8-R, which many older FB2 books use."
+        },
+        {
+          "q": "Can I open the EPUB on my e-reader?",
+          "a": "Yes. EPUB works in Apple Books, Google Play Books, Kobo, PocketBook, Calibre and most reading apps. Kindle devices accept EPUB through Send to Kindle."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Drop an FB2 e-book here",
+        "addFile": "Choose FB2 file",
+        "hint": "One .fb2 or .fb2.zip file, up to 200 MB.",
+        "untitled": "Untitled book",
+        "stats": "{chapters} chapters · {images} images · {words} words",
+        "withNotes": "footnotes included",
+        "download": "Download EPUB",
+        "note": "Builds an EPUB 3 e-book with a cover, title page, chapters, contents and endnotes. Custom styles and fonts in the FB2 are not carried over.",
+        "contents": "Chapters",
+        "noTitle": "(untitled section)",
+        "more": "…and {count} more",
+        "epubContents": "Contents",
+        "epubNotes": "Notes",
+        "epubCover": "Cover",
+        "epubTitlePage": "Title page",
+        "err_wrong_format": "{name} isn't an FB2 e-book.",
+        "err_corrupt": "{name} could not be read. It may be damaged."
+      }
     }
   }
 }

@@ -77,7 +77,7 @@ export function SheetConvertTool({ slug, input, messages }: ToolUiProps<FileInpu
 
   return (
     <div className="space-y-4">
-      <FileDropzone title={ui.dropTitle!} buttonLabel={ui.addFile!} accept={input.extensions.join(",") + "," + input.mimeTypes.join(",")} hint={ui.hint} onFiles={(fs) => fs[0] && void load(fs[0])} />
+      <FileDropzone title={ui.dropTitle!} buttonLabel={ui.addFile!} multiple={false} accept={[...input.extensions, ...input.mimeTypes].join(",")} hint={ui.hint} compact={!!file} onFiles={(fs) => fs[0] && void load(fs[0])} />
       {error && (
         <p role="alert" className="text-danger flex items-center gap-2 text-sm" data-testid="ss-error">
           <CircleAlert size={18} aria-hidden="true" /> {error}

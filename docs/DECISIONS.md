@@ -1743,3 +1743,27 @@ and writer) on the SpreadsheetML reader and writer of D-115; no new dependency.
 - Formatting, number formats, merged cells, charts, images and comments are not carried over, and
   the page says so. Encrypted workbooks and binary `.xls` files are refused with an explanation.
 
+## D-121 — FB2 to EPUB (2026-12-25)
+
+**Tool:** T195 `fb2-to-epub`. Own code in `tools/office/fb2.ts` (FictionBook 2 reader and EPUB
+writer) on the shared XML parser; fflate reads `.fb2.zip` and writes the EPUB container. No new
+dependency.
+
+- **Reading.** Plain `.fb2` and `.fb2.zip`. The text encoding comes from the byte-order mark or the
+  XML declaration (windows-1251 and KOI8-R are common in older books) through `TextDecoder`.
+  Embedded binaries are kept only when their bytes are really PNG, JPEG, GIF or SVG, whatever
+  the declared content type says.
+- **Writing EPUB 3** with an EPUB 2 NCX for older readers: `mimetype` first and stored, a cover page
+  and `cover-image` when the FB2 names one, a title page with authors and annotation, one chapter
+  per top-level section (content before the first section gets its own page), nested sections as
+  lower headings, and notes bodies as an endnotes chapter linked with `epub:type="noteref"`.
+  Contents go three levels deep. Ids with spaces are normalised and generated heading ids never
+  collide with the book's own ids.
+- The identifier is a stable `urn:uuid` derived from the FB2 document id (or title, authors and
+  text length), so converting the same book twice gives the same identifier.
+- Generated page names (Contents, Notes, Cover, Title page) use the page language. FB2 custom
+  styles and fonts are not carried over, and the page says so.
+- Checked: every package file of the output is well-formed XML, and the EPUB reader of D-111
+  reads the result back. Also on this branch, the XLSX/ODS converter's drop area now takes a single
+  file and turns compact after loading, like the other converters.
+
