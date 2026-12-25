@@ -1233,6 +1233,20 @@ export const TOOLS: readonly ToolDefinition[] = [
     tests: ["tests/unit/epub.test.ts", "tests/e2e/epub-tools.spec.ts"],
   },
   {
+    id: "T182",
+    slug: "html-to-docx",
+    category: "office-documents",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/html-to-docx.spec.ts
+    icon: "FileCode2",
+    input: { type: "text", maxChars: 20_000_000 },
+    output: { type: "file", mimeType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", extension: ".docx" },
+    engine: { library: "Tulyra HTML parser and DOCX writer", license: "Own code (project license)", worker: false },
+    related: ["docx-to-html", "txt-to-docx", "markdown-preview", "compare-docx-documents"],
+    tests: ["tests/unit/html-to-docx.test.ts", "tests/e2e/html-to-docx.spec.ts"],
+  },
+  {
     id: "T199",
     slug: "compare-docx-documents",
     category: "office-documents",

@@ -340,6 +340,7 @@ const loaders = {
   "xlsx-to-csv": dynamic(() => import("./office/XlsxTools").then((m) => m.XlsxToCsvTool), { ssr: false, loading: () => <ToolLoading /> }),
   "epub-to-txt": dynamic(() => import("./office/EpubTools").then((m) => m.EpubConvertTool), { ssr: false, loading: () => <ToolLoading /> }),
   "epub-to-html": dynamic(() => import("./office/EpubTools").then((m) => m.EpubConvertTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "html-to-docx": dynamic(() => import("./office/HtmlToDocxTool").then((m) => m.HtmlToDocxTool), { ssr: false, loading: () => <ToolLoading /> }),
   "compare-docx-documents": dynamic(() => import("./office/DocxCompareTool").then((m) => m.DocxCompareTool), { ssr: false, loading: () => <ToolLoading /> }),
   "docx-to-txt": dynamic(() => import("./office/DocxTools").then((m) => m.DocxConvertTool), { ssr: false, loading: () => <ToolLoading /> }),
   "docx-to-html": dynamic(() => import("./office/DocxTools").then((m) => m.DocxConvertTool), { ssr: false, loading: () => <ToolLoading /> }),
