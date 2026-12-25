@@ -5,9 +5,8 @@
  * Sheets are laid out in millimetres and printed by the browser ("Save as PDF" makes a PDF), so
  * every script the browser can show prints correctly. Nothing leaves the tab.
  */
-import { Printer } from "lucide-react";
-import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { createPortal } from "react-dom";
+import { useId, useState, type CSSProperties, type ReactNode } from "react";
+import { PrintBar as SharedPrintBar, PrintSheet, SHEET_INK, SHEET_RULE, SHEET_SHADE } from "@/components/tool-ui/PrintSheet";
 import { useI18n } from "@/components/layout/I18nProvider";
 import { format } from "@/lib/i18n/format";
 import { recordRecent } from "@/lib/storage/local-prefs";
@@ -23,7 +22,6 @@ import {
   lines,
   monthGrid,
   monthTitle,
-  PAPER,
   parseEvents,
   parseIso,
   startOfWeek,
@@ -41,88 +39,16 @@ const uiOf = (m: unknown) => (m as { ui: Ui }).ui;
 
 /* ---------- sheet and print ---------- */
 
-const MARGIN = 10; // mm
-const INK = "#1f2328";
-const RULE = "#b8bec6";
-const SHADE = "#eef1f4";
+const INK = SHEET_INK;
+const RULE = SHEET_RULE;
+const SHADE = SHEET_SHADE;
 
-interface SheetProps {
-  paper: Paper;
-  landscape: boolean;
-  pages: ReactNode[];
-  label: string;
-}
-
-/** Page size in mm for the chosen paper and orientation. */
-function pageSize(paper: Paper, landscape: boolean) {
-  const p = PAPER[paper];
-  return landscape ? { w: p.h, h: p.w } : p;
-}
-
-function Page({ w, h, children }: { w: number; h: number; children: ReactNode }) {
-  return (
-    <div
-      className="sheet-page overflow-hidden bg-white shadow-md"
-      style={{ width: `${w}mm`, height: `${h - 0.4}mm`, padding: `${MARGIN}mm`, color: INK, fontFamily: "system-ui, sans-serif", fontSize: "10pt", lineHeight: 1.25, boxSizing: "border-box" }}
-    >
-      <div className="flex h-full flex-col">{children}</div>
-    </div>
-  );
-}
-
-/** On-screen preview scaled to fit, plus a print-only copy attached to <body>. */
-function Sheet({ paper, landscape, pages, label }: SheetProps) {
-  const { w, h } = pageSize(paper, landscape);
-  const box = useRef<HTMLDivElement>(null);
-  const [zoom, setZoom] = useState(0.5);
-  useEffect(() => {
-    const el = box.current;
-    if (!el) return;
-    const ro = new ResizeObserver(([e]) => {
-      // 1 mm = 96 / 25.4 CSS pixels.
-      const px = (w * 96) / 25.4;
-      setZoom(Math.min(1, (e!.contentRect.width - 2) / px));
-    });
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, [w]);
-  const rendered = pages.map((p, i) => (
-    <Page key={i} w={w} h={h}>
-      {p}
-    </Page>
-  ));
-  return (
-    <>
-      <div ref={box} className="max-h-[80vh] overflow-auto rounded-lg bg-[var(--color-surface-2,#e5e7eb)] p-px" role="region" aria-label={label} tabIndex={0} data-testid="sheet-preview">
-        <div className="space-y-3" style={{ zoom }}>
-          {rendered}
-        </div>
-      </div>
-      {createPortal(
-        <div data-print-root="">
-          <style>{`@page { size: ${w}mm ${h}mm; margin: 0; }`}</style>
-          {rendered}
-        </div>,
-        document.body,
-      )}
-    </>
-  );
+function Sheet({ paper, landscape, pages, label }: { paper: Paper; landscape: boolean; pages: ReactNode[]; label: string }) {
+  return <PrintSheet paper={paper} landscape={landscape} pages={pages} label={label} />;
 }
 
 function PrintBar({ ui, pages }: { ui: Ui; pages: number }) {
-  return (
-    <div className="card space-y-2 p-3 sm:p-4">
-      <div className="flex flex-wrap items-center gap-3">
-        <button type="button" className="btn btn-primary min-h-11 px-4" onClick={() => window.print()} data-testid="print">
-          <Printer size={18} aria-hidden="true" /> {ui.print}
-        </button>
-        <span className="text-muted text-sm" data-testid="page-count">
-          {format(ui.pages!, { n: pages })}
-        </span>
-      </div>
-      <p className="text-muted text-xs">{ui.printHint}</p>
-    </div>
-  );
+  return <SharedPrintBar label={ui.print!} hint={ui.printHint!} pagesText={format(ui.pages!, { n: pages })} />;
 }
 
 /* ---------- form controls ---------- */

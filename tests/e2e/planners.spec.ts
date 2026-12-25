@@ -1,19 +1,7 @@
-import { expect, test, type Page } from "@playwright/test";
-import { PDFDocument } from "pdf-lib";
-import { assertNoFileUpload, readPdfBytes, recordRequests } from "./helpers";
+import { expect, test } from "@playwright/test";
+import { assertNoFileUpload, printToPdf, recordRequests } from "./helpers";
 
-/** Prints the page the way the browser would and returns page sizes (pt) and texts. */
-async function printed(page: Page) {
-  const bytes = new Uint8Array(await page.pdf({ preferCSSPageSize: true, printBackground: true }));
-  const doc = await PDFDocument.load(bytes);
-  const sizes = doc.getPages().map((p) => {
-    const { width, height } = p.getSize();
-    return [Math.round(width), Math.round(height)];
-  });
-  const { pageTexts } = await readPdfBytes(bytes);
-  // Some system fonts map Cyrillic "к" to the look-alike "ĸ" in the PDF text layer; the printed glyph is right.
-  return { sizes, texts: pageTexts.map((t) => t.replace(/\s+/g, " ").replace(/ĸ/g, "к")) };
-}
+const printed = printToPdf;
 
 test.describe("Printable planners", () => {
   test("prints a weekly planner with only the sheet, without uploading", async ({ page, baseURL }) => {
