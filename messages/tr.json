@@ -22305,6 +22305,67 @@
         "err_too_large": "Bu çalışma kitabında tarayıcıda işlenebilecekten fazla hücre var (5 milyon).",
         "err_corrupt": "Çalışma kitabı okunamadı. Hasarlı olabilir."
       }
+    },
+    "compare-docx-documents": {
+      "name": "DOCX belgelerini karşılaştır",
+      "short": "Bir Word belgesinin iki sürümü arasında neyin değiştiğini görün.",
+      "metaTitle": "Word belgelerini karşılaştır — DOCX farkları, ücretsiz ve gizli",
+      "metaDescription": "İki Word DOCX dosyasını tarayıcınızda karşılaştırın: değişen, eklenen ve silinen paragraflar, değişen sözcükler vurgulu. Değişiklik raporunu indirin. Yükleme yok.",
+      "keywords": [
+        "docx karşılaştırma",
+        "word belgelerini karşılaştırma",
+        "docx fark",
+        "word belgesi farkları",
+        "belge karşılaştırma"
+      ],
+      "howTo": [
+        "Özgün ve düzeltilmiş .docx dosyalarını seçin.",
+        "Vurgulanan değişiklikleri inceleyin; değişmeyen paragrafları gizleyin veya gösterin.",
+        "Karşılaştırmayı HTML raporu olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Belgelerim yükleniyor mu?",
+          "a": "Hayır. İki dosya da tarayıcınızda okunur ve karşılaştırılır. Hiçbir yere gönderilmez; sözleşmeler ve diğer gizli taslaklar cihazınızda kalır."
+        },
+        {
+          "q": "Neler karşılaştırılıyor?",
+          "a": "Ana belgenin metni, paragraf paragraf; liste öğeleri ve tablo satırları dahil. Düzenlenmiş bir paragrafta değişen sözcükler işaretlenir: silinen metin kırmızı ve üstü çizili, yeni metin yeşil ve altı çizili."
+        },
+        {
+          "q": "Biçimlendirme karşılaştırılıyor mu?",
+          "a": "Hayır. Kalın, yazı tipi, renk, görsel, üst bilgi, alt bilgi ve yorumlar karşılaştırmaya dahil değildir; yalnızca sözcükler. Her iki dosyadaki izlenen değişiklikler kabul edilmiş sayılır."
+        },
+        {
+          "q": "Word'ün kendi Karşılaştır özelliğinden farkı ne?",
+          "a": "Word'ün Karşılaştır özelliği izlenen değişikliklerle yeni bir belge oluşturur ve Word gerektirir. Bu araç her tarayıcıda çalışır, dosyaları asla yüklemez ve paylaşabileceğiniz veya yazdırabileceğiniz okunaklı bir rapor verir."
+        }
+      ],
+      "ui": {
+        "original": "Özgün",
+        "revised": "Düzeltilmiş",
+        "dropTitle": "Word belgesini buraya bırakın",
+        "addFile": "DOCX dosyası seç",
+        "hint": "Bir .docx dosyası, en fazla 100 MB.",
+        "summary": "{changed} değişen, {added} eklenen, {removed} silinen paragraf ({same} aynı)",
+        "identical": "Belgelerin metni aynı.",
+        "ignoreCase": "Büyük/küçük harfi yok say",
+        "ignoreSpace": "Boşlukları yok say",
+        "showSame": "Değişmeyen paragrafları göster",
+        "note": "Metni paragraf paragraf karşılaştırır, değişen sözcükleri vurgular. Biçimlendirme, görseller, üst ve alt bilgiler karşılaştırılmaz.",
+        "download": "Raporu indir (HTML)",
+        "changes": "Değişiklikler",
+        "addedLabel": "Eklendi:",
+        "removedLabel": "Silindi:",
+        "reportTitle": "Belge karşılaştırması",
+        "originalIs": "Özgün: {name}",
+        "revisedIs": "Düzeltilmiş: {name}",
+        "truncated": "İlk {n} paragraf gösteriliyor; rapor tümünü içerir.",
+        "err_wrong_format": "{name} bir Word belgesi (DOCX) değil.",
+        "err_legacy": "{name} eski bir Word 97–2003 (.doc) dosyası. Önce .docx olarak kaydedin.",
+        "err_encrypted": "{name} parolayla korunuyor. Önce Word'de parolayı kaldırın.",
+        "err_corrupt": "{name} okunamadı. Hasarlı olabilir."
+      }
     }
   }
 }

@@ -1637,3 +1637,20 @@ writing reuse `tools/data/csv.ts`. No new dependency (no SheetJS).
   errors, merged cells, sparse rows, 1904 dates) and round-trip our own output; e2e tests convert in
   both directions and back.
 
+## D-116 — Compare DOCX documents (2026-12-25)
+
+**Tool:** T199 `compare-docx-documents`. Own code in `tools/office/docx-compare.ts` on the DOCX reader
+(D-113) and the Myers diff that powers the text diff; no new dependency.
+
+- **What is compared.** The main text, one line per paragraph, list item or table row (as the DOCX to
+  TXT tool extracts it). Paragraphs are aligned with the line diff; inside an edited paragraph the
+  words are diffed again. Options ignore case and spacing; spacing is ignored by default because
+  Word documents often differ only in double spaces. Formatting, images, headers, footers and
+  comments are not compared, and the page says so; tracked changes read as accepted.
+- **Inline changes.** The word-level view is built from one Myers pass over both token lists rather
+  than by zipping the two sides' segments, because equal runs can be grouped differently on each
+  side when only one side changed; a unit test covers that case.
+- **Report.** A self-contained HTML redline (deletions struck through in red, insertions underlined
+  in green, changed paragraphs marked), with or without the unchanged paragraphs; everything is
+  escaped. The page lists at most 2,000 paragraphs; the report has all of them.
+

@@ -22305,6 +22305,67 @@
         "err_too_large": "This workbook has more cells than can be handled in the browser (5 million).",
         "err_corrupt": "The workbook could not be read. It may be damaged."
       }
+    },
+    "compare-docx-documents": {
+      "name": "Compare DOCX documents",
+      "short": "See what changed between two versions of a Word document.",
+      "metaTitle": "Compare Word documents — DOCX diff, free and private",
+      "metaDescription": "Compare two Word DOCX files in your browser: changed, added and removed paragraphs with changed words highlighted. Download a redline report. No upload.",
+      "keywords": [
+        "compare docx",
+        "compare word documents",
+        "docx diff",
+        "word document differences",
+        "document comparison"
+      ],
+      "howTo": [
+        "Choose the original and the revised .docx files.",
+        "Review the highlighted changes; hide or show unchanged paragraphs.",
+        "Download the comparison as an HTML report."
+      ],
+      "faq": [
+        {
+          "q": "Are my documents uploaded?",
+          "a": "No. Both files are read and compared in your browser. Nothing is sent anywhere, so contracts and other confidential drafts stay on your device."
+        },
+        {
+          "q": "What is compared?",
+          "a": "The text of the main document, paragraph by paragraph, including list items and table rows. Inside an edited paragraph the changed words are marked: removed text struck through in red, new text underlined in green."
+        },
+        {
+          "q": "Is formatting compared?",
+          "a": "No. Bold, fonts, colours, images, headers, footers and comments are not part of the comparison, only the words. Tracked changes in either file are read as accepted."
+        },
+        {
+          "q": "How is this different from Word's own Compare?",
+          "a": "Word's Compare creates a new document with tracked changes and needs Word. This tool works in any browser, never uploads the files, and gives a readable report you can share or print."
+        }
+      ],
+      "ui": {
+        "original": "Original",
+        "revised": "Revised",
+        "dropTitle": "Drop a Word document here",
+        "addFile": "Choose DOCX file",
+        "hint": "One .docx file, up to 100 MB.",
+        "summary": "{changed} changed, {added} added, {removed} removed paragraphs ({same} unchanged)",
+        "identical": "The documents have the same text.",
+        "ignoreCase": "Ignore upper/lower case",
+        "ignoreSpace": "Ignore spacing",
+        "showSame": "Show unchanged paragraphs",
+        "note": "Compares the text, paragraph by paragraph, with changed words highlighted. Formatting, images, headers and footers are not compared.",
+        "download": "Download report (HTML)",
+        "changes": "Changes",
+        "addedLabel": "Added:",
+        "removedLabel": "Removed:",
+        "reportTitle": "Document comparison",
+        "originalIs": "Original: {name}",
+        "revisedIs": "Revised: {name}",
+        "truncated": "Showing the first {n} paragraphs; the report contains all of them.",
+        "err_wrong_format": "{name} isn't a Word document (DOCX).",
+        "err_legacy": "{name} is an older Word 97–2003 (.doc) file. Save it as .docx first.",
+        "err_encrypted": "{name} is password-protected. Remove the password in Word first.",
+        "err_corrupt": "{name} could not be read. It may be damaged."
+      }
     }
   }
 }
