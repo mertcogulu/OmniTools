@@ -5,7 +5,7 @@ import "../../globals.css";
 import { I18nProvider } from "@/components/layout/I18nProvider";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
-import { THEME_INIT_SCRIPT } from "@/components/layout/ThemeToggle";
+import { THEME_INIT_SCRIPT } from "@/components/layout/theme";
 import { LOCALES, LOCALE_INFO, isLocale } from "@/lib/i18n/config";
 import { getMessages } from "@/lib/i18n/messages";
 import { CONTENT_SECURITY_POLICY, IS_PRODUCTION_BUILD } from "@/lib/privacy/csp";
