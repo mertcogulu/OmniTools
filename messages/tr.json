@@ -20094,6 +20094,239 @@
         "sampleG1": "Planlama",
         "sampleG2": "Teslim"
       }
+    },
+    "pdf-to-jpg": {
+      "name": "PDF'den JPG'ye",
+      "short": "PDF sayfalarını seçtiğiniz çözünürlükte JPG resimlere dönüştürün.",
+      "metaTitle": "PDF'den JPG'ye — PDF sayfalarını JPG'ye dönüştürün, ücretsiz ve gizli",
+      "metaDescription": "PDF'in tüm sayfalarını veya yalnızca seçtiklerinizi 72, 150 veya 300 DPI JPG resimlere dönüştürün. PNG'den küçüktür ve her yerde kabul edilir. Tarayıcınızda çalışır: yükleme ve filigran yok.",
+      "keywords": [
+        "pdf jpg çevirme",
+        "pdf'den jpeg'e",
+        "pdf'yi jpg'ye dönüştür",
+        "pdf sayfasını resim yap",
+        "pdf resme çevir"
+      ],
+      "howTo": [
+        "Düğmeyle veya sürükleyerek bir PDF ekleyin.",
+        "Tüm sayfaları seçili bırakın veya gerekenleri seçin ve bir çözünürlük belirleyin.",
+        "“JPG'ye dönüştür”ü seçip resmi indirin. Birden çok sayfa tek bir ZIP arşivi olarak gelir."
+      ],
+      "faq": [
+        {
+          "q": "PDF'im yükleniyor mu?",
+          "a": "Hayır. PDF, Mozilla'nın açık kaynaklı PDF okuyucusu PDF.js ile doğrudan tarayıcınızda açılır. Hiçbir yere gönderilmez."
+        },
+        {
+          "q": "JPG mi PNG mi?",
+          "a": "JPG çok daha küçük dosya üretir; fotoğraf ve taramalara uygundur. PNG kayıpsızdır ve küçük yazıları ve çizgileri tam keskin tutar; bunun için PDF'den PNG'ye aracını kullanın."
+        },
+        {
+          "q": "Hangi çözünürlüğü seçmeliyim?",
+          "a": "Ekran için 72 DPI, belge ve slaytlar için 150 DPI, baskı için 300 DPI yeterlidir."
+        },
+        {
+          "q": "Neden ZIP dosyası geliyor?",
+          "a": "Birden çok sayfa dönüştürdüğünüzde resimler tek bir ZIP arşivinde toplanır; her biri sayfa numarasıyla adlandırılır."
+        }
+      ],
+      "ui": {
+        "action": "JPG'ye dönüştür",
+        "resultTitle": "Görselleriniz hazır",
+        "gridHint": "Seçili sayfaların her biri bir görsele dönüştürülür.",
+        "blocked": "Dönüştürmek için en az bir sayfa seçin.",
+        "suffix": "gorseller"
+      }
+    },
+    "pdf-text-search": {
+      "name": "PDF'de metin arama",
+      "short": "Bir kelime veya ifadenin PDF'de geçtiği her yeri sayfa sayfa bulun.",
+      "metaTitle": "PDF'de metin ara — her sayfada kelime bulun, ücretsiz ve gizli",
+      "metaDescription": "PDF'de kelime veya ifade arayın; her eşleşmeyi sayfası, satırı ve çevresindeki metinle görün. Aksanları yok sayın, büyük/küçük harf veya tam kelime seçin, sonuçları CSV olarak indirin. Yükleme yok.",
+      "keywords": [
+        "pdf'de metin arama",
+        "pdf'de kelime bul",
+        "pdf anahtar kelime arama",
+        "pdf içinde arama",
+        "pdf'de tümünü bul"
+      ],
+      "howTo": [
+        "Bir PDF ekleyin; metni sayfa sayfa okunur.",
+        "Aradığınızı yazın ve gereken seçenekleri işaretleyin.",
+        "Eşleşmeleri sayfa sayfa inceleyin, kopyalayın veya CSV indirin."
+      ],
+      "faq": [
+        {
+          "q": "PDF'im yükleniyor mu?",
+          "a": "Hayır. PDF, Mozilla'nın açık kaynaklı PDF okuyucusu PDF.js ile doğrudan tarayıcınızda açılır. Hiçbir yere gönderilmez."
+        },
+        {
+          "q": "Taranmış PDF'de neden sonuç çıkmıyor?",
+          "a": "Taramalar metin katmanı olmayan sayfa resimleridir; aranacak kelime yoktur. Araç, PDF'de metin olmadığında bunu söyler."
+        },
+        {
+          "q": "“Aksanları yok say” ne yapar?",
+          "a": "İşaretli harfleri düz hâliyle eşler; “kadikoy” araması “Kadıköy”ü, “sube” araması “şube”yi bulur."
+        },
+        {
+          "q": "Bir sınır var mı?",
+          "a": "En fazla 5.000 eşleşme toplanır; sayfada ilk 1.000'i gösterilir, CSV'de hepsi bulunur."
+        }
+      ],
+      "ui": {
+        "dropTitle": "PDF'i buraya bırakın",
+        "addFile": "PDF seç",
+        "hint": "Bir PDF, en fazla 200 MB.",
+        "reading": "PDF açılıyor…",
+        "pages": "Sayfa: {n}",
+        "failed": "Bir şeyler ters gitti. Yeniden deneyin veya daha küçük bir dosya deneyin.",
+        "err_out_of_memory": "Tarayıcınızın belleği yetmedi. Daha küçük bir dosya deneyin.",
+        "err_output_too_large": "Sonuç tarayıcınız için çok büyük olurdu. Daha küçük bir dosya deneyin.",
+        "readingPages": "Metin okunuyor: {total} sayfanın {done}. sayfası…",
+        "query": "Aranacak",
+        "matchCase": "Büyük/küçük harf duyarlı",
+        "wholeWord": "Yalnızca tam kelimeler",
+        "ignoreAccents": "Aksanları yok say (é = e, ı = i)",
+        "noText": "Bu PDF'de metin katmanı yok (taranmış olabilir), bu yüzden aranacak bir şey yok.",
+        "found": "{pages} sayfada {n} eşleşme",
+        "none": "Eşleşme yok.",
+        "truncated": "Yalnızca ilk {n} eşleşme listeleniyor.",
+        "onPages": "Sayfalar:",
+        "results": "Eşleşmeler",
+        "pageLine": "Sayfa {page}, satır {line}",
+        "moreInCsv": "{n} eşleşme daha CSV dosyasında.",
+        "colPage": "Sayfa",
+        "colLine": "Satır",
+        "colMatch": "Eşleşme",
+        "colContext": "Bağlam"
+      }
+    },
+    "pdf-page-thumbnails": {
+      "name": "PDF sayfa küçük resimleri",
+      "short": "PDF'in tüm sayfalarını tek bir resimde bir bakışta görün: küçük resimlerden oluşan bir genel bakış sayfası.",
+      "metaTitle": "PDF sayfa küçük resimleri — tüm sayfalar tek resimde, PNG veya JPG",
+      "metaDescription": "PDF'in genel bakış resmini oluşturun: her sayfa ızgarada numaralı bir küçük resim olarak, PNG veya JPG kaydedilir. Sütun, boyut ve sayfa başına sayfa sayısını seçin. Tarayıcıda çalışır, yükleme yok.",
+      "keywords": [
+        "pdf küçük resimler",
+        "pdf genel bakış sayfası",
+        "pdf sayfa önizleme",
+        "pdf sayfalarını tek resim yap",
+        "pdf önizleme resmi"
+      ],
+      "howTo": [
+        "Bir PDF ekleyin.",
+        "Sütun sayısını, küçük resim boyutunu, resim başına sayfa sayısını ve biçimi seçin.",
+        "Görseli oluşturup indirin; uzun PDF'ler ZIP içinde birkaç resim verir."
+      ],
+      "faq": [
+        {
+          "q": "PDF'im yükleniyor mu?",
+          "a": "Hayır. PDF, Mozilla'nın açık kaynaklı PDF okuyucusu PDF.js ile doğrudan tarayıcınızda açılır. Hiçbir yere gönderilmez."
+        },
+        {
+          "q": "Ne işe yarar?",
+          "a": "Bir belgenin düzenini bir bakışta kontrol etmeye, sunumun genel görünümünü paylaşmaya veya yazdırmadan önce gereken sayfayı bulmaya."
+        },
+        {
+          "q": "Uzun PDF'ler neden birkaç resme bölünüyor?",
+          "a": "Çok büyük tek bir resim tarayıcıların çizebileceğini aşabilir; bu yüzden sayfalar 12 ile 96 sayfalık resimlere dağıtılır."
+        },
+        {
+          "q": "Küçük resimler okunacak kadar net mi?",
+          "a": "Genel bakış içindir. Okunabilir sayfalar için PDF'den PNG'ye veya PDF'den JPG'ye araçlarını kullanın."
+        }
+      ],
+      "ui": {
+        "dropTitle": "PDF'i buraya bırakın",
+        "addFile": "PDF seç",
+        "hint": "Bir PDF, en fazla 200 MB.",
+        "reading": "PDF açılıyor…",
+        "pages": "Sayfa: {n}",
+        "failed": "Bir şeyler ters gitti. Yeniden deneyin veya daha küçük bir dosya deneyin.",
+        "err_out_of_memory": "Tarayıcınızın belleği yetmedi. Resim başına daha az sayfa veya daha küçük boyut deneyin.",
+        "err_output_too_large": "Resim tarayıcınız için çok büyük olurdu. Resim başına daha az sayfa veya daha küçük boyut deneyin.",
+        "columns": "Sütun",
+        "size": "Küçük resim boyutu",
+        "small": "Küçük ({px} px)",
+        "medium": "Orta ({px} px)",
+        "large": "Büyük ({px} px)",
+        "perSheet": "Resim başına sayfa",
+        "perSheetN": "{n} sayfa",
+        "format": "Biçim",
+        "labels": "Sayfa numaraları",
+        "title": "Üstte dosya adı",
+        "willMake": "{n} resim oluşturulacak.",
+        "make": "Küçük resim görseli oluştur",
+        "drawing": "{total} sayfanın {done}. sayfası çiziliyor…",
+        "ready": "Hazır: {n} resim",
+        "download": "Resmi indir",
+        "downloadZip": "Resimleri indir (ZIP)",
+        "preview": "İlk resmin önizlemesi",
+        "previewAlt": "PDF sayfalarının küçük resimleri",
+        "sheetRange": "{total} sayfanın {from}–{to} arası"
+      }
+    },
+    "extract-pdf-images": {
+      "name": "PDF'den resim çıkarma",
+      "short": "PDF içindeki resimleri ayrı PNG veya JPG dosyaları olarak kaydedin.",
+      "metaTitle": "PDF'den resim çıkar — her resmi PNG veya JPG olarak kaydedin, ücretsiz",
+      "metaDescription": "PDF'e gömülü fotoğrafları, logoları ve çizimleri özgün piksel boyutunda çıkarın. Çok küçük resimleri ve kopyaları atlayın, önizleyin, tek tek veya ZIP olarak indirin. Yükleme yok.",
+      "keywords": [
+        "pdf'den resim çıkarma",
+        "pdf resim ayıklayıcı",
+        "pdf'deki resimleri kaydet",
+        "pdf'den fotoğraf alma",
+        "pdf'yi resimlere ayır"
+      ],
+      "howTo": [
+        "Bir PDF ekleyin.",
+        "PNG veya JPG seçin; küçük resimlerin ve kopyaların atlanıp atlanmayacağını belirleyin.",
+        "Çıkarın, resimleri önizleyin ve tek tek veya ZIP olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "PDF'im yükleniyor mu?",
+          "a": "Hayır. PDF, Mozilla'nın açık kaynaklı PDF okuyucusu PDF.js ile doğrudan tarayıcınızda açılır. Hiçbir yere gönderilmez."
+        },
+        {
+          "q": "Resimler tam kalitede mi kaydediliyor?",
+          "a": "PDF'de saklanan piksel boyutunda kaydedilir. PNG bu pikselleri birebir korur; JPG daha küçüktür ama yeniden sıkıştırılır."
+        },
+        {
+          "q": "Neden bazı resimler eksik?",
+          "a": "Vektör çizimler ve metin resim değildir, bu yüzden çıkarılmaz. Çok büyük resimler (50 megapikselden fazla) tarayıcı belleğini korumak için atlanır."
+        },
+        {
+          "q": "Aynı logo neden tekrar edilmiyor?",
+          "a": "“Kopyaları atla” açıkken birebir aynı resimler, birçok sayfada geçse de bir kez kaydedilir."
+        }
+      ],
+      "ui": {
+        "dropTitle": "PDF'i buraya bırakın",
+        "addFile": "PDF seç",
+        "hint": "Bir PDF, en fazla 200 MB.",
+        "reading": "PDF açılıyor…",
+        "pages": "Sayfa: {n}",
+        "failed": "Bir şeyler ters gitti. Yeniden deneyin veya daha küçük bir dosya deneyin.",
+        "err_out_of_memory": "Tarayıcınızın belleği yetmedi. Daha küçük bir dosya deneyin.",
+        "err_output_too_large": "Sonuç tarayıcınız için çok büyük olurdu. Daha küçük bir dosya deneyin.",
+        "format": "Resimleri şu biçimde kaydet",
+        "fmtPng": "PNG (kayıpsız, saydamlığı korur)",
+        "fmtJpg": "JPG (daha küçük dosya, beyaz arka plan)",
+        "skipSmall": "Çok küçük resimleri atla (32 px altı)",
+        "unique": "Kopyaları atla",
+        "extract": "Resimleri çıkar",
+        "scanning": "Resimler aranıyor: {total} sayfanın {done}. sayfası…",
+        "foundImages": "{n} resim bulundu",
+        "noImages": "Bu PDF'de resim bulunamadı.",
+        "skippedInfo": "Atlanan: {small} küçük, {dupes} kopya",
+        "downloadAll": "Tümünü indir (ZIP, {size})",
+        "download": "Resmi indir",
+        "imageAlt": "{page}. sayfadan resim, {w} × {h} piksel",
+        "imageInfo": "Sayfa {page} · {w} × {h}",
+        "save": "Kaydet",
+        "moreInZip": "{n} resim daha ZIP dosyasında."
+      }
     }
   }
 }

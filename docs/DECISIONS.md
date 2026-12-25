@@ -1377,6 +1377,28 @@ T441 `cornell-notes-template`, T444 `printable-calendar`.
   progress and group/phase are optional; comma, semicolon and tab are detected. Rows without a name or
   valid ISO dates are skipped and counted. Up to 150 tasks.
 
+## D-105 — PDF to JPG, text search, page thumbnails and image extraction (2026-12-25)
+
+**Tools:** T027 `pdf-to-jpg`, T029 `extract-pdf-images`, T032 `pdf-page-thumbnails`, T033 `pdf-text-search`.
+
+- **PDF to JPG** is a mode of the shared page tool, next to PDF to PNG: same page selection, DPI
+  choices and ZIP naming; pages are drawn on white and encoded at JPEG quality 0.92.
+- **Text search** reads each page's text with PDF.js once, then searches in memory as the user
+  types. Matching folds case (dotted İ to i) and, by default, accents (é → e, ı → i) character by
+  character with a map back to the original text, so results show the real words with 60 characters
+  of context. Whole-word matching uses Unicode letters and digits. At most 5000 matches are kept; the
+  page lists 1000 and the CSV has all. A PDF without a text layer is reported as such.
+- **Page thumbnails** draw each page to fit a square cell (160, 240 or 360 px) and compose sheets of
+  12–96 pages on a canvas with page numbers and the file name, as PNG or JPG; several sheets come as a
+  ZIP. Splitting keeps each canvas within browser limits.
+- **Image extraction** walks each page's operator list and takes the image objects PDF.js has
+  already decoded (ImageBitmap or raw 1-bit, RGB or RGBA pixels), so every filter PDF.js supports
+  works and soft masks become transparency. Images are re-encoded at their stored pixel size as PNG
+  (exact pixels) or JPG (on white); original JPEG bytes are not passed through. Images under 32 px and
+  exact duplicates (SHA-256 of the encoded image) can be skipped; images over 50 megapixels are skipped.
+- **Registry.** Outputs with several formats are written `.png/.jpg/.zip` so the tool page shows
+  "PNG/JPG/ZIP"; the printable tools from D-102 to D-104 now list `.pdf` without an English note.
+
 ## D-106 — Values used by Server Components never come from "use client" modules (2026-12-25)
 The rare React error #418 behind D-037 had one cause. The root layouts imported
 `THEME_INIT_SCRIPT` from `ThemeToggle.tsx`, a `"use client"` module. A Server Component that
@@ -1391,4 +1413,5 @@ The theme constants now live in `components/layout/theme.ts`, which has no `"use
 An end-to-end test checks that the page data carries the script as text, and the theme test fails
 on any page error during reload. Rule: a constant, helper or type value that Server Components
 need goes in a plain module; `"use client"` modules export only what client code renders or calls.
+
 

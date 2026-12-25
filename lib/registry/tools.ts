@@ -393,6 +393,62 @@ export const TOOLS: readonly ToolDefinition[] = [
   },
 
   {
+    id: "T027",
+    slug: "pdf-to-jpg",
+    category: "pdf-conversion",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/pdf-inspect.spec.ts
+    icon: "ImageDown",
+    input: SINGLE_PDF,
+    output: { type: "file", mimeType: "image/jpeg", extension: ".jpg" },
+    engine: { ...PDFJS_ENGINE, library: "PDF.js 6.5 · pdf-lib 1.17.1 (checks) · fflate 0.8.4", license: "Apache-2.0 · MIT · MIT" },
+    related: ["pdf-to-png", "jpg-to-pdf", "pdf-page-thumbnails", "extract-pdf-images"],
+    tests: ["tests/unit/pdf-convert.test.ts", "tests/e2e/pdf-inspect.spec.ts"],
+  },
+  {
+    id: "T029",
+    slug: "extract-pdf-images",
+    category: "pdf-conversion",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/pdf-inspect.spec.ts
+    icon: "Images",
+    input: SINGLE_PDF,
+    output: { type: "file", mimeType: "image/png", extension: ".png/.jpg/.zip" },
+    engine: { ...PDFJS_ENGINE, library: "PDF.js 6.5 · fflate 0.8.4", license: "Apache-2.0 · MIT" },
+    related: ["pdf-to-png", "pdf-to-jpg", "remove-pdf-metadata", "compress-png"],
+    tests: ["tests/e2e/pdf-inspect.spec.ts"],
+  },
+  {
+    id: "T032",
+    slug: "pdf-page-thumbnails",
+    category: "pdf-conversion",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/pdf-inspect.spec.ts
+    icon: "GalleryThumbnails",
+    input: SINGLE_PDF,
+    output: { type: "file", mimeType: "image/png", extension: ".png/.jpg/.zip" },
+    engine: { ...PDFJS_ENGINE, library: "PDF.js 6.5 · fflate 0.8.4", license: "Apache-2.0 · MIT" },
+    related: ["pdf-to-png", "pdf-to-jpg", "reorder-pdf-pages", "extract-pdf-pages"],
+    tests: ["tests/unit/pdf-inspect.test.ts", "tests/e2e/pdf-inspect.spec.ts"],
+  },
+  {
+    id: "T033",
+    slug: "pdf-text-search",
+    category: "pdf-conversion",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/pdf-inspect.spec.ts
+    icon: "FileSearch",
+    input: SINGLE_PDF,
+    output: { type: "file", mimeType: "text/csv", extension: ".csv" },
+    engine: PDFJS_ENGINE,
+    related: ["pdf-to-text", "extract-pdf-links", "find-and-replace-text", "word-counter"],
+    tests: ["tests/unit/pdf-inspect.test.ts", "tests/e2e/pdf-inspect.spec.ts"],
+  },
+  {
     id: "T034",
     slug: "jpg-to-pdf",
     category: "pdf-conversion",
@@ -2751,7 +2807,7 @@ export const TOOLS: readonly ToolDefinition[] = [
     privacyVerified: true, // tests/e2e/planners.spec.ts
     icon: "CalendarRange",
     input: { type: "none", maxCount: 1 },
-    output: { type: "file", mimeType: "application/pdf", extension: ".pdf (browser print)" },
+    output: { type: "file", mimeType: "application/pdf", extension: ".pdf" },
     engine: { library: "Tulyra printable sheets (browser print, Intl)", license: "Own code (project license)", worker: false },
     related: ["daily-task-checklist", "printable-calendar", "habit-tracker"],
     tests: ["tests/unit/planner.test.ts", "tests/e2e/planners.spec.ts"],
@@ -2765,7 +2821,7 @@ export const TOOLS: readonly ToolDefinition[] = [
     privacyVerified: true, // tests/e2e/planners.spec.ts
     icon: "SquareCheckBig",
     input: { type: "none", maxCount: 1 },
-    output: { type: "file", mimeType: "application/pdf", extension: ".pdf (browser print)" },
+    output: { type: "file", mimeType: "application/pdf", extension: ".pdf" },
     engine: { library: "Tulyra printable sheets (browser print, Intl)", license: "Own code (project license)", worker: false },
     related: ["weekly-planner", "habit-tracker", "pomodoro-timer"],
     tests: ["tests/unit/planner.test.ts", "tests/e2e/planners.spec.ts"],
@@ -2779,7 +2835,7 @@ export const TOOLS: readonly ToolDefinition[] = [
     privacyVerified: true, // tests/e2e/planners.spec.ts
     icon: "CalendarCheck2",
     input: { type: "none", maxCount: 1 },
-    output: { type: "file", mimeType: "application/pdf", extension: ".pdf (browser print)" },
+    output: { type: "file", mimeType: "application/pdf", extension: ".pdf" },
     engine: { library: "Tulyra printable sheets (browser print, Intl)", license: "Own code (project license)", worker: false },
     related: ["daily-task-checklist", "weekly-planner", "printable-calendar"],
     tests: ["tests/unit/planner.test.ts", "tests/e2e/planners.spec.ts"],
@@ -2793,7 +2849,7 @@ export const TOOLS: readonly ToolDefinition[] = [
     privacyVerified: true, // tests/e2e/planners.spec.ts
     icon: "NotebookTabs",
     input: { type: "none", maxCount: 1 },
-    output: { type: "file", mimeType: "application/pdf", extension: ".pdf (browser print)" },
+    output: { type: "file", mimeType: "application/pdf", extension: ".pdf" },
     engine: { library: "Tulyra printable sheets (browser print, Intl)", license: "Own code (project license)", worker: false },
     related: ["printable-lined-paper", "printable-graph-paper", "flashcard-editor"],
     tests: ["tests/unit/planner.test.ts", "tests/e2e/planners.spec.ts"],
@@ -2807,7 +2863,7 @@ export const TOOLS: readonly ToolDefinition[] = [
     privacyVerified: true, // tests/e2e/planners.spec.ts
     icon: "CalendarDays",
     input: { type: "none", maxCount: 1 },
-    output: { type: "file", mimeType: "application/pdf", extension: ".pdf (browser print)" },
+    output: { type: "file", mimeType: "application/pdf", extension: ".pdf" },
     engine: { library: "Tulyra printable sheets (browser print, Intl)", license: "Own code (project license)", worker: false },
     related: ["weekly-planner", "habit-tracker", "printable-graph-paper"],
     tests: ["tests/unit/planner.test.ts", "tests/e2e/planners.spec.ts"],
@@ -2821,7 +2877,7 @@ export const TOOLS: readonly ToolDefinition[] = [
     privacyVerified: true, // tests/e2e/boards.spec.ts
     icon: "ChartGantt",
     input: { type: "text", maxChars: 2_000_000 },
-    output: { type: "file", mimeType: "image/svg+xml", extension: ".svg, .png, .csv, .pdf (browser print)" },
+    output: { type: "file", mimeType: "image/svg+xml", extension: ".svg/.png/.csv/.pdf" },
     engine: { library: "Tulyra timeline layout and SVG Gantt chart", license: "Own code (project license)", worker: false },
     related: ["kanban-board", "printable-calendar", "weekly-planner"],
     tests: ["tests/unit/board.test.ts", "tests/e2e/boards.spec.ts"],
@@ -2835,7 +2891,7 @@ export const TOOLS: readonly ToolDefinition[] = [
     privacyVerified: true, // tests/e2e/boards.spec.ts
     icon: "SquareKanban",
     input: { type: "text", maxChars: 2_000_000 },
-    output: { type: "file", mimeType: "application/json", extension: ".json, .md" },
+    output: { type: "file", mimeType: "application/json", extension: ".json/.md" },
     engine: { library: "Tulyra Kanban board (JSON and Markdown checklists)", license: "Own code (project license)", worker: false },
     related: ["project-timeline-maker", "daily-task-checklist", "flashcard-editor"],
     tests: ["tests/unit/board.test.ts", "tests/e2e/boards.spec.ts"],
@@ -2849,7 +2905,7 @@ export const TOOLS: readonly ToolDefinition[] = [
     privacyVerified: true, // tests/e2e/resume-invoice.spec.ts
     icon: "FileUser",
     input: { type: "none", maxCount: 1 },
-    output: { type: "file", mimeType: "application/pdf", extension: ".pdf (browser print), .json" },
+    output: { type: "file", mimeType: "application/pdf", extension: ".pdf/.json" },
     engine: { library: "Tulyra printable documents (browser print)", license: "Own code (project license)", worker: false },
     related: ["invoice-template-builder", "cornell-notes-template", "word-counter"],
     tests: ["tests/unit/resume.test.ts", "tests/e2e/resume-invoice.spec.ts"],
@@ -2863,7 +2919,7 @@ export const TOOLS: readonly ToolDefinition[] = [
     privacyVerified: true, // tests/e2e/resume-invoice.spec.ts
     icon: "Receipt",
     input: { type: "none", maxCount: 1 },
-    output: { type: "file", mimeType: "application/pdf", extension: ".pdf (browser print), .json" },
+    output: { type: "file", mimeType: "application/pdf", extension: ".pdf/.json" },
     engine: { library: "Tulyra invoice arithmetic (exact decimals) and printable documents", license: "Own code (project license)", worker: false },
     related: ["resume-template-builder", "vat-calculator", "discount-calculator"],
     tests: ["tests/unit/invoice.test.ts", "tests/e2e/resume-invoice.spec.ts"],
