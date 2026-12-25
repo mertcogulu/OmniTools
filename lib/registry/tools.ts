@@ -1109,6 +1109,13 @@ export const TOOLS: readonly ToolDefinition[] = [
     output: { type: "file", mimeType: "image/png", extension: ".png" },
     tests: ["tests/unit/audio.test.ts", "tests/e2e/audio-more.spec.ts"],
   },
+  {
+    ...audioTool("T174", "edit-audio-metadata", "Tags", ["mp3", "flac", "wav"], ["audio-waveform-viewer", "trim-audio", "mp3-to-wav", "normalize-volume"]),
+    privacyVerified: true, // tests/e2e/audio-tags.spec.ts
+    output: { type: "file", mimeType: "audio/mpeg", extension: ".mp3/.flac/.wav" },
+    engine: { library: "Tulyra audio tag editor (ID3v2, FLAC, RIFF INFO)", license: "Own code (project license)", worker: false },
+    tests: ["tests/unit/audio-tags.test.ts", "tests/e2e/audio-tags.spec.ts"],
+  },
   audioTool("T168", "remove-audio-silence", "VolumeX", ANY_AUDIO, ["trim-audio", "normalize-volume", "fade-audio-in-and-out", "merge-audio"]),
   {
     ...audioTool("T162", "merge-audio", "Merge", ANY_AUDIO, ["trim-audio", "fade-audio-in-and-out", "normalize-volume", "remove-audio-silence"]),

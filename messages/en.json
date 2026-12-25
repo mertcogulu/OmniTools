@@ -21644,6 +21644,76 @@
         "err_too_long": "This audio is too long to edit in the browser. The limit is about 20 minutes of 48 kHz stereo (longer in mono or at lower rates).",
         "err_decode": "Your browser couldn't decode this file. It may be damaged, or use a codec your browser doesn't support."
       }
+    },
+    "edit-audio-metadata": {
+      "name": "Edit audio metadata",
+      "short": "Change the title, artist, album, cover and other tags of MP3, FLAC and WAV files.",
+      "metaTitle": "Edit audio tags — MP3 ID3, FLAC and WAV metadata editor, free",
+      "metaDescription": "Edit the title, artist, album, year, track, genre, comment and cover art of MP3, FLAC and WAV files. Only the tags change; the audio is copied untouched. No upload.",
+      "keywords": [
+        "edit mp3 tags",
+        "id3 tag editor",
+        "audio metadata editor",
+        "change album art",
+        "flac tag editor"
+      ],
+      "howTo": [
+        "Choose an MP3, FLAC or WAV file; its current tags are filled in.",
+        "Edit the fields, and add, replace or remove the cover picture.",
+        "Choose “Save tags” and download the file."
+      ],
+      "faq": [
+        {
+          "q": "Is my audio uploaded?",
+          "a": "No. The file is read and rewritten in your browser. Nothing is sent anywhere."
+        },
+        {
+          "q": "Does saving change the sound?",
+          "a": "No. Only the tag part of the file is rewritten; the audio bytes are copied exactly, so there is no re-encoding and no quality loss."
+        },
+        {
+          "q": "Which tag formats are written?",
+          "a": "MP3 gets an ID3v2.3 tag (ID3v2.4 when the file already had one), which phones, music apps and Windows read. An old ID3v1 tag at the end is removed. FLAC gets Vorbis comments and a front-cover picture block; WAV gets a LIST/INFO chunk."
+        },
+        {
+          "q": "Are other tags kept?",
+          "a": "Yes, as far as possible: lyrics, other pictures and other ID3 frames, extra Vorbis comments such as ReplayGain, and other INFO fields are copied. Tags in rare old formats (ID3v2.2 or unsynchronised tags) are converted, and their extra frames are not kept."
+        },
+        {
+          "q": "Why can't I add a cover to a WAV file?",
+          "a": "WAV's standard INFO tags have no field for pictures, and players don't agree on another way. Convert to FLAC if you need cover art with lossless audio."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Drop an audio file here",
+        "addFile": "Choose audio file",
+        "hint": "One MP3, FLAC or WAV file, up to 100 MB.",
+        "formats": "MP3, FLAC or WAV",
+        "reading": "Decoding the audio…",
+        "found": "Tags found: {tags}.",
+        "foundNone": "This file has no tags yet.",
+        "field_title": "Title",
+        "field_artist": "Artist",
+        "field_album": "Album",
+        "field_year": "Year",
+        "field_track": "Track",
+        "field_genre": "Genre",
+        "field_comment": "Comment",
+        "cover": "Cover picture",
+        "coverAlt": "Current cover picture",
+        "noCover": "No cover picture",
+        "addCover": "Add cover (JPEG or PNG)",
+        "replaceCover": "Replace cover",
+        "removeCover": "Remove cover",
+        "coverInvalid": "Choose a JPEG or PNG image up to 10 MB.",
+        "wavNoCover": "WAV files can't hold a cover picture in their standard tags.",
+        "make": "Save tags",
+        "clearAll": "Clear all tags",
+        "audioUntouched": "Only the tags are rewritten; the audio is copied unchanged.",
+        "ready": "Tagged file ready ({size})",
+        "download": "Download WAV",
+        "err_corrupt": "This file looks damaged: its tags or structure can't be read."
+      }
     }
   }
 }

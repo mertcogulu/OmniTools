@@ -111,10 +111,11 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **MP3 to WAV, trim audio, fade in and out, reverse audio, stereo to mono, normalize volume, change sample rate** | ✅ released |
 | **Test tone generator, audio waveform viewer, merge audio, remove audio silence** | ✅ released |
 | **Adjust audio speed, adjust audio pitch, audio spectrum viewer** | ✅ released |
+| **Edit audio metadata (MP3, FLAC, WAV tags and cover art)** | ✅ released |
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **358** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **142**.
+Released tools: **359** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **141**.
 
 | Tool | What it does |
 |---|---|

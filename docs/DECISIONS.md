@@ -1486,3 +1486,29 @@ Own code in `tools/audio/dsp.ts`, no new dependency.
   average power spectrum, and the strongest frequency with parabolic interpolation between bins.
   The spectrogram downloads as an 800 × 320 PNG.
 
+## D-111 — Edit audio metadata (2026-12-25)
+
+**Tool:** T174 `edit-audio-metadata`. Own code in `tools/audio/tags.ts`, no new dependency.
+
+- **Tags only.** The tool rewrites the tag part of the file and copies the audio bytes exactly: no
+  decoding, no re-encoding, no quality loss. Seven fields (title, artist, album, year, track, genre,
+  comment) and a front-cover picture (JPEG or PNG, up to 10 MB).
+- **MP3:** reads ID3v2.2, 2.3 and 2.4 (tag-level and frame-level unsynchronisation, extended
+  headers, Latin-1/UTF-16/UTF-8 text, numeric ID3v1 genres) and ID3v1 as a fallback. Writes ID3v2.3,
+  the version every phone, music app and Windows reads (Latin-1 text, UTF-16 with BOM when needed),
+  or ID3v2.4 with UTF-8 when the file already had 2.4. Other frames (lyrics, other pictures,
+  chapters…) are copied when the tag is the same version and not unsynchronised; ID3v2.2 and
+  unsynchronised tags are rare, and their extra frames are not kept. Compressed or encrypted frames
+  are not read. A trailing ID3v1 tag is removed, because it could only hold stale, truncated text.
+- **FLAC:** Vorbis comments (TITLE, ARTIST, ALBUM, DATE, TRACKNUMBER, GENRE, COMMENT; DESCRIPTION and
+  YEAR are read too) and a type-3 PICTURE block with the image size. STREAMINFO stays first, other
+  blocks and other comments (ReplayGain…) and the vendor string are kept, old padding is replaced by
+  1 KB.
+- **WAV:** a LIST/INFO chunk (INAM, IART, IPRD, ICRD, ITRK, IGNR, ICMT) in UTF-8, read as UTF-8 or
+  Latin-1; other INFO entries are kept and the RIFF size is updated. WAV has no standard cover field,
+  and the page says so. Ogg files are not offered: rewriting their comment header means repaging
+  the stream and recomputing every page checksum.
+- **Verification.** Unit tests round-trip every format; files written by the tool were read back by
+  macOS `afinfo` (CoreAudio) with all fields, including Turkish characters, and a real FLAC still
+  decoded to its full length.
+
