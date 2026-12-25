@@ -38,6 +38,33 @@ async function look(page: Page, bytes: Buffer, type: string, times: number[], po
   );
 }
 
+/** How many nearly white pixels a region of the frame at `t` seconds has. */
+async function whiteIn(page: Page, bytes: Buffer, t: number, r: { x: number; y: number; width: number; height: number }) {
+  return page.evaluate(
+    async ({ data, t, r }) => {
+      const v = document.createElement("video");
+      v.muted = true;
+      v.src = URL.createObjectURL(new Blob([new Uint8Array(data)], { type: "video/webm" }));
+      await new Promise((resolve, reject) => {
+        v.onloadeddata = resolve;
+        v.onerror = () => reject(new Error(v.error?.message));
+      });
+      await new Promise((resolve) => {
+        v.onseeked = resolve;
+        v.currentTime = t;
+      });
+      const c = new OffscreenCanvas(v.videoWidth, v.videoHeight);
+      const ctx = c.getContext("2d")!;
+      ctx.drawImage(v, 0, 0);
+      const d = ctx.getImageData(r.x, r.y, r.width, r.height).data;
+      let n = 0;
+      for (let i = 0; i < d.length; i += 4) if (d[i] > 200 && d[i + 1] > 200 && d[i + 2] > 200) n++;
+      return n;
+    },
+    { data: Array.from(bytes), t, r },
+  );
+}
+
 const canEncode = (page: Page, codec: string) => page.evaluate(async (codec) => !!(await VideoEncoder.isConfigSupported({ codec, width: 160, height: 120, bitrate: 300_000 })).supported, codec);
 const canDecode = (page: Page, codec: string) => page.evaluate(async (codec) => !!(await VideoDecoder.isConfigSupported({ codec })).supported, codec);
 const lines = (page: Page) => page.getByTestId("transcode-line").allTextContents();
@@ -212,6 +239,70 @@ test.describe("Re-encoding video", () => {
     expect(seen.duration).toBeCloseTo(2.07, 1);
     expect(near(seen.colours[0][0], RED, 60)).toBe(true);
     expect(near(seen.colours[1][0], BLUE, 60)).toBe(true);
+  });
+
+  test("Add watermark puts a logo in the chosen corner at full opacity, shown on the preview first", async ({ page }) => {
+    await page.goto("/en/tools/add-video-watermark/");
+    await page.getByTestId("file-input").setInputFiles(fixture("video/clip-vp9-opus.webm"));
+    await expect(page.getByTestId("transcode-run")).toBeDisabled();
+    await page.getByTestId("mark-kind-image").check();
+    const logo = await page.evaluate(() => {
+      const c = document.createElement("canvas");
+      c.width = 100;
+      c.height = 50;
+      const ctx = c.getContext("2d")!;
+      ctx.fillStyle = "rgb(0,200,0)";
+      ctx.fillRect(0, 0, 100, 50);
+      return c.toDataURL("image/png").split(",")[1];
+    });
+    await page.getByTestId("mark-image").setInputFiles({ name: "logo.png", mimeType: "image/png", buffer: Buffer.from(logo, "base64") });
+    await page.getByTestId("mark-size-large").check();
+    await page.getByTestId("mark-opacity").fill("100");
+    await expect(page.getByTestId("spot-br")).toBeChecked();
+    await expect(page.getByTestId("overlay-preview")).toBeVisible();
+    await page.getByTestId("transcode-run").click();
+    const { path, name } = await downloadResult(page, "marked.webm");
+    expect(name).toBe("clip-vp9-opus-watermarked.webm");
+    // 30 % of 160 px wide (48 × 24), 5 px from the bottom-right corner.
+    const seen = await look(page, readFileSync(path), "video/webm", [0.3, 1.5], [[131, 103], [2, 2], [100, 103]]);
+    expect(near(seen.colours[0][0], [0, 200, 0], 60)).toBe(true);
+    expect(near(seen.colours[1][0], [0, 200, 0], 60)).toBe(true);
+    expect(near(seen.colours[0][1], RED, 60)).toBe(true);
+    expect(near(seen.colours[0][2], RED, 60)).toBe(true);
+  });
+
+  test("Add watermark writes text at the top centre", async ({ page }) => {
+    await page.goto("/en/tools/add-video-watermark/");
+    await page.getByTestId("file-input").setInputFiles(fixture("video/clip-vp9-opus.webm"));
+    await page.getByTestId("mark-text").fill("TULYRA TULYRA");
+    await page.getByTestId("mark-size-large").check();
+    await page.getByTestId("mark-opacity").fill("100");
+    await page.getByTitle("Top centre").click();
+    await expect(page.getByTestId("spot-tc")).toBeChecked();
+    await page.getByTestId("transcode-run").click();
+    const { path } = await downloadResult(page, "text.webm");
+    const white = await whiteIn(page, readFileSync(path), 1.5, { x: 20, y: 4, width: 120, height: 14 });
+    expect(white).toBeGreaterThan(20);
+    expect(await whiteIn(page, readFileSync(path), 1.5, { x: 20, y: 95, width: 120, height: 20 })).toBe(0);
+  });
+
+  test("Add subtitles burns each line in for its time only", async ({ page }) => {
+    await page.goto("/en/tools/add-subtitles-to-video/");
+    await page.getByTestId("file-input").setInputFiles(fixture("video/clip-vp9-opus.webm"));
+    await page.getByTestId("subs-file").setInputFiles({ name: "notes.txt", mimeType: "text/plain", buffer: Buffer.from("just some notes") });
+    await expect(page.getByTestId("subs-error")).toHaveText("No subtitle lines were found in this file. Choose an .srt or .vtt file.");
+    const srt = "1\n00:00:00,200 --> 00:00:01,000\nHELLO WORLD\n\n2\n00:00:01,800 --> 00:00:02,000\n<b>END</b>\n";
+    await page.getByTestId("subs-file").setInputFiles({ name: "clip.srt", mimeType: "application/x-subrip", buffer: Buffer.from(srt) });
+    await expect(page.getByTestId("subs-summary")).toHaveText("Subtitle lines: 2, from 0:00.2 to 0:02.0.");
+    await page.getByTestId("subs-size-large").check();
+    await expect(page.getByTestId("overlay-preview")).toBeVisible();
+    await page.getByTestId("transcode-run").click();
+    const { path, name } = await downloadResult(page, "subbed.webm");
+    expect(name).toBe("clip-vp9-opus-subtitled.webm");
+    const out = readFileSync(path);
+    const band = { x: 20, y: 98, width: 120, height: 16 };
+    expect(await whiteIn(page, out, 0.5, band)).toBeGreaterThan(20);
+    expect(await whiteIn(page, out, 1.4, band)).toBe(0);
   });
 
   test("WebM to MP4 makes H.264 and AAC where the browser can encode them", async ({ page }) => {
