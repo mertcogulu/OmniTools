@@ -14,6 +14,8 @@ type Ui = Record<string, string> & { errors?: Record<string, string> };
 const uiOf = (m: unknown) => (m as { ui: Ui }).ui;
 
 type Key = { label: string; insert: string; aria?: string; wide?: boolean; kind?: "op" | "fn" };
+/** A key's accessible name starts with its visible text when that text has letters (WCAG 2.5.3). */
+const ariaFor = (k: Key) => (k.aria && /\p{L}/u.test(k.label) && k.aria !== k.label ? `${k.label} (${k.aria})` : k.aria);
 
 export function ScientificCalculatorTool({ slug, messages }: ToolUiProps) {
   const ui = uiOf(messages);
@@ -176,7 +178,7 @@ export function ScientificCalculatorTool({ slug, messages }: ToolUiProps) {
         </output>
         <div className="grid grid-cols-6 gap-1.5" role="group" aria-label={ui.keypad}>
           {keys.map((k, i) => (
-            <button key={i} type="button" className={`btn min-h-11 px-0 font-mono text-base ${k.kind === "fn" ? "btn-ghost text-sm" : "btn-secondary"}`} aria-label={k.aria} onClick={() => insert(k.insert)} data-testid={`key-${k.label}`}>
+            <button key={i} type="button" className={`btn min-h-11 px-0 font-mono text-base ${k.kind === "fn" ? "btn-ghost text-sm" : "btn-secondary"}`} aria-label={ariaFor(k)} onClick={() => insert(k.insert)} data-testid={`key-${k.label}`}>
               {k.label}
             </button>
           ))}

@@ -99,10 +99,11 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **Fill PDF forms, flatten PDF forms, extract PDF form data and PDF links** | ✅ released |
 | **STL, OBJ, glTF and GLB viewers; glTF ↔ GLB converters** | ✅ released |
 | **Scientific calculator, CSV pivot table and chart from CSV** | ✅ released |
+| **SVG optimizer, favicon generator, social media image resizer and Open Graph image maker** | ✅ released |
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **319** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **181**.
+Released tools: **323** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **177**.
 
 | Tool | What it does |
 |---|---|
