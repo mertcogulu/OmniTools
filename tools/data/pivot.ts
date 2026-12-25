@@ -212,7 +212,7 @@ export function chartSvg(s: ChartSpec): string {
       parts.push(`<rect x="${r1(lx)}" y="${y}" width="12" height="12" rx="2" fill="${PALETTE[i % PALETTE.length]}"/>`);
       parts.push(`<text x="${r1(lx + 18)}" y="${y + 10}" font-size="12" fill="${s.textColor}">${esc((s.labels[i] ?? "").slice(0, 28))} · ${esc(total ? s.fmt(Math.round((v / total) * 1000) / 10) : "0")}%</text>`);
     });
-    return wrap(W, H, s.title, parts);
+    return wrap(W, H, s.title, parts, s.series.map((se) => se.name).filter(Boolean).join(", ") || s.type);
   }
 
   // Cartesian charts.
@@ -305,9 +305,11 @@ export function chartSvg(s: ChartSpec): string {
       x += 30 + Math.min(24, se.name.length) * 7;
     });
   }
-  return wrap(W, H, s.title, parts);
+  return wrap(W, H, s.title, parts, s.series.map((se) => se.name).filter(Boolean).join(", ") || s.type);
 }
 
-function wrap(W: number, H: number, title: string, parts: string[]): string {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="${FONT}" role="img"${title ? ` aria-label="${esc(title)}"` : ""}>${title ? `<title>${esc(title)}</title>` : ""}${parts.join("")}</svg>`;
+/** Wraps the chart; an untitled chart is named after its series so it always has a text alternative. */
+function wrap(W: number, H: number, title: string, parts: string[], fallback = ""): string {
+  const name = title || fallback;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="${FONT}" role="img"${name ? ` aria-label="${esc(name)}"` : ""}>${title ? `<title>${esc(title)}</title>` : ""}${parts.join("")}</svg>`;
 }

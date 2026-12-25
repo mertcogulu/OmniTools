@@ -3,6 +3,8 @@ import { expect, test, type Page } from "@playwright/test";
 import { fixture } from "./helpers";
 
 async function expectNoSeriousA11yViolations(page: Page) {
+  // Tools load on demand; check the tool itself, not its loading placeholder.
+  await expect(page.locator('[aria-busy="true"]')).toHaveCount(0);
   const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(serious.map((v) => `${v.id}: ${v.help} (${v.nodes.length})`)).toEqual([]);
