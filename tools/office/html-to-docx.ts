@@ -4,7 +4,7 @@
  * code and images given as data: URIs. Nothing is fetched: images from other
  * addresses are counted and left out. Own code on the forgiving XHTML parser.
  */
-import type { Block, Paragraph, Run, Table } from "./docx";
+import { sameFormat, type Block, type Paragraph, type Run, type Table } from "./docx";
 import { parseXml, textOf, type XNode } from "./xml";
 
 export interface HtmlConversion {
@@ -87,7 +87,7 @@ export function htmlToDocxModel(html: string): HtmlConversion {
       }
       if (!t) return;
       const last = p.runs[p.runs.length - 1];
-      if (last && !last.image && JSON.stringify({ ...last, text: "" }) === JSON.stringify({ ...f, text: "" })) last.text += t;
+      if (last && sameFormat(last, f)) last.text += t;
       else p.runs.push({ text: t, ...f });
     };
 

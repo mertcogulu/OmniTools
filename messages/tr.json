@@ -22524,6 +22524,59 @@
         "err_encrypted": "{name} parolayla korunuyor. Önce parolayı kaldırın.",
         "err_corrupt": "{name} okunamadı. Hasarlı olabilir."
       }
+    },
+    "rtf-to-docx": {
+      "name": "RTF'den DOCX'e",
+      "short": "Zengin Metin Biçimi dosyasını Word belgesine dönüştürün.",
+      "metaTitle": "RTF'den DOCX'e — RTF'yi Word'e dönüştür, ücretsiz ve gizli",
+      "metaDescription": "WordPad, TextEdit veya Word RTF dosyalarını tarayıcınızda DOCX'e dönüştürün; başlıklar, biçimlendirme, listeler, tablolar, bağlantılar ve görseller korunur. Yükleme yok.",
+      "keywords": [
+        "rtf docx dönüştürme",
+        "rtf word dönüştürme",
+        "rtf dönüştür",
+        "wordpad word",
+        "zengin metin docx"
+      ],
+      "howTo": [
+        "Bir .rtf dosyası seçin.",
+        "Word belgesi için yazı tipini ve boyutu seçin.",
+        "DOCX'i indirin."
+      ],
+      "faq": [
+        {
+          "q": "Belgem yükleniyor mu?",
+          "a": "Hayır. RTF dosyası tarayıcınızda okunur ve DOCX tarayıcınızda yazılır. Hiçbir şey bir sunucuya gönderilmez."
+        },
+        {
+          "q": "Neler korunuyor?",
+          "a": "Paragraflar, başlık stilleri, hizalama, kalın, italik, altı çizili, üstü çizili, üst ve alt simge, eş aralıklı metin, bağlantılar, madde işaretli ve numaralı listeler, birleşik hücreli tablolar ile PNG ve JPEG resimler. Türkçe ve Kiril dahil her kod sayfasındaki metin ve Unicode karakterler çözülür."
+        },
+        {
+          "q": "Neler korunmuyor?",
+          "a": "Yazı tipleri, renkler, sayfa boyutu ve kenar boşlukları, üst ve alt bilgiler, dipnotlar, yorumlar ve çizim nesneleri. Windows meta dosyası veya bit eşlem olarak saklanan resimler dışarıda bırakılır."
+        },
+        {
+          "q": "Hangi programlar RTF yazar?",
+          "a": "WordPad, macOS TextEdit, Microsoft Word, LibreOffice ve daha birçok düzenleyici ve uygulama RTF kaydedebilir. Hepsinin dosyaları desteklenir."
+        }
+      ],
+      "ui": {
+        "dropTitle": "RTF dosyasını buraya bırakın",
+        "addFile": "RTF dosyası seç",
+        "hint": "Bir .rtf dosyası, en fazla 100 MB.",
+        "titleIs": "Başlık: {title}",
+        "stats": "{paragraphs} paragraf · {tables} tablo · {images} görsel · {words} sözcük",
+        "font": "Yazı tipi",
+        "size": "Gövde metni boyutu",
+        "points": "{n} pt",
+        "download": "DOCX indir",
+        "skipped": "{n} resim PNG veya JPEG dışında bir biçimde olduğu için dışarıda bırakıldı.",
+        "note": "Paragraflar, başlık stilleri, hizalama, kalın, italik, altı çizili, üstü çizili, üst simge, alt simge, bağlantılar, listeler, tablolar ve PNG, JPEG resimler aktarılır. Yazı tipleri, renkler, sayfa düzeni, üst ve alt bilgiler, dipnotlar ve yorumlar aktarılmaz.",
+        "err_wrong_format": "{name} bir RTF dosyası değil.",
+        "err_legacy": "{name} eski ikili Word 97–2003 (.doc) dosyası; burada okunamaz.",
+        "err_encrypted": "{name} parolayla korunuyor. Önce parolayı kaldırın.",
+        "err_corrupt": "{name} okunamadı. Hasarlı olabilir."
+      }
     }
   }
 }

@@ -1698,3 +1698,26 @@ dependency.
 - **Honest limits.** Fonts, colours, page layout, headers, footers, footnotes and comments are not
   carried over, and the page says so; images other than PNG, JPEG and GIF are left out and counted.
 
+## D-119 — RTF to DOCX (2026-12-25)
+
+**Tool:** T180 `rtf-to-docx`. Own code in `tools/office/rtf.ts`: an RTF 1.x reader into the shared
+document model, written by the DOCX writer (D-117); no new dependency.
+
+- **Text.** A byte-level tokenizer (control words, symbols, `\'hh`, `\uN` with the `\uc` fallback
+  skip, `\bin`). Bytes are decoded with the font's `\fcharset` (Turkish 162, Cyrillic 204, Central
+  European 238, CJK and others) or the document's `\ansicpg`, through the browser's TextDecoder.
+- **Structure.** Heading levels come from the style sheet (`heading N`, `Title`, `\outlinelevel`) or
+  the paragraph's own `\outlinelevel`; Word list tables (`\listtable`, `\listoverridetable`,
+  `\levelnfc`) decide bullets or numbers per level, and old `\pn` paragraphs are read too; tables
+  come from `\cell`/`\row` with horizontal merges (`\clmgf`/`\clmrg`); `HYPERLINK` fields become
+  links and other fields show their result; PNG and JPEG pictures are embedded (the metafile copy
+  Word adds in `\nonshppict` is ignored, other lone metafiles and bitmaps are counted as skipped).
+  Headers, footers, footnotes, comments, bookmarks and unknown `\*` destinations are skipped; group
+  depth is capped at 2,000.
+- **Checked against another implementation.** RTF written by macOS `textutil` reads back with the
+  same text, lists and table as the HTML it came from.
+- **Also fixed:** adjacent runs with the same formatting were never merged in the HTML and ODT
+  readers (a key-order-sensitive comparison); a shared `sameFormat` helper now does it.
+- The ODT conversion page (`OdtConvertTool`) serves this tool too; the document model gained an
+  optional `skippedImages` count for pictures a reader could not include.
+
