@@ -120,10 +120,11 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **HTML to DOCX** | ✅ released |
 | **DOCX to ODT, ODT to DOCX** | ✅ released |
 | **RTF to DOCX** | ✅ released |
+| **XLSX to ODS, ODS to XLSX** | ✅ released |
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **374** (PDF, PDF conversion, images, audio, office documents, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **126**.
+Released tools: **376** (PDF, PDF conversion, images, audio, office documents, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **124**.
 
 | Tool | What it does |
 |---|---|

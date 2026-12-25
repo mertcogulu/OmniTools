@@ -22577,6 +22577,116 @@
         "err_encrypted": "{name} is password-protected. Remove the password first.",
         "err_corrupt": "{name} could not be read. It may be damaged."
       }
+    },
+    "xlsx-to-ods": {
+      "name": "XLSX to ODS",
+      "short": "Convert an Excel workbook to an OpenDocument spreadsheet.",
+      "metaTitle": "XLSX to ODS — convert Excel to OpenDocument, free and private",
+      "metaDescription": "Convert Excel XLSX workbooks to ODS for LibreOffice Calc in your browser. Every sheet, with numbers, dates and times kept as values. No upload.",
+      "keywords": [
+        "xlsx to ods",
+        "excel to ods",
+        "convert xlsx to ods",
+        "excel to libreoffice",
+        "xlsx to opendocument"
+      ],
+      "howTo": [
+        "Choose an .xlsx file.",
+        "Check the sheet preview and the options.",
+        "Download the ODS."
+      ],
+      "faq": [
+        {
+          "q": "Is my workbook uploaded?",
+          "a": "No. The XLSX file is read and the ODS is written in your browser. Nothing is sent to a server."
+        },
+        {
+          "q": "What is converted?",
+          "a": "Every sheet with its name and all cell values. Numbers, dates, times and TRUE/FALSE stay typed values that you can calculate with; text keeps line breaks and spaces."
+        },
+        {
+          "q": "What about formulas and formatting?",
+          "a": "Formulas are replaced by the values Excel last calculated. Fonts, colours, borders, number formats, merged cells, charts, images and comments are not carried over."
+        },
+        {
+          "q": "Can it open old .xls files?",
+          "a": "No. Excel 97–2003 .xls files use a different binary format. Save them as .xlsx in Excel or LibreOffice first."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Drop an Excel (XLSX) file here",
+        "addFile": "Choose XLSX file",
+        "hint": "One .xlsx file, up to 100 MB.",
+        "stats": "{sheets} sheets · {cells} filled cells",
+        "keepTypes": "Keep numbers, dates, times and TRUE/FALSE as typed values",
+        "boldHeader": "Bold first row",
+        "download": "Download ODS",
+        "note": "Converts every sheet's cell values. Formulas become their last calculated values; cell formatting, number formats, merged cells, charts and images are not carried over.",
+        "previewSheet": "Preview sheet",
+        "size": "{name}: {rows} rows × {cols} columns",
+        "emptySheet": "{name} is empty.",
+        "preview": "Sheet preview",
+        "err_wrong_format": "{name} isn't an Excel (XLSX) file.",
+        "err_legacy": "{name} is password-protected or an old binary Excel 97–2003 (.xls) file, which can't be read here.",
+        "err_encrypted": "{name} is password-protected. Remove the password first.",
+        "err_corrupt": "{name} could not be read. It may be damaged.",
+        "err_too_big": "{name} has more cells than this tool can handle in the browser."
+      }
+    },
+    "ods-to-xlsx": {
+      "name": "ODS to XLSX",
+      "short": "Convert an OpenDocument spreadsheet to an Excel workbook.",
+      "metaTitle": "ODS to XLSX — convert OpenDocument to Excel, free and private",
+      "metaDescription": "Convert ODS spreadsheets from LibreOffice Calc or OpenOffice to Excel XLSX in your browser. Every sheet, with numbers, dates and times kept as values. No upload.",
+      "keywords": [
+        "ods to xlsx",
+        "ods to excel",
+        "convert ods",
+        "libreoffice to excel",
+        "opendocument to xlsx"
+      ],
+      "howTo": [
+        "Choose an .ods file.",
+        "Check the sheet preview and the options.",
+        "Download the XLSX."
+      ],
+      "faq": [
+        {
+          "q": "Is my spreadsheet uploaded?",
+          "a": "No. The ODS file is read and the XLSX is written in your browser. Nothing is sent to a server."
+        },
+        {
+          "q": "What is converted?",
+          "a": "Every sheet with its name and all cell values. Numbers, percentages and currency amounts become numbers, dates and times become Excel dates and times, TRUE/FALSE become logical values, and text keeps line breaks."
+        },
+        {
+          "q": "What about formulas and formatting?",
+          "a": "Formulas are replaced by the values LibreOffice last calculated. Fonts, colours, borders, number formats (such as percent or currency symbols), merged cells, charts, images and comments are not carried over."
+        },
+        {
+          "q": "Is there a size limit?",
+          "a": "Files up to 100 MB and up to 5 million filled cells. Large empty ranges that LibreOffice stores as repeats are not expanded, so they cost nothing."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Drop an ODS file here",
+        "addFile": "Choose ODS file",
+        "hint": "One .ods file, up to 100 MB.",
+        "stats": "{sheets} sheets · {cells} filled cells",
+        "keepTypes": "Keep numbers, dates, times and TRUE/FALSE as typed values",
+        "boldHeader": "Bold first row",
+        "download": "Download XLSX",
+        "note": "Converts every sheet's cell values. Formulas become their last calculated values; cell formatting, number formats, merged cells, charts and images are not carried over.",
+        "previewSheet": "Preview sheet",
+        "size": "{name}: {rows} rows × {cols} columns",
+        "emptySheet": "{name} is empty.",
+        "preview": "Sheet preview",
+        "err_wrong_format": "{name} isn't an ODS file.",
+        "err_legacy": "{name} is password-protected or an old binary Excel 97–2003 (.xls) file, which can't be read here.",
+        "err_encrypted": "{name} is password-protected. Remove the password first.",
+        "err_corrupt": "{name} could not be read. It may be damaged.",
+        "err_too_big": "{name} has more cells than this tool can handle in the browser."
+      }
     }
   }
 }

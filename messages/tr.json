@@ -22577,6 +22577,116 @@
         "err_encrypted": "{name} parolayla korunuyor. Önce parolayı kaldırın.",
         "err_corrupt": "{name} okunamadı. Hasarlı olabilir."
       }
+    },
+    "xlsx-to-ods": {
+      "name": "XLSX'ten ODS'ye",
+      "short": "Excel çalışma kitabını OpenDocument hesap tablosuna dönüştürün.",
+      "metaTitle": "XLSX'ten ODS'ye — Excel'i OpenDocument'e dönüştür, ücretsiz ve gizli",
+      "metaDescription": "Excel XLSX çalışma kitaplarını tarayıcınızda LibreOffice Calc için ODS'ye dönüştürün. Tüm sayfalar; sayılar, tarihler ve saatler değer olarak korunur. Yükleme yok.",
+      "keywords": [
+        "xlsx ods dönüştürme",
+        "excel ods dönüştürme",
+        "xlsx'ten ods'ye",
+        "excel libreoffice",
+        "xlsx opendocument"
+      ],
+      "howTo": [
+        "Bir .xlsx dosyası seçin.",
+        "Sayfa önizlemesini ve seçenekleri kontrol edin.",
+        "ODS'yi indirin."
+      ],
+      "faq": [
+        {
+          "q": "Çalışma kitabım yükleniyor mu?",
+          "a": "Hayır. XLSX dosyası tarayıcınızda okunur ve ODS tarayıcınızda yazılır. Hiçbir şey bir sunucuya gönderilmez."
+        },
+        {
+          "q": "Neler dönüştürülüyor?",
+          "a": "Tüm sayfalar adlarıyla ve tüm hücre değerleriyle. Sayılar, tarihler, saatler ve DOĞRU/YANLIŞ değerleri hesaplamada kullanabileceğiniz türlü değerler olarak kalır; metindeki satır sonları ve boşluklar korunur."
+        },
+        {
+          "q": "Formüller ve biçimlendirme ne oluyor?",
+          "a": "Formüllerin yerini Excel'in son hesapladığı değerler alır. Yazı tipleri, renkler, kenarlıklar, sayı biçimleri, birleştirilmiş hücreler, grafikler, görseller ve yorumlar aktarılmaz."
+        },
+        {
+          "q": "Eski .xls dosyalarını açabilir mi?",
+          "a": "Hayır. Excel 97–2003 .xls dosyaları farklı bir ikili biçim kullanır. Önce Excel'de veya LibreOffice'te .xlsx olarak kaydedin."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Excel (XLSX) dosyasını buraya bırakın",
+        "addFile": "XLSX dosyası seç",
+        "hint": "Bir .xlsx dosyası, en fazla 100 MB.",
+        "stats": "{sheets} sayfa · {cells} dolu hücre",
+        "keepTypes": "Sayıları, tarihleri, saatleri ve DOĞRU/YANLIŞ değerlerini türleriyle koru",
+        "boldHeader": "İlk satırı kalın yap",
+        "download": "ODS indir",
+        "note": "Her sayfanın hücre değerlerini dönüştürür. Formüller son hesaplanan değerlerine dönüşür; hücre biçimlendirmesi, sayı biçimleri, birleştirilmiş hücreler, grafikler ve görseller aktarılmaz.",
+        "previewSheet": "Önizlenecek sayfa",
+        "size": "{name}: {rows} satır × {cols} sütun",
+        "emptySheet": "{name} boş.",
+        "preview": "Sayfa önizlemesi",
+        "err_wrong_format": "{name} bir Excel (XLSX) dosyası değil.",
+        "err_legacy": "{name} parolayla korunuyor ya da eski ikili Excel 97–2003 (.xls) dosyası; burada okunamaz.",
+        "err_encrypted": "{name} parolayla korunuyor. Önce parolayı kaldırın.",
+        "err_corrupt": "{name} okunamadı. Hasarlı olabilir.",
+        "err_too_big": "{name}, bu aracın tarayıcıda işleyebileceğinden fazla hücre içeriyor."
+      }
+    },
+    "ods-to-xlsx": {
+      "name": "ODS'den XLSX'e",
+      "short": "OpenDocument hesap tablosunu Excel çalışma kitabına dönüştürün.",
+      "metaTitle": "ODS'den XLSX'e — OpenDocument'i Excel'e dönüştür, ücretsiz ve gizli",
+      "metaDescription": "LibreOffice Calc veya OpenOffice ODS hesap tablolarını tarayıcınızda Excel XLSX'e dönüştürün. Tüm sayfalar; sayılar, tarihler ve saatler değer olarak korunur. Yükleme yok.",
+      "keywords": [
+        "ods xlsx dönüştürme",
+        "ods excel dönüştürme",
+        "ods dönüştür",
+        "libreoffice excel",
+        "opendocument xlsx"
+      ],
+      "howTo": [
+        "Bir .ods dosyası seçin.",
+        "Sayfa önizlemesini ve seçenekleri kontrol edin.",
+        "XLSX'i indirin."
+      ],
+      "faq": [
+        {
+          "q": "Hesap tablom yükleniyor mu?",
+          "a": "Hayır. ODS dosyası tarayıcınızda okunur ve XLSX tarayıcınızda yazılır. Hiçbir şey bir sunucuya gönderilmez."
+        },
+        {
+          "q": "Neler dönüştürülüyor?",
+          "a": "Tüm sayfalar adlarıyla ve tüm hücre değerleriyle. Sayılar, yüzdeler ve para tutarları sayıya; tarihler ve saatler Excel tarih ve saatlerine; DOĞRU/YANLIŞ mantıksal değerlere dönüşür; metindeki satır sonları korunur."
+        },
+        {
+          "q": "Formüller ve biçimlendirme ne oluyor?",
+          "a": "Formüllerin yerini LibreOffice'in son hesapladığı değerler alır. Yazı tipleri, renkler, kenarlıklar, sayı biçimleri (yüzde veya para simgeleri gibi), birleştirilmiş hücreler, grafikler, görseller ve yorumlar aktarılmaz."
+        },
+        {
+          "q": "Boyut sınırı var mı?",
+          "a": "100 MB'a kadar dosyalar ve en fazla 5 milyon dolu hücre. LibreOffice'in tekrar olarak sakladığı büyük boş alanlar genişletilmez, bu yüzden yük oluşturmaz."
+        }
+      ],
+      "ui": {
+        "dropTitle": "ODS dosyasını buraya bırakın",
+        "addFile": "ODS dosyası seç",
+        "hint": "Bir .ods dosyası, en fazla 100 MB.",
+        "stats": "{sheets} sayfa · {cells} dolu hücre",
+        "keepTypes": "Sayıları, tarihleri, saatleri ve DOĞRU/YANLIŞ değerlerini türleriyle koru",
+        "boldHeader": "İlk satırı kalın yap",
+        "download": "XLSX indir",
+        "note": "Her sayfanın hücre değerlerini dönüştürür. Formüller son hesaplanan değerlerine dönüşür; hücre biçimlendirmesi, sayı biçimleri, birleştirilmiş hücreler, grafikler ve görseller aktarılmaz.",
+        "previewSheet": "Önizlenecek sayfa",
+        "size": "{name}: {rows} satır × {cols} sütun",
+        "emptySheet": "{name} boş.",
+        "preview": "Sayfa önizlemesi",
+        "err_wrong_format": "{name} bir ODS dosyası değil.",
+        "err_legacy": "{name} parolayla korunuyor ya da eski ikili Excel 97–2003 (.xls) dosyası; burada okunamaz.",
+        "err_encrypted": "{name} parolayla korunuyor. Önce parolayı kaldırın.",
+        "err_corrupt": "{name} okunamadı. Hasarlı olabilir.",
+        "err_too_big": "{name}, bu aracın tarayıcıda işleyebileceğinden fazla hücre içeriyor."
+      }
     }
   }
 }

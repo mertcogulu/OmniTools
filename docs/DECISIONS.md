@@ -1721,3 +1721,25 @@ document model, written by the DOCX writer (D-117); no new dependency.
 - The ODT conversion page (`OdtConvertTool`) serves this tool too; the document model gained an
   optional `skippedImages` count for pictures a reader could not include.
 
+## D-120 — XLSX to ODS and ODS to XLSX (2026-12-25)
+
+**Tools:** T186 `xlsx-to-ods`, T187 `ods-to-xlsx`. Own code in `tools/office/ods.ts` (ODS reader
+and writer) on the SpreadsheetML reader and writer of D-115; no new dependency.
+
+- **Values with their types.** The shared model stays sheets of cell text (numbers as plain decimals,
+  dates as ISO text, times as `HH:MM:SS`, booleans as TRUE/FALSE). With "keep types" on (the
+  default) both writers turn these back into typed cells: ODS `float`, `date`, `time` and `boolean`
+  cells with ISO date/time display styles, and XLSX numbers, date serials with `yyyy-mm-dd`,
+  `yyyy-mm-dd hh:mm:ss` and `[hh]:mm:ss` formats, and logical cells. Leading zeros, very long digit
+  strings and impossible dates (2023-02-29) stay text; the header row is always text.
+  `writeXlsx` gained the optional `dates` and `booleans` options; existing callers are unchanged.
+- **ODS reading.** Percentages and currency amounts are read as their numbers, formulas as their
+  cached values, covered (merged) cells as empty, and ODF white-space rules apply to cell text.
+  LibreOffice stores the unused part of a sheet as huge repeated empty rows and columns; empty
+  repeats are only materialised when a filled cell follows, so a normal file never expands to a
+  million rows. The 5 million cell limit of D-115 applies.
+- **Also fixed in the XLSX reader:** time-only and duration formats (`h:mm`, `[hh]:mm:ss`, `mm:ss`)
+  were shown as dates ("1900-01-01 02:05:09" for 26:05:09); they now read as elapsed `HH:MM:SS`.
+- Formatting, number formats, merged cells, charts, images and comments are not carried over, and
+  the page says so. Encrypted workbooks and binary `.xls` files are refused with an explanation.
+

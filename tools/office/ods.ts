@@ -1,0 +1,265 @@
+/**
+ * Read and write OpenDocument spreadsheets (ODS, ISO/IEC 26300) as sheets of
+ * cell text, the model the XLSX reader and writer use: numbers as plain
+ * decimals, dates as ISO text ("2024-03-01", "2024-03-01 14:30:00"), times as
+ * "14:30:00", booleans as TRUE/FALSE and text as is. Formulas are read as
+ * their last calculated values. Own code.
+ */
+import { zipSync } from "fflate";
+import { ToolError } from "@/lib/validation/errors";
+import { extractEntry, listZip, type ZipEntry } from "@/tools/archive/zip-reader";
+import { odfText } from "./odt";
+import { asNumber, MAX_CELLS, numberText, sheetName, type Sheet, type XlsxBook } from "./xlsx";
+import { elements, find, parseXml, type XNode } from "./xml";
+
+const utf8 = new TextDecoder();
+const ODS_MIME = "application/vnd.oasis.opendocument.spreadsheet";
+const pad = (n: number) => String(n).padStart(2, "0");
+
+/** "PT14H30M05S" (or "P1DT2H") → "14:30:05" ("26:00:00" past a day). */
+export function odfDuration(v: string): string {
+  const m = /^-?P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+(?:\.\d+)?)S)?$/.exec(v.trim());
+  if (!m) return v;
+  const h = Number(m[1] ?? 0) * 24 + Number(m[2] ?? 0);
+  return `${pad(h)}:${pad(Number(m[3] ?? 0))}:${pad(Math.round(Number(m[4] ?? 0)))}`;
+}
+
+/** "2024-03-01T14:30:00" → "2024-03-01 14:30:00"; midnight drops the time. */
+function odfDate(v: string): string {
+  const m = /^(-?\d{4,}-\d{2}-\d{2})(?:T(\d{2}):(\d{2})(?::(\d{2}))?)?/.exec(v.trim());
+  if (!m) return v;
+  const time = m[2] ? `${m[2]}:${m[3]}:${m[4] ?? "00"}` : "";
+  return time && time !== "00:00:00" ? `${m[1]} ${time}` : m[1]!;
+}
+
+function cellText(cell: XNode): string {
+  // ODF collapses literal white space; text:s, text:tab and text:line-break carry it.
+  const para = (n: XNode, top = false): string =>
+    n.children
+      .map((c, i) => {
+        if (typeof c === "string") {
+          let t = c.replace(/[ \t\r\n]+/g, " ");
+          if (top && i === 0) t = t.replace(/^ /, "");
+          if (top && i === n.children.length - 1) t = t.replace(/ $/, "");
+          return t;
+        }
+        if (c.name === "text:s") return " ".repeat(Math.min(1000, Math.max(1, Number(c.attrs["text:c"] ?? "1") || 1)));
+        if (c.name === "text:tab") return "\t";
+        if (c.name === "text:line-break") return "\n";
+        if (c.name === "office:annotation") return "";
+        return para(c);
+      })
+      .join("");
+  return elements(cell)
+    .filter((p) => p.name === "text:p" || p.name === "text:h")
+    .map((p) => para(p, true))
+    .join("\n");
+}
+
+function cellValue(cell: XNode): string {
+  const a = cell.attrs;
+  switch (a["office:value-type"] ?? a["calcext:value-type"]) {
+    case "float":
+    case "percentage":
+    case "currency":
+      return a["office:value"] !== undefined ? numberText(a["office:value"]) : cellText(cell);
+    case "date":
+      return a["office:date-value"] ? odfDate(a["office:date-value"]) : cellText(cell);
+    case "time":
+      return a["office:time-value"] ? odfDuration(a["office:time-value"]) : cellText(cell);
+    case "boolean":
+      return a["office:boolean-value"] === "true" ? "TRUE" : "FALSE";
+    default:
+      return cellText(cell);
+  }
+}
+
+export function readOds(data: Uint8Array): XlsxBook {
+  let entries: ZipEntry[];
+  try {
+    entries = listZip(data, { maxEntries: 50_000 }).entries;
+  } catch {
+    throw new ToolError("wrong_format");
+  }
+  const byName = new Map(entries.map((e) => [e.path, e]));
+  const read = (path: string) => {
+    const e = byName.get(path);
+    if (!e || e.dir) return null;
+    if (e.encrypted) throw new ToolError("encrypted");
+    return extractEntry(data, e);
+  };
+  const manifest = read("META-INF/manifest.xml");
+  if (manifest && /encryption-data/.test(utf8.decode(manifest))) throw new ToolError("encrypted");
+  const mime = read("mimetype");
+  if (mime && !utf8.decode(mime).trim().startsWith(ODS_MIME)) throw new ToolError("wrong_format");
+  const content = read("content.xml");
+  const root = content ? parseXml(utf8.decode(content)) : null;
+  const book = root && find(root, "office:spreadsheet");
+  if (!book) throw new ToolError("wrong_format");
+
+  let cells = 0;
+  const sheets: Sheet[] = [];
+  for (const table of elements(book)) {
+    if (table.name !== "table:table") continue;
+    const rows: string[][] = [];
+    let emptyRows = 0;
+    const addRow = (row: XNode) => {
+      const repeatRows = Math.max(1, Number(row.attrs["table:number-rows-repeated"] ?? "1") || 1);
+      const values: string[] = [];
+      let emptyCells = 0;
+      for (const c of elements(row)) {
+        if (c.name !== "table:table-cell" && c.name !== "table:covered-table-cell") continue;
+        const repeat = Math.max(1, Number(c.attrs["table:number-columns-repeated"] ?? "1") || 1);
+        const v = c.name === "table:covered-table-cell" ? "" : cellValue(c);
+        if (v === "") {
+          emptyCells += repeat;
+          continue;
+        }
+        // Empty cells count only when something follows them.
+        for (; emptyCells > 0; emptyCells--) values.push("");
+        for (let k = 0; k < Math.min(repeat, 16_384); k++) values.push(v);
+        if (values.length > 16_384) throw new ToolError("too_many_entries");
+      }
+      if (!values.length) {
+        emptyRows += repeatRows;
+        return;
+      }
+      for (let r = 0; r < Math.min(repeatRows, 1_048_576); r++) {
+        for (; emptyRows > 0; emptyRows--) rows.push([]);
+        rows.push(r ? [...values] : values);
+        cells += values.length;
+        if (cells > MAX_CELLS || rows.length > 1_048_576) throw new ToolError("too_many_entries");
+      }
+    };
+    const walk = (x: XNode) => {
+      for (const c of elements(x)) {
+        if (c.name === "table:table-row") addRow(c);
+        else if (c.name === "table:table-header-rows" || c.name === "table:table-row-group" || c.name === "table:table-rows") walk(c);
+      }
+    };
+    walk(table);
+    const width = rows.reduce((w, r) => Math.max(w, r.length), 0);
+    for (const r of rows) while (r.length < width) r.push("");
+    sheets.push({ name: table.attrs["table:name"] ?? `Sheet${sheets.length + 1}`, rows });
+  }
+  if (!sheets.length) throw new ToolError("wrong_format");
+  return { sheets };
+}
+
+// ---------------------------------------------------------------- writer
+
+export interface WriteOdsOptions {
+  /** Store numbers, ISO dates and times, and TRUE/FALSE with their types. */
+  types: boolean;
+  /** Bold first row (always text). */
+  header: boolean;
+}
+
+const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+export const ISO_DATE = /^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2})(?::(\d{2}))?)?$/;
+export const ISO_TIME = /^(\d{1,3}):(\d{2})(?::(\d{2}))?$/;
+
+/** Whether ISO text names a real calendar date (and time). */
+export function validDate(m: RegExpExecArray): boolean {
+  const [y, mo, d] = [Number(m[1]), Number(m[2]), Number(m[3])];
+  const dt = new Date(Date.UTC(y, mo - 1, d));
+  return dt.getUTCFullYear() === y && dt.getUTCMonth() === mo - 1 && dt.getUTCDate() === d && (m[4] === undefined || (Number(m[4]) < 24 && Number(m[5]) < 60 && Number(m[6] ?? 0) < 60));
+}
+
+export function writeOds(sheets: Sheet[], o: WriteOdsOptions): Uint8Array {
+  const used = new Set<string>();
+  const enc = new TextEncoder();
+  const colStyles = new Map<number, string>();
+  const colStyle = (chars: number) => {
+    const w = Math.max(8, Math.min(60, chars + 2));
+    let name = colStyles.get(w);
+    if (!name) {
+      name = `co${colStyles.size + 1}`;
+      colStyles.set(w, name);
+    }
+    return name;
+  };
+
+  const cellXml = (value: string, header: boolean) => {
+    if (value === "") return "<table:table-cell/>";
+    const text = value
+      .split("\n")
+      .map((line) => `<text:p>${odfText(line)}</text:p>`)
+      .join("");
+    if (header) return `<table:table-cell table:style-name="ceH" office:value-type="string">${text}</table:table-cell>`;
+    if (o.types) {
+      const n = asNumber(value);
+      if (n !== null) return `<table:table-cell office:value-type="float" office:value="${n}">${text}</table:table-cell>`;
+      const d = ISO_DATE.exec(value);
+      if (d && validDate(d)) {
+        const iso = d[4] ? `${d[1]}-${d[2]}-${d[3]}T${d[4]}:${d[5]}:${d[6] ?? "00"}` : `${d[1]}-${d[2]}-${d[3]}`;
+        return `<table:table-cell table:style-name="${d[4] ? "ceDT" : "ceD"}" office:value-type="date" office:date-value="${iso}">${text}</table:table-cell>`;
+      }
+      const t = ISO_TIME.exec(value);
+      if (t && Number(t[2]) < 60 && Number(t[3] ?? 0) < 60)
+        return `<table:table-cell table:style-name="ceT" office:value-type="time" office:time-value="PT${pad(Number(t[1]))}H${t[2]}M${t[3] ?? "00"}S">${text}</table:table-cell>`;
+      if (value === "TRUE" || value === "FALSE") return `<table:table-cell office:value-type="boolean" office:boolean-value="${value === "TRUE"}"><text:p>${value}</text:p></table:table-cell>`;
+    }
+    return `<table:table-cell office:value-type="string">${text}</table:table-cell>`;
+  };
+
+  const tables = sheets
+    .map((sheet) => {
+      const width = sheet.rows.reduce((w, r) => Math.max(w, r.length), 0);
+      const widths = Array.from({ length: width }, (_, c) => sheet.rows.reduce((w, r) => Math.max(w, Math.min(60, [...(r[c] ?? "")].length)), 0));
+      const cols = widths.map((w) => `<table:table-column table:style-name="${colStyle(w)}" table:default-cell-style-name="Default"/>`).join("") || '<table:table-column table:default-cell-style-name="Default"/>';
+      const rows = sheet.rows
+        .map((row, r) => {
+          let last = row.length;
+          while (last > 0 && row[last - 1] === "") last--;
+          let cells = "";
+          let empty = 0;
+          for (let c = 0; c < last; c++) {
+            const v = row[c] ?? "";
+            if (v === "") {
+              empty++;
+              continue;
+            }
+            if (empty) cells += empty > 1 ? `<table:table-cell table:number-columns-repeated="${empty}"/>` : "<table:table-cell/>";
+            empty = 0;
+            cells += cellXml(v, o.header && r === 0);
+          }
+          return `<table:table-row>${cells || "<table:table-cell/>"}</table:table-row>`;
+        })
+        .join("");
+      return `<table:table table:name="${esc(sheetName(sheet.name, used))}">${cols}${rows || "<table:table-row><table:table-cell/></table:table-row>"}</table:table>`;
+    })
+    .join("");
+
+  const NS =
+    'xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0" xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0" xmlns:number="urn:oasis:names:tc:opendocument:xmlns:datastyle:1.0" xmlns:meta="urn:oasis:names:tc:opendocument:xmlns:meta:1.0" office:version="1.3"';
+  const dataStyles =
+    '<number:date-style style:name="N1"><number:year number:style="long"/><number:text>-</number:text><number:month number:style="long"/><number:text>-</number:text><number:day number:style="long"/></number:date-style>' +
+    '<number:date-style style:name="N2"><number:year number:style="long"/><number:text>-</number:text><number:month number:style="long"/><number:text>-</number:text><number:day number:style="long"/><number:text> </number:text><number:hours number:style="long"/><number:text>:</number:text><number:minutes number:style="long"/><number:text>:</number:text><number:seconds number:style="long"/></number:date-style>' +
+    '<number:time-style style:name="N3" number:truncate-on-overflow="false"><number:hours number:style="long"/><number:text>:</number:text><number:minutes number:style="long"/><number:text>:</number:text><number:seconds number:style="long"/></number:time-style>';
+  const automatic =
+    [...colStyles].map(([w, name]) => `<style:style style:name="${name}" style:family="table-column"><style:table-column-properties style:column-width="${(w * 0.19).toFixed(3)}cm"/></style:style>`).join("") +
+    '<style:style style:name="ceH" style:family="table-cell" style:parent-style-name="Default"><style:text-properties fo:font-weight="bold" style:font-weight-asian="bold" style:font-weight-complex="bold"/></style:style>' +
+    '<style:style style:name="ceD" style:family="table-cell" style:parent-style-name="Default" style:data-style-name="N1"/><style:style style:name="ceDT" style:family="table-cell" style:parent-style-name="Default" style:data-style-name="N2"/><style:style style:name="ceT" style:family="table-cell" style:parent-style-name="Default" style:data-style-name="N3"/>';
+  const content = `<?xml version="1.0" encoding="UTF-8"?>
+<office:document-content ${NS}><office:automatic-styles>${dataStyles}${automatic}</office:automatic-styles><office:body><office:spreadsheet>${tables}</office:spreadsheet></office:body></office:document-content>`;
+  const styles = `<?xml version="1.0" encoding="UTF-8"?>
+<office:document-styles ${NS}><office:styles><style:default-style style:family="table-cell"><style:text-properties style:font-name="Liberation Sans" fo:font-size="10pt"/></style:default-style><style:style style:name="Default" style:family="table-cell"/></office:styles></office:document-styles>`;
+  const meta = `<?xml version="1.0" encoding="UTF-8"?>
+<office:document-meta ${NS}><office:meta><meta:generator>Tulyra</meta:generator></office:meta></office:document-meta>`;
+  const manifest = `<?xml version="1.0" encoding="UTF-8"?>
+<manifest:manifest xmlns:manifest="urn:oasis:names:tc:opendocument:xmlns:manifest:1.0" manifest:version="1.3"><manifest:file-entry manifest:full-path="/" manifest:version="1.3" manifest:media-type="${ODS_MIME}"/><manifest:file-entry manifest:full-path="content.xml" manifest:media-type="text/xml"/><manifest:file-entry manifest:full-path="styles.xml" manifest:media-type="text/xml"/><manifest:file-entry manifest:full-path="meta.xml" manifest:media-type="text/xml"/></manifest:manifest>`;
+  const mtime = new Date(2020, 0, 1);
+  // The mimetype entry must come first and be stored uncompressed.
+  return zipSync(
+    {
+      mimetype: [enc.encode(ODS_MIME), { mtime, level: 0 }],
+      "META-INF/manifest.xml": [enc.encode(manifest), { mtime }],
+      "content.xml": [enc.encode(content), { mtime }],
+      "styles.xml": [enc.encode(styles), { mtime }],
+      "meta.xml": [enc.encode(meta), { mtime }],
+    },
+    { level: 6 },
+  );
+}
+

@@ -78,6 +78,8 @@ describe("tool registry", () => {
       ["epub-to-txt", "epub-to-html"],
       // DOCX conversion (DocxConvertTool).
       ["docx-to-txt", "docx-to-html"],
+      // XLSX and ODS conversion (SheetConvertTool).
+      ["xlsx-to-ods", "ods-to-xlsx"],
       // ODT, RTF and DOCX conversion (OdtConvertTool).
       ["docx-to-odt", "odt-to-docx", "rtf-to-docx"],
       // FLAC conversion (AudioFlacTool).

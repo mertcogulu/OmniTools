@@ -79,6 +79,32 @@ export function isDateFormat(code: string): boolean {
   return /[dmyhs]/i.test(plain) && !/^[#0.,%E+\-\s]*$/i.test(plain);
 }
 
+/** Built-in formats that show only a time or a duration. */
+const BUILTIN_TIMES = new Set([18, 19, 20, 21, 45, 46, 47]);
+
+/** Whether a date/time format shows only a time or duration (no year, month or day). */
+export function isTimeOnlyFormat(code: string): boolean {
+  const plain = code
+    .replace(/"[^"]*"/g, "")
+    .replace(/\\./g, "")
+    .replace(/\[([hms]+)\]/gi, "$1")
+    .replace(/\[[^\]]*\]/g, "")
+    .replace(/am\/pm|a\/p/gi, "")
+    .split(";")[0]!
+    .toLowerCase();
+  const runs = plain.match(/y+|m+|d+|h+|s+/g) ?? [];
+  if (runs.some((r) => r[0] === "y" || r[0] === "d")) return false;
+  // "m" right after hours or right before seconds is minutes; any other "m" is a month.
+  if (runs.some((r, i) => r[0] === "m" && runs[i - 1]?.[0] !== "h" && runs[i + 1]?.[0] !== "s")) return false;
+  return runs.some((r) => r[0] === "h" || r[0] === "s");
+}
+
+/** Serial days → elapsed "HH:MM:SS" (hours may pass 24). */
+export function serialToDuration(serial: number): string {
+  const total = Math.round(Math.abs(serial) * 86400);
+  return `${serial < 0 ? "-" : ""}${pad(Math.floor(total / 3600))}:${pad(Math.floor((total % 3600) / 60))}:${pad(total % 60)}`;
+}
+
 function pad(n: number, w = 2) {
   return String(n).padStart(w, "0");
 }
@@ -155,8 +181,9 @@ export function readXlsx(data: Uint8Array, o: ReadOptions = {}): XlsxBook {
   const sst = xml(sstPath);
   for (const si of sst ? children(first(sst, "sst"), "si") : []) strings.push(richText(si));
 
-  // Styles: which cell formats show dates.
+  // Styles: which cell formats show dates, and which of those only a time or duration.
   const dateStyle: boolean[] = [];
+  const timeStyle: boolean[] = [];
   const stylesPath = [...wbRels.entries()].find(([, t]) => /styles\.xml$/i.test(t))?.[1] ?? "xl/styles.xml";
   const styles = xml(stylesPath);
   if (styles) {
@@ -165,7 +192,9 @@ export function readXlsx(data: Uint8Array, o: ReadOptions = {}): XlsxBook {
     for (const f of children(first(root, "numFmts"), "numFmt")) custom.set(Number(f.attrs.numFmtId), f.attrs.formatCode ?? "");
     for (const xf of children(first(root, "cellXfs"), "xf")) {
       const id = Number(xf.attrs.numFmtId ?? 0);
-      dateStyle.push(custom.has(id) ? isDateFormat(custom.get(id)!) : BUILTIN_DATES.has(id));
+      const isDate = custom.has(id) ? isDateFormat(custom.get(id)!) : BUILTIN_DATES.has(id);
+      dateStyle.push(isDate);
+      timeStyle.push(isDate && (custom.has(id) ? isTimeOnlyFormat(custom.get(id)!) : BUILTIN_TIMES.has(id)));
     }
   }
 
@@ -197,7 +226,8 @@ export function readXlsx(data: Uint8Array, o: ReadOptions = {}): XlsxBook {
         else if (t === "b") text = raw === "1" ? "TRUE" : raw ? "FALSE" : "";
         else if (raw !== "") {
           const style = Number(c.attrs.s ?? 0);
-          text = dateStyle[style] && o.dates !== "serial" && Number.isFinite(Number(raw)) ? serialToIso(Number(raw), date1904) : numberText(raw);
+          const v = Number(raw);
+          text = dateStyle[style] && o.dates !== "serial" && Number.isFinite(v) ? (timeStyle[style] ? serialToDuration(v) : serialToIso(v, date1904)) : numberText(raw);
         }
         if (text !== "") {
           while (out.length < col) out.push("");
@@ -225,6 +255,33 @@ export interface WriteXlsxOptions {
   numbers: boolean;
   /** Bold, frozen first row. */
   header: boolean;
+  /** Store ISO dates ("2024-03-01", "2024-03-01 14:30:00") and times ("14:30:00") as date cells. */
+  dates?: boolean;
+  /** Store TRUE and FALSE as logical cells. */
+  booleans?: boolean;
+}
+
+const ISO_DATE_TIME = /^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2})(?::(\d{2}))?)?$/;
+const ISO_TIME_ONLY = /^(\d{1,3}):(\d{2})(?::(\d{2}))?$/;
+
+/** ISO date/time text → Excel serial and style (2 date, 3 date-time, 4 time); null if not a real date. */
+export function isoToSerial(s: string): { serial: number; style: 2 | 3 | 4 } | null {
+  const d = ISO_DATE_TIME.exec(s);
+  if (d) {
+    const [y, mo, day] = [Number(d[1]), Number(d[2]), Number(d[3])];
+    const ms = Date.UTC(y, mo - 1, day);
+    const dt = new Date(ms);
+    if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== day || y < 1900) return null;
+    const [h, mi, se] = [Number(d[4] ?? 0), Number(d[5] ?? 0), Number(d[6] ?? 0)];
+    if (h > 23 || mi > 59 || se > 59) return null;
+    let days = ms / 86_400_000 + 25569;
+    // Excel counts the non-existent 1900-02-29 (serial 60).
+    if (days < 61) days -= 1;
+    return { serial: days + (h * 3600 + mi * 60 + se) / 86400, style: d[4] ? 3 : 2 };
+  }
+  const t = ISO_TIME_ONLY.exec(s);
+  if (t && Number(t[2]) < 60 && Number(t[3] ?? 0) < 60) return { serial: (Number(t[1]) * 3600 + Number(t[2]) * 60 + Number(t[3] ?? 0)) / 86400, style: 4 };
+  return null;
 }
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -273,8 +330,12 @@ export function writeXlsx(sheets: Sheet[], o: WriteXlsxOptions): Uint8Array {
         widths[c] = Math.max(widths[c] ?? 0, Math.min(60, [...value].length));
         const ref = `${columnName(c)}${r + 1}`;
         const style = o.header && r === 0 ? ' s="1"' : "";
-        const n = o.numbers && !(o.header && r === 0) ? asNumber(value) : null;
+        const body = !(o.header && r === 0);
+        const n = o.numbers && body ? asNumber(value) : null;
+        const date = n === null && o.dates && body ? isoToSerial(value) : null;
         if (n !== null) cells.push(`<c r="${ref}"${style}><v>${n}</v></c>`);
+        else if (date) cells.push(`<c r="${ref}" s="${date.style}"><v>${Number(date.serial.toFixed(10))}</v></c>`);
+        else if (o.booleans && body && (value === "TRUE" || value === "FALSE")) cells.push(`<c r="${ref}"${style} t="b"><v>${value === "TRUE" ? 1 : 0}</v></c>`);
         else cells.push(`<c r="${ref}"${style} t="s"><v>${sharedIndex(value)}</v></c>`);
       });
       if (cells.length) rowsXml.push(`<row r="${r + 1}">${cells.join("")}</row>`);
@@ -295,7 +356,7 @@ export function writeXlsx(sheets: Sheet[], o: WriteXlsxOptions): Uint8Array {
     "xl/_rels/workbook.xml.rels": `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((_, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join("")}<Relationship Id="rId${sheets.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/><Relationship Id="rId${sheets.length + 2}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/sharedStrings" Target="sharedStrings.xml"/></Relationships>`,
     "xl/styles.xml": `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/><family val="2"/></font><font><b/><sz val="11"/><name val="Calibri"/><family val="2"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`,
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="3"><numFmt numFmtId="164" formatCode="yyyy\\-mm\\-dd"/><numFmt numFmtId="165" formatCode="yyyy\\-mm\\-dd\\ hh:mm:ss"/><numFmt numFmtId="166" formatCode="[hh]:mm:ss"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/><family val="2"/></font><font><b/><sz val="11"/><name val="Calibri"/><family val="2"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="5"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="165" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="166" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`,
   };
   // Built last: the shared strings are collected while writing the sheets.
   files["xl/sharedStrings.xml"] = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
