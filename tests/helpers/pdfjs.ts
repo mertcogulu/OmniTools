@@ -5,9 +5,10 @@
  */
 import { getDocument } from "pdfjs-dist/legacy/build/pdf.mjs";
 
-export async function readPdfWithPdfJs(bytes: Uint8Array): Promise<{ pageCount: number; pageTexts: string[]; widths: number[]; rotations: number[] }> {
+export async function readPdfWithPdfJs(bytes: Uint8Array, password?: string): Promise<{ pageCount: number; pageTexts: string[]; widths: number[]; rotations: number[] }> {
   const task = getDocument({
     data: new Uint8Array(bytes), // PDF.js may detach the buffer; pass a copy.
+    password,
     disableFontFace: true,
     useSystemFonts: false,
     verbosity: 0,

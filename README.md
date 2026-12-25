@@ -125,10 +125,12 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **Add handwritten signature to PDF** | ✅ released |
 | **Compress PDF** | ✅ released |
 | **Repair PDF** | ✅ released |
+| **Password-protect PDF** | ✅ released |
+| **Unlock PDF** | ✅ released |
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **380** (PDF, PDF conversion, images, audio, office documents, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **120**.
+Released tools: **382** (PDF, PDF conversion, images, audio, office documents, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **118**.
 
 | Tool | What it does |
 |---|---|

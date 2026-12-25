@@ -1824,3 +1824,43 @@ new dependency. The catalog marks this tool H ("try local first"); it runs local
 - The search unit test used `compress-pdf`, then `repair-pdf`, as its example of a planned tool;
   it now picks any catalog tool that is not released, so releasing tools no longer breaks it.
 
+## D-125 — PDF password protection and unlocking with our own security handler (2026-12-25)
+
+**Tools:** T024 `password-protect-pdf`, T025 `unlock-pdf-with-known-password`. Code in
+`tools/pdf/crypt/`, run in one worker. No new dependency: pdf-lib cannot encrypt or decrypt, so the
+PDF Standard security handler (ISO 32000-2, 7.6.4) is written here. AES and SHA-2 come from Web
+Crypto; MD5 and RC4, which Web Crypto deliberately leaves out, are written out (`primitives.ts`)
+and used only to open older files.
+
+- **Protect = AES-256 only** (revision 6, PDF 2.0 / Acrobat X+), with a random file key and a
+  random IV for every string and stream; RC4 and AES-128 are not offered. The file is written
+  with a classic cross-reference table, so no object stream needs separate encryption. The ID is
+  added if missing (required with encryption). Permissions follow Table 22 (print → bits 3 and 12,
+  edit → 4, 6, 9 and 11, copy → 5; accessibility, bit 10, always granted). Restricting anything
+  needs a separate permissions password; without restrictions it is random. The page says
+  plainly that permissions are honoured by readers, not enforced by the cryptography, and that a
+  forgotten password can't be recovered.
+- **Unlock** reads revisions 2–6 (RC4 40–128, AES-128, AES-256; crypt filters, Identity streams,
+  unencrypted metadata, the `sAlT` key for AES-128, signature `Contents` left alone). pdf-lib
+  tries to unpack object streams while they are still encrypted and keeps them as unreadable
+  objects, so object streams are found in the raw bytes, decrypted, and unpacked with pdf-lib's
+  own object-stream parser; an object defined directly later in the file keeps that later
+  definition. Web Crypto's AES-CBC insists on valid padding, so a crafted last block makes it
+  decrypt without padding (needed for the revision 6 key unwrap and for writers that pad wrongly).
+- **Permissions are respected (owner decision may relax this).** The permissions password always
+  unlocks. The open password unlocks only when the file grants every permission; for a file that
+  restricts printing, copying or editing, the tool asks for its permissions password instead of
+  silently removing the author's restrictions. It never guesses or cracks passwords.
+- **Passwords:** revisions 2–4 use Latin-1 (PDFDocEncoding) with UTF-8 as a fallback; 5–6 use
+  NFKC-normalised UTF-8 (SASLprep). Passwords are never stored.
+- **Verified independently:** files encrypted by macOS CoreGraphics (RC4 40-bit and restricted
+  AES-128, new fixtures) unlock; our AES-256 output opens in PDF.js only with the password, and
+  in macOS PDFKit with both passwords, which also honours our permissions. A hand-built AES-256
+  file with an encrypted object stream and a cross-reference stream (as Acrobat writes) opens in
+  PDF.js and unlocks. **Found:** macOS Preview/PDFKit accepts only ASCII passwords for AES-256
+  (it even refuses to write `Şifre`), while PDF.js follows the standard; the page and FAQ warn when
+  a password has letters like ş, ğ, ü or é.
+- `PasswordField` moved to `components/tool-ui/` for these tools (the encrypted ZIP tools keep
+  their own copy for now). Engine labels avoid English words that appear inside translated
+  sentences ("Canvas API", "Web Crypto API").
+

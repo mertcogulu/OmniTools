@@ -22947,6 +22947,124 @@
         "tooDamaged": "This file is too damaged to repair: no page could be read from it.",
         "suffix": "-repaired"
       }
+    },
+    "password-protect-pdf": {
+      "name": "Password-protect PDF",
+      "short": "Lock a PDF with a password using AES-256 encryption.",
+      "metaTitle": "Password-protect PDF — encrypt a PDF with AES-256, free and private",
+      "metaDescription": "Add a password to a PDF in your browser with AES-256 encryption, and optionally restrict printing, copying and editing. The file and password never leave your device.",
+      "keywords": [
+        "password protect pdf",
+        "encrypt pdf",
+        "lock pdf",
+        "add password to pdf",
+        "secure pdf"
+      ],
+      "howTo": [
+        "Choose a PDF.",
+        "Type the password twice; optionally restrict printing, copying or editing.",
+        "Protect and download the locked PDF."
+      ],
+      "faq": [
+        {
+          "q": "Is my PDF or password uploaded?",
+          "a": "No. The PDF is encrypted in your browser and the password is used only there. Nothing is sent to a server or stored."
+        },
+        {
+          "q": "How strong is the protection?",
+          "a": "The PDF is encrypted with AES-256, the strongest method the PDF format offers (PDF 2.0, supported by Adobe Acrobat X and later, Chrome, Firefox, Edge and macOS Preview). How safe it is depends mostly on the password: use a long one that is hard to guess."
+        },
+        {
+          "q": "What if I forget the password?",
+          "a": "The file can't be opened without it, and there is no way for us or anyone else to recover it. Keep the password somewhere safe."
+        },
+        {
+          "q": "What do the restrictions do?",
+          "a": "They ask PDF readers not to allow printing, copying or editing unless the separate permissions password is entered. Adobe Acrobat, Preview and most readers respect them, but they are rules for well-behaved readers, not part of the encryption: anyone who can open the file can technically read its content."
+        },
+        {
+          "q": "Why does macOS Preview reject my password?",
+          "a": "Preview only accepts passwords made of plain characters (A–Z, digits and common symbols). Passwords with letters such as ş, ğ, ü or é follow the PDF standard and open in Adobe Acrobat, Chrome and Firefox, but not in Preview."
+        }
+      ],
+      "ui": {
+        "password": "Password",
+        "confirm": "Repeat password",
+        "showPassword": "Show password",
+        "hidePassword": "Hide password",
+        "mismatch": "The passwords don't match.",
+        "weak": "Short passwords are easier to guess; 8 or more characters are better.",
+        "nonAscii": "Letters such as ş, ğ, ü or é work in Adobe Acrobat, Chrome and Firefox, but macOS Preview can't open such files. Use A–Z, digits and symbols for the widest support.",
+        "restrict": "Restrict printing, copying or editing",
+        "allow": {
+          "print": "Allow printing",
+          "copy": "Allow copying text and images",
+          "edit": "Allow editing (pages, comments, forms)"
+        },
+        "ownerPassword": "Permissions password",
+        "ownerSame": "Use a permissions password that differs from the open password.",
+        "nothingRestricted": "Everything is allowed, so there is nothing to restrict.",
+        "permissionsNote": "Readers ask for this password before allowing what is not ticked. Restrictions are honoured by PDF readers, not enforced by the encryption.",
+        "note": "Encrypted with AES-256. Without the password the file can't be opened, and the password can't be recovered.",
+        "run": "Protect PDF",
+        "resultTitle": "Your PDF is password-protected",
+        "resultLine": "AES-256 · {size}",
+        "alreadyEncrypted": "This PDF already has a password. Remove it with Unlock PDF first, then protect it again.",
+        "suffix": "-protected"
+      }
+    },
+    "unlock-pdf-with-known-password": {
+      "name": "Unlock PDF",
+      "short": "Remove the password from a PDF when you know it.",
+      "metaTitle": "Unlock PDF — remove a known PDF password, free and private",
+      "metaDescription": "Remove the password from a PDF you can open, in your browser. Works with RC4, AES-128 and AES-256 encrypted PDFs. The file and password never leave your device.",
+      "keywords": [
+        "unlock pdf",
+        "remove pdf password",
+        "decrypt pdf",
+        "pdf password remover",
+        "open protected pdf"
+      ],
+      "howTo": [
+        "Choose the password-protected PDF.",
+        "Type its password.",
+        "Unlock and download the PDF without a password."
+      ],
+      "faq": [
+        {
+          "q": "Is my PDF or password uploaded?",
+          "a": "No. The PDF is decrypted in your browser and the password is used only there. Nothing is sent to a server or stored."
+        },
+        {
+          "q": "Can it unlock a PDF without the password?",
+          "a": "No. You need to know the password: this tool removes protection you are entitled to remove, it does not guess or crack passwords."
+        },
+        {
+          "q": "Why does it ask for a permissions password?",
+          "a": "Some PDFs open with one password but restrict printing, copying or editing behind a second, permissions password. Removing the protection also removes those restrictions, so the tool asks for the permissions password set by the author."
+        },
+        {
+          "q": "Which encryption does it support?",
+          "a": "PDFs protected with a password using RC4 (40 to 128-bit), AES-128 or AES-256, which covers files from Adobe Acrobat, Microsoft Office, macOS and other common apps. PDFs secured with certificates or digital rights management can't be opened."
+        }
+      ],
+      "ui": {
+        "password": "Password",
+        "ownerPassword": "Permissions password",
+        "showPassword": "Show password",
+        "hidePassword": "Hide password",
+        "note": "The password is checked and used only in your browser.",
+        "run": "Unlock PDF",
+        "resultTitle": "Password removed",
+        "resultLine": "{method} · {count} pages · {size}",
+        "outcomes": {
+          "wrong_password": "That password doesn't open this PDF. Check it and try again.",
+          "needs_owner": "This PDF also restricts printing, copying or editing. Enter its permissions password to remove the protection.",
+          "not_encrypted": "This PDF has no password, so there is nothing to remove.",
+          "unsupported": "This PDF is secured in a way this tool can't open, such as with a certificate."
+        },
+        "suffix": "-unlocked"
+      }
     }
   }
 }

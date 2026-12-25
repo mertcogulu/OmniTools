@@ -22947,6 +22947,124 @@
         "tooDamaged": "Bu dosya onarılamayacak kadar hasarlı: hiçbir sayfası okunamadı.",
         "suffix": "-onarilmis"
       }
+    },
+    "password-protect-pdf": {
+      "name": "PDF'e şifre koy",
+      "short": "Bir PDF'i AES-256 şifrelemeyle parolayla kilitleyin.",
+      "metaTitle": "PDF'e şifre koy — PDF'i AES-256 ile şifrele, ücretsiz ve gizli",
+      "metaDescription": "Tarayıcınızda bir PDF'e AES-256 şifrelemeyle parola ekleyin; isterseniz yazdırmayı, kopyalamayı ve düzenlemeyi kısıtlayın. Dosya ve parola cihazınızdan çıkmaz.",
+      "keywords": [
+        "pdf şifreleme",
+        "pdf'e şifre koyma",
+        "pdf kilitle",
+        "pdf parola ekle",
+        "pdf koruma"
+      ],
+      "howTo": [
+        "Bir PDF seçin.",
+        "Parolayı iki kez yazın; isterseniz yazdırmayı, kopyalamayı veya düzenlemeyi kısıtlayın.",
+        "Koruyun ve kilitli PDF'i indirin."
+      ],
+      "faq": [
+        {
+          "q": "PDF'im veya parolam yükleniyor mu?",
+          "a": "Hayır. PDF tarayıcınızda şifrelenir ve parola yalnızca orada kullanılır. Hiçbir şey bir sunucuya gönderilmez veya saklanmaz."
+        },
+        {
+          "q": "Koruma ne kadar güçlü?",
+          "a": "PDF, PDF biçiminin sunduğu en güçlü yöntem olan AES-256 ile şifrelenir (PDF 2.0; Adobe Acrobat X ve sonrası, Chrome, Firefox, Edge ve macOS Önizleme destekler). Ne kadar güvenli olduğu büyük ölçüde parolaya bağlıdır: uzun ve tahmin edilmesi zor bir parola kullanın."
+        },
+        {
+          "q": "Parolayı unutursam ne olur?",
+          "a": "Dosya parolasız açılamaz ve onu bizim ya da başka birinin kurtarması mümkün değildir. Parolayı güvenli bir yerde saklayın."
+        },
+        {
+          "q": "Kısıtlamalar ne işe yarar?",
+          "a": "PDF okuyuculardan, ayrı izin parolası girilmedikçe yazdırma, kopyalama veya düzenlemeye izin vermemelerini ister. Adobe Acrobat, Önizleme ve çoğu okuyucu bunlara uyar; ancak bunlar şifrelemenin parçası değil, kurallara uyan okuyucular için kurallardır: dosyayı açabilen herkes içeriğini teknik olarak okuyabilir."
+        },
+        {
+          "q": "macOS Önizleme neden parolamı kabul etmiyor?",
+          "a": "Önizleme yalnızca düz karakterlerden (A–Z, rakamlar ve yaygın simgeler) oluşan parolaları kabul eder. ş, ğ, ü veya é gibi harfler içeren parolalar PDF standardına uyar ve Adobe Acrobat, Chrome ve Firefox'ta açılır, ancak Önizleme'de açılmaz."
+        }
+      ],
+      "ui": {
+        "password": "Parola",
+        "confirm": "Parolayı tekrarlayın",
+        "showPassword": "Parolayı göster",
+        "hidePassword": "Parolayı gizle",
+        "mismatch": "Parolalar eşleşmiyor.",
+        "weak": "Kısa parolaların tahmin edilmesi daha kolaydır; 8 veya daha fazla karakter daha iyidir.",
+        "nonAscii": "ş, ğ, ü veya é gibi harfler Adobe Acrobat, Chrome ve Firefox'ta çalışır, ancak macOS Önizleme bu dosyaları açamaz. En geniş destek için A–Z, rakam ve simge kullanın.",
+        "restrict": "Yazdırmayı, kopyalamayı veya düzenlemeyi kısıtla",
+        "allow": {
+          "print": "Yazdırmaya izin ver",
+          "copy": "Metin ve görsel kopyalamaya izin ver",
+          "edit": "Düzenlemeye izin ver (sayfalar, yorumlar, formlar)"
+        },
+        "ownerPassword": "İzin parolası",
+        "ownerSame": "Açma parolasından farklı bir izin parolası kullanın.",
+        "nothingRestricted": "Her şeye izin verildiği için kısıtlanacak bir şey yok.",
+        "permissionsNote": "Okuyucular, işaretlenmeyen işlemlere izin vermeden önce bu parolayı sorar. Kısıtlamalara PDF okuyucular uyar; şifreleme bunları zorunlu kılmaz.",
+        "note": "AES-256 ile şifrelenir. Parola olmadan dosya açılamaz ve parola kurtarılamaz.",
+        "run": "PDF'i koru",
+        "resultTitle": "PDF'iniz parolayla korundu",
+        "resultLine": "AES-256 · {size}",
+        "alreadyEncrypted": "Bu PDF'in zaten bir parolası var. Önce PDF kilidini aç aracıyla kaldırın, sonra yeniden koruyun.",
+        "suffix": "-korumali"
+      }
+    },
+    "unlock-pdf-with-known-password": {
+      "name": "PDF kilidini aç",
+      "short": "Bildiğiniz parolayı bir PDF'ten kaldırın.",
+      "metaTitle": "PDF kilidini aç — bilinen PDF parolasını kaldır, ücretsiz ve gizli",
+      "metaDescription": "Açabildiğiniz bir PDF'in parolasını tarayıcınızda kaldırın. RC4, AES-128 ve AES-256 ile şifrelenmiş PDF'lerle çalışır. Dosya ve parola cihazınızdan çıkmaz.",
+      "keywords": [
+        "pdf kilidi açma",
+        "pdf şifre kaldırma",
+        "pdf parolasını kaldır",
+        "pdf şifresini çöz",
+        "korumalı pdf açma"
+      ],
+      "howTo": [
+        "Parolayla korunan PDF'i seçin.",
+        "Parolasını yazın.",
+        "Kilidi açın ve parolasız PDF'i indirin."
+      ],
+      "faq": [
+        {
+          "q": "PDF'im veya parolam yükleniyor mu?",
+          "a": "Hayır. PDF'in şifresi tarayıcınızda çözülür ve parola yalnızca orada kullanılır. Hiçbir şey bir sunucuya gönderilmez veya saklanmaz."
+        },
+        {
+          "q": "Parolasız bir PDF'in kilidini açabilir mi?",
+          "a": "Hayır. Parolayı bilmeniz gerekir: bu araç kaldırma hakkınız olan korumayı kaldırır, parola tahmin etmez veya kırmaz."
+        },
+        {
+          "q": "Neden izin parolası istiyor?",
+          "a": "Bazı PDF'ler bir parolayla açılır, ancak yazdırma, kopyalama veya düzenlemeyi ikinci bir izin parolasıyla kısıtlar. Korumayı kaldırmak bu kısıtlamaları da kaldırdığı için araç, yazarın belirlediği izin parolasını ister."
+        },
+        {
+          "q": "Hangi şifrelemeleri destekliyor?",
+          "a": "RC4 (40–128 bit), AES-128 veya AES-256 kullanan parola korumalı PDF'ler; bu da Adobe Acrobat, Microsoft Office, macOS ve diğer yaygın uygulamaların dosyalarını kapsar. Sertifikayla veya dijital hak yönetimiyle korunan PDF'ler açılamaz."
+        }
+      ],
+      "ui": {
+        "password": "Parola",
+        "ownerPassword": "İzin parolası",
+        "showPassword": "Parolayı göster",
+        "hidePassword": "Parolayı gizle",
+        "note": "Parola yalnızca tarayıcınızda denetlenir ve kullanılır.",
+        "run": "Kilidi aç",
+        "resultTitle": "Parola kaldırıldı",
+        "resultLine": "{method} · {count} sayfa · {size}",
+        "outcomes": {
+          "wrong_password": "Bu parola PDF'i açmıyor. Kontrol edip yeniden deneyin.",
+          "needs_owner": "Bu PDF ayrıca yazdırmayı, kopyalamayı veya düzenlemeyi kısıtlıyor. Korumayı kaldırmak için izin parolasını girin.",
+          "not_encrypted": "Bu PDF'in parolası yok, kaldırılacak bir şey yok.",
+          "unsupported": "Bu PDF, bu aracın açamayacağı bir yöntemle (örneğin sertifikayla) korunuyor."
+        },
+        "suffix": "-kilitsiz"
+      }
     }
   }
 }
