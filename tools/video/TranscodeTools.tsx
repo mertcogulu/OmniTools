@@ -1,11 +1,12 @@
 "use client";
 
 /**
- * Video tools that encode the picture again: compress, resize, flip, WebM to MP4, MP4 to WebM.
+ * Video tools that encode the picture again: compress, resize, flip, crop, aspect ratio, WebM to MP4
+ * and MP4 to WebM.
  * The engine (tools/video/transcode) decodes and encodes with WebCodecs in a worker; sound the
  * target can hold is copied unchanged.
  */
-import { Download, FlipHorizontal2, LoaderCircle, Minimize2, Scaling, Square, ArrowRightLeft } from "lucide-react";
+import { ArrowRightLeft, Crop, Download, FlipHorizontal2, LoaderCircle, Minimize2, Proportions, Scaling, Square } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { useI18n } from "@/components/layout/I18nProvider";
 import { format, formatBytes } from "@/lib/i18n/format";
@@ -14,10 +15,12 @@ import type { FileInputSpec } from "@/lib/registry/types";
 import { recordRecent } from "@/lib/storage/local-prefs";
 import { sanitizeFileName } from "@/lib/validation/files";
 import { WorkerClient } from "@/lib/workers/client";
+import { CropFrame } from "@/tools/image/shared/CropFrame";
+import { centredRect, type Rect } from "@/tools/image/shared/geometry";
 import type { ToolUiProps } from "@/tools/types";
 import type { VideoInfo } from "./container";
 import type { RemuxCode } from "./remux/worker-api";
-import { ErrorLine, stemOf, useVideoFile, VideoPicker } from "./shared";
+import { ErrorLine, stemOf, useObjectUrl, useVideoFile, VideoPicker } from "./shared";
 import type { Target, TranscodeOptions } from "./transcode/engine";
 import type { TranscodeMethods } from "./transcode/worker-api";
 
@@ -383,4 +386,143 @@ export function WebmToMp4Tool(props: ToolUiProps<FileInputSpec>) {
 }
 export function Mp4ToWebmTool(props: ToolUiProps<FileInputSpec>) {
   return <ConvertTool {...props} target="webm" />;
+}
+
+const evenSide = (n: number) => Math.max(2, Math.round(n / 2) * 2);
+
+/** The chosen file's picture at a chosen moment, sized to `shown` so a crop frame can lie on it. */
+function FramePreview({ file, shown, at, label }: { file: File; shown: { width: number; height: number }; at: number; label: string }) {
+  const url = useObjectUrl(file);
+  const [failed, setFailed] = useState<string | null>(null);
+  const video = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    if (video.current && video.current.readyState >= 1) video.current.currentTime = at;
+  }, [at]);
+  const style = { width: `calc(50vh * ${shown.width / shown.height})`, maxWidth: "100%", aspectRatio: `${shown.width} / ${shown.height}` };
+  if (!url || failed === url) return <div className="block bg-black" style={style} role="img" aria-label={label} data-testid="crop-preview-missing" />;
+  return (
+    <video
+      ref={video}
+      src={url}
+      muted
+      playsInline
+      preload="auto"
+      className="block bg-black object-fill"
+      style={style}
+      aria-label={label}
+      onLoadedMetadata={(e) => void (e.currentTarget.currentTime = at || 0.001)}
+      onError={() => setFailed(url)}
+      data-testid="crop-preview"
+    />
+  );
+}
+
+type CropUi = Messages["tools"]["crop-video"]["ui"];
+export function CropVideoTool({ slug, input, messages }: ToolUiProps<FileInputSpec>) {
+  const ui = (messages as { ui: CropUi }).ui;
+  const tool = useTranscodeTool(slug, input);
+  const id = useId();
+  const { file, info } = tool.state;
+  const shown = info && shownSize(info);
+  const [picked, setPicked] = useState<{ file: File; rect: Rect; aspect: string } | null>(null);
+  const [at, setAt] = useState<{ file: File; time: number } | null>(null);
+  const mine = picked && picked.file === file ? picked : null;
+  const crop = mine?.rect ?? (shown ? { x: 0, y: 0, width: shown.width, height: shown.height } : null);
+  const aspect = mine?.aspect ?? "free";
+  const time = at && at.file === file ? at.time : 0;
+  const duration = info?.duration ?? 0;
+  const whole = !!crop && !!shown && crop.x === 0 && crop.y === 0 && crop.width === shown.width && crop.height === shown.height;
+  const target = info ? SAME[info.container] : "mp4";
+  return (
+    <Shell
+      tool={tool}
+      input={input}
+      hint={ui.hint}
+      wrong={ui.wrongContainer}
+      run={ui.run}
+      icon={Crop}
+      ready={!!crop && !whole}
+      onRun={() => crop && void tool.run({ target, video: FAMILIES[target], quality: "keep", crop }, "-cropped")}
+    >
+      {file && shown && crop && (
+        <>
+          <CropFrame
+            bounds={shown}
+            crop={crop}
+            setCrop={(rect) => setPicked((p) => ({ file, rect, aspect: p && p.file === file ? p.aspect : "free" }))}
+            aspect={aspect}
+            setAspect={(a) => setPicked((p) => ({ file, rect: p && p.file === file ? p.rect : crop, aspect: a }))}
+            disabled={!!tool.busy}
+            helpId={`${id}-help`}
+          >
+            <FramePreview file={file} shown={shown} at={time} label={ui.preview} />
+          </CropFrame>
+          {duration > 0 && (
+            <div className="space-y-1">
+              <label htmlFor={`${id}-at`} className="block text-sm font-medium">
+                {format(ui.moment, { time: clock(time) })}
+              </label>
+              <input id={`${id}-at`} type="range" min={0} max={duration} step={0.01} value={time} onChange={(e) => setAt({ file, time: Number(e.target.value) })} className="w-full max-w-md accent-[var(--color-accent)]" data-testid="crop-moment" />
+            </div>
+          )}
+          <p className="text-sm" data-testid="crop-size">
+            {whole ? ui.wholePicture : format(ui.result, { width: evenSide(crop.width), height: evenSide(crop.height) })}
+          </p>
+        </>
+      )}
+    </Shell>
+  );
+}
+
+const clock = (s: number) => `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, "0")}`;
+
+const RATIOS = [
+  { id: "wide", label: "16:9", ratio: 16 / 9 },
+  { id: "tall", label: "9:16", ratio: 9 / 16 },
+  { id: "square", label: "1:1", ratio: 1 },
+  { id: "portrait", label: "4:5", ratio: 4 / 5 },
+  { id: "classic", label: "4:3", ratio: 4 / 3 },
+] as const;
+type RatioId = (typeof RATIOS)[number]["id"];
+
+type AspectUi = Messages["tools"]["change-video-aspect-ratio"]["ui"];
+export function AspectVideoTool({ slug, input, messages }: ToolUiProps<FileInputSpec>) {
+  const ui = (messages as { ui: AspectUi }).ui;
+  const tool = useTranscodeTool(slug, input);
+  const [choice, setChoice] = useState<RatioId>("tall");
+  const [mode, setMode] = useState<"bars" | "crop">("bars");
+  const info = tool.state.info;
+  const shown = info && shownSize(info);
+  const r = RATIOS.find((x) => x.id === choice)!;
+  const same = !!shown && Math.abs(shown.width / shown.height - r.ratio) < 0.01;
+  const short = shown ? Math.min(shown.width, shown.height) : 0;
+  const pad = r.ratio >= 1 ? { width: evenSide(short * r.ratio), height: evenSide(short) } : { width: evenSide(short), height: evenSide(short / r.ratio) };
+  const crop = shown ? centredRect(shown, r.ratio) : null;
+  const out = mode === "bars" ? pad : crop ? { width: evenSide(crop.width), height: evenSide(crop.height) } : null;
+  const target = info ? SAME[info.container] : "mp4";
+  return (
+    <Shell
+      tool={tool}
+      input={input}
+      hint={ui.hint}
+      wrong={ui.wrongContainer}
+      run={ui.run}
+      icon={Proportions}
+      ready={!!shown && !same}
+      onRun={() => {
+        const suffix = `-${r.label.replace(":", "x")}`;
+        if (mode === "bars") void tool.run({ target, video: FAMILIES[target], quality: "keep", pad }, suffix);
+        else if (crop) void tool.run({ target, video: FAMILIES[target], quality: "keep", crop }, suffix);
+      }}
+    >
+      {shown && <p className="text-sm">{format(ui.now, { width: shown.width, height: shown.height })}</p>}
+      <Choice legend={ui.ratio} name="aspect-ratio" value={choice} onChange={setChoice} disabled={!!tool.busy} options={RATIOS.map((x) => ({ value: x.id, label: x.label, hint: ui.ratioHints[x.id] }))} />
+      <Choice legend={ui.mode} name="aspect-mode" value={mode} onChange={setMode} disabled={!!tool.busy} options={(["bars", "crop"] as const).map((m) => ({ value: m, label: ui.modes[m], hint: ui.modeHints[m] }))} />
+      {shown && out && (
+        <p className="text-sm" data-testid="aspect-size">
+          {same ? format(ui.already, { ratio: r.label }) : format(ui.result, { width: out.width, height: out.height })}
+        </p>
+      )}
+    </Shell>
+  );
 }

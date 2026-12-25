@@ -24147,6 +24147,120 @@
         "run": "Convert to WebM",
         "what": "The picture is encoded as VP9 and the sound as Opus, the formats WebM uses."
       }
+    },
+    "crop-video": {
+      "name": "Crop Video",
+      "short": "Cut away the edges of a video: drag a frame over the picture or type exact pixels.",
+      "metaTitle": "Crop Video — cut the edges off MP4, MOV and WebM videos, free and private",
+      "metaDescription": "Crop MP4, MOV, WebM and MKV videos in your browser: drag a frame over the picture, pick 16:9, 9:16 or 1:1, or type exact pixels. Nothing is uploaded.",
+      "keywords": [
+        "crop video",
+        "video cropper",
+        "cut edges off video",
+        "crop video to square",
+        "crop mp4"
+      ],
+      "howTo": [
+        "Choose a video.",
+        "Drag the frame over the part to keep, or pick an aspect ratio or type the numbers. The slider shows other moments.",
+        "Crop and download the new video."
+      ],
+      "faq": [
+        {
+          "q": "Is my video uploaded?",
+          "a": "No. Your browser decodes and encodes the video on your device with its built-in video codecs; nothing is sent anywhere and the page works offline once loaded."
+        },
+        {
+          "q": "Can I crop to an exact size?",
+          "a": "Yes. Type the left and top offset, width and height in pixels. Video needs even sizes, so an odd width or height is rounded to the next even number."
+        },
+        {
+          "q": "Does it work with phone videos filmed upright?",
+          "a": "Yes. The frame lies on the picture as you see it; the phone's rotation setting becomes part of the picture, so the result stands upright everywhere."
+        },
+        {
+          "q": "Does cropping lose quality?",
+          "a": "The picture is encoded again at a bitrate matched to the source, so the kept part looks nearly the same. Cropping does not add detail: the result has fewer pixels."
+        },
+        {
+          "q": "What happens to the sound and the format?",
+          "a": "The sound is copied unchanged where the format allows. MP4 and MOV become MP4 with H.264 picture, WebM stays WebM with VP9 and MKV stays MKV."
+        }
+      ],
+      "ui": {
+        "hint": "One MP4, MOV, WebM or MKV video; processed on your device.",
+        "wrongContainer": "This isn't an MP4, MOV, WebM or MKV video.",
+        "run": "Crop video",
+        "preview": "Video frame to crop",
+        "moment": "Showing {time}",
+        "result": "The result will be {width} × {height}.",
+        "wholePicture": "Drag the frame or its corners to choose what to keep."
+      }
+    },
+    "change-video-aspect-ratio": {
+      "name": "Change Video Aspect Ratio",
+      "short": "Turn a video into 9:16, 16:9, 1:1 or 4:5, with black bars or by cropping the edges.",
+      "metaTitle": "Change Video Aspect Ratio — 9:16, 16:9, 1:1 and 4:5 for Reels, Shorts and YouTube, free",
+      "metaDescription": "Make MP4, MOV, WebM and MKV videos 9:16 for Reels, Shorts and TikTok, 16:9 for YouTube, square or 4:5: add black bars or crop the edges, in your browser. Nothing is uploaded.",
+      "keywords": [
+        "change video aspect ratio",
+        "video to 9:16",
+        "make video square",
+        "16:9 to 9:16",
+        "letterbox video"
+      ],
+      "howTo": [
+        "Choose a video.",
+        "Pick the new shape and whether to add black bars or crop the edges.",
+        "Convert and download the new video."
+      ],
+      "faq": [
+        {
+          "q": "Is my video uploaded?",
+          "a": "No. Your browser decodes and encodes the video on your device with its built-in video codecs; nothing is sent anywhere and the page works offline once loaded."
+        },
+        {
+          "q": "Black bars or crop: which should I pick?",
+          "a": "Black bars keep the whole picture and fill the rest with black. Cropping fills the new shape completely but cuts off the edges, which can lose people or text near them. To choose exactly what stays, use Crop Video."
+        },
+        {
+          "q": "What size is the result?",
+          "a": "The shorter side stays as it was: a 1920 × 1080 video becomes 1080 × 1920 for 9:16 with bars and 1080 × 1080 for 1:1. Cropping never scales up, so 9:16 cropped from 1920 × 1080 is 608 × 1080."
+        },
+        {
+          "q": "Which shape for which site?",
+          "a": "9:16 for Reels, Shorts, TikTok and stories; 16:9 for YouTube and most players; 1:1 and 4:5 for feed posts."
+        },
+        {
+          "q": "What happens to the sound and the format?",
+          "a": "The sound is copied unchanged where the format allows. MP4 and MOV become MP4 with H.264 picture, WebM stays WebM with VP9 and MKV stays MKV."
+        }
+      ],
+      "ui": {
+        "hint": "One MP4, MOV, WebM or MKV video; processed on your device.",
+        "wrongContainer": "This isn't an MP4, MOV, WebM or MKV video.",
+        "run": "Change aspect ratio",
+        "now": "Now {width} × {height}.",
+        "ratio": "New shape",
+        "ratioHints": {
+          "wide": "Landscape: YouTube, TVs",
+          "tall": "Upright: Reels, Shorts, TikTok",
+          "square": "Square posts",
+          "portrait": "Upright feed posts",
+          "classic": "Older TV and tablet shape"
+        },
+        "mode": "How",
+        "modes": {
+          "bars": "Add black bars",
+          "crop": "Crop the edges"
+        },
+        "modeHints": {
+          "bars": "The whole picture stays",
+          "crop": "Fills the shape, edges are cut off"
+        },
+        "result": "The result will be {width} × {height}.",
+        "already": "The video is already {ratio}."
+      }
     }
   }
 }

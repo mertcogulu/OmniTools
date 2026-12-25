@@ -46,6 +46,8 @@ const loaders = {
   "compress-video": dynamic(() => import("./video/TranscodeTools").then((m) => m.CompressVideoTool), { ssr: false, loading: () => <ToolLoading /> }),
   "resize-video": dynamic(() => import("./video/TranscodeTools").then((m) => m.ResizeVideoTool), { ssr: false, loading: () => <ToolLoading /> }),
   "flip-video": dynamic(() => import("./video/TranscodeTools").then((m) => m.FlipVideoTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "crop-video": dynamic(() => import("./video/TranscodeTools").then((m) => m.CropVideoTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "change-video-aspect-ratio": dynamic(() => import("./video/TranscodeTools").then((m) => m.AspectVideoTool), { ssr: false, loading: () => <ToolLoading /> }),
   "webm-to-mp4": dynamic(() => import("./video/TranscodeTools").then((m) => m.WebmToMp4Tool), { ssr: false, loading: () => <ToolLoading /> }),
   "mp4-to-webm": dynamic(() => import("./video/TranscodeTools").then((m) => m.Mp4ToWebmTool), { ssr: false, loading: () => <ToolLoading /> }),
   "add-handwritten-signature": dynamic(() => import("./pdf/stamp/SignatureTool").then((m) => m.SignatureTool), { ssr: false, loading: () => <ToolLoading /> }),

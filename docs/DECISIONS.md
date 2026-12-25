@@ -2074,3 +2074,24 @@ for approval) is not needed for these five tools.
   colours checked at set times; flip compares 15 pixels against the source's mirrored
   positions; H.264 and AAC are checked by reading the files, and the MP4 to WebM test accepts
   the "can't decode H.264" message on builds without an H.264 decoder (Linux CI).
+
+## D-131 — Crop video and change video aspect ratio (2026-12-25)
+
+Crop video (T137) and Change video aspect ratio (T149) use the WebCodecs engine of D-130.
+
+- **One crop frame for images and video.** The draggable frame of Crop image (corners, arrow
+  keys, aspect presets, exact pixels) moved out of `ImageTool.tsx` into
+  `tools/image/shared/CropFrame.tsx`, unchanged; Crop video lays it over a `<video>` element
+  instead of an `<img>`. The crop image tests pass unchanged.
+- **Coordinates.** The frame works on the picture as players show it: pixel aspect applied and
+  a phone's rotation setting followed, which is what the browser draws and what the engine's
+  crop means (D-130). A slider picks the moment shown, so a moving subject can be checked.
+  Odd sizes are rounded to even numbers; the page shows the result's size before running.
+  Running is disabled while the frame still covers the whole picture.
+- **Aspect ratio.** 16:9, 9:16, 1:1, 4:5 and 4:3. "Add black bars" keeps the shorter side and
+  fits the whole picture inside, centred (1920 × 1080 becomes 1080 × 1920 for 9:16 and
+  1080 × 1080 for 1:1); "Crop the edges" takes the largest centred region of that shape and
+  never scales up (608 × 1080 for 9:16 from 1920 × 1080). Choosing the shape the video already
+  has is refused with a message.
+- **Black bars in the engine.** `geometry()` takes an output size to fit into and returns where
+  the picture lands; the canvas paints the bars black on every frame before drawing.

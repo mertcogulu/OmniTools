@@ -96,6 +96,8 @@ export interface Geometry {
   /** Output size: even numbers. */
   width: number;
   height: number;
+  /** Where the picture lands in the output; smaller than it when black bars are added. */
+  place: Crop;
 }
 
 const even = (n: number) => Math.max(2, Math.round(n / 2) * 2);
@@ -108,8 +110,9 @@ export function turned(width: number, height: number, rotation: number): [number
 /**
  * The output picture: `fit` is a box the result fits in (keeping the shape), or exact sizes when
  * `exact` is set. Without either the result keeps the cropped size (rounded to even numbers).
+ * `pad` is an output size the picture is fitted into, centred, with black bars around it.
  */
-export function geometry(o: { shownWidth: number; shownHeight: number; rotation: number; crop?: Crop | null; flipH?: boolean; flipV?: boolean; fit?: { width: number; height: number } | null; exact?: boolean }): Geometry {
+export function geometry(o: { shownWidth: number; shownHeight: number; rotation: number; crop?: Crop | null; flipH?: boolean; flipV?: boolean; fit?: { width: number; height: number } | null; exact?: boolean; pad?: { width: number; height: number } | null }): Geometry {
   const [tw, th] = turned(o.shownWidth, o.shownHeight, o.rotation);
   const c = o.crop ?? { x: 0, y: 0, width: tw, height: th };
   const crop = { x: Math.max(0, Math.min(tw - 2, c.x)), y: Math.max(0, Math.min(th - 2, c.y)), width: 0, height: 0 };
@@ -125,12 +128,26 @@ export function geometry(o: { shownWidth: number; shownHeight: number; rotation:
     width *= scale;
     height *= scale;
   }
-  return { shownWidth: o.shownWidth, shownHeight: o.shownHeight, rotation: o.rotation, crop, flipH: !!o.flipH, flipV: !!o.flipV, width: even(width), height: even(height) };
+  if (o.pad) {
+    const W = even(o.pad.width);
+    const H = even(o.pad.height);
+    const scale = Math.min(W / crop.width, H / crop.height);
+    const w = Math.min(W, even(crop.width * scale));
+    const h = Math.min(H, even(crop.height * scale));
+    const place = { x: (W - w) / 2, y: (H - h) / 2, width: w, height: h };
+    return { shownWidth: o.shownWidth, shownHeight: o.shownHeight, rotation: o.rotation, crop, flipH: !!o.flipH, flipV: !!o.flipV, width: W, height: H, place };
+  }
+  const W = even(width);
+  const H = even(height);
+  return { shownWidth: o.shownWidth, shownHeight: o.shownHeight, rotation: o.rotation, crop, flipH: !!o.flipH, flipV: !!o.flipV, width: W, height: H, place: { x: 0, y: 0, width: W, height: H } };
 }
+
+/** True when the picture doesn't fill the output, so the bars must be painted. */
+export const padded = (g: Geometry) => g.place.width !== g.width || g.place.height !== g.height;
 
 /** True when frames can go to the encoder as decoded, with no drawing. */
 export function untouched(g: Geometry, codedWidth: number, codedHeight: number): boolean {
-  return g.rotation === 0 && !g.flipH && !g.flipV && g.crop.x === 0 && g.crop.y === 0 && g.crop.width === g.shownWidth && g.crop.height === g.shownHeight && g.width === codedWidth && g.height === codedHeight && g.shownWidth === codedWidth && g.shownHeight === codedHeight;
+  return !padded(g) && g.rotation === 0 && !g.flipH && !g.flipV && g.crop.x === 0 && g.crop.y === 0 && g.crop.width === g.shownWidth && g.crop.height === g.shownHeight && g.width === codedWidth && g.height === codedHeight && g.shownWidth === codedWidth && g.shownHeight === codedHeight;
 }
 
 /**
@@ -144,9 +161,9 @@ export function drawMatrix(g: Geometry): [number, number, number, number, number
   const W = g.width;
   const H = g.height;
   const flip: M = [g.flipH ? -1 : 1, 0, 0, g.flipV ? -1 : 1, g.flipH ? W : 0, g.flipV ? H : 0];
-  const sx = W / g.crop.width;
-  const sy = H / g.crop.height;
-  const scale: M = [sx, 0, 0, sy, -g.crop.x * sx, -g.crop.y * sy];
+  const sx = g.place.width / g.crop.width;
+  const sy = g.place.height / g.crop.height;
+  const scale: M = [sx, 0, 0, sy, g.place.x - g.crop.x * sx, g.place.y - g.crop.y * sy];
   const w = g.shownWidth;
   const h = g.shownHeight;
   const turn: M = g.rotation === 90 ? [0, 1, -1, 0, h, 0] : g.rotation === 180 ? [-1, 0, 0, -1, w, h] : g.rotation === 270 ? [0, -1, 1, 0, 0, w] : [1, 0, 0, 1, 0, 0];

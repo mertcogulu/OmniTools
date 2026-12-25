@@ -1268,6 +1268,8 @@ export const TOOLS: readonly ToolDefinition[] = [
   videoTool("T134", "compress-video", "Minimize2", ANY_TRANSCODE, SAME_VIDEO_OUT, TRANSCODE_ENGINE, ["resize-video", "trim-video", "mute-video", "inspect-video-metadata"], TRANSCODE_TESTS),
   videoTool("T140", "resize-video", "Scaling", ANY_TRANSCODE, SAME_VIDEO_OUT, TRANSCODE_ENGINE, ["compress-video", "flip-video", "rotate-video", "trim-video"], TRANSCODE_TESTS),
   videoTool("T139", "flip-video", "FlipHorizontal2", ANY_TRANSCODE, SAME_VIDEO_OUT, TRANSCODE_ENGINE, ["rotate-video", "resize-video", "compress-video", "trim-video"], TRANSCODE_TESTS),
+  videoTool("T137", "crop-video", "Crop", ANY_TRANSCODE, SAME_VIDEO_OUT, TRANSCODE_ENGINE, ["change-video-aspect-ratio", "resize-video", "rotate-video", "trim-video"], TRANSCODE_TESTS),
+  videoTool("T149", "change-video-aspect-ratio", "Proportions", ANY_TRANSCODE, SAME_VIDEO_OUT, TRANSCODE_ENGINE, ["crop-video", "resize-video", "rotate-video", "compress-video"], TRANSCODE_TESTS),
   videoTool("T129", "webm-to-mp4", "ArrowRightLeft", transcodeIn(["webm", "mkv"], [".webm", ".mkv"], ["video/webm", "video/x-matroska", "video/matroska"]), { type: "file", mimeType: "video/mp4", extension: ".mp4" }, TRANSCODE_ENGINE, ["mkv-to-mp4", "mp4-to-webm", "compress-video", "inspect-video-metadata"], TRANSCODE_TESTS),
   videoTool("T130", "mp4-to-webm", "ArrowRightLeft", transcodeIn(["mp4", "mov"], [".mp4", ".m4v", ".mov"], ["video/mp4", "video/quicktime"]), { type: "file", mimeType: "video/webm", extension: ".webm" }, TRANSCODE_ENGINE, ["webm-to-mp4", "mp4-to-mkv", "compress-video", "inspect-video-metadata"], TRANSCODE_TESTS),
   {

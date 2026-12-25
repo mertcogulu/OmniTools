@@ -24147,6 +24147,120 @@
         "run": "WebM'e dönüştür",
         "what": "Görüntü VP9, ses Opus olarak kodlanır; WebM'in kullandığı biçimler bunlardır."
       }
+    },
+    "crop-video": {
+      "name": "Video Kırp",
+      "short": "Videonun kenarlarını kesin: görüntünün üzerine bir çerçeve sürükleyin veya tam pikselleri yazın.",
+      "metaTitle": "Video Kırp — MP4, MOV ve WebM videoların kenarlarını kes, ücretsiz ve gizli",
+      "metaDescription": "MP4, MOV, WebM ve MKV videoları tarayıcınızda kırpın: görüntünün üzerine bir çerçeve sürükleyin, 16:9, 9:16 veya 1:1 seçin ya da tam pikselleri yazın. Hiçbir şey yüklenmez.",
+      "keywords": [
+        "video kırpma",
+        "video kırpıcı",
+        "videonun kenarlarını kes",
+        "videoyu kare kırp",
+        "mp4 kırpma"
+      ],
+      "howTo": [
+        "Bir video seçin.",
+        "Çerçeveyi kalacak kısmın üzerine sürükleyin ya da bir en-boy oranı seçin veya sayıları yazın. Kaydırıcı başka anları gösterir.",
+        "Kırpın ve yeni videoyu indirin."
+      ],
+      "faq": [
+        {
+          "q": "Videom yükleniyor mu?",
+          "a": "Hayır. Videoyu tarayıcınız kendi yerleşik video kodlayıcılarıyla cihazınızda çözer ve yeniden kodlar; hiçbir şey bir yere gönderilmez ve sayfa yüklendikten sonra çevrimdışı da çalışır."
+        },
+        {
+          "q": "Tam bir boyuta kırpabilir miyim?",
+          "a": "Evet. Soldan ve üstten uzaklığı, genişliği ve yüksekliği piksel olarak yazın. Video çift boyutlar gerektirir; tek sayı olan genişlik veya yükseklik bir sonraki çift sayıya yuvarlanır."
+        },
+        {
+          "q": "Dik çekilmiş telefon videolarında çalışır mı?",
+          "a": "Evet. Çerçeve görüntünün sizin gördüğünüz hâlinin üzerinde durur; telefonun döndürme ayarı görüntünün bir parçası olur, böylece sonuç her yerde dik görünür."
+        },
+        {
+          "q": "Kırpmak kaliteyi düşürür mü?",
+          "a": "Görüntü, kaynağa uygun bir bit hızında yeniden kodlanır; kalan kısım neredeyse aynı görünür. Kırpmak ayrıntı eklemez: sonuçta daha az piksel olur."
+        },
+        {
+          "q": "Ses ve biçime ne olur?",
+          "a": "Biçim izin verdiğinde ses değiştirilmeden kopyalanır. MP4 ve MOV, H.264 görüntülü MP4 olur; WebM, VP9 ile WebM kalır; MKV, MKV kalır."
+        }
+      ],
+      "ui": {
+        "hint": "Bir MP4, MOV, WebM veya MKV video; cihazınızda işlenir.",
+        "wrongContainer": "Bu bir MP4, MOV, WebM veya MKV video değil.",
+        "run": "Videoyu kırp",
+        "preview": "Kırpılacak video karesi",
+        "moment": "Gösterilen an: {time}",
+        "result": "Sonuç {width} × {height} olacak.",
+        "wholePicture": "Neyin kalacağını seçmek için çerçeveyi veya köşelerini sürükleyin."
+      }
+    },
+    "change-video-aspect-ratio": {
+      "name": "Video En-Boy Oranını Değiştir",
+      "short": "Videoyu siyah şeritlerle veya kenarlarını kırparak 9:16, 16:9, 1:1 ya da 4:5 yapın.",
+      "metaTitle": "Video En-Boy Oranını Değiştir — Reels, Shorts ve YouTube için 9:16, 16:9, 1:1 ve 4:5",
+      "metaDescription": "MP4, MOV, WebM ve MKV videoları Reels, Shorts ve TikTok için 9:16, YouTube için 16:9, kare veya 4:5 yapın: tarayıcınızda siyah şerit ekleyin ya da kenarları kırpın. Hiçbir şey yüklenmez.",
+      "keywords": [
+        "video en boy oranı değiştirme",
+        "videoyu 9:16 yapma",
+        "videoyu kare yapma",
+        "16:9'dan 9:16'ya",
+        "videoya siyah şerit ekleme"
+      ],
+      "howTo": [
+        "Bir video seçin.",
+        "Yeni şekli ve siyah şerit mi ekleneceğini yoksa kenarların mı kırpılacağını seçin.",
+        "Dönüştürün ve yeni videoyu indirin."
+      ],
+      "faq": [
+        {
+          "q": "Videom yükleniyor mu?",
+          "a": "Hayır. Videoyu tarayıcınız kendi yerleşik video kodlayıcılarıyla cihazınızda çözer ve yeniden kodlar; hiçbir şey bir yere gönderilmez ve sayfa yüklendikten sonra çevrimdışı da çalışır."
+        },
+        {
+          "q": "Siyah şerit mi, kırpma mı?",
+          "a": "Siyah şeritler görüntünün tamamını korur ve kalan yeri siyahla doldurur. Kırpma yeni şekli tamamen doldurur ama kenarları keser; kenarlara yakın kişiler veya yazılar kaybolabilir. Neyin kalacağını tam seçmek için Video Kırp aracını kullanın."
+        },
+        {
+          "q": "Sonuç hangi boyutta olur?",
+          "a": "Kısa kenar aynı kalır: 1920 × 1080 bir video, şeritli 9:16 için 1080 × 1920, 1:1 için 1080 × 1080 olur. Kırpma hiçbir zaman büyütmez; 1920 × 1080'den kırpılan 9:16, 608 × 1080 olur."
+        },
+        {
+          "q": "Hangi site için hangi şekil?",
+          "a": "Reels, Shorts, TikTok ve hikâyeler için 9:16; YouTube ve çoğu oynatıcı için 16:9; akış gönderileri için 1:1 ve 4:5."
+        },
+        {
+          "q": "Ses ve biçime ne olur?",
+          "a": "Biçim izin verdiğinde ses değiştirilmeden kopyalanır. MP4 ve MOV, H.264 görüntülü MP4 olur; WebM, VP9 ile WebM kalır; MKV, MKV kalır."
+        }
+      ],
+      "ui": {
+        "hint": "Bir MP4, MOV, WebM veya MKV video; cihazınızda işlenir.",
+        "wrongContainer": "Bu bir MP4, MOV, WebM veya MKV video değil.",
+        "run": "En-boy oranını değiştir",
+        "now": "Şu an {width} × {height}.",
+        "ratio": "Yeni şekil",
+        "ratioHints": {
+          "wide": "Yatay: YouTube, televizyonlar",
+          "tall": "Dik: Reels, Shorts, TikTok",
+          "square": "Kare gönderiler",
+          "portrait": "Dik akış gönderileri",
+          "classic": "Eski televizyon ve tablet şekli"
+        },
+        "mode": "Nasıl",
+        "modes": {
+          "bars": "Siyah şerit ekle",
+          "crop": "Kenarları kırp"
+        },
+        "modeHints": {
+          "bars": "Görüntünün tamamı kalır",
+          "crop": "Şekli doldurur, kenarlar kesilir"
+        },
+        "result": "Sonuç {width} × {height} olacak.",
+        "already": "Video zaten {ratio}."
+      }
     }
   }
 }
