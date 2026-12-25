@@ -19944,6 +19944,156 @@
         "sampleItem2": "Stok fotoğraf lisansı",
         "sampleTax": "20"
       }
+    },
+    "kanban-board": {
+      "name": "Kanban panosu",
+      "short": "Görevleri sütunlarda düzenleyin, kartları taşıyın ve panoyu dosya olarak kaydedin.",
+      "metaTitle": "Ücretsiz Kanban panosu — kayıt yok, dosyaya kaydeder",
+      "metaDescription": "Tarayıcınızda basit bir Kanban panosu: sütunlar, notlu, son tarihli ve renk etiketli kartlar. Kartları sürükleyin veya düğmelerle taşıyın; JSON veya Markdown kontrol listesi olarak kaydedin. Hesap gerekmez.",
+      "keywords": [
+        "kanban panosu",
+        "çevrimiçi kanban",
+        "görev panosu",
+        "yapılacak yapılıyor bitti",
+        "ücretsiz kanban"
+      ],
+      "howTo": [
+        "Sütunları yeniden adlandırın ve kart ekleyin.",
+        "Kartları sürükleyin veya ok düğmeleriyle taşıyın.",
+        "Panoyu JSON veya Markdown olarak kaydedin, sonra yeniden açın."
+      ],
+      "faq": [
+        {
+          "q": "Panom veya planım yükleniyor mu?",
+          "a": "Hayır. Her şey bu tarayıcı sekmesinde kalır; hiçbir şey gönderilmez veya saklanmaz. Korumak için dosya olarak kaydedin ve bir dahaki sefere burada açın."
+        },
+        {
+          "q": "Klavyeyle kullanabilir miyim?",
+          "a": "Evet. Her kartta sütunlar arasında ve yukarı-aşağı taşıma düğmeleri vardır; sürüklemek zorunlu değildir."
+        },
+        {
+          "q": "Markdown çıktısı nasıl görünüyor?",
+          "a": "Her sütun bir başlık, her kart bir kontrol listesi öğesidir; son sütundaki kartlar işaretlidir. Burada yeniden de açılabilir."
+        },
+        {
+          "q": "Sekmeyi kapatırsam panom kalır mı?",
+          "a": "Hayır. Dosya olarak kaydedin; tarayıcı saklamaz."
+        }
+      ],
+      "ui": {
+        "boardTitle": "Pano adı",
+        "saveJson": "Panoyu kaydet (JSON)",
+        "saveMd": "Markdown olarak kaydet",
+        "open": "Pano aç",
+        "clear": "Yeni pano",
+        "openError": "Bu dosya, bu araçla kaydedilmiş bir pano veya Markdown listesi değil.",
+        "tooBig": "Bu dosya 2 MB'tan büyük.",
+        "summary": "{n} kart.",
+        "notSaved": "Pano tarayıcıda saklanmaz; korumak için dosya olarak kaydedin.",
+        "boardLabel": "Pano sütunları",
+        "columnN": "{n}. sütun",
+        "columnName": "{n}. sütunun adı",
+        "moveColLeft": "“{col}” sütununu sola taşı",
+        "moveColRight": "“{col}” sütununu sağa taşı",
+        "deleteCol": "“{col}” sütununu sil",
+        "newColumn": "Yeni sütun",
+        "addColumn": "Sütun ekle",
+        "newCard": "Yeni kart…",
+        "addCard": "Kart ekle",
+        "cardTitle": "Başlık",
+        "notes": "Notlar",
+        "due": "Son tarih",
+        "label": "Etiket",
+        "noLabel": "Etiket yok",
+        "labelN": "{n}. etiket rengi",
+        "done": "Tamam",
+        "dueOn": "Son tarih: {date}",
+        "overdue": "{date} tarihinden beri gecikmiş",
+        "moveLeft": "“{card}” kartını önceki sütuna taşı",
+        "moveRight": "“{card}” kartını sonraki sütuna taşı",
+        "moveUp": "“{card}” kartını yukarı taşı",
+        "moveDown": "“{card}” kartını aşağı taşı",
+        "edit": "“{card}” kartını düzenle",
+        "deleteCard": "“{card}” kartını sil",
+        "colTodo": "Yapılacak",
+        "colDoing": "Yapılıyor",
+        "colDone": "Bitti",
+        "defaultName": "pano",
+        "sample1": "Haftayı planla",
+        "sample2": "3. bölümü oku",
+        "sample3": "Raporu yaz"
+      }
+    },
+    "project-timeline-maker": {
+      "name": "Proje zaman çizelgesi oluşturucu",
+      "short": "Görev ve tarihlerden Gantt şeması yapın; SVG, PNG veya PDF olarak kaydedin.",
+      "metaTitle": "Ücretsiz Gantt şeması oluşturucu — SVG, PNG, PDF",
+      "metaDescription": "Tarayıcınızda proje zaman çizelgesi hazırlayın: tarihli görevler, ilerleme, gruplar ve kilometre taşları Gantt şeması olarak çizilir. CSV alın veya verin, SVG/PNG indirin ya da PDF'ye yazdırın.",
+      "keywords": [
+        "gantt şeması oluşturma",
+        "proje zaman çizelgesi",
+        "ücretsiz gantt",
+        "zaman çizelgesi oluşturucu",
+        "proje takvimi"
+      ],
+      "howTo": [
+        "Başlangıç ve bitiş tarihli görevler ekleyin veya CSV açın.",
+        "İlerlemeyi ve grupları girin; aynı gün başlayıp biten görev kilometre taşıdır.",
+        "Şemayı SVG veya PNG olarak indirin ya da PDF'ye yazdırın."
+      ],
+      "faq": [
+        {
+          "q": "Panom veya planım yükleniyor mu?",
+          "a": "Hayır. Her şey bu tarayıcı sekmesinde kalır; hiçbir şey gönderilmez veya saklanmaz. Korumak için dosya olarak kaydedin ve bir dahaki sefere burada açın."
+        },
+        {
+          "q": "Hangi CSV biçimini okuyor?",
+          "a": "name, start ve end (ayrıca task, title, begin, finish) içeren bir başlık satırı ve isteğe bağlı progress ile group. Tarihler YYYY-AA-GG; virgül, noktalı virgül ve sekme çalışır."
+        },
+        {
+          "q": "Zaman ölçeği nasıl seçiliyor?",
+          "a": "Altı haftaya kadar gün, yaklaşık sekiz aya kadar hafta, daha uzunsa ay."
+        },
+        {
+          "q": "SVG'yi sonra düzenleyebilir miyim?",
+          "a": "Evet. Metin içeren düz bir SVG'dir; vektör düzenleyicilerle değiştirilebilir."
+        }
+      ],
+      "ui": {
+        "title": "Proje adı",
+        "openCsv": "CSV aç",
+        "tooBig": "Bu dosya 2 MB'tan büyük.",
+        "csvError": "Görev bulunamadı. CSV'de name, start ve end adlı sütunlar olmalı (tarihler YYYY-AA-GG).",
+        "imported": "{n} görev alındı; adı veya geçerli tarihi olmayan {skipped} satır atlandı.",
+        "tasks": "Görevler ({n})",
+        "taskName": "{n}. görev",
+        "start": "Başlangıç",
+        "end": "Bitiş",
+        "progress": "Tamamlanan %",
+        "group": "Grup",
+        "moveUp": "{n}. görevi yukarı taşı",
+        "moveDown": "{n}. görevi aşağı taşı",
+        "remove": "{n}. görevi kaldır",
+        "issue_name": "Göreve bir ad verin.",
+        "issue_start": "Başlangıç tarihini kontrol edin.",
+        "issue_end": "Bitiş tarihini kontrol edin.",
+        "issue_order": "Bitiş, başlangıçtan önce.",
+        "addTask": "Görev ekle",
+        "showToday": "Bugünü işaretle",
+        "paper": "Kâğıt",
+        "chartLabel": "Gantt şeması",
+        "print": "Yazdır veya PDF olarak kaydet",
+        "printHint": "Tek bir yatay sayfaya basılır. Dosya almak için yazdırma penceresinde “PDF olarak kaydet”i seçin.",
+        "empty": "Şemayı görmek için başlangıç ve bitiş tarihli bir görev ekleyin.",
+        "defaultName": "zaman-cizelgesi",
+        "sampleTitle": "Web sitesi lansmanı",
+        "sampleT1": "Araştırma",
+        "sampleT2": "Tasarım",
+        "sampleT3": "Geliştirme",
+        "sampleT4": "Yayına alma",
+        "sampleG1": "Planlama",
+        "sampleG2": "Teslim"
+      }
     }
   }
 }

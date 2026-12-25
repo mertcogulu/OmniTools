@@ -19944,6 +19944,156 @@
         "sampleItem2": "Stock photo licence",
         "sampleTax": "8"
       }
+    },
+    "kanban-board": {
+      "name": "Kanban board",
+      "short": "Organize tasks in columns, move cards and save the board as a file.",
+      "metaTitle": "Free Kanban board — no sign-up, saves to a file",
+      "metaDescription": "A simple Kanban board in your browser: columns, cards with notes, due dates and colour labels. Drag or use the buttons to move cards; save as JSON or a Markdown checklist. No account.",
+      "keywords": [
+        "kanban board",
+        "online kanban",
+        "task board",
+        "to do doing done",
+        "free kanban no sign up"
+      ],
+      "howTo": [
+        "Rename the columns and add cards.",
+        "Drag cards, or use the arrow buttons, to move them.",
+        "Save the board as JSON or Markdown and open it again later."
+      ],
+      "faq": [
+        {
+          "q": "Is my board or plan uploaded?",
+          "a": "No. Everything stays in this browser tab; nothing is sent or stored. Save it as a file to keep it, and open the file here next time."
+        },
+        {
+          "q": "Can I use it with a keyboard?",
+          "a": "Yes. Every card has buttons to move it between columns and up or down, so dragging is optional."
+        },
+        {
+          "q": "What does the Markdown export look like?",
+          "a": "Each column is a heading and each card a checklist item; cards in the last column are ticked. It opens back here, too."
+        },
+        {
+          "q": "Is my board kept if I close the tab?",
+          "a": "No. Save it as a file; the browser doesn't store it."
+        }
+      ],
+      "ui": {
+        "boardTitle": "Board name",
+        "saveJson": "Save board (JSON)",
+        "saveMd": "Save as Markdown",
+        "open": "Open board",
+        "clear": "New board",
+        "openError": "This file isn't a board saved by this tool or a Markdown list.",
+        "tooBig": "This file is larger than 2 MB.",
+        "summary": "{n} cards.",
+        "notSaved": "The board is not saved in the browser; save it as a file to keep it.",
+        "boardLabel": "Board columns",
+        "columnN": "Column {n}",
+        "columnName": "Name of column {n}",
+        "moveColLeft": "Move column “{col}” left",
+        "moveColRight": "Move column “{col}” right",
+        "deleteCol": "Delete column “{col}”",
+        "newColumn": "New column",
+        "addColumn": "Add column",
+        "newCard": "New card…",
+        "addCard": "Add card",
+        "cardTitle": "Title",
+        "notes": "Notes",
+        "due": "Due date",
+        "label": "Label",
+        "noLabel": "No label",
+        "labelN": "Label colour {n}",
+        "done": "Done",
+        "dueOn": "Due {date}",
+        "overdue": "Overdue since {date}",
+        "moveLeft": "Move “{card}” to the previous column",
+        "moveRight": "Move “{card}” to the next column",
+        "moveUp": "Move “{card}” up",
+        "moveDown": "Move “{card}” down",
+        "edit": "Edit “{card}”",
+        "deleteCard": "Delete “{card}”",
+        "colTodo": "To do",
+        "colDoing": "Doing",
+        "colDone": "Done",
+        "defaultName": "board",
+        "sample1": "Plan the week",
+        "sample2": "Read chapter 3",
+        "sample3": "Write the report"
+      }
+    },
+    "project-timeline-maker": {
+      "name": "Project timeline maker",
+      "short": "Make a Gantt chart from tasks and dates, then save it as SVG, PNG or PDF.",
+      "metaTitle": "Free Gantt chart maker — project timeline to SVG, PNG, PDF",
+      "metaDescription": "Create a project timeline in your browser: tasks with dates, progress, groups and milestones, drawn as a Gantt chart. Import or export CSV, download SVG or PNG, or print to PDF.",
+      "keywords": [
+        "gantt chart maker",
+        "project timeline",
+        "free gantt chart",
+        "timeline generator",
+        "project schedule"
+      ],
+      "howTo": [
+        "Add tasks with start and end dates, or open a CSV.",
+        "Set progress and groups; a task that starts and ends on the same day is a milestone.",
+        "Download the chart as SVG or PNG, or print it to PDF."
+      ],
+      "faq": [
+        {
+          "q": "Is my board or plan uploaded?",
+          "a": "No. Everything stays in this browser tab; nothing is sent or stored. Save it as a file to keep it, and open the file here next time."
+        },
+        {
+          "q": "What CSV format does it read?",
+          "a": "A header row with name, start and end (also task, title, begin, finish), plus optional progress and group. Dates are YYYY-MM-DD; commas, semicolons and tabs all work."
+        },
+        {
+          "q": "How is the time scale chosen?",
+          "a": "Days for spans up to six weeks, weeks up to about eight months, months beyond."
+        },
+        {
+          "q": "Can I edit the SVG later?",
+          "a": "Yes. It's plain SVG with text, so vector editors can change it."
+        }
+      ],
+      "ui": {
+        "title": "Project name",
+        "openCsv": "Open CSV",
+        "tooBig": "This file is larger than 2 MB.",
+        "csvError": "No tasks found. The CSV needs columns named name, start and end (dates as YYYY-MM-DD).",
+        "imported": "Imported {n} tasks; skipped {skipped} rows without a name or valid dates.",
+        "tasks": "Tasks ({n})",
+        "taskName": "Task {n}",
+        "start": "Start",
+        "end": "End",
+        "progress": "Done %",
+        "group": "Group",
+        "moveUp": "Move task {n} up",
+        "moveDown": "Move task {n} down",
+        "remove": "Remove task {n}",
+        "issue_name": "Give the task a name.",
+        "issue_start": "Check the start date.",
+        "issue_end": "Check the end date.",
+        "issue_order": "The end is before the start.",
+        "addTask": "Add task",
+        "showToday": "Mark today",
+        "paper": "Paper",
+        "chartLabel": "Gantt chart",
+        "print": "Print or save as PDF",
+        "printHint": "Prints on one landscape page. In the print dialog choose “Save as PDF” to get a file.",
+        "empty": "Add a task with a start and end date to see the chart.",
+        "defaultName": "timeline",
+        "sampleTitle": "Website launch",
+        "sampleT1": "Research",
+        "sampleT2": "Design",
+        "sampleT3": "Build",
+        "sampleT4": "Launch",
+        "sampleG1": "Plan",
+        "sampleG2": "Deliver"
+      }
     }
   }
 }
