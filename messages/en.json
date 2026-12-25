@@ -22081,6 +22081,108 @@
         "count": "{n} paragraphs",
         "empty": "Add some text to create the document."
       }
+    },
+    "epub-to-txt": {
+      "name": "EPUB to TXT",
+      "short": "Turn an EPUB e-book into a plain text file.",
+      "metaTitle": "EPUB to TXT converter — e-book to plain text, free and private",
+      "metaDescription": "Convert an EPUB e-book to plain text in your browser: chapters in reading order, paragraphs, lists and image descriptions kept. UTF-8 .txt. No upload, no sign-up.",
+      "keywords": [
+        "epub to txt",
+        "epub to text",
+        "convert epub to txt",
+        "ebook to text",
+        "extract text from epub"
+      ],
+      "howTo": [
+        "Choose an .epub file.",
+        "Check the title, author and preview.",
+        "Download the .txt file or copy the text."
+      ],
+      "faq": [
+        {
+          "q": "Is my book uploaded?",
+          "a": "No. The e-book is opened and converted in your browser. Nothing is sent anywhere."
+        },
+        {
+          "q": "What is kept?",
+          "a": "The text of every chapter in reading order, with paragraphs, headings, line breaks, list items and table rows. Images are replaced by their description where the book has one."
+        },
+        {
+          "q": "Which encoding is used?",
+          "a": "UTF-8, so accented letters, Cyrillic, Greek, Asian scripts and other characters come out right in any modern editor."
+        },
+        {
+          "q": "Can I convert books with DRM?",
+          "a": "No. Books bought from stores that lock them to an app or account are encrypted, and the tool refuses them. It works with DRM-free EPUBs, such as public-domain books and many independent publishers' titles."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Drop an EPUB e-book here",
+        "addFile": "Choose EPUB file",
+        "hint": "One .epub file (EPUB 2 or 3, without DRM), up to 200 MB.",
+        "stats": "{chapters} chapters · {words} words",
+        "embedImages": "Embed images in the HTML file (one self-contained file)",
+        "note": "Chapters are joined in reading order. Fonts, styles and scripts from the book are not copied.",
+        "download": "Download",
+        "copy": "Copy text",
+        "preview": "Preview (text)",
+        "previewCut": "The preview shows the beginning; the download contains the whole book.",
+        "err_wrong_format": "This isn't an EPUB e-book.",
+        "err_drm": "This book is protected with DRM and can't be converted. Only DRM-free EPUB files can be opened.",
+        "err_corrupt": "The book could not be read. It may be damaged."
+      }
+    },
+    "epub-to-html": {
+      "name": "EPUB to HTML",
+      "short": "Turn an EPUB e-book into one clean, readable web page.",
+      "metaTitle": "EPUB to HTML converter — e-book to one web page, free and private",
+      "metaDescription": "Convert an EPUB e-book to a single clean HTML file in your browser: chapters in order, working links between them and embedded images. Opens in any browser. No upload.",
+      "keywords": [
+        "epub to html",
+        "convert epub to html",
+        "ebook to html",
+        "epub to web page",
+        "read epub in browser"
+      ],
+      "howTo": [
+        "Choose an .epub file.",
+        "Choose whether to embed the images.",
+        "Download the .html file and open it in any browser."
+      ],
+      "faq": [
+        {
+          "q": "Is my book uploaded?",
+          "a": "No. The e-book is opened and converted in your browser. Nothing is sent anywhere."
+        },
+        {
+          "q": "What does the HTML contain?",
+          "a": "All chapters in reading order, each in its own section, with headings, paragraphs, lists, tables, quotes and images. Links between chapters and to footnotes still work. A simple, readable style is added instead of the book's own."
+        },
+        {
+          "q": "Is the HTML safe?",
+          "a": "Yes. Only plain text and semantic elements are copied; scripts, forms, styles, event handlers and links other than web, e-mail and internal ones are removed."
+        },
+        {
+          "q": "Can I convert books with DRM?",
+          "a": "No. Books bought from stores that lock them to an app or account are encrypted, and the tool refuses them. It works with DRM-free EPUBs, such as public-domain books and many independent publishers' titles."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Drop an EPUB e-book here",
+        "addFile": "Choose EPUB file",
+        "hint": "One .epub file (EPUB 2 or 3, without DRM), up to 200 MB.",
+        "stats": "{chapters} chapters · {words} words",
+        "embedImages": "Embed images in the HTML file (one self-contained file)",
+        "note": "Chapters are joined in reading order. Fonts, styles and scripts from the book are not copied.",
+        "download": "Download",
+        "copy": "Copy text",
+        "preview": "Preview (text)",
+        "previewCut": "The preview shows the beginning; the download contains the whole book.",
+        "err_wrong_format": "This isn't an EPUB e-book.",
+        "err_drm": "This book is protected with DRM and can't be converted. Only DRM-free EPUB files can be opened.",
+        "err_corrupt": "The book could not be read. It may be damaged."
+      }
     }
   }
 }

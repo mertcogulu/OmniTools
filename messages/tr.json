@@ -22081,6 +22081,108 @@
         "count": "{n} paragraf",
         "empty": "Belgeyi oluşturmak için metin ekleyin."
       }
+    },
+    "epub-to-txt": {
+      "name": "EPUB'dan TXT'ye",
+      "short": "Bir EPUB e-kitabını düz metin dosyasına dönüştürün.",
+      "metaTitle": "EPUB'dan TXT'ye dönüştürücü — e-kitaptan düz metne, ücretsiz ve gizli",
+      "metaDescription": "EPUB e-kitabını tarayıcınızda düz metne dönüştürün: bölümler okuma sırasıyla; paragraflar, listeler ve görsel açıklamaları korunur. UTF-8 .txt. Yükleme ve üyelik yok.",
+      "keywords": [
+        "epub'dan txt'ye",
+        "epub'dan metne",
+        "epub txt dönüştürme",
+        "e-kitaptan metne",
+        "epub metin çıkarma"
+      ],
+      "howTo": [
+        "Bir .epub dosyası seçin.",
+        "Başlığı, yazarı ve önizlemeyi kontrol edin.",
+        ".txt dosyasını indirin veya metni kopyalayın."
+      ],
+      "faq": [
+        {
+          "q": "Kitabım yükleniyor mu?",
+          "a": "Hayır. E-kitap tarayıcınızda açılır ve dönüştürülür. Hiçbir yere gönderilmez."
+        },
+        {
+          "q": "Neler korunur?",
+          "a": "Her bölümün metni okuma sırasıyla; paragraflar, başlıklar, satır sonları, liste öğeleri ve tablo satırlarıyla. Kitapta açıklaması olan görsellerin yerine açıklaması yazılır."
+        },
+        {
+          "q": "Hangi kodlama kullanılıyor?",
+          "a": "UTF-8; böylece Türkçe karakterler, Kiril, Yunan, Asya yazıları ve diğer karakterler her modern düzenleyicide doğru görünür."
+        },
+        {
+          "q": "DRM'li kitapları dönüştürebilir miyim?",
+          "a": "Hayır. Mağazalardan alınıp bir uygulamaya veya hesaba kilitlenen kitaplar şifrelidir ve araç bunları reddeder. Kamu malı kitaplar ve birçok bağımsız yayıncının kitapları gibi DRM'siz EPUB'larla çalışır."
+        }
+      ],
+      "ui": {
+        "dropTitle": "EPUB e-kitabını buraya bırakın",
+        "addFile": "EPUB dosyası seç",
+        "hint": "Bir .epub dosyası (EPUB 2 veya 3, DRM'siz), en fazla 200 MB.",
+        "stats": "{chapters} bölüm · {words} sözcük",
+        "embedImages": "Görselleri HTML dosyasına göm (tek, bağımsız dosya)",
+        "note": "Bölümler okuma sırasıyla birleştirilir. Kitabın yazı tipleri, stilleri ve betikleri kopyalanmaz.",
+        "download": "İndir",
+        "copy": "Metni kopyala",
+        "preview": "Önizleme (metin)",
+        "previewCut": "Önizleme başlangıcı gösterir; indirilen dosya kitabın tamamını içerir.",
+        "err_wrong_format": "Bu bir EPUB e-kitabı değil.",
+        "err_drm": "Bu kitap DRM ile korunuyor ve dönüştürülemez. Yalnızca DRM'siz EPUB dosyaları açılabilir.",
+        "err_corrupt": "Kitap okunamadı. Hasarlı olabilir."
+      }
+    },
+    "epub-to-html": {
+      "name": "EPUB'dan HTML'ye",
+      "short": "Bir EPUB e-kitabını tek, temiz ve okunaklı bir web sayfasına dönüştürün.",
+      "metaTitle": "EPUB'dan HTML'ye dönüştürücü — e-kitaptan tek web sayfası, ücretsiz ve gizli",
+      "metaDescription": "EPUB e-kitabını tarayıcınızda tek, temiz bir HTML dosyasına dönüştürün: bölümler sırayla, aralarındaki bağlantılar çalışır, görseller gömülü. Her tarayıcıda açılır. Yükleme yok.",
+      "keywords": [
+        "epub'dan html'ye",
+        "epub html dönüştürme",
+        "e-kitaptan html'ye",
+        "epub'dan web sayfasına",
+        "epub'u tarayıcıda okuma"
+      ],
+      "howTo": [
+        "Bir .epub dosyası seçin.",
+        "Görsellerin gömülüp gömülmeyeceğini seçin.",
+        ".html dosyasını indirin ve herhangi bir tarayıcıda açın."
+      ],
+      "faq": [
+        {
+          "q": "Kitabım yükleniyor mu?",
+          "a": "Hayır. E-kitap tarayıcınızda açılır ve dönüştürülür. Hiçbir yere gönderilmez."
+        },
+        {
+          "q": "HTML neler içeriyor?",
+          "a": "Tüm bölümler okuma sırasıyla, her biri kendi bölümünde; başlıklar, paragraflar, listeler, tablolar, alıntılar ve görsellerle. Bölümler arası ve dipnot bağlantıları çalışmaya devam eder. Kitabın kendi stili yerine sade, okunaklı bir stil eklenir."
+        },
+        {
+          "q": "HTML güvenli mi?",
+          "a": "Evet. Yalnızca düz metin ve anlamsal öğeler kopyalanır; betikler, formlar, stiller, olay işleyicileri ve web, e-posta ve iç bağlantılar dışındaki bağlantılar kaldırılır."
+        },
+        {
+          "q": "DRM'li kitapları dönüştürebilir miyim?",
+          "a": "Hayır. Mağazalardan alınıp bir uygulamaya veya hesaba kilitlenen kitaplar şifrelidir ve araç bunları reddeder. Kamu malı kitaplar ve birçok bağımsız yayıncının kitapları gibi DRM'siz EPUB'larla çalışır."
+        }
+      ],
+      "ui": {
+        "dropTitle": "EPUB e-kitabını buraya bırakın",
+        "addFile": "EPUB dosyası seç",
+        "hint": "Bir .epub dosyası (EPUB 2 veya 3, DRM'siz), en fazla 200 MB.",
+        "stats": "{chapters} bölüm · {words} sözcük",
+        "embedImages": "Görselleri HTML dosyasına göm (tek, bağımsız dosya)",
+        "note": "Bölümler okuma sırasıyla birleştirilir. Kitabın yazı tipleri, stilleri ve betikleri kopyalanmaz.",
+        "download": "İndir",
+        "copy": "Metni kopyala",
+        "preview": "Önizleme (metin)",
+        "previewCut": "Önizleme başlangıcı gösterir; indirilen dosya kitabın tamamını içerir.",
+        "err_wrong_format": "Bu bir EPUB e-kitabı değil.",
+        "err_drm": "Bu kitap DRM ile korunuyor ve dönüştürülemez. Yalnızca DRM'siz EPUB dosyaları açılabilir.",
+        "err_corrupt": "Kitap okunamadı. Hasarlı olabilir."
+      }
     }
   }
 }

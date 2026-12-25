@@ -1567,3 +1567,28 @@ first tools in the Office & documents category. Own code in `tools/office/`, no 
   `textutil` reads our DOCX correctly, and our reader extracts the text of DOCX files written by
   `textutil`.
 
+## D-114 — EPUB to TXT and EPUB to HTML (2026-12-25)
+
+**Tools:** T192 `epub-to-txt`, T193 `epub-to-html`. Own code in `tools/office/epub.ts` on the XML parser
+from D-113; no new dependency.
+
+- **Reading.** `META-INF/container.xml` names the package document; its manifest and spine give the
+  chapters in reading order (EPUB 2 and 3; percent-encoded and relative paths resolved). Chapters
+  are parsed in forgiving XHTML mode, so slightly malformed books still open. Title, authors and
+  language come from the Dublin Core metadata.
+- **DRM.** A book whose `encryption.xml` encrypts anything other than fonts is refused with a plain
+  message; font obfuscation (IDPF/Adobe), which only scrambles embedded fonts, is accepted. Nothing
+  is ever decrypted.
+- **Text.** Block elements become lines and paragraphs, whitespace collapses as in a browser
+  (`<pre>` kept), list items get "•" with indentation, table cells are tab-separated and images are
+  replaced by their alt text. Scripts, styles, SVG, MathML and form controls are skipped.
+- **HTML.** Built from a whitelist of semantic elements with no attributes except generated ids,
+  `colspan`, `href` and `src`: no scripts, styles, classes, event handlers or forms survive. Each
+  chapter is a `<section id="cN">`; ids are prefixed per chapter and links between chapters and to
+  footnotes are rewritten to them; only `http(s):`, `mailto:` and internal links are kept. Raster
+  images are embedded as data URIs (optional). A small readable stylesheet replaces the book's.
+  The page shows a text preview, so no book markup is rendered in the site itself.
+- **Verification.** Unit tests cover metadata, spine order (including `linear="no"` items, which are
+  kept), whitespace, nested lists, link rewriting, sanitising and DRM; e2e tests convert a book in
+  both projects and render the saved HTML in the browser.
+
