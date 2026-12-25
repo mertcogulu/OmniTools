@@ -107,10 +107,11 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **Resume builder and invoice builder (print or save as PDF)** | ✅ released |
 | **Kanban board and project timeline (Gantt chart)** | ✅ released |
 | **PDF to JPG, PDF text search, PDF page thumbnails, extract PDF images** | ✅ released |
+| **WebP to PDF** | ✅ released |
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **343** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **157**.
+Released tools: **344** (PDF, PDF conversion, images, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **156**.
 
 | Tool | What it does |
 |---|---|

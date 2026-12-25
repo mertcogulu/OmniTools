@@ -75,7 +75,7 @@ describe("tool registry", () => {
       // Single-file PDF page tool (PdfPageTool).
       ["split-pdf", "extract-pdf-pages", "delete-pdf-pages", "reorder-pdf-pages", "rotate-pdf-pages", "pdf-to-png", "pdf-to-jpg", "pdf-to-text"],
       // Images to PDF (ImagesToPdfTool).
-      ["jpg-to-pdf", "png-to-pdf"],
+      ["jpg-to-pdf", "png-to-pdf", "webp-to-pdf"],
       // Image tools (ImageTool).
       ["jpg-to-png", "png-to-jpg", "resize-image", "crop-image", "compress-jpg", "jpg-to-webp", "png-to-webp", "webp-to-jpg", "webp-to-png", "bmp-to-png", "gif-to-png", "rotate-image", "flip-image", "convert-image-to-grayscale", "invert-image-colors", "blur-image", "pixelate-image", "adjust-brightness", "adjust-contrast", "adjust-saturation", "compress-webp", "image-to-grayscale-png", "round-image-corners", "image-border-maker", "avif-to-jpg", "avif-to-png", "batch-image-converter"],
       // GCD and LCM (GcdLcmTool).

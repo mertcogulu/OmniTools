@@ -1,25 +1,37 @@
 /**
- * Reads what Images to PDF needs from a JPEG or PNG header: pixel size and,
- * for JPEG, the EXIF orientation (phones store photos sideways and record
- * how to turn them). Pure and environment-agnostic; never decodes pixels.
+ * Reads what Images to PDF needs from a JPEG, PNG or WebP header: pixel size,
+ * for JPEG the EXIF orientation (phones store photos sideways and record how
+ * to turn them), and for WebP how it is compressed. Pure and
+ * environment-agnostic; never decodes pixels.
  */
 import type { FileKind } from "@/lib/registry/types";
 
 /** EXIF orientation 1–8 (1 = as stored). */
 export type Orientation = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
 
+export interface WebpInfo {
+  /** Lossy (VP8) image data, as opposed to lossless (VP8L). */
+  lossy: boolean;
+  /** Has an alpha channel. */
+  alpha: boolean;
+  /** Animated; only the first frame is used. */
+  animated: boolean;
+}
+
 export interface ImageInfo {
-  kind: "jpeg" | "png";
+  kind: "jpeg" | "png" | "webp";
   /** Stored pixel size. */
   width: number;
   height: number;
   orientation: Orientation;
+  /** Set for WebP only. */
+  webp?: WebpInfo;
 }
 
 /**
- * PNGs are decoded to RGBA by pdf-lib, so their size is bounded to keep memory
- * use safe in the browser (50 MP ≈ 200 MB of pixels). JPEGs are embedded
- * without decoding and have no such limit.
+ * PNGs are decoded to RGBA by pdf-lib (and WebPs by the browser), so their
+ * size is bounded to keep memory use safe in the browser (50 MP ≈ 200 MB of
+ * pixels). JPEGs are embedded without decoding and have no such limit.
  */
 export const MAX_PNG_PIXELS = 50_000_000;
 
@@ -109,6 +121,55 @@ function readPng(b: Uint8Array): ImageInfo | null {
   return { kind: "png", width, height, orientation: 1 };
 }
 
+const fourcc = (b: Uint8Array, i: number) => String.fromCharCode(b[i], b[i + 1], b[i + 2], b[i + 3]);
+const u24le = (b: Uint8Array, i: number) => b[i] | (b[i + 1] << 8) | (b[i + 2] << 16);
+
+/**
+ * Parse a WebP's size and compression from its first chunk: "VP8 " (lossy),
+ * "VP8L" (lossless) or "VP8X" (extended: canvas size and flags, then the
+ * image chunks). WebP has no orientation of its own here.
+ */
+function readWebp(b: Uint8Array): ImageInfo | null {
+  if (b.length < 30) return null;
+  const chunk = fourcc(b, 12);
+  if (chunk === "VP8 ") {
+    // Frame tag (3 bytes), start code 9d 01 2a, then 14-bit width and height.
+    if (b[23] !== 0x9d || b[24] !== 0x01 || b[25] !== 0x2a) throw new Error("bad VP8 start code");
+    const width = u16(b, 26, true) & 0x3fff;
+    const height = u16(b, 28, true) & 0x3fff;
+    if (!width || !height) throw new Error("WebP has no size");
+    return { kind: "webp", width, height, orientation: 1, webp: { lossy: true, alpha: false, animated: false } };
+  }
+  if (chunk === "VP8L") {
+    if (b[20] !== 0x2f) throw new Error("bad VP8L signature");
+    const bits = u32(b, 21, true);
+    const width = (bits & 0x3fff) + 1;
+    const height = ((bits >>> 14) & 0x3fff) + 1;
+    const alpha = ((bits >>> 28) & 1) === 1;
+    return { kind: "webp", width, height, orientation: 1, webp: { lossy: false, alpha, animated: false } };
+  }
+  if (chunk === "VP8X") {
+    const flags = b[20];
+    const width = u24le(b, 24) + 1;
+    const height = u24le(b, 27) + 1;
+    const animated = (flags & 0x02) !== 0;
+    const alpha = (flags & 0x10) !== 0;
+    // Whether the image data is lossy is only known from a later chunk; find it if it is here.
+    let lossy = true;
+    for (let i = 30; i + 8 <= b.length; ) {
+      const id = fourcc(b, i);
+      if (id === "VP8L") {
+        lossy = false;
+        break;
+      }
+      if (id === "VP8 " || id === "ANMF") break;
+      i += 8 + u32(b, i + 4, true) + (u32(b, i + 4, true) & 1);
+    }
+    return { kind: "webp", width, height, orientation: 1, webp: { lossy, alpha, animated } };
+  }
+  throw new Error(`unknown WebP chunk ${JSON.stringify(chunk)}`);
+}
+
 /**
  * Read size and orientation from the start of an image file.
  * Returns null if more bytes are needed; throws on malformed headers.
@@ -116,5 +177,6 @@ function readPng(b: Uint8Array): ImageInfo | null {
 export function readImageInfo(bytes: Uint8Array, kind: FileKind): ImageInfo | null {
   if (kind === "jpeg") return readJpeg(bytes);
   if (kind === "png") return readPng(bytes);
+  if (kind === "webp") return readWebp(bytes);
   throw new Error(`unsupported image kind ${kind}`);
 }

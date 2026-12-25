@@ -1992,6 +1992,48 @@
         "resultTitle": "Your PDF is ready"
       }
     },
+    "webp-to-pdf": {
+      "name": "WebP to PDF",
+      "short": "Turn WebP images into one PDF, one page per image.",
+      "metaTitle": "WebP to PDF — convert WebP images to PDF online, free and private",
+      "metaDescription": "Combine WebP images into a single PDF. Choose the order, page size and margins. Runs in your browser: no upload, no sign-up, no watermark.",
+      "keywords": [
+        "webp to pdf",
+        "convert webp to pdf",
+        "webp to pdf converter",
+        "webp image to pdf",
+        "save webp as pdf"
+      ],
+      "howTo": [
+        "Add one or more WebP images with the button or by dragging them onto the page.",
+        "Put them in order and choose the page size, orientation and margin.",
+        "Choose “Create PDF” and download the file."
+      ],
+      "faq": [
+        {
+          "q": "Are my images uploaded?",
+          "a": "No. Your browser decodes the WebP images and the open-source pdf-lib library builds the PDF on your device. Nothing is sent anywhere."
+        },
+        {
+          "q": "Will the image quality change?",
+          "a": "PDF can't hold WebP, so each image is stored in another format. Lossless WebPs and images with transparency become PNG, with exactly the same pixels and transparency. Lossy WebPs become high-quality JPEG (92 %), which keeps the PDF small; the difference is very hard to see."
+        },
+        {
+          "q": "What about animated WebPs?",
+          "a": "A PDF page can't move, so an animated WebP gives its first frame."
+        },
+        {
+          "q": "Can I mix WebP with JPG or PNG?",
+          "a": "This page takes WebP images. For the others, use JPG to PDF or PNG to PDF, then join the PDFs with Merge PDF."
+        }
+      ],
+      "ui": {
+        "addFiles": "Add WebP images",
+        "dropTitle": "Drop WebP images here",
+        "action": "Create PDF",
+        "resultTitle": "Your PDF is ready"
+      }
+    },
     "jpg-to-png": {
       "name": "JPG to PNG",
       "short": "Convert JPG images to lossless PNG files.",

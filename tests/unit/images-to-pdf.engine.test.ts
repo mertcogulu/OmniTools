@@ -12,6 +12,7 @@ import {
   POINTS_PER_PIXEL,
 } from "@/tools/pdf/images-to-pdf/engine";
 import { MAX_PNG_PIXELS, readImageInfo, type Orientation } from "@/tools/pdf/images-to-pdf/image-info";
+import { webpTarget } from "@/tools/pdf/images-to-pdf/webp";
 import { encodeJpeg, encodePng } from "../../scripts/lib/image-encoders.mjs";
 
 const fixture = (name: string) => new Uint8Array(readFileSync(`tests/fixtures/${name}`));
@@ -177,5 +178,59 @@ describe("imagesToPdf", () => {
       "aborted",
     );
     expect(await asyncCodeOf(imagesToPdf([], { accept: ["png"] }))).toBe("too_few_files");
+  });
+});
+
+/** A RIFF/WEBP file whose first chunk is `id` with `data`. */
+function webp(id: string, data: number[], extra: number[] = []): Uint8Array {
+  const body = [...Array.from(id, (c) => c.charCodeAt(0)), ...le32(data.length), ...data, ...(data.length % 2 ? [0] : []), ...extra];
+  return new Uint8Array([0x52, 0x49, 0x46, 0x46, ...le32(4 + body.length), 0x57, 0x45, 0x42, 0x50, ...body]);
+}
+const le32 = (n: number) => [n & 255, (n >>> 8) & 255, (n >>> 16) & 255, (n >>> 24) & 255];
+const le24 = (n: number) => le32(n).slice(0, 3);
+const vp8 = (w: number, h: number) => webp("VP8 ", [0, 0, 0, 0x9d, 0x01, 0x2a, w & 255, w >> 8, h & 255, h >> 8, 0, 0]);
+const vp8l = (w: number, h: number, alpha: boolean) => webp("VP8L", [0x2f, ...le32((w - 1) | ((h - 1) << 14) | ((alpha ? 1 : 0) << 28)), 0, 0, 0, 0, 0]);
+
+describe("WebP", () => {
+  it("reads size and compression from lossy, lossless and extended WebPs", () => {
+    expect(readImageInfo(vp8(640, 480), "webp")).toEqual({ kind: "webp", width: 640, height: 480, orientation: 1, webp: { lossy: true, alpha: false, animated: false } });
+    expect(readImageInfo(vp8l(300, 200, true), "webp")).toMatchObject({ width: 300, height: 200, webp: { lossy: false, alpha: true } });
+    const ext = (flags: number, next: Uint8Array) => webp("VP8X", [flags, 0, 0, 0, ...le24(1919), ...le24(1079)], Array.from(next.subarray(12)));
+    expect(readImageInfo(ext(0x10, vp8l(1920, 1080, true)), "webp")).toMatchObject({ width: 1920, height: 1080, webp: { lossy: false, alpha: true, animated: false } });
+    expect(readImageInfo(ext(0x12, vp8(1920, 1080)), "webp")).toMatchObject({ webp: { lossy: true, alpha: true, animated: true } });
+    expect(readImageInfo(vp8(640, 480).subarray(0, 20), "webp")).toBeNull();
+    expect(() => readImageInfo(webp("ABCD", [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), "webp")).toThrow();
+  });
+
+  it("re-encodes only lossy WebPs without transparency as JPEG", () => {
+    expect(webpTarget(readImageInfo(vp8(64, 64), "webp")!)).toBe("jpeg");
+    expect(webpTarget(readImageInfo(vp8l(64, 64, false), "webp")!)).toBe("png");
+    expect(webpTarget(readImageInfo(vp8l(64, 64, true), "webp")!)).toBe("png");
+  });
+
+  it("refuses WebPs above the pixel limit before decoding them", () => {
+    expect(codeOf(() => describeImage(vp8l(16384, 16384, false), ["webp"]))).toBe("image_too_large");
+    expect(codeOf(() => describeImage(vp8(640, 480), ["png"]))).toBe("wrong_format");
+  });
+
+  it("embeds what the WebP decoder returns, and reports its failures per file", async () => {
+    const png = encodePng(50, 40, red);
+    const seen: boolean[] = [];
+    const decodeWebp = async (_bytes: Uint8Array, info: { webp?: { lossy: boolean } }) => {
+      seen.push(info.webp!.lossy);
+      return { kind: "png" as const, bytes: png };
+    };
+    const out = await imagesToPdf([{ name: "a.webp", bytes: vp8(50, 40) }, { name: "b.webp", bytes: vp8l(50, 40, true) }], { accept: ["webp"], pageSize: "fit", decodeWebp });
+    expect(out.pageCount).toBe(2);
+    expect(seen).toEqual([true, false]);
+    const doc = await PDFDocument.load(out.bytes);
+    expect(doc.getPages().map((p) => [p.getWidth(), p.getHeight()])).toEqual([[37.5, 30], [37.5, 30]]);
+
+    const failing = async () => {
+      throw new Error("decode failed");
+    };
+    const err = await imagesToPdf([{ name: "a.webp", bytes: vp8(50, 40) }, { name: "b.webp", bytes: vp8(50, 40) }], { accept: ["webp"], decodeWebp: failing }).catch((e) => e);
+    expect(err).toMatchObject({ code: "corrupt_image", fileIndex: 0 });
+    expect(await asyncCodeOf(imagesToPdf([{ name: "a.webp", bytes: vp8(50, 40) }], { accept: ["webp"] }))).toBe("worker_unavailable");
   });
 });
