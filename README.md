@@ -115,10 +115,11 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **WAV to FLAC (lossless), MP3 to FLAC** | ✅ released |
 | **DOCX to TXT, DOCX to HTML, extract DOCX images, TXT to DOCX** | ✅ released |
 | **EPUB to TXT, EPUB to HTML** | ✅ released |
+| **CSV to XLSX, XLSX to CSV** | ✅ released |
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **367** (PDF, PDF conversion, images, audio, office documents, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **133**.
+Released tools: **369** (PDF, PDF conversion, images, audio, office documents, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **131**.
 
 | Tool | What it does |
 |---|---|

@@ -336,6 +336,8 @@ const loaders = {
   "reverse-audio": dynamic(() => import("./audio/AudioTools").then((m) => m.AudioEditTool), { ssr: false, loading: () => <ToolLoading /> }),
   "convert-stereo-to-mono": dynamic(() => import("./audio/AudioTools").then((m) => m.AudioEditTool), { ssr: false, loading: () => <ToolLoading /> }),
   "change-audio-sample-rate": dynamic(() => import("./audio/AudioTools").then((m) => m.AudioEditTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "csv-to-xlsx": dynamic(() => import("./office/XlsxTools").then((m) => m.CsvToXlsxTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "xlsx-to-csv": dynamic(() => import("./office/XlsxTools").then((m) => m.XlsxToCsvTool), { ssr: false, loading: () => <ToolLoading /> }),
   "epub-to-txt": dynamic(() => import("./office/EpubTools").then((m) => m.EpubConvertTool), { ssr: false, loading: () => <ToolLoading /> }),
   "epub-to-html": dynamic(() => import("./office/EpubTools").then((m) => m.EpubConvertTool), { ssr: false, loading: () => <ToolLoading /> }),
   "docx-to-txt": dynamic(() => import("./office/DocxTools").then((m) => m.DocxConvertTool), { ssr: false, loading: () => <ToolLoading /> }),

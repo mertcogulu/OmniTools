@@ -22183,6 +22183,128 @@
         "err_drm": "Bu kitap DRM ile korunuyor ve dönüştürülemez. Yalnızca DRM'siz EPUB dosyaları açılabilir.",
         "err_corrupt": "Kitap okunamadı. Hasarlı olabilir."
       }
+    },
+    "csv-to-xlsx": {
+      "name": "CSV'den XLSX'e",
+      "short": "CSV verisini gerçek sayılarla bir Excel çalışma kitabına dönüştürün.",
+      "metaTitle": "CSV'den XLSX'e dönüştürücü — CSV'den Excel'e, ücretsiz ve gizli",
+      "metaDescription": "CSV'yi tarayıcınızda Excel XLSX çalışma kitabına dönüştürün. Sayılar sayı olur, baştaki sıfırlı kodlar metin kalır, başlıklar kalın ve sabit. Yükleme yok.",
+      "keywords": [
+        "csv'den xlsx'e",
+        "csv'den excel'e",
+        "csv xlsx dönüştürme",
+        "csv'den elektronik tabloya",
+        "csv'den excel oluşturma"
+      ],
+      "howTo": [
+        "CSV yapıştırın veya bir .csv dosyası açın.",
+        "Ayırıcıyı ve önizlemeyi kontrol edin.",
+        "“XLSX indir”i seçin."
+      ],
+      "faq": [
+        {
+          "q": "Verilerim yükleniyor mu?",
+          "a": "Hayır. Çalışma kitabı tarayıcınızda oluşturulur. Hiçbir yere gönderilmez."
+        },
+        {
+          "q": "Neden CSV'yi doğrudan Excel'de açmıyorum?",
+          "a": "Excel bir CSV'yi açarken tahminde bulunur: posta kodları ve kimliklerdeki baştaki sıfırları silebilir, kodları tarihe çevirebilir veya Türkçe karakterleri bozabilir. Burada yapılan XLSX her hücreyi birebir saklar: düz sayılar sayı, geri kalan her şey metin olarak."
+        },
+        {
+          "q": "Hangi değerler sayı olur?",
+          "a": "42, -3.5 veya 1e3 gibi düz ondalık sayılar. Baştaki sıfırlı (007), binlik ayırıcılı, para birimi işaretli veya 15 basamaktan uzun değerler metin kalır; hiçbir şey yuvarlanmaz veya değişmez. Her hücreyi metin tutmak için seçeneği kapatın."
+        },
+        {
+          "q": "Formüller çalıştırılıyor mu?",
+          "a": "Hayır. = ile başlayan bir hücre metin olarak saklanır; böylece başka yerden gelen veri, dosya açıldığında formül olarak çalışamaz."
+        }
+      ],
+      "ui": {
+        "delimiter": "Ayırıcı",
+        "delimComma": "Virgül (,)",
+        "delimSemicolon": "Noktalı virgül (;)",
+        "delimTab": "Sekme",
+        "delimPipe": "Dikey çizgi (|)",
+        "preview": "Önizleme",
+        "previewOf": "Önizleme (ilk {n} satır)",
+        "inputLabel": "CSV",
+        "placeholder": "CSV yapıştırın veya bir .csv dosyası açın…",
+        "delimAuto": "Otomatik algıla",
+        "delimAutoFound": "Otomatik: {found}",
+        "sheetName": "Sayfa adı",
+        "numbers": "Sayıları sayı olarak sakla (baştaki sıfırlar ve uzun kodlar metin kalır)",
+        "header": "İlk satır kalın ve sabit (başlıklar)",
+        "fileName": "Dosya adı",
+        "make": "XLSX indir",
+        "size": "{rows} satır × {cols} sütun",
+        "empty": "Çalışma kitabını oluşturmak için CSV ekleyin.",
+        "problems": "{line}. satırı kontrol edin: bir tırnak kapanmamış veya yanlış yerde.",
+        "decimalComma": "Ondalık ayırıcı virgül (12,50 = 12,5)"
+      }
+    },
+    "xlsx-to-csv": {
+      "name": "XLSX'ten CSV'ye",
+      "short": "Bir Excel çalışma kitabının sayfalarını CSV dosyası olarak dışa aktarın.",
+      "metaTitle": "XLSX'ten CSV'ye dönüştürücü — Excel'den CSV'ye, ücretsiz ve gizli",
+      "metaDescription": "Excel XLSX'i tarayıcınızda CSV'ye dönüştürün: bir sayfa seçin veya hepsini aktarın, ayırıcıyı seçin; tarihler okunaklı, Türkçe karakterler bozulmadan. Yükleme ve üyelik yok.",
+      "keywords": [
+        "xlsx'ten csv'ye",
+        "excel'den csv'ye",
+        "xlsx csv dönüştürme",
+        "excel sayfasını csv'ye aktarma",
+        "xlsx dönüştürücü"
+      ],
+      "howTo": [
+        "Bir .xlsx dosyası seçin.",
+        "Sayfayı ve ayırıcıyı seçin.",
+        "CSV'yi veya tüm sayfaları ZIP olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Çalışma kitabım yükleniyor mu?",
+          "a": "Hayır. Dosya tarayıcınızda okunur. Hiçbir yere gönderilmez."
+        },
+        {
+          "q": "Formüllere ne olur?",
+          "a": "CSV, her formülün Excel'in son kaydettiği sonucunu, yani hücrede gördüğünüz değeri alır. CSV formül tutamaz."
+        },
+        {
+          "q": "Tarihler ve sayılar nasıl yazılır?",
+          "a": "Tarihler, her programın karıştırmadan okuduğu YYYY-AA-GG biçiminde (saat varsa saatle); isterseniz Excel seri numarası olarak. Sayılar Excel'in 15 basamak hassasiyetiyle, ondalık ayırıcı nokta ve binlik ayırıcı olmadan tam yazılır."
+        },
+        {
+          "q": "Hangi ayırıcıyı seçmeliyim?",
+          "a": "Virgül standarttır. Ondalık ayırıcı olarak virgül kullanan ülkelerde (Türkiye gibi) bazı elektronik tablo uygulamaları noktalı virgül bekler. Sekme bir TSV dosyası verir."
+        },
+        {
+          "q": ".xls dosyalarıyla çalışır mı?",
+          "a": "Hayır: Excel 97–2003 .xls dosyaları daha eski bir ikili biçim kullanır. Önce Excel, LibreOffice veya Numbers'ta açıp .xlsx olarak kaydedin."
+        }
+      ],
+      "ui": {
+        "delimiter": "Ayırıcı",
+        "delimComma": "Virgül (,)",
+        "delimSemicolon": "Noktalı virgül (;)",
+        "delimTab": "Sekme",
+        "delimPipe": "Dikey çizgi (|)",
+        "preview": "Önizleme",
+        "previewOf": "Önizleme (ilk {n} satır)",
+        "dropTitle": "Excel çalışma kitabını buraya bırakın",
+        "addFile": "XLSX dosyası seç",
+        "hint": "Bir .xlsx dosyası, en fazla 100 MB.",
+        "sheet": "Sayfa",
+        "sheetOption": "{name} ({rows} satır)",
+        "bom": "UTF-8 BOM ekle (Excel'in Türkçe karakterleri doğru açmasına yardımcı olur)",
+        "serialDates": "Tarihleri YYYY-AA-GG yerine Excel seri numarası olarak bırak",
+        "note": "Hücreler Excel'in son hesapladığı değerleri verir; formüllerin kendisi kopyalanmaz. Sayılar binlik ayırıcı olmadan, tarihler YYYY-AA-GG olarak yazılır.",
+        "download": "CSV indir",
+        "downloadAll": "Tüm sayfalar (ZIP)",
+        "emptySheet": "Bu sayfa boş.",
+        "err_wrong_format": "Bu bir Excel çalışma kitabı (XLSX) değil. Eski .xls dosyaları önce .xlsx olarak kaydedilmelidir.",
+        "err_encrypted": "Bu çalışma kitabı parolayla korunuyor. Önce Excel'de parolayı kaldırın.",
+        "err_too_large": "Bu çalışma kitabında tarayıcıda işlenebilecekten fazla hücre var (5 milyon).",
+        "err_corrupt": "Çalışma kitabı okunamadı. Hasarlı olabilir."
+      }
     }
   }
 }

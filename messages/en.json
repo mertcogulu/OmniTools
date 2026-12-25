@@ -22183,6 +22183,128 @@
         "err_drm": "This book is protected with DRM and can't be converted. Only DRM-free EPUB files can be opened.",
         "err_corrupt": "The book could not be read. It may be damaged."
       }
+    },
+    "csv-to-xlsx": {
+      "name": "CSV to XLSX",
+      "short": "Turn CSV data into an Excel workbook with real numbers.",
+      "metaTitle": "CSV to XLSX converter — CSV to Excel, free and private",
+      "metaDescription": "Convert CSV to an Excel XLSX workbook in your browser. Numbers become numbers, codes with leading zeros stay text, headers are bold and frozen. No upload.",
+      "keywords": [
+        "csv to xlsx",
+        "csv to excel",
+        "convert csv to xlsx",
+        "csv to spreadsheet",
+        "create excel from csv"
+      ],
+      "howTo": [
+        "Paste CSV or open a .csv file.",
+        "Check the delimiter and the preview.",
+        "Choose “Download XLSX”."
+      ],
+      "faq": [
+        {
+          "q": "Is my data uploaded?",
+          "a": "No. The workbook is built in your browser. Nothing is sent anywhere."
+        },
+        {
+          "q": "Why not just open the CSV in Excel?",
+          "a": "Excel guesses when it opens a CSV: it may drop leading zeros from postcodes and IDs, turn codes into dates, or break accented letters. The XLSX made here stores each cell exactly: plain numbers as numbers, everything else as text."
+        },
+        {
+          "q": "Which values become numbers?",
+          "a": "Plain decimal numbers such as 42, -3.5 or 1e3. Values with leading zeros (007), thousands separators, currency signs or more than 15 digits stay text, so nothing is rounded or changed. Turn the option off to keep every cell as text."
+        },
+        {
+          "q": "Are formulas run?",
+          "a": "No. A cell that starts with = is stored as text, so data from elsewhere can't run as a formula when the file is opened."
+        }
+      ],
+      "ui": {
+        "delimiter": "Delimiter",
+        "delimComma": "Comma (,)",
+        "delimSemicolon": "Semicolon (;)",
+        "delimTab": "Tab",
+        "delimPipe": "Pipe (|)",
+        "preview": "Preview",
+        "previewOf": "Preview (first {n} rows)",
+        "inputLabel": "CSV",
+        "placeholder": "Paste CSV or open a .csv file…",
+        "delimAuto": "Detect automatically",
+        "delimAutoFound": "Automatic: {found}",
+        "sheetName": "Sheet name",
+        "numbers": "Store numbers as numbers (leading zeros and long codes stay text)",
+        "header": "Bold, frozen first row (headers)",
+        "fileName": "File name",
+        "make": "Download XLSX",
+        "size": "{rows} rows × {cols} columns",
+        "empty": "Add CSV to create the workbook.",
+        "problems": "Check line {line}: a quote is not closed or is misplaced.",
+        "decimalComma": "Decimal comma (12,50 means 12.5)"
+      }
+    },
+    "xlsx-to-csv": {
+      "name": "XLSX to CSV",
+      "short": "Export the sheets of an Excel workbook as CSV files.",
+      "metaTitle": "XLSX to CSV converter — Excel to CSV, free and private",
+      "metaDescription": "Convert Excel XLSX to CSV in your browser: pick a sheet or export all of them, choose the delimiter, keep dates readable and accents intact. No upload, no sign-up.",
+      "keywords": [
+        "xlsx to csv",
+        "excel to csv",
+        "convert xlsx to csv",
+        "export excel sheet to csv",
+        "xlsx converter"
+      ],
+      "howTo": [
+        "Choose an .xlsx file.",
+        "Pick the sheet and the delimiter.",
+        "Download the CSV, or all sheets as a ZIP."
+      ],
+      "faq": [
+        {
+          "q": "Is my workbook uploaded?",
+          "a": "No. The file is read in your browser. Nothing is sent anywhere."
+        },
+        {
+          "q": "What happens to formulas?",
+          "a": "The CSV gets each formula's result as Excel last saved it, which is what you see in the cell. CSV can't hold formulas."
+        },
+        {
+          "q": "How are dates and numbers written?",
+          "a": "Dates as YYYY-MM-DD (with the time when there is one), which every program reads without confusion; or as Excel serial numbers if you prefer. Numbers are written in full, with a dot as the decimal separator and no thousands separators, at Excel's 15-digit precision."
+        },
+        {
+          "q": "Which delimiter should I choose?",
+          "a": "Comma is the standard. Some spreadsheet apps in countries that use a comma as the decimal separator expect a semicolon. Tab gives a TSV file."
+        },
+        {
+          "q": "Does it work with .xls files?",
+          "a": "No: Excel 97–2003 .xls files use an older binary format. Open them in Excel, LibreOffice or Numbers and save as .xlsx first."
+        }
+      ],
+      "ui": {
+        "delimiter": "Delimiter",
+        "delimComma": "Comma (,)",
+        "delimSemicolon": "Semicolon (;)",
+        "delimTab": "Tab",
+        "delimPipe": "Pipe (|)",
+        "preview": "Preview",
+        "previewOf": "Preview (first {n} rows)",
+        "dropTitle": "Drop an Excel workbook here",
+        "addFile": "Choose XLSX file",
+        "hint": "One .xlsx file, up to 100 MB.",
+        "sheet": "Sheet",
+        "sheetOption": "{name} ({rows} rows)",
+        "bom": "Add a UTF-8 BOM (helps Excel open accented letters correctly)",
+        "serialDates": "Keep dates as Excel serial numbers instead of YYYY-MM-DD",
+        "note": "Cells give the values Excel last calculated; formulas themselves are not copied. Numbers are written without thousands separators, dates as YYYY-MM-DD.",
+        "download": "Download CSV",
+        "downloadAll": "All sheets (ZIP)",
+        "emptySheet": "This sheet is empty.",
+        "err_wrong_format": "This isn't an Excel workbook (XLSX). Older .xls files must be saved as .xlsx first.",
+        "err_encrypted": "This workbook is password-protected. Remove the password in Excel first.",
+        "err_too_large": "This workbook has more cells than can be handled in the browser (5 million).",
+        "err_corrupt": "The workbook could not be read. It may be damaged."
+      }
     }
   }
 }
