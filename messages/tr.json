@@ -20369,6 +20369,587 @@
         "save": "Kaydet",
         "moreInZip": "{n} resim daha ZIP dosyasında."
       }
+    },
+    "mp3-to-wav": {
+      "name": "MP3'ten WAV'a",
+      "short": "Bir MP3 dosyasını sıkıştırılmamış WAV sesine dönüştürün.",
+      "metaTitle": "MP3'ten WAV'a — MP3'ü çevrimiçi WAV'a dönüştürün, ücretsiz ve gizli",
+      "metaDescription": "MP3'ü tarayıcınızda WAV'a dönüştürün: 16 bit, 24 bit veya 32 bit kayan nokta, dosyanın kendi örnekleme hızında. Yükleme, kayıt ve filigran yok.",
+      "keywords": [
+        "mp3 wav",
+        "mp3'ten wav'a",
+        "mp3 wav dönüştürücü",
+        "mp3'ü wav yap",
+        "mp3 çözme"
+      ],
+      "howTo": [
+        "Bir MP3 dosyası seçin.",
+        "WAV biçimini seçin: 16 bit PCM her yerde çalar.",
+        "“WAV'a dönüştür”ü seçin, sonucu dinleyip indirin."
+      ],
+      "faq": [
+        {
+          "q": "Sesim yükleniyor mu?",
+          "a": "Hayır. Ses, tarayıcınızın Web Audio API'siyle cihazınızda çözülür ve düzenlenir. Dosya hiçbir yere gönderilmez."
+        },
+        {
+          "q": "WAV'a dönüştürmek kaliteyi artırır mı?",
+          "a": "Hayır. MP3 oluşturulurken bazı ayrıntılar kaybolur ve geri dönüştürmek bunları geri getiremez. WAV, sıkıştırılmamış ses isteyen düzenleme yazılımları ve cihazlar için kullanışlıdır."
+        },
+        {
+          "q": "Örnekleme hızı korunur mu?",
+          "a": "Evet. Araç MP3'ün örnekleme hızını okur ve o hızda çözer; 44,1 kHz bir MP3, 44,1 kHz bir WAV verir."
+        },
+        {
+          "q": "Hangi WAV biçimini seçmeliyim?",
+          "a": "16 bit PCM her şeyle çalışır. 24 bit ve 32 bit kayan nokta, düzenleme yazılımlarına daha fazla pay bırakır; MP3'te olmayan ayrıntıyı eklemez."
+        },
+        {
+          "q": "Ses ne kadar uzun olabilir?",
+          "a": "48 kHz stereo için yaklaşık 20 dakika; mono veya daha düşük örnekleme hızlarında daha uzun. Daha uzun dosyalar, tarayıcıların (özellikle telefonlarda) güvenle ayırabileceğinden fazla bellek kullanır."
+        }
+      ],
+      "ui": {
+        "reading": "Ses çözülüyor…",
+        "info": "{duration} · {channels} · {rate} Hz · tepe {peak} dBFS",
+        "mono": "mono",
+        "stereo": "stereo",
+        "channelsN": "{n} kanal",
+        "waveform": "Sesin dalga biçimi",
+        "format": "WAV biçimi",
+        "f16": "16 bit PCM (her yerde çalar)",
+        "f24": "24 bit PCM",
+        "f32": "32 bit kayan nokta",
+        "start": "Başlangıç",
+        "end": "Bitiş",
+        "timeHint": "Saniye (75.5) veya dakika:saniye (1:15.5)",
+        "endHint": "En fazla {max}",
+        "keeps": "{length} ses kalır.",
+        "badTime": "Bitişten önce bir başlangıç girin; ikisi de 0:00.0 ile {max} arasında olsun.",
+        "fadeIn": "Açılış (saniye)",
+        "fadeOut": "Kapanış (saniye)",
+        "secondsHint": "Yok için 0",
+        "curve": "Geçiş biçimi",
+        "linear": "Doğrusal",
+        "smooth": "Yumuşak (S eğrisi)",
+        "badFade": "0 ile {max} arasında süreler girin; en az biri 0'dan büyük olsun.",
+        "target": "En yüksek tepe şu olsun",
+        "gainInfo": "Ses seviyesi {gain} dB değişti.",
+        "rate": "Yeni örnekleme hızı",
+        "current": "şu anki",
+        "alreadyMono": "Bu dosya zaten mono; sonuç aynı sesin WAV dosyasıdır.",
+        "sameRate": "Bu, dosyanın kendi örnekleme hızı; ses yalnızca WAV olarak yeniden yazılır.",
+        "working": "Hazırlanıyor…",
+        "ready": "Hazır: {size}",
+        "download": "WAV indir",
+        "preview": "Sonucu dinleyin",
+        "err_too_long": "Bu ses tarayıcıda düzenlemek için çok uzun. Sınır, 48 kHz stereo için yaklaşık 20 dakikadır (mono veya daha düşük hızlarda daha uzun).",
+        "err_decode": "Tarayıcınız bu dosyayı çözemedi. Dosya bozuk olabilir veya tarayıcınızın desteklemediği bir codec kullanıyor olabilir.",
+        "err_out_of_memory": "Tarayıcınızın belleği yetmedi. Daha kısa bir dosya deneyin.",
+        "dropTitle": "MP3 dosyasını buraya bırakın",
+        "addFile": "MP3 dosyası seç",
+        "hint": "Bir MP3 dosyası, en fazla 100 MB.",
+        "formats": "MP3",
+        "make": "WAV'a dönüştür"
+      }
+    },
+    "trim-audio": {
+      "name": "Ses kırpma",
+      "short": "Bir ses dosyasını tutmak istediğiniz bölüme göre kesin.",
+      "metaTitle": "Ses kırpma — MP3, WAV, OGG veya FLAC'ı çevrimiçi kesin, ücretsiz ve gizli",
+      "metaDescription": "Bir ses dosyasının başını ve sonunu, dalga biçimi eşliğinde zamana göre kesin. MP3, WAV, OGG veya FLAC girer, WAV çıkar. Tarayıcınızda çalışır: yükleme yok.",
+      "keywords": [
+        "ses kırpma",
+        "ses kesme",
+        "mp3 kesme",
+        "mp3 kırpma",
+        "çevrimiçi ses kesici"
+      ],
+      "howTo": [
+        "Bir ses dosyası seçin; dalga biçimi görünür.",
+        "Tutulacak bölümün başlangıç ve bitiş zamanını girin.",
+        "“Kırp”ı seçin, sonucu dinleyip indirin."
+      ],
+      "faq": [
+        {
+          "q": "Sesim yükleniyor mu?",
+          "a": "Hayır. Ses, tarayıcınızın Web Audio API'siyle cihazınızda çözülür ve düzenlenir. Dosya hiçbir yere gönderilmez."
+        },
+        {
+          "q": "Kesim ne kadar hassas?",
+          "a": "Örnek düzeyinde. Zamanlar saniyenin onda biri veya yüzde biriyle, saniye (75.25) ya da dakika ve saniye (1:15.25) olarak yazılabilir."
+        },
+        {
+          "q": "Ortadan bir bölümü çıkarabilir miyim?",
+          "a": "Tek adımda hayır: bu araç kesintisiz tek bir bölümü tutar. İki kez kırpıp parçaları bir ses düzenleyiciyle birleştirin."
+        },
+        {
+          "q": "Neden WAV?",
+          "a": "Tarayıcınız MP3, OGG ve FLAC'ı çözebilir ama yalnızca sıkıştırılmamış ses yazabilir; bu yüzden sonuçlar WAV dosyasıdır. Her yerde çalarlar ama daha büyüktürler: CD kalitesinde stereo için dakikada yaklaşık 10 MB."
+        },
+        {
+          "q": "Ses ne kadar uzun olabilir?",
+          "a": "48 kHz stereo için yaklaşık 20 dakika; mono veya daha düşük örnekleme hızlarında daha uzun. Daha uzun dosyalar, tarayıcıların (özellikle telefonlarda) güvenle ayırabileceğinden fazla bellek kullanır."
+        }
+      ],
+      "ui": {
+        "reading": "Ses çözülüyor…",
+        "info": "{duration} · {channels} · {rate} Hz · tepe {peak} dBFS",
+        "mono": "mono",
+        "stereo": "stereo",
+        "channelsN": "{n} kanal",
+        "waveform": "Sesin dalga biçimi",
+        "format": "WAV biçimi",
+        "f16": "16 bit PCM (her yerde çalar)",
+        "f24": "24 bit PCM",
+        "f32": "32 bit kayan nokta",
+        "start": "Başlangıç",
+        "end": "Bitiş",
+        "timeHint": "Saniye (75.5) veya dakika:saniye (1:15.5)",
+        "endHint": "En fazla {max}",
+        "keeps": "{length} ses kalır.",
+        "badTime": "Bitişten önce bir başlangıç girin; ikisi de 0:00.0 ile {max} arasında olsun.",
+        "fadeIn": "Açılış (saniye)",
+        "fadeOut": "Kapanış (saniye)",
+        "secondsHint": "Yok için 0",
+        "curve": "Geçiş biçimi",
+        "linear": "Doğrusal",
+        "smooth": "Yumuşak (S eğrisi)",
+        "badFade": "0 ile {max} arasında süreler girin; en az biri 0'dan büyük olsun.",
+        "target": "En yüksek tepe şu olsun",
+        "gainInfo": "Ses seviyesi {gain} dB değişti.",
+        "rate": "Yeni örnekleme hızı",
+        "current": "şu anki",
+        "alreadyMono": "Bu dosya zaten mono; sonuç aynı sesin WAV dosyasıdır.",
+        "sameRate": "Bu, dosyanın kendi örnekleme hızı; ses yalnızca WAV olarak yeniden yazılır.",
+        "working": "Hazırlanıyor…",
+        "ready": "Hazır: {size}",
+        "download": "WAV indir",
+        "preview": "Sonucu dinleyin",
+        "err_too_long": "Bu ses tarayıcıda düzenlemek için çok uzun. Sınır, 48 kHz stereo için yaklaşık 20 dakikadır (mono veya daha düşük hızlarda daha uzun).",
+        "err_decode": "Tarayıcınız bu dosyayı çözemedi. Dosya bozuk olabilir veya tarayıcınızın desteklemediği bir codec kullanıyor olabilir.",
+        "err_out_of_memory": "Tarayıcınızın belleği yetmedi. Daha kısa bir dosya deneyin.",
+        "dropTitle": "Ses dosyasını buraya bırakın",
+        "addFile": "Ses dosyası seç",
+        "hint": "Bir ses dosyası: MP3, WAV, OGG veya FLAC, en fazla 100 MB.",
+        "formats": "MP3, WAV, OGG veya FLAC",
+        "make": "Kırp"
+      }
+    },
+    "fade-audio-in-and-out": {
+      "name": "Sese açılış ve kapanış efekti",
+      "short": "Ses başta sessizlikten yükselsin, sonda yavaşça kaybolsun.",
+      "metaTitle": "Ses açılış ve kapanış efekti — MP3, WAV, OGG veya FLAC'a fade ekleyin, ücretsiz",
+      "metaDescription": "Bir ses dosyasına istediğiniz uzunlukta, doğrusal veya yumuşak açılış ve kapanış ekleyin. WAV çıkar. Tarayıcınızda çalışır: yükleme ve kayıt yok.",
+      "keywords": [
+        "fade in fade out",
+        "ses fade",
+        "mp3 fade out",
+        "sese kapanış efekti",
+        "şarkıya fade ekleme"
+      ],
+      "howTo": [
+        "Bir ses dosyası seçin.",
+        "Açılış ve kapanışın kaç saniye süreceğini ve biçimini girin.",
+        "“Efektleri ekle”yi seçin, sonucu dinleyip indirin."
+      ],
+      "faq": [
+        {
+          "q": "Sesim yükleniyor mu?",
+          "a": "Hayır. Ses, tarayıcınızın Web Audio API'siyle cihazınızda çözülür ve düzenlenir. Dosya hiçbir yere gönderilmez."
+        },
+        {
+          "q": "Doğrusal mı, yumuşak mı?",
+          "a": "Doğrusal, ses seviyesini sabit hızla değiştirir. Yumuşak, yavaş başlar ve yavaş biter (S eğrisi); müzikte genellikle daha doğal duyulur."
+        },
+        {
+          "q": "Yalnızca birini ekleyebilir miyim?",
+          "a": "Evet. Diğerini 0 yapın."
+        },
+        {
+          "q": "Neden WAV?",
+          "a": "Tarayıcınız MP3, OGG ve FLAC'ı çözebilir ama yalnızca sıkıştırılmamış ses yazabilir; bu yüzden sonuçlar WAV dosyasıdır. Her yerde çalarlar ama daha büyüktürler: CD kalitesinde stereo için dakikada yaklaşık 10 MB."
+        },
+        {
+          "q": "Ses ne kadar uzun olabilir?",
+          "a": "48 kHz stereo için yaklaşık 20 dakika; mono veya daha düşük örnekleme hızlarında daha uzun. Daha uzun dosyalar, tarayıcıların (özellikle telefonlarda) güvenle ayırabileceğinden fazla bellek kullanır."
+        }
+      ],
+      "ui": {
+        "reading": "Ses çözülüyor…",
+        "info": "{duration} · {channels} · {rate} Hz · tepe {peak} dBFS",
+        "mono": "mono",
+        "stereo": "stereo",
+        "channelsN": "{n} kanal",
+        "waveform": "Sesin dalga biçimi",
+        "format": "WAV biçimi",
+        "f16": "16 bit PCM (her yerde çalar)",
+        "f24": "24 bit PCM",
+        "f32": "32 bit kayan nokta",
+        "start": "Başlangıç",
+        "end": "Bitiş",
+        "timeHint": "Saniye (75.5) veya dakika:saniye (1:15.5)",
+        "endHint": "En fazla {max}",
+        "keeps": "{length} ses kalır.",
+        "badTime": "Bitişten önce bir başlangıç girin; ikisi de 0:00.0 ile {max} arasında olsun.",
+        "fadeIn": "Açılış (saniye)",
+        "fadeOut": "Kapanış (saniye)",
+        "secondsHint": "Yok için 0",
+        "curve": "Geçiş biçimi",
+        "linear": "Doğrusal",
+        "smooth": "Yumuşak (S eğrisi)",
+        "badFade": "0 ile {max} arasında süreler girin; en az biri 0'dan büyük olsun.",
+        "target": "En yüksek tepe şu olsun",
+        "gainInfo": "Ses seviyesi {gain} dB değişti.",
+        "rate": "Yeni örnekleme hızı",
+        "current": "şu anki",
+        "alreadyMono": "Bu dosya zaten mono; sonuç aynı sesin WAV dosyasıdır.",
+        "sameRate": "Bu, dosyanın kendi örnekleme hızı; ses yalnızca WAV olarak yeniden yazılır.",
+        "working": "Hazırlanıyor…",
+        "ready": "Hazır: {size}",
+        "download": "WAV indir",
+        "preview": "Sonucu dinleyin",
+        "err_too_long": "Bu ses tarayıcıda düzenlemek için çok uzun. Sınır, 48 kHz stereo için yaklaşık 20 dakikadır (mono veya daha düşük hızlarda daha uzun).",
+        "err_decode": "Tarayıcınız bu dosyayı çözemedi. Dosya bozuk olabilir veya tarayıcınızın desteklemediği bir codec kullanıyor olabilir.",
+        "err_out_of_memory": "Tarayıcınızın belleği yetmedi. Daha kısa bir dosya deneyin.",
+        "dropTitle": "Ses dosyasını buraya bırakın",
+        "addFile": "Ses dosyası seç",
+        "hint": "Bir ses dosyası: MP3, WAV, OGG veya FLAC, en fazla 100 MB.",
+        "formats": "MP3, WAV, OGG veya FLAC",
+        "make": "Efektleri ekle"
+      }
+    },
+    "reverse-audio": {
+      "name": "Sesi ters çevirme",
+      "short": "Bir ses dosyasını tersten çalın.",
+      "metaTitle": "Sesi ters çevir — MP3, WAV, OGG veya FLAC'ı çevrimiçi tersten çalın, ücretsiz",
+      "metaDescription": "Bir ses dosyasını tersten çalacak şekilde çevirin, dinleyin ve WAV olarak indirin. Tarayıcınızda çalışır: yükleme, kayıt ve filigran yok.",
+      "keywords": [
+        "sesi ters çevir",
+        "sesi tersten çal",
+        "mp3 ters çevirme",
+        "şarkıyı tersten dinle",
+        "ters ses efekti"
+      ],
+      "howTo": [
+        "Bir ses dosyası seçin.",
+        "“Ters çevir”i seçin.",
+        "Sonucu dinleyip indirin."
+      ],
+      "faq": [
+        {
+          "q": "Sesim yükleniyor mu?",
+          "a": "Hayır. Ses, tarayıcınızın Web Audio API'siyle cihazınızda çözülür ve düzenlenir. Dosya hiçbir yere gönderilmez."
+        },
+        {
+          "q": "Başka bir şey değişir mi?",
+          "a": "Hayır. Örnekler yalnızca ters sıraya konur; ses seviyesi, kanallar ve örnekleme hızı aynı kalır."
+        },
+        {
+          "q": "Geri çevirebilir miyim?",
+          "a": "Evet. Sonucu bir kez daha ters çevirmek özgün sesi verir."
+        },
+        {
+          "q": "Neden WAV?",
+          "a": "Tarayıcınız MP3, OGG ve FLAC'ı çözebilir ama yalnızca sıkıştırılmamış ses yazabilir; bu yüzden sonuçlar WAV dosyasıdır. Her yerde çalarlar ama daha büyüktürler: CD kalitesinde stereo için dakikada yaklaşık 10 MB."
+        },
+        {
+          "q": "Ses ne kadar uzun olabilir?",
+          "a": "48 kHz stereo için yaklaşık 20 dakika; mono veya daha düşük örnekleme hızlarında daha uzun. Daha uzun dosyalar, tarayıcıların (özellikle telefonlarda) güvenle ayırabileceğinden fazla bellek kullanır."
+        }
+      ],
+      "ui": {
+        "reading": "Ses çözülüyor…",
+        "info": "{duration} · {channels} · {rate} Hz · tepe {peak} dBFS",
+        "mono": "mono",
+        "stereo": "stereo",
+        "channelsN": "{n} kanal",
+        "waveform": "Sesin dalga biçimi",
+        "format": "WAV biçimi",
+        "f16": "16 bit PCM (her yerde çalar)",
+        "f24": "24 bit PCM",
+        "f32": "32 bit kayan nokta",
+        "start": "Başlangıç",
+        "end": "Bitiş",
+        "timeHint": "Saniye (75.5) veya dakika:saniye (1:15.5)",
+        "endHint": "En fazla {max}",
+        "keeps": "{length} ses kalır.",
+        "badTime": "Bitişten önce bir başlangıç girin; ikisi de 0:00.0 ile {max} arasında olsun.",
+        "fadeIn": "Açılış (saniye)",
+        "fadeOut": "Kapanış (saniye)",
+        "secondsHint": "Yok için 0",
+        "curve": "Geçiş biçimi",
+        "linear": "Doğrusal",
+        "smooth": "Yumuşak (S eğrisi)",
+        "badFade": "0 ile {max} arasında süreler girin; en az biri 0'dan büyük olsun.",
+        "target": "En yüksek tepe şu olsun",
+        "gainInfo": "Ses seviyesi {gain} dB değişti.",
+        "rate": "Yeni örnekleme hızı",
+        "current": "şu anki",
+        "alreadyMono": "Bu dosya zaten mono; sonuç aynı sesin WAV dosyasıdır.",
+        "sameRate": "Bu, dosyanın kendi örnekleme hızı; ses yalnızca WAV olarak yeniden yazılır.",
+        "working": "Hazırlanıyor…",
+        "ready": "Hazır: {size}",
+        "download": "WAV indir",
+        "preview": "Sonucu dinleyin",
+        "err_too_long": "Bu ses tarayıcıda düzenlemek için çok uzun. Sınır, 48 kHz stereo için yaklaşık 20 dakikadır (mono veya daha düşük hızlarda daha uzun).",
+        "err_decode": "Tarayıcınız bu dosyayı çözemedi. Dosya bozuk olabilir veya tarayıcınızın desteklemediği bir codec kullanıyor olabilir.",
+        "err_out_of_memory": "Tarayıcınızın belleği yetmedi. Daha kısa bir dosya deneyin.",
+        "dropTitle": "Ses dosyasını buraya bırakın",
+        "addFile": "Ses dosyası seç",
+        "hint": "Bir ses dosyası: MP3, WAV, OGG veya FLAC, en fazla 100 MB.",
+        "formats": "MP3, WAV, OGG veya FLAC",
+        "make": "Ters çevir"
+      }
+    },
+    "convert-stereo-to-mono": {
+      "name": "Stereodan monoya",
+      "short": "Bir ses dosyasının kanallarını tek bir mono kanalda birleştirin.",
+      "metaTitle": "Stereodan monoya — MP3, WAV, OGG veya FLAC'ı çevrimiçi monoya çevirin, ücretsiz",
+      "metaDescription": "Stereo (veya çok kanallı) sesi kanalların ortalamasını alarak monoya indirin. WAV çıkar; stereo WAV'ın yaklaşık yarısı boyutunda. Tarayıcınızda çalışır: yükleme yok.",
+      "keywords": [
+        "stereodan monoya",
+        "monoya çevir",
+        "mono ses dönüştürücü",
+        "mp3 mono yapma",
+        "sesi monoya indirme"
+      ],
+      "howTo": [
+        "Bir ses dosyası seçin.",
+        "“Monoya çevir”i seçin.",
+        "Sonucu dinleyip indirin."
+      ],
+      "faq": [
+        {
+          "q": "Sesim yükleniyor mu?",
+          "a": "Hayır. Ses, tarayıcınızın Web Audio API'siyle cihazınızda çözülür ve düzenlenir. Dosya hiçbir yere gönderilmez."
+        },
+        {
+          "q": "Kanallar nasıl birleştirilir?",
+          "a": "Her mono örnek, kanalların örneklerinin ortalamasıdır; bu yüzden sonuç hiçbir zaman kırpılmaz. Yalnızca bir taraftaki ses daha kısık olur (stereoda 6 dB)."
+        },
+        {
+          "q": "Bazı sesler monoda neden cılız duyulur?",
+          "a": "Sol ve sağ kanallar faz dışındaysa ortalama onları kısmen birbirini götürür. Stereo efektler buna yol açabilir; bu, kaydın bir özelliğidir."
+        },
+        {
+          "q": "Neden WAV?",
+          "a": "Tarayıcınız MP3, OGG ve FLAC'ı çözebilir ama yalnızca sıkıştırılmamış ses yazabilir; bu yüzden sonuçlar WAV dosyasıdır. Her yerde çalarlar ama daha büyüktürler: CD kalitesinde stereo için dakikada yaklaşık 10 MB."
+        },
+        {
+          "q": "Ses ne kadar uzun olabilir?",
+          "a": "48 kHz stereo için yaklaşık 20 dakika; mono veya daha düşük örnekleme hızlarında daha uzun. Daha uzun dosyalar, tarayıcıların (özellikle telefonlarda) güvenle ayırabileceğinden fazla bellek kullanır."
+        }
+      ],
+      "ui": {
+        "reading": "Ses çözülüyor…",
+        "info": "{duration} · {channels} · {rate} Hz · tepe {peak} dBFS",
+        "mono": "mono",
+        "stereo": "stereo",
+        "channelsN": "{n} kanal",
+        "waveform": "Sesin dalga biçimi",
+        "format": "WAV biçimi",
+        "f16": "16 bit PCM (her yerde çalar)",
+        "f24": "24 bit PCM",
+        "f32": "32 bit kayan nokta",
+        "start": "Başlangıç",
+        "end": "Bitiş",
+        "timeHint": "Saniye (75.5) veya dakika:saniye (1:15.5)",
+        "endHint": "En fazla {max}",
+        "keeps": "{length} ses kalır.",
+        "badTime": "Bitişten önce bir başlangıç girin; ikisi de 0:00.0 ile {max} arasında olsun.",
+        "fadeIn": "Açılış (saniye)",
+        "fadeOut": "Kapanış (saniye)",
+        "secondsHint": "Yok için 0",
+        "curve": "Geçiş biçimi",
+        "linear": "Doğrusal",
+        "smooth": "Yumuşak (S eğrisi)",
+        "badFade": "0 ile {max} arasında süreler girin; en az biri 0'dan büyük olsun.",
+        "target": "En yüksek tepe şu olsun",
+        "gainInfo": "Ses seviyesi {gain} dB değişti.",
+        "rate": "Yeni örnekleme hızı",
+        "current": "şu anki",
+        "alreadyMono": "Bu dosya zaten mono; sonuç aynı sesin WAV dosyasıdır.",
+        "sameRate": "Bu, dosyanın kendi örnekleme hızı; ses yalnızca WAV olarak yeniden yazılır.",
+        "working": "Hazırlanıyor…",
+        "ready": "Hazır: {size}",
+        "download": "WAV indir",
+        "preview": "Sonucu dinleyin",
+        "err_too_long": "Bu ses tarayıcıda düzenlemek için çok uzun. Sınır, 48 kHz stereo için yaklaşık 20 dakikadır (mono veya daha düşük hızlarda daha uzun).",
+        "err_decode": "Tarayıcınız bu dosyayı çözemedi. Dosya bozuk olabilir veya tarayıcınızın desteklemediği bir codec kullanıyor olabilir.",
+        "err_out_of_memory": "Tarayıcınızın belleği yetmedi. Daha kısa bir dosya deneyin.",
+        "dropTitle": "Ses dosyasını buraya bırakın",
+        "addFile": "Ses dosyası seç",
+        "hint": "Bir ses dosyası: MP3, WAV, OGG veya FLAC, en fazla 100 MB.",
+        "formats": "MP3, WAV, OGG veya FLAC",
+        "make": "Monoya çevir"
+      }
+    },
+    "normalize-volume": {
+      "name": "Ses seviyesini normalleştirme",
+      "short": "En yüksek tepe belirlenen seviyeye ulaşacak şekilde sesi yükseltin veya alçaltın.",
+      "metaTitle": "Ses seviyesi normalleştirme — MP3, WAV, OGG veya FLAC'ı çevrimiçi normalleştirin, ücretsiz",
+      "metaDescription": "Kısık kayıtları yükseltin veya yüksek olanları güvenli hale getirin: −0,1, −1, −3 veya −6 dBFS'ye tepe normalleştirme. WAV çıkar. Tarayıcınızda çalışır: yükleme yok.",
+      "keywords": [
+        "ses normalleştirme",
+        "ses seviyesi normalleştirme",
+        "sesi yükseltme",
+        "tepe normalleştirme",
+        "mp3 ses yükseltme"
+      ],
+      "howTo": [
+        "Bir ses dosyası seçin; şu anki tepe seviyesi gösterilir.",
+        "En yüksek tepenin ulaşacağı seviyeyi seçin.",
+        "“Normalleştir”i seçin, sonucu dinleyip indirin."
+      ],
+      "faq": [
+        {
+          "q": "Sesim yükleniyor mu?",
+          "a": "Hayır. Ses, tarayıcınızın Web Audio API'siyle cihazınızda çözülür ve düzenlenir. Dosya hiçbir yere gönderilmez."
+        },
+        {
+          "q": "Tepe normalleştirme ne yapar?",
+          "a": "Dosyanın tamamına tek bir ses seviyesi değişikliği uygular; böylece en yüksek örnek seçtiğiniz seviyeye ulaşır. Sessiz ve yüksek bölümler arasındaki denge değişmez; hiçbir şey sıkıştırılmaz veya kırpılmaz."
+        },
+        {
+          "q": "Normalleştirilmiş iki dosya eşit yükseklikte mi duyulur?",
+          "a": "Her zaman değil. Tepe seviyesi algılanan ses yüksekliği değildir: tek bir yüksek tıklaması olan dosya yine kısık duyulabilir. Ses yüksekliği normalleştirmesi (LUFS) farklı bir işlemdir."
+        },
+        {
+          "q": "Neden WAV?",
+          "a": "Tarayıcınız MP3, OGG ve FLAC'ı çözebilir ama yalnızca sıkıştırılmamış ses yazabilir; bu yüzden sonuçlar WAV dosyasıdır. Her yerde çalarlar ama daha büyüktürler: CD kalitesinde stereo için dakikada yaklaşık 10 MB."
+        },
+        {
+          "q": "Ses ne kadar uzun olabilir?",
+          "a": "48 kHz stereo için yaklaşık 20 dakika; mono veya daha düşük örnekleme hızlarında daha uzun. Daha uzun dosyalar, tarayıcıların (özellikle telefonlarda) güvenle ayırabileceğinden fazla bellek kullanır."
+        }
+      ],
+      "ui": {
+        "reading": "Ses çözülüyor…",
+        "info": "{duration} · {channels} · {rate} Hz · tepe {peak} dBFS",
+        "mono": "mono",
+        "stereo": "stereo",
+        "channelsN": "{n} kanal",
+        "waveform": "Sesin dalga biçimi",
+        "format": "WAV biçimi",
+        "f16": "16 bit PCM (her yerde çalar)",
+        "f24": "24 bit PCM",
+        "f32": "32 bit kayan nokta",
+        "start": "Başlangıç",
+        "end": "Bitiş",
+        "timeHint": "Saniye (75.5) veya dakika:saniye (1:15.5)",
+        "endHint": "En fazla {max}",
+        "keeps": "{length} ses kalır.",
+        "badTime": "Bitişten önce bir başlangıç girin; ikisi de 0:00.0 ile {max} arasında olsun.",
+        "fadeIn": "Açılış (saniye)",
+        "fadeOut": "Kapanış (saniye)",
+        "secondsHint": "Yok için 0",
+        "curve": "Geçiş biçimi",
+        "linear": "Doğrusal",
+        "smooth": "Yumuşak (S eğrisi)",
+        "badFade": "0 ile {max} arasında süreler girin; en az biri 0'dan büyük olsun.",
+        "target": "En yüksek tepe şu olsun",
+        "gainInfo": "Ses seviyesi {gain} dB değişti.",
+        "rate": "Yeni örnekleme hızı",
+        "current": "şu anki",
+        "alreadyMono": "Bu dosya zaten mono; sonuç aynı sesin WAV dosyasıdır.",
+        "sameRate": "Bu, dosyanın kendi örnekleme hızı; ses yalnızca WAV olarak yeniden yazılır.",
+        "working": "Hazırlanıyor…",
+        "ready": "Hazır: {size}",
+        "download": "WAV indir",
+        "preview": "Sonucu dinleyin",
+        "err_too_long": "Bu ses tarayıcıda düzenlemek için çok uzun. Sınır, 48 kHz stereo için yaklaşık 20 dakikadır (mono veya daha düşük hızlarda daha uzun).",
+        "err_decode": "Tarayıcınız bu dosyayı çözemedi. Dosya bozuk olabilir veya tarayıcınızın desteklemediği bir codec kullanıyor olabilir.",
+        "err_out_of_memory": "Tarayıcınızın belleği yetmedi. Daha kısa bir dosya deneyin.",
+        "dropTitle": "Ses dosyasını buraya bırakın",
+        "addFile": "Ses dosyası seç",
+        "hint": "Bir ses dosyası: MP3, WAV, OGG veya FLAC, en fazla 100 MB.",
+        "formats": "MP3, WAV, OGG veya FLAC",
+        "make": "Normalleştir"
+      }
+    },
+    "change-audio-sample-rate": {
+      "name": "Ses örnekleme hızını değiştirme",
+      "short": "Sesi 8 ile 96 kHz arasında yeniden örnekleyin; örneğin 48 kHz'den 44,1 kHz'e.",
+      "metaTitle": "Ses örnekleme hızını değiştir — MP3, WAV, OGG veya FLAC'ı çevrimiçi yeniden örnekleyin",
+      "metaDescription": "Sesi tarayıcının yüksek kaliteli yeniden örnekleyicisiyle başka bir örnekleme hızına dönüştürün: CD için 44,1 kHz, video için 48 kHz gibi. WAV çıkar, yükleme yok.",
+      "keywords": [
+        "örnekleme hızı değiştirme",
+        "sesi yeniden örnekleme",
+        "48khz 44.1khz",
+        "örnekleme hızı dönüştürme",
+        "ses sample rate dönüştürücü"
+      ],
+      "howTo": [
+        "Bir ses dosyası seçin; örnekleme hızı gösterilir.",
+        "Yeni örnekleme hızını seçin.",
+        "“Örnekleme hızını değiştir”i seçin, sonucu dinleyip indirin."
+      ],
+      "faq": [
+        {
+          "q": "Sesim yükleniyor mu?",
+          "a": "Hayır. Ses, tarayıcınızın Web Audio API'siyle cihazınızda çözülür ve düzenlenir. Dosya hiçbir yere gönderilmez."
+        },
+        {
+          "q": "Ses perdesi veya hızı değişir mi?",
+          "a": "Hayır. Ses yeniden örneklenir: aynı duyulur ve aynı süre çalar; yalnızca saniyede daha fazla veya daha az örnekle saklanır."
+        },
+        {
+          "q": "Hangi hızı seçmeliyim?",
+          "a": "44,1 kHz CD standardı, 48 kHz video standardıdır; 16 kHz konuşma tanımada yaygındır. Hızı artırmak ayrıntı eklemez; azaltmak, yeni hızın yarısının üzerindeki sesleri kaldırır."
+        },
+        {
+          "q": "Neden WAV?",
+          "a": "Tarayıcınız MP3, OGG ve FLAC'ı çözebilir ama yalnızca sıkıştırılmamış ses yazabilir; bu yüzden sonuçlar WAV dosyasıdır. Her yerde çalarlar ama daha büyüktürler: CD kalitesinde stereo için dakikada yaklaşık 10 MB."
+        },
+        {
+          "q": "Ses ne kadar uzun olabilir?",
+          "a": "48 kHz stereo için yaklaşık 20 dakika; mono veya daha düşük örnekleme hızlarında daha uzun. Daha uzun dosyalar, tarayıcıların (özellikle telefonlarda) güvenle ayırabileceğinden fazla bellek kullanır."
+        }
+      ],
+      "ui": {
+        "reading": "Ses çözülüyor…",
+        "info": "{duration} · {channels} · {rate} Hz · tepe {peak} dBFS",
+        "mono": "mono",
+        "stereo": "stereo",
+        "channelsN": "{n} kanal",
+        "waveform": "Sesin dalga biçimi",
+        "format": "WAV biçimi",
+        "f16": "16 bit PCM (her yerde çalar)",
+        "f24": "24 bit PCM",
+        "f32": "32 bit kayan nokta",
+        "start": "Başlangıç",
+        "end": "Bitiş",
+        "timeHint": "Saniye (75.5) veya dakika:saniye (1:15.5)",
+        "endHint": "En fazla {max}",
+        "keeps": "{length} ses kalır.",
+        "badTime": "Bitişten önce bir başlangıç girin; ikisi de 0:00.0 ile {max} arasında olsun.",
+        "fadeIn": "Açılış (saniye)",
+        "fadeOut": "Kapanış (saniye)",
+        "secondsHint": "Yok için 0",
+        "curve": "Geçiş biçimi",
+        "linear": "Doğrusal",
+        "smooth": "Yumuşak (S eğrisi)",
+        "badFade": "0 ile {max} arasında süreler girin; en az biri 0'dan büyük olsun.",
+        "target": "En yüksek tepe şu olsun",
+        "gainInfo": "Ses seviyesi {gain} dB değişti.",
+        "rate": "Yeni örnekleme hızı",
+        "current": "şu anki",
+        "alreadyMono": "Bu dosya zaten mono; sonuç aynı sesin WAV dosyasıdır.",
+        "sameRate": "Bu, dosyanın kendi örnekleme hızı; ses yalnızca WAV olarak yeniden yazılır.",
+        "working": "Hazırlanıyor…",
+        "ready": "Hazır: {size}",
+        "download": "WAV indir",
+        "preview": "Sonucu dinleyin",
+        "err_too_long": "Bu ses tarayıcıda düzenlemek için çok uzun. Sınır, 48 kHz stereo için yaklaşık 20 dakikadır (mono veya daha düşük hızlarda daha uzun).",
+        "err_decode": "Tarayıcınız bu dosyayı çözemedi. Dosya bozuk olabilir veya tarayıcınızın desteklemediği bir codec kullanıyor olabilir.",
+        "err_out_of_memory": "Tarayıcınızın belleği yetmedi. Daha kısa bir dosya deneyin.",
+        "dropTitle": "Ses dosyasını buraya bırakın",
+        "addFile": "Ses dosyası seç",
+        "hint": "Bir ses dosyası: MP3, WAV, OGG veya FLAC, en fazla 100 MB.",
+        "formats": "MP3, WAV, OGG veya FLAC",
+        "make": "Örnekleme hızını değiştir"
+      }
     }
   }
 }

@@ -71,6 +71,24 @@ const svgTool = (id: string, slug: string, fmt: "png" | "jpeg" | "webp", related
   related,
   tests: ["tests/unit/image-svg.test.ts", "tests/e2e/svg-to-raster.spec.ts"],
 });
+type AudioKind = "mp3" | "wav" | "ogg" | "flac";
+const AUDIO_EXTENSIONS: Record<AudioKind, string[]> = { mp3: [".mp3"], wav: [".wav"], ogg: [".ogg", ".opus"], flac: [".flac"] };
+const AUDIO_MIME: Record<AudioKind, string[]> = { mp3: ["audio/mpeg", "audio/mp3"], wav: ["audio/wav", "audio/x-wav", "audio/wave"], ogg: ["audio/ogg", "audio/opus"], flac: ["audio/flac", "audio/x-flac"] };
+const audioTool = (id: string, slug: string, icon: ToolDefinition["icon"], kinds: AudioKind[], related: string[]): ToolDefinition => ({
+  id,
+  slug,
+  category: "audio",
+  status: "released",
+  processing: "local",
+  privacyVerified: true, // tests/e2e/audio-tools.spec.ts
+  icon,
+  input: { type: "files", kinds, extensions: kinds.flatMap((k) => AUDIO_EXTENSIONS[k]), mimeTypes: kinds.flatMap((k) => AUDIO_MIME[k]), minFiles: 1, maxFiles: 1, maxFileBytes: 100 * MB, maxTotalBytes: 100 * MB },
+  output: { type: "file", mimeType: "audio/wav", extension: ".wav" },
+  engine: { library: "Web Audio API", license: "Web standard", worker: false },
+  related,
+  tests: ["tests/unit/audio.test.ts", "tests/e2e/audio-tools.spec.ts"],
+});
+const ANY_AUDIO: AudioKind[] = ["mp3", "wav", "ogg", "flac"];
 const imageToolTests = (slug: string) => ["tests/unit/image-geometry.test.ts", `tests/e2e/${slug}.spec.ts`];
 const pageToolTests = (slug: string) => [
   "tests/unit/page-ops.engine.test.ts",
@@ -1077,6 +1095,13 @@ export const TOOLS: readonly ToolDefinition[] = [
     related: ["create-zip", "jpg-to-png", "merge-pdf", "pdf-to-png"],
     tests: ["tests/unit/zip.test.ts", "tests/e2e/extract-zip.spec.ts"],
   },
+  audioTool("T152", "mp3-to-wav", "FileAudio", ["mp3"], ["trim-audio", "normalize-volume", "change-audio-sample-rate", "convert-stereo-to-mono"]),
+  audioTool("T161", "trim-audio", "Scissors", ANY_AUDIO, ["fade-audio-in-and-out", "normalize-volume", "mp3-to-wav", "reverse-audio"]),
+  audioTool("T163", "normalize-volume", "Volume2", ANY_AUDIO, ["trim-audio", "fade-audio-in-and-out", "convert-stereo-to-mono", "mp3-to-wav"]),
+  audioTool("T166", "fade-audio-in-and-out", "AudioWaveform", ANY_AUDIO, ["trim-audio", "normalize-volume", "reverse-audio", "mp3-to-wav"]),
+  audioTool("T167", "reverse-audio", "Rewind", ANY_AUDIO, ["trim-audio", "fade-audio-in-and-out", "mp3-to-wav", "normalize-volume"]),
+  audioTool("T169", "convert-stereo-to-mono", "Combine", ANY_AUDIO, ["change-audio-sample-rate", "normalize-volume", "mp3-to-wav", "trim-audio"]),
+  audioTool("T170", "change-audio-sample-rate", "AudioLines", ANY_AUDIO, ["convert-stereo-to-mono", "mp3-to-wav", "normalize-volume", "trim-audio"]),
   {
     id: "T201",
     slug: "word-counter",

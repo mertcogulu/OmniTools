@@ -19,7 +19,7 @@ test.describe("site", () => {
 
   test("home shows real counts and only released tools", async ({ page }) => {
     await page.goto("/en/");
-    await expect(page.getByText("344 tools ready to use", { exact: true })).toBeVisible();
+    await expect(page.getByText("351 tools ready to use", { exact: true })).toBeVisible();
     // No roadmap anywhere on the site (D-081): no counts of planned work, no links to it.
     await expect(page.getByText(/roadmap|planned/i)).toHaveCount(0);
     await expect(page.locator('a[href*="/roadmap"]')).toHaveCount(0);
@@ -220,6 +220,31 @@ test.describe("site", () => {
     await page.getByTestId("pi-extract").click();
     await expect(page.getByTestId("pi-result")).toBeVisible();
     await expectNoSeriousA11yViolations(page);
+  });
+
+  test("no serious accessibility violations in the audio tools", async ({ page }) => {
+    // One second of a quiet 440 Hz tone, 16-bit mono WAV at 8 kHz.
+    const n = 8000;
+    const wav = Buffer.alloc(44 + n * 2);
+    wav.write("RIFFxxxxWAVEfmt ", 0, "latin1");
+    wav.writeUInt32LE(36 + n * 2, 4);
+    wav.writeUInt32LE(16, 16);
+    wav.writeUInt16LE(1, 20);
+    wav.writeUInt16LE(1, 22);
+    wav.writeUInt32LE(8000, 24);
+    wav.writeUInt32LE(16000, 28);
+    wav.writeUInt16LE(2, 32);
+    wav.writeUInt16LE(16, 34);
+    wav.write("data", 36, "latin1");
+    wav.writeUInt32LE(n * 2, 40);
+    for (let i = 0; i < n; i++) wav.writeInt16LE(Math.round(8000 * Math.sin((2 * Math.PI * 440 * i) / 8000)), 44 + i * 2);
+    for (const slug of ["trim-audio", "fade-audio-in-and-out", "normalize-volume", "change-audio-sample-rate"]) {
+      await page.goto(`/en/tools/${slug}/`);
+      await page.getByTestId("file-input").setInputFiles({ name: "tone.wav", mimeType: "audio/wav", buffer: wav });
+      await page.getByTestId("au-make").click();
+      await expect(page.getByTestId("au-result")).toBeVisible();
+      await expectNoSeriousA11yViolations(page);
+    }
   });
 
   test("no serious accessibility violations in the text, JSON and QR tools", async ({ page }) => {

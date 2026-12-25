@@ -32,6 +32,10 @@ export function detectFileKind(bytes: Uint8Array): FileKind | null {
   if (startsWith(bytes, [0xff, 0xd8, 0xff])) return "jpeg";
   if (startsWith(bytes, [0x47, 0x49, 0x46, 0x38])) return "gif";
   if (startsWith(bytes, [0x52, 0x49, 0x46, 0x46]) && startsWith(bytes, [0x57, 0x45, 0x42, 0x50], 8)) return "webp";
+  if (startsWith(bytes, [0x52, 0x49, 0x46, 0x46]) && startsWith(bytes, [0x57, 0x41, 0x56, 0x45], 8)) return "wav";
+  if (startsWith(bytes, [0x66, 0x4c, 0x61, 0x43])) return "flac";
+  if (startsWith(bytes, [0x4f, 0x67, 0x67, 0x53])) return "ogg";
+  if (isMp3(bytes)) return "mp3";
   // "BM", then a DIB header whose size is one of the known versions (rules out text starting "BM").
   if (startsWith(bytes, [0x42, 0x4d]) && bytes.length > 15 && [12, 40, 52, 56, 64, 108, 124].includes(bytes[14]!) && bytes[15] === 0) return "bmp";
   if (isAvif(bytes)) return "avif";
@@ -94,3 +98,19 @@ export function isAvif(b: Uint8Array): boolean {
   for (let at = 16; at + 4 <= end; at += 4) if (brand(at) === "avif" || brand(at) === "avis") return true;
   return false;
 }
+
+/**
+ * MP3: an ID3v2 tag, or an MPEG audio frame header (11 sync bits, MPEG version
+ * not "reserved", layer III, bitrate and sample rate not "bad"/"reserved").
+ * Layer III only, so AAC (ADTS, layer bits 00) is not mistaken for MP3.
+ */
+function isMp3(b: Uint8Array): boolean {
+  if (startsWith(b, [0x49, 0x44, 0x33]) && b.length > 3 && b[3] >= 2 && b[3] <= 4) return true;
+  if (b.length < 4 || b[0] !== 0xff || (b[1] & 0xe0) !== 0xe0) return false;
+  const version = (b[1] >> 3) & 3;
+  const layer = (b[1] >> 1) & 3;
+  const bitrate = b[2] >> 4;
+  const rate = (b[2] >> 2) & 3;
+  return version !== 1 && layer === 1 && bitrate !== 15 && rate !== 3;
+}
+

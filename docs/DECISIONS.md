@@ -1413,3 +1413,32 @@ T441 `cornell-notes-template`, T444 `printable-calendar`.
 - WebP keeps its own page rather than joining JPG/PNG to PDF, so each format keeps its own search
   page and the existing pages are unchanged.
 
+## D-108 — Audio tools on the Web Audio API, WAV output (2026-12-25)
+
+**Tools:** T152 `mp3-to-wav`, T161 `trim-audio`, T163 `normalize-volume`, T166 `fade-audio-in-and-out`,
+T167 `reverse-audio`, T169 `convert-stereo-to-mono`, T170 `change-audio-sample-rate`. The first
+tools in the Audio category.
+
+- **No new dependency.** Browsers decode MP3, WAV, Ogg (Vorbis, Opus) and FLAC with
+  `decodeAudioData`, and an `OfflineAudioContext` resamples with the browser's own resampler. They
+  can't encode compressed audio, so every result is a **WAV** file (16-bit or 24-bit PCM, or 32-bit
+  float) written by our own code; the FAQ says so and why files are larger. FFmpeg.wasm and MP3/FLAC
+  encoders stay candidates for a later decision (and would need approval).
+- **Sample rate kept.** `decodeAudioData` resamples to its context's rate, so the header is read
+  first (WAV `fmt `, FLAC STREAMINFO, MP3 frame header after any ID3 tag, Ogg Vorbis/Opus header)
+  and the file is decoded in a context at that rate.
+- **Memory limit.** Decoded audio is 32-bit floats, so at most 20 minutes of 48 kHz stereo
+  (115.2 million samples, about 460 MB) is decoded. The length is estimated from the header before
+  decoding (exact for WAV and FLAC; Xing/VBRI frame count or bitrate for MP3; last Ogg page's
+  granule position) and checked again after.
+- **Exact PCM round trip.** Chromium maps 16-bit samples to floats as x/32767 above zero and x/32768
+  below, so the encoder scales the same way: unchanged PCM samples come back identical.
+- **Edits** are pure functions on Float32Arrays (unit-tested in Node): trim to the sample; linear or
+  raised-cosine fades; reverse; mono as the average of the channels (never clips); and **peak**
+  normalization to −0.1, −1, −3 or −6 dBFS (one gain for the file; the FAQ explains that this is not
+  loudness normalization).
+- Recording from the microphone (T175) is not possible while the site's Permissions-Policy turns
+  the microphone off, and stays planned.
+- MP3 detection requires a layer III frame header (or ID3 tag), so AAC (ADTS) files are not taken
+  for MP3. The e2e test builds valid silent MP3 frames itself, since no MP3 encoder is available.
+
