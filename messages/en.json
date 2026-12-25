@@ -22418,6 +22418,112 @@
         "skipped": "{n} images link to other addresses and were left out. Only images embedded as data: URIs are included; nothing is downloaded.",
         "note": "Converts headings, paragraphs, bold, italic, underline, strikethrough, links, lists, tables, quotes, code and embedded images. CSS layout, colours, forms and scripts are not carried over."
       }
+    },
+    "odt-to-docx": {
+      "name": "ODT to DOCX",
+      "short": "Convert an OpenDocument text file to a Word document.",
+      "metaTitle": "ODT to DOCX — convert OpenDocument to Word, free and private",
+      "metaDescription": "Convert ODT files from LibreOffice or OpenOffice to Word DOCX in your browser, keeping headings, formatting, lists, tables and images. No upload.",
+      "keywords": [
+        "odt to docx",
+        "odt to word",
+        "convert odt",
+        "libreoffice to word",
+        "opendocument to docx"
+      ],
+      "howTo": [
+        "Choose an .odt file.",
+        "Pick the font and text size for the Word document.",
+        "Download the DOCX."
+      ],
+      "faq": [
+        {
+          "q": "Is my document uploaded?",
+          "a": "No. The ODT file is read and the DOCX is written in your browser. Nothing is sent to a server."
+        },
+        {
+          "q": "What is kept?",
+          "a": "Headings (as Word heading styles), paragraphs and alignment, bold, italic, underline, strikethrough, superscript and subscript, links, nested bulleted and numbered lists, tables with merged columns, and PNG, JPEG and GIF images. Image captions are kept as text."
+        },
+        {
+          "q": "What is not kept?",
+          "a": "Fonts and colours (the document uses the font you choose), page size and margins, headers and footers, footnote text, comments and tracked changes. For a pixel-exact copy, save as DOCX in LibreOffice instead."
+        },
+        {
+          "q": "Does it work with .ott templates or .fodt files?",
+          "a": "Only packaged .odt documents are supported. Flat XML (.fodt) files and spreadsheets or presentations (.ods, .odp) are not."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Drop an ODT file here",
+        "addFile": "Choose ODT file",
+        "hint": "One .odt file, up to 100 MB.",
+        "titleIs": "Title: {title}",
+        "stats": "{paragraphs} paragraphs · {tables} tables · {images} images · {words} words",
+        "font": "Font",
+        "size": "Body text size",
+        "points": "{n} pt",
+        "download": "Download DOCX",
+        "skipped": "{n} images are in a format other than PNG, JPEG or GIF and were left out.",
+        "note": "Carries over headings, paragraphs, alignment, bold, italic, underline, strikethrough, superscript, subscript, links, nested lists, tables and PNG, JPEG and GIF images. Fonts, colours, page layout, headers, footers, footnotes and comments are not carried over.",
+        "err_wrong_format": "{name} isn't an OpenDocument text (ODT) file.",
+        "err_legacy": "{name} is an older binary Word 97–2003 (.doc) file, which can't be read here.",
+        "err_encrypted": "{name} is password-protected. Remove the password first.",
+        "err_corrupt": "{name} could not be read. It may be damaged."
+      }
+    },
+    "docx-to-odt": {
+      "name": "DOCX to ODT",
+      "short": "Convert a Word document to OpenDocument text for LibreOffice.",
+      "metaTitle": "DOCX to ODT — convert Word to OpenDocument, free and private",
+      "metaDescription": "Convert Word DOCX files to ODT for LibreOffice and OpenOffice in your browser, keeping headings, formatting, lists, tables and images. No upload.",
+      "keywords": [
+        "docx to odt",
+        "word to odt",
+        "convert docx to odt",
+        "word to libreoffice",
+        "docx to opendocument"
+      ],
+      "howTo": [
+        "Choose a .docx file.",
+        "Pick the font and text size for the ODT document.",
+        "Download the ODT."
+      ],
+      "faq": [
+        {
+          "q": "Is my document uploaded?",
+          "a": "No. The DOCX file is read and the ODT is written in your browser. Nothing is sent to a server."
+        },
+        {
+          "q": "What is kept?",
+          "a": "Headings (as OpenDocument heading styles with outline levels), paragraphs and alignment, bold, italic, underline, strikethrough, superscript and subscript, links, nested bulleted and numbered lists, tables with merged columns, and PNG, JPEG and GIF images."
+        },
+        {
+          "q": "What is not kept?",
+          "a": "Fonts and colours (the document uses the font you choose), page size and margins, headers and footers, footnotes, comments and tracked changes (insertions are kept as accepted). Images in other formats, such as EMF or TIFF, are left out and counted."
+        },
+        {
+          "q": "Which programs open the result?",
+          "a": "LibreOffice Writer, OpenOffice, Collabora, Google Docs and Microsoft Word all open ODT files. The file follows OpenDocument 1.3."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Drop a Word (DOCX) file here",
+        "addFile": "Choose DOCX file",
+        "hint": "One .docx file, up to 100 MB.",
+        "titleIs": "Title: {title}",
+        "stats": "{paragraphs} paragraphs · {tables} tables · {images} images · {words} words",
+        "font": "Font",
+        "size": "Body text size",
+        "points": "{n} pt",
+        "download": "Download ODT",
+        "skipped": "{n} images are in a format other than PNG, JPEG or GIF and were left out.",
+        "note": "Carries over headings, paragraphs, alignment, bold, italic, underline, strikethrough, superscript, subscript, links, nested lists, tables and PNG, JPEG and GIF images. Fonts, colours, page layout, headers, footers, footnotes and comments are not carried over.",
+        "err_wrong_format": "{name} isn't a Word (DOCX) file.",
+        "err_legacy": "{name} is an older binary Word 97–2003 (.doc) file, which can't be read here.",
+        "err_encrypted": "{name} is password-protected. Remove the password first.",
+        "err_corrupt": "{name} could not be read. It may be damaged."
+      }
     }
   }
 }

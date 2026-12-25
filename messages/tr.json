@@ -22418,6 +22418,112 @@
         "skipped": "{n} görsel başka adreslere bağlantı verdiği için dışarıda bırakıldı. Yalnızca data: URI olarak gömülü görseller eklenir; hiçbir şey indirilmez.",
         "note": "Başlıkları, paragrafları, kalın, italik, altı çizili ve üstü çizili metni, bağlantıları, listeleri, tabloları, alıntıları, kodu ve gömülü görselleri dönüştürür. CSS düzeni, renkler, formlar ve betikler aktarılmaz."
       }
+    },
+    "odt-to-docx": {
+      "name": "ODT'den DOCX'e",
+      "short": "OpenDocument metin dosyasını Word belgesine dönüştürün.",
+      "metaTitle": "ODT'den DOCX'e — OpenDocument'i Word'e dönüştür, ücretsiz ve gizli",
+      "metaDescription": "LibreOffice veya OpenOffice ODT dosyalarını tarayıcınızda Word DOCX'e dönüştürün; başlıklar, biçimlendirme, listeler, tablolar ve görseller korunur. Yükleme yok.",
+      "keywords": [
+        "odt docx dönüştürme",
+        "odt word dönüştürme",
+        "odt dönüştür",
+        "libreoffice word",
+        "opendocument docx"
+      ],
+      "howTo": [
+        "Bir .odt dosyası seçin.",
+        "Word belgesi için yazı tipini ve boyutu seçin.",
+        "DOCX'i indirin."
+      ],
+      "faq": [
+        {
+          "q": "Belgem yükleniyor mu?",
+          "a": "Hayır. ODT dosyası tarayıcınızda okunur ve DOCX tarayıcınızda yazılır. Hiçbir şey bir sunucuya gönderilmez."
+        },
+        {
+          "q": "Neler korunuyor?",
+          "a": "Başlıklar (Word başlık stilleri olarak), paragraflar ve hizalama, kalın, italik, altı çizili, üstü çizili, üst ve alt simge, bağlantılar, iç içe madde işaretli ve numaralı listeler, birleşik sütunlu tablolar ile PNG, JPEG ve GIF görseller. Görsel açıklamaları metin olarak korunur."
+        },
+        {
+          "q": "Neler korunmuyor?",
+          "a": "Yazı tipleri ve renkler (belge seçtiğiniz yazı tipini kullanır), sayfa boyutu ve kenar boşlukları, üst ve alt bilgiler, dipnot metinleri, yorumlar ve izlenen değişiklikler. Birebir kopya için LibreOffice'te DOCX olarak kaydedin."
+        },
+        {
+          "q": ".ott şablonları veya .fodt dosyalarıyla çalışır mı?",
+          "a": "Yalnızca paketlenmiş .odt belgeleri desteklenir. Düz XML (.fodt) dosyaları ile hesap tabloları ve sunular (.ods, .odp) desteklenmez."
+        }
+      ],
+      "ui": {
+        "dropTitle": "ODT dosyasını buraya bırakın",
+        "addFile": "ODT dosyası seç",
+        "hint": "Bir .odt dosyası, en fazla 100 MB.",
+        "titleIs": "Başlık: {title}",
+        "stats": "{paragraphs} paragraf · {tables} tablo · {images} görsel · {words} sözcük",
+        "font": "Yazı tipi",
+        "size": "Gövde metni boyutu",
+        "points": "{n} pt",
+        "download": "DOCX indir",
+        "skipped": "{n} görsel PNG, JPEG veya GIF dışında bir biçimde olduğu için dışarıda bırakıldı.",
+        "note": "Başlıklar, paragraflar, hizalama, kalın, italik, altı çizili, üstü çizili, üst simge, alt simge, bağlantılar, iç içe listeler, tablolar ve PNG, JPEG, GIF görseller aktarılır. Yazı tipleri, renkler, sayfa düzeni, üst ve alt bilgiler, dipnotlar ve yorumlar aktarılmaz.",
+        "err_wrong_format": "{name} bir ODT dosyası değil.",
+        "err_legacy": "{name} eski ikili Word 97–2003 (.doc) dosyası; burada okunamaz.",
+        "err_encrypted": "{name} parolayla korunuyor. Önce parolayı kaldırın.",
+        "err_corrupt": "{name} okunamadı. Hasarlı olabilir."
+      }
+    },
+    "docx-to-odt": {
+      "name": "DOCX'ten ODT'ye",
+      "short": "Word belgesini LibreOffice için OpenDocument metnine dönüştürün.",
+      "metaTitle": "DOCX'ten ODT'ye — Word'ü OpenDocument'e dönüştür, ücretsiz ve gizli",
+      "metaDescription": "Word DOCX dosyalarını tarayıcınızda LibreOffice ve OpenOffice için ODT'ye dönüştürün; başlıklar, biçimlendirme, listeler, tablolar ve görseller korunur. Yükleme yok.",
+      "keywords": [
+        "docx odt dönüştürme",
+        "word odt dönüştürme",
+        "docx'ten odt'ye",
+        "word libreoffice",
+        "docx opendocument"
+      ],
+      "howTo": [
+        "Bir .docx dosyası seçin.",
+        "ODT belgesi için yazı tipini ve boyutu seçin.",
+        "ODT'yi indirin."
+      ],
+      "faq": [
+        {
+          "q": "Belgem yükleniyor mu?",
+          "a": "Hayır. DOCX dosyası tarayıcınızda okunur ve ODT tarayıcınızda yazılır. Hiçbir şey bir sunucuya gönderilmez."
+        },
+        {
+          "q": "Neler korunuyor?",
+          "a": "Başlıklar (anahat düzeyli OpenDocument başlık stilleri olarak), paragraflar ve hizalama, kalın, italik, altı çizili, üstü çizili, üst ve alt simge, bağlantılar, iç içe madde işaretli ve numaralı listeler, birleşik sütunlu tablolar ile PNG, JPEG ve GIF görseller."
+        },
+        {
+          "q": "Neler korunmuyor?",
+          "a": "Yazı tipleri ve renkler (belge seçtiğiniz yazı tipini kullanır), sayfa boyutu ve kenar boşlukları, üst ve alt bilgiler, dipnotlar, yorumlar ve izlenen değişiklikler (eklemeler kabul edilmiş sayılır). EMF veya TIFF gibi başka biçimlerdeki görseller dışarıda bırakılır ve sayılır."
+        },
+        {
+          "q": "Sonucu hangi programlar açar?",
+          "a": "LibreOffice Writer, OpenOffice, Collabora, Google Dokümanlar ve Microsoft Word ODT dosyalarını açar. Dosya OpenDocument 1.3'e uygundur."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Word (DOCX) dosyasını buraya bırakın",
+        "addFile": "DOCX dosyası seç",
+        "hint": "Bir .docx dosyası, en fazla 100 MB.",
+        "titleIs": "Başlık: {title}",
+        "stats": "{paragraphs} paragraf · {tables} tablo · {images} görsel · {words} sözcük",
+        "font": "Yazı tipi",
+        "size": "Gövde metni boyutu",
+        "points": "{n} pt",
+        "download": "ODT indir",
+        "skipped": "{n} görsel PNG, JPEG veya GIF dışında bir biçimde olduğu için dışarıda bırakıldı.",
+        "note": "Başlıklar, paragraflar, hizalama, kalın, italik, altı çizili, üstü çizili, üst simge, alt simge, bağlantılar, iç içe listeler, tablolar ve PNG, JPEG, GIF görseller aktarılır. Yazı tipleri, renkler, sayfa düzeni, üst ve alt bilgiler, dipnotlar ve yorumlar aktarılmaz.",
+        "err_wrong_format": "{name} bir Word (DOCX) dosyası değil.",
+        "err_legacy": "{name} eski ikili Word 97–2003 (.doc) dosyası; burada okunamaz.",
+        "err_encrypted": "{name} parolayla korunuyor. Önce parolayı kaldırın.",
+        "err_corrupt": "{name} okunamadı. Hasarlı olabilir."
+      }
     }
   }
 }

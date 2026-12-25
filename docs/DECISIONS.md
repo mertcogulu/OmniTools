@@ -1657,3 +1657,27 @@ package; no new dependency.
 - The document model gained optional writer-only fields (`mono` on runs, `quote` and `code` on
   paragraphs); the reader never sets them, so existing callers are unchanged.
 
+## D-118 — DOCX to ODT and ODT to DOCX (2026-12-25)
+
+**Tools:** T177 `docx-to-odt`, T178 `odt-to-docx`. Own code in `tools/office/odt.ts`: an ODT reader
+and writer on the same document model as the DOCX reader (D-113) and writer (D-117); no new
+dependency.
+
+- **Reader.** Follows the paragraph and text styles in `styles.xml` and `content.xml` (with parent
+  styles) for bold, italic, underline, strikethrough, super/subscript, monospace fonts and
+  alignment; list styles decide bullets or numbers per level, nested lists keep their level; tables
+  handle header rows, row groups, column spans and repeats (capped at 100, trailing empty cells
+  dropped); images in frames come from `Pictures/`, caption frames contribute their text box as
+  paragraphs. ODF white-space rules apply (`text:s`, `text:tab`, `text:line-break`). Footnote bodies,
+  comments, tracked deletions and bookmarks are skipped; footnote marks stay as superscript.
+  Encrypted packages (manifest `encryption-data`) and other OpenDocument types are refused.
+- **Writer.** OpenDocument 1.3: `mimetype` first and stored, manifest, `content.xml` with generated
+  automatic styles, `styles.xml` with Heading 1–6 (outline levels), Quotations, Preformatted Text,
+  Table Contents and link styles, A4 page, the chosen font and the page language. Runs of spaces are
+  written as `text:s` so they survive. Lists are rebuilt as nested `text:list` elements from the
+  flat model; each top-level list restarts numbering.
+- **Checked against another implementation.** macOS `textutil` reads the written ODT (headings,
+  nested bullets, numbering, links, tables), and our reader reads ODT files written by `textutil`.
+- **Honest limits.** Fonts, colours, page layout, headers, footers, footnotes and comments are not
+  carried over, and the page says so; images other than PNG, JPEG and GIF are left out and counted.
+
