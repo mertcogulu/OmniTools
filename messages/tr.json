@@ -22687,6 +22687,61 @@
         "err_corrupt": "{name} okunamadı. Hasarlı olabilir.",
         "err_too_big": "{name}, bu aracın tarayıcıda işleyebileceğinden fazla hücre içeriyor."
       }
+    },
+    "fb2-to-epub": {
+      "name": "FB2'den EPUB'a",
+      "short": "FictionBook (FB2) e-kitabını EPUB'a dönüştürün.",
+      "metaTitle": "FB2'den EPUB'a — FictionBook e-kitaplarını dönüştür, ücretsiz ve gizli",
+      "metaDescription": "FB2 ve FB2.ZIP e-kitaplarını tarayıcınızda bölümler, içindekiler, dipnotlar, görseller ve kapakla EPUB 3'e dönüştürün. Yükleme yok, kayıt yok.",
+      "keywords": [
+        "fb2 epub dönüştürme",
+        "fictionbook epub",
+        "fb2 dönüştür",
+        "fb2.zip epub",
+        "fb2 dönüştürücü"
+      ],
+      "howTo": [
+        "Bir .fb2 veya .fb2.zip dosyası seçin.",
+        "Başlığı, yazarları ve içindekileri kontrol edin.",
+        "EPUB'u indirin."
+      ],
+      "faq": [
+        {
+          "q": "Kitabım yükleniyor mu?",
+          "a": "Hayır. FB2 dosyası tarayıcınızda okunur ve EPUB tarayıcınızda oluşturulur. Hiçbir şey bir sunucuya gönderilmez."
+        },
+        {
+          "q": "Neler korunuyor?",
+          "a": "Başlık, yazarlar, dil, özet ve kapak; her bölüm başlıklarıyla birlikte ayrı bir kısım olarak; vurgular, bağlantılar, epigraflar, şiirler, tablolar ve görseller; dipnotlar da bağlantılı son notlar olarak. EPUB'da hem EPUB 3 içindekiler sayfası hem de eski okuyucular için EPUB 2 içindekiler tablosu bulunur."
+        },
+        {
+          "q": "Hangi karakter kodlamaları destekleniyor?",
+          "a": "UTF-8, UTF-16 ve dosyanın XML bildiriminde adı geçen kodlamalar; örneğin birçok eski FB2 kitabında kullanılan windows-1251 veya KOI8-R."
+        },
+        {
+          "q": "EPUB'u e-kitap okuyucumda açabilir miyim?",
+          "a": "Evet. EPUB; Apple Books, Google Play Kitaplar, Kobo, PocketBook, Calibre ve çoğu okuma uygulamasında çalışır. Kindle cihazları EPUB'u Send to Kindle ile kabul eder."
+        }
+      ],
+      "ui": {
+        "dropTitle": "FB2 e-kitabını buraya bırakın",
+        "addFile": "FB2 dosyası seç",
+        "hint": "Bir .fb2 veya .fb2.zip dosyası, en fazla 200 MB.",
+        "untitled": "Adsız kitap",
+        "stats": "{chapters} bölüm · {images} görsel · {words} kelime",
+        "withNotes": "dipnotlar dahil",
+        "download": "EPUB indir",
+        "note": "Kapak, başlık sayfası, bölümler, içindekiler ve son notlarla bir EPUB 3 e-kitabı oluşturur. FB2'deki özel stiller ve yazı tipleri aktarılmaz.",
+        "contents": "Bölümler",
+        "noTitle": "(başlıksız bölüm)",
+        "more": "…ve {count} bölüm daha",
+        "epubContents": "İçindekiler",
+        "epubNotes": "Notlar",
+        "epubCover": "Kapak",
+        "epubTitlePage": "Başlık sayfası",
+        "err_wrong_format": "{name} bir FB2 e-kitabı değil.",
+        "err_corrupt": "{name} okunamadı. Hasarlı olabilir."
+      }
     }
   }
 }

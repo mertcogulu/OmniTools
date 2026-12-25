@@ -4244,6 +4244,20 @@ export const TOOLS: readonly ToolDefinition[] = [
     tests: ["tests/unit/ods.test.ts", "tests/e2e/ods-xlsx.spec.ts"],
   },
   {
+    id: "T195",
+    slug: "fb2-to-epub",
+    category: "office-documents",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/fb2-to-epub.spec.ts
+    icon: "Library",
+    input: { type: "files", kinds: ["any"], extensions: [".fb2", ".zip"], mimeTypes: ["application/x-fictionbook+xml", "application/zip"], minFiles: 1, maxFiles: 1, maxFileBytes: 200 * MB, maxTotalBytes: 200 * MB },
+    output: { type: "file", mimeType: "application/epub+zip", extension: ".epub" },
+    engine: { library: "Tulyra FB2 reader and EPUB writer", license: "Own code (project license)", worker: false },
+    related: ["epub-to-txt", "epub-to-html", "rtf-to-docx", "word-counter"],
+    tests: ["tests/unit/fb2.test.ts", "tests/e2e/fb2-to-epub.spec.ts"],
+  },
+  {
     id: "T253",
     slug: "csv-to-xlsx",
     category: "data-spreadsheet",
