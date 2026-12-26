@@ -79,6 +79,6 @@ test.describe("XLSX and ODS conversion", () => {
     await expect(page.getByTestId("ss-error")).toHaveText("q1.ods isn't an ODS file.");
     await page.goto("/en/tools/xlsx-to-ods/");
     await page.getByTestId("file-input").setInputFiles({ name: "old.xls", mimeType: "application/vnd.ms-excel", buffer: Buffer.from([0xd0, 0xcf, 0x11, 0xe0, 0xa1, 0xb1, 0x1a, 0xe1, 0, 0]) });
-    await expect(page.getByTestId("ss-error")).toHaveText("old.xls is password-protected or an old binary Excel 97–2003 (.xls) file, which can't be read here.");
+    await expect(page.getByTestId("ss-error")).toHaveText("old.xls is password-protected or an old binary Excel 97–2003 (.xls) file. Convert an .xls file with XLS to XLSX first.");
   });
 });

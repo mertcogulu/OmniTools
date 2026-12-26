@@ -1,6 +1,6 @@
 "use client";
 
-/** XLSX to ODS and ODS to XLSX (own code): cell values with their types, every sheet. */
+/** XLSX ⇄ ODS and XLS ⇄ XLSX (own code): cell values with their types, every sheet. */
 import { CircleAlert, Download } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useI18n } from "@/components/layout/I18nProvider";
@@ -13,6 +13,7 @@ import { ToolError } from "@/lib/validation/errors";
 import { sanitizeFileName } from "@/lib/validation/files";
 import type { ToolUiProps } from "@/tools/types";
 import { readOds, writeOds } from "./ods";
+import { readXls, writeXls, xlsLimits, type XlsInfo } from "./xls";
 import { readXlsx, writeXlsx, type XlsxBook } from "./xlsx";
 
 type Ui = Record<string, string>;
@@ -20,12 +21,21 @@ const PREVIEW_ROWS = 30;
 const PREVIEW_COLS = 15;
 const XLSX_MIME = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
 const ODS_MIME = "application/vnd.oasis.opendocument.spreadsheet";
+const XLS_MIME = "application/vnd.ms-excel";
+
+type Direction = { read: (b: Uint8Array) => XlsxBook & { info?: XlsInfo }; ext: ".ods" | ".xlsx" | ".xls"; mime: string; legacyIn: boolean };
+const DIRECTIONS: Record<string, Direction> = {
+  "xlsx-to-ods": { read: (b) => readXlsx(b), ext: ".ods", mime: ODS_MIME, legacyIn: false },
+  "ods-to-xlsx": { read: (b) => readOds(b), ext: ".xlsx", mime: XLSX_MIME, legacyIn: false },
+  "xls-to-xlsx": { read: (b) => readXls(b), ext: ".xlsx", mime: XLSX_MIME, legacyIn: true },
+  "xlsx-to-xls": { read: (b) => readXlsx(b), ext: ".xls", mime: XLS_MIME, legacyIn: false },
+};
 
 export function SheetConvertTool({ slug, input, messages }: ToolUiProps<FileInputSpec>) {
   const ui = (messages as { ui: Ui }).ui;
   const { common, locale } = useI18n();
-  const toOds = slug === "xlsx-to-ods";
-  const [file, setFile] = useState<{ name: string; book: XlsxBook } | null>(null);
+  const dir = DIRECTIONS[slug] ?? DIRECTIONS["xlsx-to-ods"]!;
+  const [file, setFile] = useState<{ name: string; book: XlsxBook & { info?: XlsInfo } } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [sheet, setSheet] = useState(0);
   const [types, setTypes] = useState(true);
@@ -41,8 +51,8 @@ export function SheetConvertTool({ slug, input, messages }: ToolUiProps<FileInpu
       try {
         const bytes = new Uint8Array(await f.arrayBuffer());
         // Excel 97–2003 (.xls) and password-protected workbooks are OLE containers, not ZIP packages.
-        if (bytes[0] === 0xd0 && bytes[1] === 0xcf) return setError(format(ui.err_legacy!, { name: f.name }));
-        setFile({ name: f.name, book: toOds ? readXlsx(bytes) : readOds(bytes) });
+        if (!dir.legacyIn && bytes[0] === 0xd0 && bytes[1] === 0xcf) return setError(format(ui.err_legacy!, { name: f.name }));
+        setFile({ name: f.name, book: dir.read(bytes) });
         recordRecent(slug);
       } catch (e) {
         const code = e instanceof ToolError ? e.code : "";
@@ -50,7 +60,7 @@ export function SheetConvertTool({ slug, input, messages }: ToolUiProps<FileInpu
         setError(format(ui[key]!, { name: f.name }));
       }
     },
-    [common.errors.file_too_large, input.maxFileBytes, locale, slug, toOds, ui],
+    [common.errors.file_too_large, input.maxFileBytes, locale, slug, dir, ui],
   );
   useEffect(() => {
     const [handed] = takeHandedOffFiles(slug);
@@ -62,12 +72,14 @@ export function SheetConvertTool({ slug, input, messages }: ToolUiProps<FileInpu
     if (!file) return null;
     return { sheets: file.book.sheets.length, cells: file.book.sheets.reduce((n, s) => n + s.rows.reduce((m, r) => m + r.filter((c) => c !== "").length, 0), 0) };
   }, [file]);
+  const limits = useMemo(() => (file && dir.ext === ".xls" ? xlsLimits(file.book.sheets) : null), [file, dir]);
+  const info = file?.book.info;
 
   function download() {
     if (!file) return;
-    const bytes = toOds ? writeOds(file.book.sheets, { types, header }) : writeXlsx(file.book.sheets, { numbers: types, dates: types, booleans: types, header });
-    const ext = toOds ? ".ods" : ".xlsx";
-    const url = URL.createObjectURL(new Blob([bytes as Uint8Array<ArrayBuffer>], { type: toOds ? ODS_MIME : XLSX_MIME }));
+    const bytes = dir.ext === ".ods" ? writeOds(file.book.sheets, { types, header }) : dir.ext === ".xls" ? writeXls(file.book.sheets, { types, header }) : writeXlsx(file.book.sheets, { numbers: types, dates: types, booleans: types, header });
+    const ext = dir.ext;
+    const url = URL.createObjectURL(new Blob([bytes as Uint8Array<ArrayBuffer>], { type: dir.mime }));
     const a = document.createElement("a");
     a.href = url;
     a.download = sanitizeFileName(file.name.replace(/\.[^.]+$/, "") + ext, ext, "spreadsheet");
@@ -105,6 +117,16 @@ export function SheetConvertTool({ slug, input, messages }: ToolUiProps<FileInpu
             <Download size={18} aria-hidden="true" /> {ui.download}
           </button>
           <p className="text-muted text-xs">{ui.note}</p>
+          {(info?.formulas || info?.skippedSheets || info?.merged || (limits && (limits.rows || limits.columns || limits.longText))) && (
+            <ul className="text-muted list-disc space-y-1 ps-5 text-xs" data-testid="ss-notes">
+              {info?.formulas ? <li>{format(ui.formulasNote!, { count: nf.format(info.formulas) })}</li> : null}
+              {info?.merged ? <li>{format(ui.mergedNote!, { count: nf.format(info.merged) })}</li> : null}
+              {info?.skippedSheets ? <li>{format(ui.skippedNote!, { count: nf.format(info.skippedSheets) })}</li> : null}
+              {limits?.rows ? <li className="text-danger">{format(ui.limitRows!, { count: nf.format(limits.rows) })}</li> : null}
+              {limits?.columns ? <li className="text-danger">{format(ui.limitCols!, { count: nf.format(limits.columns) })}</li> : null}
+              {limits?.longText ? <li className="text-danger">{format(ui.limitText!, { count: nf.format(limits.longText) })}</li> : null}
+            </ul>
+          )}
           {file.book.sheets.length > 1 && (
             <label className="flex flex-col gap-1 text-sm sm:max-w-xs">
               <span className="font-semibold">{ui.previewSheet}</span>

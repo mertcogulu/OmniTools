@@ -22698,7 +22698,7 @@
         "emptySheet": "{name} boş.",
         "preview": "Sayfa önizlemesi",
         "err_wrong_format": "{name} bir Excel (XLSX) dosyası değil.",
-        "err_legacy": "{name} parolayla korunuyor ya da eski ikili Excel 97–2003 (.xls) dosyası; burada okunamaz.",
+        "err_legacy": "{name} parolayla korunuyor ya da eski ikili Excel 97–2003 (.xls) dosyası. .xls dosyasını önce XLS'ten XLSX'e aracıyla dönüştürün.",
         "err_encrypted": "{name} parolayla korunuyor. Önce parolayı kaldırın.",
         "err_corrupt": "{name} okunamadı. Hasarlı olabilir.",
         "err_too_big": "{name}, bu aracın tarayıcıda işleyebileceğinden fazla hücre içeriyor."
@@ -26174,6 +26174,130 @@
         "removedNote": "Çıkarılan tekrarlı üst bilgi, alt bilgi ve sayfa numarası satırı: {count}.",
         "textlessNote": "Metin içermeyen sayfa (boş, taranmış ya da fotoğrafı çekilmiş metin): {count}. Metin tanıma (OCR) henüz yok.",
         "resultNote": "Kullanmadan önce sonucu kontrol edin: sütunları arasında belirgin boşluk olmayan tablolar düzeltme isteyebilir."
+      }
+    },
+    "xls-to-xlsx": {
+      "name": "XLS'ten XLSX'e",
+      "short": "Eski Excel 97–2003 (.xls) çalışma kitaplarını tüm sayfalarıyla modern Excel'e (.xlsx) dönüştürün.",
+      "metaTitle": "XLS'ten XLSX'e dönüştürücü — eski Excel dosyalarını modern Excel'e çevirin, ücretsiz ve gizli",
+      "metaDescription": "Excel 97–2003 (.xls) ve Excel 5/95 çalışma kitaplarını tarayıcınızda XLSX'e çevirin: tüm sayfalar, her dilde metin, türleri korunan sayılar, tarihler, saatler ve DOĞRU/YANLIŞ değerleri, formüller sonuçlarıyla. Yükleme yok.",
+      "keywords": [
+        "xls xlsx çevirme",
+        "xls'i xlsx yapma",
+        "eski excel yeni excel",
+        "excel 97-2003 xlsx",
+        "xls dönüştürücü"
+      ],
+      "howTo": [
+        "Bir .xls dosyası seçin.",
+        "Önizlemeye bakın; türlü değerlerin ve kalın ilk satırın korunup korunmayacağını seçin.",
+        "XLSX çalışma kitabını indirin."
+      ],
+      "faq": [
+        {
+          "q": "Hangi .xls dosyaları okunuyor?",
+          "a": "Excel 97'den 2003'e ve sonraki sürümlerde .xls biçiminde (BIFF8) kaydedilen çalışma kitapları ile kendi kod sayfasındaki Excel 5/95 (BIFF5) çalışma kitapları. Grafik ve makro sayfaları alınmaz ve sayılır."
+        },
+        {
+          "q": "Formüllere ne oluyor?",
+          "a": ".xls dosyası her formülün son hesaplanan sonucunu saklar ve bu değer yazılır. Formüllerin kendisi dönüştürülmez; araç kaç hücrede formül olduğunu söyler."
+        },
+        {
+          "q": "Tarihler ve saatler korunuyor mu?",
+          "a": "Evet. Sayı biçimi tarih ya da saat gösteren hücreler gerçek tarih ve saat hücrelerine dönüşür; eski Mac Excel'in 1904 tarih sistemini kullanan çalışma kitapları da buna dahil."
+        },
+        {
+          "q": "Neler aktarılmıyor?",
+          "a": "Hücre biçimlendirmesi, tarih ve saat dışındaki sayı biçimleri, birleştirilmiş hücreler (değerler sol üst hücrede kalır), açıklamalar, grafikler, görseller ve makrolar. Parolalı dosyalar önce açılıp parolasız kaydedilmelidir."
+        },
+        {
+          "q": "Dosyam yükleniyor mu?",
+          "a": "Hayır. Bu sayfa tarafından cihazınızda okunur ve yazılır; hiçbir şey sunucuya gönderilmez."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Excel 97–2003 (.xls) dosyasını buraya bırakın",
+        "addFile": "XLS dosyası seç",
+        "hint": "Bir .xls dosyası, en fazla 100 MB.",
+        "stats": "{sheets} sayfa · {cells} dolu hücre",
+        "keepTypes": "Sayıları, tarihleri, saatleri ve DOĞRU/YANLIŞ değerlerini türleriyle koru",
+        "boldHeader": "İlk satırı kalın yap ve sabitle",
+        "download": "XLSX indir",
+        "note": "Her sayfanın hücre değerlerini dönüştürür. Formüller son hesaplanan değerlerine dönüşür; hücre biçimlendirmesi, birleştirilmiş hücreler, açıklamalar, grafikler, görseller ve makrolar aktarılmaz.",
+        "previewSheet": "Önizlenecek sayfa",
+        "size": "{name}: {rows} satır × {cols} sütun",
+        "emptySheet": "{name} boş.",
+        "preview": "Sayfa önizlemesi",
+        "err_wrong_format": "{name} bir Excel 97–2003 (.xls) çalışma kitabı değil.",
+        "err_legacy": "{name} okunamıyor.",
+        "err_encrypted": "{name} parolayla korunuyor. Önce parolayı kaldırın.",
+        "err_corrupt": "{name} okunamadı. Hasarlı olabilir.",
+        "err_too_big": "{name}, bu aracın tarayıcıda işleyebileceğinden fazla hücre içeriyor.",
+        "formulasNote": "Son hesaplanan değeriyle yazılan formül hücresi: {count}.",
+        "mergedNote": "Birleştirilmiş aralık (değerler sol üst hücrede kalır): {count}.",
+        "skippedNote": "Alınmayan grafik ve makro sayfası: {count}."
+      }
+    },
+    "xlsx-to-xls": {
+      "name": "XLSX'ten XLS'e",
+      "short": "Modern Excel (.xlsx) çalışma kitabını eski programlar için Excel 97–2003 (.xls) olarak kaydedin.",
+      "metaTitle": "XLSX'ten XLS'e dönüştürücü — Excel'i 97–2003 biçiminde kaydedin, ücretsiz ve gizli",
+      "metaDescription": "XLSX'i tarayıcınızda Excel 97–2003 .xls biçimine çevirin: tüm sayfalar, her dilde metin, türleri korunan sayılar, tarihler, saatler ve DOĞRU/YANLIŞ değerleri, isteğe bağlı kalın ve sabit ilk satır, biçimin sınırları için açık uyarılar. Yükleme yok.",
+      "keywords": [
+        "xlsx xls çevirme",
+        "xlsx'i xls yapma",
+        "excel 97-2003 kaydetme",
+        "xls olarak kaydet",
+        "xlsx xls dönüştürücü"
+      ],
+      "howTo": [
+        "Bir .xlsx dosyası seçin.",
+        "Önizlemeye ve varsa sınır uyarılarına bakın; türlü değerleri ve kalın ilk satırı seçin.",
+        "XLS çalışma kitabını indirin."
+      ],
+      "faq": [
+        {
+          "q": "Neden .xls olarak kaydetmeli?",
+          "a": "Bazı eski programlar, makineler ve yükleme formları yalnızca Excel 97–2003 biçimini kabul eder. Dosya Excel'in her sürümünde, LibreOffice'te, Numbers'da ve Google E-Tablolar'da açılır."
+        },
+        {
+          "q": "Biçimin sınırları neler?",
+          "a": "Bir .xls sayfası en fazla 65.536 satır ve 256 sütun, bir hücre en fazla 32.767 karakter tutar. Fazlası alınmaz ve araç bunu indirmeden önce söyler."
+        },
+        {
+          "q": "Formüllere ne oluyor?",
+          "a": "Formüller, XLSX dosyasında saklandığı gibi son hesaplanan değerlerine dönüşür. Tarih, saat ve kalın ilk satır dışındaki hücre biçimlendirmesi, birleştirilmiş hücreler, açıklamalar, grafikler ve görseller aktarılmaz."
+        },
+        {
+          "q": "Dosya denetleniyor mu?",
+          "a": "Yazıcı, yayımlanmış Excel ikili biçimini (MS-XLS, bileşik dosya içinde BIFF8) izler; çıktısı testlerimizde geri okunur, kayıtlar arasında bölünen dizgiler ve 7 MB'tan büyük dosyalar dahil."
+        },
+        {
+          "q": "Dosyam yükleniyor mu?",
+          "a": "Hayır. Bu sayfa tarafından cihazınızda okunur ve yazılır; hiçbir şey sunucuya gönderilmez."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Excel (XLSX) dosyasını buraya bırakın",
+        "addFile": "XLSX dosyası seç",
+        "hint": "Bir .xlsx dosyası, en fazla 100 MB.",
+        "stats": "{sheets} sayfa · {cells} dolu hücre",
+        "keepTypes": "Sayıları, tarihleri, saatleri ve DOĞRU/YANLIŞ değerlerini türleriyle koru",
+        "boldHeader": "İlk satırı kalın yap ve sabitle",
+        "download": "XLS indir",
+        "note": "Her sayfanın hücre değerlerini dönüştürür. Formüller son hesaplanan değerlerine dönüşür; hücre biçimlendirmesi, birleştirilmiş hücreler, açıklamalar, grafikler ve görseller aktarılmaz.",
+        "previewSheet": "Önizlenecek sayfa",
+        "size": "{name}: {rows} satır × {cols} sütun",
+        "emptySheet": "{name} boş.",
+        "preview": "Sayfa önizlemesi",
+        "err_wrong_format": "{name} bir Excel (XLSX) dosyası değil.",
+        "err_legacy": "{name} parolayla korunuyor ya da zaten bir Excel 97–2003 (.xls) dosyası.",
+        "err_encrypted": "{name} parolayla korunuyor. Önce parolayı kaldırın.",
+        "err_corrupt": "{name} okunamadı. Hasarlı olabilir.",
+        "err_too_big": "{name}, bu aracın tarayıcıda işleyebileceğinden fazla hücre içeriyor.",
+        "limitRows": "65.536'yı aşan satırlar alınmayacak: {count}.",
+        "limitCols": "256'yı aşan sütunlar alınmayacak: bir satırda en çok {count}.",
+        "limitText": "32.767 karakterden uzun hücreler kısaltılacak: {count}."
       }
     }
   }

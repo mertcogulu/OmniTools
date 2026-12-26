@@ -22698,7 +22698,7 @@
         "emptySheet": "{name} is empty.",
         "preview": "Sheet preview",
         "err_wrong_format": "{name} isn't an Excel (XLSX) file.",
-        "err_legacy": "{name} is password-protected or an old binary Excel 97–2003 (.xls) file, which can't be read here.",
+        "err_legacy": "{name} is password-protected or an old binary Excel 97–2003 (.xls) file. Convert an .xls file with XLS to XLSX first.",
         "err_encrypted": "{name} is password-protected. Remove the password first.",
         "err_corrupt": "{name} could not be read. It may be damaged.",
         "err_too_big": "{name} has more cells than this tool can handle in the browser."
@@ -26174,6 +26174,130 @@
         "removedNote": "Repeated header, footer and page-number lines left out: {count}.",
         "textlessNote": "Pages without text (blank, or scans and photos of text): {count}. Text recognition (OCR) isn't available yet.",
         "resultNote": "Check the result before you use it: tables without clear gaps between columns may need tidying."
+      }
+    },
+    "xls-to-xlsx": {
+      "name": "XLS to XLSX",
+      "short": "Convert old Excel 97–2003 (.xls) workbooks to modern Excel (.xlsx), every sheet.",
+      "metaTitle": "XLS to XLSX converter — old Excel files to modern Excel, free and private",
+      "metaDescription": "Convert Excel 97–2003 (.xls) and Excel 5/95 workbooks to XLSX in your browser: every worksheet, text in any language, numbers, dates, times and TRUE/FALSE kept as typed values, formulas as their results. No upload.",
+      "keywords": [
+        "xls to xlsx",
+        "convert xls to xlsx",
+        "old excel to new excel",
+        "excel 97-2003 to xlsx",
+        "xls converter"
+      ],
+      "howTo": [
+        "Choose an .xls file.",
+        "Check the preview and choose whether to keep typed values and a bold first row.",
+        "Download the XLSX workbook."
+      ],
+      "faq": [
+        {
+          "q": "Which .xls files are read?",
+          "a": "Workbooks saved by Excel 97 to 2003 and later in the .xls format (BIFF8), and Excel 5/95 workbooks (BIFF5) in their original code page. Chart sheets and macro sheets are left out and counted."
+        },
+        {
+          "q": "What about formulas?",
+          "a": "An .xls file stores each formula's last calculated result, and that value is written. The formulas themselves aren't converted; the tool says how many cells had one."
+        },
+        {
+          "q": "Are dates and times kept?",
+          "a": "Yes. Cells whose number format shows a date or time become real date and time cells, including workbooks that use the 1904 date system from old Mac Excel."
+        },
+        {
+          "q": "What isn't carried over?",
+          "a": "Cell formatting, number formats other than dates and times, merged cells (values stay in the top-left cell), comments, charts, images and macros. Password-protected files must be opened and saved without a password first."
+        },
+        {
+          "q": "Is my file uploaded?",
+          "a": "No. It is read and written by this page on your device; nothing is sent to a server."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Drop an Excel 97–2003 (.xls) file here",
+        "addFile": "Choose XLS file",
+        "hint": "One .xls file, up to 100 MB.",
+        "stats": "{sheets} sheets · {cells} filled cells",
+        "keepTypes": "Keep numbers, dates, times and TRUE/FALSE as typed values",
+        "boldHeader": "Bold, frozen first row",
+        "download": "Download XLSX",
+        "note": "Converts every worksheet's cell values. Formulas become their last calculated values; cell formatting, merged cells, comments, charts, images and macros are not carried over.",
+        "previewSheet": "Preview sheet",
+        "size": "{name}: {rows} rows × {cols} columns",
+        "emptySheet": "{name} is empty.",
+        "preview": "Sheet preview",
+        "err_wrong_format": "{name} isn't an Excel 97–2003 (.xls) workbook.",
+        "err_legacy": "{name} can't be read.",
+        "err_encrypted": "{name} is password-protected. Remove the password first.",
+        "err_corrupt": "{name} could not be read. It may be damaged.",
+        "err_too_big": "{name} has more cells than this tool can handle in the browser.",
+        "formulasNote": "Formula cells written as their last calculated values: {count}.",
+        "mergedNote": "Merged ranges (values stay in their top-left cell): {count}.",
+        "skippedNote": "Chart and macro sheets left out: {count}."
+      }
+    },
+    "xlsx-to-xls": {
+      "name": "XLSX to XLS",
+      "short": "Save a modern Excel (.xlsx) workbook as Excel 97–2003 (.xls) for older programs.",
+      "metaTitle": "XLSX to XLS converter — save Excel as 97–2003 format, free and private",
+      "metaDescription": "Convert XLSX to the Excel 97–2003 .xls format in your browser: every sheet, text in any language, numbers, dates, times and TRUE/FALSE as typed values, an optional bold frozen first row, with clear warnings about the format's limits. No upload.",
+      "keywords": [
+        "xlsx to xls",
+        "convert xlsx to xls",
+        "excel to 97-2003",
+        "save as xls",
+        "xlsx to xls converter"
+      ],
+      "howTo": [
+        "Choose an .xlsx file.",
+        "Check the preview and any limit warnings, and choose typed values and a bold first row.",
+        "Download the XLS workbook."
+      ],
+      "faq": [
+        {
+          "q": "Why save as .xls?",
+          "a": "Some older programs, machines and upload forms only accept the Excel 97–2003 format. The file opens in every version of Excel, LibreOffice, Numbers and Google Sheets."
+        },
+        {
+          "q": "What are the format's limits?",
+          "a": "An .xls sheet holds at most 65,536 rows and 256 columns, and a cell at most 32,767 characters. Anything beyond is left out, and the tool tells you before you download."
+        },
+        {
+          "q": "What about formulas?",
+          "a": "Formulas become their last calculated values, as stored in the XLSX file. Cell formatting other than dates, times and a bold first row, merged cells, comments, charts and images are not carried over."
+        },
+        {
+          "q": "Is the file checked?",
+          "a": "The writer follows the published Excel binary format (MS-XLS, BIFF8 in a compound file) and its output is read back in our tests, including strings split across records and files larger than 7 MB."
+        },
+        {
+          "q": "Is my file uploaded?",
+          "a": "No. It is read and written by this page on your device; nothing is sent to a server."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Drop an Excel (XLSX) file here",
+        "addFile": "Choose XLSX file",
+        "hint": "One .xlsx file, up to 100 MB.",
+        "stats": "{sheets} sheets · {cells} filled cells",
+        "keepTypes": "Keep numbers, dates, times and TRUE/FALSE as typed values",
+        "boldHeader": "Bold, frozen first row",
+        "download": "Download XLS",
+        "note": "Converts every sheet's cell values. Formulas become their last calculated values; cell formatting, merged cells, comments, charts and images are not carried over.",
+        "previewSheet": "Preview sheet",
+        "size": "{name}: {rows} rows × {cols} columns",
+        "emptySheet": "{name} is empty.",
+        "preview": "Sheet preview",
+        "err_wrong_format": "{name} isn't an Excel (XLSX) file.",
+        "err_legacy": "{name} is password-protected or already an Excel 97–2003 (.xls) file.",
+        "err_encrypted": "{name} is password-protected. Remove the password first.",
+        "err_corrupt": "{name} could not be read. It may be damaged.",
+        "err_too_big": "{name} has more cells than this tool can handle in the browser.",
+        "limitRows": "Rows past 65,536 will be left out: {count}.",
+        "limitCols": "Columns past 256 will be left out: up to {count} in a row.",
+        "limitText": "Cells longer than 32,767 characters will be cut: {count}."
       }
     }
   }

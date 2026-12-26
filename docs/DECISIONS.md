@@ -2589,3 +2589,28 @@ MP4 otherwise.
   headers, footers and page numbers are left out by default. When no table is found the options
   stay on screen so "All text" can be chosen at once; scans without text give the "no text" message.
 
+## D-149 — XLS to XLSX and XLSX to XLS with our own compound file and BIFF code (2026-12-26)
+
+- **XLS to XLSX** (T184) and **XLSX to XLS** (T185) join the spreadsheet converter of XLSX to
+  ODS (same screen: preview, typed values, bold first row). No new dependency: `cfb.ts` reads and
+  writes compound files (MS-CFB: FAT, DIFAT past 109 FAT sectors, mini stream, directory tree)
+  and `xls.ts` reads BIFF8 and BIFF5 and writes BIFF8 (MS-XLS).
+- Reading gives the row model of `readXlsx`: shared strings across CONTINUE records (with the
+  option byte that restarts a split string), LABEL, RK and MULRK numbers, NUMBER, BOOLERR,
+  FORMULA results (numbers, strings from the STRING record, booleans, errors), dates and times
+  from built-in and custom number formats and the 1904 date system, and Excel 5/95 text in the
+  workbook's code page. Formulas give their stored results and are counted; merged ranges,
+  chart and macro sheets are counted and named in the result. FILEPASS or an encrypted package
+  gives the "password-protected" message. Every sector chain and record is bounds- and
+  loop-checked.
+- Writing: a version 3 compound file with one Workbook stream (small streams in the mini
+  stream), the BIFF8 globals Excel expects (fonts, three date and time formats, 15 style XFs and
+  the cell XFs, the Normal style, sheet records, SST with CONTINUE records and EXTSST), and per
+  sheet DIMENSIONS, cells, WINDOW2 and a frozen pane for the header option. Elapsed times use the
+  built-in format 46, because the custom "[hh]" form isn't understood by every reader.
+- The .xls limits (65,536 rows, 256 columns, 32,767 characters a cell) are applied and listed
+  before downloading. The writer's output was opened with Apple's OfficeImport (Quick Look),
+  an independent reader: sheet names, text in Turkish and Russian, numbers, dates, times and the
+  bold header came through (its preview doesn't show TRUE/FALSE for XLSX either). The XLSX to
+  ODS screen's message for .xls files now points to XLS to XLSX.
+
