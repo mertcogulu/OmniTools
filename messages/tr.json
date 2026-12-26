@@ -22668,7 +22668,7 @@
         },
         {
           "q": "Kaydederken ne korunur?",
-          "a": "XLSX her sayfayı değerleri ve formülleriyle, hesaplanan sonuçlarla birlikte saklar; Excel, LibreOffice ve Google E-Tablolar dosyayı kullanıma hazır açar. ODS ve XLS değerleri, CSV ise bulunduğunuz sayfanın değerlerini saklar."
+          "a": "XLSX her sayfayı değerleri, formülleri ve biçimlendirmesiyle, hesaplanan sonuçlarla birlikte saklar; Excel, LibreOffice ve Google E-Tablolar dosyayı kullanıma hazır açar. ODS değerleri ve biçimlendirmeyi, XLS değerleri, CSV ise bulunduğunuz sayfanın değerlerini saklar."
         },
         {
           "q": "Satırları sıralayabilir miyim?",
@@ -22683,8 +22683,8 @@
           "a": "Evet. Sütun harfinin sağ kenarını sürükleyin ya da sütunu metnine sığdırmak için çift tıklayın. Genişlik, Excel'in saydığı gibi karakter cinsinden tam bir genişlik verir, sütunları metne sığdırır ya da varsayılan genişliğe döndürür; bu, seçili her sütuna uygulanır ve klavyeyle de yapılabilir. XLSX veya ODS dosyasında kayıtlı genişlikler dosyayı açınca korunur ve onunla birlikte kaydedilir. Her değişiklik bir geri alma adımıdır."
         },
         {
-          "q": "Açtığım dosyalardaki biçimlendirme ne olur?",
-          "a": "Düzenleyici hücre değerleri ve formüllerle çalışır. Yazı tipleri, renkler, kenarlıklar, sayı biçimleri, birleştirilmiş hücreler, grafikler, resimler ve açıklamalar gösterilmez ve kaydedilmez. Bunlara ihtiyacınız varsa özgün dosyayı saklayın."
+          "q": "Biçimlendirme ne olacak?",
+          "a": "Kalın, italik, altı çizili, üstü çizili, yazı ve dolgu renkleri ile hizalama gösterilir ve ızgaranın üstündeki düğmelerle (Ctrl+B, Ctrl+I ve Ctrl+U ile de) değiştirilebilir. XLSX ve ODS dosyalarından okunur ve onlara kaydedilir; sıraladığınızda ya da satır ve sütun eklediğinizde hücreleriyle birlikte taşınır. Yazı tipleri ve boyutları, kenarlıklar, sayı biçimleri, birleştirilmiş hücreler, grafikler, resimler ve açıklamalar gösterilmez ve kaydedilmez: bunlara ihtiyacınız varsa özgün dosyayı saklayın."
         },
         {
           "q": "Dosya düzenleyicinin bilmediği bir işlev kullanıyorsa?",
@@ -22714,6 +22714,34 @@
         "fillDown": "Aşağı doldur",
         "fillRight": "Sağa doldur",
         "clear": "Temizle",
+        "bold": "Kalın",
+        "italic": "İtalik",
+        "underline": "Altı çizili",
+        "strike": "Üstü çizili",
+        "textColor": "Yazı rengi",
+        "fillColor": "Dolgu rengi",
+        "colorAuto": "Otomatik",
+        "noFill": "Dolgu yok",
+        "customColor": "Özel",
+        "colorClose": "Renkleri kapat",
+        "alignLeft": "Sola hizala",
+        "alignCenter": "Ortala",
+        "alignRight": "Sağa hizala",
+        "clearFormat": "Biçimlendirmeyi temizle",
+        "cDarkRed": "Koyu kırmızı",
+        "cRed": "Kırmızı",
+        "cOrange": "Turuncu",
+        "cGreen": "Yeşil",
+        "cBlue": "Mavi",
+        "cDarkBlue": "Lacivert",
+        "cPurple": "Mor",
+        "cGray": "Gri",
+        "cYellow": "Sarı",
+        "cLightOrange": "Açık turuncu",
+        "cLightRed": "Açık kırmızı",
+        "cLightGreen": "Açık yeşil",
+        "cLightBlue": "Açık mavi",
+        "cLightGray": "Açık gri",
         "sort": "Sırala",
         "sortTitle": "Satırları sırala",
         "sortRange": "{range} satırlarını sırala",
@@ -22759,7 +22787,7 @@
         "noteSyntax": "Bu formülde bir hata var, bu yüzden #ERROR! gösteriyor. Parantezleri, virgülleri ve tırnakları kontrol edin.",
         "noteCircular": "Bu formül kendi sonucuna bağlı (döngüsel başvuru), bu yüzden #CIRC! gösteriyor.",
         "noteUnknown": "Dosyadaki değer: bu formül, düzenleyicinin hesaplamadığı {names} işlevini kullanıyor. Formül değiştirilmeden kaydedilir.",
-        "keys": "Bir hücreyi değiştirmek için yazın; düzenlemek için F2'ye basın veya çift tıklayın. Enter ve Tab ilerletir, Shift seçer, Ctrl+Z geri alır; Ctrl+C, Ctrl+X ve Ctrl+V kopyalar, keser ve yapıştırır (başka tablolara ve onlardan da).",
+        "keys": "Bir hücreyi değiştirmek için yazın; düzenlemek için F2'ye basın veya çift tıklayın. Enter ve Tab ilerletir, Shift seçer, Ctrl+Z geri alır, Ctrl+B, Ctrl+I ve Ctrl+U biçimlendirir; Ctrl+C, Ctrl+X ve Ctrl+V kopyalar, keser ve yapıştırır (başka tablolara ve onlardan da).",
         "saveAs": "Farklı kaydet",
         "fmtXlsx": "Excel çalışma kitabı (.xlsx) — değerler ve formüller",
         "fmtOds": "OpenDocument hesap tablosu (.ods) — değerler",
@@ -22767,7 +22795,7 @@
         "fmtCsv": "CSV (.csv) — bu sayfanın değerleri",
         "download": "İndir",
         "limitXls": ".xls biçimi sayfa başına en fazla 65.536 satır, 256 sütun ve hücre başına 32.767 karakter tutar: fazlası dışarıda kalır. Her şeyi korumak için .xlsx seçin.",
-        "note": "Açılan dosyalardaki yazı tipleri, renkler, sayı biçimleri, birleştirilmiş hücreler, grafikler ve açıklamalar korunmaz: düzenleyici değerler ve formüllerle çalışır.",
+        "note": "Açılan dosyalardaki yazı tipleri, kenarlıklar, sayı biçimleri, birleştirilmiş hücreler, grafikler ve açıklamalar korunmaz: düzenleyici değerleri, formülleri, sütun genişliklerini ve değiştirebildiği biçimlendirmeyi korur.",
         "functionsTitle": "Kullanabileceğiniz işlevler ({count})",
         "functionsHelp": "Formüller = ile başlar, örneğin =SUM({example}). Bağımsız değişkenler arasında virgül veya noktalı virgül kullanın.",
         "defaultName": "hesap-tablosu"

@@ -3,6 +3,7 @@
  * that keep formulas pointing at the same cells (as Excel does when rows, columns or sheets
  * change), and recalculation on demand with circular references reported.
  */
+import { styleKey, tidyStyle, tidyStyles, type CellStyle, type StyleGrid } from "../cell-style";
 import { roundWidth, tidyWidths } from "../col-width";
 import { asNumber, isoToSerial, sheetName as excelSheetName, type Sheet, type XlsxCell } from "../xlsx";
 import {
@@ -29,6 +30,8 @@ export interface EditSheet {
   cached?: string[][];
   /** Column widths in Excel's unit (see col-width.ts); 0 or missing: the editor's default width. */
   widths?: number[];
+  /** Each cell's formatting (see cell-style.ts); rows may be shorter or missing where cells have none. */
+  styles?: StyleGrid;
 }
 export interface EditBook {
   sheets: EditSheet[];
@@ -144,6 +147,26 @@ export function insertDelete(book: EditBook, sheet: number, axis: "row" | "col",
       return line;
     });
   };
+  // Formatting moves with its cells; inserted rows and columns have none.
+  const styles = (grid: StyleGrid | undefined) => {
+    if (!grid) return grid;
+    if (axis === "row") {
+      if (at >= grid.length) return grid;
+      const out = grid.slice();
+      if (count > 0) out.splice(at, 0, ...Array.from({ length: count }, () => []));
+      else out.splice(at, -count);
+      return tidyStyles(out);
+    }
+    return tidyStyles(
+      grid.map((row) => {
+        if (at >= row.length) return row;
+        const line = row.slice();
+        if (count > 0) line.splice(at, 0, ...Array<CellStyle | undefined>(count).fill(undefined));
+        else line.splice(at, -count);
+        return line;
+      }),
+    );
+  };
   // Widths move with their columns; inserted columns have the default width.
   const widths = (w: number[] | undefined) => {
     if (!w || axis === "row" || at >= w.length) return w;
@@ -159,6 +182,9 @@ export function insertDelete(book: EditBook, sheet: number, axis: "row" | "col",
       const w = widths(s.widths);
       if (w) next.widths = w;
       else delete next.widths;
+      const st = styles(s.styles);
+      if (st) next.styles = st;
+      else delete next.styles;
       return next;
     }),
   };
@@ -179,6 +205,38 @@ export function setWidths(book: EditBook, sheet: number, from: number, to: numbe
 }
 
 /** A sheet name that is valid and not taken: Excel's rules (31 characters, none of []:*?/\). */
+/**
+ * The formatting of the cells from (r0, c0) to (r1, c1) changed by `f` (given each cell's style,
+ * or undefined); the same book when nothing changes.
+ */
+export function setStyles(book: EditBook, sheet: number, r0: number, c0: number, r1: number, c1: number, f: (s: CellStyle | undefined) => CellStyle | undefined): EditBook {
+  const s = book.sheets[sheet]!;
+  const grid = (s.styles ?? []).slice();
+  let changed = false;
+  for (let r = r0; r <= r1; r++) {
+    const old = grid[r] ?? [];
+    let line: (CellStyle | undefined)[] | null = null;
+    for (let c = c0; c <= c1; c++) {
+      const next = tidyStyle(f(old[c]));
+      if (styleKey(next) === styleKey(old[c])) continue;
+      line ??= old.slice();
+      while (line.length <= c) line.push(undefined);
+      line[c] = next;
+    }
+    if (line) {
+      while (grid.length <= r) grid.push([]);
+      grid[r] = line;
+      changed = true;
+    }
+  }
+  if (!changed) return book;
+  const next: EditSheet = { ...s };
+  const tidy = tidyStyles(grid);
+  if (tidy) next.styles = tidy;
+  else delete next.styles;
+  return { sheets: book.sheets.map((x, i) => (i === sheet ? next : x)) };
+}
+
 export function freeSheetName(book: EditBook, wanted: string, except = -1): string {
   return excelSheetName(wanted, new Set(book.sheets.filter((_, i) => i !== except).map((s) => s.name.toLowerCase())));
 }
@@ -350,6 +408,7 @@ export function bookFromSheets(sheets: Sheet[]): EditBook {
       const hasFormulas = !!s.formulas?.some((row) => row.some((f) => f !== ""));
       const sheet: EditSheet = { name: s.name, cells, cached: hasFormulas ? s.rows : undefined };
       if (s.widths) sheet.widths = s.widths;
+      if (s.styles) sheet.styles = s.styles;
       return sheet;
     }),
   };
@@ -367,7 +426,7 @@ function trimmed(cells: string[][]): string[][] {
 
 /** Sheets for the XLSX writer, with the cell override that stores formulas with their values and forced text as text. */
 export function xlsxSheets(book: EditBook, calc: Calculator): { sheets: Sheet[]; cell: (sheet: number, row: number, col: number) => XlsxCell | null } {
-  const sheets = book.sheets.map((s): Sheet => ({ name: s.name, rows: trimmed(s.cells), ...(s.widths ? { widths: s.widths } : {}) }));
+  const sheets = book.sheets.map((s): Sheet => ({ name: s.name, rows: trimmed(s.cells), ...(s.widths ? { widths: s.widths } : {}), ...(s.styles ? { styles: s.styles } : {}) }));
   const cell = (si: number, r: number, c: number): XlsxCell | null => {
     const raw = sheets[si]!.rows[r]![c]!;
     if (raw.startsWith("'")) return { text: raw.slice(1) };
@@ -386,5 +445,6 @@ export function valueSheets(book: EditBook, calc: Calculator): Sheet[] {
     name: s.name,
     rows: trimmed(s.cells).map((row, r) => row.map((raw, c) => (isFormula(raw) ? calc.display(si, r, c) : raw.startsWith("'") ? raw.slice(1) : raw))),
     ...(s.widths ? { widths: s.widths } : {}),
+    ...(s.styles ? { styles: s.styles } : {}),
   }));
 }

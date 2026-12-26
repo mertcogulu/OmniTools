@@ -6,8 +6,9 @@
  * that refers to its own row keeps doing so; references from elsewhere into the range keep
  * pointing at the same cells, as in Excel.
  */
+import { tidyStyles } from "../cell-style";
 import { shiftFormula, type Scalar } from "./formula";
-import { isFormula, type EditBook } from "./model";
+import { isFormula, type EditBook, type EditSheet } from "./model";
 
 export interface Range {
   top: number;
@@ -113,5 +114,29 @@ export function sortRange(book: EditBook, sheet: number, range: Range, key: numb
     }
   });
   while (cells.length < range.bottom + 1) cells.push([]);
-  return { sheets: book.sheets.map((x, i) => (i === sheet ? { ...x, cells, ...(cached ? { cached } : {}) } : x)) };
+  // Formatting moves with its rows, as in Excel.
+  let styles = s.styles;
+  if (s.styles) {
+    const old = order.map((x) => Array.from({ length: width }, (_, i) => s.styles![x.src]?.[range.left + i]));
+    const grid = s.styles.slice();
+    old.forEach((line, i) => {
+      const r = range.top + i;
+      if (!line.some(Boolean) && !grid[r]?.slice(range.left, range.right + 1).some(Boolean)) return;
+      const next = (grid[r] ?? []).slice();
+      while (next.length < range.right + 1) next.push(undefined);
+      line.forEach((st, k) => (next[range.left + k] = st));
+      while (grid.length <= r) grid.push([]);
+      grid[r] = next;
+    });
+    styles = tidyStyles(grid);
+  }
+  return {
+    sheets: book.sheets.map((x, i) => {
+      if (i !== sheet) return x;
+      const next: EditSheet = { ...x, cells, ...(cached ? { cached } : {}) };
+      if (styles) next.styles = styles;
+      else delete next.styles;
+      return next;
+    }),
+  };
 }

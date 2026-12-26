@@ -377,6 +377,76 @@ test.describe("Spreadsheet editor", () => {
     expect(readXlsx(new Uint8Array(readFileSync(path)), { widths: true }).sheets[0]!.widths).toEqual([12, 14, 12]);
   });
 
+  test("formats cells: bold, italic and the rest from buttons and keys, colours, fills and alignment, kept in XLSX and ODS", async ({ page }) => {
+    await page.goto("/en/tools/spreadsheet-editor/");
+    // An XLSX with formatting opens with it.
+    const xlsx = writeXlsx(
+      [
+        {
+          name: "Sheet1",
+          rows: [
+            ["Item", "Qty"],
+            ["Tea", "3"],
+            ["Coffee", "10"],
+          ],
+          styles: [[{ fill: "FFFF00" }], [undefined, { color: "C00000" }]],
+        },
+      ],
+      { numbers: true, header: false },
+    );
+    await page.getByTestId("file-input").setInputFiles({ name: "stock.xlsx", mimeType: XLSX_MIME, buffer: Buffer.from(xlsx) });
+    await expect(cell(page, "A1")).toHaveText("Item");
+    await expect(cell(page, "B2")).toHaveCSS("color", "rgb(192, 0, 0)");
+    await clickCell(page, "A1");
+    await page.keyboard.press("Shift+ArrowRight");
+    await expect(page.getByTestId("sheet-bold")).toHaveAttribute("aria-pressed", "false");
+    await page.keyboard.press("Control+b");
+    await expect(page.getByTestId("sheet-bold")).toHaveAttribute("aria-pressed", "true");
+    await expect(cell(page, "B1")).toHaveCSS("font-weight", "700");
+    await page.getByTestId("sheet-fill-open").click();
+    await page.getByTestId("sheet-swatch-DDEBF7").click();
+    await expect(page.getByTestId("sheet-color-panel")).toBeHidden();
+    await page.getByTestId("sheet-align-center").click();
+    await expect(page.getByTestId("sheet-align-center")).toHaveAttribute("aria-pressed", "true");
+    await expect(cell(page, "B1")).toHaveCSS("text-align", "center");
+    await clickCell(page, "A3");
+    await page.getByTestId("sheet-italic").click();
+    await page.getByTestId("sheet-underline").click();
+    await page.getByTestId("sheet-strike").click();
+    await expect(cell(page, "A3")).toHaveCSS("font-style", "italic");
+    await expect(cell(page, "A3")).toHaveCSS("text-decoration-line", "underline line-through");
+    await page.getByTestId("sheet-color-open").click();
+    await page.getByTestId("sheet-color-custom").fill("#1f4e79");
+    await expect(cell(page, "A3")).toHaveCSS("color", "rgb(31, 78, 121)");
+    // Formatting moves with its row when rows are inserted above it, and undo takes it back.
+    await clickCell(page, "A1");
+    await page.getByTestId("sheet-insert-rows").click();
+    await expect(cell(page, "A4")).toHaveCSS("font-style", "italic");
+    await page.getByTestId("sheet-undo").click();
+    await expect(cell(page, "A3")).toHaveCSS("font-style", "italic");
+    // Clearing formatting on B2 takes its colour away.
+    await clickCell(page, "B2");
+    await page.getByTestId("sheet-clear-format").click();
+    await expect(cell(page, "B2")).not.toHaveCSS("color", "rgb(192, 0, 0)");
+
+    const look = [
+      [
+        { bold: true, fill: "DDEBF7", align: "center" },
+        { bold: true, fill: "DDEBF7", align: "center" },
+      ],
+      [],
+      [{ italic: true, underline: true, strike: true, color: "1F4E79" }],
+    ];
+    let { path } = await downloadResult(page, "stock.xlsx");
+    expect(readXlsx(new Uint8Array(readFileSync(path)), { styles: true }).sheets[0]!.styles).toEqual(look);
+    await page.getByTestId("sheet-format").selectOption("ods");
+    ({ path } = await downloadResult(page, "stock.ods"));
+    expect(readOds(new Uint8Array(readFileSync(path)), { styles: true }).sheets[0]!.styles).toEqual(look);
+    // The cells are white paper in the dark theme too.
+    await page.evaluate(() => document.documentElement.classList.add("dark"));
+    await expect(page.getByTestId("sheet-grid")).toHaveCSS("background-color", "rgb(255, 255, 255)");
+  });
+
   test("has no serious accessibility problems while editing", async ({ page }) => {
     await page.goto("/en/tools/spreadsheet-editor/");
     await clickCell(page, "A1");
@@ -389,7 +459,12 @@ test.describe("Spreadsheet editor", () => {
     await page.keyboard.press("F2");
     await expect(page.getByTestId("sheet-cell-input")).toBeFocused();
     await expect(page.locator('[aria-busy="true"]')).toHaveCount(0);
-    const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+    let results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+    expect(results.violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => v.id)).toEqual([]);
+    await page.keyboard.press("Escape");
+    await page.getByTestId("sheet-fill-open").click();
+    await expect(page.getByTestId("sheet-color-panel")).toBeVisible();
+    results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
     const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
     expect(serious.map((v) => `${v.id}: ${v.help} (${v.nodes.length})`)).toEqual([]);
   });

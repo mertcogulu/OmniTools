@@ -5,7 +5,37 @@
  * as you type, several sheets, undo, copy and paste; opens XLSX, XLS, ODS and CSV, and saves an
  * XLSX with its formulas, or the values as ODS, XLS or CSV.
  */
-import { ArrowDownAZ, ArrowDownToLine, ArrowDownZA, ArrowRightToLine, BetweenHorizontalStart, BetweenVerticalStart, ChevronDown, ChevronUp, CircleAlert, Download, Eraser, MoveHorizontal, Pencil, Plus, Redo2, Search, Trash2, Undo2, X } from "lucide-react";
+import {
+  AlignCenter,
+  AlignLeft,
+  AlignRight,
+  ArrowDownAZ,
+  ArrowDownToLine,
+  ArrowDownZA,
+  ArrowRightToLine,
+  Baseline,
+  BetweenHorizontalStart,
+  BetweenVerticalStart,
+  Bold,
+  ChevronDown,
+  ChevronUp,
+  CircleAlert,
+  Download,
+  Eraser,
+  Italic,
+  MoveHorizontal,
+  PaintBucket,
+  Pencil,
+  Plus,
+  Redo2,
+  RemoveFormatting,
+  Search,
+  Strikethrough,
+  Trash2,
+  Underline,
+  Undo2,
+  X,
+} from "lucide-react";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ClipboardEvent, type KeyboardEvent, type MouseEvent, type PointerEvent } from "react";
 import { useI18n } from "@/components/layout/I18nProvider";
 import { FileDropzone } from "@/components/tool-ui/FileDropzone";
@@ -22,12 +52,32 @@ import { readOds, writeOds } from "../ods";
 import { readXls, writeXls, xlsLimits } from "../xls";
 import { MAX_CELLS, readXlsx, writeXlsx, type Sheet } from "../xlsx";
 import { cellName, colName, displayValue, FUNCTIONS, isError, MAX_COLS, MAX_ROWS, parseFormula, shiftFormula, spanText } from "./formula";
+import type { CellStyle } from "../cell-style";
 import { MAX_COL_WIDTH, pxToWidth, widthToPx } from "../col-width";
 import { findMatches, replaceIn, stepMatch } from "./find";
 import { currentRegion, looksLikeHeader, sortRange, type Range } from "./sort";
-import { addSheet, bookFromSheets, Calculator, type CellEdit, deleteSheet, type EditBook, freeSheetName, insertDelete, isFormula, normalizeInput, pasteEdits, renameSheet, setCells, setWidths, sheetSize, valueSheets, xlsxSheets } from "./model";
+import { addSheet, bookFromSheets, Calculator, type CellEdit, deleteSheet, type EditBook, freeSheetName, insertDelete, isFormula, normalizeInput, pasteEdits, renameSheet, setCells, setStyles, setWidths, sheetSize, valueSheets, xlsxSheets } from "./model";
 
 type Ui = Record<string, string>;
+/** Colours offered for text and for fills, with the message key of each one's name. */
+const TEXT_COLORS = [
+  ["C00000", "cDarkRed"],
+  ["FF0000", "cRed"],
+  ["E36C09", "cOrange"],
+  ["00B050", "cGreen"],
+  ["0070C0", "cBlue"],
+  ["002060", "cDarkBlue"],
+  ["7030A0", "cPurple"],
+  ["7F7F7F", "cGray"],
+] as const;
+const FILL_COLORS = [
+  ["FFFF00", "cYellow"],
+  ["FCE4D6", "cLightOrange"],
+  ["FFC7CE", "cLightRed"],
+  ["C6EFCE", "cLightGreen"],
+  ["DDEBF7", "cLightBlue"],
+  ["D9D9D9", "cLightGray"],
+] as const;
 type SaveFormat = "xlsx" | "ods" | "csv" | "xls";
 /** The active cell and the other corner of the selected block. */
 interface Selection {
@@ -94,6 +144,7 @@ export function SpreadsheetEditorTool({ slug, input, messages }: ToolUiProps<Fil
   const [widthPanel, setWidthPanel] = useState<{ from: number; to: number; draft: string; invalid: boolean } | null>(null);
   const widthInputRef = useRef<HTMLInputElement>(null);
   const [finding, setFinding] = useState<{ query: string; replacement: string; matchCase: boolean; wholeCell: boolean; replacing: boolean } | null>(null);
+  const [colorPanel, setColorPanel] = useState<null | "color" | "fill">(null);
   const [findNote, setFindNote] = useState<string | null>(null);
   const findRef = useRef<HTMLInputElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
@@ -254,6 +305,46 @@ export function SpreadsheetEditorTool({ slug, input, messages }: ToolUiProps<Fil
     }
     if (edits.length) apply((bk) => setCells(bk, sheet, edits));
   };
+  /* ----- cell formatting ----- */
+  const activeStyle = book.sheets[sheet]!.styles?.[sel.row]?.[sel.col];
+  /** Changes the formatting of the selected cells (at most a million of them): one step of undo. */
+  const formatCells = (f: (s: CellStyle | undefined) => CellStyle | undefined) => {
+    commit();
+    const bottom = Math.min(b.bottom, b.top + Math.max(1, Math.floor(1_000_000 / (b.right - b.left + 1))) - 1);
+    apply((bk) => setStyles(bk, sheet, b.top, b.left, bottom, b.right, f));
+  };
+  /** Bold, italic, underline or strikethrough on or off for the selection, by what the active cell has (as in Excel). */
+  const toggleStyle = (key: "bold" | "italic" | "underline" | "strike") => {
+    const on = !activeStyle?.[key];
+    formatCells((st) => {
+      const next: CellStyle = { ...st };
+      next[key] = on ? true : undefined;
+      return next;
+    });
+  };
+  /** Aligns the selection; the active cell's own alignment again goes back to aligning by the value's type. */
+  const alignCells = (align: "left" | "center" | "right") => {
+    const value = activeStyle?.align === align ? undefined : align;
+    formatCells((st) => ({ ...st, align: value }));
+  };
+  const openColor = (kind: "color" | "fill") => {
+    setSorting(null);
+    setFinding(null);
+    setWidthPanel(null);
+    setColorPanel(colorPanel === kind ? null : kind);
+  };
+  const closeColor = () => {
+    setColorPanel(null);
+    focusGrid();
+  };
+  const colorCells = (kind: "color" | "fill", hex: string | null) => {
+    formatCells((st) => {
+      const next: CellStyle = { ...st };
+      next[kind] = hex ?? undefined;
+      return next;
+    });
+    closeColor();
+  };
   const fill = (dir: "down" | "right") => {
     const edits: CellEdit[] = [];
     if ((b.bottom - b.top + 1) * (b.right - b.left + 1) > MAX_BLOCK) return;
@@ -274,6 +365,7 @@ export function SpreadsheetEditorTool({ slug, input, messages }: ToolUiProps<Fil
     commit();
     setFinding(null);
     setWidthPanel(null);
+    setColorPanel(null);
     const range: Range = b.top === b.bottom && b.left === b.right ? currentRegion(cells, sel.row, sel.col) : { ...b };
     setSel({ row: range.top, col: range.left, row2: range.bottom, col2: range.right });
     setSorting({ range, header: looksLikeHeader(cells, range, (r, c) => calc.value(sheet, r, c)), key: clamp(sel.col, range.left, range.right) });
@@ -338,6 +430,7 @@ export function SpreadsheetEditorTool({ slug, input, messages }: ToolUiProps<Fil
     commit();
     setFinding(null);
     setSorting(null);
+    setColorPanel(null);
     // The panel changes every selected column.
     const current = widths?.[sel.col] || pxToWidth(COL_W);
     setWidthPanel({ from: b.left, to: b.right, draft: String(Math.round(current * 100) / 100), invalid: false });
@@ -368,6 +461,7 @@ export function SpreadsheetEditorTool({ slug, input, messages }: ToolUiProps<Fil
     setFindNote(null);
     setSorting(null);
     setWidthPanel(null);
+    setColorPanel(null);
     setFinding((f) => (f ? { ...f, replacing: f.replacing || replacing } : { query: "", replacement: "", matchCase: false, wholeCell: false, replacing }));
     findRef.current?.focus();
     findRef.current?.select();
@@ -466,6 +560,9 @@ export function SpreadsheetEditorTool({ slug, input, messages }: ToolUiProps<Fil
       } else if (lower === "d") {
         e.preventDefault();
         fill("down");
+      } else if (lower === "b" || lower === "i" || lower === "u") {
+        e.preventDefault();
+        toggleStyle(lower === "b" ? "bold" : lower === "i" ? "italic" : "underline");
       } else if (lower === "f" || lower === "h") {
         e.preventDefault();
         openFind(lower === "h");
@@ -609,10 +706,10 @@ export function SpreadsheetEditorTool({ slug, input, messages }: ToolUiProps<Fil
         if (bytes[0] === 0x50 && bytes[1] === 0x4b) {
           let sheets: Sheet[];
           try {
-            sheets = readXlsx(bytes, { formulas: true, widths: true }).sheets;
+            sheets = readXlsx(bytes, { formulas: true, widths: true, styles: true }).sheets;
           } catch (e) {
             if (!(e instanceof ToolError && e.code === "wrong_format")) throw e;
-            sheets = readOds(bytes, { widths: true }).sheets;
+            sheets = readOds(bytes, { widths: true, styles: true }).sheets;
           }
           next = bookFromSheets(sheets);
         } else if (bytes[0] === 0xd0 && bytes[1] === 0xcf) next = bookFromSheets(readXls(bytes).sheets);
@@ -707,11 +804,19 @@ export function SpreadsheetEditorTool({ slug, input, messages }: ToolUiProps<Fil
   /* ----- drawing ----- */
 
   const editingCell = editing && editing.sheet === sheet ? editing : null;
+  const sheetStyles = book.sheets[sheet]!.styles;
+  // Fills in view, drawn under the selection and the text.
+  const fillEls: React.ReactNode[] = [];
+  for (let r = r0; r <= r1 && sheetStyles; r++) {
+    const line = sheetStyles[r];
+    if (line) for (let c = c0; c <= Math.min(c1, line.length - 1); c++) if (line[c]?.fill) fillEls.push(<div key={`${r}-${c}`} className="absolute" style={{ top: r * ROW_H, left: lefts[c], width: colW(c), height: ROW_H, background: `#${line[c]!.fill}` }} aria-hidden="true" />);
+  }
   const drawCell = (r: number, c: number) => {
     const raw = cells[r]?.[c] ?? "";
     const isActive = r === sel.row && c === sel.col;
     const editingHere = editingCell && editingCell.row === r && editingCell.col === c;
     if (raw === "" && !isActive && !editingHere) return null;
+    const look = sheetStyles?.[r]?.[c];
     let text = "";
     let align = "text-left";
     let tone = "";
@@ -723,6 +828,8 @@ export function SpreadsheetEditorTool({ slug, input, messages }: ToolUiProps<Fil
       else if (typeof v === "boolean" || isError(v)) align = "text-center";
       if (isError(v)) tone = "text-danger";
     }
+    if (look?.align) align = `text-${look.align}`;
+    const lines = [look?.underline && "underline", look?.strike && "line-through"].filter(Boolean).join(" ");
     const inCell = editingHere && editingCell.where === "cell";
     return (
       <div
@@ -733,8 +840,8 @@ export function SpreadsheetEditorTool({ slug, input, messages }: ToolUiProps<Fil
         aria-selected={r >= b.top && r <= b.bottom && c >= b.left && c <= b.right}
         aria-label={text ? `${cellName(r, c)} ${text}` : cellName(r, c)}
         data-cell={cellName(r, c)}
-        className={`absolute top-0 px-1.5 text-sm whitespace-pre ${inCell ? "z-10 overflow-visible" : "truncate"} ${align} ${tone}`}
-        style={{ left: lefts[c], width: colW(c), height: ROW_H, lineHeight: `${ROW_H}px` }}
+        className={`absolute top-0 px-1.5 text-sm whitespace-pre ${inCell ? "z-10 overflow-visible" : "truncate"} ${align} ${tone} ${look?.bold ? "font-bold" : ""} ${look?.italic ? "italic" : ""}`}
+        style={{ left: lefts[c], width: colW(c), height: ROW_H, lineHeight: `${ROW_H}px`, textDecorationLine: lines || undefined, color: look?.color && !tone ? `#${look.color}` : undefined }}
       >
         {inCell ? (
           <input
@@ -883,6 +990,57 @@ export function SpreadsheetEditorTool({ slug, input, messages }: ToolUiProps<Fil
           {toolButton(ui.fillRight!, <ArrowRightToLine size={16} aria-hidden="true" />, () => fill("right"), "sheet-fill-right", b.left === b.right)}
           {toolButton(ui.clear!, <Eraser size={16} aria-hidden="true" />, clearSelection, "sheet-clear")}
           <span className="mx-1 h-6 w-px bg-[var(--color-border)]" aria-hidden="true" />
+          {(
+            [
+              ["bold", ui.bold, Bold],
+              ["italic", ui.italic, Italic],
+              ["underline", ui.underline, Underline],
+              ["strike", ui.strike, Strikethrough],
+            ] as const
+          ).map(([key, label, Icon]) => (
+            <button
+              key={key}
+              type="button"
+              className={`btn min-h-9 min-w-9 px-2 ${activeStyle?.[key] ? "bg-accent-soft text-accent-text" : "btn-ghost"}`}
+              aria-label={label}
+              aria-pressed={!!activeStyle?.[key]}
+              title={label}
+              onClick={() => toggleStyle(key)}
+              data-testid={`sheet-${key}`}
+            >
+              <Icon size={16} aria-hidden="true" />
+            </button>
+          ))}
+          <button type="button" className={`btn min-h-9 min-w-9 px-2 ${colorPanel === "color" ? "bg-accent-soft text-accent-text" : "btn-ghost"}`} aria-label={ui.textColor} title={ui.textColor} aria-expanded={colorPanel === "color"} onClick={() => openColor("color")} data-testid="sheet-color-open">
+            <Baseline size={16} aria-hidden="true" />
+          </button>
+          <button type="button" className={`btn min-h-9 min-w-9 px-2 ${colorPanel === "fill" ? "bg-accent-soft text-accent-text" : "btn-ghost"}`} aria-label={ui.fillColor} title={ui.fillColor} aria-expanded={colorPanel === "fill"} onClick={() => openColor("fill")} data-testid="sheet-fill-open">
+            <PaintBucket size={16} aria-hidden="true" />
+          </button>
+          {(
+            [
+              ["left", ui.alignLeft, AlignLeft],
+              ["center", ui.alignCenter, AlignCenter],
+              ["right", ui.alignRight, AlignRight],
+            ] as const
+          ).map(([key, label, Icon]) => (
+            <button
+              key={key}
+              type="button"
+              className={`btn min-h-9 min-w-9 px-2 ${activeStyle?.align === key ? "bg-accent-soft text-accent-text" : "btn-ghost"}`}
+              aria-label={label}
+              aria-pressed={activeStyle?.align === key}
+              title={label}
+              onClick={() => alignCells(key)}
+              data-testid={`sheet-align-${key}`}
+            >
+              <Icon size={16} aria-hidden="true" />
+            </button>
+          ))}
+          <button type="button" className="btn btn-ghost min-h-9 min-w-9 px-2" aria-label={ui.clearFormat} title={ui.clearFormat} onClick={() => formatCells(() => undefined)} data-testid="sheet-clear-format">
+            <RemoveFormatting size={16} aria-hidden="true" />
+          </button>
+          <span className="mx-1 h-6 w-px bg-[var(--color-border)]" aria-hidden="true" />
           <button type="button" className="btn btn-ghost min-h-9 gap-1.5 px-2 text-sm" onClick={openWidth} title={ui.widthTitle} aria-expanded={widthOpen} data-testid="sheet-width-open">
             <MoveHorizontal size={16} aria-hidden="true" />
             <span className="hidden sm:inline">{ui.width}</span>
@@ -899,6 +1057,55 @@ export function SpreadsheetEditorTool({ slug, input, messages }: ToolUiProps<Fil
             <span className="sr-only sm:hidden">{ui.sort}</span>
           </button>
         </div>
+        {colorPanel && (
+          <div
+            className="flex flex-wrap items-center gap-1.5"
+            role="group"
+            aria-label={colorPanel === "color" ? ui.textColor : ui.fillColor}
+            onKeyDown={(e) => {
+              if (e.key === "Escape") closeColor();
+            }}
+            data-testid="sheet-color-panel"
+          >
+            <span className="mr-1 text-sm font-semibold">{colorPanel === "color" ? ui.textColor : ui.fillColor}</span>
+            <button type="button" className="btn btn-secondary min-h-9 px-3 text-sm" onClick={() => colorCells(colorPanel, null)} data-testid="sheet-color-none">
+              {colorPanel === "color" ? ui.colorAuto : ui.noFill}
+            </button>
+            {(colorPanel === "color" ? TEXT_COLORS : FILL_COLORS).map(([hex, name]) => (
+              <button
+                key={hex}
+                type="button"
+                className="h-8 w-8 rounded-md border border-[var(--color-border-strong)]"
+                style={{ background: `#${hex}` }}
+                aria-label={ui[name]}
+                title={ui[name]}
+                onClick={() => colorCells(colorPanel, hex)}
+                data-testid={`sheet-swatch-${hex}`}
+              />
+            ))}
+            <label className="btn btn-ghost min-h-9 cursor-pointer gap-1.5 px-2 text-sm">
+              {ui.customColor}
+              <input
+                key={colorPanel}
+                type="color"
+                className="h-6 w-7 cursor-pointer border-0 bg-transparent p-0"
+                defaultValue={colorPanel === "color" ? "#c00000" : "#ffff00"}
+                // Applied when the picker closes (change), not on every colour passed on the way (input).
+                ref={(el) => {
+                  if (!el) return;
+                  const kind = colorPanel;
+                  const pick = () => colorCells(kind, el.value.slice(1).toUpperCase());
+                  el.addEventListener("change", pick);
+                  return () => el.removeEventListener("change", pick);
+                }}
+                data-testid="sheet-color-custom"
+              />
+            </label>
+            <button type="button" className="btn btn-ghost ms-auto min-h-9 min-w-9 px-2" aria-label={ui.colorClose} title={ui.colorClose} onClick={closeColor} data-testid="sheet-color-close">
+              <X size={16} aria-hidden="true" />
+            </button>
+          </div>
+        )}
         {widthPanel && (
           <form
             noValidate
@@ -1161,7 +1368,7 @@ export function SpreadsheetEditorTool({ slug, input, messages }: ToolUiProps<Fil
               aria-multiselectable="true"
               aria-activedescendant={`sc-${sel.row}-${sel.col}`}
               tabIndex={0}
-              className="relative h-[min(62vh,34rem)] touch-pan-x touch-pan-y overflow-auto outline-none select-none focus-visible:ring-1 focus-visible:ring-[var(--color-border-strong)] focus-visible:ring-inset"
+              className="sheet-paper relative h-[min(62vh,34rem)] touch-pan-x touch-pan-y overflow-auto outline-none select-none focus-visible:ring-1 focus-visible:ring-[var(--color-border-strong)] focus-visible:ring-inset"
               onScroll={onScroll}
               onKeyDown={onGridKey}
               onPointerDown={onPointerDown}
@@ -1189,8 +1396,9 @@ export function SpreadsheetEditorTool({ slug, input, messages }: ToolUiProps<Fil
                 {Array.from({ length: c1 - c0 + 1 }, (_, i) => (
                   <div key={c0 + i} className="pointer-events-none absolute top-0 h-full w-px bg-[var(--color-border)]" style={{ left: lefts[c0 + i + 1]! - 1 }} aria-hidden="true" />
                 ))}
+                {fillEls}
                 <div
-                  className="bg-accent-soft pointer-events-none absolute border border-[var(--color-accent)]"
+                  className="pointer-events-none absolute border border-[var(--color-accent)] bg-[color-mix(in_srgb,var(--color-accent)_10%,transparent)]"
                   style={{ top: b.top * ROW_H, left: lefts[b.left], width: lefts[b.right + 1]! - lefts[b.left]!, height: (b.bottom - b.top + 1) * ROW_H }}
                   aria-hidden="true"
                 />

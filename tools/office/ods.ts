@@ -8,7 +8,9 @@
 import { zipSync } from "fflate";
 import { ToolError } from "@/lib/validation/errors";
 import { extractEntry, listZip, type ZipEntry } from "@/tools/archive/zip-reader";
+import { styleKey, tidyStyle, tidyStyles, type CellStyle, type StyleGrid } from "./cell-style";
 import { lengthToWidth, tidyWidths, widthToLength } from "./col-width";
+import { cssColor } from "./text-color";
 import { odfText } from "./odt";
 import { asNumber, MAX_CELLS, numberText, sheetName, type Sheet, type XlsxBook } from "./xlsx";
 import { elements, find, parseXml, type XNode } from "./xml";
@@ -76,7 +78,36 @@ function cellValue(cell: XNode): string {
 }
 
 /** `widths`: also return the sheets' column widths (Sheet.widths). */
-export function readOds(data: Uint8Array, o: { widths?: boolean } = {}): XlsxBook {
+/** A cell style's look from its OpenDocument properties, over what its parent style gave. */
+function cellLook(st: XNode, base: CellStyle): CellStyle {
+  const out: CellStyle = { ...base };
+  for (const p of elements(st)) {
+    const a = p.attrs;
+    if (p.name === "style:text-properties") {
+      if (a["fo:font-weight"]) out.bold = /^(bold|[6-9]00)$/.test(a["fo:font-weight"]) || undefined;
+      if (a["fo:font-style"]) out.italic = a["fo:font-style"] === "italic" || a["fo:font-style"] === "oblique" || undefined;
+      if (a["style:text-underline-style"]) out.underline = a["style:text-underline-style"] !== "none" || undefined;
+      if (a["style:text-line-through-style"]) out.strike = a["style:text-line-through-style"] !== "none" || undefined;
+      if (a["style:use-window-font-color"] === "true") out.color = undefined;
+      else if (a["fo:color"]) {
+        const c = cssColor(a["fo:color"]);
+        // Black is the automatic colour.
+        out.color = c && c !== "000000" ? c : undefined;
+      }
+    } else if (p.name === "style:table-cell-properties") {
+      if (a["fo:background-color"]) out.fill = cssColor(a["fo:background-color"]) ?? undefined;
+    } else if (p.name === "style:paragraph-properties" && a["fo:text-align"]) {
+      const t = a["fo:text-align"];
+      out.align = t === "start" || t === "left" ? "left" : t === "center" ? "center" : t === "end" || t === "right" ? "right" : undefined;
+    }
+  }
+  // Alignment counts only when it is fixed, not when it follows the value's type.
+  const cellProps = elements(st).find((p) => p.name === "style:table-cell-properties");
+  if (cellProps?.attrs["style:text-align-source"] === "value-type") out.align = undefined;
+  return out;
+}
+
+export function readOds(data: Uint8Array, o: { widths?: boolean; styles?: boolean } = {}): XlsxBook {
   let entries: ZipEntry[];
   try {
     entries = listZip(data, { maxEntries: 50_000 }).entries;
@@ -99,6 +130,25 @@ export function readOds(data: Uint8Array, o: { widths?: boolean } = {}): XlsxBoo
   const book = root && find(root, "office:spreadsheet");
   if (!book) throw new ToolError("wrong_format");
 
+  // With o.styles: cell styles by name, from content.xml's automatic styles and styles.xml's named
+  // ones, each over its parent's.
+  const cellStyles = new Map<string, XNode>();
+  if (o.styles) {
+    const stylesFile = read("styles.xml");
+    const named = stylesFile ? find(parseXml(utf8.decode(stylesFile)), "office:styles") : undefined;
+    for (const group of [named, find(root, "office:automatic-styles")])
+      for (const st of group ? elements(group) : []) if (st.name === "style:style" && st.attrs["style:family"] === "table-cell") cellStyles.set(st.attrs["style:name"] ?? "", st);
+  }
+  const looks = new Map<string, CellStyle | undefined>();
+  const lookOf = (name: string | undefined, depth = 0): CellStyle | undefined => {
+    if (!name || depth > 20) return undefined;
+    if (looks.has(name)) return looks.get(name);
+    const st = cellStyles.get(name);
+    const look = st ? tidyStyle(cellLook(st, lookOf(st.attrs["style:parent-style-name"], depth + 1) ?? {})) : undefined;
+    looks.set(name, look);
+    return look;
+  };
+
   let cells = 0;
   const sheets: Sheet[] = [];
   // Column styles: their names and widths.
@@ -116,13 +166,20 @@ export function readOds(data: Uint8Array, o: { widths?: boolean } = {}): XlsxBoo
     if (table.name !== "table:table") continue;
     const rows: string[][] = [];
     let emptyRows = 0;
+    // With o.styles: the cells that name their style, as [first column, count, style] for rows from `at`.
+    const named: { at: number; repeat: number; runs: [number, number, string][] }[] = [];
     const addRow = (row: XNode) => {
       const repeatRows = Math.max(1, Number(row.attrs["table:number-rows-repeated"] ?? "1") || 1);
+      const at = rows.length + emptyRows;
+      const runs: [number, number, string][] = [];
+      let col = 0;
       const values: string[] = [];
       let emptyCells = 0;
       for (const c of elements(row)) {
         if (c.name !== "table:table-cell" && c.name !== "table:covered-table-cell") continue;
         const repeat = Math.max(1, Number(c.attrs["table:number-columns-repeated"] ?? "1") || 1);
+        if (o.styles && c.attrs["table:style-name"] && col < 16_384) runs.push([col, repeat, c.attrs["table:style-name"]]);
+        col += repeat;
         const v = c.name === "table:covered-table-cell" ? "" : cellValue(c);
         if (v === "") {
           emptyCells += repeat;
@@ -133,6 +190,7 @@ export function readOds(data: Uint8Array, o: { widths?: boolean } = {}): XlsxBoo
         for (let k = 0; k < Math.min(repeat, 16_384); k++) values.push(v);
         if (values.length > 16_384) throw new ToolError("too_many_entries");
       }
+      if (runs.length) named.push({ at, repeat: repeatRows, runs });
       if (!values.length) {
         emptyRows += repeatRows;
         return;
@@ -170,6 +228,30 @@ export function readOds(data: Uint8Array, o: { widths?: boolean } = {}): XlsxBoo
       columns(table);
       const tidy = tidyWidths(widths);
       if (tidy) sheet.widths = tidy;
+    }
+    if (o.styles && cellStyles.size) {
+      // Within the data: a cell's own style, else its column's default cell style.
+      const colDefault: (string | undefined)[] = [];
+      const columns = (x: XNode) => {
+        for (const c of elements(x)) {
+          if (c.name === "table:table-column") {
+            const repeat = Math.max(1, Number(c.attrs["table:number-columns-repeated"] ?? "1") || 1);
+            for (let k = 0; k < repeat && colDefault.length < width; k++) colDefault.push(c.attrs["table:default-cell-style-name"]);
+          } else if (c.name === "table:table-column-group" || c.name === "table:table-header-columns" || c.name === "table:table-columns") columns(c);
+        }
+      };
+      columns(table);
+      const own: ([number, number, string][] | undefined)[] = [];
+      for (const n of named) for (let r = n.at; r < Math.min(n.at + n.repeat, rows.length); r++) own[r] = n.runs;
+      const grid: StyleGrid = rows.map((_, r) => {
+        const names = colDefault.slice();
+        for (const [start, count, name] of own[r] ?? []) for (let c = start; c < Math.min(start + count, width); c++) names[c] = name;
+        const line: (CellStyle | undefined)[] = [];
+        for (let c = 0; c < width; c++) line.push(lookOf(names[c]));
+        return line;
+      });
+      const tidy = tidyStyles(grid);
+      if (tidy) sheet.styles = tidy;
     }
     sheets.push(sheet);
   }
@@ -211,27 +293,57 @@ export function writeOds(sheets: Sheet[], o: WriteOdsOptions): Uint8Array {
     return name;
   };
 
-  const cellXml = (value: string, header: boolean) => {
-    if (value === "") return "<table:table-cell/>";
+  /** Cell styles for cells with formatting: one per look, date format and header, after the fixed ones (ceH, ceD, ceDT, ceT). */
+  const looks = new Map<string, { name: string; look: CellStyle; data: string; header: boolean }>();
+  const named = (fixed: string, look: CellStyle | undefined, data = "", header = false) => {
+    if (!look) return fixed ? ` table:style-name="${fixed}"` : "";
+    const key = `${styleKey(look)}|${data}|${header}`;
+    let entry = looks.get(key);
+    if (!entry) {
+      entry = { name: `ce${looks.size + 1}`, look, data, header };
+      looks.set(key, entry);
+    }
+    return ` table:style-name="${entry.name}"`;
+  };
+  const lookXml = ({ name, look, data, header }: { name: string; look: CellStyle; data: string; header: boolean }) => {
+    const bold = look.bold || header;
+    const text =
+      (bold ? ' fo:font-weight="bold" style:font-weight-asian="bold" style:font-weight-complex="bold"' : "") +
+      (look.italic ? ' fo:font-style="italic" style:font-style-asian="italic" style:font-style-complex="italic"' : "") +
+      (look.underline ? ' style:text-underline-style="solid" style:text-underline-width="auto" style:text-underline-color="font-color"' : "") +
+      (look.strike ? ' style:text-line-through-style="solid"' : "") +
+      (look.color ? ` fo:color="#${look.color.toLowerCase()}"` : "");
+    const cell = (look.fill ? ` fo:background-color="#${look.fill.toLowerCase()}"` : "") + (look.align ? ' style:text-align-source="fix" style:repeat-content="false"' : "");
+    return (
+      `<style:style style:name="${name}" style:family="table-cell" style:parent-style-name="Default"${data ? ` style:data-style-name="${data}"` : ""}>` +
+      (cell ? `<style:table-cell-properties${cell}/>` : "") +
+      (look.align ? `<style:paragraph-properties fo:text-align="${{ left: "start", center: "center", right: "end" }[look.align]}"/>` : "") +
+      (text ? `<style:text-properties${text}/>` : "") +
+      "</style:style>"
+    );
+  };
+
+  const cellXml = (value: string, header: boolean, look?: CellStyle) => {
+    if (value === "") return look ? `<table:table-cell${named("", look)}/>` : "<table:table-cell/>";
     const text = value
       .split("\n")
       .map((line) => `<text:p>${odfText(line)}</text:p>`)
       .join("");
-    if (header) return `<table:table-cell table:style-name="ceH" office:value-type="string">${text}</table:table-cell>`;
+    if (header) return `<table:table-cell${named("ceH", look, "", true)} office:value-type="string">${text}</table:table-cell>`;
     if (o.types) {
       const n = asNumber(value);
-      if (n !== null) return `<table:table-cell office:value-type="float" office:value="${n}">${text}</table:table-cell>`;
+      if (n !== null) return `<table:table-cell${named("", look)} office:value-type="float" office:value="${n}">${text}</table:table-cell>`;
       const d = ISO_DATE.exec(value);
       if (d && validDate(d)) {
         const iso = d[4] ? `${d[1]}-${d[2]}-${d[3]}T${d[4]}:${d[5]}:${d[6] ?? "00"}` : `${d[1]}-${d[2]}-${d[3]}`;
-        return `<table:table-cell table:style-name="${d[4] ? "ceDT" : "ceD"}" office:value-type="date" office:date-value="${iso}">${text}</table:table-cell>`;
+        return `<table:table-cell${named(d[4] ? "ceDT" : "ceD", look, d[4] ? "N2" : "N1")} office:value-type="date" office:date-value="${iso}">${text}</table:table-cell>`;
       }
       const t = ISO_TIME.exec(value);
       if (t && Number(t[2]) < 60 && Number(t[3] ?? 0) < 60)
-        return `<table:table-cell table:style-name="ceT" office:value-type="time" office:time-value="PT${pad(Number(t[1]))}H${t[2]}M${t[3] ?? "00"}S">${text}</table:table-cell>`;
-      if (value === "TRUE" || value === "FALSE") return `<table:table-cell office:value-type="boolean" office:boolean-value="${value === "TRUE"}"><text:p>${value}</text:p></table:table-cell>`;
+        return `<table:table-cell${named("ceT", look, "N3")} office:value-type="time" office:time-value="PT${pad(Number(t[1]))}H${t[2]}M${t[3] ?? "00"}S">${text}</table:table-cell>`;
+      if (value === "TRUE" || value === "FALSE") return `<table:table-cell${named("", look)} office:value-type="boolean" office:boolean-value="${value === "TRUE"}"><text:p>${value}</text:p></table:table-cell>`;
     }
-    return `<table:table-cell office:value-type="string">${text}</table:table-cell>`;
+    return `<table:table-cell${named("", look)} office:value-type="string">${text}</table:table-cell>`;
   };
 
   const tables = sheets
@@ -243,25 +355,28 @@ export function writeOds(sheets: Sheet[], o: WriteOdsOptions): Uint8Array {
         set[c] ? widthToLength(set[c]!) : `${(Math.max(8, Math.min(60, sheet.rows.reduce((w, r) => Math.max(w, Math.min(60, [...(r[c] ?? "")].length)), 0) + 2)) * 0.19).toFixed(3)}cm`,
       );
       const cols = widths.map((w) => `<table:table-column table:style-name="${colStyle(w)}" table:default-cell-style-name="Default"/>`).join("") || '<table:table-column table:default-cell-style-name="Default"/>';
-      const rows = sheet.rows
-        .map((row, r) => {
-          let last = row.length;
-          while (last > 0 && row[last - 1] === "") last--;
-          let cells = "";
-          let empty = 0;
-          for (let c = 0; c < last; c++) {
-            const v = row[c] ?? "";
-            if (v === "") {
-              empty++;
-              continue;
-            }
-            if (empty) cells += empty > 1 ? `<table:table-cell table:number-columns-repeated="${empty}"/>` : "<table:table-cell/>";
-            empty = 0;
-            cells += cellXml(v, o.header && r === 0);
+      const styleRows = sheet.styles ?? [];
+      const rows = Array.from({ length: Math.max(sheet.rows.length, styleRows.length) }, (_, r) => {
+        const row = sheet.rows[r] ?? [];
+        const rowStyles = styleRows[r] ?? [];
+        let last = row.length;
+        while (last > 0 && row[last - 1] === "") last--;
+        last = Math.max(last, rowStyles.length);
+        let cells = "";
+        let empty = 0;
+        for (let c = 0; c < last; c++) {
+          const v = row[c] ?? "";
+          const look = rowStyles[c];
+          if (v === "" && !look) {
+            empty++;
+            continue;
           }
-          return `<table:table-row>${cells || "<table:table-cell/>"}</table:table-row>`;
-        })
-        .join("");
+          if (empty) cells += empty > 1 ? `<table:table-cell table:number-columns-repeated="${empty}"/>` : "<table:table-cell/>";
+          empty = 0;
+          cells += cellXml(v, o.header && r === 0, look);
+        }
+        return `<table:table-row>${cells || "<table:table-cell/>"}</table:table-row>`;
+      }).join("");
       return `<table:table table:name="${esc(sheetName(sheet.name, used))}">${cols}${rows || "<table:table-row><table:table-cell/></table:table-row>"}</table:table>`;
     })
     .join("");
@@ -275,7 +390,8 @@ export function writeOds(sheets: Sheet[], o: WriteOdsOptions): Uint8Array {
   const automatic =
     [...colStyles].map(([length, name]) => `<style:style style:name="${name}" style:family="table-column"><style:table-column-properties style:column-width="${length}"/></style:style>`).join("") +
     '<style:style style:name="ceH" style:family="table-cell" style:parent-style-name="Default"><style:text-properties fo:font-weight="bold" style:font-weight-asian="bold" style:font-weight-complex="bold"/></style:style>' +
-    '<style:style style:name="ceD" style:family="table-cell" style:parent-style-name="Default" style:data-style-name="N1"/><style:style style:name="ceDT" style:family="table-cell" style:parent-style-name="Default" style:data-style-name="N2"/><style:style style:name="ceT" style:family="table-cell" style:parent-style-name="Default" style:data-style-name="N3"/>';
+    '<style:style style:name="ceD" style:family="table-cell" style:parent-style-name="Default" style:data-style-name="N1"/><style:style style:name="ceDT" style:family="table-cell" style:parent-style-name="Default" style:data-style-name="N2"/><style:style style:name="ceT" style:family="table-cell" style:parent-style-name="Default" style:data-style-name="N3"/>' +
+    [...looks.values()].map(lookXml).join("");
   const content = `<?xml version="1.0" encoding="UTF-8"?>
 <office:document-content ${NS}><office:automatic-styles>${dataStyles}${automatic}</office:automatic-styles><office:body><office:spreadsheet>${tables}</office:spreadsheet></office:body></office:document-content>`;
   const styles = `<?xml version="1.0" encoding="UTF-8"?>

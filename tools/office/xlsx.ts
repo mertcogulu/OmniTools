@@ -9,6 +9,7 @@
 import { zipSync } from "fflate";
 import { ToolError } from "@/lib/validation/errors";
 import { extractEntry, listZip, type ZipEntry } from "@/tools/archive/zip-reader";
+import { ooxmlColor, styleKey, tidyStyle, tidyStyles, type CellStyle, type StyleGrid } from "./cell-style";
 import { roundWidth, tidyWidths } from "./col-width";
 import { shiftFormula } from "./sheet/formula";
 import { elements, find, localName, parseXml, type XNode } from "./xml";
@@ -23,6 +24,11 @@ export interface Sheet {
    * the default width, none after the last set one. When writing, a set width is used as it is.
    */
   widths?: number[];
+  /**
+   * With ReadOptions.styles: each cell's formatting (see cell-style.ts) within the data, by row and
+   * column. When writing, cells with a style are stored with it, empty ones too.
+   */
+  styles?: StyleGrid;
 }
 
 export interface XlsxBook {
@@ -151,6 +157,8 @@ export interface ReadOptions {
   formulas?: boolean;
   /** Also return the sheets' column widths. */
   widths?: boolean;
+  /** Also return the cells' formatting (bold, italic, underline, strikethrough, colours, alignment). */
+  styles?: boolean;
 }
 
 export function readXlsx(data: Uint8Array, o: ReadOptions = {}): XlsxBook {
@@ -197,6 +205,8 @@ export function readXlsx(data: Uint8Array, o: ReadOptions = {}): XlsxBook {
   // Styles: which cell formats show dates, and which of those only a time or duration.
   const dateStyle: boolean[] = [];
   const timeStyle: boolean[] = [];
+  // With o.styles: each cell format's look, one shared object per format.
+  const xfStyle: (CellStyle | undefined)[] = [];
   const stylesPath = [...wbRels.entries()].find(([, t]) => /styles\.xml$/i.test(t))?.[1] ?? "xl/styles.xml";
   const styles = xml(stylesPath);
   if (styles) {
@@ -208,6 +218,42 @@ export function readXlsx(data: Uint8Array, o: ReadOptions = {}): XlsxBook {
       const isDate = custom.has(id) ? isDateFormat(custom.get(id)!) : BUILTIN_DATES.has(id);
       dateStyle.push(isDate);
       timeStyle.push(isDate && (custom.has(id) ? isTimeOnlyFormat(custom.get(id)!) : BUILTIN_TIMES.has(id)));
+    }
+    if (o.styles) {
+      // Theme colours in the order dk1 lt1 dk2 lt2 accent1–6 hlink folHlink.
+      const themePath = [...wbRels.values()].find((t) => /theme\d*\.xml$/i.test(t));
+      const themeDoc = themePath ? xml(themePath) : null;
+      const scheme = themeDoc ? find(themeDoc, "a:clrScheme") : undefined;
+      const theme = (scheme ? elements(scheme) : []).map((c) => {
+        const v = elements(c)[0];
+        const hex = v?.attrs.lastClr ?? v?.attrs.val ?? "";
+        return /^[0-9a-f]{6}$/i.test(hex) ? hex.toUpperCase() : "";
+      });
+      const fonts = children(first(root, "fonts"), "font").map((f): CellStyle => {
+        const on = (name: string) => {
+          const e = first(f, name);
+          return !!e && !["0", "false"].includes(e.attrs.val ?? "");
+        };
+        const u = first(f, "u");
+        const color = ooxmlColor(first(f, "color")?.attrs, theme);
+        return {
+          bold: on("b") || undefined,
+          italic: on("i") || undefined,
+          underline: (!!u && u.attrs.val !== "none") || undefined,
+          strike: on("strike") || undefined,
+          // Black is the automatic colour.
+          color: color && color !== "000000" ? color : undefined,
+        };
+      });
+      const fills = children(first(root, "fills"), "fill").map((f) => {
+        const p = first(f, "patternFill");
+        return p && p.attrs.patternType === "solid" ? ooxmlColor(first(p, "fgColor")?.attrs, theme) : null;
+      });
+      for (const xf of children(first(root, "cellXfs"), "xf")) {
+        const h = first(xf, "alignment")?.attrs.horizontal;
+        const align = h === "left" || h === "right" ? h : h === "center" || h === "centerContinuous" ? "center" : undefined;
+        xfStyle.push(tidyStyle({ ...fonts[Number(xf.attrs.fontId ?? 0)], fill: fills[Number(xf.attrs.fillId ?? 0)] ?? undefined, align }));
+      }
     }
   }
 
@@ -222,16 +268,24 @@ export function readXlsx(data: Uint8Array, o: ReadOptions = {}): XlsxBook {
     const rows: string[][] = [];
     const formulas: string[][] = [];
     const shared = new Map<string, { text: string; row: number; col: number }>();
+    // With o.styles: the format of each cell the file lists, and of formatted rows' other cells.
+    const cellXf = new Map<number, number[]>();
+    const rowXf = new Map<number, number>();
+    let rowCount = 0;
     for (const row of data ? children(data, "row") : []) {
-      const r = row.attrs.r ? Number(row.attrs.r) - 1 : rows.length;
+      const r = row.attrs.r ? Number(row.attrs.r) - 1 : rowCount;
       if (!(r >= 0) || r > 1_048_575) continue;
+      rowCount = r + 1;
       const out: string[] = [];
       const fout: string[] = [];
+      const xfs: number[] = [];
+      if (o.styles && ["1", "true"].includes(row.attrs.customFormat ?? "") && row.attrs.s) rowXf.set(r, Number(row.attrs.s));
       let next = 0;
       for (const c of children(row, "c")) {
         const col = c.attrs.r ? columnIndex(c.attrs.r) : next;
         next = col + 1;
         if (col < 0 || col > 16_383) continue;
+        if (o.styles) xfs[col] = Number(c.attrs.s ?? 0);
         const t = c.attrs.t ?? "n";
         const v = first(c, "v");
         const raw = v ? v.children.filter((x) => typeof x === "string").join("") : "";
@@ -269,6 +323,7 @@ export function readXlsx(data: Uint8Array, o: ReadOptions = {}): XlsxBook {
       }
       while (rows.length < r) rows.push([]);
       rows[r] = out;
+      if (o.styles && xfs.length) cellXf.set(r, xfs);
       if (o.formulas) {
         while (formulas.length < r) formulas.push([]);
         formulas[r] = fout;
@@ -298,6 +353,24 @@ export function readXlsx(data: Uint8Array, o: ReadOptions = {}): XlsxBook {
       }
       const tidy = tidyWidths(widths);
       if (tidy) sheet.widths = tidy;
+    }
+    if (o.styles && xfStyle.some(Boolean)) {
+      // Within the data: a cell's own format, else its row's, else its column's.
+      const colXf: number[] = [];
+      for (const col of children(find(doc, "cols") ?? find(doc, "x:cols"), "col")) {
+        const min = Number(col.attrs.min);
+        const max = Number(col.attrs.max);
+        if (!col.attrs.style || !(min >= 1) || !(max >= min)) continue;
+        for (let c = min - 1; c < Math.min(max, width); c++) colXf[c] = Number(col.attrs.style);
+      }
+      const grid: StyleGrid = rows.map((_, r) => {
+        const own = cellXf.get(r);
+        const line: (CellStyle | undefined)[] = [];
+        for (let c = 0; c < width; c++) line.push(xfStyle[own?.[c] ?? rowXf.get(r) ?? colXf[c] ?? 0]);
+        return line;
+      });
+      const tidy = tidyStyles(grid);
+      if (tidy) sheet.styles = tidy;
     }
     sheets.push(sheet);
   }
@@ -385,44 +458,97 @@ export function writeXlsx(sheets: Sheet[], o: WriteXlsxOptions): Uint8Array {
   const used = new Set<string>();
   const names = sheets.map((s) => sheetName(s.name, used));
   let anyFormula = false;
+
+  // Cell formats: the five fixed ones (0 plain, 1 bold header, 2–4 dates and times), then one for
+  // each number format and cell style used together, with the fonts and fills they need.
+  const fontXml: string[] = [];
+  const fontIndex = new Map<string, number>();
+  const fillXml: string[] = [];
+  const fillIndex = new Map<string, number>();
+  const xfXml: string[] = [];
+  const xfIndex = new Map<string, number>();
+  const xfFor = (base: number, style: CellStyle | undefined): number => {
+    if (!style) return base;
+    const st: CellStyle = base === 1 ? { ...style, bold: true } : style;
+    const key = `${base}|${styleKey(st)}`;
+    const known = xfIndex.get(key);
+    if (known !== undefined) return known;
+    const fontKey = [st.bold, st.italic, st.underline, st.strike, st.color].map((x) => x ?? "").join("|");
+    let font = fontKey === "||||" ? 0 : fontKey === "true||||" ? 1 : fontIndex.get(fontKey);
+    if (font === undefined) {
+      font = 2 + fontXml.length;
+      fontIndex.set(fontKey, font);
+      fontXml.push(`<font>${st.bold ? "<b/>" : ""}${st.italic ? "<i/>" : ""}${st.strike ? "<strike/>" : ""}${st.underline ? "<u/>" : ""}<sz val="11"/>${st.color ? `<color rgb="FF${st.color}"/>` : ""}<name val="Calibri"/><family val="2"/></font>`);
+    }
+    let fill = 0;
+    if (st.fill) {
+      fill = fillIndex.get(st.fill) ?? 2 + fillXml.length;
+      if (!fillIndex.has(st.fill)) {
+        fillIndex.set(st.fill, fill);
+        fillXml.push(`<fill><patternFill patternType="solid"><fgColor rgb="FF${st.fill}"/><bgColor indexed="64"/></patternFill></fill>`);
+      }
+    }
+    const numFmt = [0, 0, 164, 165, 166][base] ?? 0;
+    const i = 5 + xfXml.length;
+    xfIndex.set(key, i);
+    const apply = `${numFmt ? ' applyNumberFormat="1"' : ""}${font ? ' applyFont="1"' : ""}${fill ? ' applyFill="1"' : ""}`;
+    xfXml.push(`<xf numFmtId="${numFmt}" fontId="${font}" fillId="${fill}" borderId="0" xfId="0"${apply}${st.align ? ` applyAlignment="1"><alignment horizontal="${st.align}"/></xf>` : "/>"}`);
+    return i;
+  };
+  const sAttr = (base: number, style: CellStyle | undefined) => {
+    const i = xfFor(base, style);
+    return i ? ` s="${i}"` : "";
+  };
+
   const sheetXml = sheets.map((sheet, sheetIndex) => {
     const widths: number[] = [];
     const rowsXml: string[] = [];
-    sheet.rows.forEach((row, r) => {
+    const styleRows = sheet.styles ?? [];
+    for (let r = 0; r < Math.max(sheet.rows.length, styleRows.length); r++) {
+      const row = sheet.rows[r] ?? [];
+      const rowStyles = styleRows[r] ?? [];
       const cells: string[] = [];
-      row.forEach((raw, c) => {
-        const value = clean(raw);
-        if (value === "") return;
-        widths[c] = Math.max(widths[c] ?? 0, Math.min(60, [...value].length));
+      const put = (c: number) => {
+        const st = rowStyles[c];
+        const value = clean(row[c] ?? "");
         const ref = `${columnName(c)}${r + 1}`;
+        if (value === "") {
+          // An empty cell is stored only for its formatting.
+          if (st) cells.push(`<c r="${ref}"${sAttr(0, st)}/>`);
+          return;
+        }
+        widths[c] = Math.max(widths[c] ?? 0, Math.min(60, [...value].length));
         const custom = o.cell ? o.cell(sheetIndex, r, c) : null;
         if (custom && "text" in custom) {
           const text = clean(custom.text);
-          if (text !== "") cells.push(`<c r="${ref}" t="s"><v>${sharedIndex(text)}</v></c>`);
+          if (text !== "") cells.push(`<c r="${ref}"${sAttr(0, st)} t="s"><v>${sharedIndex(text)}</v></c>`);
+          else if (st) cells.push(`<c r="${ref}"${sAttr(0, st)}/>`);
           return;
         }
         if (custom) {
           anyFormula = true;
           const f = `<f>${esc(clean(custom.formula))}</f>`;
           const v = custom.value;
-          if (typeof v === "number" && Number.isFinite(v)) cells.push(`<c r="${ref}">${f}<v>${v}</v></c>`);
-          else if (typeof v === "string") cells.push(`<c r="${ref}" t="str">${f}<v>${esc(clean(v))}</v></c>`);
-          else if (typeof v === "boolean") cells.push(`<c r="${ref}" t="b">${f}<v>${v ? 1 : 0}</v></c>`);
-          else if (v && typeof v === "object" && /^#(DIV\/0!|N\/A|NAME\?|NULL!|NUM!|REF!|VALUE!)$/.test(v.error)) cells.push(`<c r="${ref}" t="e">${f}<v>${esc(v.error)}</v></c>`);
-          else cells.push(`<c r="${ref}">${f}</c>`);
+          const sa = sAttr(0, st);
+          if (typeof v === "number" && Number.isFinite(v)) cells.push(`<c r="${ref}"${sa}>${f}<v>${v}</v></c>`);
+          else if (typeof v === "string") cells.push(`<c r="${ref}"${sa} t="str">${f}<v>${esc(clean(v))}</v></c>`);
+          else if (typeof v === "boolean") cells.push(`<c r="${ref}"${sa} t="b">${f}<v>${v ? 1 : 0}</v></c>`);
+          else if (v && typeof v === "object" && /^#(DIV\/0!|N\/A|NAME\?|NULL!|NUM!|REF!|VALUE!)$/.test(v.error)) cells.push(`<c r="${ref}"${sa} t="e">${f}<v>${esc(v.error)}</v></c>`);
+          else cells.push(`<c r="${ref}"${sa}>${f}</c>`);
           return;
         }
-        const style = o.header && r === 0 ? ' s="1"' : "";
-        const body = !(o.header && r === 0);
-        const n = o.numbers && body ? asNumber(value) : null;
-        const date = n === null && o.dates && body ? isoToSerial(value) : null;
+        const header = o.header && r === 0;
+        const n = o.numbers && !header ? asNumber(value) : null;
+        const date = n === null && o.dates && !header ? isoToSerial(value) : null;
+        const style = sAttr(date ? date.style : header ? 1 : 0, st);
         if (n !== null) cells.push(`<c r="${ref}"${style}><v>${n}</v></c>`);
-        else if (date) cells.push(`<c r="${ref}" s="${date.style}"><v>${Number(date.serial.toFixed(10))}</v></c>`);
-        else if (o.booleans && body && (value === "TRUE" || value === "FALSE")) cells.push(`<c r="${ref}"${style} t="b"><v>${value === "TRUE" ? 1 : 0}</v></c>`);
+        else if (date) cells.push(`<c r="${ref}"${style}><v>${Number(date.serial.toFixed(10))}</v></c>`);
+        else if (o.booleans && !header && (value === "TRUE" || value === "FALSE")) cells.push(`<c r="${ref}"${style} t="b"><v>${value === "TRUE" ? 1 : 0}</v></c>`);
         else cells.push(`<c r="${ref}"${style} t="s"><v>${sharedIndex(value)}</v></c>`);
-      });
+      };
+      for (let c = 0; c < Math.max(row.length, rowStyles.length); c++) put(c);
       if (cells.length) rowsXml.push(`<row r="${r + 1}">${cells.join("")}</row>`);
-    });
+    }
     // A width the sheet sets is kept; other columns with text are fitted to it.
     const set = sheet.widths ?? [];
     const colXml: string[] = [];
@@ -446,7 +572,7 @@ export function writeXlsx(sheets: Sheet[], o: WriteXlsxOptions): Uint8Array {
     "xl/_rels/workbook.xml.rels": `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((_, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join("")}<Relationship Id="rId${sheets.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/><Relationship Id="rId${sheets.length + 2}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/sharedStrings" Target="sharedStrings.xml"/></Relationships>`,
     "xl/styles.xml": `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="3"><numFmt numFmtId="164" formatCode="yyyy\\-mm\\-dd"/><numFmt numFmtId="165" formatCode="yyyy\\-mm\\-dd\\ hh:mm:ss"/><numFmt numFmtId="166" formatCode="[hh]:mm:ss"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/><family val="2"/></font><font><b/><sz val="11"/><name val="Calibri"/><family val="2"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="5"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="165" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="166" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`,
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="3"><numFmt numFmtId="164" formatCode="yyyy\\-mm\\-dd"/><numFmt numFmtId="165" formatCode="yyyy\\-mm\\-dd\\ hh:mm:ss"/><numFmt numFmtId="166" formatCode="[hh]:mm:ss"/></numFmts><fonts count="${2 + fontXml.length}"><font><sz val="11"/><name val="Calibri"/><family val="2"/></font><font><b/><sz val="11"/><name val="Calibri"/><family val="2"/></font>${fontXml.join("")}</fonts><fills count="${2 + fillXml.length}"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>${fillXml.join("")}</fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="${5 + xfXml.length}"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="165" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="166" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>${xfXml.join("")}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`,
   };
   // Built last: the shared strings are collected while writing the sheets.
   files["xl/sharedStrings.xml"] = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>

@@ -10,6 +10,7 @@ import {
   pasteEdits,
   renameSheet,
   setCells,
+  setStyles,
   setWidths,
   sheetSize,
   valueSheets,
@@ -164,5 +165,27 @@ describe("spreadsheet model", () => {
     expect(valueSheets(book, calc)[0]!.widths).toEqual([0, 0, 20]);
     const back = readXlsx(writeXlsx(xlsxSheets(book, calc).sheets, { numbers: true, header: false }), { widths: true, formulas: true });
     expect(bookFromSheets(back.sheets).sheets[0]!.widths?.[2]).toBe(20);
+  });
+
+  it("formats cells, keeps the formatting with its cells when rows and columns move, and saves it", () => {
+    let book: EditBook = { sheets: [{ name: "S", cells: [["Item", "Qty"], ["Tea", "2"]] }] };
+    const bold = (s: object | undefined) => ({ ...s, bold: true as const });
+    book = setStyles(book, 0, 0, 0, 0, 1, bold);
+    expect(book.sheets[0]!.styles).toEqual([[{ bold: true }, { bold: true }]]);
+    expect(setStyles(book, 0, 0, 0, 0, 1, bold)).toBe(book);
+    book = setStyles(book, 0, 1, 1, 1, 1, () => ({ fill: "FFFF00", align: "center" }));
+    // A row inserted above and a column inserted before move the formatting with its cells.
+    book = insertDelete(book, 0, "row", 0, 1);
+    book = insertDelete(book, 0, "col", 0, 1);
+    expect(book.sheets[0]!.styles).toEqual([[], [undefined, { bold: true }, { bold: true }], [undefined, undefined, { fill: "FFFF00", align: "center" }]]);
+    book = insertDelete(book, 0, "row", 0, -1);
+    book = insertDelete(book, 0, "col", 1, -1);
+    expect(book.sheets[0]!.styles).toEqual([[undefined, { bold: true }], [undefined, { fill: "FFFF00", align: "center" }]]);
+    const calc = new Calculator(book);
+    const back = readXlsx(writeXlsx(xlsxSheets(book, calc).sheets, { numbers: true, header: false }), { styles: true });
+    expect(bookFromSheets(back.sheets).sheets[0]!.styles).toEqual(book.sheets[0]!.styles);
+    expect(valueSheets(book, calc)[0]!.styles).toEqual(book.sheets[0]!.styles);
+    // Clearing all formatting leaves none at all.
+    expect(setStyles(book, 0, 0, 0, 5, 5, () => undefined).sheets[0]).not.toHaveProperty("styles");
   });
 });

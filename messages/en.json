@@ -22668,7 +22668,7 @@
         },
         {
           "q": "What is kept when I save?",
-          "a": "XLSX keeps every sheet with its values and formulas, together with the calculated results, so Excel, LibreOffice and Google Sheets open it ready to use. ODS and XLS keep the values, and CSV keeps the values of the sheet you are on."
+          "a": "XLSX keeps every sheet with its values, formulas and formatting, together with the calculated results, so Excel, LibreOffice and Google Sheets open it ready to use. ODS keeps the values and formatting, XLS the values, and CSV the values of the sheet you are on."
         },
         {
           "q": "Can I sort rows?",
@@ -22683,8 +22683,8 @@
           "a": "Yes. Drag the right edge of a column's letter, or double-click it to fit the column to its text. Width sets an exact width in characters, as Excel counts them, fits the columns to their text or puts back the default width, for every selected column and from the keyboard too. Widths saved in an XLSX or ODS file are kept when you open it, and saved with it. Each change is a step of undo."
         },
         {
-          "q": "What about formatting in the files I open?",
-          "a": "The editor works with cell values and formulas. Fonts, colours, borders, number formats, merged cells, charts, pictures and comments are not shown and are not saved. Keep the original if you need them."
+          "q": "What about formatting?",
+          "a": "Bold, italic, underline, strikethrough, text and fill colours and alignment are shown and can be changed with the buttons above the grid (Ctrl+B, Ctrl+I and Ctrl+U too). They are read from XLSX and ODS files and saved in them, and they move with their cells when you sort or insert rows and columns. Fonts and sizes, borders, number formats, merged cells, charts, pictures and comments are not shown or saved: keep the original if you need them."
         },
         {
           "q": "What if a file uses a function the editor doesn't know?",
@@ -22714,6 +22714,34 @@
         "fillDown": "Fill down",
         "fillRight": "Fill right",
         "clear": "Clear",
+        "bold": "Bold",
+        "italic": "Italic",
+        "underline": "Underline",
+        "strike": "Strikethrough",
+        "textColor": "Text colour",
+        "fillColor": "Fill colour",
+        "colorAuto": "Automatic",
+        "noFill": "No fill",
+        "customColor": "Custom",
+        "colorClose": "Close colours",
+        "alignLeft": "Align left",
+        "alignCenter": "Centre",
+        "alignRight": "Align right",
+        "clearFormat": "Clear formatting",
+        "cDarkRed": "Dark red",
+        "cRed": "Red",
+        "cOrange": "Orange",
+        "cGreen": "Green",
+        "cBlue": "Blue",
+        "cDarkBlue": "Dark blue",
+        "cPurple": "Purple",
+        "cGray": "Grey",
+        "cYellow": "Yellow",
+        "cLightOrange": "Light orange",
+        "cLightRed": "Light red",
+        "cLightGreen": "Light green",
+        "cLightBlue": "Light blue",
+        "cLightGray": "Light grey",
         "sort": "Sort",
         "sortTitle": "Sort rows",
         "sortRange": "Sort rows of {range}",
@@ -22759,7 +22787,7 @@
         "noteSyntax": "This formula has a mistake, so it shows #ERROR!. Check the brackets, commas and quotes.",
         "noteCircular": "This formula depends on its own result (a circular reference), so it shows #CIRC!.",
         "noteUnknown": "Value from the file: this formula uses {names}, which the editor doesn't calculate. The formula is saved unchanged.",
-        "keys": "Type to replace a cell; F2 or double-click to edit it. Enter and Tab move on, Shift selects, Ctrl+Z undoes, and Ctrl+C, Ctrl+X and Ctrl+V copy, cut and paste (also to and from other spreadsheets).",
+        "keys": "Type to replace a cell; F2 or double-click to edit it. Enter and Tab move on, Shift selects, Ctrl+Z undoes, Ctrl+B, Ctrl+I and Ctrl+U format, and Ctrl+C, Ctrl+X and Ctrl+V copy, cut and paste (also to and from other spreadsheets).",
         "saveAs": "Save as",
         "fmtXlsx": "Excel workbook (.xlsx) — values and formulas",
         "fmtOds": "OpenDocument spreadsheet (.ods) — values",
@@ -22767,7 +22795,7 @@
         "fmtCsv": "CSV (.csv) — this sheet's values",
         "download": "Download",
         "limitXls": "The .xls format holds at most 65,536 rows, 256 columns and 32,767 characters per cell: anything beyond that is left out. Choose .xlsx to keep everything.",
-        "note": "Fonts, colours, number formats, merged cells, charts and comments from opened files are not kept: the editor works with values and formulas.",
+        "note": "Fonts, borders, number formats, merged cells, charts and comments from opened files are not kept: the editor keeps values, formulas, column widths and the formatting it can change.",
         "functionsTitle": "Functions you can use ({count})",
         "functionsHelp": "Formulas start with =, for example =SUM({example}). Use commas or semicolons between arguments.",
         "defaultName": "spreadsheet"

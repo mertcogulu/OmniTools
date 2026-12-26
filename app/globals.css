@@ -8,9 +8,11 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* The document editor's page is white paper in both themes, so text and highlight colours show as printed. */
+/* The document editor's page and the spreadsheet editor's cells are white paper in both themes, so
+   text, highlight and fill colours show as printed. */
 :root,
-.doc-editor {
+.doc-editor,
+.sheet-paper {
   color-scheme: light;
   --bg: #f7f7f9;
   --surface: #ffffff;
@@ -211,6 +213,10 @@ body {
   ::highlight(doc-find-current) {
     background-color: #facc15;
     color: #111827;
+  }
+  .sheet-paper {
+    background-color: var(--surface);
+    color: var(--text);
   }
   .doc-editor {
     color: var(--text);

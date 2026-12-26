@@ -52,6 +52,28 @@ describe("sorting ranges", () => {
     expect(out.cached).toEqual([["8", ""], ["9", ""]]);
   });
 
+  it("moves formatting with its rows, within the sorted columns only", () => {
+    const book: EditBook = {
+      sheets: [
+        {
+          name: "Sheet1",
+          cells: [
+            ["b", "2", "x"],
+            ["a", "1", "y"],
+          ],
+          styles: [[{ fill: "FFFF00" }, undefined, { bold: true }], [undefined, { italic: true }]],
+        },
+      ],
+    };
+    const calc = new Calculator(book);
+    const out = sortRange(book, 0, { top: 0, bottom: 1, left: 0, right: 1 }, 0, false, (r, c) => calc.value(0, r, c), "en").sheets[0]!;
+    expect(out.cells).toEqual([
+      ["a", "1", "x"],
+      ["b", "2", "y"],
+    ]);
+    expect(out.styles).toEqual([[undefined, { italic: true }, { bold: true }], [{ fill: "FFFF00" }]]);
+  });
+
   it("finds the block of data around a cell and guesses a header row", () => {
     const cells = [
       ["", "", "", ""],

@@ -3258,3 +3258,33 @@ none for the automatic colour), and the document editor can set and clear both.
 - The editor's page is now white paper in both themes (the light theme's colours are set on it),
   so colours and highlights look as they will in print and stay readable in the dark theme.
 
+## D-172 — Cell formatting in the spreadsheet editor (2026-12-26)
+Cells can be bold, italic, underlined and struck through, have a text colour, a fill and a
+horizontal alignment. Before this, opening a formatted workbook and saving it lost all of that.
+
+- Model: a sheet's `styles` is a grid of `CellStyle` objects (`tools/office/cell-style.ts`) beside its
+  values, rows shorter or missing where cells have none, one shared object per look as read. Colours
+  are six hex digits; black text is the automatic colour.
+- XLSX, read only when asked (`styles: true`, so other tools see the same sheets): the cell's `s`
+  format, else its row's (`customFormat`), else its column's (`<col style>`); fonts' b, i, u,
+  strike and colour, solid fills only, and left, centre (with centre across selection) or right
+  alignment. Colours may be ARGB, theme colours (with the theme's first four swapped as Excel does,
+  and `tint` applied to HSL lightness) or indexed (the legacy 64-colour palette). Formatting past the
+  data is not read. Writing keeps the five fixed cell formats and adds one per look and number
+  format, with the fonts and fills it needs, so files without formatting are written as before.
+- ODS: automatic and named cell styles, each over its parent; a cell's own style, else its column's
+  default cell style. Alignment counts only when fixed (not `text-align-source="value-type"`).
+  Writing adds one automatic style per look (and date format).
+- XLS and CSV are saved without formatting; XLS files are read without it.
+- Editing: buttons for bold, italic, underline and strikethrough (Ctrl+B, Ctrl+I, Ctrl+U), text
+  colour and fill (a row of colours, automatic or no fill, and a picker applied when it closes),
+  alignment (pressing the active cell's own alignment again goes back to aligning by value type) and
+  clearing the formatting. A toggle follows the active cell, as in Excel. Each change is one step of
+  undo and covers the selection (at most a million cells). Formatting moves with its cells when rows
+  and columns are inserted or deleted and with its rows when sorting; typing, pasting and clearing
+  cells keep it, as Excel's Delete does.
+- Drawing: fills are a layer under the selection and the text, and the selection is now a
+  translucent tint so a selected fill still shows. The cells are white paper in both themes (the
+  light theme's colours are set on the grid, as on the document editor's page, D-171), so colours
+  look as they will in Excel.
+
