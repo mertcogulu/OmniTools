@@ -14,6 +14,8 @@ import { ToolError } from "@/lib/validation/errors";
 import { applyAdjustment, applyFilter, cornerRadius, framedSize, frameRects, orientMatrix, rotatedSize, type Adjustment, type PixelFilter, type Rotation } from "./filters";
 import { fitsCanvas, MAX_INPUT_PIXELS, MIME, type OutputFormat, type Rect, type Size } from "./geometry";
 import { encodeAvif } from "../avif/encode";
+import { canDecode, decodeHeif, heifToolError } from "../heic/decode";
+import { readHeif } from "../heic/heif";
 
 export interface ImageJob {
   /** Encoded input file. */
@@ -85,13 +87,45 @@ async function encode(canvas: AnyCanvas, format: OutputFormat, quality?: number)
   return blob;
 }
 
+/**
+ * The upright picture. HEIC, which only some browsers decode as an image (Safari), is decoded
+ * from its HEVC tiles with the browser's video decoder elsewhere.
+ */
+async function decodeImage(buffer: ArrayBuffer, mime: string): Promise<ImageBitmap> {
+  try {
+    return await createImageBitmap(new Blob([buffer], { type: mime }), { imageOrientation: "from-image" });
+  } catch (err) {
+    if (mime !== MIME_HEIC) throw new ToolError("corrupt_image", { detail: String(err) });
+  }
+  const canvas = await decodeHeif(new Uint8Array(buffer), makeCanvas);
+  try {
+    return await createImageBitmap(canvas);
+  } finally {
+    canvas.width = canvas.height = 0;
+  }
+}
+
+const MIME_HEIC = "image/heic";
+
 /** Size of an image file after orientation, without keeping its pixels. */
 export async function probeImage(buffer: ArrayBuffer, mime: string): Promise<Size> {
   let bitmap: ImageBitmap;
   try {
     bitmap = await createImageBitmap(new Blob([buffer], { type: mime }), { imageOrientation: "from-image" });
   } catch (err) {
-    throw new ToolError("corrupt_image", { detail: String(err) });
+    if (mime !== MIME_HEIC) throw new ToolError("corrupt_image", { detail: String(err) });
+    // Read the size from the file, and find out now whether the photo can be decoded here.
+    let size: Size;
+    let hvcC: Uint8Array;
+    try {
+      const img = readHeif(new Uint8Array(buffer));
+      size = { width: img.width, height: img.height };
+      hvcC = img.color.hvcC;
+    } catch (e) {
+      throw heifToolError(e);
+    }
+    if (!(await canDecode(hvcC))) throw new ToolError("heic_unsupported");
+    return size;
   }
   const size = { width: bitmap.width, height: bitmap.height };
   bitmap.close();
@@ -99,12 +133,7 @@ export async function probeImage(buffer: ArrayBuffer, mime: string): Promise<Siz
 }
 
 export async function processImage(job: ImageJob): Promise<ImageResult> {
-  let bitmap: ImageBitmap;
-  try {
-    bitmap = await createImageBitmap(new Blob([job.buffer], { type: job.mime }), { imageOrientation: "from-image" });
-  } catch (err) {
-    throw new ToolError("corrupt_image", { detail: String(err) });
-  }
+  const bitmap = await decodeImage(job.buffer, job.mime);
   try {
     if (bitmap.width * bitmap.height > MAX_INPUT_PIXELS) throw new ToolError("image_too_large");
     const crop = job.crop ?? { x: 0, y: 0, width: bitmap.width, height: bitmap.height };

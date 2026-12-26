@@ -38,8 +38,10 @@ const imagesToPdfTests = (slug: string) => [
 const IMAGE_CODEC_ENGINE: ToolDefinition["engine"] = { library: "Canvas API · fflate 0.8.4", license: "Web standard · MIT", worker: true };
 const AVIF_ENGINE: ToolDefinition["engine"] = { library: "Built-in AVIF writer · WebCodecs AV1 encoder · Canvas API · fflate 0.8.4", license: "Own code (project license) · Web standard · Web standard · MIT", worker: true };
 const AVIF_TESTS = ["tests/unit/avif-encode.test.ts", "tests/e2e/image-avif-encode.spec.ts"];
+const HEIC_ENGINE: ToolDefinition["engine"] = { library: "Built-in HEIF reader · WebCodecs HEVC decoder · Canvas API · fflate 0.8.4", license: "Own code (project license) · Web standard · Web standard · MIT", worker: true };
+const HEIC_TESTS = ["tests/unit/heic.test.ts", "tests/e2e/image-heic.spec.ts"];
 const ANY_IMAGE = ["jpeg", "png", "webp"] as const;
-const IMAGE_EXTENSIONS = { jpeg: [".jpg", ".jpeg", ".jfif"], png: [".png"], webp: [".webp"], gif: [".gif"], bmp: [".bmp", ".dib"], avif: [".avif"] } as const;
+const IMAGE_EXTENSIONS = { jpeg: [".jpg", ".jpeg", ".jfif"], png: [".png"], webp: [".webp"], gif: [".gif"], bmp: [".bmp", ".dib"], avif: [".avif"], heic: [".heic", ".heif", ".hif"] } as const;
 const imageFiles = (kinds: readonly (keyof typeof IMAGE_EXTENSIONS)[], maxFiles = 100, minFiles = 1): ToolDefinition["input"] => ({
   type: "files",
   kinds: [...kinds],
@@ -1233,6 +1235,34 @@ export const TOOLS: readonly ToolDefinition[] = [
     engine: { library: "Built-in GIF decoder and animated WebP writer · Canvas API · fflate 0.8.4", license: "Own code (project license) · Web standard · MIT", worker: false },
     related: ["gif-to-png", "png-to-webp", "compress-webp", "jpg-to-webp"],
     tests: ["tests/unit/image-gif-webp.test.ts", "tests/e2e/gif-to-webp.spec.ts"],
+  },
+  {
+    id: "T057",
+    slug: "heic-to-jpg",
+    category: "image-conversion",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/image-heic.spec.ts
+    icon: "Repeat2",
+    input: imageFiles(["heic"]),
+    output: { type: "file", mimeType: "image/jpeg", extension: ".jpg" },
+    engine: HEIC_ENGINE,
+    related: ["heic-to-png", "compress-jpg", "resize-image", "remove-exif-metadata"],
+    tests: HEIC_TESTS,
+  },
+  {
+    id: "T058",
+    slug: "heic-to-png",
+    category: "image-conversion",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/image-heic.spec.ts
+    icon: "Repeat2",
+    input: imageFiles(["heic"]),
+    output: { type: "file", mimeType: "image/png", extension: ".png" },
+    engine: HEIC_ENGINE,
+    related: ["heic-to-jpg", "png-to-jpg", "resize-image", "compress-png"],
+    tests: HEIC_TESTS,
   },
   {
     id: "T059",

@@ -39,6 +39,7 @@ export function detectFileKind(bytes: Uint8Array): FileKind | null {
   // "BM", then a DIB header whose size is one of the known versions (rules out text starting "BM").
   if (startsWith(bytes, [0x42, 0x4d]) && bytes.length > 15 && [12, 40, 52, 56, 64, 108, 124].includes(bytes[14]!) && bytes[15] === 0) return "bmp";
   if (isAvif(bytes)) return "avif";
+  if (isHeic(bytes)) return "heic";
   const video = videoKind(bytes);
   if (video) return video;
   if (isIco(bytes)) return "ico";
@@ -107,6 +108,16 @@ export function isIco(b: Uint8Array): boolean {
   // First entry: reserved byte 0 and a data offset past the directory.
   const offset = b[18]! | (b[19]! << 8) | (b[20]! << 16) | (b[21]! << 24);
   return count > 0 && b[9] === 0 && offset >>> 0 >= 6 + count * 16;
+}
+
+/** ISO-BMFF "ftyp" box with a HEIF image brand (HEIC, or the generic mif1/msf1) and no AVIF brand. */
+export function isHeic(b: Uint8Array): boolean {
+  if (!startsWith(b, [0x66, 0x74, 0x79, 0x70], 4) || b.length < 16 || isAvif(b)) return false;
+  const end = Math.min(((b[0]! << 24) | (b[1]! << 16) | (b[2]! << 8) | b[3]!) >>> 0, b.length);
+  const brand = (at: number) => String.fromCharCode(b[at]!, b[at + 1]!, b[at + 2]!, b[at + 3]!);
+  const brands = [brand(8)];
+  for (let at = 16; at + 4 <= end; at += 4) brands.push(brand(at));
+  return brands.some((x) => /^(heic|heix|heim|heis|hevc|hevx|mif1|msf1)$/.test(x));
 }
 
 /** ISO-BMFF "ftyp" box whose major or a compatible brand is AVIF ("avif" still, "avis" sequence). */

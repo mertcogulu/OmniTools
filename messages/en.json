@@ -137,7 +137,8 @@
       "archive_too_large": "Unpacked, this would be larger than {size}, more than your browser can hold safely.",
       "encrypted_entry": "This file is password-protected inside the archive. Password-protected ZIP files aren't supported yet.",
       "unsupported_method": "This file uses a compression method that isn't supported (only the standard ZIP method is).",
-      "qr_too_long": "This is too much content for one QR code. Shorten it, or choose a lower error correction level."
+      "qr_too_long": "This is too much content for one QR code. Shorten it, or choose a lower error correction level.",
+      "heic_unsupported": "This browser can't decode HEIC photos. Open this page in Safari, or in Chrome or Edge on a computer that plays HEVC video (most Macs and Windows PCs from recent years)."
     },
     "favorites": {
       "add": "Add to favorites",
@@ -332,6 +333,7 @@
       "gifNote": "Animated GIFs: only the first frame is converted.",
       "webpNote": "WebP files are usually much smaller than JPG or PNG at the same quality, and keep transparency. Some browsers, such as Safari, can't save WebP; if that happens, use Chrome, Edge or Firefox.",
       "avifNote": "AVIF files are usually much smaller than JPG at the same quality, and keep transparency. Saving AVIF uses your browser's AV1 encoder: current Chrome and Edge have one; if yours doesn't (Safari, for example), use one of those.",
+      "heicNote": "HEIC photos are decoded by your browser: Safari opens them directly, and Chrome and Edge use the computer's HEVC video decoder (most Macs and Windows PCs from recent years). Firefox can't decode them yet.",
       "rotateBy": "Rotate",
       "rotations": {
         "90": "90° clockwise",
@@ -26894,6 +26896,102 @@
         "resultTitle": "Your AVIF images are ready",
         "suffix": "avif",
         "zipName": "avif-images"
+      }
+    },
+    "heic-to-jpg": {
+      "name": "HEIC to JPG",
+      "short": "Convert iPhone HEIC photos to JPG that opens everywhere.",
+      "metaTitle": "HEIC to JPG — convert iPhone photos to JPG online, free and private",
+      "metaDescription": "Convert HEIC photos from iPhones and iPads to JPG in your browser, upright and in full resolution. Batch conversion with a quality setting. No upload, no sign-up.",
+      "keywords": [
+        "heic to jpg",
+        "convert heic to jpg",
+        "iphone photo to jpg",
+        "heif to jpg",
+        "heic converter"
+      ],
+      "howTo": [
+        "Add one or more HEIC photos.",
+        "Set the quality if you like (90 keeps the photo looking the same).",
+        "Convert and download the JPG photos, or all of them as one ZIP."
+      ],
+      "faq": [
+        {
+          "q": "Are my photos uploaded?",
+          "a": "No. The HEIC file is read and decoded on your device; nothing is sent to a server, and the page works offline once loaded."
+        },
+        {
+          "q": "Which browsers can convert HEIC?",
+          "a": "Safari on Mac, iPhone and iPad, and Chrome or Edge on computers that play HEVC video, which covers most Macs and Windows PCs from recent years. Firefox, and Chrome on Linux, can't decode HEIC yet; the tool says so instead of failing silently."
+        },
+        {
+          "q": "Is the photo turned the right way?",
+          "a": "Yes. The rotation, mirroring and crop stored in the HEIC file are applied, so the picture comes out as your phone shows it. Only the pixels are saved: camera details and location aren't copied."
+        },
+        {
+          "q": "Why does my iPhone save HEIC?",
+          "a": "HEIC often stores a photo in around half the space of a JPG of similar quality. Many websites, older computers and some apps can't open it, so a JPG copy is the easy way to share it."
+        },
+        {
+          "q": "What about Live Photos and depth?",
+          "a": "The still photo is converted. The short video of a Live Photo is a separate file, and depth maps and other extra pictures inside the HEIC are left out."
+        }
+      ],
+      "ui": {
+        "addFiles": "Add HEIC photos",
+        "dropTitle": "Drop HEIC photos here",
+        "action": "Convert to JPG",
+        "resultTitle": "Your JPG photos are ready",
+        "suffix": "jpg",
+        "zipName": "jpg-photos"
+      }
+    },
+    "heic-to-png": {
+      "name": "HEIC to PNG",
+      "short": "Convert HEIC photos to lossless PNG images.",
+      "metaTitle": "HEIC to PNG — convert HEIC images to PNG online, free and private",
+      "metaDescription": "Convert HEIC and HEIF images to PNG in your browser: every decoded pixel kept, transparency too. Batch conversion into one ZIP. No upload, no sign-up.",
+      "keywords": [
+        "heic to png",
+        "convert heic to png",
+        "heif to png",
+        "iphone photo to png",
+        "heic to png converter"
+      ],
+      "howTo": [
+        "Add one or more HEIC images.",
+        "Convert them.",
+        "Download the PNG images, or all of them as one ZIP."
+      ],
+      "faq": [
+        {
+          "q": "Are my photos uploaded?",
+          "a": "No. The HEIC file is read and decoded on your device; nothing is sent to a server, and the page works offline once loaded."
+        },
+        {
+          "q": "Which browsers can convert HEIC?",
+          "a": "Safari on Mac, iPhone and iPad, and Chrome or Edge on computers that play HEVC video, which covers most Macs and Windows PCs from recent years. Firefox, and Chrome on Linux, can't decode HEIC yet; the tool says so instead of failing silently."
+        },
+        {
+          "q": "Is the photo turned the right way?",
+          "a": "Yes. The rotation, mirroring and crop stored in the HEIC file are applied, so the picture comes out as your phone shows it. Only the pixels are saved: camera details and location aren't copied."
+        },
+        {
+          "q": "Why are the PNG files so large?",
+          "a": "PNG stores every pixel without loss, while HEIC compresses the photo heavily. For sharing photos JPG is usually the better choice; PNG suits editing and pictures with transparency."
+        },
+        {
+          "q": "Is transparency kept?",
+          "a": "Yes. HEIC images with an alpha picture come out with the same transparent areas."
+        }
+      ],
+      "ui": {
+        "addFiles": "Add HEIC images",
+        "dropTitle": "Drop HEIC images here",
+        "action": "Convert to PNG",
+        "resultTitle": "Your PNG images are ready",
+        "suffix": "png",
+        "zipName": "png-images"
       }
     }
   }

@@ -58,10 +58,10 @@ const hasSlider = (mode: ImageToolMode): mode is SliderMode => mode in SLIDER;
 /** Side of the thumbnail box (size-14), for scaling the blur preview. */
 const THUMB_PX = 56;
 
-type ImageKind = "jpeg" | "png" | "webp" | "gif" | "bmp" | "avif";
-const IMAGE_KINDS: readonly string[] = ["jpeg", "png", "webp", "gif", "bmp", "avif"];
-const KIND_LABEL: Record<ImageKind, string> = { jpeg: "JPG", png: "PNG", webp: "WebP", gif: "GIF", bmp: "BMP", avif: "AVIF" };
-const KIND_MIME: Record<ImageKind, string> = { jpeg: "image/jpeg", png: "image/png", webp: "image/webp", gif: "image/gif", bmp: "image/bmp", avif: "image/avif" };
+type ImageKind = "jpeg" | "png" | "webp" | "gif" | "bmp" | "avif" | "heic";
+const IMAGE_KINDS: readonly string[] = ["jpeg", "png", "webp", "gif", "bmp", "avif", "heic"];
+const KIND_LABEL: Record<ImageKind, string> = { jpeg: "JPG", png: "PNG", webp: "WebP", gif: "GIF", bmp: "BMP", avif: "AVIF", heic: "HEIC" };
+const KIND_MIME: Record<ImageKind, string> = { jpeg: "image/jpeg", png: "image/png", webp: "image/webp", gif: "image/gif", bmp: "image/bmp", avif: "image/avif", heic: "image/heic" };
 /** Formats the batch converter can write. */
 const TARGETS: readonly OutputFormat[] = ["jpeg", "png", "webp"];
 const TARGET_LABEL: Record<OutputFormat, string> = { jpeg: "JPG", png: "PNG", webp: "WebP", avif: "AVIF" };
@@ -114,8 +114,8 @@ function outputFormat(mode: ImageToolMode, kind: ImageKind, target: OutputFormat
   if (mode === "to-avif") return "avif";
   // Rounded corners need transparency, which JPG doesn't have.
   if (mode === "corners" && kind === "jpeg") return "png";
-  // GIF, BMP and AVIF can't be written by browsers; PNG keeps them exactly.
-  return kind === "gif" || kind === "bmp" || kind === "avif" ? "png" : kind;
+  // GIF, BMP, AVIF and HEIC can't be written by canvases; PNG keeps them exactly.
+  return kind === "gif" || kind === "bmp" || kind === "avif" || kind === "heic" ? "png" : kind;
 }
 
 export function ImageTool({ mode, slug, input, messages: toolMessages }: ToolUiProps & { mode: ImageToolMode }) {
@@ -607,6 +607,7 @@ export function ImageTool({ mode, slug, input, messages: toolMessages }: ToolUiP
           {(accept.join() === "gif" || valid.some((x) => x.kind === "gif")) && <p className="text-muted text-sm">{t.gifNote}</p>}
           {mode === "to-webp" && <p className="text-muted text-sm">{t.webpNote}</p>}
           {mode === "to-avif" && <p className="text-muted text-sm">{t.avifNote}</p>}
+          {accept.includes("heic") && <p className="text-muted text-sm">{t.heicNote}</p>}
 
           {mode === "rotate" && (
             <fieldset disabled={working}>

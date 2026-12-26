@@ -137,7 +137,8 @@
       "archive_too_large": "Açıldığında {size} sınırını aşar; tarayıcınızın güvenle tutabileceğinden fazla.",
       "encrypted_entry": "Bu dosya arşivin içinde parolayla korunuyor. Parolalı ZIP dosyaları henüz desteklenmiyor.",
       "unsupported_method": "Bu dosya desteklenmeyen bir sıkıştırma yöntemi kullanıyor (yalnızca standart ZIP yöntemi destekleniyor).",
-      "qr_too_long": "Bu içerik tek bir QR kod için fazla uzun. Kısaltın veya daha düşük bir hata düzeltme seviyesi seçin."
+      "qr_too_long": "Bu içerik tek bir QR kod için fazla uzun. Kısaltın veya daha düşük bir hata düzeltme seviyesi seçin.",
+      "heic_unsupported": "Bu tarayıcı HEIC fotoğrafları çözemiyor. Bu sayfayı Safari'de ya da HEVC video oynatabilen bir bilgisayarda (son yılların çoğu Mac ve Windows bilgisayarı) Chrome veya Edge'de açın."
     },
     "favorites": {
       "add": "Favorilere ekle",
@@ -332,6 +333,7 @@
       "gifNote": "Hareketli GIF'lerde yalnızca ilk kare dönüştürülür.",
       "webpNote": "WebP dosyaları aynı kalitede genellikle JPG veya PNG'den çok daha küçüktür ve saydamlığı korur. Safari gibi bazı tarayıcılar WebP kaydedemez; böyle olursa Chrome, Edge veya Firefox kullanın.",
       "avifNote": "AVIF dosyaları aynı kalitede genellikle JPG'den çok daha küçüktür ve saydamlığı korur. AVIF kaydetmek tarayıcınızın AV1 kodlayıcısını kullanır: güncel Chrome ve Edge'de vardır; sizinkinde yoksa (örneğin Safari) bunlardan birini kullanın.",
+      "heicNote": "HEIC fotoğrafları tarayıcınız çözer: Safari doğrudan açar; Chrome ve Edge bilgisayarın HEVC video çözücüsünü kullanır (son yılların çoğu Mac ve Windows bilgisayarında vardır). Firefox henüz çözemiyor.",
       "rotateBy": "Döndür",
       "rotations": {
         "90": "Saat yönünde 90°",
@@ -26894,6 +26896,102 @@
         "resultTitle": "AVIF görselleriniz hazır",
         "suffix": "avif",
         "zipName": "avif-gorseller"
+      }
+    },
+    "heic-to-jpg": {
+      "name": "HEIC'den JPG'ye",
+      "short": "iPhone HEIC fotoğraflarını her yerde açılan JPG'ye dönüştürün.",
+      "metaTitle": "HEIC'den JPG'ye — iPhone fotoğraflarını çevrimiçi JPG'ye dönüştürün, ücretsiz ve gizli",
+      "metaDescription": "iPhone ve iPad'den gelen HEIC fotoğrafları tarayıcınızda dik ve tam çözünürlükte JPG'ye dönüştürün. Kalite ayarıyla toplu dönüştürme. Yükleme yok, kayıt yok.",
+      "keywords": [
+        "heic jpg dönüştürme",
+        "heic dosyasını jpg yapma",
+        "iphone fotoğrafı jpg yapma",
+        "heif jpg çevirme",
+        "heic dönüştürücü"
+      ],
+      "howTo": [
+        "Bir veya daha fazla HEIC fotoğraf ekleyin.",
+        "İsterseniz kaliteyi ayarlayın (90 fotoğrafı aynı gösterir).",
+        "Dönüştürün ve JPG fotoğrafları tek tek ya da tek bir ZIP olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Fotoğraflarım yükleniyor mu?",
+          "a": "Hayır. HEIC dosyası cihazınızda okunur ve çözülür; hiçbir şey sunucuya gönderilmez ve sayfa bir kez yüklendikten sonra çevrimdışı da çalışır."
+        },
+        {
+          "q": "Hangi tarayıcılar HEIC dönüştürebilir?",
+          "a": "Mac, iPhone ve iPad'de Safari ile HEVC video oynatabilen bilgisayarlarda Chrome veya Edge; bu, son yılların çoğu Mac ve Windows bilgisayarını kapsar. Firefox ve Linux'taki Chrome henüz HEIC çözemiyor; araç sessizce başarısız olmak yerine bunu söyler."
+        },
+        {
+          "q": "Fotoğraf doğru yöne çevriliyor mu?",
+          "a": "Evet. HEIC dosyasında saklanan döndürme, aynalama ve kırpma uygulanır; resim telefonunuzun gösterdiği gibi çıkar. Yalnızca pikseller kaydedilir: kamera bilgileri ve konum kopyalanmaz."
+        },
+        {
+          "q": "iPhone'um neden HEIC kaydediyor?",
+          "a": "HEIC bir fotoğrafı benzer kalitedeki bir JPG'nin çoğu zaman yarısı kadar yerde saklar. Birçok web sitesi, eski bilgisayar ve bazı uygulamalar onu açamaz; bu yüzden paylaşmanın kolay yolu bir JPG kopyasıdır."
+        },
+        {
+          "q": "Canlı Fotoğraflar ve derinlik ne olur?",
+          "a": "Durağan fotoğraf dönüştürülür. Canlı Fotoğrafın kısa videosu ayrı bir dosyadır; HEIC içindeki derinlik haritaları ve diğer ek resimler dışarıda bırakılır."
+        }
+      ],
+      "ui": {
+        "addFiles": "HEIC fotoğraflar ekle",
+        "dropTitle": "HEIC fotoğrafları buraya bırakın",
+        "action": "JPG'ye dönüştür",
+        "resultTitle": "JPG fotoğraflarınız hazır",
+        "suffix": "jpg",
+        "zipName": "jpg-fotograflar"
+      }
+    },
+    "heic-to-png": {
+      "name": "HEIC'den PNG'ye",
+      "short": "HEIC fotoğrafları kayıpsız PNG görsellere dönüştürün.",
+      "metaTitle": "HEIC'den PNG'ye — HEIC görselleri çevrimiçi PNG'ye dönüştürün, ücretsiz ve gizli",
+      "metaDescription": "HEIC ve HEIF görselleri tarayıcınızda PNG'ye dönüştürün: çözülen her piksel ve saydamlık korunur. Tek bir ZIP'e toplu dönüştürme. Yükleme yok, kayıt yok.",
+      "keywords": [
+        "heic png dönüştürme",
+        "heic dosyasını png yapma",
+        "heif png çevirme",
+        "iphone fotoğrafı png yapma",
+        "heic png dönüştürücü"
+      ],
+      "howTo": [
+        "Bir veya daha fazla HEIC görsel ekleyin.",
+        "Dönüştürün.",
+        "PNG görselleri tek tek ya da tek bir ZIP olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Fotoğraflarım yükleniyor mu?",
+          "a": "Hayır. HEIC dosyası cihazınızda okunur ve çözülür; hiçbir şey sunucuya gönderilmez ve sayfa bir kez yüklendikten sonra çevrimdışı da çalışır."
+        },
+        {
+          "q": "Hangi tarayıcılar HEIC dönüştürebilir?",
+          "a": "Mac, iPhone ve iPad'de Safari ile HEVC video oynatabilen bilgisayarlarda Chrome veya Edge; bu, son yılların çoğu Mac ve Windows bilgisayarını kapsar. Firefox ve Linux'taki Chrome henüz HEIC çözemiyor; araç sessizce başarısız olmak yerine bunu söyler."
+        },
+        {
+          "q": "Fotoğraf doğru yöne çevriliyor mu?",
+          "a": "Evet. HEIC dosyasında saklanan döndürme, aynalama ve kırpma uygulanır; resim telefonunuzun gösterdiği gibi çıkar. Yalnızca pikseller kaydedilir: kamera bilgileri ve konum kopyalanmaz."
+        },
+        {
+          "q": "PNG dosyaları neden bu kadar büyük?",
+          "a": "PNG her pikseli kayıpsız saklar, HEIC ise fotoğrafı yoğun biçimde sıkıştırır. Fotoğraf paylaşmak için genellikle JPG daha iyidir; PNG düzenlemeye ve saydam resimlere uygundur."
+        },
+        {
+          "q": "Saydamlık korunuyor mu?",
+          "a": "Evet. Alfa resmi olan HEIC görseller aynı saydam alanlarla çıkar."
+        }
+      ],
+      "ui": {
+        "addFiles": "HEIC görseller ekle",
+        "dropTitle": "HEIC görselleri buraya bırakın",
+        "action": "PNG'ye dönüştür",
+        "resultTitle": "PNG görselleriniz hazır",
+        "suffix": "png",
+        "zipName": "png-gorseller"
       }
     }
   }

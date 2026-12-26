@@ -16,6 +16,7 @@ export const TOOL_ERROR_CODES = [
   "encrypted_entry",
   "unsupported_method",
   "qr_too_long",
+  "heic_unsupported",
   "encrypted",
   "corrupt",
   "empty_file",

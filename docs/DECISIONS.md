@@ -2901,3 +2901,43 @@ HEIF boxes, which we write ourselves.
   the data), the colour conversion, the alpha test and the quality and level tables; browser
   tests that convert a JPG and a transparent PNG and decode the AVIF files again in the browser,
   checking size, colours and transparency, with nothing uploaded.
+
+## D-157 — HEIC to JPG and HEIC to PNG with our own HEIF reader (2026-12-26)
+
+**Tools:** T057 `heic-to-jpg` and T058 `heic-to-png`. Own code in `tools/image/heic/`, no new
+dependency: the backlog had HEIC waiting for a WebAssembly decoder library (libheif with an HEVC
+decoder). A HEIC photo is HEVC pictures in HEIF boxes; we read the boxes ourselves and let the
+browser's own HEVC video decoder decode the pictures.
+
+- **Which browsers.** Safari decodes HEIC as an image, so its own decoder is tried first.
+  Elsewhere the photo is decoded through WebCodecs: Chrome and Edge have an HEVC decoder where
+  the computer has one (most Macs and Windows PCs from recent years). Firefox, Chrome on Linux
+  and Playwright's headless Chromium have none; the tool checks this when the photo is added and
+  says so (`heic_unsupported`) instead of failing at the end.
+- **Reading.** `ftyp` with a HEIF brand and no AVIF brand (now its own file kind, `heic`), then
+  `meta`: `pitm`, `iinf` (`infe` versions 2 and 3), `iloc` versions 0–2 (offsets in the file or,
+  with construction method 1, in `idat`; items in several extents joined), `iref` (`dimg`,
+  `auxl`), `iprp` (`ipco` and `ipma` with 7 or 15-bit indexes). The primary item is an `hvc1`
+  picture or a `grid` of `hvc1` tiles (rows, columns and output size from the grid data, tiles in
+  `dimg` order, sharing the first tile's `hvcC`). An essential property we don't know stops the
+  conversion rather than showing a wrong picture.
+- **Decoding.** One `VideoDecoder` per picture, configured from `hvcC` (codec string as for MP4,
+  D-129), every tile a key chunk; each decoded frame is drawn at its place in a canvas the size of
+  the grid's output, so the tiles' padding falls outside it. An alpha item (`auxC`
+  `urn:mpeg:hevc:2015:auxid:1` or the MPEG-B alpha URN, `auxl` to the primary) of the same size
+  becomes the transparency.
+- **Transforms and colour.** `clap`, `irot` (quarter turns anti-clockwise) and `imir` (axis 0
+  swaps left and right, 1 top and bottom) are applied in the order of the item's properties; EXIF
+  orientation is not used, as HEIF requires. An nclx `colr` is passed to the decoder as the colour
+  space; an ICC profile naming Display P3 (as iPhones write) sets P3 primaries, so the browser
+  converts the colours to sRGB. Other ICC profiles are not applied.
+- Not done: overlay (`iovl`) and identity (`iden`) derived images, HEIF sequences, AV1 items
+  inside HEIF (those are AVIF), depth and HDR gain-map pictures, which are left out.
+- Checks: unit tests of the reader on two HEIC files made with Chromium's HEVC encoder (a 2×2
+  tile grid cropped to 120×100 and turned, and a picture with an alpha item and a mirror), items
+  in `idat`, a clean aperture, an unknown essential property, damaged and AVIF files, and the
+  Display P3 check. The browser tests convert both files where the browser has an HEVC decoder
+  and otherwise check the message; Playwright's Chromium has none, so the decoding itself was
+  checked in a Chromium with HEVC (the app's preview browser): tiles in place, crop, rotation,
+  mirror and transparency as expected, colours within 1 of the source. No HEIC photo from a real
+  phone was available to test with.

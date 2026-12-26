@@ -230,8 +230,8 @@ describe("detectFileKind for videos (home page drop and input checks)", () => {
   });
   it("leaves still images and audio-only MP4 to their own kinds", async () => {
     const { detectFileKind } = await import("@/lib/validation/signatures");
-    expect(detectFileKind(ftyp("heic", "mif1", "heic"))).toBeNull();
-    expect(detectFileKind(ftyp("mif1", "mif1", "heic"))).toBeNull();
+    expect(detectFileKind(ftyp("heic", "mif1", "heic"))).toBe("heic");
+    expect(detectFileKind(ftyp("mif1", "mif1", "heic"))).toBe("heic");
     expect(detectFileKind(ftyp("M4A ", "M4A ", "isom"))).toBeNull();
     expect(detectFileKind(ftyp("avif", "avif", "mif1"))).toBe("avif");
     expect(detectFileKind(ftyp("isom", "isom", "avc1"))).toBe("mp4");
