@@ -191,6 +191,55 @@ test.describe("Spreadsheet editor", () => {
     expect(ods.sheets[1]!.rows).toEqual([["7"], ["#ERROR!"]]);
   });
 
+  test("sorts the rows around a cell by a column, keeping the header and row formulas, and undoes it", async ({ page }) => {
+    await page.goto("/en/tools/spreadsheet-editor/");
+    await clickCell(page, "A1");
+    await paste(page, "Fruit\tQty\tPrice\tTotal\npear\t3\t2\t=B2*C2\nApple\t10\t1\t=B3*C3\nfig\t\t9\t=B4*C4\nbanana\t7\t0.5\t=B5*C5");
+    await clickCell(page, "D6");
+    await page.keyboard.type("=SUM(D2:D5)");
+    await page.keyboard.press("Enter");
+    await expect(cell(page, "D6")).toHaveText("19.5");
+
+    // One cell selected: the block of data around it is sorted, and its first row is taken as titles.
+    await clickCell(page, "B3");
+    await page.getByTestId("sheet-sort-open").click();
+    await expect(page.getByTestId("sheet-sort-range")).toHaveText("Sort rows of A1:D6");
+    await expect(page.getByTestId("sheet-sort-key")).toBeFocused();
+    await expect(page.getByTestId("sheet-sort-header")).toBeChecked();
+    await expect(page.getByTestId("sheet-sort-key").locator("option:checked")).toHaveText("Qty (B)");
+    await page.getByTestId("sheet-sort-desc").click();
+    await expect(page.getByTestId("sheet-sort")).toHaveCount(0);
+    const columnA = async () => Promise.all(["A1", "A2", "A3", "A4", "A5"].map((n) => cell(page, n).textContent()));
+    // Row 6 (the sum) was part of the block: its empty Qty cell goes last, like fig's.
+    expect(await columnA()).toEqual(["Fruit", "Apple", "banana", "pear", "fig"]);
+    await expect(cell(page, "D2")).toHaveText("10");
+    await clickCell(page, "D2");
+    await expect(page.getByTestId("sheet-formula")).toHaveValue("=B2*C2");
+
+    // A chosen range, sorted by text in another column, no header.
+    await page.getByTestId("sheet-undo").click();
+    expect(await columnA()).toEqual(["Fruit", "pear", "Apple", "fig", "banana"]);
+    await clickCell(page, "A2");
+    await page.keyboard.press("Shift+ArrowDown");
+    await page.keyboard.press("Shift+ArrowDown");
+    await page.keyboard.press("Shift+ArrowDown");
+    await page.keyboard.press("Shift+ArrowRight");
+    await page.keyboard.press("Shift+ArrowRight");
+    await page.keyboard.press("Shift+ArrowRight");
+    await page.getByTestId("sheet-sort-open").click();
+    await expect(page.getByTestId("sheet-sort-range")).toHaveText("Sort rows of A2:D5");
+    await expect(page.getByTestId("sheet-sort-header")).not.toBeChecked();
+    await page.getByTestId("sheet-sort-key").selectOption({ label: "Column A" });
+    await page.getByTestId("sheet-sort-asc").click();
+    expect(await columnA()).toEqual(["Fruit", "Apple", "banana", "fig", "pear"]);
+    await expect(cell(page, "D6")).toHaveText("19.5");
+    // Escape closes the panel without sorting.
+    await page.getByTestId("sheet-sort-open").click();
+    await page.keyboard.press("Escape");
+    await expect(page.getByTestId("sheet-sort")).toHaveCount(0);
+    await expect(page.getByTestId("sheet-grid")).toBeFocused();
+  });
+
   test("has no serious accessibility problems while editing", async ({ page }) => {
     await page.goto("/en/tools/spreadsheet-editor/");
     await clickCell(page, "A1");

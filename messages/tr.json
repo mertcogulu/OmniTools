@@ -22635,6 +22635,10 @@
           "a": "XLSX her sayfayı değerleri ve formülleriyle, hesaplanan sonuçlarla birlikte saklar; Excel, LibreOffice ve Google E-Tablolar dosyayı kullanıma hazır açar. ODS ve XLS değerleri, CSV ise bulunduğunuz sayfanın değerlerini saklar."
         },
         {
+          "q": "Satırları sıralayabilir miyim?",
+          "a": "Evet. Sıralanacak satırları ya da bir tablonun tek bir hücresini seçip Sırala'yı seçin: sütunu ve Artan veya Azalan'ı seçin, ilk satırın başlık olup olmadığını belirtin. Sayılar metinden önce gelir, metin büyük-küçük harf ayrımı yapılmadan sıralanır ve boş hücreler sona gider; kendi satırına başvuran formüller satırla birlikte taşınır. Geri al, satırları eski yerine koyar."
+        },
+        {
           "q": "Açtığım dosyalardaki biçimlendirme ne olur?",
           "a": "Düzenleyici hücre değerleri ve formüllerle çalışır. Yazı tipleri, renkler, kenarlıklar, sayı biçimleri, birleştirilmiş hücreler, grafikler, resimler ve açıklamalar gösterilmez ve kaydedilmez. Bunlara ihtiyacınız varsa özgün dosyayı saklayın."
         },
@@ -22666,6 +22670,14 @@
         "fillDown": "Aşağı doldur",
         "fillRight": "Sağa doldur",
         "clear": "Temizle",
+        "sort": "Sırala",
+        "sortTitle": "Satırları sırala",
+        "sortRange": "{range} satırlarını sırala",
+        "sortBy": "Ölçüt",
+        "sortColumn": "{col} sütunu",
+        "sortHeader": "İlk satır başlık (yerinde kalır)",
+        "sortAsc": "Artan",
+        "sortDesc": "Azalan",
         "nameBox": "Hücre başvurusu",
         "formulaBar": "Hücre içeriği veya formül",
         "grid": "Hesap tablosu hücreleri",

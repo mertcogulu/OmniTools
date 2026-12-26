@@ -22635,6 +22635,10 @@
           "a": "XLSX keeps every sheet with its values and formulas, together with the calculated results, so Excel, LibreOffice and Google Sheets open it ready to use. ODS and XLS keep the values, and CSV keeps the values of the sheet you are on."
         },
         {
+          "q": "Can I sort rows?",
+          "a": "Yes. Select the rows to sort, or just one cell of a table, and choose Sort: pick the column and Ascending or Descending, and say whether the first row holds titles. Numbers come before text, text is sorted without regard to case, and empty cells go last; formulas that refer to their own row move with it. Undo puts the rows back."
+        },
+        {
           "q": "What about formatting in the files I open?",
           "a": "The editor works with cell values and formulas. Fonts, colours, borders, number formats, merged cells, charts, pictures and comments are not shown and are not saved. Keep the original if you need them."
         },
@@ -22666,6 +22670,14 @@
         "fillDown": "Fill down",
         "fillRight": "Fill right",
         "clear": "Clear",
+        "sort": "Sort",
+        "sortTitle": "Sort rows",
+        "sortRange": "Sort rows of {range}",
+        "sortBy": "By",
+        "sortColumn": "Column {col}",
+        "sortHeader": "First row is a header (stays in place)",
+        "sortAsc": "Ascending",
+        "sortDesc": "Descending",
         "nameBox": "Cell reference",
         "formulaBar": "Cell contents or formula",
         "grid": "Spreadsheet cells",

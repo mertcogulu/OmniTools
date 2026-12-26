@@ -5,7 +5,7 @@
  * as you type, several sheets, undo, copy and paste; opens XLSX, XLS, ODS and CSV, and saves an
  * XLSX with its formulas, or the values as ODS, XLS or CSV.
  */
-import { ArrowDownToLine, ArrowRightToLine, BetweenHorizontalStart, BetweenVerticalStart, CircleAlert, Download, Eraser, Pencil, Plus, Redo2, Trash2, Undo2 } from "lucide-react";
+import { ArrowDownAZ, ArrowDownToLine, ArrowDownZA, ArrowRightToLine, BetweenHorizontalStart, BetweenVerticalStart, CircleAlert, Download, Eraser, Pencil, Plus, Redo2, Trash2, Undo2 } from "lucide-react";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ClipboardEvent, type KeyboardEvent, type MouseEvent, type PointerEvent } from "react";
 import { useI18n } from "@/components/layout/I18nProvider";
 import { FileDropzone } from "@/components/tool-ui/FileDropzone";
@@ -21,7 +21,8 @@ import type { ToolUiProps } from "@/tools/types";
 import { readOds, writeOds } from "../ods";
 import { readXls, writeXls, xlsLimits } from "../xls";
 import { MAX_CELLS, readXlsx, writeXlsx, type Sheet } from "../xlsx";
-import { cellName, colName, FUNCTIONS, isError, MAX_COLS, MAX_ROWS, parseFormula, shiftFormula, spanText } from "./formula";
+import { cellName, colName, displayValue, FUNCTIONS, isError, MAX_COLS, MAX_ROWS, parseFormula, shiftFormula, spanText } from "./formula";
+import { currentRegion, looksLikeHeader, sortRange, type Range } from "./sort";
 import {
   addSheet,
   bookFromSheets,
@@ -101,6 +102,8 @@ export function SpreadsheetEditorTool({ slug, input, messages }: ToolUiProps<Fil
   const [renaming, setRenaming] = useState<string | null>(null);
   const [nameDraft, setNameDraft] = useState<string | null>(null);
   const [dirty, setDirty] = useState(false);
+  const [sorting, setSorting] = useState<{ range: Range; header: boolean; key: number } | null>(null);
+  const sortFirstRef = useRef<HTMLSelectElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
   const colHeadRef = useRef<HTMLDivElement>(null);
   const rowHeadRef = useRef<HTMLDivElement>(null);
@@ -112,6 +115,10 @@ export function SpreadsheetEditorTool({ slug, input, messages }: ToolUiProps<Fil
   const pointerType = useRef("mouse");
 
   const calc = useMemo(() => new Calculator(book), [book]);
+  const sortOpen = sorting !== null;
+  useEffect(() => {
+    if (sortOpen) sortFirstRef.current?.focus();
+  }, [sortOpen]);
   const cells = book.sheets[sheet]!.cells;
   const used = useMemo(() => sheetSize(book.sheets[sheet]!), [book, sheet]);
   const b = box(sel);
@@ -231,6 +238,28 @@ export function SpreadsheetEditorTool({ slug, input, messages }: ToolUiProps<Fil
         for (let c = b.left + 1; c <= b.right; c++) edits.push({ row: r, col: c, raw: isFormula(src) ? shiftFormula(src, 0, c - b.left) : src });
       }
     if (edits.length) apply((bk) => setCells(bk, sheet, edits));
+  };
+  /** Opens the sort panel for the selection, or for the block of data around a single selected cell. */
+  const openSort = () => {
+    commit();
+    const range: Range = b.top === b.bottom && b.left === b.right ? currentRegion(cells, sel.row, sel.col) : { ...b };
+    setSel({ row: range.top, col: range.left, row2: range.bottom, col2: range.right });
+    setSorting({ range, header: looksLikeHeader(cells, range, (r, c) => calc.value(sheet, r, c)), key: clamp(sel.col, range.left, range.right) });
+  };
+  const closeSort = () => {
+    setSorting(null);
+    focusGrid();
+  };
+  const doSort = (descending: boolean) => {
+    if (!sorting) return;
+    const { range, header, key } = sorting;
+    const rows: Range = header ? { ...range, top: range.top + 1 } : range;
+    if (rows.bottom > rows.top && (rows.bottom - rows.top + 1) * (rows.right - rows.left + 1) <= MAX_BLOCK)
+      apply((bk) => {
+        const c = new Calculator(bk);
+        return sortRange(bk, sheet, rows, key, descending, (r, col) => c.value(sheet, r, col), locale);
+      });
+    closeSort();
   };
   const lines = (axis: "row" | "col", insert: boolean) => {
     const at = axis === "row" ? b.top : b.left;
@@ -695,7 +724,60 @@ export function SpreadsheetEditorTool({ slug, input, messages }: ToolUiProps<Fil
           {toolButton(ui.fillDown!, <ArrowDownToLine size={16} aria-hidden="true" />, () => fill("down"), "sheet-fill-down", b.top === b.bottom)}
           {toolButton(ui.fillRight!, <ArrowRightToLine size={16} aria-hidden="true" />, () => fill("right"), "sheet-fill-right", b.left === b.right)}
           {toolButton(ui.clear!, <Eraser size={16} aria-hidden="true" />, clearSelection, "sheet-clear")}
+          <span className="mx-1 h-6 w-px bg-[var(--color-border)]" aria-hidden="true" />
+          <button type="button" className="btn btn-ghost min-h-9 gap-1.5 px-2 text-sm" onClick={openSort} title={ui.sort} aria-expanded={sorting !== null} data-testid="sheet-sort-open">
+            <ArrowDownAZ size={16} aria-hidden="true" />
+            <span className="hidden sm:inline">{ui.sort}</span>
+            <span className="sr-only sm:hidden">{ui.sort}</span>
+          </button>
         </div>
+        {sorting && (
+          <div
+            role="group"
+            aria-label={ui.sortTitle}
+            className="bg-surface-2 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg p-2 text-sm"
+            data-testid="sheet-sort"
+            onKeyDown={(e) => {
+              if (e.key === "Escape") {
+                e.preventDefault();
+                closeSort();
+              }
+            }}
+          >
+            <span className="font-medium" data-testid="sheet-sort-range">
+              {format(ui.sortRange!, { range: `${cellName(sorting.range.top, sorting.range.left)}:${cellName(sorting.range.bottom, sorting.range.right)}` })}
+            </span>
+            <label className="flex items-center gap-2">
+              {ui.sortBy}
+              <select ref={sortFirstRef} className="input min-h-9 w-auto py-1" value={sorting.key} onChange={(e) => setSorting({ ...sorting, key: Number(e.target.value) })} data-testid="sheet-sort-key">
+                {Array.from({ length: sorting.range.right - sorting.range.left + 1 }, (_, i) => {
+                  const c = sorting.range.left + i;
+                  const title = sorting.header ? displayValue(calc.value(sheet, sorting.range.top, c)) : "";
+                  return (
+                    <option key={c} value={c}>
+                      {title ? `${title} (${colName(c)})` : format(ui.sortColumn!, { col: colName(c) })}
+                    </option>
+                  );
+                })}
+              </select>
+            </label>
+            <label className="flex items-center gap-2">
+              <input type="checkbox" checked={sorting.header} onChange={(e) => setSorting({ ...sorting, header: e.target.checked })} className="accent-[var(--color-accent)] size-4" data-testid="sheet-sort-header" />
+              {ui.sortHeader}
+            </label>
+            <span className="flex flex-wrap gap-1">
+              <button type="button" className="btn btn-secondary min-h-9 gap-1.5 px-3 text-sm" onClick={() => doSort(false)} data-testid="sheet-sort-asc">
+                <ArrowDownAZ size={16} aria-hidden="true" /> {ui.sortAsc}
+              </button>
+              <button type="button" className="btn btn-secondary min-h-9 gap-1.5 px-3 text-sm" onClick={() => doSort(true)} data-testid="sheet-sort-desc">
+                <ArrowDownZA size={16} aria-hidden="true" /> {ui.sortDesc}
+              </button>
+              <button type="button" className="btn btn-ghost min-h-9 px-3 text-sm" onClick={closeSort} data-testid="sheet-sort-cancel">
+                {common.actions.cancel}
+              </button>
+            </span>
+          </div>
+        )}
         <div className="flex items-center gap-2">
           <input
             className="input min-h-9 w-28 shrink-0 font-mono text-sm"

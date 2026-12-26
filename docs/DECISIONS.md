@@ -2992,7 +2992,7 @@ blank sheet is ready when the page opens; XLSX, XLS, ODS, CSV and TSV files open
   file was saved with and are written back unchanged. ODS, XLS and CSV are saved as values (CSV
   for the sheet in view, with a byte-order mark so Excel reads UTF-8).
 - Not done: cell formatting (fonts, colours, borders, number formats, column widths), merged
-  cells, charts, pictures, comments, sorting and filtering, array formulas, defined names, and
+  cells, charts, pictures, comments, sorting (added in D-166) and filtering, array formulas, defined names, and
   local function names (functions are typed with their English names, as files store them). The
   page says that formatting in opened files is not kept. Nothing is stored in the browser; the
   page asks before closing while there are unsaved changes.
@@ -3137,4 +3137,22 @@ AVIF tools (current Chrome and Edge have the encoder; where it is missing, the r
 "can't save in this format" error), and moves the quality from 90 to 65, the AVIF tools' default,
 while the user hasn't changed it; going back to another format restores 90 the same way. No
 capability probe runs before the user asks for AVIF, so the page loads no encoder it doesn't need.
+
+## D-166 — Sorting rows in the spreadsheet editor (2026-12-26)
+"Sort" opens a panel for the selection or, when one cell is selected, for the block of filled
+cells around it (Excel's current region: no filled cell touches it from outside, diagonals
+included); the block is selected so the user sees what will move. The panel names the range and
+offers the column to sort by (titled with the header cell when there is one), "First row is a
+header (stays in place)", and Ascending or Descending. The header is guessed as Excel does when the
+first row holds only typed-in text and there is more than one row; the user can change it.
+
+`sort.ts` orders rows by the calculated value of the chosen column, in Excel's order: numbers,
+then text (compared without regard to case, by the page's locale), then FALSE and TRUE, then
+errors, with empty cells last whichever way the sort goes; equal rows keep their order. Only the
+range's columns move. Formulas in moved cells are moved as if copied (relative references shift by
+the rows moved), so a formula that refers to its own row keeps doing so, while references from
+outside the range keep pointing at the same cells, as in Excel and LibreOffice. Values the opened
+file stored for formulas the editor doesn't calculate move with their cells. The sort is one step
+of undo. Filtering, sorting by several columns and sorting columns left to right are not offered
+yet.
 
