@@ -605,6 +605,47 @@ test.describe("Spreadsheet editor", () => {
     await expect(page.getByTestId("sheet-merge")).toHaveAttribute("aria-pressed", "false");
   });
 
+  test("draws borders from the borders panel in a line and colour, and keeps them in XLSX and ODS", async ({ page }) => {
+    await page.goto("/en/tools/spreadsheet-editor/");
+    await clickCell(page, "A1");
+    await paste(page, "Item\tQty\nTea\t4\nCoffee\t7");
+    await page.keyboard.press("Shift+ArrowDown");
+    await page.keyboard.press("Shift+ArrowDown");
+    await page.keyboard.press("Shift+ArrowRight");
+    await page.getByTestId("sheet-border-open").click();
+    await page.getByTestId("sheet-border-all").click();
+    await expect(page.getByTestId("sheet-border-panel")).toHaveCount(0);
+    await expect(page.locator('[data-edge="B3-borderRight"]')).toHaveCSS("border-left-width", "1px");
+
+    // A medium blue line under the header row.
+    await clickCell(page, "A1");
+    await page.keyboard.press("Shift+ArrowRight");
+    await page.getByTestId("sheet-border-open").click();
+    await page.getByTestId("sheet-border-line").selectOption("medium");
+    await page.getByTestId("sheet-border-color").selectOption("0070C0");
+    await page.getByTestId("sheet-border-bottom").click();
+    const under = page.locator('[data-edge="B1-borderBottom"]');
+    await expect(under).toHaveCSS("border-top-width", "2px");
+    await expect(under).toHaveCSS("border-top-color", "rgb(0, 112, 192)");
+
+    // No border takes the cell's own lines away; Ctrl+Z brings them back.
+    await clickCell(page, "B3");
+    await page.getByTestId("sheet-border-open").click();
+    await page.getByTestId("sheet-border-none").click();
+    await expect(page.locator('[data-edge="B3-borderRight"]')).toHaveCount(0);
+    await page.getByTestId("sheet-undo").click();
+    await expect(page.locator('[data-edge="B3-borderRight"]')).toHaveCount(1);
+
+    const thin = { borderTop: "thin", borderBottom: "thin", borderLeft: "thin", borderRight: "thin" };
+    const header = { ...thin, borderBottom: "medium 0070C0" };
+    const expected = [[header, header], [thin, thin], [thin, thin]];
+    let { path } = await downloadResult(page, "borders.xlsx");
+    expect(readXlsx(new Uint8Array(readFileSync(path)), { styles: true }).sheets[0]!.styles).toEqual(expected);
+    await page.getByTestId("sheet-format").selectOption("ods");
+    ({ path } = await downloadResult(page, "borders.ods"));
+    expect(readOds(new Uint8Array(readFileSync(path)), { styles: true }).sheets[0]!.styles).toEqual(expected);
+  });
+
   test("has no serious accessibility problems while editing", async ({ page }) => {
     await page.goto("/en/tools/spreadsheet-editor/");
     await clickCell(page, "A1");
@@ -625,6 +666,10 @@ test.describe("Spreadsheet editor", () => {
     results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
     const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
     expect(serious.map((v) => `${v.id}: ${v.help} (${v.nodes.length})`)).toEqual([]);
+    await page.getByTestId("sheet-border-open").click();
+    await expect(page.getByTestId("sheet-border-panel")).toBeVisible();
+    results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+    expect(results.violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => `${v.id}: ${v.help} (${v.nodes.length})`)).toEqual([]);
   });
 
   test("opens CSV formulas as Excel does, and refuses files that aren't spreadsheets", async ({ page }) => {

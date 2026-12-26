@@ -24,14 +24,21 @@ import {
   DecimalsArrowRight,
   Download,
   Eraser,
+  Grid2x2,
   Italic,
   MoveHorizontal,
   PaintBucket,
+  PanelBottom,
+  PanelLeft,
+  PanelRight,
+  PanelTop,
   Pencil,
   Plus,
   Redo2,
   RemoveFormatting,
   Search,
+  Square,
+  SquareDashed,
   Strikethrough,
   TableCellsMerge,
   TableCellsSplit,
@@ -58,6 +65,7 @@ import { MAX_CELLS, isoToSerial, readXlsx, writeXlsx, type Sheet } from "../xlsx
 import { cellName, colName, displayValue, FUNCTIONS, isError, MAX_COLS, MAX_ROWS, parseFormula, shiftFormula, spanText } from "./formula";
 import type { CellStyle } from "../cell-style";
 import { MAX_COL_WIDTH, pxToWidth, widthToPx } from "../col-width";
+import { borderCss, borderValue, EDGES, parseBorder, type BorderStyle, type Edge } from "../cell-border";
 import { growToMerges, mergeIndex, overlaps } from "../merges";
 import { changeDecimals, formatNumber } from "../num-format";
 import { findMatches, replaceIn, stepMatch } from "./find";
@@ -75,6 +83,26 @@ const TEXT_COLORS = [
   ["002060", "cDarkBlue"],
   ["7030A0", "cPurple"],
   ["7F7F7F", "cGray"],
+] as const;
+/** The border buttons: which edges of the selection each one draws, with its message key and icon. */
+const BORDER_PRESETS = [
+  ["all", "borderAll", Grid2x2],
+  ["outside", "borderOutside", Square],
+  ["top", "borderTop", PanelTop],
+  ["bottom", "borderBottom", PanelBottom],
+  ["left", "borderLeft", PanelLeft],
+  ["right", "borderRight", PanelRight],
+  ["none", "borderNone", SquareDashed],
+] as const;
+type BorderPreset = (typeof BORDER_PRESETS)[number][0];
+/** The line styles offered for borders, with their message keys. */
+const BORDER_LINES = [
+  ["thin", "lineThin"],
+  ["medium", "lineMedium"],
+  ["thick", "lineThick"],
+  ["dashed", "lineDashed"],
+  ["dotted", "lineDotted"],
+  ["double", "lineDouble"],
 ] as const;
 /** 1 March 2024, 14:30, as an Excel serial: the example dates and times show. */
 const DATE_SAMPLE = 45352 + 14.5 / 24;
@@ -174,7 +202,9 @@ export function SpreadsheetEditorTool({ slug, input, messages }: ToolUiProps<Fil
   const [widthPanel, setWidthPanel] = useState<{ from: number; to: number; draft: string; invalid: boolean } | null>(null);
   const widthInputRef = useRef<HTMLInputElement>(null);
   const [finding, setFinding] = useState<{ query: string; replacement: string; matchCase: boolean; wholeCell: boolean; replacing: boolean } | null>(null);
-  const [colorPanel, setColorPanel] = useState<null | "color" | "fill">(null);
+  const [colorPanel, setColorPanel] = useState<null | "color" | "fill" | "border">(null);
+  const [borderLine, setBorderLine] = useState<BorderStyle>("thin");
+  const [borderColor, setBorderColor] = useState("");
   const [findNote, setFindNote] = useState<string | null>(null);
   const findRef = useRef<HTMLInputElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
@@ -393,7 +423,7 @@ export function SpreadsheetEditorTool({ slug, input, messages }: ToolUiProps<Fil
       }
       return { ...st, numFmt: changeDecimals(code, step) };
     });
-  const openColor = (kind: "color" | "fill") => {
+  const openColor = (kind: "color" | "fill" | "border") => {
     setSorting(null);
     setFinding(null);
     setWidthPanel(null);
@@ -402,6 +432,23 @@ export function SpreadsheetEditorTool({ slug, input, messages }: ToolUiProps<Fil
   const closeColor = () => {
     setColorPanel(null);
     focusGrid();
+  };
+  /** Draws the chosen line on the edges of the selection a border button names, or takes the borders away. */
+  const borderCells = (preset: BorderPreset) => {
+    const line = borderValue(borderLine, borderColor || null);
+    formatCells((st, r, c) => {
+      const next: CellStyle = { ...st };
+      if (preset === "none") for (const e of EDGES) delete next[e];
+      const on: Record<Edge, boolean> = {
+        borderTop: preset === "all" || ((preset === "outside" || preset === "top") && r === b.top),
+        borderBottom: preset === "all" || ((preset === "outside" || preset === "bottom") && r === b.bottom),
+        borderLeft: preset === "all" || ((preset === "outside" || preset === "left") && c === b.left),
+        borderRight: preset === "all" || ((preset === "outside" || preset === "right") && c === b.right),
+      };
+      for (const e of EDGES) if (on[e]) next[e] = line;
+      return next;
+    });
+    closeColor();
   };
   const colorCells = (kind: "color" | "fill", hex: string | null) => {
     formatCells((st) => {
@@ -913,6 +960,39 @@ export function SpreadsheetEditorTool({ slug, input, messages }: ToolUiProps<Fil
       />,
     );
   }
+  // Borders in view, each edge a line on the grid line (the same edge of two cells drawn twice in
+  // one place), above the fills; edges inside a merged range aren't drawn.
+  const borderEls: React.ReactNode[] = [];
+  for (let r = r0; r <= r1 && sheetStyles; r++) {
+    const line = sheetStyles[r];
+    if (!line) continue;
+    for (let c = c0; c <= Math.min(c1, line.length - 1); c++) {
+      const st = line[c];
+      if (!st || !(st.borderTop || st.borderBottom || st.borderLeft || st.borderRight)) continue;
+      const m = mergeOf(r, c);
+      for (const edge of EDGES) {
+        const v = parseBorder(st[edge]);
+        if (!v) continue;
+        if (m && ((edge === "borderTop" && r !== m.top) || (edge === "borderBottom" && r !== m.bottom) || (edge === "borderLeft" && c !== m.left) || (edge === "borderRight" && c !== m.right))) continue;
+        const { width, css } = borderCss(v.style);
+        const stroke = `${width}px ${css} #${v.color ?? "000000"}`;
+        const half = Math.floor(width / 2);
+        borderEls.push(
+          <div
+            key={`${edge}${r}-${c}`}
+            className="pointer-events-none absolute"
+            style={
+              edge === "borderTop" || edge === "borderBottom"
+                ? { top: (edge === "borderTop" ? r : r + 1) * ROW_H - half, left: lefts[c], width: colW(c), height: 0, borderTop: stroke }
+                : { left: lefts[edge === "borderLeft" ? c : c + 1]! - half, top: r * ROW_H, width: 0, height: ROW_H, borderLeft: stroke }
+            }
+            aria-hidden="true"
+            data-edge={`${cellName(r, c)}-${edge}`}
+          />,
+        );
+      }
+    }
+  }
   const drawCell = (r: number, c: number) => {
     const merged = mergeOf(r, c);
     // Cells covered by a merged range aren't drawn.
@@ -1140,6 +1220,9 @@ export function SpreadsheetEditorTool({ slug, input, messages }: ToolUiProps<Fil
           <button type="button" className={`btn min-h-9 min-w-9 px-2 ${colorPanel === "fill" ? "bg-accent-soft text-accent-text" : "btn-ghost"}`} aria-label={ui.fillColor} title={ui.fillColor} aria-expanded={colorPanel === "fill"} onClick={() => openColor("fill")} data-testid="sheet-fill-open">
             <PaintBucket size={16} aria-hidden="true" />
           </button>
+          <button type="button" className={`btn min-h-9 min-w-9 px-2 ${colorPanel === "border" ? "bg-accent-soft text-accent-text" : "btn-ghost"}`} aria-label={ui.borders} title={ui.borders} aria-expanded={colorPanel === "border"} onClick={() => openColor("border")} data-testid="sheet-border-open">
+            <Grid2x2 size={16} aria-hidden="true" />
+          </button>
           {(
             [
               ["left", ui.alignLeft, AlignLeft],
@@ -1213,7 +1296,49 @@ export function SpreadsheetEditorTool({ slug, input, messages }: ToolUiProps<Fil
             <span className="sr-only sm:hidden">{ui.sort}</span>
           </button>
         </div>
-        {colorPanel && (
+        {colorPanel === "border" && (
+          <div
+            className="flex flex-wrap items-center gap-1.5"
+            role="group"
+            aria-label={ui.borders}
+            onKeyDown={(e) => {
+              if (e.key === "Escape") closeColor();
+            }}
+            data-testid="sheet-border-panel"
+          >
+            <span className="mr-1 text-sm font-semibold">{ui.borders}</span>
+            {BORDER_PRESETS.map(([preset, key, Icon]) => (
+              <button key={preset} type="button" className="btn btn-secondary min-h-9 min-w-9 px-2" aria-label={ui[key]} title={ui[key]} onClick={() => borderCells(preset)} data-testid={`sheet-border-${preset}`}>
+                <Icon size={16} aria-hidden="true" />
+              </button>
+            ))}
+            <label className="ms-2 flex items-center gap-1.5 text-sm">
+              {ui.borderLine}
+              <select className="input min-h-9 w-auto py-1 text-sm" value={borderLine} onChange={(e) => setBorderLine(e.target.value as BorderStyle)} data-testid="sheet-border-line">
+                {BORDER_LINES.map(([style, key]) => (
+                  <option key={style} value={style}>
+                    {ui[key]}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="flex items-center gap-1.5 text-sm">
+              {ui.borderColor}
+              <select className="input min-h-9 w-auto py-1 text-sm" value={borderColor} onChange={(e) => setBorderColor(e.target.value)} data-testid="sheet-border-color">
+                <option value="">{ui.colorAuto}</option>
+                {TEXT_COLORS.map(([hex, name]) => (
+                  <option key={hex} value={hex}>
+                    {ui[name]}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <button type="button" className="btn btn-ghost ms-auto min-h-9 min-w-9 px-2" aria-label={ui.borderClose} title={ui.borderClose} onClick={closeColor} data-testid="sheet-border-close">
+              <X size={16} aria-hidden="true" />
+            </button>
+          </div>
+        )}
+        {(colorPanel === "color" || colorPanel === "fill") && (
           <div
             className="flex flex-wrap items-center gap-1.5"
             role="group"
@@ -1558,6 +1683,7 @@ export function SpreadsheetEditorTool({ slug, input, messages }: ToolUiProps<Fil
                   <div key={c0 + i} className="pointer-events-none absolute top-0 h-full w-px bg-[var(--color-border)]" style={{ left: lefts[c0 + i + 1]! - 1 }} aria-hidden="true" />
                 ))}
                 {fillEls}
+                {borderEls}
                 <div
                   className="pointer-events-none absolute border border-[var(--color-accent)] bg-[color-mix(in_srgb,var(--color-accent)_10%,transparent)]"
                   style={{ top: b.top * ROW_H, left: lefts[b.left], width: lefts[b.right + 1]! - lefts[b.left]!, height: (b.bottom - b.top + 1) * ROW_H }}

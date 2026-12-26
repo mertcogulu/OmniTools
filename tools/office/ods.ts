@@ -8,6 +8,7 @@
 import { zipSync } from "fflate";
 import { ToolError } from "@/lib/validation/errors";
 import { extractEntry, listZip, type ZipEntry } from "@/tools/archive/zip-reader";
+import { EDGES, odfBorder, odfBorderValue, type Edge } from "./cell-border";
 import { styleKey, tidyStyle, tidyStyles, type CellStyle, type StyleGrid } from "./cell-style";
 import { lengthToWidth, tidyWidths, widthToLength } from "./col-width";
 import { ordered, rowMerges, tidyMerges, type MergedRange } from "./merges";
@@ -82,6 +83,9 @@ function cellValue(cell: XNode): string {
 
 /** `widths`: also return the sheets' column widths (Sheet.widths). */
 /** A cell style's look from its OpenDocument properties, over what its parent style gave. */
+/** The OpenDocument attribute of each edge's border. */
+const ODF_EDGE: Record<Edge, string> = { borderTop: "fo:border-top", borderBottom: "fo:border-bottom", borderLeft: "fo:border-left", borderRight: "fo:border-right" };
+
 function cellLook(st: XNode, base: CellStyle, numberFormat: (name: string) => string | undefined): CellStyle {
   const out: CellStyle = { ...base };
   if (st.attrs["style:data-style-name"] !== undefined) out.numFmt = numberFormat(st.attrs["style:data-style-name"]);
@@ -100,6 +104,13 @@ function cellLook(st: XNode, base: CellStyle, numberFormat: (name: string) => st
       }
     } else if (p.name === "style:table-cell-properties") {
       if (a["fo:background-color"]) out.fill = cssColor(a["fo:background-color"]) ?? undefined;
+      // fo:border for all four edges, then each edge's own.
+      const all = odfBorder(a["fo:border"]);
+      if (all !== undefined) for (const e of EDGES) out[e] = all ?? undefined;
+      for (const e of EDGES) {
+        const line = odfBorder(a[ODF_EDGE[e]]);
+        if (line !== undefined) out[e] = line ?? undefined;
+      }
     } else if (p.name === "style:paragraph-properties" && a["fo:text-align"]) {
       const t = a["fo:text-align"];
       out.align = t === "start" || t === "left" ? "left" : t === "center" ? "center" : t === "end" || t === "right" ? "right" : undefined;
@@ -349,7 +360,10 @@ export function writeOds(sheets: Sheet[], o: WriteOdsOptions): Uint8Array {
       (look.underline ? ' style:text-underline-style="solid" style:text-underline-width="auto" style:text-underline-color="font-color"' : "") +
       (look.strike ? ' style:text-line-through-style="solid"' : "") +
       (look.color ? ` fo:color="#${look.color.toLowerCase()}"` : "");
-    const cell = (look.fill ? ` fo:background-color="#${look.fill.toLowerCase()}"` : "") + (look.align ? ' style:text-align-source="fix" style:repeat-content="false"' : "");
+    // Borders: one fo:border when the four edges are the same, else each edge's own.
+    const lines = EDGES.map((e) => odfBorderValue(look[e]));
+    const borders = lines.every((l) => l && l === lines[0]) ? ` fo:border="${lines[0]}"` : EDGES.map((e, i) => (lines[i] ? ` ${ODF_EDGE[e]}="${lines[i]}"` : "")).join("");
+    const cell = (look.fill ? ` fo:background-color="#${look.fill.toLowerCase()}"` : "") + borders + (look.align ? ' style:text-align-source="fix" style:repeat-content="false"' : "");
     return (
       `<style:style style:name="${name}" style:family="table-cell" style:parent-style-name="Default"${data ? ` style:data-style-name="${data}"` : ""}>` +
       (cell ? `<style:table-cell-properties${cell}/>` : "") +

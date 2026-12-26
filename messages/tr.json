@@ -22684,7 +22684,7 @@
         },
         {
           "q": "Biçimlendirme ne olacak?",
-          "a": "Kalın, italik, altı çizili, üstü çizili, yazı ve dolgu renkleri, hizalama ve sayı biçimleri (ondalık basamaklar, binlik ayırıcılar, yüzde, para birimi, bilimsel gösterim, tarihler ve saatler) gösterilir ve ızgaranın üstündeki düğmelerle (Ctrl+B, Ctrl+I ve Ctrl+U ile de) değiştirilebilir. Birleştir ve ortala, seçili hücreleri sol üstteki hücrenin içeriğini koruyarak tek hücrede birleştirir (Ctrl+Z gerisini geri getirir) ve birleştirilmiş hücreleri yeniden ayırır. Bunların hepsi XLSX ve ODS dosyalarından okunur ve onlara kaydedilir; sıraladığınızda ya da satır ve sütun eklediğinizde hücreleriyle birlikte taşınır; Excel'de olduğu gibi birleştirilmiş hücre içeren satırlar sıralanamaz. Biçimi olmayan bir tarih ya da saat yıl-ay-gün ve saat:dakika:saniye olarak gösterilir. Yazı tipleri ve boyutları, kenarlıklar, grafikler, resimler ve açıklamalar gösterilmez ve kaydedilmez: bunlara ihtiyacınız varsa özgün dosyayı saklayın."
+          "a": "Kalın, italik, altı çizili, üstü çizili, yazı ve dolgu renkleri, hizalama, kenarlıklar (renkli ince, orta, kalın, kesik, noktalı ya da çift çizgiler) ve sayı biçimleri (ondalık basamaklar, binlik ayırıcılar, yüzde, para birimi, bilimsel gösterim, tarihler ve saatler) gösterilir ve ızgaranın üstündeki düğmelerle (Ctrl+B, Ctrl+I ve Ctrl+U ile de) değiştirilebilir. Birleştir ve ortala, seçili hücreleri sol üstteki hücrenin içeriğini koruyarak tek hücrede birleştirir (Ctrl+Z gerisini geri getirir) ve birleştirilmiş hücreleri yeniden ayırır. Bunların hepsi XLSX ve ODS dosyalarından okunur ve onlara kaydedilir; sıraladığınızda ya da satır ve sütun eklediğinizde hücreleriyle birlikte taşınır; Excel'de olduğu gibi birleştirilmiş hücre içeren satırlar sıralanamaz. Biçimi olmayan bir tarih ya da saat yıl-ay-gün ve saat:dakika:saniye olarak gösterilir. Yazı tipleri ve boyutları, grafikler, resimler ve açıklamalar gösterilmez ve kaydedilmez: bunlara ihtiyacınız varsa özgün dosyayı saklayın."
         },
         {
           "q": "Dosya düzenleyicinin bilmediği bir işlev kullanıyorsa?",
@@ -22722,6 +22722,23 @@
         "fillColor": "Dolgu rengi",
         "colorAuto": "Otomatik",
         "noFill": "Dolgu yok",
+        "borders": "Kenarlıklar",
+        "borderAll": "Tüm kenarlıklar",
+        "borderOutside": "Dış kenarlıklar",
+        "borderTop": "Üst kenarlık",
+        "borderBottom": "Alt kenarlık",
+        "borderLeft": "Sol kenarlık",
+        "borderRight": "Sağ kenarlık",
+        "borderNone": "Kenarlık yok",
+        "borderLine": "Çizgi",
+        "borderColor": "Renk",
+        "borderClose": "Kenarlıkları kapat",
+        "lineThin": "İnce",
+        "lineMedium": "Orta",
+        "lineThick": "Kalın",
+        "lineDashed": "Kesik",
+        "lineDotted": "Noktalı",
+        "lineDouble": "Çift",
         "customColor": "Özel",
         "colorClose": "Renkleri kapat",
         "alignLeft": "Sola hizala",
@@ -22812,7 +22829,7 @@
         "fmtCsv": "CSV (.csv) — bu sayfanın değerleri",
         "download": "İndir",
         "limitXls": ".xls biçimi sayfa başına en fazla 65.536 satır, 256 sütun ve hücre başına 32.767 karakter tutar: fazlası dışarıda kalır. Her şeyi korumak için .xlsx seçin.",
-        "note": "Açılan dosyalardaki yazı tipleri, kenarlıklar, grafikler ve açıklamalar korunmaz: düzenleyici değerleri, formülleri, sütun genişliklerini, birleştirilmiş hücreleri ve değiştirebildiği biçimlendirmeyi korur.",
+        "note": "Açılan dosyalardaki yazı tipleri, grafikler ve açıklamalar korunmaz: düzenleyici değerleri, formülleri, sütun genişliklerini, birleştirilmiş hücreleri ve değiştirebildiği biçimlendirmeyi korur.",
         "functionsTitle": "Kullanabileceğiniz işlevler ({count})",
         "functionsHelp": "Formüller = ile başlar, örneğin =SUM({example}). Bağımsız değişkenler arasında virgül veya noktalı virgül kullanın.",
         "defaultName": "hesap-tablosu"

@@ -3371,3 +3371,28 @@ Before this, a title merged across a table showed in its first column and lost i
   written with the cells they cover as `table:covered-table-cell` (which were already read as empty).
   Ranges that overlap an earlier one or lie past the sheet's limits are dropped when reading.
 - XLS and CSV are saved without merged cells, and XLS files are read without them.
+
+## D-176 — Cell borders in the spreadsheet editor (2026-12-26)
+Cell borders are shown, can be drawn from a borders panel and are kept in XLSX and ODS files. Before
+this, the lines of tables and invoices were not shown and were lost on saving.
+
+- Model: each edge of a cell is its own style key (`borderTop`, `borderBottom`, `borderLeft`,
+  `borderRight`) holding one of Excel's 13 line styles with an optional colour ("thin", "medium
+  1F4E79"); black is the automatic colour and is kept without one (`tools/office/cell-border.ts`,
+  unit-tested). Borders are part of the cell style, so they move with sorting, inserting and fill, and
+  undo brings them back, like the other formatting.
+- Panel (one button beside the fill colour): all borders, outside borders, top, bottom, left, right
+  and no border, drawn in the chosen line (thin, medium, thick, dashed, dotted or double) and colour
+  (automatic or one of the text colours). Outside and the one-edge buttons draw on the selection's own
+  edges; no border takes away the selected cells' own edges. As in Excel, a line belongs to the cell
+  whose edge it is: a neighbour's edge on the same grid line is drawn too.
+- Drawing: each edge is a line on its grid line, above the fills, in a width (1, 2 or 3 pixels) and
+  CSS style close to Excel's (dash-dots as dashes, hair as dots); edges inside a merged range are not
+  drawn.
+- XLSX: `<borders>` read with theme and indexed colours, `start` and `end` as left and right (strict
+  files), diagonals left out; written as one border per combination of edges used.
+- ODS: `fo:border` and each edge's own attribute read (an edge's own one wins, `none` takes the line
+  away), with widths up to 1.25pt thin, up to 2.25pt medium and wider thick; written as one
+  `fo:border` when all four edges are the same. Dash-dots and hair lines are written as dashes and dots,
+  the styles every reader knows.
+- XLS and CSV are saved without borders, and XLS files are read without them.

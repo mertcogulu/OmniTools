@@ -10,6 +10,7 @@ import { zipSync } from "fflate";
 import { ToolError } from "@/lib/validation/errors";
 import { extractEntry, listZip, type ZipEntry } from "@/tools/archive/zip-reader";
 import { ooxmlColor, styleKey, tidyStyle, tidyStyles, type CellStyle, type StyleGrid } from "./cell-style";
+import { EDGES, ooxmlBorder, ooxmlBorderXml } from "./cell-border";
 import { roundWidth, tidyWidths } from "./col-width";
 import { parseRangeRef, rangeRef, tidyMerges, type MergedRange } from "./merges";
 import { BUILTIN_DATE_FORMATS, BUILTIN_FORMATS, isPlainDateCode } from "./num-format";
@@ -251,6 +252,17 @@ export function readXlsx(data: Uint8Array, o: ReadOptions = {}): XlsxBook {
           color: color && color !== "000000" ? color : undefined,
         };
       });
+      const borders = children(first(root, "borders"), "border").map((bd): CellStyle => {
+        const edge = (...names: string[]) => {
+          for (const name of names) {
+            const e = first(bd, name);
+            const line = e && ooxmlBorder(e.attrs.style, ooxmlColor(first(e, "color")?.attrs, theme));
+            if (line) return line;
+          }
+          return undefined;
+        };
+        return { borderTop: edge("top"), borderBottom: edge("bottom"), borderLeft: edge("left", "start"), borderRight: edge("right", "end") };
+      });
       const fills = children(first(root, "fills"), "fill").map((f) => {
         const p = first(f, "patternFill");
         return p && p.attrs.patternType === "solid" ? ooxmlColor(first(p, "fgColor")?.attrs, theme) : null;
@@ -263,7 +275,7 @@ export function readXlsx(data: Uint8Array, o: ReadOptions = {}): XlsxBook {
         const id = Number(xf.attrs.numFmtId ?? 0);
         const own = custom.get(id) ?? (dateStyle[i] ? BUILTIN_DATE_FORMATS[id] : BUILTIN_FORMATS[id]);
         const code = own && own !== "@" && !(dateStyle[i] && isPlainDateCode(own)) ? own : undefined;
-        xfStyle.push(tidyStyle({ ...fonts[Number(xf.attrs.fontId ?? 0)], fill: fills[Number(xf.attrs.fillId ?? 0)] ?? undefined, align, numFmt: code && code !== "@" ? code : undefined }));
+        xfStyle.push(tidyStyle({ ...fonts[Number(xf.attrs.fontId ?? 0)], ...borders[Number(xf.attrs.borderId ?? 0)], fill: fills[Number(xf.attrs.fillId ?? 0)] ?? undefined, align, numFmt: code && code !== "@" ? code : undefined }));
       });
     }
   }
@@ -481,6 +493,8 @@ export function writeXlsx(sheets: Sheet[], o: WriteXlsxOptions): Uint8Array {
   const fontIndex = new Map<string, number>();
   const fillXml: string[] = [];
   const fillIndex = new Map<string, number>();
+  const borderXml: string[] = [];
+  const borderIndex = new Map<string, number>();
   const xfXml: string[] = [];
   const xfIndex = new Map<string, number>();
   // Number formats: built-in codes by their id, others from 167 on (164–166 are the date formats).
@@ -516,12 +530,21 @@ export function writeXlsx(sheets: Sheet[], o: WriteXlsxOptions): Uint8Array {
         fillXml.push(`<fill><patternFill patternType="solid"><fgColor rgb="FF${st.fill}"/><bgColor indexed="64"/></patternFill></fill>`);
       }
     }
+    const borderKey = EDGES.map((e) => st[e] ?? "").join("|");
+    let border = 0;
+    if (borderKey !== "|||") {
+      border = borderIndex.get(borderKey) ?? 1 + borderXml.length;
+      if (!borderIndex.has(borderKey)) {
+        borderIndex.set(borderKey, border);
+        borderXml.push(`<border>${ooxmlBorderXml("left", st.borderLeft)}${ooxmlBorderXml("right", st.borderRight)}${ooxmlBorderXml("top", st.borderTop)}${ooxmlBorderXml("bottom", st.borderBottom)}<diagonal/></border>`);
+      }
+    }
     // The style's format, else a date's year-month-day.
     const numFmt = st.numFmt ? numFmtId(st.numFmt) : base >= 2 ? ([0, 0, 164, 165, 166][base] ?? 0) : 0;
     const i = 5 + xfXml.length;
     xfIndex.set(key, i);
-    const apply = `${numFmt ? ' applyNumberFormat="1"' : ""}${font ? ' applyFont="1"' : ""}${fill ? ' applyFill="1"' : ""}`;
-    xfXml.push(`<xf numFmtId="${numFmt}" fontId="${font}" fillId="${fill}" borderId="0" xfId="0"${apply}${st.align ? ` applyAlignment="1"><alignment horizontal="${st.align}"/></xf>` : "/>"}`);
+    const apply = `${numFmt ? ' applyNumberFormat="1"' : ""}${font ? ' applyFont="1"' : ""}${fill ? ' applyFill="1"' : ""}${border ? ' applyBorder="1"' : ""}`;
+    xfXml.push(`<xf numFmtId="${numFmt}" fontId="${font}" fillId="${fill}" borderId="${border}" xfId="0"${apply}${st.align ? ` applyAlignment="1"><alignment horizontal="${st.align}"/></xf>` : "/>"}`);
     return i;
   };
   const sAttr = (base: number, style: CellStyle | undefined) => {
@@ -602,7 +625,7 @@ export function writeXlsx(sheets: Sheet[], o: WriteXlsxOptions): Uint8Array {
     "xl/_rels/workbook.xml.rels": `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((_, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join("")}<Relationship Id="rId${sheets.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/><Relationship Id="rId${sheets.length + 2}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/sharedStrings" Target="sharedStrings.xml"/></Relationships>`,
     "xl/styles.xml": `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="${3 + numFmtXml.length}"><numFmt numFmtId="164" formatCode="yyyy\\-mm\\-dd"/><numFmt numFmtId="165" formatCode="yyyy\\-mm\\-dd\\ hh:mm:ss"/><numFmt numFmtId="166" formatCode="[hh]:mm:ss"/>${numFmtXml.join("")}</numFmts><fonts count="${2 + fontXml.length}"><font><sz val="11"/><name val="Calibri"/><family val="2"/></font><font><b/><sz val="11"/><name val="Calibri"/><family val="2"/></font>${fontXml.join("")}</fonts><fills count="${2 + fillXml.length}"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>${fillXml.join("")}</fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="${5 + xfXml.length}"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="165" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="166" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>${xfXml.join("")}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`,
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="${3 + numFmtXml.length}"><numFmt numFmtId="164" formatCode="yyyy\\-mm\\-dd"/><numFmt numFmtId="165" formatCode="yyyy\\-mm\\-dd\\ hh:mm:ss"/><numFmt numFmtId="166" formatCode="[hh]:mm:ss"/>${numFmtXml.join("")}</numFmts><fonts count="${2 + fontXml.length}"><font><sz val="11"/><name val="Calibri"/><family val="2"/></font><font><b/><sz val="11"/><name val="Calibri"/><family val="2"/></font>${fontXml.join("")}</fonts><fills count="${2 + fillXml.length}"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>${fillXml.join("")}</fills><borders count="${1 + borderXml.length}"><border><left/><right/><top/><bottom/><diagonal/></border>${borderXml.join("")}</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="${5 + xfXml.length}"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="165" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="166" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>${xfXml.join("")}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`,
   };
   // Built last: the shared strings are collected while writing the sheets.
   files["xl/sharedStrings.xml"] = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
