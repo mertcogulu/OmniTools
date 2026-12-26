@@ -22528,7 +22528,7 @@
         },
         {
           "q": "What is kept from the files I open?",
-          "a": "Text, headings, bold, italic and the other text styles, links, lists, alignment, tables and PNG, JPEG or GIF pictures. Fonts, colours, sizes, headers and footers, footnotes, comments, tracked changes, text boxes and page layout are not shown and are not saved, so keep the original if you need them."
+          "a": "Text, headings, bold, italic and the other text styles, text colours and highlights, links, lists, alignment, tables and PNG, JPEG or GIF pictures. Fonts, sizes, headers and footers, footnotes, comments, tracked changes, text boxes and page layout are not shown and are not saved, so keep the original if you need them."
         },
         {
           "q": "Which formats can I save?",
@@ -22536,7 +22536,7 @@
         },
         {
           "q": "Can I paste from Word or a web page?",
-          "a": "Yes. Pasted text keeps its headings, styles, lists, links, tables and pictures, and everything the document can't hold (colours, fonts, scripts) is left out, so the page shows what will be saved."
+          "a": "Yes. Pasted text keeps its headings, styles, text colours and highlights, lists, links, tables and pictures, and everything the document can't hold (fonts, sizes, scripts) is left out, so the page shows what will be saved."
         },
         {
           "q": "Is my work saved if I close the page?",
@@ -22636,7 +22636,7 @@
         "size": "Text size",
         "points": "{size} pt",
         "download": "Download",
-        "note": "The page shows what the file will hold: one font and size for the whole document, without colours, headers and footers, footnotes or comments.",
+        "note": "The page shows what the file will hold: one font and size for the whole document, without headers and footers, footnotes or comments.",
         "defaultName": "document"
       }
     },

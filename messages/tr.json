@@ -22528,7 +22528,7 @@
         },
         {
           "q": "Açtığım dosyalardan neler korunur?",
-          "a": "Metin, başlıklar, kalın, italik ve diğer yazı biçimleri, bağlantılar, listeler, hizalama, tablolar ve PNG, JPEG veya GIF resimler. Yazı tipleri, renkler, boyutlar, üst ve alt bilgiler, dipnotlar, yorumlar, izlenen değişiklikler, metin kutuları ve sayfa düzeni gösterilmez ve kaydedilmez; bunlara ihtiyacınız varsa özgün dosyayı saklayın."
+          "a": "Metin, başlıklar, kalın, italik ve diğer yazı biçimleri, yazı renkleri ve vurgular, bağlantılar, listeler, hizalama, tablolar ve PNG, JPEG veya GIF resimler. Yazı tipleri, boyutlar, üst ve alt bilgiler, dipnotlar, yorumlar, izlenen değişiklikler, metin kutuları ve sayfa düzeni gösterilmez ve kaydedilmez; bunlara ihtiyacınız varsa özgün dosyayı saklayın."
         },
         {
           "q": "Hangi biçimlerde kaydedebilirim?",
@@ -22536,7 +22536,7 @@
         },
         {
           "q": "Word'den veya bir web sayfasından yapıştırabilir miyim?",
-          "a": "Evet. Yapıştırılan metin başlıklarını, biçimlerini, listelerini, bağlantılarını, tablolarını ve resimlerini korur; belgenin tutamadığı her şey (renkler, yazı tipleri, betikler) dışarıda kalır, böylece sayfa kaydedilecek olanı gösterir."
+          "a": "Evet. Yapıştırılan metin başlıklarını, biçimlerini, yazı renklerini ve vurgularını, listelerini, bağlantılarını, tablolarını ve resimlerini korur; belgenin tutamadığı her şey (yazı tipleri, boyutlar, betikler) dışarıda kalır, böylece sayfa kaydedilecek olanı gösterir."
         },
         {
           "q": "Sayfayı kapatırsam çalışmam kaydedilir mi?",
@@ -22636,7 +22636,7 @@
         "size": "Yazı boyutu",
         "points": "{size} pt",
         "download": "İndir",
-        "note": "Sayfa, dosyanın içereceğini gösterir: tüm belge için tek yazı tipi ve boyut; renkler, üst ve alt bilgiler, dipnotlar ve yorumlar olmadan.",
+        "note": "Sayfa, dosyanın içereceğini gösterir: tüm belge için tek yazı tipi ve boyut; üst ve alt bilgiler, dipnotlar ve yorumlar olmadan.",
         "defaultName": "belge"
       }
     },
