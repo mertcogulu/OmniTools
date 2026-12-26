@@ -18,6 +18,7 @@ const PDF_OUT: ToolDefinition["output"] = { type: "file", mimeType: "application
 const PAGE_ENGINE: ToolDefinition["engine"] = { library: "pdf-lib 1.17.1 · PDF.js 6.5 (previews)", license: "MIT · Apache-2.0", worker: true };
 const PDFJS_ENGINE: ToolDefinition["engine"] = { library: "PDF.js 6.5", license: "Apache-2.0", worker: true };
 const IMAGE_ENGINE: ToolDefinition["engine"] = { library: "pdf-lib 1.17.1", license: "MIT", worker: true };
+const LAYOUT_ENGINE: ToolDefinition["engine"] = { library: "PDF.js 6.5 · Tulyra layout rebuilder, DOCX writer and EPUB packager · fflate 0.8.4", license: "Apache-2.0 · Own code (project license) · MIT", worker: false };
 const CRYPT_ENGINE: ToolDefinition["engine"] = { library: "pdf-lib 1.17.1 · Web Crypto API · MD5/RC4", license: "MIT", worker: true };
 const imageInput = (kind: "jpeg" | "png"): ToolDefinition["input"] => ({
   type: "files",
@@ -656,6 +657,48 @@ export const TOOLS: readonly ToolDefinition[] = [
     engine: { library: "pdf-lib 1.17.1 · Canvas API", license: "MIT · Web standard", worker: true },
     related: ["png-to-pdf", "jpg-to-pdf", "webp-to-jpg", "merge-pdf"],
     tests: ["tests/unit/images-to-pdf.engine.test.ts", "tests/e2e/webp-to-pdf.spec.ts"],
+  },
+  {
+    id: "T041",
+    slug: "pdf-to-word",
+    category: "pdf-conversion",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/pdf-to-doc.spec.ts
+    icon: "FileText",
+    input: SINGLE_PDF,
+    output: { type: "file", mimeType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", extension: ".docx" },
+    engine: LAYOUT_ENGINE,
+    related: ["pdf-to-text", "pdf-to-html", "pdf-to-epub", "docx-to-html"],
+    tests: ["tests/unit/pdf-layout.test.ts", "tests/e2e/pdf-to-doc.spec.ts"],
+  },
+  {
+    id: "T044",
+    slug: "pdf-to-html",
+    category: "pdf-conversion",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/pdf-to-doc.spec.ts
+    icon: "FileCode",
+    input: SINGLE_PDF,
+    output: { type: "file", mimeType: "text/html", extension: ".html" },
+    engine: LAYOUT_ENGINE,
+    related: ["pdf-to-word", "pdf-to-text", "pdf-to-epub", "docx-to-html"],
+    tests: ["tests/unit/pdf-layout.test.ts", "tests/e2e/pdf-to-doc.spec.ts"],
+  },
+  {
+    id: "T050",
+    slug: "pdf-to-epub",
+    category: "pdf-conversion",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/pdf-to-doc.spec.ts
+    icon: "BookOpenText",
+    input: SINGLE_PDF,
+    output: { type: "file", mimeType: "application/epub+zip", extension: ".epub" },
+    engine: LAYOUT_ENGINE,
+    related: ["pdf-to-word", "pdf-to-html", "epub-to-html", "mobi-to-epub"],
+    tests: ["tests/unit/pdf-layout.test.ts", "tests/e2e/pdf-to-doc.spec.ts"],
   },
   {
     id: "T051",
