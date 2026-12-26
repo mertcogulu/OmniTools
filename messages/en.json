@@ -24865,6 +24865,84 @@
         "eventPlace": "Location",
         "saveEvent": "Save event (.ics)"
       }
+    },
+    "barcode-reader": {
+      "name": "Barcode reader",
+      "short": "Read EAN, UPC, Code 128, Code 39 and other barcodes from a picture.",
+      "metaTitle": "Barcode reader — scan EAN, UPC and Code 128 barcodes from images, free and private",
+      "metaDescription": "Read barcodes from photos, screenshots and pasted images in your browser: EAN-13, UPC-A, EAN-8, UPC-E, Code 128, GS1-128, Code 39, ITF-14 and Codabar. Nothing is uploaded.",
+      "keywords": [
+        "barcode reader",
+        "scan barcode from image",
+        "barcode scanner online",
+        "ean barcode reader",
+        "read barcode from photo"
+      ],
+      "howTo": [
+        "Drop or choose a picture with a barcode, or paste a screenshot (Ctrl+V or ⌘V).",
+        "See each barcode found: its type and the number or text it holds, marked on the picture.",
+        "Copy the number, for example to look up a product or a book."
+      ],
+      "faq": [
+        {
+          "q": "Is my picture uploaded?",
+          "a": "No. The picture is read and the barcodes are decoded by this page on your device; nothing is sent anywhere, and it works offline once loaded."
+        },
+        {
+          "q": "Which barcodes does it read?",
+          "a": "EAN-13, UPC-A, EAN-8 and UPC-E (products and books), Code 128 and GS1-128 (shipping and logistics), Code 39, Interleaved 2 of 5 and ITF-14 (cartons) and Codabar (libraries). QR codes have their own reader."
+        },
+        {
+          "q": "Can it read several barcodes at once?",
+          "a": "Yes. Every barcode it finds in the picture is listed and numbered on the picture, turned at any angle."
+        },
+        {
+          "q": "Can it use my camera?",
+          "a": "No. This site doesn't ask for camera access. Take a photo or a screenshot and open it here instead."
+        },
+        {
+          "q": "Why isn't the barcode found?",
+          "a": "Blurred, very small or cut-off barcodes, and ones photographed at a steep angle, can't always be read. Fill more of the picture with the barcode, keep it sharp and straight, and include the light margins on both sides."
+        },
+        {
+          "q": "Does it look up the product?",
+          "a": "No. The page only reads the number; it never sends it anywhere. You can copy it and search for it yourself."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Drop a picture with a barcode here",
+        "addFile": "Choose picture",
+        "hint": "PNG, JPG, WebP, GIF or BMP, up to 50 MB. You can also paste a screenshot.",
+        "pasteNote": "Tip: copy a screenshot and paste it on this page (Ctrl+V or ⌘V).",
+        "pasted": "Pasted image",
+        "reading": "Reading barcodes…",
+        "imageAlt": "Picture: {name}",
+        "notImage": "{name} isn't a picture this browser can open.",
+        "foundOne": "1 barcode found",
+        "foundMany": "{count} barcodes found",
+        "copyText": "Copy",
+        "noneTitle": "No barcode could be read in this picture.",
+        "noneTip1": "Fill more of the picture with the barcode, or use a sharper photo.",
+        "noneTip2": "Take it straight on, in even light, with the whole barcode and its light margins in view.",
+        "noneTip3": "Very small, creased or damaged barcodes may not be readable.",
+        "noneQr": "Looking for a QR code?",
+        "qrLink": "Use the QR code reader.",
+        "note_isbn": "A book number (ISBN-13).",
+        "note_issn": "A periodical number (ISSN).",
+        "note_upce": "Short form of UPC-A {upca}.",
+        "note_itf14": "A carton number (GTIN-14) with a valid check digit.",
+        "note_gs1": "GS1 data; ␝ marks a field separator.",
+        "fmt_ean13": "EAN-13",
+        "fmt_upca": "UPC-A",
+        "fmt_ean8": "EAN-8",
+        "fmt_upce": "UPC-E",
+        "fmt_code128": "Code 128",
+        "fmt_gs1128": "GS1-128",
+        "fmt_code39": "Code 39",
+        "fmt_itf": "Interleaved 2 of 5 (ITF)",
+        "fmt_itf14": "ITF-14",
+        "fmt_codabar": "Codabar"
+      }
     }
   }
 }

@@ -417,6 +417,7 @@ const loaders = {
   "code-128-barcode-generator": dynamic(() => import("./qr/BarcodeTool").then((m) => m.Code128BarcodeTool), { ssr: false, loading: () => <ToolLoading /> }),
   "qr-code-generator": dynamic(() => import("./qr/QrTool").then((m) => m.QrTool), { ssr: false, loading: () => <ToolLoading /> }),
   "qr-code-reader": dynamic(() => import("./qr/QrReaderTool").then((m) => m.QrReaderTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "barcode-reader": dynamic(() => import("./qr/BarcodeReaderTool").then((m) => m.BarcodeReaderTool), { ssr: false, loading: () => <ToolLoading /> }),
   "wi-fi-qr-generator": dynamic(() => import("./qr/QrTool").then((m) => m.WifiQrTool), { ssr: false, loading: () => <ToolLoading /> }),
   "vcard-qr-generator": dynamic(() => import("./qr/QrTool").then((m) => m.VCardQrTool), { ssr: false, loading: () => <ToolLoading /> }),
   "email-qr-generator": dynamic(() => import("./qr/QrTool").then((m) => m.EmailQrTool), { ssr: false, loading: () => <ToolLoading /> }),

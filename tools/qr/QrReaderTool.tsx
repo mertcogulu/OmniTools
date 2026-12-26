@@ -13,11 +13,11 @@ import { format, formatBytes } from "@/lib/i18n/format";
 import type { FileInputSpec } from "@/lib/registry/types";
 import { recordRecent } from "@/lib/storage/local-prefs";
 import { sanitizeFileName } from "@/lib/validation/files";
-import { MAX_INPUT_PIXELS } from "@/tools/image/shared/geometry";
 import { CopyButton } from "@/tools/math/fields";
 import type { ToolUiProps } from "@/tools/types";
 import { classify, type QrContent } from "./qr-content";
-import { decodeQr, toLuma, type QrFound } from "./qr-decode";
+import { decodeQr, type QrFound } from "./qr-decode";
+import { readPicture, saveText as save, usePastedImage } from "./scan-image";
 
 type Ui = Record<string, string>;
 
@@ -27,15 +27,6 @@ interface Scan {
   width: number;
   height: number;
   found: QrFound | null;
-}
-
-function save(text: string, name: string, mime: string) {
-  const url = URL.createObjectURL(new Blob([text], { type: mime }));
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = name;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 function Field({ label, value, copy, testId }: { label: string; value: string; copy?: boolean; testId?: string }) {
@@ -156,28 +147,12 @@ export function QrReaderTool({ slug, input, messages }: ToolUiProps<FileInputSpe
       if (f.size > input.maxFileBytes) return setError(format(common.errors.file_too_large, { size: formatBytes(input.maxFileBytes, locale) }));
       setBusy(true);
       try {
-        let bitmap: ImageBitmap;
-        try {
-          bitmap = await createImageBitmap(f, { imageOrientation: "from-image" });
-        } catch {
-          return setError(format(ui.notImage!, { name: f.name || ui.pasted! }));
-        }
-        const { width, height } = bitmap;
-        if (width * height > MAX_INPUT_PIXELS) {
-          bitmap.close();
-          return setError(common.errors.image_too_large);
-        }
-        const canvas = document.createElement("canvas");
-        canvas.width = width;
-        canvas.height = height;
-        const ctx = canvas.getContext("2d", { willReadFrequently: true })!;
-        ctx.fillStyle = "#fff";
-        ctx.fillRect(0, 0, width, height);
-        ctx.drawImage(bitmap, 0, 0);
-        bitmap.close();
+        const pixels = await readPicture(f);
+        if ("error" in pixels) return setError(pixels.error === "too_large" ? common.errors.image_too_large : format(ui.notImage!, { name: f.name || ui.pasted! }));
+        const { width, height } = pixels.luma;
         // Let the "reading" note paint before the work starts.
         await new Promise((r) => setTimeout(r, 0));
-        const found = decodeQr(toLuma(ctx.getImageData(0, 0, width, height).data, width, height));
+        const found = decodeQr(pixels.luma);
         setScan({ name: f.name || ui.pasted!, url: URL.createObjectURL(f), width, height, found });
         recordRecent(slug);
       } finally {
@@ -193,18 +168,7 @@ export function QrReaderTool({ slug, input, messages }: ToolUiProps<FileInputSpe
   }, [slug, load]);
 
   // An image pasted anywhere on the page (a screenshot, a copied picture) is read too.
-  useEffect(() => {
-    const onPaste = (e: ClipboardEvent) => {
-      const target = e.target as HTMLElement | null;
-      if (target?.closest("input, textarea, [contenteditable=true]")) return;
-      const file = Array.from(e.clipboardData?.files ?? []).find((x) => x.type.startsWith("image/"));
-      if (!file) return;
-      e.preventDefault();
-      void load(file);
-    };
-    window.addEventListener("paste", onPaste);
-    return () => window.removeEventListener("paste", onPaste);
-  }, [load]);
+  usePastedImage(useCallback((file: File) => void load(file), [load]));
 
   const found = scan?.found ?? null;
   const content = useMemo(() => (found ? classify(found.text) : null), [found]);
