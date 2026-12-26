@@ -35,7 +35,7 @@ function sameFtyp(m: IsoMovie, container: "mp4" | "mov"): Uint8Array {
   return container === "mov" ? ftypBox("qt  ", 0, ["qt  "]) : isoFtyp(m.tracks);
 }
 
-function isoFtyp(tracks: IsoTrack[]): Uint8Array {
+export function isoFtyp(tracks: IsoTrack[]): Uint8Array {
   const brands = ["isom", "iso2", "mp41"];
   if (tracks.some((t) => t.format === "avc1" || t.format === "avc3")) brands.push("avc1");
   return ftypBox("isom", 0x200, brands);

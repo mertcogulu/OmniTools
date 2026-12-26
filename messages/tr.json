@@ -23740,6 +23740,125 @@
           "misc": "Veri"
         }
       }
+    },
+    "mkv-to-mp4": {
+      "name": "MKV'den MP4'e",
+      "short": "MKV veya WebM videoyu, biçimleri uygunsa yeniden kodlamadan MP4'e dönüştürün.",
+      "metaTitle": "MKV'den MP4'e — yeniden kodlamadan dönüştür, ücretsiz ve gizli",
+      "metaDescription": "H.264, HEVC, AV1 veya VP9 içeren MKV ve WebM videolarını tarayıcınızda MP4'e dönüştürün. Görüntü ve ses olduğu gibi kopyalanır: kalite kaybı yok, hiçbir şey yüklenmez.",
+      "keywords": [
+        "mkv mp4 dönüştürme",
+        "mkv'yi mp4'e çevir",
+        "mkv dönüştürücü",
+        "matroska mp4",
+        "webm h264 mp4"
+      ],
+      "howTo": [
+        "Bir MKV (veya WebM) video seçin.",
+        "Dönüştürün: MP4'ün taşıyabildiği her görüntü ve ses izi aktarılır.",
+        "MP4 dosyasını indirin."
+      ],
+      "faq": [
+        {
+          "q": "Videom yükleniyor mu?",
+          "a": "Hayır. Dosyayı tarayıcınız cihazınızda yeniden yazar; hiçbir şey bir yere gönderilmez ve sayfa yüklendikten sonra çevrimdışı da çalışır."
+        },
+        {
+          "q": "Video yeniden kodlanıyor mu?",
+          "a": "Hayır. H.264, HEVC (H.265), AV1 ve VP9 görüntü ile AAC, Opus, FLAC, MP3, AC-3 ve E-AC-3 ses MP4'e olduğu gibi taşınır; bu yüzden kayıp olmaz ve saniyeler sürer."
+        },
+        {
+          "q": "MP4'e ne giremez?",
+          "a": "VP8 görüntü, Vorbis ve DTS ses ile altyazı izlerinin dönüştürülmeden MP4'te yeri yoktur: bu izler dışarıda bırakılır ve sonuçta listelenir. Görüntüsü VP8 olan dosyalar (WebM kayıtlarında yaygındır) kabul edilmez."
+        },
+        {
+          "q": "Chrome ekran kayıtlarıyla çalışır mı?",
+          "a": "Evet. Chrome, H.264'ü MKV ve WebM'e MP4'ün olduğu gibi kabul etmediği bir biçimde kaydeder (başlangıç kodları, ayarlar akışın içinde); araç yalnızca bu çerçevelemeyi yeniden yazar, görüntüye dokunmaz."
+        },
+        {
+          "q": "Bölümler, ekler ve etiketler ne olur?",
+          "a": "Bölümler, ekli yazı tipleri ve Matroska etiketleri aktarılmaz. İşaretini kaldırmadığınız sürece kayıt tarihi korunur."
+        }
+      ],
+      "ui": {
+        "hint": "Tek bir MKV veya WebM video; cihazınızda okunur.",
+        "wrongContainer": "Bu bir MKV veya WebM dosyası değil. Bir MKV video seçin.",
+        "what": "Görüntü ve ses olduğu gibi bir MP4 dosyasına taşınır.",
+        "run": "MP4 biçimine dönüştür",
+        "leftTitle": "Dışarıda bırakıldı",
+        "reasons": {
+          "codec": "{kind} ({codec}): MP4 bu biçimi taşıyamaz",
+          "data": "{kind} ({codec}): görüntü ya da ses izi değil"
+        },
+        "kinds": {
+          "video": "Görüntü",
+          "audio": "Ses",
+          "subtitle": "Altyazı",
+          "misc": "Veri"
+        },
+        "keepDate": "Kayıt tarihini koru",
+        "keepDateHint": "Tarihi çıkarmak için işareti kaldırın."
+      }
+    },
+    "mp4-to-mkv": {
+      "name": "MP4'ten MKV'ye",
+      "short": "MP4 veya MOV dosyasının görüntüsünü ve sesini yeniden kodlamadan MKV'ye taşıyın.",
+      "metaTitle": "MP4'ten MKV'ye — yeniden kodlamadan dönüştür, ücretsiz ve gizli",
+      "metaDescription": "MP4 ve MOV videolarını tarayıcınızda MKV'ye (Matroska) dönüştürün. Görüntü ve ses olduğu gibi kopyalanır: kalite kaybı yok, hiçbir şey yüklenmez.",
+      "keywords": [
+        "mp4 mkv dönüştürme",
+        "mp4'ü mkv'ye çevir",
+        "mov mkv dönüştür",
+        "matroska dönüştürücü",
+        "mp4 mkv remux"
+      ],
+      "howTo": [
+        "Bir MP4 veya MOV video seçin.",
+        "Dönüştürün: her görüntü ve ses izi Matroska'ya taşınır.",
+        "MKV dosyasını indirin."
+      ],
+      "faq": [
+        {
+          "q": "Videom yükleniyor mu?",
+          "a": "Hayır. Dosyayı tarayıcınız cihazınızda yeniden yazar; hiçbir şey bir yere gönderilmez ve sayfa yüklendikten sonra çevrimdışı da çalışır."
+        },
+        {
+          "q": "Video yeniden kodlanıyor mu?",
+          "a": "Hayır. H.264, HEVC, AV1 ve VP9 görüntü ile AAC, Opus, FLAC, ALAC, MP3, AC-3 ve E-AC-3 ses olduğu gibi kopyalanır; B-karelerin zamanlaması korunur."
+        },
+        {
+          "q": "Neler dışarıda kalır?",
+          "a": "Zaman kodu ve meta veri izleri, MP4'ün kendi metin altyazıları ve sıkıştırılmamış PCM ses. Sonuç, dışarıda kalan her şeyi listeler."
+        },
+        {
+          "q": "Döndürme ayarı korunur mu?",
+          "a": "MKV'de oynatıcıların uyduğu bir döndürme ayarı yoktur. MP4, telefon videolarında sık olduğu gibi döndürülmüş gösterilecek şekilde işaretliyse MKV döndürülmeden oynar ve sonuç sizi uyarır."
+        },
+        {
+          "q": "Etiketler korunur mu?",
+          "a": "İşaretini kaldırmadığınız sürece kayıt tarihi korunur. Konum ve diğer MP4 etiketlerinin MKV'de karşılığı yoktur, aktarılmazlar."
+        }
+      ],
+      "ui": {
+        "hint": "Tek bir MP4 veya MOV video; cihazınızda okunur.",
+        "wrongContainer": "Bu bir MP4 veya MOV dosyası değil. Bir MP4 video seçin.",
+        "what": "Görüntü ve ses olduğu gibi bir MKV dosyasına taşınır.",
+        "run": "MKV biçimine dönüştür",
+        "leftTitle": "Dışarıda bırakıldı",
+        "reasons": {
+          "codec": "{kind} ({codec}): bu araç bu biçimi MKV'ye taşıyamaz",
+          "data": "{kind} ({codec}): bir veri izi (zaman kodu ya da meta veri)"
+        },
+        "kinds": {
+          "video": "Görüntü",
+          "audio": "Ses",
+          "subtitle": "Altyazı",
+          "misc": "Veri"
+        },
+        "keepDate": "Kayıt tarihini koru",
+        "keepDateHint": "Tarihi çıkarmak için işareti kaldırın.",
+        "rotationLost": "Bu video {deg}° döndürülmüş gösterilecek şekilde işaretli. MKV'de böyle bir ayar yok, bu yüzden oynatıcılar onu döndürmeden gösterecek."
+      }
     }
   }
 }

@@ -33,3 +33,4 @@ JPEG and PNG fixtures are written by the small encoders in `scripts/lib/image-en
 | `video/clip-tagged.mov` | `clip-h264-aac.mp4` with phone-style QuickTime metadata added by AVFoundation (`scripts/video-fixture-tags.swift`): location +41.0082+028.9784+039.000, make Apple, model iPhone 15 Pro, software 18.2, a creation date and a title. All values are invented. |
 | `video/clip-keys.webm` | The same clip recorded with a keyframe every half second (MediaRecorder `videoKeyFrameIntervalDuration: 500`), for cutting at keyframes. |
 | `video/clip-gop.mp4` | `clip-h264-aac.mp4` re-encoded by AVFoundation as H.264 High profile with B-frames and a keyframe every 15 frames (`scripts/video-fixture-gop.swift`): composition offsets, an edit list and an AAC edit that trims encoder padding, like phone videos. |
+| `video/clip-vp9-opus.webm` | The same clip recorded by MediaRecorder as VP9 and Opus, codecs MP4 can also hold, for moving tracks between MKV and MP4. |

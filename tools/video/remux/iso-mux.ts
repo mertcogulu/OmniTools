@@ -3,7 +3,7 @@
  * playing before it is fully downloaded) and an mdat made of byte ranges of the source file.
  * Sample data is never decoded or copied into memory; the output Blob references the source.
  */
-import { blobOf, Ranges, Writer } from "./bytes";
+import { blobOf, Pieces, Writer } from "./bytes";
 import type { IsoMovie, IsoTrack, Samples } from "./iso-demux";
 
 export interface MuxTrack {
@@ -15,6 +15,8 @@ export interface MuxTrack {
   mediaTime: number;
   duration: number;
   matrix?: Uint8Array;
+  /** Writes sample `i` when its bytes are not one range of the source (sizes already final). */
+  pieces?: (i: number, out: Pieces) => void;
 }
 
 export interface MuxOptions {
@@ -43,7 +45,7 @@ export function ftypBox(major: string, minor: number, compatible: string[]): Uin
 
 export function muxIso(source: Blob, tracks: MuxTrack[], opts: MuxOptions): Blob {
   // Interleave by source position, keeping each track in decode order.
-  const ranges = new Ranges();
+  const data = new Pieces();
   const chunks = tracks.map(() => ({ offsets: [] as number[], counts: [] as number[] }));
   const next = tracks.map(() => 0);
   let lastTrack = -1;
@@ -58,15 +60,17 @@ export function muxIso(source: Blob, tracks: MuxTrack[], opts: MuxOptions): Blob
     const i = next[pick]++;
     const c = chunks[pick];
     if (pick !== lastTrack || c.counts[c.counts.length - 1] >= MAX_CHUNK) {
-      c.offsets.push(ranges.total);
+      c.offsets.push(data.total);
       c.counts.push(0);
     }
     c.counts[c.counts.length - 1]++;
-    ranges.add(s.offset[i], s.offset[i] + s.size[i]);
+    const t = tracks[pick];
+    if (t.pieces) t.pieces(i, data);
+    else data.range(s.offset[i], s.offset[i] + s.size[i]);
     lastTrack = pick;
   }
 
-  const dataSize = ranges.total;
+  const dataSize = data.total;
   const large = dataSize + 8 > 0xffffffff;
   const mdatHeader = new Writer();
   if (large) mdatHeader.u32(1).ascii("mdat").u64(dataSize + 16);
@@ -82,7 +86,7 @@ export function muxIso(source: Blob, tracks: MuxTrack[], opts: MuxOptions): Blob
     base = opts.ftyp.length + moov.length + header.length;
   }
   moov = buildMoov(tracks, chunks, base, co64, opts);
-  return blobOf([opts.ftyp, moov, header, ...ranges.list.map(([a, b]) => source.slice(a, b))], opts.type);
+  return blobOf([opts.ftyp, moov, header, ...data.parts(source)], opts.type);
 }
 
 function buildMoov(tracks: MuxTrack[], chunks: { offsets: number[]; counts: number[] }[], base: number, co64: boolean, opts: MuxOptions): Uint8Array {

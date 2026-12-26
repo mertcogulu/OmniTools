@@ -109,6 +109,26 @@ export class Ranges {
   }
 }
 
+/** Output bytes made of source ranges (merged where they touch) with new bytes between them. */
+export class Pieces {
+  private items: ([number, number] | Uint8Array)[] = [];
+  total = 0;
+  range(start: number, end: number) {
+    if (end <= start) return;
+    const last = this.items[this.items.length - 1];
+    if (last && !(last instanceof Uint8Array) && last[1] === start) last[1] = end;
+    else this.items.push([start, end]);
+    this.total += end - start;
+  }
+  bytes(b: Uint8Array) {
+    this.items.push(b);
+    this.total += b.length;
+  }
+  parts(source: Blob): (Blob | Uint8Array)[] {
+    return this.items.map((x) => (x instanceof Uint8Array ? x : source.slice(x[0], x[1])));
+  }
+}
+
 /** Blob parts are capped so a single Blob never holds hundreds of thousands of pieces. */
 export function blobOf(parts: (Blob | Uint8Array)[], type: string): Blob {
   const groups: Blob[] = [];

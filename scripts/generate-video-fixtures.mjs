@@ -22,8 +22,10 @@
  * every 15 frames, with the edit list that comes with them
  * (scripts/video-fixture-gop.swift):
  *   clip-gop.mp4
- * MediaRecorder also writes a WebM with a keyframe every half second:
+ * MediaRecorder also writes a WebM with a keyframe every half second, and one
+ * with VP9 video:
  *   clip-keys.webm
+ *   clip-vp9-opus.webm
  *
  * Usage: node scripts/generate-video-fixtures.mjs [file names to limit the run]
  * (no build or server needed: the recording runs on a blank page)
@@ -98,6 +100,8 @@ const outputs = [
   ["clip-recorded.mp4", "video/mp4;codecs=avc1,mp4a.40.2"],
   // A keyframe every half second, for cutting at keyframes.
   ["clip-keys.webm", "video/webm;codecs=vp8,opus", { videoKeyFrameIntervalDuration: 500 }],
+  // VP9 and Opus, which MP4 can also hold: for moving tracks between containers.
+  ["clip-vp9-opus.webm", "video/webm;codecs=vp9,opus"],
 ];
 for (const [name, type, options] of outputs) {
   if (!want(name)) continue;

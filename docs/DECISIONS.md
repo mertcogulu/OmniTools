@@ -2004,3 +2004,39 @@ decision.
   (durations, track lengths, rotation transforms) and played in Chromium (duration, seeking,
   colours at known times); the browser tests repeat the Chromium checks with WebM, which every
   Chromium build decodes.
+
+## D-129 — MKV ↔ MP4 without re-encoding (2026-12-25)
+
+**Tools:** T128 `mkv-to-mp4`, T133 `mp4-to-mkv`. Own code in `tools/video/remux/cross.ts` and
+`codecs.ts`, on the D-128 remuxer; no new dependency. WebM → MP4 for VP8 recordings and AVI need
+re-encoding and wait for a later engine.
+
+- **Codec configuration is translated, frames are copied.** avcC, hvcC and av1C ↔ CodecPrivate;
+  VP9's vpcC from the first keyframe header (profile, bit depth, chroma, range); the AAC
+  AudioSpecificConfig ↔ esds; OpusHead ↔ dOps, with the pre-skip as Matroska's CodecDelay; FLAC
+  STREAMINFO ↔ dfLa; AC-3 dac3 and E-AC-3 dec3 built from the first frame; ALAC; MP3. Other tracks
+  (VP8, Vorbis, DTS, subtitles; PCM, MP4 text, timecode) are left out and the result lists them
+  with readable codec names; a file whose video cannot move is refused, naming its format.
+- **Chrome's H.264 recordings.** Chrome writes H.264 into WebM and MKV with start codes and the
+  parameter sets inside the stream, and no CodecPrivate. MP4 needs length-prefixed NAL units, so
+  the frames are scanned once and each NAL unit is written as a 4-byte length plus a slice of the
+  source (still no copy of the file in memory), with an avcC built from the stream's SPS/PPS:
+  `avc1` when they never change, `avc3` (kept in the stream too) when they do.
+- **Timing.** Matroska → MP4: decode times are the presentation times in order, B-frames get
+  composition offsets, and edit lists keep start delays (and hide the Opus pre-skip). Video snaps
+  to its frame grid when the stream has one (so 29.97 fps comes out as exact 1001-based times)
+  and audio to its fixed frame size when the millisecond timestamps agree with it. MP4 → Matroska:
+  presentation times in milliseconds. Matroska has no edit lists, so the file starts at the last
+  video keyframe at or before the edit start, and sound frames an edit hides completely (encoder
+  priming or padding) are left out. Each track's last frame is written as a BlockGroup with its
+  duration, and every cluster that starts on a keyframe gets a cue.
+- **Rotation and tags.** MKV has no rotation setting players follow: the result warns that a
+  turned phone video will play unturned. The only tag that has a counterpart on both sides is the
+  recording date (mvhd creation time ↔ DateUTC); it is kept unless unticked, and the option says
+  exactly that.
+- **Checked independently.** AVFoundation decoded every frame of the MP4 outputs, including
+  Chrome's H.264 MKV recording with Opus, and MP4 → MKV → MP4 round trips gave back the same
+  frames, presentation times and keyframes. Chromium played every output, VP9 in MP4 included,
+  to its full length, seekable, with the right colours. One player observation: when seeking,
+  Chromium shows B-frame H.264 in Matroska one frame behind, although the block times equal the
+  source's presentation times exactly and convert back to the source's timing.
