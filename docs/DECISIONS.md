@@ -2501,3 +2501,31 @@ MP4 otherwise.
   plain "not offered" line), which shows the real platform version (Windows 11 = platform version
   13 or later), architecture and model. Nothing leaves the page. Up to 200 lines are parsed at once,
   with a JSON copy of the result.
+
+## D-145 — YAML tools with our own YAML 1.2 parser (2026-12-26)
+
+- **YAML formatter** (T231), **YAML validator** (T232), **JSON to YAML** (T233) and **YAML to JSON**
+  (T234) use our own parser and writer (`tools/dev/yaml.ts`) instead of a YAML library, so no
+  dependency approval is needed. The parser covers block mappings and sequences (including
+  sequences at the key's indentation and compact "- key: value" items), explicit "?" keys, flow
+  collections over several lines, plain, single-quoted, double-quoted (all escapes), literal and
+  folded scalars with chomping and indentation indicators, anchors, aliases, tags (with %TAG),
+  directives and several documents. Errors carry a reason, line and column (tabs in indentation,
+  bad indentation, unclosed quotes or brackets, unknown escapes, duplicate keys, undefined aliases,
+  a second colon on a line, malformed block headers); nesting is limited to 400 levels and alias
+  expansion to a million values.
+- Values follow the YAML 1.2 core schema. Because many tools still read YAML 1.1, plain values that
+  1.1 reads differently (yes/no/on/off/y/n in any case, leading-zero octals, base-60 numbers,
+  underscores) are reported as warnings, and JSON to YAML quotes them. `<<` merge keys are applied
+  (explicit keys win). YAML to JSON keeps integers exact through the existing JSON tree
+  (`json-format.ts`): hex and octal become decimal, .inf/.nan become null with a warning, keys that
+  are collections become their JSON text, and several documents become one array.
+- The formatter re-indents from the syntax tree: comments on their own lines stay before the
+  entry they precede, end-of-line comments stay on their line, comments inside [ ] or { } move to
+  the line above, scalar styles, anchors, aliases and tags are kept, block scalars keep their lines
+  (adding an indentation indicator when the first line starts with a space). It refuses files with
+  duplicate keys or broken aliases instead of rewriting them.
+- Tests compare our results with libyaml through the Ruby that ships with macOS (skipped when it is
+  missing) on samples, the repository's workflow and node_modules YAML files: same data before and
+  after formatting, formatting is stable, and JSON written as YAML reads back unchanged in libyaml,
+  a YAML 1.1 reader. The text box now also opens .yaml, .yml, .js and .css files.

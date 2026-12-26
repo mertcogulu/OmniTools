@@ -25485,6 +25485,346 @@
         "note_ios_webkit": "iOS ve iPadOS'ta adı ne olursa olsun her tarayıcı Apple'ın WebKit motorunu kullanır.",
         "note_android_model_hidden": "\"Android 10; K\" sabit bir değerdir: gerçek Android sürümü ve telefon modeli gizlenir."
       }
+    },
+    "yaml-formatter": {
+      "name": "YAML biçimlendirici",
+      "short": "YAML'ı yorumları, çapaları ve blok metinleri koruyarak düzgünce yeniden girintileyin.",
+      "metaTitle": "YAML biçimlendirici — YAML'ı çevrimiçi düzenleyin, yorumlar korunur, ücretsiz ve gizli",
+      "metaDescription": "YAML'ı tarayıcınızda 2 ya da 4 boşlukla biçimlendirin: tutarlı girinti, düzenli listeler ve satır içi koleksiyonlar; yorumlar, çapalar, takma adlar, etiketler ve blok metinler korunur. Hatalar satırıyla gösterilir. Hiçbir şey yüklenmez.",
+      "keywords": [
+        "yaml biçimlendirici",
+        "yaml güzelleştirici",
+        "yaml düzenleme",
+        "yaml girinti düzeltme",
+        "yaml formatlama"
+      ],
+      "howTo": [
+        "YAML yapıştırın ya da bir .yaml veya .yml dosyası açın.",
+        "2 ya da 4 boşluk ve listelerin anahtar altında girintilenip girintilenmeyeceğini seçin.",
+        "Biçimlendirilmiş YAML'ı kopyalayın ya da indirin."
+      ],
+      "faq": [
+        {
+          "q": "Yorumlarım korunuyor mu?",
+          "a": "Evet. Kendi satırındaki yorumlar önündeki anahtar ya da öğeden önce, satır sonundaki yorumlar yerinde kalır. Tek satırlık [ ] ya da { } listelerinin içindeki yorumlar üst satıra taşınır."
+        },
+        {
+          "q": "Biçimlendirme verimi değiştirebilir mi?",
+          "a": "Hayır. Değerler özgün biçimleriyle (düz, tırnaklı, | ya da >) yazılır, çapalar ve takma adlar kalır; testlerimiz biçimlendirilmiş sonucu yeniden okuyup özgünüyle, libyaml ile de karşılaştırır."
+        },
+        {
+          "q": "Bozuk YAML'ı düzeltir mi?",
+          "a": "Bozuk YAML'ın ne demek istediğini tahmin edemez. Girinti için kullanılan sekme ya da kapatılmamış tırnak gibi ilk sorunun satırını ve sütununu gösterir, siz düzeltirsiniz."
+        },
+        {
+          "q": "Hangi YAML sürümü destekleniyor?",
+          "a": "Çekirdek şemalı YAML 1.2 ve yaygın << birleştirme anahtarı. --- ile ayrılmış birden fazla belge sırayla biçimlendirilir."
+        },
+        {
+          "q": "Dosyam yükleniyor mu?",
+          "a": "Hayır. Bu sayfa tarafından cihazınızda biçimlendirilir ve hiçbir yere gönderilmez."
+        }
+      ],
+      "ui": {
+        "inputLabel": "YAML",
+        "placeholder": "YAML yapıştırın ya da bir dosya açın…",
+        "output": "Biçimlendirilmiş YAML",
+        "note": "Yorumlar, çapalar, takma adlar, etiketler ve blok metinler korunur; yalnızca girinti ve boşluklar değişir.",
+        "indent": "Girinti",
+        "indent2": "2 boşluk",
+        "indent4": "4 boşluk",
+        "tab": "Sekme",
+        "indentSequences": "Listeleri anahtarlarının altında girintile",
+        "sortKeys": "Anahtarları sırala",
+        "errorAt": "Satır {line}, sütun {column}:",
+        "error_tab_indent": "YAML'da girinti için sekme kullanılamaz; boşluk kullanın.",
+        "error_bad_indent": "bu satırın girintisi üstündeki yapıya uymuyor.",
+        "error_unclosed_quote": "tırnaklı bir metin hiç kapatılmamış.",
+        "error_unclosed_flow": "bir [ ya da { hiç kapatılmamış.",
+        "error_bad_escape": "çift tırnaklı metinde bilinmeyen kaçış dizisi.",
+        "error_duplicate_key": "“{detail}” anahtarı aynı eşlemede iki kez geçiyor.",
+        "error_undefined_alias": "*{detail} takma adı, ondan önce tanımlanmamış bir çapaya başvuruyor.",
+        "error_unexpected": "bu karakter burada bulunamaz.",
+        "error_expected_colon": "buradaki anahtardan sonra iki nokta gerekiyor.",
+        "error_colon_not_allowed": "burada bir anahtar: değer çifti başlayamaz (örneğin bir satırda ikinci iki nokta).",
+        "error_multiline_key": "? olmadan yazılan bir anahtar tek satıra sığmalı.",
+        "error_bad_block_scalar": "| ya da > blok metin başlığı veya girintisi hatalı.",
+        "error_alias_limit": "takma adlar çok fazla veriye açılıyor (bir milyondan fazla değer).",
+        "error_too_deep": "iç içe yapı çok derin.",
+        "error_bad_merge": "<< birleştirme anahtarı bir eşleme ya da eşleme listesi ister.",
+        "json_unexpected_end": "JSON erken bitiyor.",
+        "json_unexpected_character": "beklenmeyen karakter {found}.",
+        "json_bad_string": "bir metinde ham satır sonu ya da kontrol karakteri var.",
+        "json_bad_number": "bir sayı hatalı yazılmış.",
+        "json_trailing_content": "JSON değerinden sonra başka metin var.",
+        "json_too_deep": "iç içe yapı çok derin.",
+        "valid": "Geçerli YAML",
+        "stats": "{documents} belge · {mappings} eşleme · {sequences} liste · {scalars} değer · derinlik {depth}",
+        "anchors": "{anchors} çapa, {aliases} takma ad",
+        "comments": "{count} yorum",
+        "multiDocs": "{count} belge: tek bir JSON dizisi olarak yazılıyor.",
+        "warn_yaml11_bool": "Satır {line}: {text}, YAML 1.2'de metindir ama YAML 1.1 okuyucularında (PyYAML, eski araçlar) true/false olur. Metin olarak kastediliyorsa tırnak içine alın.",
+        "warn_yaml11_number": "Satır {line}: {text}, YAML 1.1 okuyucularında farklı bir sayı olarak okunur (sekizlik, 60 tabanı ya da alt çizgi). Metin olarak kastediliyorsa tırnak içine alın.",
+        "warn_special_float": "Satır {line}: {text} için JSON karşılığı yok, null olur.",
+        "warn_complex_key": "Satır {line}: liste ya da eşleme olan bir anahtar {text} JSON metnine dönüştü.",
+        "warn_custom_tag": "Satır {line}: {text} standart bir YAML etiketi değil; değer düz veri olarak korunur.",
+        "warn_duplicate_json_key": "“{text}” anahtarı JSON'da birden fazla kez geçiyor; YAML buna izin vermez, yalnızca son değeri tutulur."
+      }
+    },
+    "yaml-validator": {
+      "name": "YAML doğrulayıcı",
+      "short": "YAML'ı söz dizimi hataları, yinelenen anahtarlar ve YAML 1.1 araçlarının farklı okuduğu değerler açısından denetleyin.",
+      "metaTitle": "YAML doğrulayıcı — YAML söz dizimini çevrimiçi denetleyin, tam hata satırı, ücretsiz ve gizli",
+      "metaDescription": "YAML'ı tarayıcınızda doğrulayın: satır ve sütunuyla söz dizimi hataları, yinelenen anahtarlar, bozuk takma adlar ve birleştirmeler, ayrıca YAML 1.1 araçlarının farklı okuduğu NO ya da 0755 gibi değerler için uyarılar. Hiçbir şey yüklenmez.",
+      "keywords": [
+        "yaml doğrulayıcı",
+        "yaml lint",
+        "yaml söz dizimi kontrolü",
+        "yaml hata bulma",
+        "yml doğrulama"
+      ],
+      "howTo": [
+        "YAML yapıştırın ya da bir .yaml veya .yml dosyası açın.",
+        "Sonucu okuyun: geçerli ya da ilk hatanın satırı ve sütunu.",
+        "Başka YAML araçlarının farklı okuyabileceği değerler için uyarılara bakın."
+      ],
+      "faq": [
+        {
+          "q": "Neyi denetliyor?",
+          "a": "Tüm YAML 1.2 söz dizimini (girinti, tırnaklar, blok metinler, satır içi koleksiyonlar), bir eşlemedeki yinelenen anahtarları, tanımsız çapalara başvuran takma adları, eşleme olmayanların << ile birleştirilmesini ve devasa veriye açılan takma ad bombalarını."
+        },
+        {
+          "q": "“Norveç sorunu” nedir?",
+          "a": "YAML 1.1'de tırnaksız NO, yes, on ve off mantıksal değerdir; bu yüzden NO ülke kodu false olur. YAML 1.2 bunları metin olarak okur ama birçok araç hâlâ 1.1 kullanır. Doğrulayıcı bu tür değerler için uyarır, tırnak içine alabilirsiniz."
+        },
+        {
+          "q": "Kubernetes ya da GitHub Actions gibi bir şemaya göre denetliyor mu?",
+          "a": "Hayır. YAML'ın kendisinin doğru olduğunu denetler; anahtarların belirli bir programın beklediğiyle eşleşip eşleşmediğini değil."
+        },
+        {
+          "q": "Sekmeler neden hata?",
+          "a": "YAML, genişlikleri belirsiz olduğu için girintide sekmeye izin vermez. Boşlukla değiştirin; hata tam satırı gösterir."
+        },
+        {
+          "q": "Dosyam yükleniyor mu?",
+          "a": "Hayır. Bu sayfa tarafından cihazınızda denetlenir ve hiçbir yere gönderilmez."
+        }
+      ],
+      "ui": {
+        "inputLabel": "YAML",
+        "placeholder": "YAML yapıştırın ya da bir dosya açın…",
+        "output": "YAML",
+        "note": "Çekirdek şemalı YAML 1.2'ye ve << birleştirme anahtarlarına göre denetlenir.",
+        "indent": "Girinti",
+        "indent2": "2 boşluk",
+        "indent4": "4 boşluk",
+        "tab": "Sekme",
+        "indentSequences": "Listeleri anahtarlarının altında girintile",
+        "sortKeys": "Anahtarları sırala",
+        "errorAt": "Satır {line}, sütun {column}:",
+        "error_tab_indent": "YAML'da girinti için sekme kullanılamaz; boşluk kullanın.",
+        "error_bad_indent": "bu satırın girintisi üstündeki yapıya uymuyor.",
+        "error_unclosed_quote": "tırnaklı bir metin hiç kapatılmamış.",
+        "error_unclosed_flow": "bir [ ya da { hiç kapatılmamış.",
+        "error_bad_escape": "çift tırnaklı metinde bilinmeyen kaçış dizisi.",
+        "error_duplicate_key": "“{detail}” anahtarı aynı eşlemede iki kez geçiyor.",
+        "error_undefined_alias": "*{detail} takma adı, ondan önce tanımlanmamış bir çapaya başvuruyor.",
+        "error_unexpected": "bu karakter burada bulunamaz.",
+        "error_expected_colon": "buradaki anahtardan sonra iki nokta gerekiyor.",
+        "error_colon_not_allowed": "burada bir anahtar: değer çifti başlayamaz (örneğin bir satırda ikinci iki nokta).",
+        "error_multiline_key": "? olmadan yazılan bir anahtar tek satıra sığmalı.",
+        "error_bad_block_scalar": "| ya da > blok metin başlığı veya girintisi hatalı.",
+        "error_alias_limit": "takma adlar çok fazla veriye açılıyor (bir milyondan fazla değer).",
+        "error_too_deep": "iç içe yapı çok derin.",
+        "error_bad_merge": "<< birleştirme anahtarı bir eşleme ya da eşleme listesi ister.",
+        "json_unexpected_end": "JSON erken bitiyor.",
+        "json_unexpected_character": "beklenmeyen karakter {found}.",
+        "json_bad_string": "bir metinde ham satır sonu ya da kontrol karakteri var.",
+        "json_bad_number": "bir sayı hatalı yazılmış.",
+        "json_trailing_content": "JSON değerinden sonra başka metin var.",
+        "json_too_deep": "iç içe yapı çok derin.",
+        "valid": "Geçerli YAML",
+        "stats": "{documents} belge · {mappings} eşleme · {sequences} liste · {scalars} değer · derinlik {depth}",
+        "anchors": "{anchors} çapa, {aliases} takma ad",
+        "comments": "{count} yorum",
+        "multiDocs": "{count} belge: tek bir JSON dizisi olarak yazılıyor.",
+        "warn_yaml11_bool": "Satır {line}: {text}, YAML 1.2'de metindir ama YAML 1.1 okuyucularında (PyYAML, eski araçlar) true/false olur. Metin olarak kastediliyorsa tırnak içine alın.",
+        "warn_yaml11_number": "Satır {line}: {text}, YAML 1.1 okuyucularında farklı bir sayı olarak okunur (sekizlik, 60 tabanı ya da alt çizgi). Metin olarak kastediliyorsa tırnak içine alın.",
+        "warn_special_float": "Satır {line}: {text} için JSON karşılığı yok, null olur.",
+        "warn_complex_key": "Satır {line}: liste ya da eşleme olan bir anahtar {text} JSON metnine dönüştü.",
+        "warn_custom_tag": "Satır {line}: {text} standart bir YAML etiketi değil; değer düz veri olarak korunur.",
+        "warn_duplicate_json_key": "“{text}” anahtarı JSON'da birden fazla kez geçiyor; YAML buna izin vermez, yalnızca son değeri tutulur."
+      }
+    },
+    "json-to-yaml": {
+      "name": "JSON'dan YAML'a",
+      "short": "JSON'ı her YAML okuyucusunun aynı biçimde anladığı temiz ve okunur YAML'a dönüştürün.",
+      "metaTitle": "JSON'dan YAML'a dönüştürücü — çevrimiçi, sayılar aynen, ücretsiz ve gizli",
+      "metaDescription": "JSON'ı tarayıcınızda blok biçimli YAML'a dönüştürün. Metinler yalnızca gerektiğinde tırnaklanır (YAML 1.1 araçlarının yanlış okuyacağı NO, 1.0 ya da 0755 gibi değerler dâhil), çok satırlı metinler | bloklarına dönüşür, büyük sayılar aynen kalır. Hiçbir şey yüklenmez.",
+      "keywords": [
+        "json yaml dönüştürme",
+        "json'dan yaml'a",
+        "json yaml çevirici",
+        "json yml online",
+        "json2yaml"
+      ],
+      "howTo": [
+        "JSON yapıştırın ya da bir .json dosyası açın.",
+        "2 ya da 4 boşluk ve listelerin anahtar altında girintilenip girintilenmeyeceğini seçin.",
+        "YAML'ı kopyalayın ya da indirin."
+      ],
+      "faq": [
+        {
+          "q": "Bazı metinler neden tırnaklı?",
+          "a": "YAML aksi hâlde başka bir şey olarak okuyacaksa metin tırnaklanır: \"1.0\" gibi sayılar, true/false/null ve NO, on ya da 0755 gibi YAML 1.1 değerleri. Sıradan metinler tırnaksız kalır."
+        },
+        {
+          "q": "Sayılar aynen korunuyor mu?",
+          "a": "Evet. Sayılar yazıldığı gibi kopyalanır; 12345678901234567890 birçok dönüştürücüdeki gibi yuvarlanmaz."
+        },
+        {
+          "q": "Yinelenen anahtarlara ne oluyor?",
+          "a": "JSON'da pratikte bulunabilir ama YAML izin vermez. JavaScript'teki gibi yalnızca son değer tutulur ve bir uyarı anahtarı belirtir."
+        },
+        {
+          "q": "Çok satırlı metin okunur kalıyor mu?",
+          "a": "Evet. Satır sonu içeren metinler doğru kırpma göstergesiyle | blok metinlerine dönüşür; böylece doğal okunur ve aynen geri dönüştürülür."
+        },
+        {
+          "q": "Verim yükleniyor mu?",
+          "a": "Hayır. Bu sayfa tarafından cihazınızda dönüştürülür ve hiçbir yere gönderilmez."
+        }
+      ],
+      "ui": {
+        "inputLabel": "JSON",
+        "placeholder": "JSON yapıştırın ya da bir dosya açın…",
+        "output": "YAML",
+        "note": "Sayılar yazıldığı gibi kopyalanır; metinler yalnızca YAML 1.2 ya da 1.1 okuyucuları onları başka bir şey olarak okuyacaksa tırnaklanır.",
+        "indent": "Girinti",
+        "indent2": "2 boşluk",
+        "indent4": "4 boşluk",
+        "tab": "Sekme",
+        "indentSequences": "Listeleri anahtarlarının altında girintile",
+        "sortKeys": "Anahtarları sırala",
+        "errorAt": "Satır {line}, sütun {column}:",
+        "error_tab_indent": "YAML'da girinti için sekme kullanılamaz; boşluk kullanın.",
+        "error_bad_indent": "bu satırın girintisi üstündeki yapıya uymuyor.",
+        "error_unclosed_quote": "tırnaklı bir metin hiç kapatılmamış.",
+        "error_unclosed_flow": "bir [ ya da { hiç kapatılmamış.",
+        "error_bad_escape": "çift tırnaklı metinde bilinmeyen kaçış dizisi.",
+        "error_duplicate_key": "“{detail}” anahtarı aynı eşlemede iki kez geçiyor.",
+        "error_undefined_alias": "*{detail} takma adı, ondan önce tanımlanmamış bir çapaya başvuruyor.",
+        "error_unexpected": "bu karakter burada bulunamaz.",
+        "error_expected_colon": "buradaki anahtardan sonra iki nokta gerekiyor.",
+        "error_colon_not_allowed": "burada bir anahtar: değer çifti başlayamaz (örneğin bir satırda ikinci iki nokta).",
+        "error_multiline_key": "? olmadan yazılan bir anahtar tek satıra sığmalı.",
+        "error_bad_block_scalar": "| ya da > blok metin başlığı veya girintisi hatalı.",
+        "error_alias_limit": "takma adlar çok fazla veriye açılıyor (bir milyondan fazla değer).",
+        "error_too_deep": "iç içe yapı çok derin.",
+        "error_bad_merge": "<< birleştirme anahtarı bir eşleme ya da eşleme listesi ister.",
+        "json_unexpected_end": "JSON erken bitiyor.",
+        "json_unexpected_character": "beklenmeyen karakter {found}.",
+        "json_bad_string": "bir metinde ham satır sonu ya da kontrol karakteri var.",
+        "json_bad_number": "bir sayı hatalı yazılmış.",
+        "json_trailing_content": "JSON değerinden sonra başka metin var.",
+        "json_too_deep": "iç içe yapı çok derin.",
+        "valid": "Geçerli YAML",
+        "stats": "{documents} belge · {mappings} eşleme · {sequences} liste · {scalars} değer · derinlik {depth}",
+        "anchors": "{anchors} çapa, {aliases} takma ad",
+        "comments": "{count} yorum",
+        "multiDocs": "{count} belge: tek bir JSON dizisi olarak yazılıyor.",
+        "warn_yaml11_bool": "Satır {line}: {text}, YAML 1.2'de metindir ama YAML 1.1 okuyucularında (PyYAML, eski araçlar) true/false olur. Metin olarak kastediliyorsa tırnak içine alın.",
+        "warn_yaml11_number": "Satır {line}: {text}, YAML 1.1 okuyucularında farklı bir sayı olarak okunur (sekizlik, 60 tabanı ya da alt çizgi). Metin olarak kastediliyorsa tırnak içine alın.",
+        "warn_special_float": "Satır {line}: {text} için JSON karşılığı yok, null olur.",
+        "warn_complex_key": "Satır {line}: liste ya da eşleme olan bir anahtar {text} JSON metnine dönüştü.",
+        "warn_custom_tag": "Satır {line}: {text} standart bir YAML etiketi değil; değer düz veri olarak korunur.",
+        "warn_duplicate_json_key": "“{text}” anahtarı JSON'da birden fazla kez geçiyor; YAML buna izin vermez, yalnızca son değeri tutulur."
+      }
+    },
+    "yaml-to-json": {
+      "name": "YAML'dan JSON'a",
+      "short": "YAML'ı çapalar, birleştirme anahtarları ve çoklu belgeler çözülmüş olarak JSON'a dönüştürün.",
+      "metaTitle": "YAML'dan JSON'a dönüştürücü — çevrimiçi, çapalar ve birleştirmeler çözülür, ücretsiz ve gizli",
+      "metaDescription": "YAML'ı tarayıcınızda JSON'a dönüştürün: çapalar ve takma adlar açılır, << birleştirme anahtarları uygulanır, birden fazla belge diziye dönüşür, büyük tam sayılar aynen kalır. Hatalar satır ve sütunuyla gösterilir. Hiçbir şey yüklenmez.",
+      "keywords": [
+        "yaml json dönüştürme",
+        "yaml'dan json'a",
+        "yaml json çevirici",
+        "yml json online",
+        "yaml2json"
+      ],
+      "howTo": [
+        "YAML yapıştırın ya da bir .yaml veya .yml dosyası açın.",
+        "JSON girintisini ve anahtarların sıralanıp sıralanmayacağını seçin.",
+        "JSON'ı kopyalayın ya da indirin."
+      ],
+      "faq": [
+        {
+          "q": "Çapalar, takma adlar ve << nasıl işleniyor?",
+          "a": "Takma adlar, çapalarının gösterdiği şeyin kopyasıyla değiştirilir; << birleştirme anahtarları, eşleme bunları kendisi tanımlamadıkça birleştirilen eşlemenin anahtarlarını kopyalar; çoğu YAML aracı da böyle yapar."
+        },
+        {
+          "q": "Türleri hangi YAML kuralları belirliyor?",
+          "a": "YAML 1.2 çekirdek şeması: true/false, null/~, 0x ve 0o dâhil sayılar, geri kalan her şey metin. YAML 1.1 araçlarının farklı okuduğu yes, NO ya da 0755 gibi değerler işaretlenir."
+        },
+        {
+          "q": "JSON'ın tutamadığı değerlere ne oluyor?",
+          "a": ".inf ve .nan bir uyarıyla null olur. Liste ya da eşleme olan anahtarlar JSON metinleri olarak yazılır. Özel etiketler atılır, değerleri korunur."
+        },
+        {
+          "q": "Dosyada birden fazla belge varsa?",
+          "a": "--- ile ayrılmış belgeler, her belge bir öğe olacak şekilde tek bir JSON dizisine dönüşür."
+        },
+        {
+          "q": "Dosyam yükleniyor mu?",
+          "a": "Hayır. Bu sayfa tarafından cihazınızda dönüştürülür ve hiçbir yere gönderilmez."
+        }
+      ],
+      "ui": {
+        "inputLabel": "YAML",
+        "placeholder": "YAML yapıştırın ya da bir dosya açın…",
+        "output": "JSON",
+        "note": "YAML 1.2 çekirdek şemasıyla okunur; çapalar, takma adlar ve << birleştirme anahtarları çözülür; tam sayılar aynen kalır.",
+        "indent": "Girinti",
+        "indent2": "2 boşluk",
+        "indent4": "4 boşluk",
+        "tab": "Sekme",
+        "indentSequences": "Listeleri anahtarlarının altında girintile",
+        "sortKeys": "Anahtarları sırala",
+        "errorAt": "Satır {line}, sütun {column}:",
+        "error_tab_indent": "YAML'da girinti için sekme kullanılamaz; boşluk kullanın.",
+        "error_bad_indent": "bu satırın girintisi üstündeki yapıya uymuyor.",
+        "error_unclosed_quote": "tırnaklı bir metin hiç kapatılmamış.",
+        "error_unclosed_flow": "bir [ ya da { hiç kapatılmamış.",
+        "error_bad_escape": "çift tırnaklı metinde bilinmeyen kaçış dizisi.",
+        "error_duplicate_key": "“{detail}” anahtarı aynı eşlemede iki kez geçiyor.",
+        "error_undefined_alias": "*{detail} takma adı, ondan önce tanımlanmamış bir çapaya başvuruyor.",
+        "error_unexpected": "bu karakter burada bulunamaz.",
+        "error_expected_colon": "buradaki anahtardan sonra iki nokta gerekiyor.",
+        "error_colon_not_allowed": "burada bir anahtar: değer çifti başlayamaz (örneğin bir satırda ikinci iki nokta).",
+        "error_multiline_key": "? olmadan yazılan bir anahtar tek satıra sığmalı.",
+        "error_bad_block_scalar": "| ya da > blok metin başlığı veya girintisi hatalı.",
+        "error_alias_limit": "takma adlar çok fazla veriye açılıyor (bir milyondan fazla değer).",
+        "error_too_deep": "iç içe yapı çok derin.",
+        "error_bad_merge": "<< birleştirme anahtarı bir eşleme ya da eşleme listesi ister.",
+        "json_unexpected_end": "JSON erken bitiyor.",
+        "json_unexpected_character": "beklenmeyen karakter {found}.",
+        "json_bad_string": "bir metinde ham satır sonu ya da kontrol karakteri var.",
+        "json_bad_number": "bir sayı hatalı yazılmış.",
+        "json_trailing_content": "JSON değerinden sonra başka metin var.",
+        "json_too_deep": "iç içe yapı çok derin.",
+        "valid": "Geçerli YAML",
+        "stats": "{documents} belge · {mappings} eşleme · {sequences} liste · {scalars} değer · derinlik {depth}",
+        "anchors": "{anchors} çapa, {aliases} takma ad",
+        "comments": "{count} yorum",
+        "multiDocs": "{count} belge: tek bir JSON dizisi olarak yazılıyor.",
+        "warn_yaml11_bool": "Satır {line}: {text}, YAML 1.2'de metindir ama YAML 1.1 okuyucularında (PyYAML, eski araçlar) true/false olur. Metin olarak kastediliyorsa tırnak içine alın.",
+        "warn_yaml11_number": "Satır {line}: {text}, YAML 1.1 okuyucularında farklı bir sayı olarak okunur (sekizlik, 60 tabanı ya da alt çizgi). Metin olarak kastediliyorsa tırnak içine alın.",
+        "warn_special_float": "Satır {line}: {text} için JSON karşılığı yok, null olur.",
+        "warn_complex_key": "Satır {line}: liste ya da eşleme olan bir anahtar {text} JSON metnine dönüştü.",
+        "warn_custom_tag": "Satır {line}: {text} standart bir YAML etiketi değil; değer düz veri olarak korunur.",
+        "warn_duplicate_json_key": "“{text}” anahtarı JSON'da birden fazla kez geçiyor; YAML buna izin vermez, yalnızca son değeri tutulur."
+      }
     }
   }
 }
