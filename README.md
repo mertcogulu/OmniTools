@@ -143,6 +143,7 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **YAML formatter, YAML validator, JSON to YAML and YAML to JSON** | ✅ released |
 | **Annotate PDF** | ✅ released |
 | **PDF to Word, PDF to HTML and PDF to EPUB** | ✅ released |
+| **PDF to Excel** | ✅ released |
 | **Add handwritten signature to PDF** | ✅ released |
 | **Compress PDF** | ✅ released |
 | **Repair PDF** | ✅ released |
@@ -152,7 +153,7 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **427** (PDF, PDF conversion, images, audio, video, office documents, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **73**.
+Released tools: **428** (PDF, PDF conversion, images, audio, video, office documents, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **72**.
 
 | Tool | What it does |
 |---|---|
@@ -194,6 +195,7 @@ Released tools: **427** (PDF, PDF conversion, images, audio, video, office docum
 | YAML formatter, YAML validator, JSON to YAML, YAML to JSON | Own YAML 1.2 parser and writer: block and flow collections, all scalar styles, anchors, aliases, tags, << merge keys and multiple documents; the formatter keeps comments; errors give line and column; warnings for values YAML 1.1 tools read differently (NO, on, 0755, 1:30); JSON to YAML quotes only what any reader would misread and keeps numbers exact; checked against libyaml |
 | Annotate PDF | Highlight, pen, rectangle, ellipse, arrow and sticky notes on a page preview; saved as standard PDF annotations with their own appearance streams (still editable in Acrobat, Preview and browsers) or drawn into the page; notes in any language without fonts; rotated pages and crop boxes handled |
 | PDF to Word, PDF to HTML, PDF to EPUB | Own layout rebuilder on PDF.js text positions: lines read column by column (two-column pages too), paragraphs from spacing and indents, headings from larger or bold lines, bulleted and numbered lists (vector bullets too) with levels, simple tables from aligned columns, pictures in reading order, hyphenated words joined, repeated headers, footers and page numbers left out; written as a DOCX with real heading and list styles, one self-contained semantic HTML file, or an EPUB 3 book split into chapters at headings with a table of contents |
+| PDF to Excel | Own table finder on PDF.js text positions: columns split where a gap runs down every row (right-aligned numbers too), wrapped cells joined to their row, two columns of running text not mistaken for a table; numbers with thousands separators, decimal commas, parentheses or a trailing minus become real numbers (decimal mark found from the document or chosen); tables only or all text, on one sheet or a sheet per page, with a preview |
 | ZIP ⇄ TAR, Detect file type | Convert ZIP to TAR or TAR.GZ and back, keeping paths and dates and listing what the target can't hold (encrypted entries, links); identify ~80 formats from their content signature, including Office, OpenDocument, EPUB, JAR and APK inside ZIPs, flag wrong or missing extensions and save a correctly named copy |
 | Split, join, bulk rename | Split files of any size into .001, .002… parts (Blob slices, nothing copied) with join commands for Windows and macOS/Linux; join parts in number order with checks for gaps, duplicates and mixed sets; rename many files with find/replace (regex), case, spaces, numbering, prefix/suffix and extension rules, live preview, safe unique names, and copies as a stored ZIP or into a folder |
 | Word counter | Words, characters, sentences, paragraphs and reading time, in any language |

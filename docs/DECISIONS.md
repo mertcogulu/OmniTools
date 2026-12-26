@@ -2563,3 +2563,29 @@ MP4 otherwise.
   title and author when present, else the first heading and the file name. Unit tests read the
   DOCX and EPUB back with our own readers; the e2e tests check all three files and that nothing
   is uploaded.
+
+## D-148 — PDF to Excel with our own table finder (2026-12-26)
+
+- **PDF to Excel** (T042) finds tables in the text positions PDF.js reports, with the line
+  helpers of the layout rebuilder (D-147), and writes them with our XLSX writer; no new
+  dependency. Pieces on one baseline are split into cells at gaps of about one character (or at
+  three or more spaces inside one piece, as in monospace reports).
+- A table is a run of lines with two or more cells; up to two single-cell lines inside it are
+  kept as wrapped cells. Lines with two or more cells of five words or more are running text (two
+  text columns, or wide justification) and end a table, so a two-column article isn't read as a
+  table and doesn't hide the gaps of a real one. Columns are the x ranges between gaps that at
+  most a fifth of the rows cross (so a heading spanning two columns in a long table doesn't merge
+  them); each cell goes to the column it starts in, so right-aligned numbers stay together.
+- A line closer to the previous one than 0.85 of the table's usual row gap, with text only in
+  later columns (or a single text cell) and no numbers, is a wrapped cell and is joined to the
+  row above. Empty columns are dropped.
+- Numbers: thousands separators (the other mark, spaces, narrow spaces, apostrophes, in groups
+  of three), parentheses and a trailing minus are read, and the cell becomes a plain number.
+  The decimal mark is taken from what most numbers in the tables use, or chosen. Values with
+  currency or percent signs, dates, codes with leading zeros and digit strings longer than 15
+  stay as text, so nothing is misread; the tool says so.
+- "All text" keeps every line: tables in their columns and other lines cell by cell from column
+  A. Output is one sheet with tables separated by an empty row, or a sheet per page. Repeated
+  headers, footers and page numbers are left out by default. When no table is found the options
+  stay on screen so "All text" can be chosen at once; scans without text give the "no text" message.
+

@@ -669,7 +669,7 @@ export const TOOLS: readonly ToolDefinition[] = [
     input: SINGLE_PDF,
     output: { type: "file", mimeType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", extension: ".docx" },
     engine: LAYOUT_ENGINE,
-    related: ["pdf-to-text", "pdf-to-html", "pdf-to-epub", "docx-to-html"],
+    related: ["pdf-to-text", "pdf-to-html", "pdf-to-excel", "pdf-to-epub"],
     tests: ["tests/unit/pdf-layout.test.ts", "tests/e2e/pdf-to-doc.spec.ts"],
   },
   {
@@ -685,6 +685,20 @@ export const TOOLS: readonly ToolDefinition[] = [
     engine: LAYOUT_ENGINE,
     related: ["pdf-to-word", "pdf-to-text", "pdf-to-epub", "docx-to-html"],
     tests: ["tests/unit/pdf-layout.test.ts", "tests/e2e/pdf-to-doc.spec.ts"],
+  },
+  {
+    id: "T042",
+    slug: "pdf-to-excel",
+    category: "pdf-conversion",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/pdf-to-excel.spec.ts
+    icon: "FileSpreadsheet",
+    input: SINGLE_PDF,
+    output: { type: "file", mimeType: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", extension: ".xlsx" },
+    engine: { library: "PDF.js 6.5 · Tulyra table finder and XLSX writer · fflate 0.8.4", license: "Apache-2.0 · Own code (project license) · MIT", worker: false },
+    related: ["pdf-to-word", "pdf-to-text", "csv-to-xlsx", "xlsx-to-csv"],
+    tests: ["tests/unit/pdf-tables.test.ts", "tests/e2e/pdf-to-excel.spec.ts"],
   },
   {
     id: "T050",

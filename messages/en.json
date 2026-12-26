@@ -26110,6 +26110,71 @@
         "contents": "Contents",
         "cover": "Cover"
       }
+    },
+    "pdf-to-excel": {
+      "name": "PDF to Excel",
+      "short": "Pull the tables out of a PDF into an Excel workbook, with numbers as numbers.",
+      "metaTitle": "PDF to Excel converter — extract tables to XLSX, free and private",
+      "metaDescription": "Convert PDF tables to Excel (XLSX) in your browser: columns found from the layout, wrapped cells joined, thousands separators and decimal commas turned into real numbers, headers and page numbers left out. No upload.",
+      "keywords": [
+        "pdf to excel",
+        "pdf table to excel",
+        "convert pdf to xlsx",
+        "extract tables from pdf",
+        "bank statement pdf to excel"
+      ],
+      "howTo": [
+        "Choose a PDF.",
+        "Choose tables only or all text, one sheet or a sheet per page, and the decimal mark.",
+        "Convert, check the preview and download the workbook."
+      ],
+      "faq": [
+        {
+          "q": "How are the tables found?",
+          "a": "A PDF stores where each piece of text is drawn. Lines whose pieces sit at the same positions over several lines become a table, and columns are split where a gap runs down every row. A line closer to the one above than rows usually are, with text only in later columns, is a wrapped cell and is joined to the row above."
+        },
+        {
+          "q": "Are numbers real numbers in Excel?",
+          "a": "Yes. Values like 1,234.56, 1.234,56, 1 234, (12.50) and 12.50- become plain numbers you can add up. The decimal mark is decided from the document, or you can set it. Values with currency signs or percent signs, dates and codes with leading zeros stay as text, so nothing is misread."
+        },
+        {
+          "q": "What does “All text” do?",
+          "a": "It keeps every line of each page: tables in their columns and other lines cell by cell from column A, so two columns of text land in two sheet columns. Use it when a table isn't found or you need the surrounding text."
+        },
+        {
+          "q": "What isn't carried over?",
+          "a": "Cell borders, colours, merged cells and fonts. Tables drawn as pictures and scanned pages have no text to read; text recognition (OCR) isn't available yet. Check the result: tables without clear gaps between columns may need tidying."
+        },
+        {
+          "q": "Is my PDF uploaded?",
+          "a": "No. It is read and converted by this page on your device; nothing is sent to a server."
+        }
+      ],
+      "ui": {
+        "run": "Convert to Excel",
+        "reading": "Reading page {done} of {total}…",
+        "content": "Content",
+        "modeTables": "Tables only",
+        "modeAll": "All text, tables in columns",
+        "sheets": "Sheets",
+        "sheetsOne": "All on one sheet",
+        "sheetsPage": "One sheet per page",
+        "pageSheet": "Page {n}",
+        "decimal": "Decimal mark",
+        "decimalAuto": "Find out from the document",
+        "decimalDot": "Dot (1,234.56)",
+        "decimalComma": "Comma (1.234,56)",
+        "dropRepeated": "Leave out running headers, footers and page numbers",
+        "note": "Columns are found from the gaps between aligned text. Borders, colours, merged cells and tables drawn as pictures are not read.",
+        "noTables": "No tables were found: no lines have text at aligned positions in two or more columns. Choose “All text” to put every line in the sheet.",
+        "resultTitle": "Your Excel workbook is ready",
+        "resultLine": "Pages: {pages} · tables: {tables} · rows: {rows} · numbers: {numbers} · decimal mark: {decimal}",
+        "previewTable": "First table (page {page})",
+        "previewPage": "Start of page {page}",
+        "removedNote": "Repeated header, footer and page-number lines left out: {count}.",
+        "textlessNote": "Pages without text (blank, or scans and photos of text): {count}. Text recognition (OCR) isn't available yet.",
+        "resultNote": "Check the result before you use it: tables without clear gaps between columns may need tidying."
+      }
     }
   }
 }

@@ -24,6 +24,7 @@ const loaders = {
   "pdf-to-word": dynamic(() => import("./pdf/convert/PdfToDocTools").then((m) => m.PdfToWordTool), { ssr: false, loading: () => <ToolLoading /> }),
   "pdf-to-html": dynamic(() => import("./pdf/convert/PdfToDocTools").then((m) => m.PdfToHtmlTool), { ssr: false, loading: () => <ToolLoading /> }),
   "pdf-to-epub": dynamic(() => import("./pdf/convert/PdfToDocTools").then((m) => m.PdfToEpubTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "pdf-to-excel": dynamic(() => import("./pdf/convert/PdfToExcelTool").then((m) => m.PdfToExcelTool), { ssr: false, loading: () => <ToolLoading /> }),
   "edit-pdf-metadata": dynamic(() => import("./pdf/metadata/PdfMetadataTool").then((m) => m.EditPdfMetadataTool), { ssr: false, loading: () => <ToolLoading /> }),
   "remove-pdf-metadata": dynamic(() => import("./pdf/metadata/PdfMetadataTool").then((m) => m.RemovePdfMetadataTool), { ssr: false, loading: () => <ToolLoading /> }),
   "crop-pdf-pages": dynamic(() => import("./pdf/stamp/PageGeometryTools").then((m) => m.CropPdfTool), { ssr: false, loading: () => <ToolLoading /> }),
