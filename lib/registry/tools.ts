@@ -4539,7 +4539,7 @@ export const TOOLS: readonly ToolDefinition[] = [
     input: { type: "files", kinds: ["zip"], extensions: [".xlsx", ".xlsm"], mimeTypes: ["application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"], minFiles: 1, maxFiles: 1, maxFileBytes: 100 * MB, maxTotalBytes: 100 * MB },
     output: { type: "file", mimeType: "application/vnd.oasis.opendocument.spreadsheet", extension: ".ods" },
     engine: { library: "Tulyra SpreadsheetML and ODS reader and writer", license: "Own code (project license)", worker: false },
-    related: ["ods-to-xlsx", "xlsx-to-csv", "csv-to-xlsx", "docx-to-odt"],
+    related: ["ods-to-xlsx", "xls-to-xlsx", "xlsx-to-csv", "docx-to-odt"],
     tests: ["tests/unit/ods.test.ts", "tests/e2e/ods-xlsx.spec.ts"],
   },
   {
@@ -4555,6 +4555,34 @@ export const TOOLS: readonly ToolDefinition[] = [
     engine: { library: "Tulyra SpreadsheetML and ODS reader and writer", license: "Own code (project license)", worker: false },
     related: ["xlsx-to-ods", "xlsx-to-csv", "csv-to-xlsx", "odt-to-docx"],
     tests: ["tests/unit/ods.test.ts", "tests/e2e/ods-xlsx.spec.ts"],
+  },
+  {
+    id: "T184",
+    slug: "xls-to-xlsx",
+    category: "office-documents",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/xls-xlsx.spec.ts
+    icon: "FileSpreadsheet",
+    input: { type: "files", kinds: ["any"], extensions: [".xls"], mimeTypes: ["application/vnd.ms-excel"], minFiles: 1, maxFiles: 1, maxFileBytes: 100 * MB, maxTotalBytes: 100 * MB },
+    output: { type: "file", mimeType: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", extension: ".xlsx" },
+    engine: { library: "Tulyra compound file and BIFF reader, SpreadsheetML writer", license: "Own code (project license)", worker: false },
+    related: ["xlsx-to-xls", "xlsx-to-csv", "xlsx-to-ods", "pdf-to-excel"],
+    tests: ["tests/unit/xls.test.ts", "tests/e2e/xls-xlsx.spec.ts"],
+  },
+  {
+    id: "T185",
+    slug: "xlsx-to-xls",
+    category: "office-documents",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/xls-xlsx.spec.ts
+    icon: "Sheet",
+    input: { type: "files", kinds: ["zip"], extensions: [".xlsx", ".xlsm"], mimeTypes: ["application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"], minFiles: 1, maxFiles: 1, maxFileBytes: 100 * MB, maxTotalBytes: 100 * MB },
+    output: { type: "file", mimeType: "application/vnd.ms-excel", extension: ".xls" },
+    engine: { library: "Tulyra SpreadsheetML reader, BIFF8 and compound file writer", license: "Own code (project license)", worker: false },
+    related: ["xls-to-xlsx", "xlsx-to-ods", "xlsx-to-csv", "csv-to-xlsx"],
+    tests: ["tests/unit/xls.test.ts", "tests/e2e/xls-xlsx.spec.ts"],
   },
   {
     id: "T194",
