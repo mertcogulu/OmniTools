@@ -401,6 +401,8 @@ const loaders = {
   "generate-test-tone": dynamic(() => import("./audio/AudioMoreTools").then((m) => m.AudioToneTool), { ssr: false, loading: () => <ToolLoading /> }),
   "css-formatter": dynamic(() => import("./dev/CssTools").then((m) => m.CssFormatterTool), { ssr: false, loading: () => <ToolLoading /> }),
   "css-minifier": dynamic(() => import("./dev/CssTools").then((m) => m.CssMinifierTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "javascript-formatter": dynamic(() => import("./dev/JsTools").then((m) => m.JsFormatterTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "javascript-minifier": dynamic(() => import("./dev/JsTools").then((m) => m.JsMinifierTool), { ssr: false, loading: () => <ToolLoading /> }),
   "http-status-code-reference": dynamic(() => import("./web/HttpStatusTool").then((m) => m.HttpStatusTool), { ssr: false, loading: () => <ToolLoading /> }),
   "mime-type-reference": dynamic(() => import("./web/MimeTypeTool").then((m) => m.MimeTypeTool), { ssr: false, loading: () => <ToolLoading /> }),
   "compare-binary-files": dynamic(() => import("./archive/BinaryArchiveTools").then((m) => m.CompareBinaryTool), { ssr: false, loading: () => <ToolLoading /> }),

@@ -25291,6 +25291,116 @@
         "minutesShort": "{m} dk",
         "hoursMinutes": "{h} sa {m} dk"
       }
+    },
+    "javascript-formatter": {
+      "name": "JavaScript biçimlendirici",
+      "short": "Sıkıştırılmış ya da dağınık JavaScript'i tutarlı girintiyle yeniden okunur hale getirin.",
+      "metaTitle": "JavaScript biçimlendirici — JS kodunu çevrimiçi düzenleyin, ücretsiz ve gizli",
+      "metaDescription": "JavaScript'i tarayıcınızda biçimlendirin: tutarlı girinti, satır başına bir ifade, boşluklu işleçler. Metinler, düzenli ifadeler ve şablon metinleri aynen korunur. Hiçbir şey yüklenmez.",
+      "keywords": [
+        "javascript biçimlendirici",
+        "js güzelleştirici",
+        "js kod düzenleme",
+        "javascript minify geri alma",
+        "javascript düzenleyici"
+      ],
+      "howTo": [
+        "JavaScript yapıştırın ya da bir .js dosyası açın.",
+        "2 boşluk, 4 boşluk ya da sekme seçin.",
+        "Biçimlendirilmiş kodu kopyalayın ya da indirin."
+      ],
+      "faq": [
+        {
+          "q": "Biçimlendirme kodumun yaptığı işi değiştirir mi?",
+          "a": "Hayır. Yalnızca boşluklar ve satır sonları değişir; her simge yazıldığı gibi kalır ve kodun dayandığı satır sonları (noktalı virgüller yazılmadığında) korunur. Testlerimiz bunu React gibi büyük gerçek kütüphanelerde denetler."
+        },
+        {
+          "q": "Sıkıştırılmış kodu açabilir mi?",
+          "a": "Sıkıştırılmış kodu girinti ve satır sonlarıyla yeniden dizer, böylece okunur olur. Sıkıştırıcının kısalttığı adları ya da sildiği yorumları geri getiremez."
+        },
+        {
+          "q": "Modern JavaScript'i destekliyor mu?",
+          "a": "Evet: şablon metinleri, ok fonksiyonları, özel alanlı sınıflar, isteğe bağlı zincirleme, düzenli ifadeler ve modüller. TypeScript ve JSX desteklenmez."
+        },
+        {
+          "q": "Kodum yükleniyor mu?",
+          "a": "Hayır. Bu sayfa tarafından cihazınızda biçimlendirilir ve hiçbir yere gönderilmez."
+        }
+      ],
+      "ui": {
+        "inputLabel": "JavaScript",
+        "placeholder": "JavaScript yapıştırın ya da bir dosya açın…",
+        "output": "Biçimlendirilmiş JavaScript",
+        "note": "Yalnızca boşluklar ve satır sonları değişir; adlar, metinler ve düzenli ifadeler yazıldığı gibi kalır.",
+        "indent": "Girinti",
+        "indent2": "2 boşluk",
+        "indent4": "4 boşluk",
+        "tab": "Sekme",
+        "keepLicense": "/*! lisans */ yorumlarını koru",
+        "summary": "{lines} satır · {tokens} simge · {comments} yorum",
+        "saved": "{before} → {after} (%{percent} daha küçük)",
+        "errorAt": "Satır {line}:",
+        "error_unclosed_comment": "bir yorum /* ile açılmış ama kapatılmamış.",
+        "error_unclosed_string": "tırnaklı bir metin aynı satırda kapatılmamış.",
+        "error_unclosed_template": "bir şablon metni (`…`) hiç kapatılmamış.",
+        "error_unclosed_regex": "bir düzenli ifade (/…/) aynı satırda kapatılmamış.",
+        "error_unexpected_char": "bu karakter JavaScript'te burada bulunamaz."
+      }
+    },
+    "javascript-minifier": {
+      "name": "JavaScript küçültücü",
+      "short": "JavaScript'i, yaptığı işi değiştirmeden yorumları ve boşlukları silerek küçültün.",
+      "metaTitle": "JavaScript küçültücü — JS kodunu çevrimiçi küçültün, güvenli ve gizli",
+      "metaDescription": "JavaScript'i tarayıcınızda küçültün: yorumlar ve gereksiz boşluklar silinir, isterseniz lisans yorumları korunur ve kodun dayandığı satır sonları kalır. Hiçbir şey yüklenmez.",
+      "keywords": [
+        "javascript küçültücü",
+        "js minify",
+        "online js sıkıştırma",
+        "javascript sıkıştırma",
+        "js yorumlarını silme"
+      ],
+      "howTo": [
+        "JavaScript yapıştırın ya da bir .js dosyası açın.",
+        "/*! lisans */ yorumlarının korunup korunmayacağını seçin.",
+        "Küçültülmüş kodu kopyalayın ya da indirin ve ne kadar küçüldüğünü görün."
+      ],
+      "faq": [
+        {
+          "q": "Ne kadar küçülür?",
+          "a": "Kodda ne kadar yorum ve girinti olduğuna göre genellikle %30–60. Paketleyici küçültücülerin aksine değişken adlarını değiştirmez ve kodu yeniden yazmaz; sonuç onlarınkinden büyüktür ama hiçbir şeyi bozamaz."
+        },
+        {
+          "q": "Noktalı virgülsüz kod için güvenli mi?",
+          "a": "Evet. Otomatik noktalı virgül eklemenin dayanabileceği her yerde satır sonu korunur; örneğin ( [ + - ile başlayan bir satırdan önce ya da return'den sonra. Testlerimiz kodu küçültmeden önce ve sonra çalıştırıp sonuçları karşılaştırır."
+        },
+        {
+          "q": "Lisans yorumları korunuyor mu?",
+          "a": "Seçenek açıkken /*! ile başlayan ya da @license veya @preserve içeren yorumlar, çoğu lisansın istediği gibi korunur."
+        },
+        {
+          "q": "Kodum yükleniyor mu?",
+          "a": "Hayır. Bu sayfa tarafından cihazınızda küçültülür ve hiçbir yere gönderilmez."
+        }
+      ],
+      "ui": {
+        "inputLabel": "JavaScript",
+        "placeholder": "JavaScript yapıştırın ya da bir dosya açın…",
+        "output": "Küçültülmüş JavaScript",
+        "note": "Yalnızca yorumlar ve boşluklar silinir: adlar, metinler ve düzenli ifadeler aynen kalır, kodun dayandığı satır sonları korunur.",
+        "indent": "Girinti",
+        "indent2": "2 boşluk",
+        "indent4": "4 boşluk",
+        "tab": "Sekme",
+        "keepLicense": "/*! lisans */ yorumlarını koru",
+        "summary": "{lines} satır · {tokens} simge · {comments} yorum",
+        "saved": "{before} → {after} (%{percent} daha küçük)",
+        "errorAt": "Satır {line}:",
+        "error_unclosed_comment": "bir yorum /* ile açılmış ama kapatılmamış.",
+        "error_unclosed_string": "tırnaklı bir metin aynı satırda kapatılmamış.",
+        "error_unclosed_template": "bir şablon metni (`…`) hiç kapatılmamış.",
+        "error_unclosed_regex": "bir düzenli ifade (/…/) aynı satırda kapatılmamış.",
+        "error_unexpected_char": "bu karakter JavaScript'te burada bulunamaz."
+      }
     }
   }
 }
