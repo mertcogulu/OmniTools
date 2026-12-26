@@ -378,7 +378,7 @@ function floatingPictures(t: Uint8Array, fc: number, lcb: number, wd: Uint8Array
 
 /* ---------- document summary ---------- */
 
-function summaryTitle(s: Uint8Array | null): string {
+export function summaryTitle(s: Uint8Array | null): string {
   if (!s) return "";
   try {
     if (u16(s, 0) !== 0xfffe || u32(s, 24) < 1) return "";

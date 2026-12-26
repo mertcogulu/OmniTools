@@ -2752,3 +2752,55 @@ MP4 otherwise.
   master footer, rotated shape, grouped ellipse, cropped picture, table header, SmartArt,
   freeform and its cut-out) and the ZIP's names and picture sizes. Quick Look's render of the
   sample deck was compared by eye.
+
+
+## D-154 — PPT to PPTX with our own PowerPoint 97 binary reader (2026-12-26)
+
+**Tool:** T188 `ppt-to-pptx`. Own code in `tools/office/ppt.ts`, no new dependency. The deck is
+read into the slide model the PPTX and ODP converters share (D-152) and written by the same PPTX
+writer, so everything that writer and the slide renderer learned applies here too.
+
+- **Finding the last save.** The "Current User" stream points at the newest user edit; each edit
+  points at the one before and at its persist directory. Directories are applied oldest first, so
+  fast saves (objects appended to the end of the stream) are read as PowerPoint shows them. When
+  "Current User" is missing or broken, the last user edit in the stream is used.
+- **Refused, and said so:** encrypted decks (the encrypted header token, an encryption session
+  in the user edit, or an OOXML encrypted package), compound files that are other documents
+  (Word, Excel), and files without the 97–2003 records (PowerPoint 95 and earlier).
+- **Text.** Fonts come from the font collection. Styles are layered as PowerPoint does: the
+  document defaults, the master's style for the text type and indent level (centre body and
+  half or quarter bodies derive from the body style, the centre title from the title), then the
+  shape's own ruler (text and bullet positions by level), then the paragraph and character runs
+  of the text itself. Subtitles and centred titles show no bullet
+  unless their own style asks for one. Placeholder text is taken from the outline (the slide
+  list's text, referenced by index); other text from the shape's text box. Numbering comes from
+  the PowerPoint 2000 extension (`StyleTextProp9Atom`), whose scheme numbers follow DrawingML's
+  order. Hyperlinks are kept for web and mail targets; links to other slides or files are not.
+- **Shapes.** 86 Office Art shape types map to DrawingML presets; other types
+  become rectangles. Freeforms are read from their vertices and segment list (lines, cubic
+  curves, close, end) into the shared outline model. Boxes turned between 45° and 135° (or
+  225° and 315°) are stored turned and are turned back. Groups stretch their children from the
+  group's own coordinates. Colours may be RGB or scheme indices, resolved against the slide's or
+  master's colour scheme. Placeholders and text boxes are unfilled and unlined unless their
+  properties say otherwise, as PowerPoint draws them.
+- **Pictures.** PNG, JPEG and GIF pictures from the picture store (embedded or in the
+  "Pictures" stream) are kept as they are; device-independent bitmaps get a BMP file header.
+  Windows metafiles (EMF, WMF) and PICT are left out and counted; an embedded object or chart
+  comes in as its saved picture.
+- **Masters.** Shapes the main master (or a title master, which takes its styles from its main
+  master) draws are placed on each slide that follows the master's objects; slides with their
+  own background or colour scheme keep them. Speaker notes come from each slide's notes page.
+- Not carried over, and said so in the tool: animations, transitions, sounds and videos,
+  gradients and patterns (filled with their first colour), and tables saved by old PowerPoint
+  versions (they are drawn shapes and come in as such).
+- Checks: a sample deck written from the specification (`tests/unit/ppt-builder.ts`) with a
+  master, outline placeholder text, styled runs, PowerPoint 2000 numbering, a rotated ellipse, a
+  cropped picture, an arrow, a group, a freeform, notes, a hidden slide and an optional fast
+  save; unit tests of each part and a round trip through the PPTX writer and reader; e2e tests
+  of the download (styles, link, numbering, picture bytes, notes, hidden slide) and of the
+  error messages. No real PowerPoint file was available to check against, and macOS Quick Look
+  does not preview the sample deck, so the reader follows the specification and LibreOffice's
+  documented behaviour; files PowerPoint writes in ways the specification leaves open may lose
+  formatting.
+- PPTX to ODP and PPTX to PNG now point a .ppt file to this tool instead of asking for a
+  re-save in PowerPoint.

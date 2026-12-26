@@ -78,7 +78,7 @@ test.describe("PPTX to PNG", () => {
     await page.getByTestId("file-input").setInputFiles({ name: "deck.pptx", mimeType: PPTX_MIME, buffer: Buffer.from(buildSampleOdp()) });
     await expect(page.getByTestId("ppt-error")).toHaveText("deck.pptx isn't a PPTX file.");
     await page.getByTestId("file-input").setInputFiles({ name: "old.pptx", mimeType: PPTX_MIME, buffer: Buffer.from(writeCfb([{ name: "PowerPoint Document", data: new Uint8Array(600) }])) });
-    await expect(page.getByTestId("ppt-error")).toHaveText("old.pptx is an old binary PowerPoint 97–2003 (.ppt) file, which can't be read here. Save it as .pptx first.");
+    await expect(page.getByTestId("ppt-error")).toHaveText("old.pptx is an older binary PowerPoint 97–2003 (.ppt) file. Convert it with PPT to PPTX first.");
     const locked = writeCfb([{ name: "EncryptionInfo", data: new Uint8Array(600) }, { name: "EncryptedPackage", data: new Uint8Array(600) }]);
     await page.getByTestId("file-input").setInputFiles({ name: "locked.pptx", mimeType: PPTX_MIME, buffer: Buffer.from(locked) });
     await expect(page.getByTestId("ppt-error")).toHaveText("locked.pptx is password-protected. Remove the password first.");

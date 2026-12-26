@@ -26478,7 +26478,7 @@
         "hasNotes": "Konuşmacı notu var",
         "moreSlides": "…ve {count} slayt daha.",
         "err_wrong_format": "{name} bir PPTX dosyası değil.",
-        "err_legacy": "{name} eski ikili PowerPoint 97–2003 (.ppt) dosyası; burada okunamıyor. Önce .pptx olarak kaydedin.",
+        "err_legacy": "{name} eski ikili PowerPoint 97–2003 (.ppt) dosyası. Önce PPT'den PPTX'e aracıyla dönüştürün.",
         "err_encrypted": "{name} parolayla korunuyor. Önce parolayı kaldırın.",
         "err_corrupt": "{name} okunamadı. Hasarlı olabilir.",
         "err_too_big": "{name}, bu aracın tarayıcıda işleyebileceğinden fazla parça içeriyor.",
@@ -26615,12 +26615,81 @@
         "downloadSlide": "{n}. slaytı PNG olarak indir",
         "moreSlides": "…ve ZIP'e eklenen {count} slayt daha.",
         "err_wrong_format": "{name} bir PPTX dosyası değil.",
-        "err_legacy": "{name} eski ikili PowerPoint 97–2003 (.ppt) dosyası; burada okunamıyor. Önce .pptx olarak kaydedin.",
+        "err_legacy": "{name} eski ikili PowerPoint 97–2003 (.ppt) dosyası. Önce PPT'den PPTX'e aracıyla dönüştürün.",
         "err_encrypted": "{name} parolayla korunuyor. Önce parolayı kaldırın.",
         "err_corrupt": "{name} okunamadı. Hasarlı olabilir.",
         "err_too_big": "{name}, bu aracın tarayıcıda işleyebileceğinden fazla parça içeriyor.",
         "err_empty": "{name} hiç slayt içermiyor.",
         "err_draw": "{name} slaytları çizilemedi. Daha küçük bir resim genişliği deneyin."
+      }
+    },
+    "ppt-to-pptx": {
+      "name": "PPT'den PPTX'e",
+      "short": "Eski PowerPoint 97–2003 (.ppt) sunularını PPTX'e dönüştürün.",
+      "metaTitle": "PPT'den PPTX'e — eski PowerPoint dosyalarını PPTX'e çevirin, ücretsiz ve gizli",
+      "metaDescription": "PowerPoint 97–2003 PPT dosyasını tarayıcınızda PPTX'e çevirin: slaytlar metinlerini, biçimlerini, madde işaretlerini, numaralandırmalarını, şekillerini, resimlerini, arka planlarını, gizli slaytlarını ve konuşmacı notlarını korur. Yükleme yok.",
+      "keywords": [
+        "ppt pptx çevirme",
+        "ppt dosyasını pptx yapma",
+        "powerpoint 97-2003 pptx",
+        "eski powerpoint dosyası dönüştürücü",
+        "powerpoint olmadan ppt açma"
+      ],
+      "howTo": [
+        "Bir PPT dosyası seçin.",
+        "Slayt listesine göz atın; konuşmacı notlarının ve gizli slaytların tutulup tutulmayacağını seçin.",
+        "PPTX dosyasını indirin."
+      ],
+      "faq": [
+        {
+          "q": "Dosyam yükleniyor mu?",
+          "a": "Hayır. Sunu tarayıcınızda okunur ve yeni dosya orada yazılır; hiçbir şey sunucuya gönderilmez."
+        },
+        {
+          "q": "Neler korunuyor?",
+          "a": "Her slayt metni ve biçimiyle (yazı tipleri, boyutlar, renkler, kalın, italik, altı çizili, üst simge, bağlantılar), madde işaretleri ve numaralandırmasıyla anahat düzeyleri, asıl slaydın başlık ve gövde biçemleri, dolgu ve çizgileriyle metin kutuları ve şekiller (dikdörtgen, elips, ok, yıldız, akış şeması şekilleri, serbest biçimli şekiller ve daha fazlası), gruplar, ok uçlarıyla çizgiler, kırpma, döndürme ve yansıtmalarıyla resimler, slayt arka planları ve renk düzenleri, gizli slaytlar ve konuşmacı notları. Asıl slaytta görünenler, örneğin bir altbilgi şeridi ya da logo, onu kullanan her slayda yerleştirilir."
+        },
+        {
+          "q": "Neler alınmıyor?",
+          "a": "Animasyonlar, geçişler, ses ve videolar, resmi olmayan gömülü nesneler ve PNG, JPEG, GIF ve BMP dışındaki biçimlerdeki resimler (örneğin Windows meta dosyaları). Grafikler ve diğer gömülü nesneler kayıtlı resimleriyle gelir. Degrade ve desen dolguları ilk renkleriyle doldurulur. Araç, indirmeden önce neleri almadığını listeler."
+        },
+        {
+          "q": "Hangi dosyaları okuyabilir?",
+          "a": "PowerPoint 97–2003 ile ve sonraki sürümlerin 97–2003 biçiminde kaydettiği sunular (.ppt, .pps gösterileri ve .pot şablonları). Parolayla korunan dosyalar ile PowerPoint 95 ve öncesinin dosyaları okunamaz."
+        },
+        {
+          "q": "Aynı mı görünecek?",
+          "a": "Çok yakın ama birebir değil: her program metni kendine göre yerleştirir ve yüklü olmayan yazı tipleri benzerleriyle değiştirilir. Eski PowerPoint sürümlerinin kaydettiği tablolar, çizildikleri çizgi ve kutular olarak gelir."
+        },
+        {
+          "q": "Dosya hangi programlarda açılır?",
+          "a": "PowerPoint, Keynote, Google Slaytlar, LibreOffice Impress ve PPTX sunularını okuyan diğer programlar."
+        }
+      ],
+      "ui": {
+        "dropTitle": "PPT dosyasını buraya bırakın",
+        "addFile": "PPT dosyası seçin",
+        "hint": "Bir .ppt dosyası, en fazla 200 MB.",
+        "stats": "{slides} slayt · {pictures} resim · {tables} tablo · {notes} notlu slayt",
+        "keepNotes": "Konuşmacı notlarını tut",
+        "keepHidden": "Gizli slaytları ({count}) gizli olarak tut",
+        "download": "PPTX'i indir",
+        "note": "Slaytlar metinlerini, şekillerini, resimlerini, arka planlarını ve notlarını korur. Animasyonlar ve geçişler aktarılmaz; diğer bilgisayarda bulunmayan yazı tipleri benzerleriyle değiştirilir.",
+        "skippedCharts": "Alınmayan grafik: {count}.",
+        "skippedMedia": "Alınmayan video ve ses: {count}.",
+        "skippedObjects": "Resmi olmadığı için alınmayan gömülü nesne: {count}.",
+        "skippedPictures": "PNG, JPEG, GIF ve BMP dışındaki biçimlerde olduğu için alınmayan resim: {count}.",
+        "slides": "Slaytlar",
+        "untitled": "Başlıksız",
+        "hiddenSlide": "Gizli slayt",
+        "hasNotes": "Konuşmacı notu var",
+        "moreSlides": "…ve {count} slayt daha.",
+        "err_wrong_format": "{name} bir PowerPoint 97–2003 (.ppt) dosyası değil.",
+        "err_legacy": "{name} bir PowerPoint 97–2003 (.ppt) dosyası değil.",
+        "err_encrypted": "{name} parolayla korunuyor. Önce parolayı kaldırın.",
+        "err_corrupt": "{name} okunamadı. Hasarlı olabilir ya da PowerPoint 95 veya öncesiyle kaydedilmiş olabilir.",
+        "err_too_big": "{name}, bu aracın tarayıcıda işleyebileceğinden fazla parça içeriyor.",
+        "err_empty": "{name} hiç slayt içermiyor."
       }
     }
   }

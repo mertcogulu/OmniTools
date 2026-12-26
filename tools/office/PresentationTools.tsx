@@ -14,6 +14,7 @@ import { sanitizeFileName } from "@/lib/validation/files";
 import type { ToolUiProps } from "@/tools/types";
 import { isCfb } from "./cfb";
 import { ODP_MIME, readOdp, writeOdp } from "./odp";
+import { readPpt } from "./ppt";
 import { readPptx, type Presentation } from "./pptx";
 import { writePptx, type PptxShape, type PptxSlide } from "./pptx-writer";
 
@@ -25,6 +26,7 @@ type Direction = { read: (b: Uint8Array) => Presentation; ext: ".odp" | ".pptx";
 const DIRECTIONS: Record<string, Direction> = {
   "pptx-to-odp": { read: readPptx, ext: ".odp", mime: ODP_MIME, fallbackFont: "Calibri" },
   "odp-to-pptx": { read: readOdp, ext: ".pptx", mime: PPTX_MIME, fallbackFont: "Liberation Sans" },
+  "ppt-to-pptx": { read: readPpt, ext: ".pptx", mime: PPTX_MIME, fallbackFont: "Arial" },
 };
 
 const textOf = (s: PptxShape) => (s.type === "text" ? s.paragraphs.map((p) => p.runs.map((r) => r.text).join("")).join(" ").replace(/\s+/g, " ").trim() : "");

@@ -4585,6 +4585,20 @@ export const TOOLS: readonly ToolDefinition[] = [
     tests: ["tests/unit/ods.test.ts", "tests/e2e/ods-xlsx.spec.ts"],
   },
   {
+    id: "T188",
+    slug: "ppt-to-pptx",
+    category: "office-documents",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/ppt-to-pptx.spec.ts
+    icon: "FileSymlink",
+    input: { type: "files", kinds: ["any"], extensions: [".ppt", ".pps", ".pot"], mimeTypes: ["application/vnd.ms-powerpoint"], minFiles: 1, maxFiles: 1, maxFileBytes: 200 * MB, maxTotalBytes: 200 * MB },
+    output: { type: "file", mimeType: "application/vnd.openxmlformats-officedocument.presentationml.presentation", extension: ".pptx" },
+    engine: { library: "Tulyra compound file and PowerPoint 97 binary reader, PresentationML writer · fflate 0.8.4", license: "Own code (project license) · MIT", worker: false },
+    related: ["pptx-to-png", "pptx-to-odp", "doc-to-docx", "xls-to-xlsx"],
+    tests: ["tests/unit/ppt.test.ts", "tests/e2e/ppt-to-pptx.spec.ts"],
+  },
+  {
     id: "T189",
     slug: "pptx-to-odp",
     category: "office-documents",

@@ -26478,7 +26478,7 @@
         "hasNotes": "Has speaker notes",
         "moreSlides": "…and {count} more slides.",
         "err_wrong_format": "{name} isn't a PPTX file.",
-        "err_legacy": "{name} is an old binary PowerPoint 97–2003 (.ppt) file, which can't be read here. Save it as .pptx first.",
+        "err_legacy": "{name} is an older binary PowerPoint 97–2003 (.ppt) file. Convert it with PPT to PPTX first.",
         "err_encrypted": "{name} is password-protected. Remove the password first.",
         "err_corrupt": "{name} could not be read. It may be damaged.",
         "err_too_big": "{name} has more parts than this tool can handle in the browser.",
@@ -26615,12 +26615,81 @@
         "downloadSlide": "Download slide {n} as PNG",
         "moreSlides": "…and {count} more slides, included in the ZIP.",
         "err_wrong_format": "{name} isn't a PPTX file.",
-        "err_legacy": "{name} is an old binary PowerPoint 97–2003 (.ppt) file, which can't be read here. Save it as .pptx first.",
+        "err_legacy": "{name} is an older binary PowerPoint 97–2003 (.ppt) file. Convert it with PPT to PPTX first.",
         "err_encrypted": "{name} is password-protected. Remove the password first.",
         "err_corrupt": "{name} could not be read. It may be damaged.",
         "err_too_big": "{name} has more parts than this tool can handle in the browser.",
         "err_empty": "{name} has no slides.",
         "err_draw": "The slides of {name} could not be drawn. Try a smaller picture width."
+      }
+    },
+    "ppt-to-pptx": {
+      "name": "PPT to PPTX",
+      "short": "Convert old PowerPoint 97–2003 (.ppt) presentations to PPTX.",
+      "metaTitle": "PPT to PPTX — convert old PowerPoint files to PPTX, free and private",
+      "metaDescription": "Convert a PowerPoint 97–2003 PPT file to PPTX in your browser: slides keep their text, formatting, bullets, numbering, shapes, pictures, backgrounds, hidden slides and speaker notes. No upload.",
+      "keywords": [
+        "ppt to pptx",
+        "convert ppt to pptx",
+        "powerpoint 97-2003 to pptx",
+        "old powerpoint file converter",
+        "open ppt file without powerpoint"
+      ],
+      "howTo": [
+        "Choose a PPT file.",
+        "Look over the slide list and choose whether to keep speaker notes and hidden slides.",
+        "Download the PPTX file."
+      ],
+      "faq": [
+        {
+          "q": "Is my file uploaded?",
+          "a": "No. The presentation is read and the new file is written in your browser; nothing is sent to a server."
+        },
+        {
+          "q": "What is kept?",
+          "a": "Every slide with its text and formatting (fonts, sizes, colours, bold, italics, underline, superscript, links), outline levels with their bullets and numbering, the title and body styles of the slide master, text boxes and shapes (rectangles, ellipses, arrows, stars, flowchart shapes, freeforms and many more) with their fills and lines, groups, lines with arrowheads, pictures with their cropping, rotation and mirroring, slide backgrounds and colour schemes, hidden slides and speaker notes. What the master shows, such as a footer band or a logo, is placed on each slide that uses it."
+        },
+        {
+          "q": "What is left out?",
+          "a": "Animations, transitions, sounds and videos, embedded objects without a picture, and pictures in formats other than PNG, JPEG, GIF and BMP (Windows metafiles, for example). Charts and other embedded objects come in as their saved picture. Gradients and patterns are filled with their first colour. The tool lists what it left out before you download."
+        },
+        {
+          "q": "Which files can it read?",
+          "a": "Presentations saved by PowerPoint 97 to 2003, and by later versions in the 97–2003 format (.ppt, .pps shows and .pot templates). Password-protected files and files from PowerPoint 95 or earlier can't be read."
+        },
+        {
+          "q": "Will it look the same?",
+          "a": "Close, but not identical: each program lays out text its own way, and fonts that aren't installed are replaced by similar ones. Tables saved by old PowerPoint versions come in as the lines and boxes they are drawn with."
+        },
+        {
+          "q": "Which programs open the file?",
+          "a": "PowerPoint, Keynote, Google Slides, LibreOffice Impress and other programs that read PPTX presentations."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Drop a PPT file here",
+        "addFile": "Choose PPT file",
+        "hint": "One .ppt file, up to 200 MB.",
+        "stats": "{slides} slides · {pictures} pictures · {tables} tables · {notes} with notes",
+        "keepNotes": "Keep speaker notes",
+        "keepHidden": "Keep the hidden slides ({count}), still hidden",
+        "download": "Download PPTX",
+        "note": "Slides keep their text, shapes, pictures, backgrounds and notes. Animations and transitions aren't carried over, and fonts the other computer lacks are replaced by similar ones.",
+        "skippedCharts": "Charts left out: {count}.",
+        "skippedMedia": "Videos and sounds left out: {count}.",
+        "skippedObjects": "Embedded objects without a picture left out: {count}.",
+        "skippedPictures": "Pictures in formats other than PNG, JPEG, GIF and BMP left out: {count}.",
+        "slides": "Slides",
+        "untitled": "No title",
+        "hiddenSlide": "Hidden slide",
+        "hasNotes": "Has speaker notes",
+        "moreSlides": "…and {count} more slides.",
+        "err_wrong_format": "{name} isn't a PowerPoint 97–2003 (.ppt) file.",
+        "err_legacy": "{name} isn't a PowerPoint 97–2003 (.ppt) file.",
+        "err_encrypted": "{name} is password-protected. Remove the password first.",
+        "err_corrupt": "{name} could not be read. It may be damaged, or saved by PowerPoint 95 or earlier.",
+        "err_too_big": "{name} has more parts than this tool can handle in the browser.",
+        "err_empty": "{name} has no slides."
       }
     }
   }
