@@ -153,6 +153,7 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **AVI to MP4 and MP4 to AVI** | ✅ released |
 | **JPG to AVIF, PNG to AVIF** | ✅ released |
 | **HEIC to JPG, HEIC to PNG** | ✅ released |
+| **Spreadsheet editor** | ✅ released |
 | **Add handwritten signature to PDF** | ✅ released |
 | **Compress PDF** | ✅ released |
 | **Repair PDF** | ✅ released |
@@ -162,7 +163,7 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **442** (PDF, PDF conversion, images, audio, video, office documents, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **58**.
+Released tools: **443** (PDF, PDF conversion, images, audio, video, office documents, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **57**.
 
 | Tool | What it does |
 |---|---|
@@ -214,6 +215,7 @@ Released tools: **442** (PDF, PDF conversion, images, audio, video, office docum
 | AVI to MP4, MP4 to AVI | Own AVI reader and writer with OpenDML (files over 1 GB, an index in every part; files without an index read chunk by chunk). H.264 and MPEG-4 Part 2 (Xvid, DivX, packed B-frames unpacked) pictures and MP3, MP2, AAC and AC-3 sound copied into MP4 frame for frame, display times rebuilt from the picture order; Motion JPEG encoded as H.264 and PCM or ADPCM sound as AAC with WebCodecs. MP4 to AVI copies H.264 (as Annex B) and AAC, MP3 or AC-3, encodes other pictures as H.264 and writes other sound, or all of it on request, as PCM |
 | JPG to AVIF, PNG to AVIF | Own AVIF writer (HEIF boxes: item, properties, locations) around the browser's AV1 encoder (WebCodecs): one key frame at a quantizer set from the quality slider, 8-bit 4:2:0 colour in full range with its colour description, and transparency as a second, near-lossless alpha picture linked to the colour; batch conversion with a ZIP |
 | HEIC to JPG, HEIC to PNG | Own HEIF reader (items, locations in the file or in 'idat', properties, references): the primary picture as one HEVC image or a grid of tiles, decoded tile by tile with the browser's HEVC decoder (WebCodecs) and assembled on a canvas, its alpha item as transparency, then its clean aperture, rotation and mirroring in the file's order; Display P3 and nclx colour passed to the decoder; Safari's own HEIC decoding used where it has it; browsers without an HEVC decoder are told so when the photo is added |
+| Spreadsheet editor | Own grid that draws only the cells in view, with keyboard navigation, mouse and Shift selection, undo and redo, copy and paste as tab-separated text (to and from other spreadsheets; copied formulas move with their cells), fill down and right, rows and columns inserted and deleted, and several sheets; own formula engine: Excel's syntax and operator order, references to cells, ranges and other sheets, 66 functions with Excel's rules for types, criteria and errors, circular references reported; references follow inserted and deleted rows, columns and sheets as in Excel; opens XLSX (with formulas, shared formulas too), XLS, ODS and CSV, and saves XLSX with formulas and their results, or the values as ODS, XLS or CSV |
 | ZIP ⇄ TAR, Detect file type | Convert ZIP to TAR or TAR.GZ and back, keeping paths and dates and listing what the target can't hold (encrypted entries, links); identify ~80 formats from their content signature, including Office, OpenDocument, EPUB, JAR and APK inside ZIPs, flag wrong or missing extensions and save a correctly named copy |
 | Split, join, bulk rename | Split files of any size into .001, .002… parts (Blob slices, nothing copied) with join commands for Windows and macOS/Linux; join parts in number order with checks for gaps, duplicates and mixed sets; rename many files with find/replace (regex), case, spaces, numbering, prefix/suffix and extension rules, live preview, safe unique names, and copies as a stored ZIP or into a folder |
 | Word counter | Words, characters, sentences, paragraphs and reading time, in any language |

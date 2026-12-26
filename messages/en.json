@@ -22380,6 +22380,97 @@
         "err_corrupt": "The workbook could not be read. It may be damaged."
       }
     },
+    "spreadsheet-editor": {
+      "name": "Spreadsheet editor",
+      "short": "Edit spreadsheets with formulas in your browser: open XLSX, XLS, ODS or CSV, or start blank.",
+      "metaTitle": "Spreadsheet editor — edit Excel, ODS and CSV files online with formulas, free and private",
+      "metaDescription": "Edit spreadsheets in your browser: type values and formulas like SUM, IF and VLOOKUP, work with several sheets, then save as XLSX with formulas, ODS, XLS or CSV. No upload, no sign-up.",
+      "keywords": [
+        "spreadsheet editor",
+        "edit xlsx online",
+        "online excel editor",
+        "edit csv file",
+        "free spreadsheet with formulas"
+      ],
+      "howTo": [
+        "Start typing in the empty sheet, or open an XLSX, XLS, ODS or CSV file.",
+        "Type values and formulas (start with =), add sheets, insert or delete rows and columns.",
+        "Choose a format and download the file."
+      ],
+      "faq": [
+        {
+          "q": "Is my spreadsheet uploaded?",
+          "a": "No. Files are read, calculated and saved in your browser. Nothing is sent to a server, and the page keeps working offline once loaded."
+        },
+        {
+          "q": "Which formulas work?",
+          "a": "Arithmetic with + - * / ^ and %, joining text with &, comparisons, references like A1, $B$2, A1:C10 and Sheet2!A1, and 66 functions including SUM, AVERAGE, COUNTIF, SUMIF, IF, IFERROR, VLOOKUP, INDEX, MATCH, ROUND, TEXTJOIN and DATE. The full list is under the editor."
+        },
+        {
+          "q": "What is kept when I save?",
+          "a": "XLSX keeps every sheet with its values and formulas, together with the calculated results, so Excel, LibreOffice and Google Sheets open it ready to use. ODS and XLS keep the values, and CSV keeps the values of the sheet you are on."
+        },
+        {
+          "q": "What about formatting in the files I open?",
+          "a": "The editor works with cell values and formulas. Fonts, colours, borders, number formats, merged cells, charts, pictures and comments are not shown and are not saved. Keep the original if you need them."
+        },
+        {
+          "q": "What if a file uses a function the editor doesn't know?",
+          "a": "The cell keeps its formula and shows the value the file was saved with, and the status line names the function. The formula is saved unchanged, so Excel calculates it again."
+        },
+        {
+          "q": "Is my work saved if I close the page?",
+          "a": "No. Nothing is stored in the browser, so download the file before you leave; the page asks before closing while there are unsaved changes."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Open a spreadsheet: drop a file here",
+        "addFile": "Open file",
+        "hint": "XLSX, XLS, ODS, CSV or TSV, up to 50 MB. Or type straight into the empty sheet below.",
+        "opened": "{name} opened: {sheets} sheet(s).",
+        "err_wrong_format": "{name} isn't a spreadsheet this editor can open (XLSX, XLS, ODS, CSV or TSV).",
+        "err_corrupt": "{name} could not be read: the file seems damaged.",
+        "err_encrypted": "{name} is password-protected. Remove the password in Excel or LibreOffice and open it again.",
+        "err_too_big": "{name} has too many cells to edit in the browser (the limit is 5 million).",
+        "toolbar": "Spreadsheet tools",
+        "undo": "Undo",
+        "redo": "Redo",
+        "insertRows": "Insert row",
+        "deleteRows": "Delete row",
+        "insertCols": "Insert column",
+        "deleteCols": "Delete column",
+        "fillDown": "Fill down",
+        "fillRight": "Fill right",
+        "clear": "Clear",
+        "nameBox": "Cell reference",
+        "formulaBar": "Cell contents or formula",
+        "grid": "Spreadsheet cells",
+        "selectAll": "Select all",
+        "sheets": "Sheets",
+        "addSheet": "Add sheet",
+        "renameSheet": "Rename sheet",
+        "deleteSheet": "Delete sheet",
+        "sheetName": "Sheet name",
+        "sheetBase": "Sheet",
+        "stats": "Sum: {sum} · Average: {average} · Count: {count}",
+        "countOnly": "Count: {count}",
+        "noteSyntax": "This formula has a mistake, so it shows #ERROR!. Check the brackets, commas and quotes.",
+        "noteCircular": "This formula depends on its own result (a circular reference), so it shows #CIRC!.",
+        "noteUnknown": "Value from the file: this formula uses {names}, which the editor doesn't calculate. The formula is saved unchanged.",
+        "keys": "Type to replace a cell; F2 or double-click to edit it. Enter and Tab move on, Shift selects, Ctrl+Z undoes, and Ctrl+C, Ctrl+X and Ctrl+V copy, cut and paste (also to and from other spreadsheets).",
+        "saveAs": "Save as",
+        "fmtXlsx": "Excel workbook (.xlsx) — values and formulas",
+        "fmtOds": "OpenDocument spreadsheet (.ods) — values",
+        "fmtXls": "Excel 97–2003 (.xls) — values",
+        "fmtCsv": "CSV (.csv) — this sheet's values",
+        "download": "Download",
+        "limitXls": "The .xls format holds at most 65,536 rows, 256 columns and 32,767 characters per cell: anything beyond that is left out. Choose .xlsx to keep everything.",
+        "note": "Fonts, colours, number formats, merged cells, charts and comments from opened files are not kept: the editor works with values and formulas.",
+        "functionsTitle": "Functions you can use ({count})",
+        "functionsHelp": "Formulas start with =, for example =SUM({example}). Use commas or semicolons between arguments.",
+        "defaultName": "spreadsheet"
+      }
+    },
     "compare-docx-documents": {
       "name": "Compare DOCX documents",
       "short": "See what changed between two versions of a Word document.",

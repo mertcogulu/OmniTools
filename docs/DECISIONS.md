@@ -2941,3 +2941,63 @@ browser's own HEVC video decoder decode the pictures.
   checked in a Chromium with HEVC (the app's preview browser): tiles in place, crop, rotation,
   mirror and transparency as expected, colours within 1 of the source. No HEIC photo from a real
   phone was available to test with.
+
+## D-158 — Spreadsheet editor with our own grid and formula engine (2026-12-26)
+
+**Tool:** T197 `spreadsheet-editor`. Own code in `tools/office/sheet/`, no new dependency. A
+blank sheet is ready when the page opens; XLSX, XLS, ODS, CSV and TSV files open into it.
+
+- **Grid.** Only the rows and columns in view are drawn (cells are absolutely placed in a large
+  scrolled area, grid lines are a background), so sheets with hundreds of thousands of rows
+  scroll smoothly. The grid is one focusable element (`role="grid"`, the active cell named by
+  `aria-activedescendant`). Keyboard: arrows (with Shift to select, Ctrl or Cmd to jump to the
+  edge), Enter, Tab, Page Up and Down, Home, Ctrl+Home and Ctrl+End, F2, Delete, Ctrl+Z and Ctrl+Y,
+  Ctrl+A, Ctrl+D. Typing a character replaces the cell, F2 or a double click edits it, and the
+  formula bar edits the active cell too, which is the way on phones. Text typed without key
+  events (an input method's composition, dictation) works in the formula bar and the cell
+  editor, not straight on the grid.
+- **Copy and paste.** The grid handles the clipboard events itself: copying writes the shown
+  values as tab-separated text (what Excel, LibreOffice and Google Sheets paste), and pasting reads
+  tab-separated text, quoted cells included. Cells copied in the editor keep their formulas, and
+  relative references move with them, except after cutting; one copied cell fills a larger
+  selection.
+- **Workbook model.** Each cell keeps what was typed: a value, a formula, or text forced with a
+  leading apostrophe. Values are read exactly as the XLSX writer stores them (numbers, ISO dates
+  and times, TRUE and FALSE), so a cell means the same thing in the editor and in Excel; "007"
+  stays text. Every edit makes a new workbook that shares the unchanged rows with the old one,
+  which gives cheap undo (100 steps).
+- **Formulas.** Own parser for Excel's syntax: numbers, text, TRUE and FALSE, error values, A1
+  references with `$`, ranges, other sheets (quoted names too), unary minus and percent, `^`,
+  `* /`, `+ -`, `&` and comparisons in Excel's order (so `-2^2` is 4), commas or semicolons
+  between arguments, and missing arguments. The evaluator follows Excel's coercion (text that is a
+  number counts in arithmetic, empty cells are 0 or "", numbers sort before text before
+  booleans, text compares without case) and errors (#DIV/0!, #N/A, #NAME?, #NUM!, #REF!,
+  #VALUE!), and has 66 functions: aggregates (SUM, AVERAGE, MIN, MAX, MEDIAN, COUNT, COUNTA,
+  COUNTBLANK, PRODUCT, LARGE, SMALL, SUMPRODUCT), conditions (SUMIF, COUNTIF, AVERAGEIF with
+  Excel's criteria and wildcards), logic, lookups (VLOOKUP, HLOOKUP, INDEX, MATCH), maths and
+  rounding, text, and dates in the 1900 system (Excel's leap day included). Values are calculated
+  when shown and kept until the next edit; a circular reference shows #CIRC! and a formula with a
+  mistake #ERROR!, each explained in the status line. Long chains of formulas are worked out in
+  steps, so they never overflow the call stack.
+- **Moving cells.** Inserting or deleting rows and columns rewrites the references in every
+  sheet's formulas as Excel does: references past the change move, ranges grow and shrink,
+  references to deleted cells become #REF!. Renaming a sheet renames its references, and
+  deleting one turns them into #REF!.
+- **Files.** The XLSX reader can now also return each cell's formula (`readXlsx(…, { formulas:
+  true })`), with shared formulas expanded to every cell; without the option it behaves as
+  before. The XLSX writer takes an optional per-cell override (`cell`) that stores a formula with
+  its calculated value, or text that must stay text; workbooks with formulas ask Excel to
+  recalculate when opened. Formulas with a function the editor doesn't have keep the value the
+  file was saved with and are written back unchanged. ODS, XLS and CSV are saved as values (CSV
+  for the sheet in view, with a byte-order mark so Excel reads UTF-8).
+- Not done: cell formatting (fonts, colours, borders, number formats, column widths), merged
+  cells, charts, pictures, comments, sorting and filtering, array formulas, defined names, and
+  local function names (functions are typed with their English names, as files store them). The
+  page says that formatting in opened files is not kept. Nothing is stored in the browser; the
+  page asks before closing while there are unsaved changes.
+- Checks: unit tests of the parser and 66 functions against Excel's results, of reference
+  rewriting, of the model (edits, rows, columns, sheets, paste, circular references, chains of
+  5,000 formulas in both directions) and of the XLSX round trip with formulas, shared formulas and
+  forced text. The browser tests type a small table with formulas and save it as XLSX, open an
+  XLSX with formulas and an unknown function, insert a row, undo and redo and save CSV, and on the
+  Turkish page paste cells, copy a formula, add and rename sheets and save ODS.

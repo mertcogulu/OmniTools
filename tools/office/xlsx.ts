@@ -9,11 +9,14 @@
 import { zipSync } from "fflate";
 import { ToolError } from "@/lib/validation/errors";
 import { extractEntry, listZip, type ZipEntry } from "@/tools/archive/zip-reader";
+import { shiftFormula } from "./sheet/formula";
 import { elements, find, localName, parseXml, type XNode } from "./xml";
 
 export interface Sheet {
   name: string;
   rows: string[][];
+  /** With ReadOptions.formulas: each cell's formula ("=SUM(A1:A3)") or "", the same shape as rows. */
+  formulas?: string[][];
 }
 
 export interface XlsxBook {
@@ -138,6 +141,8 @@ export function numberText(raw: string): string {
 export interface ReadOptions {
   /** Show dates as ISO text (default) or as Excel serial numbers. */
   dates?: "iso" | "serial";
+  /** Also return each cell's formula (shared formulas expanded to every cell). */
+  formulas?: boolean;
 }
 
 export function readXlsx(data: Uint8Array, o: ReadOptions = {}): XlsxBook {
@@ -207,10 +212,13 @@ export function readXlsx(data: Uint8Array, o: ReadOptions = {}): XlsxBook {
     if (!doc) continue; // chartsheets and missing parts
     const data = find(doc, "sheetData") ?? find(doc, "x:sheetData");
     const rows: string[][] = [];
+    const formulas: string[][] = [];
+    const shared = new Map<string, { text: string; row: number; col: number }>();
     for (const row of data ? children(data, "row") : []) {
       const r = row.attrs.r ? Number(row.attrs.r) - 1 : rows.length;
       if (!(r >= 0) || r > 1_048_575) continue;
       const out: string[] = [];
+      const fout: string[] = [];
       let next = 0;
       for (const c of children(row, "c")) {
         const col = c.attrs.r ? columnIndex(c.attrs.r) : next;
@@ -229,20 +237,47 @@ export function readXlsx(data: Uint8Array, o: ReadOptions = {}): XlsxBook {
           const v = Number(raw);
           text = dateStyle[style] && o.dates !== "serial" && Number.isFinite(v) ? (timeStyle[style] ? serialToDuration(v) : serialToIso(v, date1904)) : numberText(raw);
         }
-        if (text !== "") {
+        let formula = "";
+        const f = o.formulas ? first(c, "f") : undefined;
+        if (f && f.attrs.t !== "dataTable") {
+          const body = f.children.filter((x) => typeof x === "string").join("");
+          if (body) {
+            formula = "=" + body;
+            if (f.attrs.t === "shared" && f.attrs.si !== undefined) shared.set(f.attrs.si, { text: formula, row: r, col });
+          } else if (f.attrs.t === "shared" && f.attrs.si !== undefined) {
+            const master = shared.get(f.attrs.si);
+            if (master) formula = shiftFormula(master.text, r - master.row, col - master.col);
+          }
+        }
+        if (text !== "" || formula) {
           while (out.length < col) out.push("");
           out[col] = text;
+          if (formula) {
+            while (fout.length < col) fout.push("");
+            fout[col] = formula;
+          }
           if (++cells > MAX_CELLS) throw new ToolError("output_too_large");
         }
       }
       while (rows.length < r) rows.push([]);
       rows[r] = out;
+      if (o.formulas) {
+        while (formulas.length < r) formulas.push([]);
+        formulas[r] = fout;
+      }
     }
     // Drop trailing empty rows and give every row the same width.
     while (rows.length && rows[rows.length - 1]!.every((x) => x === "")) rows.pop();
     const width = rows.reduce((w, row) => Math.max(w, row.length), 0);
     for (const row of rows) while (row.length < width) row.push("");
-    sheets.push({ name: s.attrs.name ?? `Sheet${sheets.length + 1}`, rows });
+    const sheet: Sheet = { name: s.attrs.name ?? `Sheet${sheets.length + 1}`, rows };
+    if (o.formulas) {
+      formulas.length = Math.min(formulas.length, rows.length);
+      while (formulas.length < rows.length) formulas.push([]);
+      for (const row of formulas) while (row.length < width) row.push("");
+      sheet.formulas = formulas;
+    }
+    sheets.push(sheet);
   }
   if (!sheets.length) throw new ToolError("wrong_format");
   return { sheets };
@@ -259,7 +294,15 @@ export interface WriteXlsxOptions {
   dates?: boolean;
   /** Store TRUE and FALSE as logical cells. */
   booleans?: boolean;
+  /**
+   * How a particular non-empty cell is stored instead of the default: a formula (text without the
+   * "=") with its computed value, or text that stays text even if it looks like a number. Null
+   * keeps the default. Workbooks with formulas are recalculated by Excel when opened.
+   */
+  cell?: (sheet: number, row: number, col: number) => XlsxCell | null;
 }
+
+export type XlsxCell = { formula: string; value: number | string | boolean | { error: string } | null } | { text: string };
 
 const ISO_DATE_TIME = /^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2})(?::(\d{2}))?)?$/;
 const ISO_TIME_ONLY = /^(\d{1,3}):(\d{2})(?::(\d{2}))?$/;
@@ -319,7 +362,8 @@ export function writeXlsx(sheets: Sheet[], o: WriteXlsxOptions): Uint8Array {
   };
   const used = new Set<string>();
   const names = sheets.map((s) => sheetName(s.name, used));
-  const sheetXml = sheets.map((sheet) => {
+  let anyFormula = false;
+  const sheetXml = sheets.map((sheet, sheetIndex) => {
     const widths: number[] = [];
     const rowsXml: string[] = [];
     sheet.rows.forEach((row, r) => {
@@ -329,6 +373,23 @@ export function writeXlsx(sheets: Sheet[], o: WriteXlsxOptions): Uint8Array {
         if (value === "") return;
         widths[c] = Math.max(widths[c] ?? 0, Math.min(60, [...value].length));
         const ref = `${columnName(c)}${r + 1}`;
+        const custom = o.cell ? o.cell(sheetIndex, r, c) : null;
+        if (custom && "text" in custom) {
+          const text = clean(custom.text);
+          if (text !== "") cells.push(`<c r="${ref}" t="s"><v>${sharedIndex(text)}</v></c>`);
+          return;
+        }
+        if (custom) {
+          anyFormula = true;
+          const f = `<f>${esc(clean(custom.formula))}</f>`;
+          const v = custom.value;
+          if (typeof v === "number" && Number.isFinite(v)) cells.push(`<c r="${ref}">${f}<v>${v}</v></c>`);
+          else if (typeof v === "string") cells.push(`<c r="${ref}" t="str">${f}<v>${esc(clean(v))}</v></c>`);
+          else if (typeof v === "boolean") cells.push(`<c r="${ref}" t="b">${f}<v>${v ? 1 : 0}</v></c>`);
+          else if (v && typeof v === "object" && /^#(DIV\/0!|N\/A|NAME\?|NULL!|NUM!|REF!|VALUE!)$/.test(v.error)) cells.push(`<c r="${ref}" t="e">${f}<v>${esc(v.error)}</v></c>`);
+          else cells.push(`<c r="${ref}">${f}</c>`);
+          return;
+        }
         const style = o.header && r === 0 ? ' s="1"' : "";
         const body = !(o.header && r === 0);
         const n = o.numbers && body ? asNumber(value) : null;
@@ -352,7 +413,7 @@ export function writeXlsx(sheets: Sheet[], o: WriteXlsxOptions): Uint8Array {
     "_rels/.rels": `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`,
     "xl/workbook.xml": `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView/></bookViews><sheets>${names.map((n, i) => `<sheet name="${esc(n)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join("")}</sheets></workbook>`,
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView/></bookViews><sheets>${names.map((n, i) => `<sheet name="${esc(n)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join("")}</sheets>${anyFormula ? '<calcPr calcId="191029" fullCalcOnLoad="1"/>' : ""}</workbook>`,
     "xl/_rels/workbook.xml.rels": `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((_, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join("")}<Relationship Id="rId${sheets.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/><Relationship Id="rId${sheets.length + 2}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/sharedStrings" Target="sharedStrings.xml"/></Relationships>`,
     "xl/styles.xml": `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>

@@ -1,0 +1,227 @@
+import { readFileSync } from "node:fs";
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test, type Page } from "@playwright/test";
+import { readOds } from "../../tools/office/ods";
+import { readXlsx, writeXlsx } from "../../tools/office/xlsx";
+import { assertNoFileUpload, downloadResult, recordRequests } from "./helpers";
+
+const XLSX_MIME = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+
+/** Clicks a cell of the grid by its position, scrolling the grid first so that the cell is in view. */
+async function clickCell(page: Page, name: string) {
+  const m = /^([A-Z])(\d+)$/.exec(name)!;
+  const col = m[1]!.charCodeAt(0) - 65;
+  const row = Number(m[2]) - 1;
+  const grid = page.getByTestId("sheet-grid");
+  await grid.scrollIntoViewIfNeeded();
+  const { left, top } = await grid.evaluate(
+    (el, [x, y]) => {
+      if (x < el.scrollLeft || x + 112 > el.scrollLeft + el.clientWidth) el.scrollLeft = Math.max(0, x - 8);
+      if (y < el.scrollTop || y + 28 > el.scrollTop + el.clientHeight) el.scrollTop = Math.max(0, y - 8);
+      return { left: el.scrollLeft, top: el.scrollTop };
+    },
+    [col * 112, row * 28],
+  );
+  await grid.click({ position: { x: col * 112 + 40 - left, y: row * 28 + 14 - top } });
+}
+const cell = (page: Page, name: string) => page.locator(`[data-cell="${name}"]`);
+
+async function paste(page: Page, text: string) {
+  await page.getByTestId("sheet-grid").evaluate((el, t) => {
+    const data = new DataTransfer();
+    data.setData("text/plain", t);
+    el.dispatchEvent(new ClipboardEvent("paste", { clipboardData: data, bubbles: true, cancelable: true }));
+  }, text);
+}
+async function copy(page: Page): Promise<string> {
+  return page.getByTestId("sheet-grid").evaluate((el) => {
+    const data = new DataTransfer();
+    el.dispatchEvent(new ClipboardEvent("copy", { clipboardData: data, bubbles: true, cancelable: true }));
+    return data.getData("text/plain");
+  });
+}
+
+test.describe("Spreadsheet editor", () => {
+  test("typing values and formulas, then saving an XLSX that keeps them, uploading nothing", async ({ page, baseURL }) => {
+    const requests = recordRequests(page);
+    await page.goto("/en/tools/spreadsheet-editor/");
+    await clickCell(page, "A1");
+    for (const [i, row] of [
+      ["Item", "Qty", "Price", "Total"],
+      ["Tea", "2", "3.5", "=B2*C2"],
+      ["Coffee", "1", "4", "=B3*C3"],
+      ["", "", "Sum", "=SUM(D2:D3)"],
+    ].entries()) {
+      await clickCell(page, `A${i + 1}`);
+      for (const value of row) {
+        if (value) await page.keyboard.type(value);
+        await page.keyboard.press("Tab");
+      }
+    }
+    await expect(cell(page, "D2")).toHaveText("7");
+    await expect(cell(page, "D4")).toHaveText("11");
+    await clickCell(page, "D4");
+    await expect(page.getByTestId("sheet-formula")).toHaveValue("=SUM(D2:D3)");
+    await expect(page.getByTestId("sheet-namebox")).toHaveValue("D4");
+
+    // Change a number: everything that depends on it follows.
+    await clickCell(page, "B2");
+    await page.keyboard.type("4");
+    await page.keyboard.press("Enter");
+    await expect(cell(page, "D4")).toHaveText("18");
+    await expect(page.getByTestId("sheet-namebox")).toHaveValue("B3");
+
+    // Select D2:D3 with Shift and read the status line.
+    await clickCell(page, "D2");
+    await page.keyboard.press("Shift+ArrowDown");
+    await expect(page.getByTestId("sheet-status")).toHaveText("Sum: 18 \u00b7 Average: 9 \u00b7 Count: 2");
+
+    const { path, name } = await downloadResult(page, "spreadsheet.xlsx");
+    expect(name).toBe("spreadsheet.xlsx");
+    const book = readXlsx(new Uint8Array(readFileSync(path)), { formulas: true });
+    expect(book.sheets[0]!.rows).toEqual([
+      ["Item", "Qty", "Price", "Total"],
+      ["Tea", "4", "3.5", "14"],
+      ["Coffee", "1", "4", "4"],
+      ["", "", "Sum", "18"],
+    ]);
+    expect(book.sheets[0]!.formulas!.map((r) => r[3])).toEqual(["", "=B2*C2", "=B3*C3", "=SUM(D2:D3)"]);
+    assertNoFileUpload(requests, new URL(baseURL!).origin);
+  });
+
+  test("opens an XLSX with formulas, follows inserted rows, undoes, and saves CSV", async ({ page }) => {
+    const rows = [
+      ["Item", "Qty", "Total", "Check"],
+      ["Tea", "2", "=B2*3", "=XLOOKUP(1,B2:B3,A2:A3)"],
+      ["Coffee", "1", "=B3*3", ""],
+      ["", "Sum", "=SUM(C2:C3)", ""],
+    ];
+    const formulaCell = (_s: number, r: number, c: number) => (rows[r]![c]!.startsWith("=") ? { formula: rows[r]![c]!.slice(1), value: c === 3 ? "Coffee" : 0 } : null);
+    const xlsx = Buffer.from(writeXlsx([{ name: "Orders", rows }], { numbers: true, header: false, cell: formulaCell }));
+    await page.goto("/en/tools/spreadsheet-editor/");
+    await page.getByTestId("file-input").setInputFiles({ name: "orders.xlsx", mimeType: XLSX_MIME, buffer: xlsx });
+    await expect(page.getByTestId("sheet-opened")).toHaveText("orders.xlsx opened: 1 sheet(s).");
+    await expect(page.getByTestId("sheet-tab-0")).toHaveText("Orders");
+    await expect(cell(page, "C4")).toHaveText("9");
+    // A function the editor doesn't calculate keeps the file's value and says so.
+    await clickCell(page, "D2");
+    await expect(cell(page, "D2")).toHaveText("Coffee");
+    await expect(page.getByTestId("sheet-status")).toContainText("this formula uses XLOOKUP");
+
+    // Insert a row above row 3: the formulas below follow their cells.
+    await clickCell(page, "A3");
+    await page.getByTestId("sheet-insert-rows").click();
+    await clickCell(page, "C5");
+    await expect(page.getByTestId("sheet-formula")).toHaveValue("=SUM(C2:C4)");
+    await expect(cell(page, "C5")).toHaveText("9");
+    await clickCell(page, "B3");
+    await page.keyboard.type("5");
+    await page.keyboard.press("Enter");
+    await expect(cell(page, "C5")).toHaveText("9");
+    await clickCell(page, "C3");
+    await page.keyboard.type("=B3*3");
+    await page.keyboard.press("Enter");
+    await expect(cell(page, "C5")).toHaveText("24");
+
+    // Undo twice: the typed formula and the 5 go away.
+    await page.getByTestId("sheet-undo").click();
+    await page.getByTestId("sheet-undo").click();
+    await expect(cell(page, "C5")).toHaveText("9");
+    await expect(cell(page, "B3")).toHaveCount(0);
+    await page.getByTestId("sheet-redo").click();
+    await expect(cell(page, "B3")).toHaveText("5");
+
+    await page.getByTestId("sheet-format").selectOption("csv");
+    const { path, name } = await downloadResult(page, "orders.csv");
+    expect(name).toBe("orders.csv");
+    expect(readFileSync(path, "utf8")).toBe("\ufeffItem,Qty,Total,Check\r\nTea,2,6,Coffee\r\n,5,,\r\nCoffee,1,3,\r\n,Sum,9,\r\n");
+  });
+
+  test("Turkish page: pasted cells, sheets that rename with their references, and an ODS file", async ({ page }) => {
+    await page.goto("/tr/tools/spreadsheet-editor/");
+    await expect(page.getByTestId("sheet-tab-0")).toHaveText("Sayfa1");
+    await clickCell(page, "A1");
+    await paste(page, "\u00dcr\u00fcn\tAdet\r\n\u00c7ay\t3\r\nKahve\t4\r\n");
+    await expect(cell(page, "A2")).toHaveText("\u00c7ay");
+    await expect(page.getByTestId("sheet-namebox")).toHaveValue("A1:B3");
+
+    // Copy B2:B3 and paste it next to itself; a copied formula moves with its cells.
+    await clickCell(page, "C2");
+    await page.keyboard.type("=B2*10");
+    await page.keyboard.press("Enter");
+    await clickCell(page, "C2");
+    expect(await copy(page)).toBe("30");
+    await clickCell(page, "C3");
+    await paste(page, "30");
+    await expect(cell(page, "C3")).toHaveText("40");
+    await expect(page.getByTestId("sheet-formula")).toHaveValue("=B3*10");
+
+    await page.getByTestId("sheet-add").click();
+    await expect(page.getByTestId("sheet-tab-1")).toHaveText("Sayfa2");
+    await clickCell(page, "A1");
+    await page.keyboard.type("=SUM(Sayfa1!B2:B3)");
+    await page.keyboard.press("Enter");
+    await expect(cell(page, "A1")).toHaveText("7");
+
+    await page.getByTestId("sheet-tab-0").click();
+    await page.getByTestId("sheet-rename").click();
+    await page.getByTestId("sheet-rename-input").fill("Sat\u0131\u015flar");
+    await page.getByTestId("sheet-rename-input").press("Enter");
+    await expect(page.getByTestId("sheet-tab-0")).toHaveText("Sat\u0131\u015flar");
+    await page.getByTestId("sheet-tab-1").click();
+    await clickCell(page, "A1");
+    await expect(page.getByTestId("sheet-formula")).toHaveValue("=SUM('Sat\u0131\u015flar'!B2:B3)");
+    await clickCell(page, "A2");
+    await page.keyboard.type("=A1+");
+    await page.keyboard.press("Enter");
+    await expect(cell(page, "A2")).toHaveText("#ERROR!");
+    await clickCell(page, "A2");
+    await expect(page.getByTestId("sheet-status")).toContainText("Bu formülde bir hata var");
+
+    await page.getByTestId("sheet-format").selectOption("ods");
+    const { path, name } = await downloadResult(page, "hesap-tablosu.ods");
+    expect(name).toBe("hesap-tablosu.ods");
+    const ods = readOds(new Uint8Array(readFileSync(path)));
+    expect(ods.sheets.map((s) => s.name)).toEqual(["Sat\u0131\u015flar", "Sayfa2"]);
+    expect(ods.sheets[0]!.rows).toEqual([
+      ["\u00dcr\u00fcn", "Adet", ""],
+      ["\u00c7ay", "3", "30"],
+      ["Kahve", "4", "40"],
+    ]);
+    expect(ods.sheets[1]!.rows).toEqual([["7"], ["#ERROR!"]]);
+  });
+
+  test("has no serious accessibility problems while editing", async ({ page }) => {
+    await page.goto("/en/tools/spreadsheet-editor/");
+    await clickCell(page, "A1");
+    await page.keyboard.type("12");
+    await page.keyboard.press("Enter");
+    await page.keyboard.type("=A1/0");
+    await page.keyboard.press("Enter");
+    await clickCell(page, "A1");
+    await page.keyboard.press("Shift+ArrowDown");
+    await page.keyboard.press("F2");
+    await expect(page.getByTestId("sheet-cell-input")).toBeFocused();
+    await expect(page.locator('[aria-busy="true"]')).toHaveCount(0);
+    const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+    const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+    expect(serious.map((v) => `${v.id}: ${v.help} (${v.nodes.length})`)).toEqual([]);
+  });
+
+  test("opens CSV formulas as Excel does, and refuses files that aren't spreadsheets", async ({ page }) => {
+    await page.goto("/en/tools/spreadsheet-editor/");
+    await page.getByTestId("file-input").setInputFiles({ name: "prices.csv", mimeType: "text/csv", buffer: Buffer.from("item;price;double\nTea;3,5;=B2*2\n'note;007;\n") });
+    await expect(page.getByTestId("sheet-tab-0")).toHaveText("prices");
+    await expect(cell(page, "C2")).toHaveText("#VALUE!");
+    await expect(cell(page, "A3")).toHaveText("'note");
+    await expect(cell(page, "B3")).toHaveText("007");
+    await clickCell(page, "B2");
+    await page.keyboard.type("3.5");
+    await page.keyboard.press("Enter");
+    await expect(cell(page, "C2")).toHaveText("7");
+    await page.getByTestId("file-input").setInputFiles({ name: "photo.xlsx", mimeType: XLSX_MIME, buffer: Buffer.from([0x50, 0x4b, 3, 4, 0, 0, 0, 0, 0, 0]) });
+    await expect(page.getByTestId("sheet-error")).toBeVisible();
+    await page.getByTestId("file-input").setInputFiles({ name: "image.png", mimeType: "image/png", buffer: Buffer.from([0x89, 0x50, 0x4e, 0x47, 0, 0, 0, 0, 0]) });
+    await expect(page.getByTestId("sheet-error")).toHaveText(/image\.png isn't a spreadsheet this editor can open/);
+  });
+});

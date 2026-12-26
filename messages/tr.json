@@ -22380,6 +22380,97 @@
         "err_corrupt": "Çalışma kitabı okunamadı. Hasarlı olabilir."
       }
     },
+    "spreadsheet-editor": {
+      "name": "Hesap tablosu düzenleyici",
+      "short": "Tarayıcınızda formüllerle hesap tablosu düzenleyin: XLSX, XLS, ODS veya CSV açın ya da boş başlayın.",
+      "metaTitle": "Hesap tablosu düzenleyici — Excel, ODS ve CSV dosyalarını formüllerle çevrimiçi düzenleyin, ücretsiz ve gizli",
+      "metaDescription": "Hesap tablolarını tarayıcınızda düzenleyin: değerler ve SUM (TOPLA), IF (EĞER), VLOOKUP (DÜŞEYARA) gibi formüller yazın, birden çok sayfayla çalışın, sonra formüllerle XLSX, ODS, XLS veya CSV olarak kaydedin. Yükleme yok, kayıt yok.",
+      "keywords": [
+        "hesap tablosu düzenleyici",
+        "xlsx çevrimiçi düzenleme",
+        "online excel düzenleyici",
+        "csv dosyası düzenleme",
+        "ücretsiz formüllü tablo"
+      ],
+      "howTo": [
+        "Boş sayfaya yazmaya başlayın ya da bir XLSX, XLS, ODS veya CSV dosyası açın.",
+        "Değerler ve formüller yazın (= ile başlayın), sayfa ekleyin, satır ve sütun ekleyip silin.",
+        "Bir biçim seçin ve dosyayı indirin."
+      ],
+      "faq": [
+        {
+          "q": "Tablom yükleniyor mu?",
+          "a": "Hayır. Dosyalar tarayıcınızda okunur, hesaplanır ve kaydedilir. Hiçbir şey sunucuya gönderilmez; sayfa bir kez yüklendikten sonra çevrimdışı da çalışır."
+        },
+        {
+          "q": "Hangi formüller çalışır?",
+          "a": "+ - * / ^ ve % ile aritmetik, & ile metin birleştirme, karşılaştırmalar, A1, $B$2, A1:C10 ve Sayfa2!A1 gibi başvurular ve SUM, AVERAGE, COUNTIF, SUMIF, IF, IFERROR, VLOOKUP, INDEX, MATCH, ROUND, TEXTJOIN ve DATE dahil 66 işlev. İşlevler Excel'in İngilizce adlarıyla yazılır (TOPLA yerine SUM); tam liste düzenleyicinin altında."
+        },
+        {
+          "q": "Kaydederken ne korunur?",
+          "a": "XLSX her sayfayı değerleri ve formülleriyle, hesaplanan sonuçlarla birlikte saklar; Excel, LibreOffice ve Google E-Tablolar dosyayı kullanıma hazır açar. ODS ve XLS değerleri, CSV ise bulunduğunuz sayfanın değerlerini saklar."
+        },
+        {
+          "q": "Açtığım dosyalardaki biçimlendirme ne olur?",
+          "a": "Düzenleyici hücre değerleri ve formüllerle çalışır. Yazı tipleri, renkler, kenarlıklar, sayı biçimleri, birleştirilmiş hücreler, grafikler, resimler ve açıklamalar gösterilmez ve kaydedilmez. Bunlara ihtiyacınız varsa özgün dosyayı saklayın."
+        },
+        {
+          "q": "Dosya düzenleyicinin bilmediği bir işlev kullanıyorsa?",
+          "a": "Hücre formülünü korur ve dosyanın kaydedildiği değeri gösterir; durum satırı işlevin adını söyler. Formül değiştirilmeden kaydedilir, böylece Excel onu yeniden hesaplar."
+        },
+        {
+          "q": "Sayfayı kapatırsam çalışmam kaydedilir mi?",
+          "a": "Hayır. Tarayıcıda hiçbir şey saklanmaz; ayrılmadan önce dosyayı indirin. Kaydedilmemiş değişiklik varken sayfa kapanmadan önce sorar."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Bir hesap tablosu açın: dosyayı buraya bırakın",
+        "addFile": "Dosya aç",
+        "hint": "XLSX, XLS, ODS, CSV veya TSV, en fazla 50 MB. Ya da aşağıdaki boş sayfaya doğrudan yazın.",
+        "opened": "{name} açıldı: {sheets} sayfa.",
+        "err_wrong_format": "{name}, bu düzenleyicinin açabildiği bir hesap tablosu değil (XLSX, XLS, ODS, CSV veya TSV).",
+        "err_corrupt": "{name} okunamadı: dosya bozuk görünüyor.",
+        "err_encrypted": "{name} parola korumalı. Parolayı Excel veya LibreOffice'te kaldırıp yeniden açın.",
+        "err_too_big": "{name} tarayıcıda düzenlemek için çok fazla hücre içeriyor (sınır 5 milyon).",
+        "toolbar": "Hesap tablosu araçları",
+        "undo": "Geri al",
+        "redo": "Yinele",
+        "insertRows": "Satır ekle",
+        "deleteRows": "Satırı sil",
+        "insertCols": "Sütun ekle",
+        "deleteCols": "Sütunu sil",
+        "fillDown": "Aşağı doldur",
+        "fillRight": "Sağa doldur",
+        "clear": "Temizle",
+        "nameBox": "Hücre başvurusu",
+        "formulaBar": "Hücre içeriği veya formül",
+        "grid": "Hesap tablosu hücreleri",
+        "selectAll": "Tümünü seç",
+        "sheets": "Sayfalar",
+        "addSheet": "Sayfa ekle",
+        "renameSheet": "Sayfayı yeniden adlandır",
+        "deleteSheet": "Sayfayı sil",
+        "sheetName": "Sayfa adı",
+        "sheetBase": "Sayfa",
+        "stats": "Toplam: {sum} · Ortalama: {average} · Sayı: {count}",
+        "countOnly": "Sayı: {count}",
+        "noteSyntax": "Bu formülde bir hata var, bu yüzden #ERROR! gösteriyor. Parantezleri, virgülleri ve tırnakları kontrol edin.",
+        "noteCircular": "Bu formül kendi sonucuna bağlı (döngüsel başvuru), bu yüzden #CIRC! gösteriyor.",
+        "noteUnknown": "Dosyadaki değer: bu formül, düzenleyicinin hesaplamadığı {names} işlevini kullanıyor. Formül değiştirilmeden kaydedilir.",
+        "keys": "Bir hücreyi değiştirmek için yazın; düzenlemek için F2'ye basın veya çift tıklayın. Enter ve Tab ilerletir, Shift seçer, Ctrl+Z geri alır; Ctrl+C, Ctrl+X ve Ctrl+V kopyalar, keser ve yapıştırır (başka tablolara ve onlardan da).",
+        "saveAs": "Farklı kaydet",
+        "fmtXlsx": "Excel çalışma kitabı (.xlsx) — değerler ve formüller",
+        "fmtOds": "OpenDocument hesap tablosu (.ods) — değerler",
+        "fmtXls": "Excel 97–2003 (.xls) — değerler",
+        "fmtCsv": "CSV (.csv) — bu sayfanın değerleri",
+        "download": "İndir",
+        "limitXls": ".xls biçimi sayfa başına en fazla 65.536 satır, 256 sütun ve hücre başına 32.767 karakter tutar: fazlası dışarıda kalır. Her şeyi korumak için .xlsx seçin.",
+        "note": "Açılan dosyalardaki yazı tipleri, renkler, sayı biçimleri, birleştirilmiş hücreler, grafikler ve açıklamalar korunmaz: düzenleyici değerler ve formüllerle çalışır.",
+        "functionsTitle": "Kullanabileceğiniz işlevler ({count})",
+        "functionsHelp": "Formüller = ile başlar, örneğin =SUM({example}). Bağımsız değişkenler arasında virgül veya noktalı virgül kullanın.",
+        "defaultName": "hesap-tablosu"
+      }
+    },
     "compare-docx-documents": {
       "name": "DOCX belgelerini karşılaştır",
       "short": "Bir Word belgesinin iki sürümü arasında neyin değiştiğini görün.",
