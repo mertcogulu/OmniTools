@@ -25017,6 +25017,68 @@
         "previewOne": "1 preview copy stored in the file was skipped.",
         "previewMany": "{count} preview copies stored in the file were skipped."
       }
+    },
+    "extract-7z": {
+      "name": "Extract 7Z",
+      "short": "Open a 7z archive and get the files inside, password-protected ones too.",
+      "metaTitle": "Extract 7Z — open 7z files online, with passwords, free and private",
+      "metaDescription": "Open 7z archives in your browser: see what's inside, download single files, save everything to a folder or as a ZIP. LZMA, LZMA2 and AES-256 passwords supported. No upload.",
+      "keywords": [
+        "extract 7z",
+        "open 7z file",
+        "7z extractor online",
+        "unzip 7z",
+        "7z to zip"
+      ],
+      "howTo": [
+        "Add a 7z archive; if its file list is encrypted, enter the password.",
+        "Look through its contents; type the password if files are locked.",
+        "Download single files, save all to a folder, or download everything as a ZIP."
+      ],
+      "faq": [
+        {
+          "q": "Is my archive uploaded?",
+          "a": "No. The archive is read and unpacked by this page on your device; nothing is sent anywhere, not even the password."
+        },
+        {
+          "q": "Are password-protected archives supported?",
+          "a": "Yes. 7-Zip's AES-256 encryption is supported, including archives whose file names are encrypted too: the page asks for the password before it can show the list."
+        },
+        {
+          "q": "Which 7z archives can it open?",
+          "a": "Archives made by 7-Zip and compatible programs with LZMA2 (the default), LZMA, Deflate or no compression, with the executable filters 7-Zip uses (BCJ, BCJ2, ARM, ARM64 and others) and Delta, solid or not. PPMd, BZip2 and multi-volume archives (.7z.001) aren't supported; such files are marked."
+        },
+        {
+          "q": "Why download as ZIP?",
+          "a": "Browsers can only save several files at once into a folder in Chrome and Edge. Elsewhere, “Download all as ZIP” gives you every file in one download that any system opens."
+        },
+        {
+          "q": "Is it safe to open archives from others?",
+          "a": "Files are never run, only read. Paths that try to leave the folder (“../”) are cleaned, and every file is checked against the CRC stored in the archive."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Drop a 7z archive here",
+        "addFile": "Add a 7z archive",
+        "hint": "7z, up to 1 GB.",
+        "notSevenZip": "This isn't a 7z archive.",
+        "damaged": "This archive appears to be damaged and couldn't be read.",
+        "truncated": "This archive is incomplete: it ends before its file list. It may not have finished downloading, or it is one part of a multi-volume archive.",
+        "wrongPassword": "Wrong password, or the archive is damaged.",
+        "needPassword": "This file is password-protected. Enter the password first.",
+        "headerLocked": "the list of files in this archive is encrypted. Enter the password to open it.",
+        "filesLocked": "Files with a lock are password-protected. Enter the password to extract them.",
+        "passwordLabel": "Password",
+        "usePassword": "Use password",
+        "lockedFile": "Password-protected",
+        "unsupported": "Packed with {method}, which this tool can't extract yet.",
+        "blockTooBig": "Its compressed block unpacks to more than {size}, too much to extract in a browser.",
+        "zipAll": "Download all as ZIP",
+        "zipping": "Packing ZIP… {percent}%",
+        "zipped": "ZIP ready: check your downloads.",
+        "zippedWithErrors": "ZIP ready; {failed} files couldn't be extracted and are missing from it.",
+        "moreEntries": "…and {count} more. “Download all as ZIP” or “Save all to a folder” gets every file."
+      }
     }
   }
 }

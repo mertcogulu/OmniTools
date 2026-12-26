@@ -25017,6 +25017,68 @@
         "previewOne": "Dosyada saklanan 1 önizleme kopyası atlandı.",
         "previewMany": "Dosyada saklanan {count} önizleme kopyası atlandı."
       }
+    },
+    "extract-7z": {
+      "name": "7Z çıkarma",
+      "short": "Bir 7z arşivini açın ve içindeki dosyaları alın; parola korumalı olanları da.",
+      "metaTitle": "7Z çıkarma — 7z dosyalarını çevrimiçi açın, parolalı arşivler dahil, ücretsiz ve gizli",
+      "metaDescription": "7z arşivlerini tarayıcınızda açın: içinde ne olduğunu görün, tek tek dosya indirin, hepsini bir klasöre veya ZIP olarak kaydedin. LZMA, LZMA2 ve AES-256 parolalar desteklenir. Yükleme yok.",
+      "keywords": [
+        "7z çıkarma",
+        "7z dosyası açma",
+        "online 7z açıcı",
+        "7z arşivden çıkarma",
+        "7z zip dönüştürme"
+      ],
+      "howTo": [
+        "Bir 7z arşivi ekleyin; dosya listesi şifreliyse parolayı girin.",
+        "İçindekilere göz atın; dosyalar kilitliyse parolayı yazın.",
+        "Tek tek dosya indirin, hepsini bir klasöre kaydedin ya da tümünü ZIP olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Arşivim yükleniyor mu?",
+          "a": "Hayır. Arşiv bu sayfa tarafından cihazınızda okunur ve açılır; hiçbir şey, parola bile, bir yere gönderilmez."
+        },
+        {
+          "q": "Parola korumalı arşivler destekleniyor mu?",
+          "a": "Evet. 7-Zip'in AES-256 şifrelemesi desteklenir; dosya adları da şifrelenmiş arşivler dahil: sayfa listeyi göstermeden önce parolayı sorar."
+        },
+        {
+          "q": "Hangi 7z arşivlerini açabilir?",
+          "a": "7-Zip ve uyumlu programlarla LZMA2 (varsayılan), LZMA, Deflate veya sıkıştırmasız yapılmış arşivler; 7-Zip'in kullandığı çalıştırılabilir dosya filtreleri (BCJ, BCJ2, ARM, ARM64 ve diğerleri) ve Delta ile, katı (solid) olsun olmasın. PPMd, BZip2 ve çok parçalı arşivler (.7z.001) desteklenmez; bu dosyalar işaretlenir."
+        },
+        {
+          "q": "Neden ZIP olarak indirmeli?",
+          "a": "Tarayıcılar birden çok dosyayı aynı anda bir klasöre yalnızca Chrome ve Edge'de kaydedebilir. Diğerlerinde “Tümünü ZIP olarak indir”, her dosyayı her sistemin açabildiği tek bir indirmede verir."
+        },
+        {
+          "q": "Başkalarından gelen arşivleri açmak güvenli mi?",
+          "a": "Dosyalar asla çalıştırılmaz, yalnızca okunur. Klasörün dışına çıkmaya çalışan yollar (“../”) temizlenir ve her dosya arşivde saklanan CRC ile denetlenir."
+        }
+      ],
+      "ui": {
+        "dropTitle": "7z arşivini buraya bırakın",
+        "addFile": "7z arşivi ekle",
+        "hint": "En fazla 1 GB 7z.",
+        "notSevenZip": "Bu bir 7z arşivi değil.",
+        "damaged": "Bu arşiv hasarlı görünüyor ve okunamadı.",
+        "truncated": "Bu arşiv eksik: dosya listesinden önce bitiyor. İndirmesi tamamlanmamış olabilir ya da çok parçalı bir arşivin bir parçasıdır.",
+        "wrongPassword": "Parola yanlış ya da arşiv hasarlı.",
+        "needPassword": "Bu dosya parola korumalı. Önce parolayı girin.",
+        "headerLocked": "bu arşivin dosya listesi şifreli. Açmak için parolayı girin.",
+        "filesLocked": "Kilit simgeli dosyalar parola korumalı. Çıkarmak için parolayı girin.",
+        "passwordLabel": "Parola",
+        "usePassword": "Parolayı kullan",
+        "lockedFile": "Parola korumalı",
+        "unsupported": "{method} ile paketlenmiş; bu araç bunu henüz çıkaramıyor.",
+        "blockTooBig": "Sıkıştırılmış bloğu {size} boyutundan fazlasına açılıyor; tarayıcıda çıkarmak için çok büyük.",
+        "zipAll": "Tümünü ZIP olarak indir",
+        "zipping": "ZIP hazırlanıyor… %{percent}",
+        "zipped": "ZIP hazır: indirilenlere bakın.",
+        "zippedWithErrors": "ZIP hazır; {failed} dosya çıkarılamadı ve içinde yok.",
+        "moreEntries": "…ve {count} tane daha. “Tümünü ZIP olarak indir” veya “Tümünü bir klasöre kaydet” her dosyayı verir."
+      }
     }
   }
 }
