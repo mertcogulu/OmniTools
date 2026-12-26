@@ -108,6 +108,8 @@ const loaders = {
   "vcard-file-generator": dynamic(() => import("./qr/VCardFileTool").then((m) => m.VCardFileTool), { ssr: false, loading: () => <ToolLoading /> }),
   "jpg-to-webp": dynamic(() => import("./image/tools").then((m) => m.ToWebpTool), { ssr: false, loading: () => <ToolLoading /> }),
   "png-to-webp": dynamic(() => import("./image/tools").then((m) => m.ToWebpTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "jpg-to-avif": dynamic(() => import("./image/tools").then((m) => m.ToAvifTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "png-to-avif": dynamic(() => import("./image/tools").then((m) => m.ToAvifTool), { ssr: false, loading: () => <ToolLoading /> }),
   "webp-to-jpg": dynamic(() => import("./image/tools").then((m) => m.PngToJpgTool), { ssr: false, loading: () => <ToolLoading /> }),
   "webp-to-png": dynamic(() => import("./image/tools").then((m) => m.JpgToPngTool), { ssr: false, loading: () => <ToolLoading /> }),
   "bmp-to-png": dynamic(() => import("./image/tools").then((m) => m.JpgToPngTool), { ssr: false, loading: () => <ToolLoading /> }),

@@ -331,6 +331,7 @@
       "losslessNote": "PNG kayıpsızdır: görüntü olduğu gibi kalır.",
       "gifNote": "Hareketli GIF'lerde yalnızca ilk kare dönüştürülür.",
       "webpNote": "WebP dosyaları aynı kalitede genellikle JPG veya PNG'den çok daha küçüktür ve saydamlığı korur. Safari gibi bazı tarayıcılar WebP kaydedemez; böyle olursa Chrome, Edge veya Firefox kullanın.",
+      "avifNote": "AVIF dosyaları aynı kalitede genellikle JPG'den çok daha küçüktür ve saydamlığı korur. AVIF kaydetmek tarayıcınızın AV1 kodlayıcısını kullanır: güncel Chrome ve Edge'de vardır; sizinkinde yoksa (örneğin Safari) bunlardan birini kullanın.",
       "rotateBy": "Döndür",
       "rotations": {
         "90": "Saat yönünde 90°",
@@ -26797,6 +26798,102 @@
         "noPreview": "Tarayıcılar AVI dosyalarını oynatmaz: dosyayı VLC'de, Windows Media Player'da, bir düzenleme programında ya da televizyonunuzda açın.",
         "errCodec": "Bu tarayıcı videonun biçimini ({codec}) çözemiyor.",
         "errDamaged": "Video sonuna kadar okunamadı. Hasarlı olabilir ya da bu tarayıcı onu çözemiyor olabilir."
+      }
+    },
+    "jpg-to-avif": {
+      "name": "JPG'den AVIF'e",
+      "short": "JPG fotoğrafları daha küçük AVIF görsellere dönüştürün.",
+      "metaTitle": "JPG'den AVIF'e — fotoğrafları çevrimiçi AVIF'e dönüştürün, ücretsiz ve gizli",
+      "metaDescription": "JPG fotoğrafları tarayıcınızda AVIF'e dönüştürün: aynı görünen kalitede genellikle JPG'den epey küçük. Kalite ayarıyla toplu dönüştürme. Yükleme yok, kayıt yok.",
+      "keywords": [
+        "jpg avif dönüştürme",
+        "jpg dosyasını avif yapma",
+        "jpeg avif çevirme",
+        "jpg avif dönüştürücü",
+        "fotoğrafı avif yapma"
+      ],
+      "howTo": [
+        "Bir veya daha fazla JPG görsel ekleyin.",
+        "İsterseniz kaliteyi ayarlayın (çoğu fotoğraf için 65 uygundur).",
+        "Dönüştürün ve AVIF görselleri tek tek ya da tek bir ZIP olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Görsellerim yükleniyor mu?",
+          "a": "Hayır. Tarayıcınız onları kendi AV1 kodlayıcısıyla cihazınızda kodlar; hiçbir şey sunucuya gönderilmez."
+        },
+        {
+          "q": "AVIF ne kadar küçük?",
+          "a": "Genellikle aynı görünen bir JPG'den epey küçüktür. Ne kadar küçük olduğu fotoğrafa bağlıdır: gökyüzü ve cilt gibi düz alanlar en çok kazanır. Orijinalleri silmeden önce sonucu tam boyutta kontrol edin."
+        },
+        {
+          "q": "Kalite sayısı ne anlama geliyor?",
+          "a": "AVIF kalitesi JPG ölçeğinde değildir: AVIF'te daha düşük bir sayı, JPG'deki daha yüksek bir sayı kadar ayrıntı korur; bu yüzden 65 iyi bir başlangıçtır. Yüksek değer ince ayrıntıyı korur; düşük değer daha küçük dosya verir."
+        },
+        {
+          "q": "Hangi tarayıcılar AVIF açar?",
+          "a": "Chrome, Edge, Firefox ve Safari'nin tüm güncel sürümleri ile yeni Windows, macOS, iOS ve Android fotoğraf uygulamaları AVIF gösterir. Burada kaydetmek için güncel Chrome veya Edge gibi AV1 kodlayıcısı olan bir tarayıcı gerekir."
+        },
+        {
+          "q": "Kamera bilgilerine ne olur?",
+          "a": "Fotoğraflar dik çevrilir, ardından yalnızca pikseller kaydedilir. Kamera bilgileri ve konum kopyalanmaz."
+        }
+      ],
+      "ui": {
+        "addFiles": "JPG görseller ekle",
+        "dropTitle": "JPG görselleri buraya bırakın",
+        "action": "AVIF biçimine dönüştür",
+        "resultTitle": "AVIF görselleriniz hazır",
+        "suffix": "avif",
+        "zipName": "avif-gorseller"
+      }
+    },
+    "png-to-avif": {
+      "name": "PNG'den AVIF'e",
+      "short": "PNG görselleri saydamlığı koruyan küçük AVIF dosyalarına dönüştürün.",
+      "metaTitle": "PNG'den AVIF'e — görselleri çevrimiçi AVIF'e dönüştürün, ücretsiz ve gizli",
+      "metaDescription": "PNG görselleri, ekran görüntülerini ve grafikleri tarayıcınızda AVIF'e dönüştürün. Genellikle çok daha küçük dosyalar, saydamlık korunur. Kalite ayarıyla toplu dönüştürme. Yükleme yok, kayıt yok.",
+      "keywords": [
+        "png avif dönüştürme",
+        "png dosyasını avif yapma",
+        "png avif dönüştürücü",
+        "saydam png avif",
+        "görseli avif yapma"
+      ],
+      "howTo": [
+        "Bir veya daha fazla PNG görsel ekleyin.",
+        "İsterseniz kaliteyi ayarlayın (yazı ve keskin grafikler için yükseltin).",
+        "Dönüştürün ve AVIF görselleri tek tek ya da tek bir ZIP olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Görsellerim yükleniyor mu?",
+          "a": "Hayır. Tarayıcınız onları kendi AV1 kodlayıcısıyla cihazınızda kodlar; hiçbir şey sunucuya gönderilmez."
+        },
+        {
+          "q": "Saydamlık korunuyor mu?",
+          "a": "Evet. Saydam alanlar AVIF'in içinde ayrı bir alfa resmi olarak neredeyse kayıpsız kaydedilir; böylece kenarlar temiz kalır."
+        },
+        {
+          "q": "Dönüştürme kayıpsız mı?",
+          "a": "Hayır: AVIF burada kayıplı sıkıştırmayla kaydedilir, onu bu kadar küçük yapan da budur. Yazı içeren ekran görüntüleri ve grafikler için 80 veya daha yüksek kalite seçin; piksel piksel aynı kopya için PNG'yi saklayın."
+        },
+        {
+          "q": "Hangi tarayıcılar AVIF açar?",
+          "a": "Chrome, Edge, Firefox ve Safari'nin tüm güncel sürümleri ile yeni Windows, macOS, iOS ve Android fotoğraf uygulamaları AVIF gösterir. Burada kaydetmek için güncel Chrome veya Edge gibi AV1 kodlayıcısı olan bir tarayıcı gerekir."
+        },
+        {
+          "q": "Renkler neden biraz farklı?",
+          "a": "AVIF, video gibi rengi yarım çözünürlükte (4:2:0) saklar. İnce renkli çizgiler ve küçük kırmızı ya da mavi yazılar biraz yumuşak görünebilir; fotoğraflar ve çoğu grafik aynı görünür."
+        }
+      ],
+      "ui": {
+        "addFiles": "PNG görseller ekle",
+        "dropTitle": "PNG görsellerini buraya bırakın",
+        "action": "AVIF biçimine dönüştür",
+        "resultTitle": "AVIF görselleriniz hazır",
+        "suffix": "avif",
+        "zipName": "avif-gorseller"
       }
     }
   }

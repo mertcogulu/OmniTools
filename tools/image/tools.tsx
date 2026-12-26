@@ -7,6 +7,7 @@ export const JpgToPngTool = (props: ToolUiProps) => <ImageTool mode="to-png" {..
 export const PngToJpgTool = (props: ToolUiProps) => <ImageTool mode="to-jpg" {...props} />;
 export const ConvertImageTool = (props: ToolUiProps) => <ImageTool mode="convert" {...props} />;
 export const ToWebpTool = (props: ToolUiProps) => <ImageTool mode="to-webp" {...props} />;
+export const ToAvifTool = (props: ToolUiProps) => <ImageTool mode="to-avif" {...props} />;
 export const RotateImageTool = (props: ToolUiProps) => <ImageTool mode="rotate" {...props} />;
 export const FlipImageTool = (props: ToolUiProps) => <ImageTool mode="flip" {...props} />;
 export const GrayscaleImageTool = (props: ToolUiProps) => <ImageTool mode="grayscale" {...props} />;

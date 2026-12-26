@@ -2863,3 +2863,41 @@ encode something with WebCodecs; everything the target can hold is copied byte f
   including a Motion JPEG AVI made from browser JPEGs (half without Huffman tables) with a PCM
   tone, whose MP4 keeps red and blue. No AVI from a real camera or Xvid encoder was available, so
   files built from the specification stand in for them.
+
+## D-156 — JPG to AVIF and PNG to AVIF with our own AVIF writer (2026-12-26)
+
+**Tools:** T061 `jpg-to-avif` and T062 `png-to-avif`. Own code in `tools/image/avif/`, no new
+dependency: the backlog had AVIF encoding waiting for a WebAssembly encoder library, but
+browsers with WebCodecs already carry an AV1 encoder, and an AVIF file is an AV1 key frame in
+HEIF boxes, which we write ourselves.
+
+- **Pixels.** The image goes through the shared pipeline (upright, only pixels kept) and its RGBA
+  pixels are turned into 8-bit 4:2:0 planes: BT.601 matrix, full range, chroma averaged over
+  each 2×2 block, odd sizes padded by repeating the last row and column and cropped again with
+  the frame's visible rectangle.
+- **Encoding.** One key frame per picture with `VideoEncoder` (`av01.0.LLM.08`, the level picked
+  from the picture size, else the "no limit" level 31), in quantizer mode: the quality slider
+  maps 100 → 0 and 0 → 63, as libavif maps its quality; the default is 65. Browsers without a
+  quantizer mode get a bitrate for one frame a second at about the same quality. Without an AV1
+  encoder (Safari today), the tool reports that the browser can't save this format.
+- **Transparency.** When any pixel isn't opaque, the alpha channel is encoded as a second picture
+  (alpha as brightness, neutral colour) at a quantizer of at most 4, nearly lossless, because
+  loss at edges shows more than loss in colour. It is an auxiliary item (`auxC` with the alpha
+  URN) linked to the colour item by an `auxl` reference.
+- **The file.** `ftyp` (avif, mif1, miaf), `meta` with `hdlr` 'pict', `pitm`, `iloc` (32-bit
+  offsets into `mdat`), `iinf` with `av01` items, `iref` and `iprp` (`ispe`, `pixi`, `av1C` and
+  an nclx `colr`: BT.709 primaries, sRGB transfer, BT.601 matrix, full range), then `mdat` with
+  each item's OBUs (temporal delimiters dropped). The `av1C` record is built from the sequence
+  header the encoder wrote: profile, level, tier, bit depth and chroma subsampling.
+- **Size claims.** Chromium's AV1 encoder works at real-time speed (about 20 ms for 1200×800). On a
+  1200×800 test picture, at the same PSNR the AVIF was about 40% smaller than the browser's own
+  JPG and about the size of its WebP, so the texts say "a good deal smaller than JPG" and make no
+  claim against WebP.
+- Not done: lossless AVIF, 10-bit and 4:4:4 output (browsers' encoders take 8-bit 4:2:0 frames),
+  and keeping ICC profiles (pixels are taken from the canvas in sRGB). AVIF isn't added to the
+  batch converter's targets yet.
+- Checks: unit tests of the OBU splitter and sequence header reader on a frame from Chromium's
+  encoder, the `av1C` record, the box layout with and without alpha (item locations pointing at
+  the data), the colour conversion, the alpha test and the quality and level tables; browser
+  tests that convert a JPG and a transparent PNG and decode the AVIF files again in the browser,
+  checking size, colours and transparency, with nothing uploaded.

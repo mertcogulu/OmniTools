@@ -13,6 +13,7 @@
 import { ToolError } from "@/lib/validation/errors";
 import { applyAdjustment, applyFilter, cornerRadius, framedSize, frameRects, orientMatrix, rotatedSize, type Adjustment, type PixelFilter, type Rotation } from "./filters";
 import { fitsCanvas, MAX_INPUT_PIXELS, MIME, type OutputFormat, type Rect, type Size } from "./geometry";
+import { encodeAvif } from "../avif/encode";
 
 export interface ImageJob {
   /** Encoded input file. */
@@ -70,6 +71,11 @@ function context(canvas: AnyCanvas): Ctx {
 
 async function encode(canvas: AnyCanvas, format: OutputFormat, quality?: number): Promise<Blob> {
   const type = MIME[format];
+  // Browsers' canvases can't write AVIF: our own writer around the browser's AV1 encoder does.
+  if (format === "avif") {
+    const pixels = context(canvas).getImageData(0, 0, canvas.width, canvas.height);
+    return new Blob([(await encodeAvif(pixels, quality ?? 0.65)) as Uint8Array<ArrayBuffer>], { type });
+  }
   const blob =
     "convertToBlob" in canvas
       ? await canvas.convertToBlob({ type, quality })

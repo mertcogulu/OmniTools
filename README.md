@@ -151,6 +151,7 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **PPTX to PNG** | ✅ released |
 | **PPT to PPTX** | ✅ released |
 | **AVI to MP4 and MP4 to AVI** | ✅ released |
+| **JPG to AVIF, PNG to AVIF** | ✅ released |
 | **Add handwritten signature to PDF** | ✅ released |
 | **Compress PDF** | ✅ released |
 | **Repair PDF** | ✅ released |
@@ -160,7 +161,7 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **438** (PDF, PDF conversion, images, audio, video, office documents, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **62**.
+Released tools: **440** (PDF, PDF conversion, images, audio, video, office documents, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **60**.
 
 | Tool | What it does |
 |---|---|
@@ -210,6 +211,7 @@ Released tools: **438** (PDF, PDF conversion, images, audio, video, office docum
 | PPTX to PNG | Own slide renderer on a canvas, from the same PresentationML reader: backgrounds; text wrapped at the box with its fonts, sizes, colours, bold, italics, underline, strikethrough, superscript, bullets, numbering, indents, spacing, alignment, vertical anchoring and autofit shrinking; 69 preset shapes and freeforms with fills and outlines, rotated and flipped; lines with arrowheads; cropped pictures; tables with merged cells, fills and borders, rows growing to fit their text; SmartArt; master and layout shapes; 1280 to 3840 pixels wide, one slide or all as a ZIP; fonts the device lacks replaced by look-alikes (Carlito for Calibri, Liberation for Arial and Times); gradients drawn in their first colour, effects and charts left out and listed |
 | PPT to PPTX | Own PowerPoint 97 binary reader (MS-PPT, MS-ODRAW) on the compound file reader, into the same slide model and PPTX writer: the last save found through the user edits and persist directories (fast saves too); fonts, colour schemes and the master's title, body and other text styles by level; placeholder text from the outline and text boxes with their character and paragraph runs (fonts, sizes, colours, bold, italics, underline, superscript, links, alignment, indents, spacing), bullets and PowerPoint 2000 numbering; Office Art shapes as presets, freeforms from their vertices and segments, lines with arrowheads, groups, rotation and flips; PNG, JPEG, GIF and BMP pictures with their crop; master shapes, title masters, slide backgrounds, hidden slides and speaker notes; password-protected and PowerPoint 95 files explained |
 | AVI to MP4, MP4 to AVI | Own AVI reader and writer with OpenDML (files over 1 GB, an index in every part; files without an index read chunk by chunk). H.264 and MPEG-4 Part 2 (Xvid, DivX, packed B-frames unpacked) pictures and MP3, MP2, AAC and AC-3 sound copied into MP4 frame for frame, display times rebuilt from the picture order; Motion JPEG encoded as H.264 and PCM or ADPCM sound as AAC with WebCodecs. MP4 to AVI copies H.264 (as Annex B) and AAC, MP3 or AC-3, encodes other pictures as H.264 and writes other sound, or all of it on request, as PCM |
+| JPG to AVIF, PNG to AVIF | Own AVIF writer (HEIF boxes: item, properties, locations) around the browser's AV1 encoder (WebCodecs): one key frame at a quantizer set from the quality slider, 8-bit 4:2:0 colour in full range with its colour description, and transparency as a second, near-lossless alpha picture linked to the colour; batch conversion with a ZIP |
 | ZIP ⇄ TAR, Detect file type | Convert ZIP to TAR or TAR.GZ and back, keeping paths and dates and listing what the target can't hold (encrypted entries, links); identify ~80 formats from their content signature, including Office, OpenDocument, EPUB, JAR and APK inside ZIPs, flag wrong or missing extensions and save a correctly named copy |
 | Split, join, bulk rename | Split files of any size into .001, .002… parts (Blob slices, nothing copied) with join commands for Windows and macOS/Linux; join parts in number order with checks for gaps, duplicates and mixed sets; rename many files with find/replace (regex), case, spaces, numbering, prefix/suffix and extension rules, live preview, safe unique names, and copies as a stored ZIP or into a folder |
 | Word counter | Words, characters, sentences, paragraphs and reading time, in any language |

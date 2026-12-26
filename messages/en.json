@@ -331,6 +331,7 @@
       "losslessNote": "PNG is lossless: the picture stays exactly as it is.",
       "gifNote": "Animated GIFs: only the first frame is converted.",
       "webpNote": "WebP files are usually much smaller than JPG or PNG at the same quality, and keep transparency. Some browsers, such as Safari, can't save WebP; if that happens, use Chrome, Edge or Firefox.",
+      "avifNote": "AVIF files are usually much smaller than JPG at the same quality, and keep transparency. Saving AVIF uses your browser's AV1 encoder: current Chrome and Edge have one; if yours doesn't (Safari, for example), use one of those.",
       "rotateBy": "Rotate",
       "rotations": {
         "90": "90° clockwise",
@@ -26797,6 +26798,102 @@
         "noPreview": "Browsers don't play AVI files: open it in VLC, Windows Media Player, an editing program or on your TV.",
         "errCodec": "This browser can't decode the video's format ({codec}).",
         "errDamaged": "The video couldn't be read to the end. It may be damaged, or this browser can't decode it."
+      }
+    },
+    "jpg-to-avif": {
+      "name": "JPG to AVIF",
+      "short": "Convert JPG photos to smaller AVIF images.",
+      "metaTitle": "JPG to AVIF — convert photos to AVIF online, free and private",
+      "metaDescription": "Convert JPG photos to AVIF in your browser: usually a good deal smaller than the JPG at the same visible quality. Batch conversion with a quality setting. No upload, no sign-up.",
+      "keywords": [
+        "jpg to avif",
+        "convert jpg to avif",
+        "jpeg to avif",
+        "jpg to avif converter",
+        "convert photos to avif"
+      ],
+      "howTo": [
+        "Add one or more JPG images.",
+        "Set the quality if you like (65 suits most photos).",
+        "Convert and download the AVIF images, or all of them as one ZIP."
+      ],
+      "faq": [
+        {
+          "q": "Are my images uploaded?",
+          "a": "No. Your browser encodes them on your device with its own AV1 encoder; nothing is sent to a server."
+        },
+        {
+          "q": "How much smaller is AVIF?",
+          "a": "Usually a good deal smaller than a JPG that looks the same. How much depends on the photo: smooth areas such as sky and skin gain the most. Check the result at full size before deleting the originals."
+        },
+        {
+          "q": "What does the quality number mean?",
+          "a": "AVIF quality isn't on the JPG scale: a lower number in AVIF keeps as much detail as a higher one in JPG, so 65 is a good start. Higher keeps finer detail; lower makes a smaller file."
+        },
+        {
+          "q": "Which browsers open AVIF?",
+          "a": "Every current version of Chrome, Edge, Firefox and Safari displays AVIF, as do recent Windows, macOS, iOS and Android photo apps. Saving it here needs a browser with an AV1 encoder, such as current Chrome or Edge."
+        },
+        {
+          "q": "What happens to camera data?",
+          "a": "Photos are turned upright, then only the pixels are saved. Camera details and location aren't copied."
+        }
+      ],
+      "ui": {
+        "addFiles": "Add JPG images",
+        "dropTitle": "Drop JPG images here",
+        "action": "Convert to AVIF",
+        "resultTitle": "Your AVIF images are ready",
+        "suffix": "avif",
+        "zipName": "avif-images"
+      }
+    },
+    "png-to-avif": {
+      "name": "PNG to AVIF",
+      "short": "Convert PNG images to small AVIF files that keep transparency.",
+      "metaTitle": "PNG to AVIF — convert images to AVIF online, free and private",
+      "metaDescription": "Convert PNG images, screenshots and graphics to AVIF in your browser. Usually far smaller files, transparency kept. Batch conversion with a quality setting. No upload, no sign-up.",
+      "keywords": [
+        "png to avif",
+        "convert png to avif",
+        "png to avif converter",
+        "transparent png to avif",
+        "convert images to avif"
+      ],
+      "howTo": [
+        "Add one or more PNG images.",
+        "Set the quality if you like (raise it for text and sharp graphics).",
+        "Convert and download the AVIF images, or all of them as one ZIP."
+      ],
+      "faq": [
+        {
+          "q": "Are my images uploaded?",
+          "a": "No. Your browser encodes them on your device with its own AV1 encoder; nothing is sent to a server."
+        },
+        {
+          "q": "Is transparency kept?",
+          "a": "Yes. See-through areas are saved as a separate alpha picture inside the AVIF at near-exact quality, so edges stay clean."
+        },
+        {
+          "q": "Is the conversion lossless?",
+          "a": "No: AVIF here is saved with lossy compression, which makes it so small. For screenshots and graphics with text, choose a quality of 80 or more; for pixel-exact copies keep the PNG."
+        },
+        {
+          "q": "Which browsers open AVIF?",
+          "a": "Every current version of Chrome, Edge, Firefox and Safari displays AVIF, as do recent Windows, macOS, iOS and Android photo apps. Saving it here needs a browser with an AV1 encoder, such as current Chrome or Edge."
+        },
+        {
+          "q": "Why are colours slightly different?",
+          "a": "AVIF stores colour at half resolution (4:2:0), like video. Thin coloured lines and small red or blue text can look a little soft; photos and most graphics look the same."
+        }
+      ],
+      "ui": {
+        "addFiles": "Add PNG images",
+        "dropTitle": "Drop PNG images here",
+        "action": "Convert to AVIF",
+        "resultTitle": "Your AVIF images are ready",
+        "suffix": "avif",
+        "zipName": "avif-images"
       }
     }
   }

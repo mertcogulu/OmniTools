@@ -36,6 +36,8 @@ const imagesToPdfTests = (slug: string) => [
   `tests/e2e/${slug}.spec.ts`,
 ];
 const IMAGE_CODEC_ENGINE: ToolDefinition["engine"] = { library: "Canvas API · fflate 0.8.4", license: "Web standard · MIT", worker: true };
+const AVIF_ENGINE: ToolDefinition["engine"] = { library: "Built-in AVIF writer · WebCodecs AV1 encoder · Canvas API · fflate 0.8.4", license: "Own code (project license) · Web standard · Web standard · MIT", worker: true };
+const AVIF_TESTS = ["tests/unit/avif-encode.test.ts", "tests/e2e/image-avif-encode.spec.ts"];
 const ANY_IMAGE = ["jpeg", "png", "webp"] as const;
 const IMAGE_EXTENSIONS = { jpeg: [".jpg", ".jpeg", ".jfif"], png: [".png"], webp: [".webp"], gif: [".gif"], bmp: [".bmp", ".dib"], avif: [".avif"] } as const;
 const imageFiles = (kinds: readonly (keyof typeof IMAGE_EXTENSIONS)[], maxFiles = 100, minFiles = 1): ToolDefinition["input"] => ({
@@ -1259,6 +1261,34 @@ export const TOOLS: readonly ToolDefinition[] = [
     engine: IMAGE_CODEC_ENGINE,
     related: ["avif-to-jpg", "batch-image-converter", "webp-to-png", "resize-image"],
     tests: ["tests/unit/validation.test.ts", "tests/e2e/image-avif-convert.spec.ts"],
+  },
+  {
+    id: "T061",
+    slug: "jpg-to-avif",
+    category: "image-conversion",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/image-avif-encode.spec.ts
+    icon: "Repeat2",
+    input: imageFiles(["jpeg"]),
+    output: { type: "file", mimeType: "image/avif", extension: ".avif" },
+    engine: AVIF_ENGINE,
+    related: ["png-to-avif", "avif-to-jpg", "jpg-to-webp", "compress-jpg"],
+    tests: AVIF_TESTS,
+  },
+  {
+    id: "T062",
+    slug: "png-to-avif",
+    category: "image-conversion",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/image-avif-encode.spec.ts
+    icon: "Repeat2",
+    input: imageFiles(["png"]),
+    output: { type: "file", mimeType: "image/avif", extension: ".avif" },
+    engine: AVIF_ENGINE,
+    related: ["jpg-to-avif", "avif-to-png", "png-to-webp", "compress-png"],
+    tests: AVIF_TESTS,
   },
   {
     id: "T074",

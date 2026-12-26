@@ -36,7 +36,7 @@ import {
   type Size,
 } from "./geometry";
 
-export type ImageToolMode = "to-png" | "to-jpg" | "to-webp" | "convert" | "resize" | "compress" | "crop" | "rotate" | "flip" | "grayscale" | "invert" | AdjustMode | "compress-webp" | "grayscale-png" | "corners" | "border";
+export type ImageToolMode = "to-png" | "to-jpg" | "to-webp" | "to-avif" | "convert" | "resize" | "compress" | "crop" | "rotate" | "flip" | "grayscale" | "invert" | AdjustMode | "compress-webp" | "grayscale-png" | "corners" | "border";
 type AdjustMode = "brightness" | "contrast" | "saturation" | "blur" | "pixelate";
 /** Slider range and default for each adjustment; percentages for the first three, pixels for the rest. */
 const ADJUST: Record<AdjustMode, { min: number; max: number; initial: number; unit: "%" | "px" }> = {
@@ -64,9 +64,9 @@ const KIND_LABEL: Record<ImageKind, string> = { jpeg: "JPG", png: "PNG", webp: "
 const KIND_MIME: Record<ImageKind, string> = { jpeg: "image/jpeg", png: "image/png", webp: "image/webp", gif: "image/gif", bmp: "image/bmp", avif: "image/avif" };
 /** Formats the batch converter can write. */
 const TARGETS: readonly OutputFormat[] = ["jpeg", "png", "webp"];
-const TARGET_LABEL: Record<OutputFormat, string> = { jpeg: "JPG", png: "PNG", webp: "WebP" };
+const TARGET_LABEL: Record<OutputFormat, string> = { jpeg: "JPG", png: "PNG", webp: "WebP", avif: "AVIF" };
 /** Modes whose output name is the input's with a new extension, and whose size never changes. */
-const CONVERT_MODES: readonly ImageToolMode[] = ["to-png", "to-jpg", "to-webp", "convert"];
+const CONVERT_MODES: readonly ImageToolMode[] = ["to-png", "to-jpg", "to-webp", "to-avif", "convert"];
 /** Modes whose output size differs from the input's, shown as "→ W × H". */
 const SIZE_MODES: readonly ImageToolMode[] = ["resize", "compress", "compress-webp", "crop", "rotate", "border"];
 type FlipAxis = "x" | "y" | "both";
@@ -111,6 +111,7 @@ function outputFormat(mode: ImageToolMode, kind: ImageKind, target: OutputFormat
   if (mode === "to-png" || mode === "grayscale-png") return "png";
   if (mode === "to-jpg" || mode === "compress") return "jpeg";
   if (mode === "to-webp" || mode === "compress-webp") return "webp";
+  if (mode === "to-avif") return "avif";
   // Rounded corners need transparency, which JPG doesn't have.
   if (mode === "corners" && kind === "jpeg") return "png";
   // GIF, BMP and AVIF can't be written by browsers; PNG keeps them exactly.
@@ -131,7 +132,7 @@ export function ImageTool({ mode, slug, input, messages: toolMessages }: ToolUiP
   // Options
   const compressing = mode === "compress" || mode === "compress-webp";
   const [targetFormat, setTargetFormat] = useState<OutputFormat>("jpeg");
-  const [quality, setQuality] = useState(compressing ? 75 : mode === "to-webp" ? 80 : 90);
+  const [quality, setQuality] = useState(compressing ? 75 : mode === "to-webp" ? 80 : mode === "to-avif" ? 65 : 90);
   const [background, setBackground] = useState("#ffffff");
   const [borderColor, setBorderColor] = useState("#ffffff");
   const borderColorId = useId();
@@ -605,6 +606,7 @@ export function ImageTool({ mode, slug, input, messages: toolMessages }: ToolUiP
           {mode === "to-png" && <p className="text-muted text-sm">{accept.includes("jpeg") ? t.pngNote : t.losslessNote}</p>}
           {(accept.join() === "gif" || valid.some((x) => x.kind === "gif")) && <p className="text-muted text-sm">{t.gifNote}</p>}
           {mode === "to-webp" && <p className="text-muted text-sm">{t.webpNote}</p>}
+          {mode === "to-avif" && <p className="text-muted text-sm">{t.avifNote}</p>}
 
           {mode === "rotate" && (
             <fieldset disabled={working}>

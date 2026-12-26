@@ -110,10 +110,10 @@ export function withAspect(rect: Rect, ratio: number | null, bounds: Size): Rect
   return clampRect({ x: cx - width / 2, y: cy - height / 2, width, height }, bounds);
 }
 
-export type OutputFormat = "jpeg" | "png" | "webp";
+export type OutputFormat = "jpeg" | "png" | "webp" | "avif";
 
-export const MIME: Record<OutputFormat, string> = { jpeg: "image/jpeg", png: "image/png", webp: "image/webp" };
-export const EXTENSION: Record<OutputFormat, string> = { jpeg: ".jpg", png: ".png", webp: ".webp" };
+export const MIME: Record<OutputFormat, string> = { jpeg: "image/jpeg", png: "image/png", webp: "image/webp", avif: "image/avif" };
+export const EXTENSION: Record<OutputFormat, string> = { jpeg: ".jpg", png: ".png", webp: ".webp", avif: ".avif" };
 
 /** "holiday.jpeg" + png → "holiday.png"; adds a suffix such as "-resized" when given. */
 export function outputFileName(inputName: string, format: OutputFormat, suffix = ""): string {
