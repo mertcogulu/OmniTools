@@ -26513,7 +26513,7 @@
         },
         {
           "q": "What is left out?",
-          "a": "Animations, transitions, charts, sound and video, embedded objects without a picture, and freeform lines and curves. The tool lists what it left out before you download. Pictures in formats other than PNG, JPEG and GIF are left out unless the file keeps a PNG copy beside them, as LibreOffice does for SVG."
+          "a": "Animations, transitions, charts, sound and video, embedded objects without a picture, and regular polygons, measure lines and callouts drawn by LibreOffice. Freeform shapes, lines and curves are kept with their outlines. The tool lists what it left out before you download. Pictures in formats other than PNG, JPEG and GIF are left out unless the file keeps a PNG copy beside them, as LibreOffice does for SVG."
         },
         {
           "q": "Will it look the same?",
@@ -26535,7 +26535,7 @@
         "note": "Slides keep their text, shapes, pictures, tables, backgrounds and notes. Animations and transitions aren't carried over, and fonts the other computer lacks are replaced by similar ones.",
         "skippedCharts": "Charts left out: {count}.",
         "skippedMedia": "Videos and sounds left out: {count} (their poster pictures are kept).",
-        "skippedObjects": "Embedded objects and freeform drawings left out: {count}.",
+        "skippedObjects": "Embedded objects and other drawings left out: {count}.",
         "skippedPictures": "Pictures in formats other than PNG, JPEG and GIF left out: {count}.",
         "slides": "Slides",
         "untitled": "No title",
@@ -26548,6 +26548,79 @@
         "err_corrupt": "{name} could not be read. It may be damaged.",
         "err_too_big": "{name} has more parts than this tool can handle in the browser.",
         "err_empty": "{name} has no slides."
+      }
+    },
+    "pptx-to-png": {
+      "name": "PPTX to PNG",
+      "short": "Save every PowerPoint slide as a PNG picture, up to 4K wide.",
+      "metaTitle": "PPTX to PNG — convert PowerPoint slides to images, free and private",
+      "metaDescription": "Turn PowerPoint PPTX slides into PNG pictures in your browser, 1280 to 3840 pixels wide: text, shapes, pictures, tables and backgrounds drawn from the file. One slide or all of them as a ZIP. No upload.",
+      "keywords": [
+        "pptx to png",
+        "powerpoint to png",
+        "convert slides to images",
+        "pptx to image",
+        "export powerpoint slides as pictures"
+      ],
+      "howTo": [
+        "Choose a PPTX file.",
+        "Pick the picture width and check the slide previews.",
+        "Download one slide as PNG, or all slides as a ZIP of PNG files."
+      ],
+      "faq": [
+        {
+          "q": "Is my file uploaded?",
+          "a": "No. The presentation is read and every slide is drawn in your browser; nothing is sent to a server."
+        },
+        {
+          "q": "What is drawn?",
+          "a": "Each slide's background, text with its fonts, sizes, colours, bullets, numbering and alignment, text boxes and shapes (rectangles, ellipses, arrows, stars, flowchart shapes, freeforms and many more) with their fills and outlines, lines with arrowheads, pictures with their cropping, rotation and flips, tables with merged cells and colours, SmartArt from its saved drawing, and what the slide master and layout place on the slide."
+        },
+        {
+          "q": "What is left out?",
+          "a": "Charts, videos and sounds (their poster pictures are drawn), embedded objects without a picture, and pictures in formats other than PNG, JPEG and GIF; the tool lists what it left out. Gradients and patterns are drawn in their first colour, and shadows, glows, reflections and 3D effects aren't drawn."
+        },
+        {
+          "q": "Why does the text look a little different from PowerPoint?",
+          "a": "Text is drawn with the fonts installed on your device. When a font such as Calibri is missing, a similar one is used, so lines can break in slightly different places. Install the deck's fonts for the closest match."
+        },
+        {
+          "q": "Which sizes can I choose?",
+          "a": "1280, 1920 (Full HD), 2560 or 3840 (4K) pixels wide; the height follows the slide's shape, for example 1080 pixels for a 16:9 slide 1920 wide."
+        },
+        {
+          "q": "Are hidden slides included?",
+          "a": "Not unless you tick the box: hidden slides are shown faded in the previews and left out of the ZIP by default."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Drop a PPTX file here",
+        "addFile": "Choose PPTX file",
+        "hint": "One .pptx file, up to 200 MB.",
+        "stats": "{slides} slides · pictures {width} × {height} px",
+        "width": "Picture width",
+        "widthOption": "{width} × {height} px",
+        "keepHidden": "Include the hidden slides ({count})",
+        "working": "Drawing slide {done} of {total}…",
+        "downloadOne": "Download PNG",
+        "downloadAll": "Download {count} slides as ZIP",
+        "note": "Slides are drawn with the fonts on this device; fonts it lacks are replaced by similar ones. Animations aren't shown and gradients use their first colour.",
+        "skippedCharts": "Charts left out: {count}.",
+        "skippedMedia": "Videos and sounds left out: {count} (their poster pictures are drawn).",
+        "skippedObjects": "Embedded objects without a picture left out: {count}.",
+        "skippedPictures": "Pictures in formats other than PNG, JPEG and GIF left out: {count}.",
+        "slides": "Slides",
+        "slideLabel": "Slide {n}",
+        "hiddenSlide": "Hidden slide",
+        "downloadSlide": "Download slide {n} as PNG",
+        "moreSlides": "…and {count} more slides, included in the ZIP.",
+        "err_wrong_format": "{name} isn't a PPTX file.",
+        "err_legacy": "{name} is an old binary PowerPoint 97–2003 (.ppt) file, which can't be read here. Save it as .pptx first.",
+        "err_encrypted": "{name} is password-protected. Remove the password first.",
+        "err_corrupt": "{name} could not be read. It may be damaged.",
+        "err_too_big": "{name} has more parts than this tool can handle in the browser.",
+        "err_empty": "{name} has no slides.",
+        "err_draw": "The slides of {name} could not be drawn. Try a smaller picture width."
       }
     }
   }

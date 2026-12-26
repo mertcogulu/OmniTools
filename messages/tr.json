@@ -26513,7 +26513,7 @@
         },
         {
           "q": "Neler alınmıyor?",
-          "a": "Animasyonlar, geçişler, grafikler, ses ve video, resmi olmayan gömülü nesneler ile serbest çizgiler ve eğriler. Araç, indirmeden önce neleri almadığını listeler. PNG, JPEG ve GIF dışındaki biçimlerdeki resimler, dosya yanlarında bir PNG kopyası tutmadıkça (LibreOffice'in SVG için yaptığı gibi) alınmaz."
+          "a": "Animasyonlar, geçişler, grafikler, ses ve video, resmi olmayan gömülü nesneler ile LibreOffice'in düzgün çokgen, ölçü çizgisi ve açıklama balonu çizimleri. Serbest biçimli şekiller, çizgiler ve eğriler ana hatlarıyla alınır. Araç, indirmeden önce neleri almadığını listeler. PNG, JPEG ve GIF dışındaki biçimlerdeki resimler, dosya yanlarında bir PNG kopyası tutmadıkça (LibreOffice'in SVG için yaptığı gibi) alınmaz."
         },
         {
           "q": "Aynı mı görünecek?",
@@ -26535,7 +26535,7 @@
         "note": "Slaytlar metinlerini, şekillerini, resimlerini, tablolarını, arka planlarını ve notlarını korur. Animasyonlar ve geçişler aktarılmaz; diğer bilgisayarda bulunmayan yazı tipleri benzerleriyle değiştirilir.",
         "skippedCharts": "Alınmayan grafik: {count}.",
         "skippedMedia": "Alınmayan video ve ses: {count} (kapak resimleri tutuldu).",
-        "skippedObjects": "Alınmayan gömülü nesne ve serbest çizim: {count}.",
+        "skippedObjects": "Alınmayan gömülü nesne ve diğer çizim: {count}.",
         "skippedPictures": "PNG, JPEG ve GIF dışındaki biçimlerde olduğu için alınmayan resim: {count}.",
         "slides": "Slaytlar",
         "untitled": "Başlıksız",
@@ -26548,6 +26548,79 @@
         "err_corrupt": "{name} okunamadı. Hasarlı olabilir.",
         "err_too_big": "{name}, bu aracın tarayıcıda işleyebileceğinden fazla parça içeriyor.",
         "err_empty": "{name} hiç slayt içermiyor."
+      }
+    },
+    "pptx-to-png": {
+      "name": "PPTX'ten PNG'ye",
+      "short": "PowerPoint slaytlarının her birini 4K genişliğe kadar PNG resim olarak kaydedin.",
+      "metaTitle": "PPTX'ten PNG'ye — PowerPoint slaytlarını resme dönüştürün, ücretsiz ve gizli",
+      "metaDescription": "PowerPoint PPTX slaytlarını tarayıcınızda 1280 ile 3840 piksel genişliğinde PNG resimlere dönüştürün: metin, şekil, resim, tablo ve arka planlar dosyadan çizilir. Tek slayt ya da hepsi ZIP olarak. Yükleme yok.",
+      "keywords": [
+        "pptx png dönüştürme",
+        "powerpoint png",
+        "slaytları resme çevir",
+        "pptx resim",
+        "powerpoint slaytlarını resim olarak kaydet"
+      ],
+      "howTo": [
+        "Bir PPTX dosyası seçin.",
+        "Resim genişliğini seçin ve slayt önizlemelerine göz atın.",
+        "Bir slaytı PNG olarak ya da tüm slaytları PNG dosyalarından oluşan bir ZIP olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Dosyam yükleniyor mu?",
+          "a": "Hayır. Sunum tarayıcınızda okunur ve her slayt orada çizilir; sunucuya hiçbir şey gönderilmez."
+        },
+        {
+          "q": "Neler çiziliyor?",
+          "a": "Her slaydın arka planı; yazı tipleri, boyutları, renkleri, madde işaretleri, numaralandırması ve hizalamasıyla metinler; dolgu ve kenar çizgileriyle metin kutuları ve şekiller (dikdörtgen, elips, ok, yıldız, akış şeması şekilleri, serbest biçimli şekiller ve daha fazlası); ok uçlarıyla çizgiler; kırpma, döndürme ve çevirmeleriyle resimler; birleştirilmiş hücreleri ve renkleriyle tablolar; kayıtlı çiziminden SmartArt ve slayt asıl sayfasıyla düzeninin slayta yerleştirdikleri."
+        },
+        {
+          "q": "Neler alınmıyor?",
+          "a": "Grafikler, video ve sesler (kapak resimleri çizilir), resmi olmayan gömülü nesneler ve PNG, JPEG ve GIF dışındaki biçimlerdeki resimler; araç neleri almadığını listeler. Degradeler ve desenler ilk renkleriyle çizilir; gölge, parlama, yansıma ve 3B efektler çizilmez."
+        },
+        {
+          "q": "Metin neden PowerPoint'tekinden biraz farklı görünüyor?",
+          "a": "Metin, cihazınızda yüklü yazı tipleriyle çizilir. Calibri gibi bir yazı tipi yoksa benzeri kullanılır; bu yüzden satırlar biraz farklı yerlerden bölünebilir. En yakın sonuç için sunumun yazı tiplerini yükleyin."
+        },
+        {
+          "q": "Hangi boyutları seçebilirim?",
+          "a": "1280, 1920 (Full HD), 2560 ya da 3840 (4K) piksel genişlik; yükseklik slaydın oranına göre belirlenir, örneğin 1920 genişliğindeki 16:9 bir slayt için 1080 piksel."
+        },
+        {
+          "q": "Gizli slaytlar dahil ediliyor mu?",
+          "a": "Kutuyu işaretlemedikçe hayır: gizli slaytlar önizlemelerde soluk gösterilir ve varsayılan olarak ZIP'e eklenmez."
+        }
+      ],
+      "ui": {
+        "dropTitle": "PPTX dosyasını buraya bırakın",
+        "addFile": "PPTX dosyası seçin",
+        "hint": "Bir .pptx dosyası, en fazla 200 MB.",
+        "stats": "{slides} slayt · resimler {width} × {height} px",
+        "width": "Resim genişliği",
+        "widthOption": "{width} × {height} px",
+        "keepHidden": "Gizli slaytları da ekle ({count})",
+        "working": "Slayt çiziliyor: {done}/{total}…",
+        "downloadOne": "PNG'yi indir",
+        "downloadAll": "{count} slaytı ZIP olarak indir",
+        "note": "Slaytlar bu cihazdaki yazı tipleriyle çizilir; bulunmayan yazı tipleri benzerleriyle değiştirilir. Animasyonlar gösterilmez, degradeler ilk renkleriyle çizilir.",
+        "skippedCharts": "Alınmayan grafik: {count}.",
+        "skippedMedia": "Alınmayan video ve ses: {count} (kapak resimleri çizildi).",
+        "skippedObjects": "Resmi olmadığı için alınmayan gömülü nesne: {count}.",
+        "skippedPictures": "PNG, JPEG ve GIF dışındaki biçimlerde olduğu için alınmayan resim: {count}.",
+        "slides": "Slaytlar",
+        "slideLabel": "Slayt {n}",
+        "hiddenSlide": "Gizli slayt",
+        "downloadSlide": "{n}. slaytı PNG olarak indir",
+        "moreSlides": "…ve ZIP'e eklenen {count} slayt daha.",
+        "err_wrong_format": "{name} bir PPTX dosyası değil.",
+        "err_legacy": "{name} eski ikili PowerPoint 97–2003 (.ppt) dosyası; burada okunamıyor. Önce .pptx olarak kaydedin.",
+        "err_encrypted": "{name} parolayla korunuyor. Önce parolayı kaldırın.",
+        "err_corrupt": "{name} okunamadı. Hasarlı olabilir.",
+        "err_too_big": "{name}, bu aracın tarayıcıda işleyebileceğinden fazla parça içeriyor.",
+        "err_empty": "{name} hiç slayt içermiyor.",
+        "err_draw": "{name} slaytları çizilemedi. Daha küçük bir resim genişliği deneyin."
       }
     }
   }

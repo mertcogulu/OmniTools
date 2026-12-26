@@ -2709,3 +2709,46 @@ MP4 otherwise.
   both formats; e2e tests convert both ways and read the downloads back; Apple's presentation
   reader (Quick Look) shows the written PPTX files. No ODP reader is installed here, so the ODP
   output is checked against the specification and by reading it back.
+
+## D-153 — PPTX to PNG with our own slide renderer (2026-12-26)
+
+- Context: T191 turns each slide of a PowerPoint deck into a picture. No library is approved for
+  drawing slides, and the PresentationML reader of D-152 already yields every slide as shapes,
+  text, pictures and tables in one model.
+- Decision: draw that model on a 2D canvas with our own renderer (`tools/office/slide-render.ts`):
+  - Text is laid out by our own code (measured with the canvas): words wrapped at the box width
+    and split when wider than a line, line breaks, alignment, left and first-line indents with
+    hanging bullets and numbers (counted across a list, restarting after other paragraphs, in
+    every DrawingML numbering scheme), spacing before and after, line spacing in percent or
+    points, superscript and subscript, underline and strikethrough, insets, top, middle and
+    bottom anchoring and vertical text. Autofit shrinking comes from the reader.
+  - Shape outlines come from one table shared with the ODP writer and reader
+    (`tools/office/shape-geometry.ts`): 69 DrawingML presets as ODF enhanced paths, with
+    LibreOffice's own type names (or `ooxml-<preset>`), parsed into lines and curves. Fills use
+    the even-odd rule so frames and rings stay open; subpaths keep their no-fill and no-line flags.
+  - Freeforms are now part of the slide model (`outline`, an enhanced path in a 21600 box):
+    read from PowerPoint custom geometry written with plain numbers (lines, cubic and quadratic
+    curves, arcs) and from Impress custom shapes, `draw:path` and `draw:polygon`/`draw:polyline`;
+    written back as custom geometry (on a grid ten times finer, to keep their tenths) and as
+    `non-primitive` custom shapes. So PPTX ⇄ ODP now keeps freeforms and 69 presets instead of
+    the 19 named in D-152, and only regular polygons, measure lines and captions are left out.
+  - Tints and shades are mixed with white and black in linear light, as PowerPoint and
+    LibreOffice draw them (the reader used to mix gamma-encoded values): PowerPoint's default
+    table style and shape outlines now come out in PowerPoint's own colours (for example
+    D0D8E8 and E9EDF4 banded rows for Accent 1).
+  - Fonts are asked for by name, then metric-compatible look-alikes (Carlito, Caladea,
+    Liberation), then a generic family; no fonts are bundled.
+  - Pictures are decoded once per deck with `createImageBitmap` and drawn with their crop,
+    rotation and flips. Tables grow their rows to fit their text, as PowerPoint does.
+- Output: 1280, 1920, 2560 or 3840 pixels wide (well under the 16.7-megapixel canvas limit
+  for any slide shape), one slide as PNG or the chosen slides as a stored ZIP; hidden slides
+  are left out unless ticked. Previews of the first 60 slides are drawn the same way.
+- Not drawn, and said so: gradients and patterns (their first colour), shadows, glows,
+  reflections and 3D effects, charts, video and sound (poster pictures are drawn), embedded
+  objects without a picture and pictures other than PNG, JPEG and GIF.
+- Checks: unit tests for the outlines (every preset parses inside its box, SVG and DrawingML
+  arcs, scaling), text layout (wrapping, alignment, bullets and numbering, spacing,
+  superscript) and number labels; e2e tests read pixels of the downloaded PNGs (background,
+  master footer, rotated shape, grouped ellipse, cropped picture, table header, SmartArt,
+  freeform and its cut-out) and the ZIP's names and picture sizes. Quick Look's render of the
+  sample deck was compared by eye.

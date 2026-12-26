@@ -9,6 +9,7 @@
 import { ToolError } from "@/lib/validation/errors";
 import { extractEntry, listZip, type ZipEntry } from "@/tools/archive/zip-reader";
 import { isCfb, readCfb } from "./cfb";
+import { arcCurves, outlineBounds, scaleOutline, serializeOutline, type PathCommand, type SubPath } from "./shape-geometry";
 import type { PptxCell, PptxParagraph, PptxPicture, PptxRun, PptxShape, PptxSlide, PptxTextBox } from "./pptx-writer";
 import { localName, parseXml, textOf, type XNode } from "./xml";
 
@@ -48,6 +49,56 @@ export function pictureFormat(b: Uint8Array): "png" | "jpg" | "gif" | null {
   if (b[0] === 0xff && b[1] === 0xd8) return "jpg";
   if (b[0] === 0x47 && b[1] === 0x49 && b[2] === 0x46) return "gif";
   return null;
+}
+
+/**
+ * A freeform's outline from DrawingML custom geometry, in the 21600 box. Only paths written with
+ * plain numbers are read (PowerPoint writes freeforms that way); one that uses guides is left as a rectangle.
+ */
+function customOutline(geom: XNode | undefined, ext: XNode | undefined): string | undefined {
+  const paths: SubPath[] = [];
+  for (const p of kids(kid(geom, "pathLst"), "path")) {
+    // A path without its own size uses the shape's.
+    const w = num(p.attrs.w, num(ext?.attrs.cx));
+    const h = num(p.attrs.h, num(ext?.attrs.cy));
+    const commands: PathCommand[] = [];
+    let x = 0;
+    let y = 0;
+    const at = (pt: XNode | undefined): [number, number] | null => {
+      const px = Number(pt?.attrs.x);
+      const py = Number(pt?.attrs.y);
+      return Number.isFinite(px) && Number.isFinite(py) ? [px, py] : null;
+    };
+    for (const c of kids(p)) {
+      const n = localName(c.name);
+      const pts = kids(c, "pt").map(at);
+      if (pts.some((q) => !q)) return undefined;
+      const q = pts as [number, number][];
+      if ((n === "moveTo" || n === "lnTo") && q[0]) {
+        [x, y] = q[0];
+        commands.push({ op: n === "moveTo" ? "M" : "L", x, y });
+      } else if (n === "cubicBezTo" && q.length === 3) {
+        commands.push({ op: "C", x1: q[0]![0], y1: q[0]![1], x2: q[1]![0], y2: q[1]![1], x: q[2]![0], y: q[2]![1] });
+        [x, y] = q[2]!;
+      } else if (n === "quadBezTo" && q.length === 2) {
+        const [[qx, qy], [ex, ey]] = q as [[number, number], [number, number]];
+        commands.push({ op: "C", x1: x + (2 / 3) * (qx - x), y1: y + (2 / 3) * (qy - y), x2: ex + (2 / 3) * (qx - ex), y2: ey + (2 / 3) * (qy - ey), x: ex, y: ey });
+        [x, y] = [ex, ey];
+      } else if (n === "arcTo") {
+        const [wR, hR, st, sw] = [c.attrs.wR, c.attrs.hR, c.attrs.stAng, c.attrs.swAng].map(Number);
+        if (![wR, hR, st, sw].every(Number.isFinite)) return undefined;
+        const arc = arcCurves(x, y, wR!, hR!, st! / 60000, sw! / 60000);
+        commands.push(...arc);
+        const last = arc[arc.length - 1];
+        if (last && last.op === "C") [x, y] = [last.x, last.y];
+      } else if (n === "close") commands.push({ op: "Z" });
+    }
+    if (commands.length < 2) continue;
+    const sub: SubPath = { commands, fill: p.attrs.fill !== "none", stroke: p.attrs.stroke !== "0" && p.attrs.stroke !== "false" };
+    const b = w && h ? { x: 0, y: 0, w, h } : outlineBounds([sub]);
+    paths.push(...scaleOutline([sub], b.x, b.y, b.w, b.h));
+  }
+  return paths.length ? serializeOutline(paths) : undefined;
 }
 
 function resolve(base: string, target: string): string {
@@ -137,15 +188,24 @@ function colourOf(el: XNode | undefined, ctx: Ctx, placeholder?: string): string
         [r, g, b] = fromHsl(h, s, Math.max(0, Math.min(1, localName(m.name) === "lumMod" ? l * v : l + v)));
         break;
       }
+      // Tints and shades mix with white or black in linear light, as PowerPoint and LibreOffice draw them.
       case "tint":
-        [r, g, b] = [r, g, b].map((c) => c + (255 - c) * (1 - v)) as [number, number, number];
+        [r, g, b] = [r, g, b].map((c) => fromLinear(1 - v * (1 - toLinear(c)))) as [number, number, number];
         break;
       case "shade":
-        [r, g, b] = [r, g, b].map((c) => c * v) as [number, number, number];
+        [r, g, b] = [r, g, b].map((c) => fromLinear(toLinear(c) * v)) as [number, number, number];
         break;
     }
   }
   return rgbToHex(r, g, b);
+}
+function toLinear(c: number): number {
+  const v = Math.max(0, Math.min(255, c)) / 255;
+  return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+}
+function fromLinear(l: number): number {
+  const v = Math.max(0, Math.min(1, l));
+  return 255 * (v <= 0.0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - 0.055);
 }
 const COLOUR_TAGS = new Set(["srgbClr", "schemeClr", "sysClr", "prstClr", "scrgbClr", "hslClr"]);
 const colourChild = (n: XNode | undefined) => kids(n).find((c) => COLOUR_TAGS.has(localName(c.name)));
@@ -440,6 +500,7 @@ export function readPptx(data: Uint8Array): Presentation {
         const spPr = spPrOf(el);
         const style = kid(el, "style");
         const geom = kid(spPr, "prstGeom")?.attrs.prst ?? (kid(spPr, "custGeom") ? "rect" : undefined) ?? inheritedFrom.map((s) => kid(spPrOf(s), "prstGeom")?.attrs.prst).find((x) => x) ?? "rect";
+        const outline = kid(spPr, "prstGeom") ? undefined : customOutline(kid(spPr, "custGeom"), path(spPr, "xfrm", "ext"));
         // Fill and outline: the shape's own, its placeholder's, then its style's theme references.
         let fill = fillOf(spPr, ctx);
         for (const s of inheritedFrom) fill ??= fillOf(spPrOf(s), ctx);
@@ -498,7 +559,7 @@ export function readPptx(data: Uint8Array): Presentation {
           wrap: bodyAttr("wrap") !== "none",
           insets: [ins("lIns", 91440), ins("tIns", 45720), ins("rIns", 91440), ins("bIns", 45720)],
           ...(anchor === "ctr" || anchor === "b" ? { anchor } : {}),
-          ...(geom !== "rect" ? { geometry: geom } : {}),
+          ...(outline ? { outline } : geom !== "rect" ? { geometry: geom } : {}),
           ...(fill && fill !== "none" && !blip ? { fill } : {}),
           ...(line ? { line } : {}),
           ...(ph && TITLE.has(ph.type) ? { title: true } : {}),

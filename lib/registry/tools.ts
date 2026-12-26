@@ -4613,6 +4613,20 @@ export const TOOLS: readonly ToolDefinition[] = [
     tests: ["tests/unit/pptx-odp.test.ts", "tests/e2e/pptx-odp.spec.ts"],
   },
   {
+    id: "T191",
+    slug: "pptx-to-png",
+    category: "office-documents",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/pptx-to-png.spec.ts
+    icon: "GalleryHorizontal",
+    input: { type: "files", kinds: ["zip"], extensions: [".pptx", ".pptm", ".ppsx", ".potx"], mimeTypes: ["application/vnd.openxmlformats-officedocument.presentationml.presentation", "application/vnd.ms-powerpoint.presentation.macroEnabled.12", "application/vnd.openxmlformats-officedocument.presentationml.slideshow", "application/vnd.openxmlformats-officedocument.presentationml.template"], minFiles: 1, maxFiles: 1, maxFileBytes: 200 * MB, maxTotalBytes: 200 * MB },
+    output: { type: "file", mimeType: "image/png", extension: ".png" },
+    engine: { library: "Tulyra PresentationML reader and slide renderer (Canvas 2D) · fflate 0.8.4", license: "Own code (project license) · MIT", worker: false },
+    related: ["pptx-to-odp", "pdf-to-png", "pdf-to-powerpoint", "png-to-pdf"],
+    tests: ["tests/unit/slide-render.test.ts", "tests/e2e/pptx-to-png.spec.ts"],
+  },
+  {
     id: "T184",
     slug: "xls-to-xlsx",
     category: "office-documents",

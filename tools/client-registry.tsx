@@ -391,6 +391,7 @@ const loaders = {
   "ods-to-xlsx": dynamic(() => import("./office/OdsTools").then((m) => m.SheetConvertTool), { ssr: false, loading: () => <ToolLoading /> }),
   "pptx-to-odp": dynamic(() => import("./office/PresentationTools").then((m) => m.PresentationConvertTool), { ssr: false, loading: () => <ToolLoading /> }),
   "odp-to-pptx": dynamic(() => import("./office/PresentationTools").then((m) => m.PresentationConvertTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "pptx-to-png": dynamic(() => import("./office/SlideImagesTool").then((m) => m.SlideImagesTool), { ssr: false, loading: () => <ToolLoading /> }),
   "xls-to-xlsx": dynamic(() => import("./office/OdsTools").then((m) => m.SheetConvertTool), { ssr: false, loading: () => <ToolLoading /> }),
   "xlsx-to-xls": dynamic(() => import("./office/OdsTools").then((m) => m.SheetConvertTool), { ssr: false, loading: () => <ToolLoading /> }),
   "html-to-docx": dynamic(() => import("./office/HtmlToDocxTool").then((m) => m.HtmlToDocxTool), { ssr: false, loading: () => <ToolLoading /> }),

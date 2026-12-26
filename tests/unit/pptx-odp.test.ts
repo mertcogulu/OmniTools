@@ -56,7 +56,7 @@ describe("readPptx", () => {
     expect(title).toMatchObject({ x: 685800, y: 2130425, w: 7772400, h: 1470025, title: true });
     expect(text(title).paragraphs[0]).toMatchObject({ align: "ctr", runs: [{ text: "Quarterly review", size: 44, font: "Calibri Light", color: "1F497D" }] });
     // The layout's subtitle: centred, no bullet, the text colour tinted to 75 %.
-    expect(text(subtitle).paragraphs[0]).toMatchObject({ align: "ctr", runs: [{ text: "Prepared by the orchard team", size: 32, font: "Calibri", color: "404040" }] });
+    expect(text(subtitle).paragraphs[0]).toMatchObject({ align: "ctr", runs: [{ text: "Prepared by the orchard team", size: 32, font: "Calibri", color: "898989" }] }); // black tinted 75% in linear light
     expect(text(subtitle).paragraphs[0]!.bullet).toBeUndefined();
     expect(deck.slides[1]!.shapes[1]).toMatchObject({ x: 457200, y: 274638, w: 8229600, h: 1143000, title: true });
   });
@@ -84,11 +84,11 @@ describe("readPptx", () => {
     const cell = (r: number, c: number) => table.rows[r]!.cells[c] as PptxCell;
     expect(cell(0, 0)).toMatchObject({ span: 2, fill: "4F81BD", paragraphs: [{ runs: [{ text: "Harvest", color: "FFFFFF", bold: true }] }] });
     expect(cell(0, 1).merged).toBe(true);
-    expect([cell(1, 0).fill, cell(2, 0).fill]).toEqual(["B9CDE5", "DCE6F2"]); // banded rows
+    expect([cell(1, 0).fill, cell(2, 0).fill]).toEqual(["D0D8E8", "E9EDF4"]); // banded rows, PowerPoint's own colours
     expect(cell(1, 1).paragraphs[0]!.runs[0]).toMatchObject({ text: "120", color: "000000" });
 
     const badge = text(slide.shapes.find((s) => s.type === "text" && plain(s) === "Ahead of plan"));
-    expect(badge).toMatchObject({ rotation: 90, geometry: "roundRect", anchor: "ctr", fill: "C0504D", line: { color: "602827", width: 25400 } });
+    expect(badge).toMatchObject({ rotation: 90, geometry: "roundRect", anchor: "ctr", fill: "C0504D", line: { color: "8C3836", width: 25400 } });
     expect(badge.paragraphs[0]!.runs[0]!.color).toBe("FFFFFF");
 
     const dot = text(slide.shapes.find((s) => s.type === "text" && s.geometry === "ellipse"));
@@ -102,8 +102,11 @@ describe("readPptx", () => {
   it("keeps hidden slides, leaves the master's shapes off where asked, and draws SmartArt from its saved drawing", () => {
     const slide = deck.slides[3]!;
     expect(slide.hidden).toBe(true);
-    expect(slide.shapes.map(plain)).toEqual(["Plan", "Grow"]);
-    expect(slide.shapes.map((s) => s.x)).toEqual([914400, 3962400]);
+    expect(slide.shapes.map(plain)).toEqual(["Plan", "Grow", ""]);
+    expect(slide.shapes.map((s) => s.x)).toEqual([914400, 3962400, 5486400]);
+    // A freeform keeps its outline: the half ellipse becomes two quarter curves.
+    expect(text(slide.shapes[2]).outline).toBe("M 0 21600 L 10800 0 C 16200 0 21600 10800 21600 21600 C 21600 17623.5 16764.7 14400 10800 14400 C 4835.3 14400 0 17623.5 0 21600 Z N");
+    expect(slide.shapes[2]).toMatchObject({ fill: "C0504D" });
     expect(text(slide.shapes[0]).paragraphs[0]!.runs[0]!.color).toBe("FFFFFF");
   });
 
@@ -233,6 +236,9 @@ describe("readOdp", () => {
     expect(shapes[6]).toMatchObject({ type: "picture", media: "Pictures/logo.png", x: 8640000 });
     expect(text(shapes[7]).insets?.[0]).toBe(72000);
     expect(text(shapes[7]).paragraphs[0]).toMatchObject({ bullet: { numbered: "alphaLcParenR", start: 3 }, indent: 540000, firstLine: -324000 });
+    // Freeforms: an SVG path and a polygon, each in its view box.
+    expect(shapes[8]).toMatchObject({ x: 720000, y: 5400000, w: 1440000, outline: "M 0 21600 L 10800 0 L 21600 21600 C 14400 14400 7200 14400 0 21600 Z N", fill: "2AA198" });
+    expect(text(shapes[9]).outline).toBe("M 10800 0 L 21600 21600 L 0 21600 Z N");
   });
 
   it("reads hidden pages, picture backgrounds and tables, without another master's shapes", () => {

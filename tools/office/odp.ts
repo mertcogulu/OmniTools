@@ -12,6 +12,7 @@ import { imageInfo } from "./docx-writer";
 import { odfText } from "./odt";
 import { pictureFormat, type Presentation, type PresentationSkipped } from "./pptx";
 import type { PptxCell, PptxLineStyle, PptxParagraph, PptxRun, PptxShape, PptxSlide, PptxTextBox } from "./pptx-writer";
+import { outlineBounds, parseOutline, parseSvgPath, PRESET_OF_ODF_TYPE, PRESET_SHAPES, scaleOutline, serializeOutline } from "./shape-geometry";
 import { parseXml, type XNode } from "./xml";
 
 export const ODP_MIME = "application/vnd.oasis.opendocument.presentation";
@@ -37,30 +38,6 @@ function exactLength(v: string | undefined): number | undefined {
 
 // --- Shapes both ways ----------------------------------------------------------------------------
 
-/** ODF custom shape types and paths (21600 × 21600 view box) for the DrawingML presets written. */
-const GEOMETRY: Record<string, [string, string]> = {
-  rect: ["rectangle", "M 0 0 L 21600 0 21600 21600 0 21600 Z N"],
-  ellipse: ["ellipse", "U 10800 10800 10800 10800 0 360 Z N"],
-  roundRect: ["round-rectangle", "M 3600 0 L 18000 0 X 21600 3600 L 21600 18000 Y 18000 21600 L 3600 21600 X 0 18000 L 0 3600 Y 3600 0 Z N"],
-  triangle: ["isosceles-triangle", "M 10800 0 L 21600 21600 0 21600 Z N"],
-  rtTriangle: ["right-triangle", "M 0 0 L 21600 21600 0 21600 Z N"],
-  diamond: ["diamond", "M 10800 0 L 21600 10800 10800 21600 0 10800 Z N"],
-  parallelogram: ["parallelogram", "M 5400 0 L 21600 0 16200 21600 0 21600 Z N"],
-  trapezoid: ["trapezoid", "M 5400 0 L 16200 0 21600 21600 0 21600 Z N"],
-  pentagon: ["pentagon", "M 10800 0 L 21600 8250 17520 21600 4080 21600 0 8250 Z N"],
-  hexagon: ["hexagon", "M 5400 0 L 16200 0 21600 10800 16200 21600 5400 21600 0 10800 Z N"],
-  octagon: ["octagon", "M 6326 0 L 15274 0 21600 6326 21600 15274 15274 21600 6326 21600 0 15274 0 6326 Z N"],
-  rightArrow: ["right-arrow", "M 0 5400 L 16200 5400 16200 0 21600 10800 16200 21600 16200 16200 0 16200 Z N"],
-  leftArrow: ["left-arrow", "M 21600 5400 L 5400 5400 5400 0 0 10800 5400 21600 5400 16200 21600 16200 Z N"],
-  upArrow: ["up-arrow", "M 5400 21600 L 5400 5400 0 5400 10800 0 21600 5400 16200 5400 16200 21600 Z N"],
-  downArrow: ["down-arrow", "M 5400 0 L 5400 16200 0 16200 10800 21600 21600 16200 16200 16200 16200 0 Z N"],
-  homePlate: ["pentagon-right", "M 0 0 L 16200 0 21600 10800 16200 21600 0 21600 Z N"],
-  chevron: ["chevron", "M 0 0 L 16200 0 21600 10800 16200 21600 0 21600 5400 10800 Z N"],
-  star5: ["star5", "M 10800 0 L 13340 7830 21600 7830 14920 12670 17460 20500 10800 15660 4140 20500 6680 12670 0 7830 8260 7830 Z N"],
-  plus: ["cross", "M 5400 0 L 16200 0 16200 5400 21600 5400 21600 16200 16200 16200 16200 21600 5400 21600 5400 16200 0 16200 0 5400 5400 5400 Z N"],
-};
-const FROM_ODF: Record<string, string> = Object.fromEntries(Object.entries(GEOMETRY).map(([k, [t]]) => [t, k]));
-Object.assign(FROM_ODF, { rect: "rect", "flowchart-process": "rect", "flowchart-alternate-process": "roundRect", circle: "ellipse", "flowchart-connector": "ellipse", "flowchart-decision": "diamond", "mso-spt100": "rect" });
 
 /** Rotation (degrees clockwise) about the centre as ODF's transform: rotate, then move. */
 function transformOf(x: number, y: number, w: number, h: number, deg: number): string {
@@ -268,7 +245,7 @@ export function writeOdp(slides: PptxSlide[], media: Map<string, Uint8Array>, o:
     const graphic = `<style:graphic-properties draw:fill="${b.fill ? "solid" : "none"}"${b.fill ? ` draw:fill-color="#${b.fill.toLowerCase()}"` : ""}${stroke(b.line)} fo:padding-left="${cm(l)}" fo:padding-top="${cm(t)}" fo:padding-right="${cm(r)}" fo:padding-bottom="${cm(bt)}" draw:textarea-vertical-align="${valign}" draw:textarea-horizontal-align="justify" draw:auto-grow-height="false" draw:auto-grow-width="false" fo:wrap-option="${b.wrap ? "wrap" : "no-wrap"}" fo:min-height="0cm"${b.vertical ? ' style:writing-mode="tb-rl"' : ""}/>`;
     const text = paragraphs(b.paragraphs, b.lineSpacing);
     if (shaped) {
-      const [type, pathD] = GEOMETRY[b.geometry ?? "rect"] ?? GEOMETRY.rect!;
+      const [type, pathD] = b.outline && /^[MLCZFSN\d\s.-]+$/.test(b.outline) ? ["non-primitive", b.outline] : (PRESET_SHAPES[b.geometry ?? "rect"] ?? PRESET_SHAPES.rect!);
       const mirror = `${b.flipH ? ' draw:mirror-horizontal="true"' : ""}${b.flipV ? ' draw:mirror-vertical="true"' : ""}`;
       return `<draw:custom-shape draw:style-name="${style("graphic", "gr", graphic)}" ${place(b)}>${text}<draw:enhanced-geometry svg:viewBox="0 0 21600 21600" draw:type="${type}" draw:enhanced-path="${pathD}"${mirror}/></draw:custom-shape>`;
     }
@@ -336,6 +313,20 @@ interface Style {
   family: string;
   parent?: string;
   node: XNode;
+}
+
+/**
+ * An outline in the 21600 box from an enhanced path written with plain numbers (`enhanced`) or an
+ * SVG path, given in its view box; undefined when it uses formulas or commands not read.
+ */
+function plainOutline(d: string | undefined, viewBox: string | undefined, enhanced: boolean, open = false): string | undefined {
+  if (!d || (enhanced && !/^[MLCQXYUTZFSN\d\s.,-]+$/.test(d))) return undefined;
+  const paths = (enhanced ? parseOutline(d.replace(/,/g, " ")) : parseSvgPath(d)).filter((p) => p.commands.length > 1);
+  if (!paths.length) return undefined;
+  if (open) for (const p of paths) p.fill = false;
+  const vb = (viewBox ?? "").trim().split(/[\s,]+/).map(Number);
+  const b = vb.length === 4 && vb.every(Number.isFinite) && vb[2]! > 0 && vb[3]! > 0 ? { x: vb[0]!, y: vb[1]!, w: vb[2]!, h: vb[3]! } : outlineBounds(paths);
+  return serializeOutline(scaleOutline(paths, b.x, b.y, b.w, b.h));
 }
 
 export function readOdp(data: Uint8Array): Presentation {
@@ -722,18 +713,39 @@ export function readOdp(data: Uint8Array): Presentation {
       if (n.name === "draw:custom-shape" || n.name === "draw:rect" || n.name === "draw:ellipse" || n.name === "draw:circle") {
         const geo = kid(n, "draw:enhanced-geometry");
         const odfType = geo?.attrs["draw:type"] ?? "";
-        let geometry = n.name === "draw:rect" ? (n.attrs["draw:corner-radius"] ? "roundRect" : "rect") : n.name === "draw:custom-shape" ? (odfType.startsWith("ooxml-") ? odfType.slice(6) : FROM_ODF[odfType] ?? "rect") : "ellipse";
+        let geometry = n.name === "draw:rect" ? (n.attrs["draw:corner-radius"] ? "roundRect" : "rect") : n.name === "draw:custom-shape" ? (odfType.startsWith("ooxml-") ? odfType.slice(6) : PRESET_OF_ODF_TYPE[odfType] ?? "rect") : "ellipse";
         if (!/^[a-zA-Z0-9]+$/.test(geometry)) geometry = "rect";
+        // A shape of no known kind drawn with plain numbers (a freeform) keeps its outline.
+        const outline = n.name === "draw:custom-shape" && geometry === "rect" && odfType !== "rectangle" && odfType !== "rect" ? plainOutline(geo?.attrs["draw:enhanced-path"], geo?.attrs["svg:viewBox"], true) : undefined;
         const paragraphs = readText(n, styleName, undefined, pool);
         const shape = textShape(box, paragraphs, styleName, pool, fillOf(styleName, pool, "graphic", true), strokeOf(styleName, pool, true), false);
-        if (geometry !== "rect") shape.geometry = geometry;
+        if (outline) shape.outline = outline;
+        else if (geometry !== "rect") shape.geometry = geometry;
         if (geo?.attrs["draw:mirror-horizontal"] === "true") shape.flipH = true;
         if (geo?.attrs["draw:mirror-vertical"] === "true") shape.flipV = true;
         if (!shape.fill && !shape.line && !shape.paragraphs.some((p) => p.runs.some((r) => r.text.trim()))) continue;
         out.push(shape);
         continue;
       }
-      if (["draw:polygon", "draw:polyline", "draw:path", "draw:regular-polygon", "draw:measure", "draw:caption"].includes(n.name)) skipped.objects++;
+      if (n.name === "draw:path" || n.name === "draw:polygon" || n.name === "draw:polyline") {
+        // Freeforms: their outline over their box.
+        const open = n.name === "draw:polyline";
+        const points = (n.attrs["draw:points"] ?? "").trim().split(/\s+/).filter(Boolean);
+        const d = n.name === "draw:path" ? n.attrs["svg:d"] : points.length > 1 ? `M ${points.join(" L ")}${open ? "" : " Z"}`.replace(/,/g, " ") : undefined;
+        const outline = plainOutline(d, n.attrs["svg:viewBox"], false, open);
+        if (!outline) {
+          skipped.objects++;
+          continue;
+        }
+        const paragraphs = readText(n, styleName, undefined, pool);
+        const fill = open ? undefined : fillOf(styleName, pool, "graphic", true);
+        const shape = textShape(box, paragraphs, styleName, pool, fill, strokeOf(styleName, pool, true), false);
+        shape.outline = outline;
+        if (!shape.fill && !shape.line && !shape.paragraphs.length) continue;
+        out.push(shape);
+        continue;
+      }
+      if (["draw:regular-polygon", "draw:measure", "draw:caption"].includes(n.name)) skipped.objects++;
     }
   };
   const textShape = (box: ReturnType<typeof boxOf>, paragraphs: PptxParagraph[], s: string | undefined, pool: Map<string, Style>, fill: string | undefined, line: PptxLineStyle | undefined, title: boolean): PptxTextBox => {

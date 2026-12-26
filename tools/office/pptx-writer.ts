@@ -4,6 +4,7 @@
  * complete default theme, as PowerPoint, Keynote, LibreOffice and Google Slides expect. Own code.
  */
 import { zipSync } from "fflate";
+import { parseOutline } from "./shape-geometry";
 
 /** English Metric Units per point (914,400 per inch). */
 export const EMU_PER_PT = 12_700;
@@ -80,6 +81,8 @@ export interface PptxTextBox extends Box {
   anchor?: "t" | "ctr" | "b";
   /** DrawingML preset geometry (rect when absent). */
   geometry?: string;
+  /** A drawn outline instead of a preset: an enhanced path (M, L, C, Z, F, S, N) in a 21600 × 21600 box over the shape. */
+  outline?: string;
   /** RRGGBB. */
   fill?: string;
   line?: PptxLineStyle;
@@ -218,12 +221,28 @@ function paragraphXml(p: PptxParagraph, o: WritePptxOptions, rels: Rels, exact?:
   return `<a:p><a:pPr${attrs}>${spacing}<a:spcBef>${space(p.spaceBefore)}</a:spcBef><a:spcAft>${space(p.spaceAfter)}</a:spcAft>${bullet}</a:pPr>${p.runs.map((r) => runXml(r, o, rels)).join("")}<a:endParaRPr lang="${esc(o.lang ?? "en-US")}" sz="${sz(size)}" dirty="0"/></a:p>`;
 }
 
+/** A drawn outline as DrawingML custom geometry. */
+function customGeometry(outline: string): string {
+  const paths = parseOutline(outline).filter((p) => p.commands.length > 1);
+  if (!paths.length) return "";
+  // A grid ten times finer than the outline's keeps its tenths.
+  const pt = (x: number, y: number) => `<a:pt x="${Math.round(x * 10)}" y="${Math.round(y * 10)}"/>`;
+  const xml = paths
+    .map((p) => {
+      const body = p.commands.map((c) => (c.op === "M" ? `<a:moveTo>${pt(c.x, c.y)}</a:moveTo>` : c.op === "L" ? `<a:lnTo>${pt(c.x, c.y)}</a:lnTo>` : c.op === "C" ? `<a:cubicBezTo>${pt(c.x1, c.y1)}${pt(c.x2, c.y2)}${pt(c.x, c.y)}</a:cubicBezTo>` : "<a:close/>")).join("");
+      return `<a:path w="216000" h="216000"${p.fill ? "" : ' fill="none"'}${p.stroke ? "" : ' stroke="0"'}>${body}</a:path>`;
+    })
+    .join("");
+  return `<a:custGeom><a:avLst/><a:gdLst/><a:ahLst/><a:cxnLst/><a:rect l="0" t="0" r="r" b="b"/><a:pathLst>${xml}</a:pathLst></a:custGeom>`;
+}
+
 function textBoxXml(b: PptxTextBox, id: number, o: WritePptxOptions, rels: Rels): string {
   const paragraphs = b.paragraphs.length ? b.paragraphs.map((p) => paragraphXml(p, o, rels, b.lineSpacing)).join("") : `<a:p><a:endParaRPr lang="${esc(o.lang ?? "en-US")}" dirty="0"/></a:p>`;
   const [l, t, r, bt] = b.insets ?? [0, 0, 0, 0];
   const nv = b.title ? `<p:nvSpPr><p:cNvPr id="${id}" name="Title ${id - 1}"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr>` : `<p:nvSpPr><p:cNvPr id="${id}" name="${b.geometry || b.fill || b.line ? "Shape" : "Text"} ${id - 1}"/><p:cNvSpPr${b.geometry || b.fill || b.line ? "" : ' txBox="1"'}/><p:nvPr/></p:nvSpPr>`;
   const geometry = /^[a-zA-Z0-9]+$/.test(b.geometry ?? "") ? b.geometry : "rect";
-  return `<p:sp>${nv}<p:spPr>${transform(b)}<a:prstGeom prst="${geometry}"><a:avLst/></a:prstGeom>${b.fill ? colour(b.fill) : "<a:noFill/>"}${lineXml(b.line)}</p:spPr><p:txBody><a:bodyPr${b.vertical ? ' vert="vert"' : ""} wrap="${b.wrap ? "square" : "none"}" lIns="${int(l)}" tIns="${int(t)}" rIns="${int(r)}" bIns="${int(bt)}" rtlCol="0" anchor="${b.anchor ?? "t"}"><a:noAutofit/></a:bodyPr><a:lstStyle/>${paragraphs}</p:txBody></p:sp>`;
+  const custom = b.outline ? customGeometry(b.outline) : "";
+  return `<p:sp>${nv}<p:spPr>${transform(b)}${custom || `<a:prstGeom prst="${geometry}"><a:avLst/></a:prstGeom>`}${b.fill ? colour(b.fill) : "<a:noFill/>"}${lineXml(b.line)}</p:spPr><p:txBody><a:bodyPr${b.vertical ? ' vert="vert"' : ""} wrap="${b.wrap ? "square" : "none"}" lIns="${int(l)}" tIns="${int(t)}" rIns="${int(r)}" bIns="${int(bt)}" rtlCol="0" anchor="${b.anchor ?? "t"}"><a:noAutofit/></a:bodyPr><a:lstStyle/>${paragraphs}</p:txBody></p:sp>`;
 }
 
 function pictureXml(p: PptxPicture, id: number, rel: string): string {

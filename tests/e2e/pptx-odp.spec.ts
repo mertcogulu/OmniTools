@@ -55,7 +55,7 @@ test.describe("PPTX and ODP conversion", () => {
     await page.getByTestId("file-input").setInputFiles({ name: "harbour.odp", mimeType: ODP_MIME, buffer: Buffer.from(buildSampleOdp()) });
     await expect(page.getByTestId("ppt-stats")).toHaveText("3 slides · 3 pictures · 1 tables · 1 with notes");
     await expect(page.getByTestId("ppt-slides").locator("li").first()).toHaveText("1Harbour plan");
-    await expect(page.getByTestId("ppt-skipped").locator("li")).toHaveText(["Charts left out: 1.", "Embedded objects and freeform drawings left out: 1."]);
+    await expect(page.getByTestId("ppt-skipped").locator("li")).toHaveText(["Charts left out: 1.", "Embedded objects and other drawings left out: 1."]);
     const saved = await downloadResult(page, "harbour.pptx");
     expect(saved.name).toBe("harbour.pptx");
     const deck = readPptx(new Uint8Array(await readFile(saved.path)));
