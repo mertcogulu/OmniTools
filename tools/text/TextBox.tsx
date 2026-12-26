@@ -54,7 +54,7 @@ export function TextBox({ box, label, placeholder, rows = "min-h-56", mono = fal
         <input
           ref={fileRef}
           type="file"
-          accept=".txt,.md,.csv,.tsv,.html,.htm,.xml,.json,.srt,.vcf,.eml,.log,text/*"
+          accept=".txt,.md,.csv,.tsv,.html,.htm,.xml,.json,.yaml,.yml,.js,.mjs,.cjs,.css,.srt,.vcf,.eml,.log,text/*"
           className="sr-only"
           tabIndex={-1}
           aria-hidden="true"

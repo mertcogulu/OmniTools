@@ -25485,6 +25485,346 @@
         "note_ios_webkit": "On iOS and iPadOS every browser uses Apple's WebKit engine, whatever its name.",
         "note_android_model_hidden": "\"Android 10; K\" is a fixed value: the real Android version and phone model are hidden."
       }
+    },
+    "yaml-formatter": {
+      "name": "YAML formatter",
+      "short": "Re-indent YAML neatly while keeping comments, anchors and block text.",
+      "metaTitle": "YAML formatter — beautify YAML online, comments kept, free and private",
+      "metaDescription": "Format YAML in your browser with 2 or 4 spaces: consistent indentation, tidy lists and flow collections, with comments, anchors, aliases, tags and block scalars kept. Errors show their line. Nothing is uploaded.",
+      "keywords": [
+        "yaml formatter",
+        "yaml beautifier",
+        "format yaml online",
+        "yaml indentation fixer",
+        "pretty print yaml"
+      ],
+      "howTo": [
+        "Paste YAML or open a .yaml or .yml file.",
+        "Pick 2 or 4 spaces and whether lists are indented under their key.",
+        "Copy or download the formatted YAML."
+      ],
+      "faq": [
+        {
+          "q": "Are my comments kept?",
+          "a": "Yes. Comments on their own lines are kept before the key or item they precede, and comments at the end of a line stay there. Comments inside one-line [ ] or { } lists move to the line above."
+        },
+        {
+          "q": "Can formatting change my data?",
+          "a": "No. Values are written back in their original style (plain, quoted, | or >), anchors and aliases stay, and our tests read the formatted result again and compare it with the original, also against libyaml."
+        },
+        {
+          "q": "Does it fix broken YAML?",
+          "a": "It can't guess what broken YAML meant. It shows the line and column of the first problem, such as a tab used for indentation or an unclosed quote, so you can fix it."
+        },
+        {
+          "q": "Which YAML version is supported?",
+          "a": "YAML 1.2 with the core schema, plus the common << merge key. Multiple documents separated by --- are formatted one after another."
+        },
+        {
+          "q": "Is my file uploaded?",
+          "a": "No. It is formatted by this page on your device and never sent anywhere."
+        }
+      ],
+      "ui": {
+        "inputLabel": "YAML",
+        "placeholder": "Paste YAML or open a file…",
+        "output": "Formatted YAML",
+        "note": "Comments, anchors, aliases, tags and block text are kept; only indentation and spacing change.",
+        "indent": "Indentation",
+        "indent2": "2 spaces",
+        "indent4": "4 spaces",
+        "tab": "Tab",
+        "indentSequences": "Indent lists under their key",
+        "sortKeys": "Sort keys",
+        "errorAt": "Line {line}, column {column}:",
+        "error_tab_indent": "tabs can't be used for indentation in YAML; use spaces.",
+        "error_bad_indent": "this line's indentation doesn't fit the structure above it.",
+        "error_unclosed_quote": "a quoted string is never closed.",
+        "error_unclosed_flow": "a [ or { is never closed.",
+        "error_bad_escape": "unknown escape sequence in a double-quoted string.",
+        "error_duplicate_key": "the key “{detail}” appears twice in the same mapping.",
+        "error_undefined_alias": "the alias *{detail} refers to an anchor that isn't defined before it.",
+        "error_unexpected": "this character can't appear here.",
+        "error_expected_colon": "a key here needs a colon after it.",
+        "error_colon_not_allowed": "a key: value pair can't start here (for example a second colon on one line).",
+        "error_multiline_key": "a key without ? must fit on one line.",
+        "error_bad_block_scalar": "the | or > block scalar header or its indentation is malformed.",
+        "error_alias_limit": "aliases expand to too much data (over a million values).",
+        "error_too_deep": "the nesting is too deep.",
+        "error_bad_merge": "a << merge key needs a mapping or a list of mappings.",
+        "json_unexpected_end": "the JSON ends too early.",
+        "json_unexpected_character": "unexpected character {found}.",
+        "json_bad_string": "a string has a raw line break or control character.",
+        "json_bad_number": "a number is written incorrectly.",
+        "json_trailing_content": "there is more text after the JSON value.",
+        "json_too_deep": "the nesting is too deep.",
+        "valid": "Valid YAML",
+        "stats": "{documents} documents · {mappings} mappings · {sequences} lists · {scalars} values · depth {depth}",
+        "anchors": "{anchors} anchors, {aliases} aliases",
+        "comments": "{count} comments",
+        "multiDocs": "{count} documents: they are written as one JSON array.",
+        "warn_yaml11_bool": "Line {line}: {text} is text in YAML 1.2 but true/false in YAML 1.1 readers (PyYAML, older tools). Quote it if it's meant as text.",
+        "warn_yaml11_number": "Line {line}: {text} is read as a different number in YAML 1.1 readers (octal, base 60 or underscores). Quote it if it's meant as text.",
+        "warn_special_float": "Line {line}: {text} has no JSON equivalent and becomes null.",
+        "warn_complex_key": "Line {line}: a key that is a list or mapping became the JSON text {text}.",
+        "warn_custom_tag": "Line {line}: the tag {text} isn't a standard YAML tag; the value is kept as plain data.",
+        "warn_duplicate_json_key": "The key “{text}” appears more than once in the JSON; YAML doesn't allow that, so only its last value is kept."
+      }
+    },
+    "yaml-validator": {
+      "name": "YAML validator",
+      "short": "Check YAML for syntax errors, duplicate keys and values that YAML 1.1 tools read differently.",
+      "metaTitle": "YAML validator — check YAML syntax online, exact error line, free and private",
+      "metaDescription": "Validate YAML in your browser: syntax errors with line and column, duplicate keys, broken aliases and merges, plus warnings for values like NO or 0755 that YAML 1.1 tools read differently. Nothing is uploaded.",
+      "keywords": [
+        "yaml validator",
+        "yaml lint",
+        "check yaml syntax",
+        "yaml syntax checker",
+        "validate yml online"
+      ],
+      "howTo": [
+        "Paste YAML or open a .yaml or .yml file.",
+        "Read the result: valid, or the line and column of the first error.",
+        "Look at the warnings for values that other YAML tools may read differently."
+      ],
+      "faq": [
+        {
+          "q": "What does it check?",
+          "a": "The full YAML 1.2 syntax (indentation, quotes, block scalars, flow collections), duplicate keys in a mapping, aliases that point to undefined anchors, << merges of non-mappings, and alias bombs that expand to huge data."
+        },
+        {
+          "q": "What is the “Norway problem”?",
+          "a": "In YAML 1.1, unquoted NO, yes, on and off are booleans, so a country code NO becomes false. YAML 1.2 reads them as text, but many tools still use 1.1. The validator warns about such values so you can quote them."
+        },
+        {
+          "q": "Does it check against a schema, like Kubernetes or GitHub Actions?",
+          "a": "No. It checks that the YAML itself is correct, not that the keys match what a particular program expects."
+        },
+        {
+          "q": "Why are tabs an error?",
+          "a": "YAML doesn't allow tabs for indentation, because their width is ambiguous. Replace them with spaces; the error shows the exact line."
+        },
+        {
+          "q": "Is my file uploaded?",
+          "a": "No. It is checked by this page on your device and never sent anywhere."
+        }
+      ],
+      "ui": {
+        "inputLabel": "YAML",
+        "placeholder": "Paste YAML or open a file…",
+        "output": "YAML",
+        "note": "Checked against YAML 1.2 with the core schema and << merge keys.",
+        "indent": "Indentation",
+        "indent2": "2 spaces",
+        "indent4": "4 spaces",
+        "tab": "Tab",
+        "indentSequences": "Indent lists under their key",
+        "sortKeys": "Sort keys",
+        "errorAt": "Line {line}, column {column}:",
+        "error_tab_indent": "tabs can't be used for indentation in YAML; use spaces.",
+        "error_bad_indent": "this line's indentation doesn't fit the structure above it.",
+        "error_unclosed_quote": "a quoted string is never closed.",
+        "error_unclosed_flow": "a [ or { is never closed.",
+        "error_bad_escape": "unknown escape sequence in a double-quoted string.",
+        "error_duplicate_key": "the key “{detail}” appears twice in the same mapping.",
+        "error_undefined_alias": "the alias *{detail} refers to an anchor that isn't defined before it.",
+        "error_unexpected": "this character can't appear here.",
+        "error_expected_colon": "a key here needs a colon after it.",
+        "error_colon_not_allowed": "a key: value pair can't start here (for example a second colon on one line).",
+        "error_multiline_key": "a key without ? must fit on one line.",
+        "error_bad_block_scalar": "the | or > block scalar header or its indentation is malformed.",
+        "error_alias_limit": "aliases expand to too much data (over a million values).",
+        "error_too_deep": "the nesting is too deep.",
+        "error_bad_merge": "a << merge key needs a mapping or a list of mappings.",
+        "json_unexpected_end": "the JSON ends too early.",
+        "json_unexpected_character": "unexpected character {found}.",
+        "json_bad_string": "a string has a raw line break or control character.",
+        "json_bad_number": "a number is written incorrectly.",
+        "json_trailing_content": "there is more text after the JSON value.",
+        "json_too_deep": "the nesting is too deep.",
+        "valid": "Valid YAML",
+        "stats": "{documents} documents · {mappings} mappings · {sequences} lists · {scalars} values · depth {depth}",
+        "anchors": "{anchors} anchors, {aliases} aliases",
+        "comments": "{count} comments",
+        "multiDocs": "{count} documents: they are written as one JSON array.",
+        "warn_yaml11_bool": "Line {line}: {text} is text in YAML 1.2 but true/false in YAML 1.1 readers (PyYAML, older tools). Quote it if it's meant as text.",
+        "warn_yaml11_number": "Line {line}: {text} is read as a different number in YAML 1.1 readers (octal, base 60 or underscores). Quote it if it's meant as text.",
+        "warn_special_float": "Line {line}: {text} has no JSON equivalent and becomes null.",
+        "warn_complex_key": "Line {line}: a key that is a list or mapping became the JSON text {text}.",
+        "warn_custom_tag": "Line {line}: the tag {text} isn't a standard YAML tag; the value is kept as plain data.",
+        "warn_duplicate_json_key": "The key “{text}” appears more than once in the JSON; YAML doesn't allow that, so only its last value is kept."
+      }
+    },
+    "json-to-yaml": {
+      "name": "JSON to YAML",
+      "short": "Convert JSON to clean, readable YAML that every YAML reader understands the same way.",
+      "metaTitle": "JSON to YAML converter — online, exact numbers, free and private",
+      "metaDescription": "Convert JSON to block-style YAML in your browser. Strings are quoted only when needed, including values like NO, 1.0 or 0755 that YAML 1.1 tools would misread, multi-line text becomes | blocks, and big numbers stay exact. Nothing is uploaded.",
+      "keywords": [
+        "json to yaml",
+        "convert json to yaml",
+        "json yaml converter",
+        "json to yml online",
+        "json2yaml"
+      ],
+      "howTo": [
+        "Paste JSON or open a .json file.",
+        "Pick 2 or 4 spaces and whether lists are indented under their key.",
+        "Copy or download the YAML."
+      ],
+      "faq": [
+        {
+          "q": "Why are some strings quoted?",
+          "a": "A string is quoted when YAML would otherwise read it as something else: numbers like \"1.0\", true/false/null, and YAML 1.1 values like NO, on or 0755. Ordinary text stays unquoted."
+        },
+        {
+          "q": "Are numbers kept exactly?",
+          "a": "Yes. Numbers are copied as written, so 12345678901234567890 doesn't get rounded as it would in many converters."
+        },
+        {
+          "q": "What happens to duplicate keys?",
+          "a": "JSON allows them in practice but YAML doesn't. Only the last value is kept, as JavaScript does, and a warning names the key."
+        },
+        {
+          "q": "Is multi-line text kept readable?",
+          "a": "Yes. Strings with line breaks become | block scalars with the right chomping indicator, so the text reads naturally and converts back exactly."
+        },
+        {
+          "q": "Is my data uploaded?",
+          "a": "No. It is converted by this page on your device and never sent anywhere."
+        }
+      ],
+      "ui": {
+        "inputLabel": "JSON",
+        "placeholder": "Paste JSON or open a file…",
+        "output": "YAML",
+        "note": "Numbers are copied as written; strings are quoted only when YAML 1.2 or 1.1 readers would read them as something else.",
+        "indent": "Indentation",
+        "indent2": "2 spaces",
+        "indent4": "4 spaces",
+        "tab": "Tab",
+        "indentSequences": "Indent lists under their key",
+        "sortKeys": "Sort keys",
+        "errorAt": "Line {line}, column {column}:",
+        "error_tab_indent": "tabs can't be used for indentation in YAML; use spaces.",
+        "error_bad_indent": "this line's indentation doesn't fit the structure above it.",
+        "error_unclosed_quote": "a quoted string is never closed.",
+        "error_unclosed_flow": "a [ or { is never closed.",
+        "error_bad_escape": "unknown escape sequence in a double-quoted string.",
+        "error_duplicate_key": "the key “{detail}” appears twice in the same mapping.",
+        "error_undefined_alias": "the alias *{detail} refers to an anchor that isn't defined before it.",
+        "error_unexpected": "this character can't appear here.",
+        "error_expected_colon": "a key here needs a colon after it.",
+        "error_colon_not_allowed": "a key: value pair can't start here (for example a second colon on one line).",
+        "error_multiline_key": "a key without ? must fit on one line.",
+        "error_bad_block_scalar": "the | or > block scalar header or its indentation is malformed.",
+        "error_alias_limit": "aliases expand to too much data (over a million values).",
+        "error_too_deep": "the nesting is too deep.",
+        "error_bad_merge": "a << merge key needs a mapping or a list of mappings.",
+        "json_unexpected_end": "the JSON ends too early.",
+        "json_unexpected_character": "unexpected character {found}.",
+        "json_bad_string": "a string has a raw line break or control character.",
+        "json_bad_number": "a number is written incorrectly.",
+        "json_trailing_content": "there is more text after the JSON value.",
+        "json_too_deep": "the nesting is too deep.",
+        "valid": "Valid YAML",
+        "stats": "{documents} documents · {mappings} mappings · {sequences} lists · {scalars} values · depth {depth}",
+        "anchors": "{anchors} anchors, {aliases} aliases",
+        "comments": "{count} comments",
+        "multiDocs": "{count} documents: they are written as one JSON array.",
+        "warn_yaml11_bool": "Line {line}: {text} is text in YAML 1.2 but true/false in YAML 1.1 readers (PyYAML, older tools). Quote it if it's meant as text.",
+        "warn_yaml11_number": "Line {line}: {text} is read as a different number in YAML 1.1 readers (octal, base 60 or underscores). Quote it if it's meant as text.",
+        "warn_special_float": "Line {line}: {text} has no JSON equivalent and becomes null.",
+        "warn_complex_key": "Line {line}: a key that is a list or mapping became the JSON text {text}.",
+        "warn_custom_tag": "Line {line}: the tag {text} isn't a standard YAML tag; the value is kept as plain data.",
+        "warn_duplicate_json_key": "The key “{text}” appears more than once in the JSON; YAML doesn't allow that, so only its last value is kept."
+      }
+    },
+    "yaml-to-json": {
+      "name": "YAML to JSON",
+      "short": "Convert YAML to JSON, with anchors, merge keys and multiple documents resolved.",
+      "metaTitle": "YAML to JSON converter — online, anchors and merges resolved, free and private",
+      "metaDescription": "Convert YAML to JSON in your browser: anchors and aliases expanded, << merge keys applied, several documents turned into an array, big integers kept exact. Errors show their line and column. Nothing is uploaded.",
+      "keywords": [
+        "yaml to json",
+        "convert yaml to json",
+        "yaml json converter",
+        "yml to json online",
+        "yaml2json"
+      ],
+      "howTo": [
+        "Paste YAML or open a .yaml or .yml file.",
+        "Pick the JSON indentation and whether keys are sorted.",
+        "Copy or download the JSON."
+      ],
+      "faq": [
+        {
+          "q": "How are anchors, aliases and << handled?",
+          "a": "Aliases are replaced by a copy of what their anchor points to, and << merge keys copy the keys of the merged mapping unless the mapping sets them itself, the same way most YAML tools do."
+        },
+        {
+          "q": "Which YAML rules decide types?",
+          "a": "YAML 1.2 core schema: true/false, null/~, numbers including 0x and 0o, everything else text. Values like yes, NO or 0755 that YAML 1.1 tools read differently are flagged."
+        },
+        {
+          "q": "What about values JSON can't hold?",
+          "a": ".inf and .nan become null with a warning. Keys that are lists or mappings are written as their JSON text. Custom tags are dropped and their value kept."
+        },
+        {
+          "q": "What if the file has several documents?",
+          "a": "Documents separated by --- become one JSON array, one element per document."
+        },
+        {
+          "q": "Is my file uploaded?",
+          "a": "No. It is converted by this page on your device and never sent anywhere."
+        }
+      ],
+      "ui": {
+        "inputLabel": "YAML",
+        "placeholder": "Paste YAML or open a file…",
+        "output": "JSON",
+        "note": "Read with the YAML 1.2 core schema; anchors, aliases and << merge keys are resolved; integers stay exact.",
+        "indent": "Indentation",
+        "indent2": "2 spaces",
+        "indent4": "4 spaces",
+        "tab": "Tab",
+        "indentSequences": "Indent lists under their key",
+        "sortKeys": "Sort keys",
+        "errorAt": "Line {line}, column {column}:",
+        "error_tab_indent": "tabs can't be used for indentation in YAML; use spaces.",
+        "error_bad_indent": "this line's indentation doesn't fit the structure above it.",
+        "error_unclosed_quote": "a quoted string is never closed.",
+        "error_unclosed_flow": "a [ or { is never closed.",
+        "error_bad_escape": "unknown escape sequence in a double-quoted string.",
+        "error_duplicate_key": "the key “{detail}” appears twice in the same mapping.",
+        "error_undefined_alias": "the alias *{detail} refers to an anchor that isn't defined before it.",
+        "error_unexpected": "this character can't appear here.",
+        "error_expected_colon": "a key here needs a colon after it.",
+        "error_colon_not_allowed": "a key: value pair can't start here (for example a second colon on one line).",
+        "error_multiline_key": "a key without ? must fit on one line.",
+        "error_bad_block_scalar": "the | or > block scalar header or its indentation is malformed.",
+        "error_alias_limit": "aliases expand to too much data (over a million values).",
+        "error_too_deep": "the nesting is too deep.",
+        "error_bad_merge": "a << merge key needs a mapping or a list of mappings.",
+        "json_unexpected_end": "the JSON ends too early.",
+        "json_unexpected_character": "unexpected character {found}.",
+        "json_bad_string": "a string has a raw line break or control character.",
+        "json_bad_number": "a number is written incorrectly.",
+        "json_trailing_content": "there is more text after the JSON value.",
+        "json_too_deep": "the nesting is too deep.",
+        "valid": "Valid YAML",
+        "stats": "{documents} documents · {mappings} mappings · {sequences} lists · {scalars} values · depth {depth}",
+        "anchors": "{anchors} anchors, {aliases} aliases",
+        "comments": "{count} comments",
+        "multiDocs": "{count} documents: they are written as one JSON array.",
+        "warn_yaml11_bool": "Line {line}: {text} is text in YAML 1.2 but true/false in YAML 1.1 readers (PyYAML, older tools). Quote it if it's meant as text.",
+        "warn_yaml11_number": "Line {line}: {text} is read as a different number in YAML 1.1 readers (octal, base 60 or underscores). Quote it if it's meant as text.",
+        "warn_special_float": "Line {line}: {text} has no JSON equivalent and becomes null.",
+        "warn_complex_key": "Line {line}: a key that is a list or mapping became the JSON text {text}.",
+        "warn_custom_tag": "Line {line}: the tag {text} isn't a standard YAML tag; the value is kept as plain data.",
+        "warn_duplicate_json_key": "The key “{text}” appears more than once in the JSON; YAML doesn't allow that, so only its last value is kept."
+      }
     }
   }
 }
