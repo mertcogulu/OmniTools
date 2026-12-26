@@ -25401,6 +25401,90 @@
         "error_unclosed_regex": "a regular expression (/…/) isn't closed on the same line.",
         "error_unexpected_char": "this character can't appear here in JavaScript."
       }
+    },
+    "user-agent-parser": {
+      "name": "User agent parser",
+      "short": "See which browser, engine, operating system and device a User-Agent string describes, and whether it is a bot.",
+      "metaTitle": "User agent parser — decode any User-Agent string, free and private",
+      "metaDescription": "Paste one or many User-Agent strings to see browser, rendering engine, operating system, device type and known bots, with notes on what modern browsers hide. Works offline; nothing is uploaded.",
+      "keywords": [
+        "user agent parser",
+        "user agent string decoder",
+        "what is my user agent",
+        "detect browser from user agent",
+        "bot user agent checker"
+      ],
+      "howTo": [
+        "Your own browser's user agent is filled in; paste others, one per line, from logs or headers.",
+        "Read the browser, engine, operating system and device for each line, and the notes on hidden details.",
+        "Copy the result as JSON, or read your browser's client hints for exact versions."
+      ],
+      "faq": [
+        {
+          "q": "Why does my Windows 11 PC show as \"Windows 10 or 11\"?",
+          "a": "Browsers froze the Windows version in the user agent at 10.0, so both look the same. Chromium browsers tell the real version through client hints: use \"Read client hints\" to see it."
+        },
+        {
+          "q": "Why does my Mac always show macOS 10.15.7?",
+          "a": "Safari, Chrome and Firefox all report 10.15.7 on newer macOS versions, to protect privacy and avoid breaking old sites. The real version can't be read from the user agent."
+        },
+        {
+          "q": "Can a user agent be trusted?",
+          "a": "No. Any program can send any user agent, and bots often pretend to be browsers. Use it for statistics and troubleshooting, not for security decisions."
+        },
+        {
+          "q": "Which bots are recognised?",
+          "a": "Major search engines (Google, Bing, Yandex, Baidu, DuckDuckGo, Apple), AI crawlers (OpenAI, Anthropic, Perplexity, Common Crawl), social link previews, SEO crawlers, headless browsers and common HTTP libraries such as curl and Python requests."
+        },
+        {
+          "q": "Is anything sent to a server?",
+          "a": "No. The strings are parsed by rules in this page, on your device. Client hints are read from your own browser only when you press the button, and stay on the page."
+        }
+      ],
+      "ui": {
+        "input": "User-Agent strings (one per line)",
+        "placeholder": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) …",
+        "hint": "Your browser's own user agent is filled in. Paste up to 200 lines from server logs or request headers.",
+        "useMine": "Use my browser",
+        "clear": "Clear",
+        "count": "{count} user agents",
+        "tooMany": "only the first {max} lines are shown",
+        "json": "Result as JSON",
+        "hintsTitle": "Client hints from this browser",
+        "hintsIntro": "Chromium browsers (Chrome, Edge, Opera, Samsung Internet) can tell exact versions that the user agent string hides. Firefox and Safari don't support client hints.",
+        "readHints": "Read client hints",
+        "hintsNone": "This browser doesn't offer client hints.",
+        "hintBrands": "Browsers",
+        "hintPlatform": "Platform",
+        "hintWindows": "Windows version",
+        "hintArch": "Architecture",
+        "hintModel": "Device model",
+        "hintMobile": "Mobile",
+        "hintFormFactors": "Form factors",
+        "yes": "Yes",
+        "no": "No",
+        "unknown": "Not recognised",
+        "bot": "Bot or automated client: {name}",
+        "browser": "Browser",
+        "engine": "Rendering engine",
+        "os": "Operating system",
+        "device": "Device",
+        "win1011": "10 or 11",
+        "device_desktop": "Desktop",
+        "device_mobile": "Phone",
+        "device_tablet": "Tablet",
+        "device_tv": "Smart TV",
+        "device_console": "Game console",
+        "device_wearable": "Wearable",
+        "device_bot": "Bot",
+        "device_unknown": "Unknown",
+        "note_reduced": "Reduced user agent: Chromium browsers send only the major version (minor numbers are 0) and fixed platform details.",
+        "note_mac_frozen": "macOS 10.15.7 is a frozen value: browsers report it on every newer macOS version.",
+        "note_windows_11_hidden": "Windows 10 and 11 both send \"Windows NT 10.0\"; client hints tell them apart.",
+        "note_ipad_as_mac": "iPads with iPadOS 13 or later send this same Mac user agent in Safari, so this may be an iPad.",
+        "note_ios_webkit": "On iOS and iPadOS every browser uses Apple's WebKit engine, whatever its name.",
+        "note_android_model_hidden": "\"Android 10; K\" is a fixed value: the real Android version and phone model are hidden."
+      }
     }
   }
 }

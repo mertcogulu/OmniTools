@@ -25401,6 +25401,90 @@
         "error_unclosed_regex": "bir düzenli ifade (/…/) aynı satırda kapatılmamış.",
         "error_unexpected_char": "bu karakter JavaScript'te burada bulunamaz."
       }
+    },
+    "user-agent-parser": {
+      "name": "User agent ayrıştırıcı",
+      "short": "Bir User-Agent metninin hangi tarayıcıyı, motoru, işletim sistemini ve cihazı anlattığını ve bot olup olmadığını görün.",
+      "metaTitle": "User agent ayrıştırıcı — her User-Agent metnini çözün, ücretsiz ve gizli",
+      "metaDescription": "Bir ya da birçok User-Agent metni yapıştırın; tarayıcı, işleme motoru, işletim sistemi, cihaz türü ve bilinen botları, modern tarayıcıların gizlediği bilgilere dair notlarla görün. Çevrimdışı çalışır; hiçbir şey yüklenmez.",
+      "keywords": [
+        "user agent ayrıştırıcı",
+        "user agent çözücü",
+        "user agent nedir benimki",
+        "user agent ile tarayıcı tespiti",
+        "bot user agent kontrolü"
+      ],
+      "howTo": [
+        "Kendi tarayıcınızın user agent'ı doldurulmuştur; günlüklerden ya da başlıklardan başkalarını satır başına bir tane yapıştırın.",
+        "Her satır için tarayıcıyı, motoru, işletim sistemini ve cihazı, gizlenen ayrıntılara dair notlarla okuyun.",
+        "Sonucu JSON olarak kopyalayın ya da kesin sürümler için tarayıcınızın istemci ipuçlarını okuyun."
+      ],
+      "faq": [
+        {
+          "q": "Windows 11 bilgisayarım neden \"Windows 10 ya da 11\" görünüyor?",
+          "a": "Tarayıcılar user agent'taki Windows sürümünü 10.0'da sabitledi, bu yüzden ikisi aynı görünür. Chromium tabanlı tarayıcılar gerçek sürümü istemci ipuçlarıyla bildirir: görmek için \"İstemci ipuçlarını oku\"yu kullanın."
+        },
+        {
+          "q": "Mac'im neden hep macOS 10.15.7 görünüyor?",
+          "a": "Safari, Chrome ve Firefox, gizliliği korumak ve eski siteleri bozmamak için yeni macOS sürümlerinde de 10.15.7 bildirir. Gerçek sürüm user agent'tan okunamaz."
+        },
+        {
+          "q": "User agent'a güvenilebilir mi?",
+          "a": "Hayır. Her program istediği user agent'ı gönderebilir ve botlar çoğu zaman tarayıcı gibi davranır. İstatistik ve sorun giderme için kullanın, güvenlik kararları için değil."
+        },
+        {
+          "q": "Hangi botlar tanınıyor?",
+          "a": "Büyük arama motorları (Google, Bing, Yandex, Baidu, DuckDuckGo, Apple), yapay zekâ tarayıcıları (OpenAI, Anthropic, Perplexity, Common Crawl), sosyal ağ bağlantı önizlemeleri, SEO tarayıcıları, başsız tarayıcılar ve curl, Python requests gibi yaygın HTTP kütüphaneleri."
+        },
+        {
+          "q": "Bir sunucuya bir şey gönderiliyor mu?",
+          "a": "Hayır. Metinler bu sayfadaki kurallarla cihazınızda ayrıştırılır. İstemci ipuçları yalnızca düğmeye bastığınızda kendi tarayıcınızdan okunur ve sayfada kalır."
+        }
+      ],
+      "ui": {
+        "input": "User-Agent metinleri (satır başına bir tane)",
+        "placeholder": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) …",
+        "hint": "Tarayıcınızın kendi user agent'ı doldurulmuştur. Sunucu günlüklerinden ya da istek başlıklarından en fazla 200 satır yapıştırın.",
+        "useMine": "Tarayıcımı kullan",
+        "clear": "Temizle",
+        "count": "{count} user agent",
+        "tooMany": "yalnızca ilk {max} satır gösteriliyor",
+        "json": "JSON olarak sonuç",
+        "hintsTitle": "Bu tarayıcının istemci ipuçları",
+        "hintsIntro": "Chromium tabanlı tarayıcılar (Chrome, Edge, Opera, Samsung Internet), user agent metninin gizlediği kesin sürümleri bildirebilir. Firefox ve Safari istemci ipuçlarını desteklemez.",
+        "readHints": "İstemci ipuçlarını oku",
+        "hintsNone": "Bu tarayıcı istemci ipuçları sunmuyor.",
+        "hintBrands": "Tarayıcılar",
+        "hintPlatform": "Platform",
+        "hintWindows": "Windows sürümü",
+        "hintArch": "Mimari",
+        "hintModel": "Cihaz modeli",
+        "hintMobile": "Mobil",
+        "hintFormFactors": "Biçim türleri",
+        "yes": "Evet",
+        "no": "Hayır",
+        "unknown": "Tanınmadı",
+        "bot": "Bot ya da otomatik istemci: {name}",
+        "browser": "Tarayıcı",
+        "engine": "İşleme motoru",
+        "os": "İşletim sistemi",
+        "device": "Cihaz",
+        "win1011": "10 ya da 11",
+        "device_desktop": "Masaüstü",
+        "device_mobile": "Telefon",
+        "device_tablet": "Tablet",
+        "device_tv": "Akıllı TV",
+        "device_console": "Oyun konsolu",
+        "device_wearable": "Giyilebilir",
+        "device_bot": "Bot",
+        "device_unknown": "Bilinmiyor",
+        "note_reduced": "Azaltılmış user agent: Chromium tabanlı tarayıcılar yalnızca ana sürümü (alt numaralar 0) ve sabit platform bilgilerini gönderir.",
+        "note_mac_frozen": "macOS 10.15.7 sabit bir değerdir: tarayıcılar her yeni macOS sürümünde bunu bildirir.",
+        "note_windows_11_hidden": "Windows 10 ve 11 ikisi de \"Windows NT 10.0\" gönderir; istemci ipuçları bunları ayırır.",
+        "note_ipad_as_mac": "iPadOS 13 ve sonrasındaki iPad'ler Safari'de aynı Mac user agent'ını gönderir; bu bir iPad olabilir.",
+        "note_ios_webkit": "iOS ve iPadOS'ta adı ne olursa olsun her tarayıcı Apple'ın WebKit motorunu kullanır.",
+        "note_android_model_hidden": "\"Android 10; K\" sabit bir değerdir: gerçek Android sürümü ve telefon modeli gizlenir."
+      }
     }
   }
 }
