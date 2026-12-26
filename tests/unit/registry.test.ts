@@ -80,6 +80,8 @@ describe("tool registry", () => {
       ["docx-to-txt", "docx-to-html"],
       // XLSX and ODS conversion (SheetConvertTool).
       ["xlsx-to-ods", "ods-to-xlsx"],
+      // PPTX and ODP conversion (PresentationConvertTool).
+      ["pptx-to-odp", "odp-to-pptx"],
       // ODT, RTF and DOCX conversion (OdtConvertTool).
       ["docx-to-odt", "odt-to-docx", "rtf-to-docx"],
       // FLAC conversion (AudioFlacTool).

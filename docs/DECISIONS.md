@@ -2665,3 +2665,47 @@ MP4 otherwise.
 - Checks: unit tests for grouping, styles, colours, sizes and the written parts; e2e tests read
   the downloaded PPTX back in all three modes; Apple's presentation reader (Quick Look) shows the
   decks with the text in place over its page.
+
+## D-152 — PPTX to ODP and ODP to PPTX with our own presentation readers and writer (2026-12-26)
+
+- **PPTX to ODP** (T189) and **ODP to PPTX** (T190) read a deck into the slide model of
+  `pptx-writer.ts` (D-151) and write the other format. No new dependency: `pptx.ts` reads
+  PresentationML, `odp.ts` reads and writes ODF presentations, fflate packs both. The model
+  gained underline, strike, baseline, links, bullets and numbering, levels, spacing, insets,
+  anchors, geometry, fills, lines, rotation, flips, titles, cropped pictures, connectors, tables,
+  slide colours, notes and hidden slides; all optional, so PDF to PowerPoint is unchanged.
+- PPTX reading follows PowerPoint's inheritance: a placeholder takes its place, body and list
+  styles from the layout and master placeholder of the same index or type, then the master's
+  title, body or other text style; colours go through the colour map and theme with their
+  luminance, tint, shade and alpha changes; shape styles (`p:style`) give fills, lines and text
+  colour; autofit shrink is applied to sizes. Groups map their children's space. Tables use
+  their table style's parts (whole table, banded rows and columns, first and last row and
+  column); PowerPoint's default style, Medium Style 2 – Accent 1, is built in because files
+  name it without defining it. SmartArt is drawn from the drawing PowerPoint saves beside it.
+  Embedded objects keep their picture where it's PNG, JPEG or GIF. Masters and layouts become
+  shapes on each slide (unless the slide hides them), since the two formats' masters don't map
+  one to one.
+- ODP reading follows LibreOffice: styles from `styles.xml` and `content.xml` with parent
+  chains and the default graphic style; outline levels from `<master>-outline<n>` presentation
+  styles with the list style kept in their graphic properties; both list positioning modes;
+  `draw:transform` rotation; LibreOffice's default fill and line for unstyled shapes; the first
+  picture in a kept format (LibreOffice saves SVG with a PNG beside it); charts told from other
+  objects by their own content. LibreOffice's symbol fonts are dropped from bullets, which then
+  use the text's font.
+- ODP writing: automatic styles shared by equal properties, title frames as
+  `presentation:class="title"`, custom shapes with an enhanced geometry and path for each preset
+  kept, pictures with `fo:clip` crops (at the picture's natural size) and mirroring, lines with
+  an arrow marker and dash, tables with covered cells, notes pages, hidden pages, colour and
+  picture backgrounds; the mimetype entry first and stored. 19 common presets map both ways
+  (rectangles, rounded rectangles, ellipses, triangles, diamonds, parallelograms, trapezoids,
+  polygons, block arrows, chevrons, a star and a cross); the rest become rectangles, and
+  LibreOffice's `ooxml-<preset>` shapes are read as their preset.
+- Animations, transitions, charts, media, freeform shapes and pictures in other formats are
+  counted and listed before download. A password-protected PPTX (a compound file with
+  `EncryptionInfo`) is told from a PowerPoint 97 deck, which gets its own message.
+- Checks: unit tests on a PowerPoint-style deck (theme, master, layouts, placeholders, table
+  style, group, connector, cropped picture, notes, hidden slide, SmartArt, chart) and an
+  Impress-style deck, both written from the specifications, read and round-tripped through
+  both formats; e2e tests convert both ways and read the downloads back; Apple's presentation
+  reader (Quick Look) shows the written PPTX files. No ODP reader is installed here, so the ODP
+  output is checked against the specification and by reading it back.

@@ -26419,6 +26419,136 @@
         "resultNote": "Metin kutuları sayfadaki her satırı satır olarak tutar; metnin yeniden kaydırılması için satırları PowerPoint'te birleştirin.",
         "resultNotePictures": "Her slayt sayfasının bir resmidir; metin düzenlenemez."
       }
+    },
+    "pptx-to-odp": {
+      "name": "PPTX'ten ODP'ye",
+      "short": "PowerPoint sunularını LibreOffice Impress için OpenDocument (ODP) biçimine dönüştürün.",
+      "metaTitle": "PPTX'ten ODP'ye — PowerPoint'i OpenDocument sunusuna çevirin, ücretsiz ve gizli",
+      "metaDescription": "PowerPoint PPTX dosyasını tarayıcınızda ODP sunusuna çevirin: slaytlar metinlerini, biçimlerini, madde işaretlerini, şekillerini, resimlerini, tablolarını, arka planlarını ve konuşmacı notlarını korur. Yükleme yok.",
+      "keywords": [
+        "pptx odp çevirme",
+        "powerpoint odp",
+        "pptx libreoffice impress",
+        "pptx opendocument sunu",
+        "powerpoint impress dönüştürme"
+      ],
+      "howTo": [
+        "Bir PPTX dosyası seçin.",
+        "Slayt listesine göz atın; konuşmacı notlarının ve gizli slaytların tutulup tutulmayacağını seçin.",
+        "ODP dosyasını indirin."
+      ],
+      "faq": [
+        {
+          "q": "Dosyam yükleniyor mu?",
+          "a": "Hayır. Sunu tarayıcınızda okunur ve yeni dosya orada yazılır; hiçbir şey sunucuya gönderilmez."
+        },
+        {
+          "q": "Neler korunuyor?",
+          "a": "Her slayt metni ve biçimiyle (yazı tipleri, boyutlar, renkler, kalın, italik, altı çizili, bağlantılar), madde işaretleri ve numaralandırma, dolgu ve çizgileriyle metin kutuları ve şekiller, kırpılmış hâlleriyle resimler, birleştirilmiş hücreleri ve renkleriyle tablolar, slayt arka planları, gizli slaytlar ve konuşmacı notları. Asıl slayttaki ve düzenlerdeki metin ve resimler her slayda yerleştirilir."
+        },
+        {
+          "q": "Neler alınmıyor?",
+          "a": "Animasyonlar, geçişler, grafikler, video ve ses ile resmi olmayan gömülü nesneler. Araç, indirmeden önce neleri almadığını listeler. PNG, JPEG ve GIF dışındaki biçimlerdeki resimler, örneğin EMF ve WMF çizimleri, de alınmaz."
+        },
+        {
+          "q": "Aynı mı görünecek?",
+          "a": "Çok yakın ama birebir değil: her program metni kendine göre yerleştirir ve yüklü olmayan yazı tipleri benzerleriyle değiştirilir. Asıl slaytlar düz slaytlara dönüşür: asıl slaytta görünenler her slayda kopyalanır; dosya aynı görünerek açılır ama asıl slaytı sonradan değiştirmek slaytları değiştirmez."
+        },
+        {
+          "q": "Dosya hangi programlarda açılır?",
+          "a": "LibreOffice Impress, Apache OpenOffice, Collabora Office, Google Slaytlar, PowerPoint ve OpenDocument sunularını okuyan diğer programlar."
+        }
+      ],
+      "ui": {
+        "dropTitle": "PPTX dosyasını buraya bırakın",
+        "addFile": "PPTX dosyası seçin",
+        "hint": "Bir .pptx dosyası, en fazla 200 MB.",
+        "stats": "{slides} slayt · {pictures} resim · {tables} tablo · {notes} notlu slayt",
+        "keepNotes": "Konuşmacı notlarını tut",
+        "keepHidden": "Gizli slaytları ({count}) gizli olarak tut",
+        "download": "ODP'yi indir",
+        "note": "Slaytlar metinlerini, şekillerini, resimlerini, tablolarını, arka planlarını ve notlarını korur. Animasyonlar ve geçişler aktarılmaz; diğer bilgisayarda bulunmayan yazı tipleri benzerleriyle değiştirilir.",
+        "skippedCharts": "Alınmayan grafik: {count}.",
+        "skippedMedia": "Alınmayan video ve ses: {count} (kapak resimleri tutuldu).",
+        "skippedObjects": "Resmi olmadığı için alınmayan gömülü nesne: {count}.",
+        "skippedPictures": "PNG, JPEG ve GIF dışındaki biçimlerde olduğu için alınmayan resim: {count}.",
+        "slides": "Slaytlar",
+        "untitled": "Başlıksız",
+        "hiddenSlide": "Gizli slayt",
+        "hasNotes": "Konuşmacı notu var",
+        "moreSlides": "…ve {count} slayt daha.",
+        "err_wrong_format": "{name} bir PPTX dosyası değil.",
+        "err_legacy": "{name} eski ikili PowerPoint 97–2003 (.ppt) dosyası; burada okunamıyor. Önce .pptx olarak kaydedin.",
+        "err_encrypted": "{name} parolayla korunuyor. Önce parolayı kaldırın.",
+        "err_corrupt": "{name} okunamadı. Hasarlı olabilir.",
+        "err_too_big": "{name}, bu aracın tarayıcıda işleyebileceğinden fazla parça içeriyor.",
+        "err_empty": "{name} hiç slayt içermiyor."
+      }
+    },
+    "odp-to-pptx": {
+      "name": "ODP'den PPTX'e",
+      "short": "OpenDocument (ODP) sunularını PowerPoint PPTX biçimine dönüştürün.",
+      "metaTitle": "ODP'den PPTX'e — OpenDocument sunusunu PowerPoint'e çevirin, ücretsiz ve gizli",
+      "metaDescription": "LibreOffice Impress ODP sunusunu tarayıcınızda PowerPoint PPTX'e çevirin: slaytlar metinlerini, biçimlerini, madde işaretlerini, şekillerini, resimlerini, tablolarını, arka planlarını ve konuşmacı notlarını korur. Yükleme yok.",
+      "keywords": [
+        "odp pptx çevirme",
+        "odp powerpoint",
+        "libreoffice impress powerpoint",
+        "opendocument sunu pptx",
+        "odp dosyasını powerpoint'te açma"
+      ],
+      "howTo": [
+        "Bir ODP dosyası seçin.",
+        "Slayt listesine göz atın; konuşmacı notlarının ve gizli slaytların tutulup tutulmayacağını seçin.",
+        "PPTX dosyasını indirin."
+      ],
+      "faq": [
+        {
+          "q": "Dosyam yükleniyor mu?",
+          "a": "Hayır. Sunu tarayıcınızda okunur ve yeni dosya orada yazılır; hiçbir şey sunucuya gönderilmez."
+        },
+        {
+          "q": "Neler korunuyor?",
+          "a": "Her slayt metni ve biçimiyle (yazı tipleri, boyutlar, renkler, kalın, italik, altı çizili, bağlantılar), madde işaretleri ve numaralandırmasıyla anahat düzeyleri, dolgu ve çizgileriyle metin kutuları ve şekiller, kırpılmış ve yansıtılmış hâlleriyle resimler, birleştirilmiş hücreleriyle tablolar, slayt arka planları, gizli slaytlar ve konuşmacı notları. Asıl sayfada çizilen şekiller her slayda yerleştirilir."
+        },
+        {
+          "q": "Neler alınmıyor?",
+          "a": "Animasyonlar, geçişler, grafikler, ses ve video, resmi olmayan gömülü nesneler ile serbest çizgiler ve eğriler. Araç, indirmeden önce neleri almadığını listeler. PNG, JPEG ve GIF dışındaki biçimlerdeki resimler, dosya yanlarında bir PNG kopyası tutmadıkça (LibreOffice'in SVG için yaptığı gibi) alınmaz."
+        },
+        {
+          "q": "Aynı mı görünecek?",
+          "a": "Çok yakın ama birebir değil: her program metni kendine göre yerleştirir ve yüklü olmayan yazı tipleri, örneğin Windows'ta Liberation Sans, benzerleriyle değiştirilir. PowerPoint'te karşılığı olmayan şekiller dikdörtgen olarak çizilir. Asıl sayfalar düz slaytlara dönüşür: asıl sayfada görünenler her slayda kopyalanır."
+        },
+        {
+          "q": "Dosya hangi programlarda açılır?",
+          "a": "PowerPoint, Keynote, Google Slaytlar, LibreOffice Impress ve PPTX sunularını okuyan diğer programlar."
+        }
+      ],
+      "ui": {
+        "dropTitle": "ODP dosyasını buraya bırakın",
+        "addFile": "ODP dosyası seçin",
+        "hint": "Bir .odp dosyası, en fazla 200 MB.",
+        "stats": "{slides} slayt · {pictures} resim · {tables} tablo · {notes} notlu slayt",
+        "keepNotes": "Konuşmacı notlarını tut",
+        "keepHidden": "Gizli slaytları ({count}) gizli olarak tut",
+        "download": "PPTX'i indir",
+        "note": "Slaytlar metinlerini, şekillerini, resimlerini, tablolarını, arka planlarını ve notlarını korur. Animasyonlar ve geçişler aktarılmaz; diğer bilgisayarda bulunmayan yazı tipleri benzerleriyle değiştirilir.",
+        "skippedCharts": "Alınmayan grafik: {count}.",
+        "skippedMedia": "Alınmayan video ve ses: {count} (kapak resimleri tutuldu).",
+        "skippedObjects": "Alınmayan gömülü nesne ve serbest çizim: {count}.",
+        "skippedPictures": "PNG, JPEG ve GIF dışındaki biçimlerde olduğu için alınmayan resim: {count}.",
+        "slides": "Slaytlar",
+        "untitled": "Başlıksız",
+        "hiddenSlide": "Gizli slayt",
+        "hasNotes": "Konuşmacı notu var",
+        "moreSlides": "…ve {count} slayt daha.",
+        "err_wrong_format": "{name} bir ODP dosyası değil.",
+        "err_legacy": "{name} eski ikili PowerPoint 97–2003 (.ppt) dosyası; burada okunamıyor. Önce .pptx olarak kaydedin.",
+        "err_encrypted": "{name} parolayla korunuyor. Önce parolayı kaldırın.",
+        "err_corrupt": "{name} okunamadı. Hasarlı olabilir.",
+        "err_too_big": "{name}, bu aracın tarayıcıda işleyebileceğinden fazla parça içeriyor.",
+        "err_empty": "{name} hiç slayt içermiyor."
+      }
     }
   }
 }

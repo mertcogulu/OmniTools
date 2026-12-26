@@ -26419,6 +26419,136 @@
         "resultNote": "Text boxes keep each line of the page as a line; join lines in PowerPoint to let the text wrap again.",
         "resultNotePictures": "Each slide is a picture of its page; the text can't be edited."
       }
+    },
+    "pptx-to-odp": {
+      "name": "PPTX to ODP",
+      "short": "Convert PowerPoint presentations to OpenDocument (ODP) for LibreOffice Impress.",
+      "metaTitle": "PPTX to ODP — convert PowerPoint to OpenDocument presentation, free and private",
+      "metaDescription": "Convert a PowerPoint PPTX to an ODP presentation in your browser: slides keep their text, formatting, bullets, shapes, pictures, tables, backgrounds and speaker notes. No upload.",
+      "keywords": [
+        "pptx to odp",
+        "powerpoint to odp",
+        "convert pptx to libreoffice impress",
+        "pptx to opendocument presentation",
+        "powerpoint to impress"
+      ],
+      "howTo": [
+        "Choose a PPTX file.",
+        "Look over the slide list and choose whether to keep speaker notes and hidden slides.",
+        "Download the ODP file."
+      ],
+      "faq": [
+        {
+          "q": "Is my file uploaded?",
+          "a": "No. The presentation is read and the new file is written in your browser; nothing is sent to a server."
+        },
+        {
+          "q": "What is kept?",
+          "a": "Every slide with its text and formatting (fonts, sizes, colours, bold, italics, underline, links), bullets and numbering, text boxes and shapes with their fills and lines, pictures with their cropping, tables with merged cells and their colours, slide backgrounds, hidden slides and speaker notes. Text and pictures from the slide master and layouts are placed on each slide."
+        },
+        {
+          "q": "What is left out?",
+          "a": "Animations, transitions, charts, video and sound, and embedded objects without a picture. The tool lists what it left out before you download. Pictures in formats other than PNG, JPEG and GIF, such as EMF and WMF drawings, are left out too."
+        },
+        {
+          "q": "Will it look the same?",
+          "a": "Close, but not identical: each program lays out text its own way, and fonts that aren't installed are replaced by similar ones. Slide masters become plain slides: what the master shows is copied onto each slide, so the file opens looking the same, but changing the master later won't change the slides."
+        },
+        {
+          "q": "Which programs open the file?",
+          "a": "LibreOffice Impress, Apache OpenOffice, Collabora Office, Google Slides, PowerPoint and other programs that read OpenDocument presentations."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Drop a PPTX file here",
+        "addFile": "Choose PPTX file",
+        "hint": "One .pptx file, up to 200 MB.",
+        "stats": "{slides} slides · {pictures} pictures · {tables} tables · {notes} with notes",
+        "keepNotes": "Keep speaker notes",
+        "keepHidden": "Keep the hidden slides ({count}), still hidden",
+        "download": "Download ODP",
+        "note": "Slides keep their text, shapes, pictures, tables, backgrounds and notes. Animations and transitions aren't carried over, and fonts the other computer lacks are replaced by similar ones.",
+        "skippedCharts": "Charts left out: {count}.",
+        "skippedMedia": "Videos and sounds left out: {count} (their poster pictures are kept).",
+        "skippedObjects": "Embedded objects without a picture left out: {count}.",
+        "skippedPictures": "Pictures in formats other than PNG, JPEG and GIF left out: {count}.",
+        "slides": "Slides",
+        "untitled": "No title",
+        "hiddenSlide": "Hidden slide",
+        "hasNotes": "Has speaker notes",
+        "moreSlides": "…and {count} more slides.",
+        "err_wrong_format": "{name} isn't a PPTX file.",
+        "err_legacy": "{name} is an old binary PowerPoint 97–2003 (.ppt) file, which can't be read here. Save it as .pptx first.",
+        "err_encrypted": "{name} is password-protected. Remove the password first.",
+        "err_corrupt": "{name} could not be read. It may be damaged.",
+        "err_too_big": "{name} has more parts than this tool can handle in the browser.",
+        "err_empty": "{name} has no slides."
+      }
+    },
+    "odp-to-pptx": {
+      "name": "ODP to PPTX",
+      "short": "Convert OpenDocument (ODP) presentations to PowerPoint PPTX.",
+      "metaTitle": "ODP to PPTX — convert OpenDocument presentation to PowerPoint, free and private",
+      "metaDescription": "Convert an ODP presentation from LibreOffice Impress to PowerPoint PPTX in your browser: slides keep their text, formatting, bullets, shapes, pictures, tables, backgrounds and speaker notes. No upload.",
+      "keywords": [
+        "odp to pptx",
+        "odp to powerpoint",
+        "convert libreoffice impress to powerpoint",
+        "opendocument presentation to pptx",
+        "open odp in powerpoint"
+      ],
+      "howTo": [
+        "Choose an ODP file.",
+        "Look over the slide list and choose whether to keep speaker notes and hidden slides.",
+        "Download the PPTX file."
+      ],
+      "faq": [
+        {
+          "q": "Is my file uploaded?",
+          "a": "No. The presentation is read and the new file is written in your browser; nothing is sent to a server."
+        },
+        {
+          "q": "What is kept?",
+          "a": "Every slide with its text and formatting (fonts, sizes, colours, bold, italics, underline, links), outline levels with their bullets and numbering, text boxes and shapes with their fills and lines, pictures with their cropping and mirroring, tables with merged cells, slide backgrounds, hidden slides and speaker notes. Shapes drawn on the master page are placed on each slide."
+        },
+        {
+          "q": "What is left out?",
+          "a": "Animations, transitions, charts, sound and video, embedded objects without a picture, and freeform lines and curves. The tool lists what it left out before you download. Pictures in formats other than PNG, JPEG and GIF are left out unless the file keeps a PNG copy beside them, as LibreOffice does for SVG."
+        },
+        {
+          "q": "Will it look the same?",
+          "a": "Close, but not identical: each program lays out text its own way, and fonts that aren't installed, such as Liberation Sans on Windows, are replaced by similar ones. Shapes PowerPoint has no match for are drawn as rectangles. Master pages become plain slides: what the master page shows is copied onto each slide."
+        },
+        {
+          "q": "Which programs open the file?",
+          "a": "PowerPoint, Keynote, Google Slides, LibreOffice Impress and other programs that read PPTX presentations."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Drop a ODP file here",
+        "addFile": "Choose ODP file",
+        "hint": "One .odp file, up to 200 MB.",
+        "stats": "{slides} slides · {pictures} pictures · {tables} tables · {notes} with notes",
+        "keepNotes": "Keep speaker notes",
+        "keepHidden": "Keep the hidden slides ({count}), still hidden",
+        "download": "Download PPTX",
+        "note": "Slides keep their text, shapes, pictures, tables, backgrounds and notes. Animations and transitions aren't carried over, and fonts the other computer lacks are replaced by similar ones.",
+        "skippedCharts": "Charts left out: {count}.",
+        "skippedMedia": "Videos and sounds left out: {count} (their poster pictures are kept).",
+        "skippedObjects": "Embedded objects and freeform drawings left out: {count}.",
+        "skippedPictures": "Pictures in formats other than PNG, JPEG and GIF left out: {count}.",
+        "slides": "Slides",
+        "untitled": "No title",
+        "hiddenSlide": "Hidden slide",
+        "hasNotes": "Has speaker notes",
+        "moreSlides": "…and {count} more slides.",
+        "err_wrong_format": "{name} isn't a ODP file.",
+        "err_legacy": "{name} is an old binary PowerPoint 97–2003 (.ppt) file, which can't be read here. Save it as .pptx first.",
+        "err_encrypted": "{name} is password-protected. Remove the password first.",
+        "err_corrupt": "{name} could not be read. It may be damaged.",
+        "err_too_big": "{name} has more parts than this tool can handle in the browser.",
+        "err_empty": "{name} has no slides."
+      }
     }
   }
 }

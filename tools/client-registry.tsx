@@ -389,6 +389,8 @@ const loaders = {
   "mobi-to-epub": dynamic(() => import("./office/MobiTools").then((m) => m.MobiToEpubTool), { ssr: false, loading: () => <ToolLoading /> }),
   "xlsx-to-ods": dynamic(() => import("./office/OdsTools").then((m) => m.SheetConvertTool), { ssr: false, loading: () => <ToolLoading /> }),
   "ods-to-xlsx": dynamic(() => import("./office/OdsTools").then((m) => m.SheetConvertTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "pptx-to-odp": dynamic(() => import("./office/PresentationTools").then((m) => m.PresentationConvertTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "odp-to-pptx": dynamic(() => import("./office/PresentationTools").then((m) => m.PresentationConvertTool), { ssr: false, loading: () => <ToolLoading /> }),
   "xls-to-xlsx": dynamic(() => import("./office/OdsTools").then((m) => m.SheetConvertTool), { ssr: false, loading: () => <ToolLoading /> }),
   "xlsx-to-xls": dynamic(() => import("./office/OdsTools").then((m) => m.SheetConvertTool), { ssr: false, loading: () => <ToolLoading /> }),
   "html-to-docx": dynamic(() => import("./office/HtmlToDocxTool").then((m) => m.HtmlToDocxTool), { ssr: false, loading: () => <ToolLoading /> }),
