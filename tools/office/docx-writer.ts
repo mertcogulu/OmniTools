@@ -118,7 +118,7 @@ export function writeDocx(blocks: Block[], media: Map<string, Uint8Array>, o: Wr
     if (!content) return "";
     const pr =
       (r.href ? '<w:rStyle w:val="Hyperlink"/>' : "") +
-      (r.mono ? '<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>' : "") +
+      (r.mono ? '<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>' : r.font ? `<w:rFonts w:ascii="${esc(r.font)}" w:hAnsi="${esc(r.font)}" w:eastAsia="${esc(r.font)}" w:cs="${esc(r.font)}"/>` : "") +
       (r.bold ? "<w:b/>" : "") +
       (r.italic ? "<w:i/>" : "") +
       (r.strike ? "<w:strike/>" : "") +

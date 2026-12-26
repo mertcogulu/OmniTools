@@ -51,6 +51,7 @@ function inline(runs: Run[], read: (path: string) => Uint8Array | null): string 
     if (r.underline) t = `<u>${t}</u>`;
     if (r.italic) t = `<i>${t}</i>`;
     if (r.bold) t = `<b>${t}</b>`;
+    if (r.font) t = `<font face="${escapeHtml(r.font)}">${t}</font>`;
     if (r.color || r.highlight || r.size) t = `<span style="${[r.color && `color: #${r.color}`, r.highlight && `background-color: #${r.highlight}`, r.size && `font-size: ${ptCss(r.size)}`].filter(Boolean).join("; ")}">${t}</span>`;
     const href = r.href && safeHref(r.href);
     if (href) t = `<a href="${escapeHtml(href)}">${t}</a>`;
@@ -155,13 +156,13 @@ export function cleanHtml(html: string): string {
 }
 
 /**
- * A document file as editable HTML, its title and its text size when the file gives one: DOCX and
+ * A document file as editable HTML, its title and its text size and font when the file gives them: DOCX and
  * ODT (told apart by content when the name is wrong), Word 97–2003 DOC, RTF, HTML, Markdown and
  * plain text, one paragraph a line.
  */
-export function loadDocument(bytes: Uint8Array, fileName: string): { html: string; title: string; size?: number } {
+export function loadDocument(bytes: Uint8Array, fileName: string): { html: string; title: string; size?: number; font?: string } {
   const name = fileName.toLowerCase();
-  const fromDoc = (doc: DocxDocument) => ({ html: blocksToEditorHtml(doc.blocks, doc.read), title: doc.title, ...(doc.size ? { size: doc.size } : {}) });
+  const fromDoc = (doc: DocxDocument) => ({ html: blocksToEditorHtml(doc.blocks, doc.read), title: doc.title, ...(doc.size ? { size: doc.size } : {}), ...(doc.font ? { font: doc.font } : {}) });
   if (bytes[0] === 0x50 && bytes[1] === 0x4b) {
     const [first, second] = name.endsWith(".odt") ? [readOdt, readDocx] : [readDocx, readOdt];
     try {

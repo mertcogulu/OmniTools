@@ -6,6 +6,7 @@
  */
 import { sameFormat, type Block, type Paragraph, type Run, type Table } from "./docx";
 import { cssColor, styleColors } from "./text-color";
+import { DOCUMENT_FONT, tidyFont } from "./text-font";
 import { cssFontSize, FONT_SIZE_STEPS } from "./text-size";
 import { parseXml, textOf, type XNode } from "./xml";
 
@@ -245,6 +246,13 @@ export function htmlToDocxModel(html: string): HtmlConversion {
       }
       const size = cssFontSize(style);
       if (size) g.size = size;
+      // Fonts: only <font face> (what the editor's font menu writes; "inherit" is the document's own
+      // font). Fonts in CSS are left out: on web pages they belong to the site.
+      if (name === "font" && n.attrs.face !== undefined) {
+        const face = tidyFont(n.attrs.face);
+        if (face) g.font = face;
+        else if (n.attrs.face.trim().toLowerCase() === DOCUMENT_FONT) delete g.font;
+      }
       for (const c of n.children) walk(c, g);
     };
 

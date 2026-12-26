@@ -48,6 +48,7 @@ export function OdtConvertTool({ slug, input, messages }: ToolUiProps<FileInputS
         setFile({ name: f.name, doc });
         // The size most of the text has; text in other sizes keeps its own.
         if (doc.size) setSize(doc.size);
+        if (doc.font) setFont(doc.font);
         recordRecent(slug);
       } catch (e) {
         if (e instanceof OldWordError) return setError(format(ui.err_old!, { name: f.name }));
@@ -105,7 +106,7 @@ export function OdtConvertTool({ slug, input, messages }: ToolUiProps<FileInputS
           <label className="flex flex-col gap-1 text-sm">
             <span className="font-semibold">{ui.font}</span>
             <select className="input min-h-11" value={font} onChange={(e) => setFont(e.target.value)} data-testid="od-font">
-              {FONTS.map((f) => (
+              {(FONTS.includes(font) ? FONTS : [font, ...FONTS]).map((f) => (
                 <option key={f} value={f}>
                   {f}
                 </option>

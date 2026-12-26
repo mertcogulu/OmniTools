@@ -11,7 +11,8 @@ import { extractEntry, listZip, type ZipEntry } from "@/tools/archive/zip-reader
 import { imageInfo } from "./docx-writer";
 import { mimeOf, sameFormat, type Block, type DocxDocument, type DocxMedia, type Paragraph, type Run, type Table } from "./docx";
 import { cssColor } from "./text-color";
-import { lengthPt, liftBodySize } from "./text-size";
+import { tidyFont } from "./text-font";
+import { lengthPt, liftBody, liftBodySize } from "./text-size";
 import { elements, find, parseXml, textOf, type XNode } from "./xml";
 
 const utf8 = new TextDecoder();
@@ -25,7 +26,8 @@ interface StyleInfo {
   listStyle?: string;
 }
 
-function textProps(n: XNode | undefined): Format {
+/** A style's text properties; `faces` gives the family of each declared font face. */
+function textProps(n: XNode | undefined, faces?: Map<string, string>): Format {
   const f: Format = {};
   if (!n) return f;
   const a = n.attrs;
@@ -36,8 +38,11 @@ function textProps(n: XNode | undefined): Format {
   const pos = a["style:text-position"] ?? "";
   if (/^super|^\d*\.?\d+%/.test(pos) && !pos.startsWith("0%") && !pos.startsWith("0 ")) f.sup = true;
   else if (/^sub|^-/.test(pos)) f.sub = true;
-  const font = (a["style:font-name"] ?? a["fo:font-family"] ?? "").toLowerCase();
+  const faceName = a["style:font-name"];
+  const family = tidyFont(faceName !== undefined ? (faces?.get(faceName) ?? faceName) : a["fo:font-family"]);
+  const font = `${faceName ?? a["fo:font-family"] ?? ""} ${family ?? ""}`.toLowerCase();
   if (/courier|mono|consolas|menlo/.test(font)) f.mono = true;
+  else if (family) f.font = family;
   // A font colour that follows the background (style:use-window-font-color) is the automatic one.
   const color = a["style:use-window-font-color"] === "true" ? null : cssColor(a["fo:color"]);
   if (color) f.color = color;
@@ -79,6 +84,13 @@ export function readOdt(data: Uint8Array): DocxDocument {
   const stylesBytes = read("styles.xml");
   const stylesDoc = stylesBytes ? parseXml(utf8.decode(stylesBytes)) : null;
 
+  // Font faces: the family each declared face stands for.
+  const faces = new Map<string, string>();
+  for (const root of [stylesDoc, content]) {
+    const decls = root && find(root, "office:font-face-decls");
+    for (const f of decls ? elements(decls) : []) if (f.name === "style:font-face" && f.attrs["style:name"]) faces.set(f.attrs["style:name"], f.attrs["svg:font-family"] ?? f.attrs["style:name"]);
+  }
+
   // Paragraph/text styles and list styles from styles.xml and content.xml.
   const styles = new Map<string, StyleInfo>();
   const listKinds = new Map<string, Map<number, boolean>>();
@@ -91,7 +103,7 @@ export function readOdt(data: Uint8Array): DocxDocument {
         if (s.name === "style:style") {
           styles.set(s.attrs["style:name"] ?? "", {
             parent: s.attrs["style:parent-style-name"],
-            fmt: textProps(find(s, "style:text-properties")),
+            fmt: textProps(find(s, "style:text-properties"), faces),
             align: alignOf(find(s, "style:paragraph-properties")),
             listStyle: s.attrs["style:list-style-name"],
           });
@@ -107,7 +119,9 @@ export function readOdt(data: Uint8Array): DocxDocument {
   collect(content);
   // The size of text in paragraphs whose styles give none (12 points when the file says nothing, as in LibreOffice).
   const defaults = stylesDoc && elements(find(stylesDoc, "office:styles") ?? stylesDoc).find((s) => s.name === "style:default-style" && s.attrs["style:family"] === "paragraph");
-  const defaultSize = lengthPt((defaults ? find(defaults, "style:text-properties") : undefined)?.attrs["fo:font-size"]) ?? 12;
+  const defaultProps = defaults ? find(defaults, "style:text-properties") : undefined;
+  const defaultSize = lengthPt(defaultProps?.attrs["fo:font-size"]) ?? 12;
+  const defaultFont = textProps(defaultProps, faces).font;
   const resolved = new Map<string, StyleInfo>();
   const style = (name: string | undefined, depth = 0): StyleInfo => {
     if (!name || depth > 20) return { fmt: {} };
@@ -298,6 +312,7 @@ export function readOdt(data: Uint8Array): DocxDocument {
 
   const blocks = convert(officeText);
   const size = liftBodySize(blocks, defaultSize);
+  const font = liftBody(blocks, "font", defaultFont);
   const metaBytes = read("meta.xml");
   const meta = metaBytes ? parseXml(utf8.decode(metaBytes)) : null;
   let title = meta ? textOf(find(meta, "dc:title") ?? { name: "", attrs: {}, children: [] }).trim() : "";
@@ -305,7 +320,7 @@ export function readOdt(data: Uint8Array): DocxDocument {
     const h = blocks.find((b): b is Paragraph => b.type === "p" && b.heading > 0);
     title = h ? h.runs.map((r) => r.text).join("").trim() : "";
   }
-  return { title, blocks, media: [...media.values()], read, ...(size ? { size } : {}) };
+  return { title, blocks, media: [...media.values()], read, ...(size ? { size } : {}), ...(font ? { font } : {}) };
 }
 
 // ---------------------------------------------------------------- writer
@@ -343,6 +358,7 @@ export function odfText(s: string) {
 
 export function writeOdt(blocks: Block[], media: Map<string, Uint8Array>, o: WriteOdtOptions): Uint8Array {
   const textStyles = new Map<string, string>();
+  const usedFonts = new Set<string>();
   const paraStyles = new Map<string, string>();
   const pictures = new Map<string, { name: string; w: number; h: number; mime: string } | null>();
   const files: Record<string, Uint8Array> = {};
@@ -356,11 +372,12 @@ export function writeOdt(blocks: Block[], media: Map<string, Uint8Array>, o: Wri
       (r.underline && !r.href ? ' style:text-underline-style="solid" style:text-underline-width="auto" style:text-underline-color="font-color"' : "") +
       (r.strike ? ' style:text-line-through-style="solid"' : "") +
       (r.sup ? ' style:text-position="super 58%"' : r.sub ? ' style:text-position="sub 58%"' : "") +
-      (r.mono ? ' style:font-name="Courier New"' : "") +
+      (r.mono ? ' style:font-name="Courier New"' : r.font ? ` style:font-name="${esc(r.font)}"` : "") +
       (r.color ? ` fo:color="#${r.color.toLowerCase()}"` : "") +
       (r.highlight ? ` fo:background-color="#${r.highlight.toLowerCase()}"` : "") +
       (r.size ? ` fo:font-size="${r.size}pt" style:font-size-asian="${r.size}pt" style:font-size-complex="${r.size}pt"` : "");
     if (!props) return "";
+    if (r.font && !r.mono) usedFonts.add(r.font);
     let name = textStyles.get(props);
     if (!name) {
       name = `T${textStyles.size + 1}`;
@@ -510,7 +527,10 @@ export function writeOdt(blocks: Block[], media: Map<string, Uint8Array>, o: Wri
   const font = esc(o.font);
   const NS =
     'xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0" xmlns:draw="urn:oasis:names:tc:opendocument:xmlns:drawing:1.0" xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:meta="urn:oasis:names:tc:opendocument:xmlns:meta:1.0" xmlns:svg="urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0" office:version="1.3"';
-  const fonts = `<office:font-face-decls><style:font-face style:name="${font}" svg:font-family="'${font}'"/><style:font-face style:name="Courier New" svg:font-family="'Courier New'" style:font-family-generic="modern" style:font-pitch="fixed"/></office:font-face-decls>`;
+  const fonts = `<office:font-face-decls><style:font-face style:name="${font}" svg:font-family="'${font}'"/><style:font-face style:name="Courier New" svg:font-family="'Courier New'" style:font-family-generic="modern" style:font-pitch="fixed"/>${[...usedFonts]
+    .filter((f) => f !== o.font && f !== "Courier New")
+    .map((f) => `<style:font-face style:name="${esc(f)}" svg:font-family="'${esc(f)}'"/>`)
+    .join("")}</office:font-face-decls>`;
   const listLevels = (ordered: boolean) =>
     Array.from({ length: 10 }, (_, l) => {
       const props = `<style:list-level-properties text:list-level-position-and-space-mode="label-alignment"><style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="${(0.635 * (l + 2)).toFixed(3)}cm" fo:text-indent="-0.635cm" fo:margin-left="${(0.635 * (l + 2)).toFixed(3)}cm"/></style:list-level-properties>`;

@@ -9,7 +9,8 @@
  */
 import { ToolError } from "@/lib/validation/errors";
 import { sameFormat, type Block, type DocxDocument, type DocxMedia, type Paragraph, type Run, type Table } from "./docx";
-import { halfPoints, liftBodySize } from "./text-size";
+import { tidyFont } from "./text-font";
+import { halfPoints, liftBody, liftBodySize } from "./text-size";
 
 type Format = Omit<Run, "text" | "image">;
 
@@ -84,6 +85,7 @@ export function readRtf(data: Uint8Array): DocxDocument {
   let docDecoder = decoderFor("windows-1252");
   const fontCharset = new Map<number, TextDecoder>();
   const fontMono = new Set<number>();
+  const fontNames = new Map<number, string>();
   let defaultFont = 0;
   const styleHeading = new Map<number, number>();
   const listKinds = new Map<number, boolean[]>(); // listid → ordered per level
@@ -129,7 +131,9 @@ export function readRtf(data: Uint8Array): DocxDocument {
     if (st.strike) f.strike = true;
     if (st.sup) f.sup = true;
     else if (st.sub) f.sub = true;
+    // Text in the default font (\deff) has no font of its own.
     if (fontMono.has(st.font)) f.mono = true;
+    else if (st.font !== defaultFont && fontNames.has(st.font)) f.font = fontNames.get(st.font);
     const size = st.fs === undefined ? undefined : halfPoints(st.fs);
     if (size) f.size = size;
     if (st.href) f.href = st.href;
@@ -173,6 +177,8 @@ export function readRtf(data: Uint8Array): DocxDocument {
     const name = fontEntry.name.trim();
     if (fontEntry.charset >= 0 && CHARSETS[fontEntry.charset]) fontCharset.set(fontEntry.id, decoderFor(CHARSETS[fontEntry.charset]!));
     if (/courier|consolas|mono|menlo|lucida console/i.test(name)) fontMono.add(fontEntry.id);
+    const family = tidyFont(name);
+    if (family) fontNames.set(fontEntry.id, family);
     fontEntry = { id: -1, charset: -1, name: "" };
   }
   function completeStyle() {
@@ -650,5 +656,6 @@ export function readRtf(data: Uint8Array): DocxDocument {
     if (!last.image) last.text = last.text.replace(/[ \u00a0]+$/, "");
   }
   const size = liftBodySize(blocks, 12);
-  return { title: title.trim(), blocks, media: mediaList, read: (path) => media.get(path) ?? null, skippedImages, ...(size ? { size } : {}) };
+  const font = liftBody(blocks, "font", fontNames.get(defaultFont));
+  return { title: title.trim(), blocks, media: mediaList, read: (path) => media.get(path) ?? null, skippedImages, ...(size ? { size } : {}), ...(font ? { font } : {}) };
 }

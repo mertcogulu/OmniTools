@@ -10,7 +10,8 @@
 import { ToolError } from "@/lib/validation/errors";
 import { extractEntry, listZip, type ZipEntry } from "@/tools/archive/zip-reader";
 import { hexColor, WORD_HIGHLIGHT } from "./text-color";
-import { halfPoints, liftBodySize } from "./text-size";
+import { rFontsFamily } from "./text-font";
+import { halfPoints, liftBody, liftBodySize } from "./text-size";
 import { elements, escapeHtml, find, parseXml, type XNode } from "./xml";
 
 export interface Run {
@@ -30,6 +31,8 @@ export interface Run {
   highlight?: string;
   /** Size in points, when it isn't the document's own size (DocxDocument.size, or the size chosen when saving). See text-size.ts. */
   size?: number;
+  /** Font family, when it isn't the document's own font (DocxDocument.font, or the font chosen when saving). See text-font.ts. */
+  font?: string;
   /** Embedded image (path in the package) instead of text. */
   image?: { path: string; alt: string };
 }
@@ -50,7 +53,7 @@ export interface Table {
 }
 export type Block = Paragraph | Table;
 
-const FORMAT_KEYS = ["bold", "italic", "underline", "strike", "sup", "sub", "href", "mono", "color", "highlight", "size"] as const;
+const FORMAT_KEYS = ["bold", "italic", "underline", "strike", "sup", "sub", "href", "mono", "color", "highlight", "size", "font"] as const;
 /** Whether a text run has exactly the given formatting (so new text can join it). */
 export function sameFormat(run: Run, f: Omit<Run, "text" | "image">): boolean {
   return !run.image && FORMAT_KEYS.every((k) => (run[k] || undefined) === (f[k] || undefined));
@@ -75,6 +78,12 @@ function runSize(pr: XNode): { size?: number } {
   return size ? { size } : {};
 }
 
+/** A DOCX run's own font (w:rFonts, theme fonts resolved), not a tracked change's. */
+function runFont(pr: XNode, theme: { major?: string; minor?: string }): { font?: string } {
+  const font = rFontsFamily(elements(pr).find((c) => c.name === "w:rFonts")?.attrs, theme);
+  return font ? { font } : {};
+}
+
 export interface DocxMedia {
   path: string;
   name: string;
@@ -92,6 +101,8 @@ export interface DocxDocument {
   skippedImages?: number;
   /** The size most of the text has, in points, when the reader found one; runs in it carry no size. */
   size?: number;
+  /** The font most of the text has, when the reader found one; runs in it carry no font. */
+  font?: string;
 }
 
 const MIME: Record<string, string> = { png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", gif: "image/gif", bmp: "image/bmp", tif: "image/tiff", tiff: "image/tiff", svg: "image/svg+xml", webp: "image/webp", emf: "image/emf", wmf: "image/wmf", wdp: "image/vnd.ms-photo" };
@@ -146,8 +157,18 @@ export function readDocx(data: Uint8Array): DocxDocument {
   // none is given, as in Word).
   const headingOf = new Map<string, number>();
   const sizeOf = new Map<string, number | undefined>();
+  const fontOf = new Map<string, string | undefined>();
   let defaultStyle: string | undefined;
   let defaultSize = 10;
+  let defaultFont: string | undefined;
+  // The theme's fonts, which styles and runs may name instead of a font (Word's own defaults do).
+  const themeRel = relsXml ? elements(find(relsXml, "Relationships") ?? relsXml).find((r) => (r.attrs.Type ?? "").endsWith("/theme")) : undefined;
+  const themeXml = themeRel ? xml(resolve(main, themeRel.attrs.Target ?? "")) : null;
+  const themeFont = (kind: string) => {
+    const f = themeXml && find(themeXml, kind);
+    return (f && find(f, "a:latin")?.attrs.typeface) || undefined;
+  };
+  const theme = { major: themeFont("a:majorFont"), minor: themeFont("a:minorFont") };
   const stylesXml = xml(resolve(main, "styles.xml"));
   if (stylesXml) {
     const styles = new Map<string, XNode>();
@@ -159,6 +180,16 @@ export function readDocx(data: Uint8Array): DocxDocument {
     }
     const defaults = find(root, "w:rPrDefault");
     defaultSize = halfPoints((defaults && find(defaults, "w:sz"))?.attrs["w:val"]) ?? defaultSize;
+    defaultFont = rFontsFamily((defaults && find(defaults, "w:rFonts"))?.attrs, theme);
+    const styleFont = (id: string, seen = 0): string | undefined => {
+      const s = styles.get(id);
+      if (!s || seen > 10) return undefined;
+      const rPr = elements(s).find((c) => c.name === "w:rPr");
+      const own = rPr && rFontsFamily(elements(rPr).find((c) => c.name === "w:rFonts")?.attrs, theme);
+      if (own) return own;
+      const based = find(s, "w:basedOn")?.attrs["w:val"];
+      return based ? styleFont(based, seen + 1) : undefined;
+    };
     const styleSize = (id: string, seen = 0): number | undefined => {
       const s = styles.get(id);
       if (!s || seen > 10) return undefined;
@@ -168,7 +199,10 @@ export function readDocx(data: Uint8Array): DocxDocument {
       const based = find(s, "w:basedOn")?.attrs["w:val"];
       return based ? styleSize(based, seen + 1) : undefined;
     };
-    for (const id of styles.keys()) sizeOf.set(id, styleSize(id));
+    for (const id of styles.keys()) {
+      sizeOf.set(id, styleSize(id));
+      fontOf.set(id, styleFont(id));
+    }
     const level = (id: string, seen = 0): number => {
       const s = styles.get(id);
       if (!s || seen > 10) return 0;
@@ -205,7 +239,7 @@ export function readDocx(data: Uint8Array): DocxDocument {
         case "w:r": {
           const pr = find(c, "w:rPr");
           const fmt = pr
-            ? { bold: on(find(pr, "w:b")), italic: on(find(pr, "w:i")), underline: !!find(pr, "w:u") && find(pr, "w:u")!.attrs["w:val"] !== "none", strike: on(find(pr, "w:strike")) || on(find(pr, "w:dstrike")), sup: find(pr, "w:vertAlign")?.attrs["w:val"] === "superscript", sub: find(pr, "w:vertAlign")?.attrs["w:val"] === "subscript", ...runColors(pr), ...runSize(pr) }
+            ? { bold: on(find(pr, "w:b")), italic: on(find(pr, "w:i")), underline: !!find(pr, "w:u") && find(pr, "w:u")!.attrs["w:val"] !== "none", strike: on(find(pr, "w:strike")) || on(find(pr, "w:dstrike")), sup: find(pr, "w:vertAlign")?.attrs["w:val"] === "superscript", sub: find(pr, "w:vertAlign")?.attrs["w:val"] === "subscript", ...runColors(pr), ...runSize(pr), ...runFont(pr, theme) }
             : {};
           for (const r of elements(c)) {
             let text = "";
@@ -266,10 +300,15 @@ export function readDocx(data: Uint8Array): DocxDocument {
     const jc = pr && find(pr, "w:jc")?.attrs["w:val"];
     const align = jc === "center" ? "center" : jc === "right" || jc === "end" ? "right" : jc === "both" || jc === "distribute" ? "justify" : undefined;
     const runs = runsOf(p, []);
-    // Text without a size of its own has its paragraph style's (headings keep their heading size).
+    // Text without a size or font of its own has its paragraph style's (headings keep their heading style's).
     if (!heading) {
       const size = (style ? sizeOf.get(style) : undefined) ?? (defaultStyle ? sizeOf.get(defaultStyle) : undefined) ?? defaultSize;
-      for (const r of runs) if (!r.image && r.size === undefined) r.size = size;
+      const font = (style ? fontOf.get(style) : undefined) ?? (defaultStyle ? fontOf.get(defaultStyle) : undefined) ?? defaultFont;
+      for (const r of runs) {
+        if (r.image) continue;
+        if (r.size === undefined) r.size = size;
+        if (r.font === undefined && font) r.font = font;
+      }
     }
     return { type: "p", heading, list, align, runs };
   };
@@ -303,7 +342,8 @@ export function readDocx(data: Uint8Array): DocxDocument {
     .map((e) => ({ path: e.path, name: e.path.split("/").pop()!, size: e.size, mime: mimeOf(e.path) }));
   const blocks = blocksOf(body);
   const size = liftBodySize(blocks);
-  return { title, blocks, media, read, ...(size ? { size } : {}) };
+  const font = liftBody(blocks, "font");
+  return { title, blocks, media, read, ...(size ? { size } : {}), ...(font ? { font } : {}) };
 }
 
 /* ---------- plain text ---------- */

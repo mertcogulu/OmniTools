@@ -3441,3 +3441,22 @@ lost and the whole document took the one size chosen when saving.
   saving reads back. The page itself is drawn in the document's size.
 - The converters' notes now say that text colours and highlights (D-171) and sizes are carried over
   where they are.
+
+## D-179 — Fonts in documents (2026-12-26)
+The document model's runs gain a font (`font`, a family name as files write it), and the document
+editor can set it from a font menu. Before this, every font in an opened or converted document was
+lost and the whole document took the one font chosen when saving.
+
+- As with sizes (D-178), the font most of the body text has becomes the document's own font
+  (`DocxDocument.font`, `liftBody` in `tools/office/text-size.ts`) and is taken off those runs; the
+  editor and the DOCX/ODT/RTF converters preselect it as the font to save in, and only text in other
+  fonts keeps a font of its own.
+- Read from DOCX `w:rFonts` (the Latin font; theme fonts such as Word's default "minorHAnsi" are
+  looked up in the theme part), paragraph styles and `w:docDefaults`; from ODT font faces
+  (`style:font-name`, resolved to their family) and the default style; and from RTF's font table,
+  text in the `\deff` font having none. Written as `w:rFonts` (all four scripts) and as ODT font
+  faces declared once each.
+- Pasted HTML keeps only `<font face>` (what the editor's font menu writes, with "inherit" for the
+  document's font, drawn through `--doc-font`). Fonts given by CSS are left out: websites name fonts
+  for their own pages (system and web fonts) that a document can't count on.
+- Monospace text stays `mono` (written in Courier New), as before.

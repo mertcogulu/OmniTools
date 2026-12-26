@@ -51,32 +51,35 @@ function eachBodyRun(blocks: Block[], fn: (r: Run, p: Paragraph) => void) {
 }
 
 /**
- * Finds the body size (the size most characters of ordinary paragraphs have, `base` standing for
- * runs without one) and takes it off those runs; runs without a size get `base` when it isn't the
- * body size. Headings and code keep what they have. Returns the body size, or `base` when no text
- * has a size.
+ * Finds the body value of a run key (the size or font most characters of ordinary paragraphs have,
+ * `base` standing for runs without one) and takes it off those runs; runs without one get `base`
+ * when it isn't the body's. Headings and code keep what they have. Returns the body value, or
+ * `base` when no text has one.
  */
-export function liftBodySize(blocks: Block[], base?: number): number | undefined {
-  const chars = new Map<number, number>();
+export function liftBody<K extends "size" | "font">(blocks: Block[], key: K, base?: Run[K]): Run[K] | undefined {
+  const chars = new Map<Run[K], number>();
   eachBodyRun(blocks, (r) => {
-    const size = r.size ?? base;
-    if (size !== undefined) chars.set(size, (chars.get(size) ?? 0) + r.text.length);
+    const value = r[key] ?? base;
+    if (value !== undefined) chars.set(value, (chars.get(value) ?? 0) + r.text.length);
   });
-  let body: number | undefined;
+  let body: Run[K] | undefined;
   let most = 0;
-  for (const [size, n] of chars) {
+  for (const [value, n] of chars) {
     if (n > most) {
       most = n;
-      body = size;
+      body = value;
     }
   }
   if (body === undefined) return base;
   eachBodyRun(blocks, (r) => {
-    if (r.size === undefined && base !== undefined && base !== body) r.size = base;
-    if (r.size === body) delete r.size;
+    if (r[key] === undefined && base !== undefined && base !== body) r[key] = base;
+    if (r[key] === body) delete r[key];
   });
   return body;
 }
+
+/** The body size (see liftBody). */
+export const liftBodySize = (blocks: Block[], base?: number): number | undefined => liftBody(blocks, "size", base);
 
 /** A point size as CSS ("10.5pt"). */
 export const ptCss = (size: number) => `${size}pt`;

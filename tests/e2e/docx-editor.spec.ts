@@ -341,6 +341,52 @@ test.describe("Document editor", () => {
     await expect(editor.getByText("twenty", { exact: true })).toHaveCSS("font-size", /^26\.66/);
   });
 
+  test("sets fonts from the font menu, keeping them in the saved DOCX and taking an opened file's own font", async ({ page }) => {
+    await page.goto("/en/tools/docx-visual-editor/");
+    const editor = page.getByTestId("doc-editor");
+    await editor.click();
+    await page.keyboard.type("Body text with a Georgia word.");
+    const select = (word: string) =>
+      editor.evaluate((el, w) => {
+        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+          const at = n.textContent!.indexOf(w);
+          if (at < 0) continue;
+          const r = document.createRange();
+          r.setStart(n, at);
+          r.setEnd(n, at + w.length);
+          getSelection()!.removeAllRanges();
+          getSelection()!.addRange(r);
+          return;
+        }
+      }, word);
+    const menu = page.getByTestId("doc-font-name");
+    await expect(menu.locator("option").nth(1)).toHaveText("Document font (Calibri)");
+    await select("Georgia");
+    await menu.selectOption("Georgia");
+    await expect(editor.getByText("Georgia", { exact: true })).toHaveCSS("font-family", "Georgia");
+    await expect(menu.locator("option").first()).toHaveText("Georgia");
+
+    const { path } = await downloadResult(page, "document.docx");
+    expect(runs(paragraphs(readDocx(new Uint8Array(readFileSync(path))).blocks)[0]!)).toEqual([{ text: "Body text with a " }, { text: "Georgia", font: "Georgia" }, { text: " word." }]);
+
+    // A file written in a font the menus don't list opens in it, with text in other fonts kept.
+    const garamond = writeDocx([{ type: "p", heading: 0, runs: [{ text: "Garamond body text, " }, { text: "Arial", font: "Arial" }] }], new Map(), { font: "Garamond", size: 11 });
+    await page.reload();
+    await page.getByTestId("file-input").setInputFiles({ name: "garamond.docx", mimeType: DOCX_MIME, buffer: Buffer.from(garamond) });
+    await expect(page.getByTestId("doc-font")).toHaveValue("Garamond");
+    await expect(editor).toHaveCSS("font-family", "Garamond, sans-serif");
+    await expect(editor.getByText("Arial", { exact: true })).toHaveCSS("font-family", "Arial");
+    // The document's font, chosen for text in another font, follows the document.
+    await select("Arial");
+    await menu.selectOption("inherit");
+    await expect(editor.getByText("Arial", { exact: true })).toHaveCSS("font-family", "Garamond, sans-serif");
+    const { path: again } = await downloadResult(page, "garamond.docx");
+    const doc = readDocx(new Uint8Array(readFileSync(again)));
+    expect(doc.font).toBe("Garamond");
+    expect(runs(paragraphs(doc.blocks)[0]!)).toEqual([{ text: "Garamond body text, Arial" }]);
+  });
+
   test("is accessible while a document is being edited", async ({ page }) => {
     await page.goto("/en/tools/docx-visual-editor/");
     await page.getByTestId("doc-editor").click();
