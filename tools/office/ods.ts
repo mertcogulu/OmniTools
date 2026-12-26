@@ -11,6 +11,7 @@ import { extractEntry, listZip, type ZipEntry } from "@/tools/archive/zip-reader
 import { styleKey, tidyStyle, tidyStyles, type CellStyle, type StyleGrid } from "./cell-style";
 import { lengthToWidth, tidyWidths, widthToLength } from "./col-width";
 import { cssColor } from "./text-color";
+import { NUMBER_STYLES, odfCode, odfNumberStyles } from "./odf-number";
 import { odfText } from "./odt";
 import { asNumber, MAX_CELLS, numberText, sheetName, type Sheet, type XlsxBook } from "./xlsx";
 import { elements, find, parseXml, type XNode } from "./xml";
@@ -79,8 +80,9 @@ function cellValue(cell: XNode): string {
 
 /** `widths`: also return the sheets' column widths (Sheet.widths). */
 /** A cell style's look from its OpenDocument properties, over what its parent style gave. */
-function cellLook(st: XNode, base: CellStyle): CellStyle {
+function cellLook(st: XNode, base: CellStyle, numberFormat: (name: string) => string | undefined): CellStyle {
   const out: CellStyle = { ...base };
+  if (st.attrs["style:data-style-name"] !== undefined) out.numFmt = numberFormat(st.attrs["style:data-style-name"]);
   for (const p of elements(st)) {
     const a = p.attrs;
     if (p.name === "style:text-properties") {
@@ -133,18 +135,23 @@ export function readOds(data: Uint8Array, o: { widths?: boolean; styles?: boolea
   // With o.styles: cell styles by name, from content.xml's automatic styles and styles.xml's named
   // ones, each over its parent's.
   const cellStyles = new Map<string, XNode>();
+  const numberStyles = new Map<string, XNode>();
   if (o.styles) {
     const stylesFile = read("styles.xml");
     const named = stylesFile ? find(parseXml(utf8.decode(stylesFile)), "office:styles") : undefined;
     for (const group of [named, find(root, "office:automatic-styles")])
-      for (const st of group ? elements(group) : []) if (st.name === "style:style" && st.attrs["style:family"] === "table-cell") cellStyles.set(st.attrs["style:name"] ?? "", st);
+      for (const st of group ? elements(group) : []) {
+        if (st.name === "style:style" && st.attrs["style:family"] === "table-cell") cellStyles.set(st.attrs["style:name"] ?? "", st);
+        else if (NUMBER_STYLES.has(st.name)) numberStyles.set(st.attrs["style:name"] ?? "", st);
+      }
   }
+  const numberFormat = (name: string) => odfCode(name, numberStyles);
   const looks = new Map<string, CellStyle | undefined>();
   const lookOf = (name: string | undefined, depth = 0): CellStyle | undefined => {
     if (!name || depth > 20) return undefined;
     if (looks.has(name)) return looks.get(name);
     const st = cellStyles.get(name);
-    const look = st ? tidyStyle(cellLook(st, lookOf(st.attrs["style:parent-style-name"], depth + 1) ?? {})) : undefined;
+    const look = st ? tidyStyle(cellLook(st, lookOf(st.attrs["style:parent-style-name"], depth + 1) ?? {}, numberFormat)) : undefined;
     looks.set(name, look);
     return look;
   };
@@ -305,6 +312,17 @@ export function writeOds(sheets: Sheet[], o: WriteOdsOptions): Uint8Array {
     }
     return ` table:style-name="${entry.name}"`;
   };
+  /** Number styles for the formats used, by code (none for a code they can't hold). */
+  const numberStyles = new Map<string, { name: string; xml: string } | null>();
+  const numberStyle = (code: string | undefined) => {
+    if (!code) return "";
+    if (!numberStyles.has(code)) {
+      const name = `NF${numberStyles.size + 1}`;
+      const xml = odfNumberStyles(code, name);
+      numberStyles.set(code, xml ? { name, xml } : null);
+    }
+    return numberStyles.get(code)?.name ?? "";
+  };
   const lookXml = ({ name, look, data, header }: { name: string; look: CellStyle; data: string; header: boolean }) => {
     const bold = look.bold || header;
     const text =
@@ -332,7 +350,7 @@ export function writeOds(sheets: Sheet[], o: WriteOdsOptions): Uint8Array {
     if (header) return `<table:table-cell${named("ceH", look, "", true)} office:value-type="string">${text}</table:table-cell>`;
     if (o.types) {
       const n = asNumber(value);
-      if (n !== null) return `<table:table-cell${named("", look)} office:value-type="float" office:value="${n}">${text}</table:table-cell>`;
+      if (n !== null) return `<table:table-cell${named("", look, numberStyle(look?.numFmt))} office:value-type="float" office:value="${n}">${text}</table:table-cell>`;
       const d = ISO_DATE.exec(value);
       if (d && validDate(d)) {
         const iso = d[4] ? `${d[1]}-${d[2]}-${d[3]}T${d[4]}:${d[5]}:${d[6] ?? "00"}` : `${d[1]}-${d[2]}-${d[3]}`;
@@ -393,7 +411,7 @@ export function writeOds(sheets: Sheet[], o: WriteOdsOptions): Uint8Array {
     '<style:style style:name="ceD" style:family="table-cell" style:parent-style-name="Default" style:data-style-name="N1"/><style:style style:name="ceDT" style:family="table-cell" style:parent-style-name="Default" style:data-style-name="N2"/><style:style style:name="ceT" style:family="table-cell" style:parent-style-name="Default" style:data-style-name="N3"/>' +
     [...looks.values()].map(lookXml).join("");
   const content = `<?xml version="1.0" encoding="UTF-8"?>
-<office:document-content ${NS}><office:automatic-styles>${dataStyles}${automatic}</office:automatic-styles><office:body><office:spreadsheet>${tables}</office:spreadsheet></office:body></office:document-content>`;
+<office:document-content ${NS}><office:automatic-styles>${dataStyles}${[...numberStyles.values()].map((v) => v?.xml ?? "").join("")}${automatic}</office:automatic-styles><office:body><office:spreadsheet>${tables}</office:spreadsheet></office:body></office:document-content>`;
   const styles = `<?xml version="1.0" encoding="UTF-8"?>
 <office:document-styles ${NS}><office:styles><style:default-style style:family="table-cell"><style:text-properties style:font-name="Liberation Sans" fo:font-size="10pt"/></style:default-style><style:style style:name="Default" style:family="table-cell"/></office:styles></office:document-styles>`;
   const meta = `<?xml version="1.0" encoding="UTF-8"?>

@@ -1,6 +1,6 @@
 /**
  * Cell formatting kept by the spreadsheet readers, writers and editor (unit-tested): bold, italic,
- * underline, strikethrough, text colour, fill and horizontal alignment. Colours are six uppercase
+ * underline, strikethrough, text colour, fill, horizontal alignment and number format. Colours are six uppercase
  * hex digits ("C00000"); a missing key means the default (automatic colour, no fill, alignment by
  * the value's type).
  */
@@ -13,11 +13,13 @@ export interface CellStyle {
   color?: string;
   fill?: string;
   align?: "left" | "center" | "right";
+  /** An Excel number format code ("#,##0.00", "0%"); none for General. See num-format.ts. */
+  numFmt?: string;
 }
 /** Styles of a sheet's cells by row and column; rows may be shorter (or missing) where cells have none. */
 export type StyleGrid = (CellStyle | undefined)[][];
 
-const KEYS = ["bold", "italic", "underline", "strike", "color", "fill", "align"] as const;
+const KEYS = ["bold", "italic", "underline", "strike", "color", "fill", "align", "numFmt"] as const;
 
 /** The style without unset keys, or undefined when nothing is set. */
 export function tidyStyle(s: CellStyle | undefined): CellStyle | undefined {
@@ -30,6 +32,7 @@ export function tidyStyle(s: CellStyle | undefined): CellStyle | undefined {
   if (s.color) out.color = s.color;
   if (s.fill) out.fill = s.fill;
   if (s.align) out.align = s.align;
+  if (s.numFmt && !/^general$/i.test(s.numFmt)) out.numFmt = s.numFmt;
   return Object.keys(out).length ? out : undefined;
 }
 

@@ -3288,3 +3288,29 @@ horizontal alignment. Before this, opening a formatted workbook and saving it lo
   light theme's colours are set on the grid, as on the document editor's page, D-171), so colours
   look as they will in Excel.
 
+
+## D-173 — Number formats in the spreadsheet editor (2026-12-26)
+Numbers show in their cells' formats (1,234.50, 25.60%, $4.50, 1.23E+04, 15K) instead of as the bare
+values they were shown as before, and the formats can be chosen and are kept in XLSX and ODS files.
+
+- Engine (`tools/office/num-format.ts`, own code, unit-tested): Excel format codes with up to three
+  sections (positive, negative without its sign, zero; an empty section shows nothing), `0 # ?`
+  placeholders, the point, thousands separators and scaling commas, percent, scientific notation,
+  quoted and escaped text, `_` spaces, `*` fills dropped, `[$€-407]` currency, and the eight colours
+  of `[Red]`-style names. Rounding is half away from zero on the decimal digits, as in Excel.
+  Fractions, conditions (`[>100]`), text sections and numbers above 1e21 are shown in General, so a
+  code the engine can't follow never shows a wrong number. Excel's built-in formats are known by id.
+- Model: the code is part of a cell's `CellStyle` (`numFmt`), so it moves, sorts and undoes with
+  the rest of the formatting (D-172). General is no code.
+- XLSX: read from the cell format's `numFmtId` (the file's own codes, else the built-in ones), except
+  dates, which are still read as year-month-day text, and text (`@`). Written with built-in codes by
+  their id and others from id 167 on.
+- ODS has no codes: number, percentage and currency styles are parts (decimals, minimum digits,
+  grouping, display factor, text, a colour) with `style:map` for the sections. They are read into an
+  equivalent code (`tools/office/odf-number.ts`) and written from one; a code with text between its
+  digits (`000-0000`) is saved there without its format. Fractions and calendars are not read.
+- Editing: a menu with General, number, whole number, percent, currency ($, €, £, ₺, ₽) and
+  scientific, each showing an example, plus the cell's own code when it is another; buttons add or
+  remove a decimal place in each section, starting from the decimals a General number shows. The
+  formula bar shows the number itself, and fitting a column's width measures the formatted text.
+- Dates keep the year-month-day display: date and time format codes are not drawn yet.

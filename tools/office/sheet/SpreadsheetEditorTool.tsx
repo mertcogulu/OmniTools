@@ -20,6 +20,8 @@ import {
   ChevronDown,
   ChevronUp,
   CircleAlert,
+  DecimalsArrowLeft,
+  DecimalsArrowRight,
   Download,
   Eraser,
   Italic,
@@ -54,6 +56,7 @@ import { MAX_CELLS, readXlsx, writeXlsx, type Sheet } from "../xlsx";
 import { cellName, colName, displayValue, FUNCTIONS, isError, MAX_COLS, MAX_ROWS, parseFormula, shiftFormula, spanText } from "./formula";
 import type { CellStyle } from "../cell-style";
 import { MAX_COL_WIDTH, pxToWidth, widthToPx } from "../col-width";
+import { changeDecimals, formatNumber } from "../num-format";
 import { findMatches, replaceIn, stepMatch } from "./find";
 import { currentRegion, looksLikeHeader, sortRange, type Range } from "./sort";
 import { addSheet, bookFromSheets, Calculator, type CellEdit, deleteSheet, type EditBook, freeSheetName, insertDelete, isFormula, normalizeInput, pasteEdits, renameSheet, setCells, setStyles, setWidths, sheetSize, valueSheets, xlsxSheets } from "./model";
@@ -69,6 +72,19 @@ const TEXT_COLORS = [
   ["002060", "cDarkBlue"],
   ["7030A0", "cPurple"],
   ["7F7F7F", "cGray"],
+] as const;
+/** Number formats offered, with the message key of each one's name and the number its example shows. */
+const NUMBER_FORMATS = [
+  ["#,##0.00", "fmtNumber", 1234.5],
+  ["#,##0", "fmtInteger", 1234.5],
+  ["0%", "fmtPercent", 0.125],
+  ["0.00%", "fmtPercent", 0.125],
+  ['"$"#,##0.00', "fmtCurrency", 1234.5],
+  ['#,##0.00 "€"', "fmtCurrency", 1234.5],
+  ['"£"#,##0.00', "fmtCurrency", 1234.5],
+  ['#,##0.00 "₺"', "fmtCurrency", 1234.5],
+  ['#,##0.00 "₽"', "fmtCurrency", 1234.5],
+  ["0.00E+00", "fmtScientific", 1234.5],
 ] as const;
 const FILL_COLORS = [
   ["FFFF00", "cYellow"],
@@ -308,7 +324,7 @@ export function SpreadsheetEditorTool({ slug, input, messages }: ToolUiProps<Fil
   /* ----- cell formatting ----- */
   const activeStyle = book.sheets[sheet]!.styles?.[sel.row]?.[sel.col];
   /** Changes the formatting of the selected cells (at most a million of them): one step of undo. */
-  const formatCells = (f: (s: CellStyle | undefined) => CellStyle | undefined) => {
+  const formatCells = (f: (s: CellStyle | undefined, row: number, col: number) => CellStyle | undefined) => {
     commit();
     const bottom = Math.min(b.bottom, b.top + Math.max(1, Math.floor(1_000_000 / (b.right - b.left + 1))) - 1);
     apply((bk) => setStyles(bk, sheet, b.top, b.left, bottom, b.right, f));
@@ -327,6 +343,19 @@ export function SpreadsheetEditorTool({ slug, input, messages }: ToolUiProps<Fil
     const value = activeStyle?.align === align ? undefined : align;
     formatCells((st) => ({ ...st, align: value }));
   };
+  const setNumberFormat = (code: string) => formatCells((st) => ({ ...st, numFmt: code || undefined }));
+  /** One more or one fewer decimal place: from the cell's format, or else from the decimals its number shows. */
+  const stepDecimals = (step: 1 | -1) =>
+    formatCells((st, r, c) => {
+      let code = st?.numFmt;
+      if (!code) {
+        const v = calc.value(sheet, r, c);
+        if (v !== null && typeof v !== "number") return st;
+        const shown = typeof v === "number" ? (calc.display(sheet, r, c).split(".")[1] ?? "").replace(/e.*$/i, "").length : 0;
+        code = shown ? `0.${"0".repeat(shown)}` : "0";
+      }
+      return { ...st, numFmt: changeDecimals(code, step) };
+    });
   const openColor = (kind: "color" | "fill") => {
     setSorting(null);
     setFinding(null);
@@ -387,11 +416,17 @@ export function SpreadsheetEditorTool({ slug, input, messages }: ToolUiProps<Fil
   };
   /* ----- column widths ----- */
   /** A column's width fitted to the text it shows (the default width when it shows none). */
+  /** What a cell shows: its value, in its number format if it has one. */
+  const shownText = (r: number, c: number) => {
+    const v = calc.value(sheet, r, c);
+    const code = book.sheets[sheet]!.styles?.[r]?.[c]?.numFmt;
+    return (typeof v === "number" && code && formatNumber(v, code)?.text) || calc.display(sheet, r, c);
+  };
   const fitWidth = (c: number, measure: CanvasRenderingContext2D) => {
     let widest = 0;
     for (let r = 0; r < Math.min(used.rows, FIT_ROWS); r++) {
       if (!cells[r]?.[c]) continue;
-      for (const line of calc.display(sheet, r, c).split("\n")) widest = Math.max(widest, measure.measureText(line).width);
+      for (const line of shownText(r, c).split("\n")) widest = Math.max(widest, measure.measureText(line).width);
     }
     // The cell's padding on both sides, and a little room.
     return widest ? pxToWidth(Math.ceil(widest) + 16) : 0;
@@ -820,11 +855,19 @@ export function SpreadsheetEditorTool({ slug, input, messages }: ToolUiProps<Fil
     let text = "";
     let align = "text-left";
     let tone = "";
+    let codeColor: string | undefined;
     if (editingHere && editingCell.where === "bar") text = editingCell.draft;
     else if (raw !== "") {
       text = calc.display(sheet, r, c);
       const v = calc.value(sheet, r, c);
-      if (typeof v === "number") align = "text-right";
+      if (typeof v === "number") {
+        align = "text-right";
+        const shown = look?.numFmt ? formatNumber(v, look.numFmt) : null;
+        if (shown) {
+          text = shown.text;
+          codeColor = shown.color;
+        }
+      }
       else if (typeof v === "boolean" || isError(v)) align = "text-center";
       if (isError(v)) tone = "text-danger";
     }
@@ -841,7 +884,7 @@ export function SpreadsheetEditorTool({ slug, input, messages }: ToolUiProps<Fil
         aria-label={text ? `${cellName(r, c)} ${text}` : cellName(r, c)}
         data-cell={cellName(r, c)}
         className={`absolute top-0 px-1.5 text-sm whitespace-pre ${inCell ? "z-10 overflow-visible" : "truncate"} ${align} ${tone} ${look?.bold ? "font-bold" : ""} ${look?.italic ? "italic" : ""}`}
-        style={{ left: lefts[c], width: colW(c), height: ROW_H, lineHeight: `${ROW_H}px`, textDecorationLine: lines || undefined, color: look?.color && !tone ? `#${look.color}` : undefined }}
+        style={{ left: lefts[c], width: colW(c), height: ROW_H, lineHeight: `${ROW_H}px`, textDecorationLine: lines || undefined, color: codeColor ? `#${codeColor}` : look?.color && !tone ? `#${look.color}` : undefined }}
       >
         {inCell ? (
           <input
@@ -1039,6 +1082,27 @@ export function SpreadsheetEditorTool({ slug, input, messages }: ToolUiProps<Fil
           ))}
           <button type="button" className="btn btn-ghost min-h-9 min-w-9 px-2" aria-label={ui.clearFormat} title={ui.clearFormat} onClick={() => formatCells(() => undefined)} data-testid="sheet-clear-format">
             <RemoveFormatting size={16} aria-hidden="true" />
+          </button>
+          <span className="mx-1 h-6 w-px bg-[var(--color-border)]" aria-hidden="true" />
+          <select
+            className="input min-h-9 w-auto max-w-[13rem] py-1 text-sm"
+            aria-label={ui.numberFormat}
+            title={ui.numberFormat}
+            value={activeStyle?.numFmt ?? ""}
+            onChange={(e) => setNumberFormat(e.target.value)}
+            data-testid="sheet-numfmt"
+          >
+            <option value="">{ui.fmtGeneral}</option>
+            {NUMBER_FORMATS.map(([code, name, sample]) => (
+              <option key={code} value={code}>{`${ui[name]} (${formatNumber(sample, code)?.text ?? code})`}</option>
+            ))}
+            {activeStyle?.numFmt && !NUMBER_FORMATS.some(([code]) => code === activeStyle.numFmt) && <option value={activeStyle.numFmt}>{format(ui.fmtCustom!, { code: activeStyle.numFmt })}</option>}
+          </select>
+          <button type="button" className="btn btn-ghost min-h-9 min-w-9 px-2" aria-label={ui.moreDecimals} title={ui.moreDecimals} onClick={() => stepDecimals(1)} data-testid="sheet-more-decimals">
+            <DecimalsArrowRight size={16} aria-hidden="true" />
+          </button>
+          <button type="button" className="btn btn-ghost min-h-9 min-w-9 px-2" aria-label={ui.fewerDecimals} title={ui.fewerDecimals} onClick={() => stepDecimals(-1)} data-testid="sheet-fewer-decimals">
+            <DecimalsArrowLeft size={16} aria-hidden="true" />
           </button>
           <span className="mx-1 h-6 w-px bg-[var(--color-border)]" aria-hidden="true" />
           <button type="button" className="btn btn-ghost min-h-9 gap-1.5 px-2 text-sm" onClick={openWidth} title={ui.widthTitle} aria-expanded={widthOpen} data-testid="sheet-width-open">

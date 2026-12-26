@@ -207,9 +207,17 @@ export function setWidths(book: EditBook, sheet: number, from: number, to: numbe
 /** A sheet name that is valid and not taken: Excel's rules (31 characters, none of []:*?/\). */
 /**
  * The formatting of the cells from (r0, c0) to (r1, c1) changed by `f` (given each cell's style,
- * or undefined); the same book when nothing changes.
+ * or undefined, and its place); the same book when nothing changes.
  */
-export function setStyles(book: EditBook, sheet: number, r0: number, c0: number, r1: number, c1: number, f: (s: CellStyle | undefined) => CellStyle | undefined): EditBook {
+export function setStyles(
+  book: EditBook,
+  sheet: number,
+  r0: number,
+  c0: number,
+  r1: number,
+  c1: number,
+  f: (s: CellStyle | undefined, row: number, col: number) => CellStyle | undefined,
+): EditBook {
   const s = book.sheets[sheet]!;
   const grid = (s.styles ?? []).slice();
   let changed = false;
@@ -217,7 +225,7 @@ export function setStyles(book: EditBook, sheet: number, r0: number, c0: number,
     const old = grid[r] ?? [];
     let line: (CellStyle | undefined)[] | null = null;
     for (let c = c0; c <= c1; c++) {
-      const next = tidyStyle(f(old[c]));
+      const next = tidyStyle(f(old[c], r, c));
       if (styleKey(next) === styleKey(old[c])) continue;
       line ??= old.slice();
       while (line.length <= c) line.push(undefined);

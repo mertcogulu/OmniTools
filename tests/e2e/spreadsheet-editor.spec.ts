@@ -447,6 +447,57 @@ test.describe("Spreadsheet editor", () => {
     await expect(page.getByTestId("sheet-grid")).toHaveCSS("background-color", "rgb(255, 255, 255)");
   });
 
+  test("shows numbers in their formats, changes formats and decimal places, and keeps them in XLSX and ODS", async ({ page }) => {
+    await page.goto("/en/tools/spreadsheet-editor/");
+    const xlsx = writeXlsx([{ name: "Sheet1", rows: [["Share", "Sales"], ["0.256", "15300"]], styles: [[], [{ numFmt: "0.00%" }, { numFmt: '#,##0,"K"' }]] }], { numbers: true, header: false });
+    await page.getByTestId("file-input").setInputFiles({ name: "sales.xlsx", mimeType: XLSX_MIME, buffer: Buffer.from(xlsx) });
+    await expect(cell(page, "A2")).toHaveText("25.60%");
+    await expect(cell(page, "B2")).toHaveText("15K");
+    // The formula bar shows the number itself; a format the menu doesn't list shows as custom.
+    await clickCell(page, "B2");
+    await expect(page.getByTestId("sheet-formula")).toHaveValue("15300");
+    await expect(page.getByTestId("sheet-numfmt")).toHaveValue('#,##0,"K"');
+    await expect(page.getByTestId("sheet-numfmt").locator("option:checked")).toHaveText('Custom: #,##0,"K"');
+
+    await clickCell(page, "C1");
+    await page.keyboard.type("1234.5");
+    await page.keyboard.press("Enter");
+    await clickCell(page, "C1");
+    await page.getByTestId("sheet-numfmt").selectOption("#,##0.00");
+    await expect(cell(page, "C1")).toHaveText("1,234.50");
+    await page.getByTestId("sheet-more-decimals").click();
+    await expect(cell(page, "C1")).toHaveText("1,234.500");
+    await page.getByTestId("sheet-fewer-decimals").click();
+    await page.getByTestId("sheet-fewer-decimals").click();
+    await expect(cell(page, "C1")).toHaveText("1,234.5");
+    // A cell in General starts from the decimals its number shows.
+    await clickCell(page, "D1");
+    await page.keyboard.type("4.5");
+    await page.keyboard.press("Enter");
+    await clickCell(page, "D1");
+    await page.getByTestId("sheet-more-decimals").click();
+    await expect(cell(page, "D1")).toHaveText("4.50");
+    await page.getByTestId("sheet-numfmt").selectOption('"$"#,##0.00');
+    await expect(cell(page, "D1")).toHaveText("$4.50");
+    await page.getByTestId("sheet-undo").click();
+    await expect(cell(page, "D1")).toHaveText("4.50");
+    await page.getByTestId("sheet-numfmt").selectOption("");
+    await expect(cell(page, "D1")).toHaveText("4.5");
+
+    const codes = (styles: ({ numFmt?: string } | undefined)[][] | undefined) => styles?.map((row) => row.map((st) => st?.numFmt));
+    let { path } = await downloadResult(page, "sales.xlsx");
+    expect(codes(readXlsx(new Uint8Array(readFileSync(path)), { styles: true }).sheets[0]!.styles)).toEqual([
+      [undefined, undefined, "#,##0.0"],
+      ["0.00%", '#,##0,"K"'],
+    ]);
+    await page.getByTestId("sheet-format").selectOption("ods");
+    ({ path } = await downloadResult(page, "sales.ods"));
+    expect(codes(readOds(new Uint8Array(readFileSync(path)), { styles: true }).sheets[0]!.styles)).toEqual([
+      [undefined, undefined, "#,##0.0"],
+      ["0.00%", '#,##0,"K"'],
+    ]);
+  });
+
   test("has no serious accessibility problems while editing", async ({ page }) => {
     await page.goto("/en/tools/spreadsheet-editor/");
     await clickCell(page, "A1");

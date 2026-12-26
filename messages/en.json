@@ -22684,7 +22684,7 @@
         },
         {
           "q": "What about formatting?",
-          "a": "Bold, italic, underline, strikethrough, text and fill colours and alignment are shown and can be changed with the buttons above the grid (Ctrl+B, Ctrl+I and Ctrl+U too). They are read from XLSX and ODS files and saved in them, and they move with their cells when you sort or insert rows and columns. Fonts and sizes, borders, number formats, merged cells, charts, pictures and comments are not shown or saved: keep the original if you need them."
+          "a": "Bold, italic, underline, strikethrough, text and fill colours, alignment and number formats (decimal places, thousands separators, percent, currency and scientific notation) are shown and can be changed with the buttons above the grid (Ctrl+B, Ctrl+I and Ctrl+U too). They are read from XLSX and ODS files and saved in them, and they move with their cells when you sort or insert rows and columns. Fonts and sizes, borders, merged cells, charts, pictures and comments are not shown or saved, and dates are shown as year-month-day: keep the original if you need them."
         },
         {
           "q": "What if a file uses a function the editor doesn't know?",
@@ -22728,6 +22728,16 @@
         "alignCenter": "Centre",
         "alignRight": "Align right",
         "clearFormat": "Clear formatting",
+        "numberFormat": "Number format",
+        "fmtGeneral": "General",
+        "fmtNumber": "Number",
+        "fmtInteger": "Whole number",
+        "fmtPercent": "Percent",
+        "fmtCurrency": "Currency",
+        "fmtScientific": "Scientific",
+        "fmtCustom": "Custom: {code}",
+        "moreDecimals": "More decimal places",
+        "fewerDecimals": "Fewer decimal places",
         "cDarkRed": "Dark red",
         "cRed": "Red",
         "cOrange": "Orange",
@@ -22795,7 +22805,7 @@
         "fmtCsv": "CSV (.csv) — this sheet's values",
         "download": "Download",
         "limitXls": "The .xls format holds at most 65,536 rows, 256 columns and 32,767 characters per cell: anything beyond that is left out. Choose .xlsx to keep everything.",
-        "note": "Fonts, borders, number formats, merged cells, charts and comments from opened files are not kept: the editor keeps values, formulas, column widths and the formatting it can change.",
+        "note": "Fonts, borders, date formats, merged cells, charts and comments from opened files are not kept: the editor keeps values, formulas, column widths and the formatting it can change.",
         "functionsTitle": "Functions you can use ({count})",
         "functionsHelp": "Formulas start with =, for example =SUM({example}). Use commas or semicolons between arguments.",
         "defaultName": "spreadsheet"
