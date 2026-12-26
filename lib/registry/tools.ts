@@ -1272,6 +1272,8 @@ export const TOOLS: readonly ToolDefinition[] = [
   videoTool("T149", "change-video-aspect-ratio", "Proportions", ANY_TRANSCODE, SAME_VIDEO_OUT, TRANSCODE_ENGINE, ["crop-video", "resize-video", "rotate-video", "compress-video"], TRANSCODE_TESTS),
   videoTool("T142", "change-video-speed", "FastForward", ANY_TRANSCODE, SAME_VIDEO_OUT, TRANSCODE_ENGINE, ["change-video-frame-rate", "trim-video", "mute-video", "compress-video"], TRANSCODE_TESTS),
   videoTool("T141", "change-video-frame-rate", "Gauge", ANY_TRANSCODE, SAME_VIDEO_OUT, TRANSCODE_ENGINE, ["change-video-speed", "compress-video", "resize-video", "inspect-video-metadata"], TRANSCODE_TESTS),
+  videoTool("T148", "add-video-watermark", "Stamp", ANY_TRANSCODE, SAME_VIDEO_OUT, TRANSCODE_ENGINE, ["add-subtitles-to-video", "crop-video", "compress-video", "add-pdf-text-watermark"], TRANSCODE_TESTS),
+  videoTool("T147", "add-subtitles-to-video", "Captions", ANY_TRANSCODE, SAME_VIDEO_OUT, TRANSCODE_ENGINE, ["add-video-watermark", "change-video-speed", "trim-video", "compress-video"], TRANSCODE_TESTS),
   videoTool("T129", "webm-to-mp4", "ArrowRightLeft", transcodeIn(["webm", "mkv"], [".webm", ".mkv"], ["video/webm", "video/x-matroska", "video/matroska"]), { type: "file", mimeType: "video/mp4", extension: ".mp4" }, TRANSCODE_ENGINE, ["mkv-to-mp4", "mp4-to-webm", "compress-video", "inspect-video-metadata"], TRANSCODE_TESTS),
   videoTool("T130", "mp4-to-webm", "ArrowRightLeft", transcodeIn(["mp4", "mov"], [".mp4", ".m4v", ".mov"], ["video/mp4", "video/quicktime"]), { type: "file", mimeType: "video/webm", extension: ".webm" }, TRANSCODE_ENGINE, ["webm-to-mp4", "mp4-to-mkv", "compress-video", "inspect-video-metadata"], TRANSCODE_TESTS),
   {

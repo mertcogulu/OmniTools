@@ -10,6 +10,7 @@ import { readIso, readMkv, type Left, type Source } from "../remux/cross";
 import { demuxIso, RemuxError } from "../remux/iso-demux";
 import { demuxMkv } from "../remux/mkv";
 import { writeMkv, writeMp4, type Frame, type Track } from "../remux/tracks";
+import { cueText, drawCue, drawMark, type Cue, type Mark, type SubtitleStyle } from "./paint";
 import { TimeStretcher } from "./stretch";
 import { candidates, drawMatrix, geometry, padded, untouched, videoBitrate, type Crop, type Family, type Geometry, type Quality } from "./choose";
 
@@ -43,6 +44,10 @@ export interface TranscodeOptions {
   frameRate?: number | null;
   /** Leave the sound out. */
   mute?: boolean;
+  /** Drawn over every frame. */
+  watermark?: Mark | null;
+  /** Burned into the picture, timed in the source's seconds. */
+  subtitles?: { cues: Cue[]; style: SubtitleStyle } | null;
   keepTags: boolean;
 }
 
@@ -181,7 +186,7 @@ async function videoDecoderConfig(t: Track): Promise<VideoDecoderConfig | null> 
 }
 
 /** Decodes, edits and encodes the picture. */
-async function encodeVideo(read: ReadAt, t: Track, decoderConfig: VideoDecoderConfig, g: Geometry, enc: { family: Family; config: VideoEncoderConfig }, timing: { speed: number; fps: number | null }, progress: (n: number) => void): Promise<Track> {
+async function encodeVideo(read: ReadAt, t: Track, decoderConfig: VideoDecoderConfig, g: Geometry, enc: { family: Family; config: VideoEncoderConfig }, timing: { speed: number; fps: number | null }, paint: Paint | null, progress: (n: number) => void): Promise<Track> {
   const frames = t.frames;
   const first = frames.findIndex((f) => f.key);
   if (first < 0) throw new RemuxError("damaged", "no keyframe");
@@ -218,7 +223,7 @@ async function encodeVideo(read: ReadAt, t: Track, decoderConfig: VideoDecoderCo
   });
   encoder.configure(enc.config);
 
-  const direct = untouched(g, t.width, t.height);
+  const direct = untouched(g, t.width, t.height) && !paint;
   const canvas = direct ? null : new OffscreenCanvas(g.width, g.height);
   const ctx = canvas?.getContext("2d", { alpha: false }) ?? null;
   if (!direct && !ctx) throw new RemuxError("not_supported", "canvas");
@@ -254,6 +259,7 @@ async function encodeVideo(read: ReadAt, t: Track, decoderConfig: VideoDecoderCo
         ctx.setTransform(...m);
         ctx.imageSmoothingQuality = "high";
         ctx.drawImage(frame, 0, 0, g.shownWidth, g.shownHeight);
+        paint?.(ctx, ts / 1e6);
         out = new VideoFrame(canvas, { timestamp: ts, duration: frame.duration ?? undefined });
         frame.close();
       }
@@ -567,6 +573,27 @@ async function encodeAudio(read: ReadAt, t: Track, want: "aac" | "opus", speed: 
   };
 }
 
+/** Draws over a frame already in the output canvas; `t` is the source time in seconds. */
+type Paint = (ctx: OffscreenCanvasRenderingContext2D, t: number) => void;
+
+async function painter(o: TranscodeOptions, g: Geometry): Promise<Paint | null> {
+  const mark = o.watermark ?? null;
+  const subs = o.subtitles?.cues.length ? o.subtitles : null;
+  if (!mark && !subs) return null;
+  let picture: ImageBitmap | null = null;
+  if (mark?.kind === "image") {
+    try {
+      picture = await createImageBitmap(mark.image);
+    } catch {
+      throw new RemuxError("not_supported", "image");
+    }
+  }
+  return (ctx, t) => {
+    if (subs) drawCue(ctx, g.width, g.height, cueText(subs.cues, t), subs.style);
+    if (mark) drawMark(ctx, g.width, g.height, mark, picture);
+  };
+}
+
 export async function transcode(file: Blob, o: TranscodeOptions, progress?: Progress): Promise<TranscodeResult> {
   if (!webCodecsAvailable()) throw new RemuxError("not_supported", "webcodecs");
   const head = new Uint8Array(await file.slice(0, 64).arrayBuffer());
@@ -615,7 +642,8 @@ export async function transcode(file: Blob, o: TranscodeOptions, progress?: Prog
   const sourceRate = span > 0 ? ((bytes * 8) / (span + (step || 1 / fps))) * ((g.width * g.height) / Math.max(1, shownWidth * shownHeight)) * (shownFps / fps) : 0;
   const codecHead = video.decode?.codec.split(".")[0] ?? "";
   const holds = o.target === "mp4" ? !!video.mp4 : o.target === "webm" ? !!video.mkv && WEBM_VIDEO.includes(video.mkv.codec) : !!video.mkv;
-  const asIs = o.quality === "keep" && holds && untouched(g, video.width, video.height) && rotation === 0 && !retimed;
+  const paint = await painter(o, g);
+  const asIs = o.quality === "keep" && holds && untouched(g, video.width, video.height) && rotation === 0 && !retimed && !paint;
   let enc: Awaited<ReturnType<typeof pickEncoder>> = null;
   let copyVideo = asIs && !!o.copyVideo?.includes(codecHead);
   if (!copyVideo) {
@@ -666,7 +694,7 @@ export async function transcode(file: Blob, o: TranscodeOptions, progress?: Prog
     const decoderConfig = await videoDecoderConfig(video);
     if (!decoderConfig) throw new RemuxError("codec", nameOf(video));
     if (!enc) throw new RemuxError("not_supported", "encoder");
-    outVideo = await encodeVideo(read, video, decoderConfig, g, enc, { speed, fps: outFps }, () => tick(1));
+    outVideo = await encodeVideo(read, video, decoderConfig, g, enc, { speed, fps: outFps }, paint, () => tick(1));
     videoCodec = FAMILY_NAME[enc.family];
   }
   const outAudio: Track[] = [];

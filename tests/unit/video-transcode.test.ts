@@ -7,7 +7,9 @@ import { readIso, readMkv } from "@/tools/video/remux/cross";
 import { demuxIso, presentation } from "@/tools/video/remux/iso-demux";
 import { demuxMkv } from "@/tools/video/remux/mkv";
 import { writeMkv, writeMp4, type Frame, type Track } from "@/tools/video/remux/tracks";
+import { cueText, place, wrap } from "@/tools/video/transcode/paint";
 import { TimeStretcher } from "@/tools/video/transcode/stretch";
+import { parseSubtitles } from "@/tools/video/transcode/subtitles";
 import { avcLevel, candidates, drawMatrix, geometry, padded, untouched, videoBitrate, vp9Level } from "@/tools/video/transcode/choose";
 
 const bytes = (name: string) => new Uint8Array(readFileSync(`tests/fixtures/video/${name}`));
@@ -232,5 +234,43 @@ describe("Changing the speed of sound without changing its pitch", () => {
     expect(rms(l)).toBeCloseTo(0.5 / Math.SQRT2, 2);
     // No fade in at the start.
     expect(Math.abs(l[12] - 0.5 * Math.sin((2 * Math.PI * 440 * 12) / rate))).toBeLessThan(1e-6);
+  });
+});
+
+describe("Subtitles and watermarks", () => {
+  it("reads SubRip with styling tags, entities and a byte-order mark", () => {
+    const srt = "\ufeff1\r\n00:00:01,500 --> 00:00:03,000\r\n<i>Hello</i> &amp; welcome\r\n{\\an8}second line\r\n\r\n2\r\n00:01:02,250 --> 00:01:04,000\r\nMerhaba dünya\r\n\r\n3\r\n00:00:05,000 --> 00:00:04,000\r\nbackwards, dropped\r\n";
+    expect(parseSubtitles(srt)).toEqual([
+      { start: 1.5, end: 3, text: "Hello & welcome\nsecond line" },
+      { start: 62.25, end: 64, text: "Merhaba dünya" },
+    ]);
+  });
+
+  it("reads WebVTT with short times, cue settings, identifiers and notes", () => {
+    const vtt = "WEBVTT - demo\n\nNOTE made by hand\n\nintro\n00:01.000 --> 00:02.500 align:start line:10%\n<v Ana>Привет</v>\n\n01:00:00.000 --> 01:00:01.000\n<c.yellow>late</c> &#x1F600;\n";
+    expect(parseSubtitles(vtt)).toEqual([
+      { start: 1, end: 2.5, text: "Привет" },
+      { start: 3600, end: 3601, text: "late 😀" },
+    ]);
+    expect(parseSubtitles("not subtitles at all")).toEqual([]);
+  });
+
+  it("shows every cue running at a moment, and wraps long lines", () => {
+    const cues = [{ start: 0, end: 2, text: "a" }, { start: 1, end: 3, text: "b" }];
+    expect(cueText(cues, 0.5)).toBe("a");
+    expect(cueText(cues, 1.5)).toBe("a\nb");
+    expect(cueText(cues, 2)).toBe("b");
+    expect(cueText(cues, 3)).toBe("");
+    const ctx = { measureText: (t: string) => ({ width: t.length * 10 }) } as unknown as CanvasRenderingContext2D;
+    expect(wrap(ctx, "one two three four", 100)).toEqual(["one two", "three four"]);
+    expect(wrap(ctx, "short\nsupercalifragilistic", 100)).toEqual(["short", "supercalifragilistic"]);
+  });
+
+  it("places a watermark in each of the nine spots, inside the margin", () => {
+    expect(place("tl", 1000, 500, 100, 50, 20)).toEqual({ x: 20, y: 20 });
+    expect(place("mc", 1000, 500, 100, 50, 20)).toEqual({ x: 450, y: 225 });
+    expect(place("br", 1000, 500, 100, 50, 20)).toEqual({ x: 880, y: 430 });
+    expect(place("tc", 1000, 500, 100, 50, 20)).toEqual({ x: 450, y: 20 });
+    expect(place("ml", 1000, 500, 100, 50, 20)).toEqual({ x: 20, y: 225 });
   });
 });

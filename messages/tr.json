@@ -1435,7 +1435,8 @@
       "errors": {
         "encoder": "Bu tarayıcı, bu dosya türünün taşıyabildiği bir biçimde video kodlayamıyor.",
         "codec": "Bu tarayıcı videonun biçimini ({codec}) çözemiyor.",
-        "damaged": "Video sonuna kadar çözülemedi. Hasarlı olabilir ya da bu tarayıcı onu işleyemiyor."
+        "damaged": "Video sonuna kadar çözülemedi. Hasarlı olabilir ya da bu tarayıcı onu işleyemiyor.",
+        "image": "Bu görsel okunamadı. PNG, JPEG veya WebP bir dosya kullanın."
       },
       "soundRemoved": "Ses çıkarıldı.",
       "frameRate": "Kare hızı: {fps} fps."
@@ -24364,6 +24365,146 @@
         "rateOption": "{fps} fps",
         "lower": "Daha az kare, daha küçük dosya",
         "higher": "Kareler tekrarlanır; daha akıcı olmaz"
+      }
+    },
+    "add-video-watermark": {
+      "name": "Videoya Filigran Ekle",
+      "short": "Videoya adınızı, telif satırını veya logonuzu seçtiğiniz boyut, saydamlık ve köşede ekleyin.",
+      "metaTitle": "Videoya Filigran Ekle — MP4, MOV ve WebM'e yazı veya logo, ücretsiz ve gizli",
+      "metaDescription": "MP4, MOV, WebM ve MKV videolara tarayıcınızda yazı veya logo filigranı ekleyin: boyutu, saydamlığı ve konumu seçin, önizlemede görün. Yükleme yok, bizim filigranımız yok.",
+      "keywords": [
+        "videoya filigran ekleme",
+        "video filigranı",
+        "videoya logo ekleme",
+        "videoya yazı ekleme",
+        "video telif yazısı"
+      ],
+      "howTo": [
+        "Bir video seçin.",
+        "Yazıyı girin veya bir logo seçin, ardından boyutu, saydamlığı ve köşeyi belirleyin. Önizleme sonucu gösterir.",
+        "Filigranı ekleyin ve yeni videoyu indirin."
+      ],
+      "faq": [
+        {
+          "q": "Videom yükleniyor mu?",
+          "a": "Hayır. Videoyu tarayıcınız kendi yerleşik video kodlayıcılarıyla cihazınızda çözer ve yeniden kodlar; hiçbir şey bir yere gönderilmez ve sayfa yüklendikten sonra çevrimdışı da çalışır."
+        },
+        {
+          "q": "Kendi logomu kullanabilir miyim?",
+          "a": "Evet. PNG, JPEG veya WebP bir görsel seçin. Arka planı saydam bir PNG en iyi görünür; genişliği videonun genişliğine oranla ayarlanır, böylece her çözünürlüğe uyar."
+        },
+        {
+          "q": "Tulyra kendi filigranını ekler mi?",
+          "a": "Hayır. Yalnızca sizin seçtiğiniz çizilir; araç ücretsizdir ve bizden hiçbir işaret eklenmez."
+        },
+        {
+          "q": "Filigran sonradan kaldırılabilir mi?",
+          "a": "Kolay değil: her karenin bir parçası olur. Temiz bir kopyaya ihtiyaç duyabilirseniz orijinali saklayın."
+        },
+        {
+          "q": "Sonuç hangi biçimde olur?",
+          "a": "Aynı tür dosya: MP4 ve MOV, H.264 görüntülü MP4 olur; WebM, VP9 ile WebM kalır; MKV, MKV kalır. Biçim izin verdiğinde ses değiştirilmeden kopyalanır."
+        }
+      ],
+      "ui": {
+        "hint": "Bir MP4, MOV, WebM veya MKV video; cihazınızda işlenir.",
+        "wrongContainer": "Bu bir MP4, MOV, WebM veya MKV video değil.",
+        "run": "Filigran ekle",
+        "kind": "Filigran",
+        "kinds": {
+          "text": "Yazı",
+          "image": "Görsel veya logo"
+        },
+        "text": "Yazı",
+        "textPlaceholder": "© Adınız",
+        "chooseImage": "Görsel seç",
+        "imageHint": "PNG, JPEG veya WebP; saydam bir PNG en iyi görünür.",
+        "size": "Boyut",
+        "sizes": {
+          "small": "Küçük",
+          "medium": "Orta",
+          "large": "Büyük"
+        },
+        "colour": "Renk",
+        "colours": {
+          "white": "Beyaz",
+          "black": "Siyah"
+        },
+        "opacity": "Saydamlık: %{percent}",
+        "spot": "Konum",
+        "spots": {
+          "tl": "Sol üst",
+          "tc": "Üst orta",
+          "tr": "Sağ üst",
+          "ml": "Sol orta",
+          "mc": "Orta",
+          "mr": "Sağ orta",
+          "bl": "Sol alt",
+          "bc": "Alt orta",
+          "br": "Sağ alt"
+        },
+        "preview": "Filigranın bir karedeki önizlemesi"
+      }
+    },
+    "add-subtitles-to-video": {
+      "name": "Videoya Altyazı Ekle",
+      "short": "SRT veya WebVTT altyazıları videoya gömün; her oynatıcıda ve her sitede görünsün.",
+      "metaTitle": "Videoya Altyazı Ekle — SRT veya VTT'yi MP4, MOV ve WebM'e göm, ücretsiz ve gizli",
+      "metaDescription": "SRT ve WebVTT altyazıları MP4, MOV, WebM ve MKV videolara tarayıcınızda gömün: siyah dış çizgili beyaz yazı, seçtiğiniz boyut ve konum, önce önizleme. Hiçbir şey yüklenmez.",
+      "keywords": [
+        "videoya altyazı ekleme",
+        "altyazı gömme",
+        "kalıcı altyazı",
+        "srt'yi videoya ekle",
+        "videoya yazı altyazı"
+      ],
+      "howTo": [
+        "Bir video seçin.",
+        "Altyazı dosyasını (.srt veya .vtt) seçin, boyutu ve konumu belirleyin; önizleme ilk satırı gösterir.",
+        "Altyazıları ekleyin ve yeni videoyu indirin."
+      ],
+      "faq": [
+        {
+          "q": "Videom yükleniyor mu?",
+          "a": "Hayır. Videoyu tarayıcınız kendi yerleşik video kodlayıcılarıyla cihazınızda çözer ve yeniden kodlar; hiçbir şey bir yere gönderilmez ve sayfa yüklendikten sonra çevrimdışı da çalışır."
+        },
+        {
+          "q": "İzleyiciler altyazıyı kapatabilir mi?",
+          "a": "Hayır. Altyazılar görüntüye çizilir (\"gömülür\"); sosyal siteler ve altyazı desteği olmayan oynatıcılar için gereken budur. Altyazısız bir sürüm için orijinali saklayın."
+        },
+        {
+          "q": "Hangi altyazı dosyaları çalışır?",
+          "a": "SubRip (.srt) ve WebVTT (.vtt). İtalik ve renk gibi biçimler atılır; satır sonları korunur, uzun satırlar görüntüye sığacak şekilde kaydırılır."
+        },
+        {
+          "q": "Altyazılar videonun zamanlamasına uymalı mı?",
+          "a": "Evet: her satır videoda başlangıç ve bitiş zamanı arasında görünür. Videonun başka bir kurgusu için yapılmış altyazılar kayık olur."
+        },
+        {
+          "q": "Sonuç hangi biçimde olur?",
+          "a": "Aynı tür dosya: MP4 ve MOV, H.264 görüntülü MP4 olur; WebM, VP9 ile WebM kalır; MKV, MKV kalır. Biçim izin verdiğinde ses değiştirilmeden kopyalanır."
+        }
+      ],
+      "ui": {
+        "hint": "Bir MP4, MOV, WebM veya MKV video; cihazınızda işlenir.",
+        "wrongContainer": "Bu bir MP4, MOV, WebM veya MKV video değil.",
+        "run": "Altyazı ekle",
+        "chooseSubtitles": "Altyazı seç (.srt, .vtt)",
+        "subtitlesHint": "Bu videoya göre zamanlanmış SubRip (.srt) veya WebVTT (.vtt).",
+        "loaded": "{count} satır, {first} ile {last} arası.",
+        "noCues": "Bu dosyada altyazı satırı bulunamadı. Bir .srt veya .vtt dosyası seçin.",
+        "size": "Yazı boyutu",
+        "sizes": {
+          "small": "Küçük",
+          "medium": "Orta",
+          "large": "Büyük"
+        },
+        "spot": "Konum",
+        "spots": {
+          "bottom": "Altta",
+          "top": "Üstte"
+        },
+        "preview": "İlk altyazı satırının karesindeki önizlemesi"
       }
     }
   }

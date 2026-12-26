@@ -1435,7 +1435,8 @@
       "errors": {
         "encoder": "This browser can't encode video in a format this type of file can hold.",
         "codec": "This browser can't decode the video's format ({codec}).",
-        "damaged": "The video couldn't be decoded to the end. It may be damaged, or this browser can't handle it."
+        "damaged": "The video couldn't be decoded to the end. It may be damaged, or this browser can't handle it.",
+        "image": "This image couldn't be read. Use a PNG, JPEG or WebP file."
       },
       "soundRemoved": "The sound was left out.",
       "frameRate": "Frame rate: {fps} fps."
@@ -24364,6 +24365,146 @@
         "rateOption": "{fps} fps",
         "lower": "Fewer frames, smaller file",
         "higher": "Frames repeat; not smoother"
+      }
+    },
+    "add-video-watermark": {
+      "name": "Add Watermark to Video",
+      "short": "Put your name, a copyright line or a logo on a video, with the size, opacity and corner you choose.",
+      "metaTitle": "Add Watermark to Video — text or logo on MP4, MOV and WebM, free and private",
+      "metaDescription": "Add a text or logo watermark to MP4, MOV, WebM and MKV videos in your browser: pick size, opacity and position, see it on a preview. No upload, no watermark of ours.",
+      "keywords": [
+        "add watermark to video",
+        "video watermark",
+        "add logo to video",
+        "put text on video",
+        "copyright video"
+      ],
+      "howTo": [
+        "Choose a video.",
+        "Type the text or choose a logo, then pick size, opacity and corner. The preview shows the result.",
+        "Add the watermark and download the new video."
+      ],
+      "faq": [
+        {
+          "q": "Is my video uploaded?",
+          "a": "No. Your browser decodes and encodes the video on your device with its built-in video codecs; nothing is sent anywhere and the page works offline once loaded."
+        },
+        {
+          "q": "Can I use my logo?",
+          "a": "Yes. Choose a PNG, JPEG or WebP image. A PNG with a transparent background looks best; its width is set as a share of the video's width, so it fits any resolution."
+        },
+        {
+          "q": "Does Tulyra add its own watermark?",
+          "a": "No. Only what you choose is drawn; the tool is free with no mark of ours."
+        },
+        {
+          "q": "Can the watermark be removed later?",
+          "a": "Not easily: it becomes part of every frame. Keep your original if you might need a clean copy."
+        },
+        {
+          "q": "Which format is the result?",
+          "a": "The same kind of file: MP4 and MOV become MP4 with H.264 picture, WebM stays WebM with VP9 and MKV stays MKV. The sound is copied unchanged where the format allows."
+        }
+      ],
+      "ui": {
+        "hint": "One MP4, MOV, WebM or MKV video; processed on your device.",
+        "wrongContainer": "This isn't an MP4, MOV, WebM or MKV video.",
+        "run": "Add watermark",
+        "kind": "Watermark",
+        "kinds": {
+          "text": "Text",
+          "image": "Image or logo"
+        },
+        "text": "Text",
+        "textPlaceholder": "© Your name",
+        "chooseImage": "Choose image",
+        "imageHint": "PNG, JPEG or WebP; a transparent PNG looks best.",
+        "size": "Size",
+        "sizes": {
+          "small": "Small",
+          "medium": "Medium",
+          "large": "Large"
+        },
+        "colour": "Colour",
+        "colours": {
+          "white": "White",
+          "black": "Black"
+        },
+        "opacity": "Opacity: {percent}%",
+        "spot": "Position",
+        "spots": {
+          "tl": "Top left",
+          "tc": "Top centre",
+          "tr": "Top right",
+          "ml": "Middle left",
+          "mc": "Centre",
+          "mr": "Middle right",
+          "bl": "Bottom left",
+          "bc": "Bottom centre",
+          "br": "Bottom right"
+        },
+        "preview": "Preview of the watermark on a frame"
+      }
+    },
+    "add-subtitles-to-video": {
+      "name": "Add Subtitles to Video",
+      "short": "Burn SRT or WebVTT subtitles into a video, so they show in every player and on every site.",
+      "metaTitle": "Add Subtitles to Video — burn SRT or VTT into MP4, MOV and WebM, free and private",
+      "metaDescription": "Burn SRT and WebVTT subtitles into MP4, MOV, WebM and MKV videos in your browser: white text with a black outline, size and position of your choice, previewed first. Nothing is uploaded.",
+      "keywords": [
+        "add subtitles to video",
+        "burn subtitles",
+        "hardcode subtitles",
+        "srt to video",
+        "add captions to video"
+      ],
+      "howTo": [
+        "Choose a video.",
+        "Choose the subtitle file (.srt or .vtt) and pick the size and position; the preview shows the first line.",
+        "Add the subtitles and download the new video."
+      ],
+      "faq": [
+        {
+          "q": "Is my video uploaded?",
+          "a": "No. Your browser decodes and encodes the video on your device with its built-in video codecs; nothing is sent anywhere and the page works offline once loaded."
+        },
+        {
+          "q": "Can viewers turn the subtitles off?",
+          "a": "No. They are drawn into the picture (\"burned in\"), which is what social sites and players without subtitle support need. Keep your original for a version without them."
+        },
+        {
+          "q": "Which subtitle files work?",
+          "a": "SubRip (.srt) and WebVTT (.vtt). Styling such as italics and colours is dropped; line breaks are kept, and long lines wrap to fit the picture."
+        },
+        {
+          "q": "Do the subtitles have to match the video's timing?",
+          "a": "Yes: each line shows from its start to its end time in the video. Subtitles made for a different cut of the video will be off."
+        },
+        {
+          "q": "Which format is the result?",
+          "a": "The same kind of file: MP4 and MOV become MP4 with H.264 picture, WebM stays WebM with VP9 and MKV stays MKV. The sound is copied unchanged where the format allows."
+        }
+      ],
+      "ui": {
+        "hint": "One MP4, MOV, WebM or MKV video; processed on your device.",
+        "wrongContainer": "This isn't an MP4, MOV, WebM or MKV video.",
+        "run": "Add subtitles",
+        "chooseSubtitles": "Choose subtitles (.srt, .vtt)",
+        "subtitlesHint": "SubRip (.srt) or WebVTT (.vtt), timed to this video.",
+        "loaded": "Subtitle lines: {count}, from {first} to {last}.",
+        "noCues": "No subtitle lines were found in this file. Choose an .srt or .vtt file.",
+        "size": "Text size",
+        "sizes": {
+          "small": "Small",
+          "medium": "Medium",
+          "large": "Large"
+        },
+        "spot": "Position",
+        "spots": {
+          "bottom": "Bottom",
+          "top": "Top"
+        },
+        "preview": "Preview of the first subtitle line on its frame"
       }
     }
   }

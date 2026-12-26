@@ -2,12 +2,12 @@
 
 /**
  * Video tools that encode the picture again: compress, resize, flip, crop, aspect ratio, speed,
- * frame rate, WebM to MP4 and MP4 to WebM.
+ * frame rate, watermark, burned-in subtitles, WebM to MP4 and MP4 to WebM.
  * The engine (tools/video/transcode) decodes and encodes with WebCodecs in a worker; sound the
  * target can hold is copied unchanged.
  */
-import { ArrowRightLeft, Crop, Download, FastForward, FlipHorizontal2, Gauge, LoaderCircle, Minimize2, Proportions, Scaling, Square } from "lucide-react";
-import { useEffect, useId, useRef, useState } from "react";
+import { ArrowRightLeft, Captions, Crop, Download, FastForward, FlipHorizontal2, Gauge, LoaderCircle, Minimize2, Proportions, Scaling, Square, Stamp, Upload } from "lucide-react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { useI18n } from "@/components/layout/I18nProvider";
 import { format, formatBytes } from "@/lib/i18n/format";
 import type { Messages } from "@/lib/i18n/messages";
@@ -22,6 +22,8 @@ import type { VideoInfo } from "./container";
 import type { RemuxCode } from "./remux/worker-api";
 import { ErrorLine, stemOf, useObjectUrl, useVideoFile, VideoPicker } from "./shared";
 import type { Target, TranscodeOptions } from "./transcode/engine";
+import { cueText, drawCue, drawMark, type Cue, type Mark, type Spot, type SubtitleStyle } from "./transcode/paint";
+import { parseSubtitles } from "./transcode/subtitles";
 import type { TranscodeMethods } from "./transcode/worker-api";
 
 type M = TranscodeMethods;
@@ -97,6 +99,7 @@ function useTranscodeTool(slug: string, input: FileInputSpec) {
   const messageFor = (code: RemuxCode, detail?: string) => {
     if (code === "not_supported" && detail === "encoder") return t.errors.encoder;
     if (code === "not_supported" && (detail === "webcodecs" || detail === "canvas")) return t.unsupported;
+    if (code === "not_supported" && detail === "image") return t.errors.image;
     if (code === "codec") return format(t.errors.codec, { codec: detail ?? "?" });
     if (code === "damaged") return t.errors.damaged;
     return common.remux.errors[code];
@@ -131,7 +134,7 @@ function useTranscodeTool(slug: string, input: FileInputSpec) {
     }
   }
 
-  return { state, supported, busy, error, note, result, keepTags, setKeepTags, heading, run, stop: () => abort.current?.abort() };
+  return { state, common, supported, busy, error, note, result, keepTags, setKeepTags, heading, run, stop: () => abort.current?.abort() };
 }
 type Tool = ReturnType<typeof useTranscodeTool>;
 
@@ -589,6 +592,193 @@ export function FrameRateVideoTool({ slug, input, messages }: ToolUiProps<FileIn
         disabled={!!tool.busy}
         options={options.map((r) => ({ value: String(r), label: format(ui.rateOption, { fps: r.toLocaleString(locale) }), hint: now ? (r < now ? ui.lower : ui.higher) : undefined }))}
       />
+    </Shell>
+  );
+}
+
+/**
+ * The chosen video's frame at `at` seconds with `draw` painted over it, at the output's size:
+ * the same drawing code the encoder uses, so what is shown is what comes out.
+ */
+function PaintedPreview({ file, size, at, draw, label }: { file: File; size: { width: number; height: number }; at: number; draw: (ctx: CanvasRenderingContext2D, width: number, height: number) => void; label: string }) {
+  const url = useObjectUrl(file);
+  const video = useRef<HTMLVideoElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const W = evenSide(size.width);
+  const H = evenSide(size.height);
+  useEffect(() => {
+    const v = video.current;
+    const c = canvas.current;
+    const ctx = c?.getContext("2d");
+    if (!c || !ctx) return;
+    const paint = () => {
+      ctx.fillStyle = "#000";
+      ctx.fillRect(0, 0, W, H);
+      if (v && v.readyState >= 2) ctx.drawImage(v, 0, 0, W, H);
+      draw(ctx, W, H);
+    };
+    paint();
+    if (!v) return;
+    const seek = () => {
+      if (Math.abs(v.currentTime - at) > 0.01) v.currentTime = at;
+      else paint();
+    };
+    if (v.readyState >= 1) seek();
+    v.addEventListener("loadeddata", seek);
+    v.addEventListener("seeked", paint);
+    return () => {
+      v.removeEventListener("loadeddata", seek);
+      v.removeEventListener("seeked", paint);
+    };
+  }, [url, at, draw, W, H]);
+  return (
+    <div className="bg-surface-2 flex justify-center rounded-xl p-3">
+      {url && <video ref={video} src={url} muted playsInline preload="auto" className="hidden" aria-hidden="true" />}
+      <canvas ref={canvas} width={W} height={H} role="img" aria-label={label} className="block bg-black" style={{ width: `calc(40vh * ${W / H})`, maxWidth: "100%", aspectRatio: `${W} / ${H}` }} data-testid="overlay-preview" />
+    </div>
+  );
+}
+
+const SPOTS: Spot[] = ["tl", "tc", "tr", "ml", "mc", "mr", "bl", "bc", "br"];
+
+function SpotPicker({ legend, value, onChange, names, disabled }: { legend: string; value: Spot; onChange: (s: Spot) => void; names: Record<Spot, string>; disabled?: boolean }) {
+  return (
+    <fieldset className="space-y-2">
+      <legend className="text-sm font-medium">{legend}</legend>
+      <div className="grid w-fit grid-cols-3 gap-1.5">
+        {SPOTS.map((s) => (
+          <label key={s} title={names[s]} className={`flex size-9 cursor-pointer items-center justify-center rounded-md border ${value === s ? "border-[var(--color-accent)] bg-[var(--color-accent)]" : "border-[var(--color-border)]"}`}>
+            <input type="radio" name="spot" className="sr-only" checked={value === s} onChange={() => onChange(s)} disabled={disabled} aria-label={names[s]} data-testid={`spot-${s}`} />
+            <span aria-hidden="true" className={`size-2 rounded-full ${value === s ? "bg-white" : "bg-[var(--color-muted)]"}`} />
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
+
+/** A second file (an image or subtitles) picked with a plain button. */
+function SidePicker({ label, accept, file, onPick, disabled, testId }: { label: string; accept: string; file: File | null; onPick: (f: File) => void; disabled?: boolean; testId: string }) {
+  const id = useId();
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <label htmlFor={id} className={`btn btn-secondary min-h-10 ${disabled ? "pointer-events-none opacity-60" : "cursor-pointer"}`}>
+        <Upload size={16} aria-hidden="true" /> {label}
+      </label>
+      <input id={id} type="file" accept={accept} className="sr-only" disabled={disabled} onChange={(e) => e.target.files?.[0] && onPick(e.target.files[0])} data-testid={testId} />
+      {file && <span className="text-muted text-sm">{file.name}</span>}
+    </div>
+  );
+}
+
+const MARK_SIZES = { text: { small: 0.04, medium: 0.06, large: 0.09 }, image: { small: 0.12, medium: 0.2, large: 0.3 } } as const;
+type SizeId = "small" | "medium" | "large";
+
+type MarkUi = Messages["tools"]["add-video-watermark"]["ui"];
+export function WatermarkVideoTool({ slug, input, messages }: ToolUiProps<FileInputSpec>) {
+  const ui = (messages as { ui: MarkUi }).ui;
+  const tool = useTranscodeTool(slug, input);
+  const id = useId();
+  const [kind, setKind] = useState<"text" | "image">("text");
+  const [text, setText] = useState("");
+  const [size, setSize] = useState<SizeId>("medium");
+  const [colour, setColour] = useState<"white" | "black">("white");
+  const [opacity, setOpacity] = useState(80);
+  const [spot, setSpot] = useState<Spot>("br");
+  const [image, setImage] = useState<{ file: File; bitmap: ImageBitmap } | null>(null);
+  const [imageError, setImageError] = useState(false);
+  const { file, info } = tool.state;
+  const shown = info && shownSize(info);
+  const target = info ? SAME[info.container] : "mp4";
+  const mark = useMemo<Mark | null>(
+    () => (kind === "text" ? (text.trim() ? { kind: "text", text: text.trim(), size: MARK_SIZES.text[size], colour, opacity: opacity / 100, spot } : null) : image ? { kind: "image", image: image.file, size: MARK_SIZES.image[size], opacity: opacity / 100, spot } : null),
+    [kind, text, size, colour, opacity, spot, image],
+  );
+  const draw = useCallback((ctx: CanvasRenderingContext2D, w: number, h: number) => void (mark && drawMark(ctx, w, h, mark, mark.kind === "image" ? (image?.bitmap ?? null) : null)), [mark, image]);
+  async function pickImage(f: File) {
+    setImageError(false);
+    try {
+      const bitmap = await createImageBitmap(f);
+      setImage({ file: f, bitmap });
+    } catch {
+      setImage(null);
+      setImageError(true);
+    }
+  }
+  return (
+    <Shell tool={tool} input={input} hint={ui.hint} wrong={ui.wrongContainer} run={ui.run} icon={Stamp} ready={!!mark} onRun={() => mark && void tool.run({ target, video: FAMILIES[target], quality: "keep", watermark: mark }, "-watermarked")}>
+      <Choice legend={ui.kind} name="mark-kind" value={kind} onChange={setKind} disabled={!!tool.busy} options={[{ value: "text", label: ui.kinds.text }, { value: "image", label: ui.kinds.image }]} />
+      {kind === "text" ? (
+        <div className="space-y-1">
+          <label htmlFor={`${id}-text`} className="block text-sm font-medium">
+            {ui.text}
+          </label>
+          <input id={`${id}-text`} className="input max-w-md" value={text} maxLength={120} placeholder={ui.textPlaceholder} onChange={(e) => setText(e.target.value)} disabled={!!tool.busy} data-testid="mark-text" />
+        </div>
+      ) : (
+        <div className="space-y-1">
+          <SidePicker label={ui.chooseImage} accept="image/png,image/jpeg,image/webp" file={image?.file ?? null} onPick={(f) => void pickImage(f)} disabled={!!tool.busy} testId="mark-image" />
+          <p className="text-muted text-xs">{ui.imageHint}</p>
+          {imageError && <ErrorLine text={tool.common.transcode.errors.image} testId="mark-image-error" />}
+        </div>
+      )}
+      <Choice legend={ui.size} name="mark-size" value={size} onChange={setSize} disabled={!!tool.busy} options={(["small", "medium", "large"] as const).map((s) => ({ value: s, label: ui.sizes[s] }))} />
+      {kind === "text" && <Choice legend={ui.colour} name="mark-colour" value={colour} onChange={setColour} disabled={!!tool.busy} options={[{ value: "white", label: ui.colours.white }, { value: "black", label: ui.colours.black }]} />}
+      <div className="space-y-1">
+        <label htmlFor={`${id}-opacity`} className="block text-sm font-medium">
+          {format(ui.opacity, { percent: opacity })}
+        </label>
+        <input id={`${id}-opacity`} type="range" min={10} max={100} step={5} value={opacity} onChange={(e) => setOpacity(Number(e.target.value))} disabled={!!tool.busy} className="w-full max-w-xs accent-[var(--color-accent)]" data-testid="mark-opacity" />
+      </div>
+      <SpotPicker legend={ui.spot} value={spot} onChange={setSpot} names={ui.spots} disabled={!!tool.busy} />
+      {file && shown && <PaintedPreview file={file} size={shown} at={Math.min(1, (info?.duration ?? 0) / 2)} draw={draw} label={ui.preview} />}
+    </Shell>
+  );
+}
+
+const SUB_SIZES = { small: 0.045, medium: 0.06, large: 0.075 } as const;
+
+type SubsUi = Messages["tools"]["add-subtitles-to-video"]["ui"];
+export function SubtitlesVideoTool({ slug, input, messages }: ToolUiProps<FileInputSpec>) {
+  const ui = (messages as { ui: SubsUi }).ui;
+  const tool = useTranscodeTool(slug, input);
+  const [subs, setSubs] = useState<{ file: File; cues: Cue[] } | null>(null);
+  const [subsError, setSubsError] = useState(false);
+  const [size, setSize] = useState<SizeId>("medium");
+  const [where, setWhere] = useState<"bottom" | "top">("bottom");
+  const { file, info } = tool.state;
+  const shown = info && shownSize(info);
+  const target = info ? SAME[info.container] : "mp4";
+  const style: SubtitleStyle = { size: SUB_SIZES[size], spot: where };
+  const cues = useMemo(() => subs?.cues ?? [], [subs]);
+  const first = cues[0];
+  const at = first ? (first.start + first.end) / 2 : 0;
+  const draw = useCallback((ctx: CanvasRenderingContext2D, w: number, h: number) => drawCue(ctx, w, h, first ? cueText(cues, at) : "", { size: SUB_SIZES[size], spot: where }), [cues, first, at, size, where]);
+  async function pick(f: File) {
+    setSubsError(false);
+    const parsed = f.size <= 8 * 1024 * 1024 ? parseSubtitles(await f.text()) : [];
+    if (parsed.length) setSubs({ file: f, cues: parsed });
+    else {
+      setSubs(null);
+      setSubsError(true);
+    }
+  }
+  return (
+    <Shell tool={tool} input={input} hint={ui.hint} wrong={ui.wrongContainer} run={ui.run} icon={Captions} ready={cues.length > 0} onRun={() => cues.length && void tool.run({ target, video: FAMILIES[target], quality: "keep", subtitles: { cues, style } }, "-subtitled")}>
+      <div className="space-y-1">
+        <SidePicker label={ui.chooseSubtitles} accept=".srt,.vtt,text/vtt,application/x-subrip" file={subs?.file ?? null} onPick={(f) => void pick(f)} disabled={!!tool.busy} testId="subs-file" />
+        {subs && first ? (
+          <p className="text-sm" data-testid="subs-summary">
+            {format(ui.loaded, { count: cues.length, first: clock(first.start), last: clock(Math.max(...cues.map((c) => c.end))) })}
+          </p>
+        ) : (
+          <p className="text-muted text-xs">{ui.subtitlesHint}</p>
+        )}
+        {subsError && <ErrorLine text={ui.noCues} testId="subs-error" />}
+      </div>
+      <Choice legend={ui.size} name="subs-size" value={size} onChange={setSize} disabled={!!tool.busy} options={(["small", "medium", "large"] as const).map((s) => ({ value: s, label: ui.sizes[s] }))} />
+      <Choice legend={ui.spot} name="subs-spot" value={where} onChange={setWhere} disabled={!!tool.busy} options={[{ value: "bottom", label: ui.spots.bottom }, { value: "top", label: ui.spots.top }]} />
+      {file && shown && first && <PaintedPreview file={file} size={shown} at={at} draw={draw} label={ui.preview} />}
     </Shell>
   );
 }

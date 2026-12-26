@@ -2140,3 +2140,31 @@ Change video speed (T142) and Change video frame rate (T141) use the WebCodecs e
   is shorter (it carries its own BlockDuration), as with a constant-rate track cut at the end.
 - AVFoundation decoded every MP4 output to the end: 180 frames in 3 s at 60 fps, 75 frames in
   6 s at 0.5×, 38 frames in 1.5 s at 2×.
+
+## D-133 — Add watermark to video and add subtitles to video (2026-12-25)
+
+Add video watermark (T148) and Add subtitles to video (T147) draw over every frame before the
+WebCodecs encoder of D-130 sees it. The result keeps its kind (MP4 and MOV become H.264 MP4, WebM
+stays VP9 WebM, MKV stays MKV), and the sound is copied unchanged.
+
+- **One drawing code for preview and output.** `tools/video/transcode/paint.ts` draws on a 2D
+  canvas in the page (the preview: the video's frame at its output size) and on the worker's
+  `OffscreenCanvas` (every encoded frame), so the preview is exactly what comes out.
+- **Watermark.** Text (up to 120 characters, white or black with a soft contrasting shadow) or a
+  PNG, JPEG or WebP image; small, medium or large (text 4, 6 or 9 % of the picture's height,
+  images 12, 20 or 30 % of its width, so the mark looks the same at any resolution); opacity
+  10–100 %; nine positions, 4 % of the shorter side from the edges. The image is decoded once with
+  `createImageBitmap`; one that can't be decoded is refused with a message before anything runs.
+- **Subtitles, burned in.** An own reader for SubRip (.srt) and WebVTT (.vtt): byte-order marks,
+  CRLF, comma or dot milliseconds, hour-less WebVTT times, cue identifiers, cue settings and NOTE
+  blocks; styling tags (`<i>`, `<font>`, `<c.x>`, voice tags) and SSA overrides (`{\an8}`) are
+  dropped and HTML entities decoded. Cues with no text or an end before their start are left out.
+  Each line shows while the source time is in [start, end); overlapping cues stack. Text is white
+  with a black outline, 4.5, 6 or 7.5 % of the picture's height, wrapped at 90 % of its width,
+  6 % from the bottom or top. A file with no cues gets a message instead of a silent no-op.
+  Subtitles stay in the picture; a separate subtitle track (soft subtitles) is not written.
+- **Fonts.** The system's sans-serif font, as everywhere else on the site; no font is shipped, so
+  scripts the device has no font for can't be drawn. Every current desktop and phone system covers
+  Latin, Cyrillic and Turkish.
+- Tests: the e2e reads back pixels of the encoded video, so the logo's colour is checked in the
+  chosen corner, text in the top band, and a subtitle in the bottom band only during its time.
