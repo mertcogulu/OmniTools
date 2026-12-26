@@ -24564,6 +24564,157 @@
         "noSound": "Kliplerin hiçbirinde ses yok.",
         "silent": "Sesi olmayan {count} klip için sessizlik eklendi."
       }
+    },
+    "compress-audio": {
+      "name": "Ses Sıkıştır",
+      "short": "MP3, WAV, OGG ve FLAC dosyalarını seçtiğiniz kalitede Opus (.ogg) veya AAC (.m4a) olarak küçültün.",
+      "metaTitle": "Ses Sıkıştır — MP3, WAV ve FLAC'ı Opus veya AAC olarak küçült, ücretsiz ve gizli",
+      "metaDescription": "MP3, WAV, OGG ve FLAC sesleri tarayıcınızda küçültün: seçtiğiniz kalitede Opus veya AAC olarak, isterseniz mono kodlayın. Boyutu önceden görün. Yükleme yok.",
+      "keywords": [
+        "ses sıkıştırma",
+        "ses dosyası küçültme",
+        "ses sıkıştırıcı",
+        "mp3 sıkıştırma",
+        "wav küçültme"
+      ],
+      "howTo": [
+        "Bir ses dosyası seçin.",
+        "Biçimi ve kaliteyi seçin; sayfa yeni dosyanın yaklaşık boyutunu gösterir.",
+        "Sıkıştırın, sonucu dinleyin ve indirin."
+      ],
+      "faq": [
+        {
+          "q": "Sesim yükleniyor mu?",
+          "a": "Hayır. Tarayıcınız dosyayı çözer ve kendi yerleşik kodlayıcısıyla cihazınızda yeniden kodlar. Hiçbir şey bir yere gönderilmez; sayfa yüklendikten sonra çevrimdışı da çalışır."
+        },
+        {
+          "q": "Opus mu, AAC mi?",
+          "a": "Opus (.ogg) aynı kalitede en küçük dosyaları verir; tarayıcılarda, Android'de ve VLC'de oynar. AAC (.m4a) iPhone ve iTunes dahil her telefonda ve bilgisayarda oynar. AAC, bu tarayıcı kodlayabildiğinde sunulur."
+        },
+        {
+          "q": "Ne kadar küçülür?",
+          "a": "Orijinale bağlıdır. WAV veya FLAC genellikle %85–95 küçülür; 320 kbps bir MP3 dengeli ayarda yaklaşık yarıya iner. Zaten küçük bir dosya küçülmeyebilir; sayfa bunu söyler."
+        },
+        {
+          "q": "Sıkıştırma kaliteyi düşürür mü?",
+          "a": "Evet, biraz: bu biçimler kulağın pek fark etmediği kısımları atar. Yüksek ayarda çoğu kişi fark duymaz; küçük ayar konuşma içindir."
+        },
+        {
+          "q": "Başlık ve sanatçı gibi etiketler korunur mu?",
+          "a": "Hayır. Yeni dosya yalnızca sesi içerir. Bir MP3'e etiket eklemek için Ses meta verilerini düzenle aracını kullanın."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Ses dosyasını buraya bırakın",
+        "addFile": "Ses seç",
+        "reading": "Ses okunuyor…",
+        "info": "{duration} · {channels} · {rate} Hz",
+        "mono": "mono",
+        "stereo": "stereo",
+        "channelsN": "{n} kanal",
+        "quality": "Kalite",
+        "estimate": "Yaklaşık {size}",
+        "monoMix": "Mono yap",
+        "monoHint": "Boyutun yarısı; konuşma ve podcast için yeterli.",
+        "working": "Kodlanıyor… %{percent}",
+        "unsupported": "Bu tarayıcı ses kodlayamıyor. Güncel bir Chrome, Edge, Firefox veya Safari kullanın.",
+        "resultTitle": "Sesiniz hazır",
+        "sizes": "{before} → {after}.",
+        "smaller": "%{percent} daha küçük.",
+        "larger": "%{percent} daha büyük: orijinal zaten küçüktü. Daha düşük bir kalite seçin.",
+        "err_decode": "Bu ses çözülemedi. Bozuk olabilir veya bu tarayıcı biçimini okuyamıyor.",
+        "err_too_long": "Bu ses, tarayıcının belleğinde kodlanamayacak kadar uzun. Daha kısa bir dosya deneyin.",
+        "err_failed": "Kodlayıcı bir hatayla durdu. Yeniden deneyin veya başka bir kalite seçin.",
+        "preview": "Yeni sesin önizlemesi",
+        "hint": "En fazla 100 MB, bir MP3, WAV, OGG veya FLAC dosyası; cihazınızda kodlanır.",
+        "format": "Biçim",
+        "formats_opus": "Opus (.ogg)",
+        "formats_opusHint": "En küçük; tarayıcı, Android, VLC",
+        "formats_aac": "AAC (.m4a)",
+        "formats_aacHint": "Her yerde oynar, iPhone da",
+        "levels_small": "Küçük",
+        "levels_smallHint": "Konuşma için",
+        "levels_balanced": "Dengeli",
+        "levels_balancedHint": "Müzik, iyi",
+        "levels_high": "Yüksek",
+        "levels_highHint": "Müzik, orijinale yakın",
+        "run": "Sesi sıkıştır",
+        "formats": "MP3, WAV, OGG veya FLAC"
+      }
+    },
+    "mp3-to-ogg": {
+      "name": "MP3'ten OGG'ye",
+      "short": "MP3'ü OGG'ye (Opus) dönüştürün; aynı kalitede genellikle daha küçük.",
+      "metaTitle": "MP3'ten OGG'ye — MP3'ü tarayıcınızda Ogg Opus'a dönüştürün, ücretsiz ve gizli",
+      "metaDescription": "MP3 dosyalarını tarayıcınızda kaliteyi seçerek OGG'ye (Opus) dönüştürün. Opus, MP3 kadar iyi ses verir ve daha küçüktür. Hiçbir şey yüklenmez.",
+      "keywords": [
+        "mp3'ten ogg'ye",
+        "mp3 ogg dönüştürme",
+        "mp3'ten opus'a",
+        "ogg dönüştürücü",
+        "mp3 ogg"
+      ],
+      "howTo": [
+        "Bir MP3 dosyası seçin.",
+        "Kaliteyi seçin; sayfa OGG dosyasının yaklaşık boyutunu gösterir.",
+        "Dönüştürün, sonucu dinleyin ve indirin."
+      ],
+      "faq": [
+        {
+          "q": "Sesim yükleniyor mu?",
+          "a": "Hayır. Tarayıcınız dosyayı çözer ve kendi yerleşik kodlayıcısıyla cihazınızda yeniden kodlar. Hiçbir şey bir yere gönderilmez; sayfa yüklendikten sonra çevrimdışı da çalışır."
+        },
+        {
+          "q": "OGG dosyasında hangi kodek var?",
+          "a": "Ogg dosyaları için modern kodek olan Opus: aynı boyutta Vorbis veya MP3'ten daha iyi ses verir. Tarayıcılar, Android, VLC ve çoğu müzik uygulaması oynatır."
+        },
+        {
+          "q": "Kalite MP3 ile aynı mı?",
+          "a": "Kayıplı biçimler arasında dönüştürme, MP3'ün attığını geri getiremez ve biraz daha kaybeder. 128 kbps veya üzerinde Opus, çoğu dinleyici için MP3'ü aynı duyurur."
+        },
+        {
+          "q": "Dosya küçülür mü?",
+          "a": "Genellikle, MP3'ünkinden düşük bir bit hızı seçtiğinizde. Sayfa dönüştürmeden önce tahmini, sonra gerçek boyutları gösterir."
+        },
+        {
+          "q": "Başlık ve sanatçı gibi etiketler korunur mu?",
+          "a": "Hayır. OGG dosyası yalnızca sesi içerir."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Ses dosyasını buraya bırakın",
+        "addFile": "Ses seç",
+        "reading": "Ses okunuyor…",
+        "info": "{duration} · {channels} · {rate} Hz",
+        "mono": "mono",
+        "stereo": "stereo",
+        "channelsN": "{n} kanal",
+        "quality": "Kalite",
+        "estimate": "Yaklaşık {size}",
+        "monoMix": "Mono yap",
+        "monoHint": "Boyutun yarısı; konuşma ve podcast için yeterli.",
+        "working": "Kodlanıyor… %{percent}",
+        "unsupported": "Bu tarayıcı ses kodlayamıyor. Güncel bir Chrome, Edge, Firefox veya Safari kullanın.",
+        "resultTitle": "Sesiniz hazır",
+        "sizes": "{before} → {after}.",
+        "smaller": "%{percent} daha küçük.",
+        "larger": "%{percent} daha büyük: orijinal zaten küçüktü. Daha düşük bir kalite seçin.",
+        "err_decode": "Bu ses çözülemedi. Bozuk olabilir veya bu tarayıcı biçimini okuyamıyor.",
+        "err_too_long": "Bu ses, tarayıcının belleğinde kodlanamayacak kadar uzun. Daha kısa bir dosya deneyin.",
+        "err_failed": "Kodlayıcı bir hatayla durdu. Yeniden deneyin veya başka bir kalite seçin.",
+        "preview": "Yeni sesin önizlemesi",
+        "hint": "En fazla 100 MB, bir MP3 dosyası; cihazınızda dönüştürülür.",
+        "levels_96": "96 kbps",
+        "levels_96Hint": "Daha küçük",
+        "levels_128": "128 kbps",
+        "levels_128Hint": "Önerilen",
+        "levels_160": "160 kbps",
+        "levels_160Hint": "Yüksek",
+        "levels_192": "192 kbps",
+        "levels_192Hint": "En yüksek",
+        "run": "OGG'ye dönüştür",
+        "formats": "MP3"
+      }
     }
   }
 }

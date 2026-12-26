@@ -121,6 +121,7 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **Add watermark to video (text or logo), add subtitles to video (burn in SRT or WebVTT)** | ✅ released |
 | **Merge videos (same-settings clips joined without re-encoding)** | ✅ released |
 | **WAV to FLAC (lossless), MP3 to FLAC** | ✅ released |
+| **Compress audio (Opus .ogg or AAC .m4a), MP3 to OGG (Opus)** | ✅ released |
 | **DOCX to TXT, DOCX to HTML, extract DOCX images, TXT to DOCX** | ✅ released |
 | **EPUB to TXT, EPUB to HTML** | ✅ released |
 | **CSV to XLSX, XLSX to CSV** | ✅ released |
@@ -139,7 +140,7 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **406** (PDF, PDF conversion, images, audio, video, office documents, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **94**.
+Released tools: **408** (PDF, PDF conversion, images, audio, video, office documents, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **92**.
 
 | Tool | What it does |
 |---|---|

@@ -2215,3 +2215,31 @@ MP4 otherwise.
 
   AVFoundation decoded every merged MP4 to the end, and the A/V sync harness for single-file
   re-encoding gives the same figures as before the encoder changes.
+
+## D-135 — Compress audio and MP3 to OGG (2026-12-26)
+
+- **Compress audio** (T160) takes MP3, WAV, OGG or FLAC and encodes it again with the browser's
+  own WebCodecs encoders: Opus in an Ogg file, or AAC in an M4A file when the browser reports it
+  can encode AAC (checked with `AudioEncoder.isConfigSupported`; Chromium on macOS can, Linux
+  Chromium cannot, and there only Opus is offered).
+  Three presets per codec instead of a bitrate field: small (speech), balanced and high, with
+  half the bitrate when the sound is mono. "Make it mono" mixes the channels down first.
+  **MP3 to OGG** (T158) always writes Opus, at 96, 128 (default), 160 or 192 kbps.
+- Opus rather than Vorbis: no browser has a Vorbis encoder, while every current one encodes
+  Opus, and Opus sounds better at the same size. The Ogg file is written by our own code
+  (`tools/audio/ogg-opus.ts`, RFC 3533 pages and RFC 7845 headers): CRC-32 with polynomial
+  0x04C11DB7, one packet per page run up to about 4 KB, packet lengths from each TOC byte, and
+  the encoder's pre-skip in OpusHead. Granule positions count from 0 with the pre-skip included;
+  the last page ends at pre-skip + the sound's length, so players cut off the silence fed after
+  the end to push the encoder's look-ahead out.
+- Opus is always encoded at 48 kHz: other rates go through the windowed-sinc `Resampler` made
+  for Merge videos, and OpusHead keeps the original rate as information. AAC uses 44.1 or 48 kHz.
+  Its priming (the silence AAC encoders add in front) is measured once per configuration by the
+  code now shared with the video tools (`tools/video/transcode/priming.ts`) and written as an
+  edit list, so the M4A starts on time.
+- The page estimates the size from the bitrate and length (about 1% container overhead) and
+  after encoding shows the real sizes; when the new file is not smaller it says so and suggests
+  a lower setting instead of claiming a saving. Tags are not carried over: the FAQ says so.
+- Checked on generated tones (silence for 1 s, then a tone): Opus at 44.1, 48 and 22.05 kHz and
+  AAC at 44.1 and 32 kHz all decode to exactly the source length (3.000 s), with the tone starting
+  at 1.000 s and at its pitch. A 3 s stereo WAV of 517 KB becomes 36.6 KB at the balanced setting.

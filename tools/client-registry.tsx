@@ -382,6 +382,8 @@ const loaders = {
   "extract-docx-images": dynamic(() => import("./office/DocxTools").then((m) => m.DocxImagesTool), { ssr: false, loading: () => <ToolLoading /> }),
   "txt-to-docx": dynamic(() => import("./office/DocxTools").then((m) => m.TxtToDocxTool), { ssr: false, loading: () => <ToolLoading /> }),
   "wav-to-flac": dynamic(() => import("./audio/AudioFlacTool").then((m) => m.AudioFlacTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "compress-audio": dynamic(() => import("./audio/AudioOpusTool").then((m) => m.AudioOpusTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "mp3-to-ogg": dynamic(() => import("./audio/AudioOpusTool").then((m) => m.AudioOpusTool), { ssr: false, loading: () => <ToolLoading /> }),
   "mp3-to-flac": dynamic(() => import("./audio/AudioFlacTool").then((m) => m.AudioFlacTool), { ssr: false, loading: () => <ToolLoading /> }),
   "edit-audio-metadata": dynamic(() => import("./audio/AudioTagsTool").then((m) => m.AudioTagsTool), { ssr: false, loading: () => <ToolLoading /> }),
   "adjust-audio-speed": dynamic(() => import("./audio/AudioTools").then((m) => m.AudioEditTool), { ssr: false, loading: () => <ToolLoading /> }),
