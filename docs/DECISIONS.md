@@ -3208,3 +3208,29 @@ undo history has no way to group several changes, and rewriting the whole page a
 inside the heading before them), so each replacement is its own step of undo; the FAQ says so.
 Regular expressions and searching by formatting (styles, fonts) are not offered.
 
+## D-170 — Column widths in the spreadsheet editor (2026-12-26)
+Columns can be made wider or narrower: by dragging the right edge of a column's letter (only that
+column changes), by double-clicking that edge to fit the column to the text it shows, or with
+"Width", which sets an exact width, fits the columns to their text or puts back the default width
+for every selected column and works from the keyboard (the letters are hidden from assistive
+technology, as before). Each change is one step of undo.
+
+- Unit: widths are kept in Excel's own unit, the one in a sheet's `<col width>`: characters of the
+  default font's widest digit, padding included, about seven pixels each (64 pixels = 9.140625,
+  cut to 1/256 as Excel does). OpenDocument lengths (in, cm, mm, pt, pc, px) are converted at 96
+  pixels to the inch and written back in inches. A shared module (`tools/office/col-width.ts`)
+  holds the conversions.
+- Files: the XLSX and ODS readers return widths only when asked (`widths: true`), so other tools
+  and their tests see the same sheets as before. Column ranges that run to the sheet's edge
+  (Excel's `max="16384"`, LibreOffice's columns repeated a thousand times) are cut a little past
+  the data (64 columns, or the data's width when wider). Hidden columns are shown at their stored
+  width, and a sheet's own default width (`defaultColWidth`) is not read: columns without a width
+  keep the editor's default. The writers use a set width as it is and keep fitting the other
+  columns to their text, as they always have, so files from other tools are unchanged.
+- Editing: inserted columns have the default width and deleted ones take theirs away; sorting
+  moves rows only. Fitting measures the shown text of the first 20,000 rows in the grid's font.
+- The grid now places columns from their widths (offsets and a binary search for what is in view
+  and what is clicked); the column lines are drawn per column instead of as a repeating
+  background. The letter and row-number strips are `overflow: clip`, so nothing (a script or a
+  test scrolling an element into view) can scroll them out of step with the grid.
+

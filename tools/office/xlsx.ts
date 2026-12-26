@@ -9,6 +9,7 @@
 import { zipSync } from "fflate";
 import { ToolError } from "@/lib/validation/errors";
 import { extractEntry, listZip, type ZipEntry } from "@/tools/archive/zip-reader";
+import { roundWidth, tidyWidths } from "./col-width";
 import { shiftFormula } from "./sheet/formula";
 import { elements, find, localName, parseXml, type XNode } from "./xml";
 
@@ -17,6 +18,11 @@ export interface Sheet {
   rows: string[][];
   /** With ReadOptions.formulas: each cell's formula ("=SUM(A1:A3)") or "", the same shape as rows. */
   formulas?: string[][];
+  /**
+   * With ReadOptions.widths: column widths in Excel's unit (see col-width.ts), 0 for a column with
+   * the default width, none after the last set one. When writing, a set width is used as it is.
+   */
+  widths?: number[];
 }
 
 export interface XlsxBook {
@@ -143,6 +149,8 @@ export interface ReadOptions {
   dates?: "iso" | "serial";
   /** Also return each cell's formula (shared formulas expanded to every cell). */
   formulas?: boolean;
+  /** Also return the sheets' column widths. */
+  widths?: boolean;
 }
 
 export function readXlsx(data: Uint8Array, o: ReadOptions = {}): XlsxBook {
@@ -277,6 +285,20 @@ export function readXlsx(data: Uint8Array, o: ReadOptions = {}): XlsxBook {
       for (const row of formulas) while (row.length < width) row.push("");
       sheet.formulas = formulas;
     }
+    if (o.widths) {
+      // Ranges such as min="1" max="16384" are cut a little past the data.
+      const cap = Math.max(width, 64);
+      const widths: number[] = [];
+      for (const col of children(find(doc, "cols") ?? find(doc, "x:cols"), "col")) {
+        const w = Number(col.attrs.width);
+        const min = Number(col.attrs.min);
+        const max = Number(col.attrs.max);
+        if (!(w > 0) || !(min >= 1) || !(max >= min)) continue;
+        for (let c = min - 1; c < Math.min(max, cap); c++) widths[c] = roundWidth(w);
+      }
+      const tidy = tidyWidths(widths);
+      if (tidy) sheet.widths = tidy;
+    }
     sheets.push(sheet);
   }
   if (!sheets.length) throw new ToolError("wrong_format");
@@ -401,7 +423,14 @@ export function writeXlsx(sheets: Sheet[], o: WriteXlsxOptions): Uint8Array {
       });
       if (cells.length) rowsXml.push(`<row r="${r + 1}">${cells.join("")}</row>`);
     });
-    const cols = widths.length ? `<cols>${widths.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${Math.max(8, Math.min(60, (w ?? 0) + 2))}" customWidth="1"/>`).join("")}</cols>` : "";
+    // A width the sheet sets is kept; other columns with text are fitted to it.
+    const set = sheet.widths ?? [];
+    const colXml: string[] = [];
+    for (let i = 0; i < Math.max(widths.length, set.length); i++) {
+      const w = set[i] ? roundWidth(set[i]!) : widths[i] !== undefined ? Math.max(8, Math.min(60, widths[i]! + 2)) : 0;
+      if (w) colXml.push(`<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`);
+    }
+    const cols = colXml.length ? `<cols>${colXml.join("")}</cols>` : "";
     const views = o.header && sheet.rows.length > 1 ? '<sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>' : '<sheetViews><sheetView workbookViewId="0"/></sheetViews>';
     return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">${views}<sheetFormatPr defaultRowHeight="15"/>${cols}<sheetData>${rowsXml.join("")}</sheetData></worksheet>`;

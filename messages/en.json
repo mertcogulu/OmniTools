@@ -22661,6 +22661,10 @@
           "a": "Yes. Choose Find, or press Ctrl+F (Cmd+F on a Mac) in the grid; Ctrl+H opens it with Replace. It searches what is typed in the cells of the sheet you are on, formulas included, row by row; Enter goes to the next match and Shift+Enter to the previous one. Replace all is one step of undo."
         },
         {
+          "q": "Can I change column widths?",
+          "a": "Yes. Drag the right edge of a column's letter, or double-click it to fit the column to its text. Width sets an exact width in characters, as Excel counts them, fits the columns to their text or puts back the default width, for every selected column and from the keyboard too. Widths saved in an XLSX or ODS file are kept when you open it, and saved with it. Each change is a step of undo."
+        },
+        {
           "q": "What about formatting in the files I open?",
           "a": "The editor works with cell values and formulas. Fonts, colours, borders, number formats, merged cells, charts, pictures and comments are not shown and are not saved. Keep the original if you need them."
         },
@@ -22700,6 +22704,14 @@
         "sortHeader": "First row is a header (stays in place)",
         "sortAsc": "Ascending",
         "sortDesc": "Descending",
+        "width": "Width",
+        "widthTitle": "Column width",
+        "widthOf": "Width of {cols} (characters)",
+        "widthApply": "Apply",
+        "widthFit": "Fit to text",
+        "widthDefault": "Default width",
+        "widthInvalid": "Enter a width from 0.5 to 255.",
+        "resizeHint": "Drag to change the width; double-click to fit the text",
         "find": "Find",
         "findTitle": "Find and replace",
         "findWhat": "Find",

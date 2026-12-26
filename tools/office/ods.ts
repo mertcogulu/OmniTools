@@ -8,6 +8,7 @@
 import { zipSync } from "fflate";
 import { ToolError } from "@/lib/validation/errors";
 import { extractEntry, listZip, type ZipEntry } from "@/tools/archive/zip-reader";
+import { lengthToWidth, tidyWidths, widthToLength } from "./col-width";
 import { odfText } from "./odt";
 import { asNumber, MAX_CELLS, numberText, sheetName, type Sheet, type XlsxBook } from "./xlsx";
 import { elements, find, parseXml, type XNode } from "./xml";
@@ -74,7 +75,8 @@ function cellValue(cell: XNode): string {
   }
 }
 
-export function readOds(data: Uint8Array): XlsxBook {
+/** `widths`: also return the sheets' column widths (Sheet.widths). */
+export function readOds(data: Uint8Array, o: { widths?: boolean } = {}): XlsxBook {
   let entries: ZipEntry[];
   try {
     entries = listZip(data, { maxEntries: 50_000 }).entries;
@@ -99,6 +101,17 @@ export function readOds(data: Uint8Array): XlsxBook {
 
   let cells = 0;
   const sheets: Sheet[] = [];
+  // Column styles: their names and widths.
+  const columnWidths = new Map<string, number>();
+  if (o.widths) {
+    const styles = find(root, "office:automatic-styles");
+    for (const st of styles ? elements(styles) : []) {
+      if (st.name !== "style:style" || st.attrs["style:family"] !== "table-column") continue;
+      const props = elements(st).find((c) => c.name === "style:table-column-properties");
+      const w = lengthToWidth(props?.attrs["style:column-width"]);
+      if (w) columnWidths.set(st.attrs["style:name"] ?? "", w);
+    }
+  }
   for (const table of elements(book)) {
     if (table.name !== "table:table") continue;
     const rows: string[][] = [];
@@ -140,7 +153,25 @@ export function readOds(data: Uint8Array): XlsxBook {
     walk(table);
     const width = rows.reduce((w, r) => Math.max(w, r.length), 0);
     for (const r of rows) while (r.length < width) r.push("");
-    sheets.push({ name: table.attrs["table:name"] ?? `Sheet${sheets.length + 1}`, rows });
+    const sheet: Sheet = { name: table.attrs["table:name"] ?? `Sheet${sheets.length + 1}`, rows };
+    if (o.widths) {
+      // Repeated columns (often a thousand to the sheet's edge) are cut a little past the data.
+      const cap = Math.max(width, 64);
+      const widths: number[] = [];
+      const columns = (x: XNode) => {
+        for (const c of elements(x)) {
+          if (c.name === "table:table-column") {
+            const repeat = Math.max(1, Number(c.attrs["table:number-columns-repeated"] ?? "1") || 1);
+            const w = columnWidths.get(c.attrs["table:style-name"] ?? "") ?? 0;
+            for (let k = 0; k < repeat && widths.length < cap; k++) widths.push(w);
+          } else if (c.name === "table:table-column-group" || c.name === "table:table-header-columns" || c.name === "table:table-columns") columns(c);
+        }
+      };
+      columns(table);
+      const tidy = tidyWidths(widths);
+      if (tidy) sheet.widths = tidy;
+    }
+    sheets.push(sheet);
   }
   if (!sheets.length) throw new ToolError("wrong_format");
   return { sheets };
@@ -169,13 +200,13 @@ export function validDate(m: RegExpExecArray): boolean {
 export function writeOds(sheets: Sheet[], o: WriteOdsOptions): Uint8Array {
   const used = new Set<string>();
   const enc = new TextEncoder();
-  const colStyles = new Map<number, string>();
-  const colStyle = (chars: number) => {
-    const w = Math.max(8, Math.min(60, chars + 2));
-    let name = colStyles.get(w);
+  /** Column styles by width (an OpenDocument length). */
+  const colStyles = new Map<string, string>();
+  const colStyle = (length: string) => {
+    let name = colStyles.get(length);
     if (!name) {
       name = `co${colStyles.size + 1}`;
-      colStyles.set(w, name);
+      colStyles.set(length, name);
     }
     return name;
   };
@@ -206,7 +237,11 @@ export function writeOds(sheets: Sheet[], o: WriteOdsOptions): Uint8Array {
   const tables = sheets
     .map((sheet) => {
       const width = sheet.rows.reduce((w, r) => Math.max(w, r.length), 0);
-      const widths = Array.from({ length: width }, (_, c) => sheet.rows.reduce((w, r) => Math.max(w, Math.min(60, [...(r[c] ?? "")].length)), 0));
+      // A width the sheet sets is kept; other columns are fitted to their text.
+      const set = sheet.widths ?? [];
+      const widths = Array.from({ length: Math.max(width, set.length) }, (_, c) =>
+        set[c] ? widthToLength(set[c]!) : `${(Math.max(8, Math.min(60, sheet.rows.reduce((w, r) => Math.max(w, Math.min(60, [...(r[c] ?? "")].length)), 0) + 2)) * 0.19).toFixed(3)}cm`,
+      );
       const cols = widths.map((w) => `<table:table-column table:style-name="${colStyle(w)}" table:default-cell-style-name="Default"/>`).join("") || '<table:table-column table:default-cell-style-name="Default"/>';
       const rows = sheet.rows
         .map((row, r) => {
@@ -238,7 +273,7 @@ export function writeOds(sheets: Sheet[], o: WriteOdsOptions): Uint8Array {
     '<number:date-style style:name="N2"><number:year number:style="long"/><number:text>-</number:text><number:month number:style="long"/><number:text>-</number:text><number:day number:style="long"/><number:text> </number:text><number:hours number:style="long"/><number:text>:</number:text><number:minutes number:style="long"/><number:text>:</number:text><number:seconds number:style="long"/></number:date-style>' +
     '<number:time-style style:name="N3" number:truncate-on-overflow="false"><number:hours number:style="long"/><number:text>:</number:text><number:minutes number:style="long"/><number:text>:</number:text><number:seconds number:style="long"/></number:time-style>';
   const automatic =
-    [...colStyles].map(([w, name]) => `<style:style style:name="${name}" style:family="table-column"><style:table-column-properties style:column-width="${(w * 0.19).toFixed(3)}cm"/></style:style>`).join("") +
+    [...colStyles].map(([length, name]) => `<style:style style:name="${name}" style:family="table-column"><style:table-column-properties style:column-width="${length}"/></style:style>`).join("") +
     '<style:style style:name="ceH" style:family="table-cell" style:parent-style-name="Default"><style:text-properties fo:font-weight="bold" style:font-weight-asian="bold" style:font-weight-complex="bold"/></style:style>' +
     '<style:style style:name="ceD" style:family="table-cell" style:parent-style-name="Default" style:data-style-name="N1"/><style:style style:name="ceDT" style:family="table-cell" style:parent-style-name="Default" style:data-style-name="N2"/><style:style style:name="ceT" style:family="table-cell" style:parent-style-name="Default" style:data-style-name="N3"/>';
   const content = `<?xml version="1.0" encoding="UTF-8"?>

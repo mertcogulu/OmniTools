@@ -7,22 +7,36 @@ import { assertNoFileUpload, downloadResult, recordRequests } from "./helpers";
 
 const XLSX_MIME = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
 
-/** Clicks a cell of the grid by its position, scrolling the grid first so that the cell is in view. */
+/**
+ * Clicks a cell of the grid by its position, scrolling the grid first so that the cell is in view.
+ * Columns differ in width (files carry theirs), so the column's place is read from its letter.
+ */
 async function clickCell(page: Page, name: string) {
   const m = /^([A-Z])(\d+)$/.exec(name)!;
   const col = m[1]!.charCodeAt(0) - 65;
   const row = Number(m[2]) - 1;
   const grid = page.getByTestId("sheet-grid");
   await grid.scrollIntoViewIfNeeded();
-  const { left, top } = await grid.evaluate(
-    (el, [x, y]) => {
-      if (x < el.scrollLeft || x + 112 > el.scrollLeft + el.clientWidth) el.scrollLeft = Math.max(0, x - 8);
+  const { x, w, left, top } = await grid.evaluate(
+    async (el, [c, r, letter]) => {
+      const frames = () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+      const head = () => document.querySelector<HTMLElement>(`[data-col="${letter}"]`);
+      // Letters are drawn for the columns in view: scroll near the column when its letter isn't.
+      if (!head()) {
+        el.scrollLeft = Number(c) * 112;
+        await frames();
+      }
+      const h = head();
+      const cx = h ? parseFloat(h.style.left) : Number(c) * 112;
+      const cw = h ? parseFloat(h.style.width) : 112;
+      const y = Number(r) * 28;
+      if (cx < el.scrollLeft || cx + cw > el.scrollLeft + el.clientWidth) el.scrollLeft = Math.max(0, cx - 8);
       if (y < el.scrollTop || y + 28 > el.scrollTop + el.clientHeight) el.scrollTop = Math.max(0, y - 8);
-      return { left: el.scrollLeft, top: el.scrollTop };
+      return { x: cx, w: cw, left: el.scrollLeft, top: el.scrollTop };
     },
-    [col * 112, row * 28],
+    [col, row, m[1]!] as const,
   );
-  await grid.click({ position: { x: col * 112 + 40 - left, y: row * 28 + 14 - top } });
+  await grid.click({ position: { x: x + Math.min(40, w / 2) - left, y: row * 28 + 14 - top } });
 }
 const cell = (page: Page, name: string) => page.locator(`[data-cell="${name}"]`);
 
@@ -290,6 +304,77 @@ test.describe("Spreadsheet editor", () => {
     await page.getByTestId("sheet-undo").click();
     await expect(cell(page, "A2")).toHaveText("Pineapple");
     await expect(cell(page, "A1")).toHaveText("plum pie");
+  });
+
+  test("changes column widths by dragging, from the Width panel and to fit the text, keeping them in files", async ({ page }) => {
+    await page.goto("/en/tools/spreadsheet-editor/");
+    // An XLSX with widths opens with them (B has none set, so the writer fitted it to "London").
+    const xlsx = writeXlsx([{ name: "Sheet1", rows: [["Name", "City", "Note"], ["Ada Lovelace", "London", "x"]], widths: [25, 0, 10] }], { numbers: true, header: false });
+    await page.getByTestId("file-input").setInputFiles({ name: "people.xlsx", mimeType: XLSX_MIME, buffer: Buffer.from(xlsx) });
+    await expect(cell(page, "A1")).toHaveText("Name");
+    const width = async (name: string) => Math.round((await cell(page, name).boundingBox())!.width);
+    expect(await width("A1")).toBe(175);
+    expect(await width("B1")).toBe(56);
+    expect(await width("C1")).toBe(70);
+
+    // Dragging the edge of a column's letter, then undo.
+    const handle = (await page.getByTestId("sheet-resize-A").boundingBox())!;
+    await page.mouse.move(handle.x + handle.width / 2, handle.y + handle.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(handle.x + handle.width / 2 + 35, handle.y + handle.height / 2, { steps: 4 });
+    await page.mouse.up();
+    expect(await width("A1")).toBe(210);
+    await page.getByTestId("sheet-undo").click();
+    expect(await width("A1")).toBe(175);
+
+    // An exact width from the panel, checked first.
+    await cell(page, "B1").click();
+    await page.getByTestId("sheet-width-open").click();
+    await expect(page.getByTestId("sheet-width-cols")).toHaveText("Width of B (characters)");
+    const input = page.getByTestId("sheet-width-input");
+    await expect(input).toBeFocused();
+    await expect(input).toHaveValue("8");
+    await input.fill("0");
+    await input.press("Enter");
+    await expect(page.getByTestId("sheet-width-error")).toHaveText("Enter a width from 0.5 to 255.");
+    await input.fill("30");
+    await input.press("Enter");
+    await expect(page.getByTestId("sheet-width")).toHaveCount(0);
+    await expect(page.getByTestId("sheet-grid")).toBeFocused();
+    expect(await width("B1")).toBe(210);
+
+    // Double-clicking the edge fits the column to its text; Default width puts the editor's back.
+    await clickCell(page, "C1");
+    await page.getByTestId("sheet-resize-C").dblclick();
+    const fitted = await width("C1");
+    expect(fitted).toBeGreaterThan(30);
+    expect(fitted).toBeLessThan(70);
+    await cell(page, "C1").click();
+    await page.getByTestId("sheet-width-open").click();
+    await page.getByTestId("sheet-width-default").click();
+    expect(await width("C1")).toBe(112);
+
+    // Several selected columns change together.
+    await cell(page, "A1").click();
+    await page.keyboard.press("Shift+ArrowRight");
+    await page.keyboard.press("Shift+ArrowRight");
+    await page.getByTestId("sheet-width-open").click();
+    await expect(page.getByTestId("sheet-width-cols")).toHaveText("Width of A:C (characters)");
+    await page.getByTestId("sheet-width-input").fill("12");
+    await page.getByTestId("sheet-width-apply").click();
+    for (const name of ["A1", "B1", "C1"]) expect(await width(name)).toBe(84);
+    // Dragging changes only the column dragged, whatever is selected.
+    await page.getByTestId("sheet-grid").evaluate((el) => el.scrollTo({ left: 0 }));
+    await expect(page.locator('[data-col="A"]')).toBeInViewport();
+    const b = (await page.getByTestId("sheet-resize-B").boundingBox())!;
+    await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(b.x + b.width / 2 + 14, b.y + b.height / 2, { steps: 2 });
+    await page.mouse.up();
+    expect([await width("A1"), await width("B1"), await width("C1")]).toEqual([84, 98, 84]);
+
+    const { path } = await downloadResult(page, "people.xlsx");
+    expect(readXlsx(new Uint8Array(readFileSync(path)), { widths: true }).sheets[0]!.widths).toEqual([12, 14, 12]);
   });
 
   test("has no serious accessibility problems while editing", async ({ page }) => {

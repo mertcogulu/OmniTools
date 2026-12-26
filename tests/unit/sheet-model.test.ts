@@ -10,6 +10,7 @@ import {
   pasteEdits,
   renameSheet,
   setCells,
+  setWidths,
   sheetSize,
   valueSheets,
   xlsxSheets,
@@ -143,5 +144,25 @@ describe("spreadsheet model", () => {
     expect(calc.display(0, 2, 1)).toBe("6");
     // Without the option the reader returns values only, as before.
     expect(readXlsx(zipSync(files)).sheets[0]!.formulas).toBeUndefined();
+  });
+
+  it("keeps column widths: set, moved with inserted and deleted columns, and saved", () => {
+    let book: EditBook = { sheets: [{ name: "S", cells: [["a", "b", "c"]] }] };
+    book = setWidths(book, 0, 1, 2, 20);
+    expect(book.sheets[0]!.widths).toEqual([0, 20, 20]);
+    expect(setWidths(book, 0, 1, 2, 20)).toBe(book);
+    // A column inserted before them has the default width; deleting one moves the rest back.
+    book = insertDelete(book, 0, "col", 0, 1);
+    expect(book.sheets[0]!.widths).toEqual([0, 0, 20, 20]);
+    book = insertDelete(book, 0, "col", 2, -1);
+    expect(book.sheets[0]!.widths).toEqual([0, 0, 20]);
+    expect(insertDelete(book, 0, "row", 0, 1).sheets[0]!.widths).toEqual([0, 0, 20]);
+    // Back to the default: no widths are kept at all.
+    expect(setWidths(book, 0, 0, 5, 0).sheets[0]).not.toHaveProperty("widths");
+    const calc = new Calculator(book);
+    expect(xlsxSheets(book, calc).sheets[0]!.widths).toEqual([0, 0, 20]);
+    expect(valueSheets(book, calc)[0]!.widths).toEqual([0, 0, 20]);
+    const back = readXlsx(writeXlsx(xlsxSheets(book, calc).sheets, { numbers: true, header: false }), { widths: true, formulas: true });
+    expect(bookFromSheets(back.sheets).sheets[0]!.widths?.[2]).toBe(20);
   });
 });

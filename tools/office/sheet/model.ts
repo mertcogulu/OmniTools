@@ -3,6 +3,7 @@
  * that keep formulas pointing at the same cells (as Excel does when rows, columns or sheets
  * change), and recalculation on demand with circular references reported.
  */
+import { roundWidth, tidyWidths } from "../col-width";
 import { asNumber, isoToSerial, sheetName as excelSheetName, type Sheet, type XlsxCell } from "../xlsx";
 import {
   displayValue,
@@ -26,6 +27,8 @@ export interface EditSheet {
   cells: string[][];
   /** Values the opened file stored for formula cells, shown where a formula uses a function this editor doesn't calculate. */
   cached?: string[][];
+  /** Column widths in Excel's unit (see col-width.ts); 0 or missing: the editor's default width. */
+  widths?: number[];
 }
 export interface EditBook {
   sheets: EditSheet[];
@@ -141,7 +144,38 @@ export function insertDelete(book: EditBook, sheet: number, axis: "row" | "col",
       return line;
     });
   };
-  return { sheets: moved.sheets.map((s, i) => (i === sheet ? { ...s, cells: splice(s.cells)!, cached: splice(s.cached) } : s)) };
+  // Widths move with their columns; inserted columns have the default width.
+  const widths = (w: number[] | undefined) => {
+    if (!w || axis === "row" || at >= w.length) return w;
+    const out = w.slice();
+    if (count > 0) out.splice(at, 0, ...Array<number>(count).fill(0));
+    else out.splice(at, -count);
+    return tidyWidths(out);
+  };
+  return {
+    sheets: moved.sheets.map((s, i) => {
+      if (i !== sheet) return s;
+      const next: EditSheet = { ...s, cells: splice(s.cells)!, cached: splice(s.cached) };
+      const w = widths(s.widths);
+      if (w) next.widths = w;
+      else delete next.widths;
+      return next;
+    }),
+  };
+}
+
+/** Columns `from` to `to` given a width (Excel's unit), or the default width with 0. */
+export function setWidths(book: EditBook, sheet: number, from: number, to: number, width: number): EditBook {
+  const s = book.sheets[sheet]!;
+  const w = (s.widths ?? []).slice();
+  const value = width > 0 ? roundWidth(width) : 0;
+  for (let c = from; c <= to; c++) w[c] = value;
+  const tidy = tidyWidths(w);
+  if (JSON.stringify(tidy) === JSON.stringify(s.widths)) return book;
+  const next: EditSheet = { ...s };
+  if (tidy) next.widths = tidy;
+  else delete next.widths;
+  return { sheets: book.sheets.map((x, i) => (i === sheet ? next : x)) };
 }
 
 /** A sheet name that is valid and not taken: Excel's rules (31 characters, none of []:*?/\). */
@@ -314,7 +348,9 @@ export function bookFromSheets(sheets: Sheet[]): EditBook {
         }),
       );
       const hasFormulas = !!s.formulas?.some((row) => row.some((f) => f !== ""));
-      return { name: s.name, cells, cached: hasFormulas ? s.rows : undefined };
+      const sheet: EditSheet = { name: s.name, cells, cached: hasFormulas ? s.rows : undefined };
+      if (s.widths) sheet.widths = s.widths;
+      return sheet;
     }),
   };
 }
@@ -331,7 +367,7 @@ function trimmed(cells: string[][]): string[][] {
 
 /** Sheets for the XLSX writer, with the cell override that stores formulas with their values and forced text as text. */
 export function xlsxSheets(book: EditBook, calc: Calculator): { sheets: Sheet[]; cell: (sheet: number, row: number, col: number) => XlsxCell | null } {
-  const sheets = book.sheets.map((s) => ({ name: s.name, rows: trimmed(s.cells) }));
+  const sheets = book.sheets.map((s): Sheet => ({ name: s.name, rows: trimmed(s.cells), ...(s.widths ? { widths: s.widths } : {}) }));
   const cell = (si: number, r: number, c: number): XlsxCell | null => {
     const raw = sheets[si]!.rows[r]![c]!;
     if (raw.startsWith("'")) return { text: raw.slice(1) };
@@ -349,5 +385,6 @@ export function valueSheets(book: EditBook, calc: Calculator): Sheet[] {
   return book.sheets.map((s, si) => ({
     name: s.name,
     rows: trimmed(s.cells).map((row, r) => row.map((raw, c) => (isFormula(raw) ? calc.display(si, r, c) : raw.startsWith("'") ? raw.slice(1) : raw))),
+    ...(s.widths ? { widths: s.widths } : {}),
   }));
 }

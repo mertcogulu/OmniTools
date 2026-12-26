@@ -22661,6 +22661,10 @@
           "a": "Evet. Bul'u seçin ya da tabloda Ctrl+F'ye (Mac'te Cmd+F) basın; Ctrl+H onu Değiştir ile açar. Bulunduğunuz sayfanın hücrelerine yazılanı, formüller dahil, satır satır arar; Enter sonraki eşleşmeye, Shift+Enter öncekine gider. Tümünü değiştir tek bir geri alma adımıdır."
         },
         {
+          "q": "Sütun genişliklerini değiştirebilir miyim?",
+          "a": "Evet. Sütun harfinin sağ kenarını sürükleyin ya da sütunu metnine sığdırmak için çift tıklayın. Genişlik, Excel'in saydığı gibi karakter cinsinden tam bir genişlik verir, sütunları metne sığdırır ya da varsayılan genişliğe döndürür; bu, seçili her sütuna uygulanır ve klavyeyle de yapılabilir. XLSX veya ODS dosyasında kayıtlı genişlikler dosyayı açınca korunur ve onunla birlikte kaydedilir. Her değişiklik bir geri alma adımıdır."
+        },
+        {
           "q": "Açtığım dosyalardaki biçimlendirme ne olur?",
           "a": "Düzenleyici hücre değerleri ve formüllerle çalışır. Yazı tipleri, renkler, kenarlıklar, sayı biçimleri, birleştirilmiş hücreler, grafikler, resimler ve açıklamalar gösterilmez ve kaydedilmez. Bunlara ihtiyacınız varsa özgün dosyayı saklayın."
         },
@@ -22700,6 +22704,14 @@
         "sortHeader": "İlk satır başlık (yerinde kalır)",
         "sortAsc": "Artan",
         "sortDesc": "Azalan",
+        "width": "Genişlik",
+        "widthTitle": "Sütun genişliği",
+        "widthOf": "{cols} genişliği (karakter)",
+        "widthApply": "Uygula",
+        "widthFit": "Metne sığdır",
+        "widthDefault": "Varsayılan genişlik",
+        "widthInvalid": "0,5 ile 255 arasında bir genişlik girin.",
+        "resizeHint": "Genişliği değiştirmek için sürükleyin; metne sığdırmak için çift tıklayın",
         "find": "Bul",
         "findTitle": "Bul ve değiştir",
         "findWhat": "Bul",
