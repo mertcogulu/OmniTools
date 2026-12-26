@@ -25825,6 +25825,114 @@
         "warn_custom_tag": "Line {line}: the tag {text} isn't a standard YAML tag; the value is kept as plain data.",
         "warn_duplicate_json_key": "The key “{text}” appears more than once in the JSON; YAML doesn't allow that, so only its last value is kept."
       }
+    },
+    "annotate-pdf": {
+      "name": "Annotate PDF",
+      "short": "Highlight, draw, box, circle, point with arrows and add sticky notes to a PDF.",
+      "metaTitle": "Annotate PDF — highlight, draw and add notes, free and private",
+      "metaDescription": "Annotate a PDF in your browser: highlight text, draw freehand, add rectangles, circles, arrows and sticky notes. Saved as standard PDF annotations that every reader shows. No upload.",
+      "keywords": [
+        "annotate pdf",
+        "highlight pdf",
+        "draw on pdf",
+        "add notes to pdf",
+        "pdf markup tool"
+      ],
+      "howTo": [
+        "Choose a PDF.",
+        "Pick a tool and colour, then drag on the page to highlight, draw, box, circle or point, or click to place a note.",
+        "Save the PDF and download it."
+      ],
+      "faq": [
+        {
+          "q": "Is my PDF uploaded?",
+          "a": "No. The pages are shown and the annotations are written by this page on your device. Nothing is sent to a server."
+        },
+        {
+          "q": "Can the annotations be edited later?",
+          "a": "With “Editable annotations” they are standard PDF annotations (highlight, ink, square, circle, line and text note), each with its own appearance, so Acrobat, Preview, browsers and most PDF apps show them the same way and you or others can move, change or delete them. With “Drawn into the page” the drawings become part of the page and can no longer be selected; notes always stay notes."
+        },
+        {
+          "q": "Does a highlight hide the text under it?",
+          "a": "No. Highlights are blended like a highlighter pen, so the text stays readable, and the text itself isn't changed: it can still be selected, copied and searched."
+        },
+        {
+          "q": "Can I write notes in any language?",
+          "a": "Yes. Note text is stored as Unicode inside the annotation and the PDF reader shows it in its own font, so Turkish, Russian, Chinese and emoji work."
+        },
+        {
+          "q": "What happens to the rest of the document?",
+          "a": "Nothing is removed: text, links, form fields, bookmarks and annotations already in the file are kept, and the new ones are added. A password-protected PDF has to be unlocked first."
+        }
+      ],
+      "ui": {
+        "tool": "Tool",
+        "toolNames": {
+          "highlight": "Highlight",
+          "ink": "Pen",
+          "rect": "Rectangle",
+          "ellipse": "Ellipse",
+          "arrow": "Arrow",
+          "note": "Note"
+        },
+        "hints": {
+          "highlight": "Drag over the text to highlight it.",
+          "ink": "Hold and draw freehand; each stroke is one annotation.",
+          "rect": "Drag to draw a rectangle.",
+          "ellipse": "Drag to draw an ellipse or a circle.",
+          "arrow": "Drag from where the arrow starts to where it points.",
+          "note": "Click where the note should go, then type its text."
+        },
+        "color": "Colour",
+        "colorNames": {
+          "yellow": "Yellow",
+          "red": "Red",
+          "blue": "Blue",
+          "green": "Green",
+          "black": "Black"
+        },
+        "customColor": "Custom colour",
+        "width": "Line",
+        "widths": {
+          "thin": "Thin",
+          "medium": "Medium",
+          "thick": "Thick"
+        },
+        "previousPage": "Previous page",
+        "nextPage": "Next page",
+        "pageOf": "Page {page} of {total}",
+        "surfaceLabel": "Page preview: drag to annotate",
+        "undo": "Undo",
+        "clearPage": "Clear page",
+        "noteLabel": "Note text",
+        "notePlaceholder": "Type your comment…",
+        "addNote": "Add note",
+        "cancel": "Cancel",
+        "listTitle": "On this page",
+        "listEmpty": "No annotations on this page yet.",
+        "remove": "Remove {item}",
+        "pagesWith": "Annotations on pages {list}",
+        "noneYet": "No annotations yet.",
+        "saveAs": "Save as",
+        "outputs": {
+          "annotations": "Editable annotations (recommended)",
+          "flatten": "Drawn into the page"
+        },
+        "outputNotes": {
+          "annotations": "Standard PDF annotations: shown by every reader and still editable there.",
+          "flatten": "Drawings become part of the page and can't be moved or deleted as annotations. Notes stay notes."
+        },
+        "run": "Save annotated PDF ({count})",
+        "working": "Saving…",
+        "resultTitle": "Your annotated PDF is ready",
+        "resultLine": "Annotations: {count} · pages: {pages} of {total} · {size}",
+        "resultNotes": {
+          "annotations": "The annotations can be moved, edited or deleted in Acrobat, Preview and other PDF apps.",
+          "flatten": "The drawings are part of the pages now; notes can still be opened and edited."
+        },
+        "backToEditing": "Back to editing",
+        "suffix": "-annotated"
+      }
     }
   }
 }

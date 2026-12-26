@@ -347,7 +347,22 @@ export const TOOLS: readonly ToolDefinition[] = [
     engine: PAGE_ENGINE,
     related: ["add-pdf-text-watermark", "add-pdf-page-numbers", "add-image-watermark"],
     tests: ["tests/unit/pdf-image-watermark.test.ts", "tests/e2e/pdf-image-watermark.spec.ts"],
-  },  {
+  },
+  {
+    id: "T014",
+    slug: "annotate-pdf",
+    category: "pdf",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/annotate-pdf.spec.ts
+    icon: "Highlighter",
+    input: SINGLE_PDF,
+    output: PDF_OUT,
+    engine: PAGE_ENGINE,
+    related: ["redact-pdf-securely", "add-pdf-text-watermark", "fill-pdf-forms"],
+    tests: ["tests/unit/pdf-annotate.test.ts", "tests/e2e/annotate-pdf.spec.ts"],
+  },
+  {
     id: "T015",
     slug: "fill-pdf-forms",
     category: "pdf",

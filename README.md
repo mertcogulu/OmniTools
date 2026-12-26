@@ -141,6 +141,7 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **JavaScript formatter and JavaScript minifier** | ✅ released |
 | **User agent parser** | ✅ released |
 | **YAML formatter, YAML validator, JSON to YAML and YAML to JSON** | ✅ released |
+| **Annotate PDF** | ✅ released |
 | **Add handwritten signature to PDF** | ✅ released |
 | **Compress PDF** | ✅ released |
 | **Repair PDF** | ✅ released |
@@ -150,7 +151,7 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **423** (PDF, PDF conversion, images, audio, video, office documents, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **77**.
+Released tools: **424** (PDF, PDF conversion, images, audio, video, office documents, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **76**.
 
 | Tool | What it does |
 |---|---|
@@ -190,6 +191,7 @@ Released tools: **423** (PDF, PDF conversion, images, audio, video, office docum
 | JavaScript formatter, JavaScript minifier | Own JavaScript tokenizer (regular expressions told from division, nested template literals, private fields): format with 2 or 4 spaces or tabs, or minify by removing comments and whitespace only, keeping licence comments and every line break automatic semicolon insertion may need; tested on React, ReactDOM, Scheduler and fflate, which run the same afterwards |
 | User agent parser | Own rules: browser, rendering engine, operating system, device type and model, and about 35 bot and HTTP client families, for up to 200 strings at once, with notes on frozen or reduced values (Windows 10/11, macOS 10.15.7, iPad as Mac, "Android 10; K"); this browser's client hints read on request |
 | YAML formatter, YAML validator, JSON to YAML, YAML to JSON | Own YAML 1.2 parser and writer: block and flow collections, all scalar styles, anchors, aliases, tags, << merge keys and multiple documents; the formatter keeps comments; errors give line and column; warnings for values YAML 1.1 tools read differently (NO, on, 0755, 1:30); JSON to YAML quotes only what any reader would misread and keeps numbers exact; checked against libyaml |
+| Annotate PDF | Highlight, pen, rectangle, ellipse, arrow and sticky notes on a page preview; saved as standard PDF annotations with their own appearance streams (still editable in Acrobat, Preview and browsers) or drawn into the page; notes in any language without fonts; rotated pages and crop boxes handled |
 | ZIP ⇄ TAR, Detect file type | Convert ZIP to TAR or TAR.GZ and back, keeping paths and dates and listing what the target can't hold (encrypted entries, links); identify ~80 formats from their content signature, including Office, OpenDocument, EPUB, JAR and APK inside ZIPs, flag wrong or missing extensions and save a correctly named copy |
 | Split, join, bulk rename | Split files of any size into .001, .002… parts (Blob slices, nothing copied) with join commands for Windows and macOS/Linux; join parts in number order with checks for gaps, duplicates and mixed sets; rename many files with find/replace (regex), case, spaces, numbering, prefix/suffix and extension rules, live preview, safe unique names, and copies as a stored ZIP or into a folder |
 | Word counter | Words, characters, sentences, paragraphs and reading time, in any language |

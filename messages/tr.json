@@ -25825,6 +25825,114 @@
         "warn_custom_tag": "Satır {line}: {text} standart bir YAML etiketi değil; değer düz veri olarak korunur.",
         "warn_duplicate_json_key": "“{text}” anahtarı JSON'da birden fazla kez geçiyor; YAML buna izin vermez, yalnızca son değeri tutulur."
       }
+    },
+    "annotate-pdf": {
+      "name": "PDF'e not ekle",
+      "short": "PDF'te metni vurgulayın, serbest çizin, kutu, daire ve ok ekleyin, yapışkan not bırakın.",
+      "metaTitle": "PDF'e not ekle — vurgula, çiz ve yorum yaz, ücretsiz ve gizli",
+      "metaDescription": "PDF'e tarayıcınızda not ekleyin: metni vurgulayın, serbest çizin, dikdörtgen, daire, ok ve yapışkan not ekleyin. Her okuyucunun gösterdiği standart PDF açıklamaları olarak kaydedilir. Yükleme yok.",
+      "keywords": [
+        "pdf not ekleme",
+        "pdf vurgulama",
+        "pdf üzerine çizim",
+        "pdf yorum ekleme",
+        "pdf işaretleme aracı"
+      ],
+      "howTo": [
+        "Bir PDF seçin.",
+        "Bir araç ve renk seçin; vurgulamak, çizmek, kutu, daire ya da ok eklemek için sayfada sürükleyin veya not bırakmak için tıklayın.",
+        "PDF'i kaydedip indirin."
+      ],
+      "faq": [
+        {
+          "q": "PDF'im yükleniyor mu?",
+          "a": "Hayır. Sayfalar bu sayfa tarafından cihazınızda gösterilir ve açıklamalar yine cihazınızda yazılır. Hiçbir şey sunucuya gönderilmez."
+        },
+        {
+          "q": "Açıklamalar sonradan düzenlenebilir mi?",
+          "a": "“Düzenlenebilir açıklamalar” seçiliyse bunlar kendi görünümleri olan standart PDF açıklamalarıdır (vurgu, mürekkep, kare, daire, çizgi ve metin notu); Acrobat, Önizleme, tarayıcılar ve çoğu PDF uygulaması onları aynı şekilde gösterir, siz ya da başkaları taşıyabilir, değiştirebilir veya silebilir. “Sayfaya çizilmiş” seçiliyse çizimler sayfanın parçası olur ve artık seçilemez; notlar her zaman not olarak kalır."
+        },
+        {
+          "q": "Vurgu altındaki metni gizler mi?",
+          "a": "Hayır. Vurgular fosforlu kalem gibi karıştırılarak çizilir; metin okunur kalır ve metnin kendisi değişmez: yine seçilebilir, kopyalanabilir ve aranabilir."
+        },
+        {
+          "q": "Notları her dilde yazabilir miyim?",
+          "a": "Evet. Not metni açıklamanın içinde Unicode olarak saklanır ve PDF okuyucu onu kendi yazı tipiyle gösterir; Türkçe, Rusça, Çince ve emoji çalışır."
+        },
+        {
+          "q": "Belgenin geri kalanına ne olur?",
+          "a": "Hiçbir şey silinmez: metin, bağlantılar, form alanları, yer işaretleri ve dosyada zaten olan açıklamalar korunur, yenileri eklenir. Parola korumalı bir PDF'in önce kilidinin açılması gerekir."
+        }
+      ],
+      "ui": {
+        "tool": "Araç",
+        "toolNames": {
+          "highlight": "Vurgula",
+          "ink": "Kalem",
+          "rect": "Dikdörtgen",
+          "ellipse": "Elips",
+          "arrow": "Ok",
+          "note": "Not"
+        },
+        "hints": {
+          "highlight": "Vurgulamak için metnin üzerinde sürükleyin.",
+          "ink": "Basılı tutup serbestçe çizin; her çizgi bir açıklamadır.",
+          "rect": "Dikdörtgen çizmek için sürükleyin.",
+          "ellipse": "Elips ya da daire çizmek için sürükleyin.",
+          "arrow": "Okun başladığı yerden gösterdiği yere sürükleyin.",
+          "note": "Notun duracağı yere tıklayın, sonra metnini yazın."
+        },
+        "color": "Renk",
+        "colorNames": {
+          "yellow": "Sarı",
+          "red": "Kırmızı",
+          "blue": "Mavi",
+          "green": "Yeşil",
+          "black": "Siyah"
+        },
+        "customColor": "Özel renk",
+        "width": "Çizgi",
+        "widths": {
+          "thin": "İnce",
+          "medium": "Orta",
+          "thick": "Kalın"
+        },
+        "previousPage": "Önceki sayfa",
+        "nextPage": "Sonraki sayfa",
+        "pageOf": "Sayfa {page} / {total}",
+        "surfaceLabel": "Sayfa önizlemesi: not eklemek için sürükleyin",
+        "undo": "Geri al",
+        "clearPage": "Sayfayı temizle",
+        "noteLabel": "Not metni",
+        "notePlaceholder": "Yorumunuzu yazın…",
+        "addNote": "Notu ekle",
+        "cancel": "Vazgeç",
+        "listTitle": "Bu sayfada",
+        "listEmpty": "Bu sayfada henüz açıklama yok.",
+        "remove": "{item} öğesini kaldır",
+        "pagesWith": "Açıklama olan sayfalar: {list}",
+        "noneYet": "Henüz açıklama yok.",
+        "saveAs": "Kaydetme biçimi",
+        "outputs": {
+          "annotations": "Düzenlenebilir açıklamalar (önerilen)",
+          "flatten": "Sayfaya çizilmiş"
+        },
+        "outputNotes": {
+          "annotations": "Standart PDF açıklamaları: her okuyucuda görünür ve orada düzenlenebilir kalır.",
+          "flatten": "Çizimler sayfanın parçası olur, açıklama olarak taşınamaz ya da silinemez. Notlar not olarak kalır."
+        },
+        "run": "Açıklamalı PDF'i kaydet ({count})",
+        "working": "Kaydediliyor…",
+        "resultTitle": "Açıklamalı PDF'iniz hazır",
+        "resultLine": "Açıklama: {count} · sayfa: {pages} / {total} · {size}",
+        "resultNotes": {
+          "annotations": "Açıklamalar Acrobat, Önizleme ve diğer PDF uygulamalarında taşınabilir, düzenlenebilir ya da silinebilir.",
+          "flatten": "Çizimler artık sayfaların parçası; notlar yine açılıp düzenlenebilir."
+        },
+        "backToEditing": "Düzenlemeye dön",
+        "suffix": "-notlu"
+      }
     }
   }
 }
