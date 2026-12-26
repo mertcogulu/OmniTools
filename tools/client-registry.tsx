@@ -59,6 +59,8 @@ const loaders = {
   "add-video-watermark": dynamic(() => import("./video/TranscodeTools").then((m) => m.WatermarkVideoTool), { ssr: false, loading: () => <ToolLoading /> }),
   "add-subtitles-to-video": dynamic(() => import("./video/TranscodeTools").then((m) => m.SubtitlesVideoTool), { ssr: false, loading: () => <ToolLoading /> }),
   "merge-videos": dynamic(() => import("./video/TranscodeTools").then((m) => m.MergeVideosTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "avi-to-mp4": dynamic(() => import("./video/AviTools").then((m) => m.AviToMp4Tool), { ssr: false, loading: () => <ToolLoading /> }),
+  "mp4-to-avi": dynamic(() => import("./video/AviTools").then((m) => m.Mp4ToAviTool), { ssr: false, loading: () => <ToolLoading /> }),
   "webm-to-mp4": dynamic(() => import("./video/TranscodeTools").then((m) => m.WebmToMp4Tool), { ssr: false, loading: () => <ToolLoading /> }),
   "mp4-to-webm": dynamic(() => import("./video/TranscodeTools").then((m) => m.Mp4ToWebmTool), { ssr: false, loading: () => <ToolLoading /> }),
   "add-handwritten-signature": dynamic(() => import("./pdf/stamp/SignatureTool").then((m) => m.SignatureTool), { ssr: false, loading: () => <ToolLoading /> }),

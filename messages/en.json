@@ -26691,6 +26691,113 @@
         "err_too_big": "{name} has more parts than this tool can handle in the browser.",
         "err_empty": "{name} has no slides."
       }
+    },
+    "avi-to-mp4": {
+      "name": "AVI to MP4",
+      "short": "Convert AVI videos to MP4 that plays on phones, TVs and in browsers.",
+      "metaTitle": "AVI to MP4 — convert AVI videos to MP4, free and private",
+      "metaDescription": "Convert AVI videos from cameras, Xvid and DivX files to MP4 in your browser. H.264 and MPEG-4 pictures and MP3, AAC and AC-3 sound are copied without loss. Nothing is uploaded.",
+      "keywords": [
+        "avi to mp4",
+        "convert avi to mp4",
+        "xvid to mp4",
+        "divx to mp4",
+        "avi converter"
+      ],
+      "howTo": [
+        "Choose an AVI video.",
+        "Convert: what MP4 can hold is copied unchanged, the rest is encoded again.",
+        "Download the MP4."
+      ],
+      "faq": [
+        {
+          "q": "Is my video uploaded?",
+          "a": "No. The AVI file is read and the MP4 is written in your browser; nothing is sent to a server, and the page works offline once loaded."
+        },
+        {
+          "q": "Does it lose quality?",
+          "a": "Usually not. H.264 and MPEG-4 Part 2 pictures (Xvid, DivX) and MP3, MP2, AAC and AC-3 sound are copied into the MP4 unchanged, frame for frame. Motion JPEG pictures from cameras are encoded as H.264, and PCM or ADPCM sound as AAC; that loses a little, as any re-encoding does."
+        },
+        {
+          "q": "Which AVI files can it read?",
+          "a": "AVI files of any size this browser can open, including OpenDML files over 1 GB and files whose index is missing or damaged. Pictures in older Windows formats (Microsoft MPEG-4 v1–v3, Windows Media Video, Cinepak, Indeo, DV) can't be converted here; the tool says so."
+        },
+        {
+          "q": "Will the MP4 play everywhere?",
+          "a": "H.264 plays on practically every device. MPEG-4 Part 2 (Xvid, DivX) plays in most desktop players and many TVs, but not in every browser or on iPhones; for those, run the MP4 through Compress Video, which encodes the picture as H.264."
+        },
+        {
+          "q": "What happens to B-frames?",
+          "a": "Xvid and DivX files often store B-frames “packed”: two frames in one chunk. They are unpacked, and every frame gets its display time back from the picture's own frame order, so motion stays smooth in the MP4."
+        }
+      ],
+      "ui": {
+        "hint": "One AVI video; processed on your device.",
+        "wrongContainer": "This isn't an AVI video. Choose an .avi file.",
+        "run": "Convert to MP4",
+        "what": "H.264 and MPEG-4 (Xvid, DivX) pictures and MP3, AAC and AC-3 sound are copied unchanged. Motion JPEG pictures are encoded as H.264, and PCM or ADPCM sound as AAC.",
+        "note": "Copying is quick. When something has to be encoded again it takes a while; the file never leaves your browser either way.",
+        "noIndex": "The file had no usable index, so its data was read chunk by chunk.",
+        "errCodec": "{codec} video can't be converted here. This tool takes H.264, MPEG-4 Part 2 (Xvid, DivX) and Motion JPEG pictures.",
+        "errDamaged": "The video couldn't be read to the end. It may be damaged, or this browser can't decode it."
+      }
+    },
+    "mp4-to-avi": {
+      "name": "MP4 to AVI",
+      "short": "Convert MP4 videos to AVI for older players, TVs and editing programs.",
+      "metaTitle": "MP4 to AVI — convert MP4 videos to AVI, free and private",
+      "metaDescription": "Convert MP4 and MOV videos to AVI in your browser. H.264 pictures and AAC, MP3 or AC-3 sound are copied without loss, or the sound is written as PCM for older programs. Nothing is uploaded.",
+      "keywords": [
+        "mp4 to avi",
+        "convert mp4 to avi",
+        "mov to avi",
+        "video to avi converter",
+        "h264 avi"
+      ],
+      "howTo": [
+        "Choose an MP4 or MOV video.",
+        "Choose whether the sound should be PCM, then convert.",
+        "Download the AVI file."
+      ],
+      "faq": [
+        {
+          "q": "Is my video uploaded?",
+          "a": "No. The MP4 is read and the AVI is written in your browser; nothing is sent to a server, and the page works offline once loaded."
+        },
+        {
+          "q": "Does it lose quality?",
+          "a": "Not with H.264 video: the picture is copied unchanged. Other pictures (HEVC, VP9, AV1) and videos with a phone's rotation setting are encoded as H.264 first. AAC, MP3 and AC-3 sound is copied; other sound becomes PCM, which loses nothing but takes more space."
+        },
+        {
+          "q": "When should I choose PCM sound?",
+          "a": "When an older player, TV or editing program shows the picture but plays no sound. PCM is uncompressed, so the file grows by about 10 MB for every minute of stereo sound."
+        },
+        {
+          "q": "Why is there no preview?",
+          "a": "Browsers don't play AVI files. Open the file in VLC, Windows Media Player, an editing program or on your TV."
+        },
+        {
+          "q": "Does it work with large files?",
+          "a": "Yes. Files over 1 GB are written with the OpenDML extension that AVI players have read since the late 1990s, with an index for every part."
+        },
+        {
+          "q": "What about a variable frame rate?",
+          "a": "AVI has a single frame rate. Phone videos whose rate wavers keep their timing: empty frames fill the gaps the phone left, as AVI players expect."
+        }
+      ],
+      "ui": {
+        "hint": "One MP4 or MOV video; processed on your device.",
+        "wrongContainer": "This isn't an MP4 or MOV video. Choose an .mp4 or .mov file.",
+        "run": "Convert to AVI",
+        "what": "H.264 pictures are copied unchanged; other pictures are encoded as H.264. AAC, MP3 and AC-3 sound is copied, other sound is written as PCM.",
+        "note": "Copying is quick. When something has to be encoded again it takes a while; the file never leaves your browser either way.",
+        "pcm": "PCM sound (uncompressed)",
+        "pcmHint": "For older players and editing programs that don't play AAC in AVI. The file gets much larger.",
+        "dropped": "Empty frames that keep the timing of the variable frame rate: {count}.",
+        "noPreview": "Browsers don't play AVI files: open it in VLC, Windows Media Player, an editing program or on your TV.",
+        "errCodec": "This browser can't decode the video's format ({codec}).",
+        "errDamaged": "The video couldn't be read to the end. It may be damaged, or this browser can't decode it."
+      }
     }
   }
 }

@@ -199,7 +199,7 @@ function framesOf(f: MkvFile, track: number): MkvFrame[] {
 
 // H.264 the way Chrome records it in WebM and MKV: start codes (Annex B) instead of NAL lengths,
 // and the parameter sets inside the stream instead of in CodecPrivate.
-interface AnnexB {
+export interface AnnexB {
   avcC: Uint8Array;
   format: "avc1" | "avc3";
   /** Sample sizes once every NAL unit carries a 4-byte length instead of a start code. */
@@ -251,7 +251,7 @@ function avcConfig(sps: Uint8Array[], pps: Uint8Array[]): Uint8Array {
   return w.done();
 }
 
-async function scanAnnexB(read: ReadAt, frames: MkvFrame[]): Promise<AnnexB | null> {
+export async function scanAnnexB(read: ReadAt, frames: { offset: number; size: number }[]): Promise<AnnexB | null> {
   const nalStart: number[] = [];
   const nalEnd: number[] = [];
   const nalType: number[] = [];

@@ -5,6 +5,7 @@
  * it, else decoded and encoded again (AAC or Opus). Nothing leaves the browser.
  */
 import { blobReader, detectVideoContainer, type ReadAt } from "../container";
+import { isSoftCodec, makeAudioDecoder, makeVideoDecoder } from "../avi/soft-decode";
 import * as C from "../remux/codecs";
 import { readIso, readMkv, type Left, type Source } from "../remux/cross";
 import { demuxIso, RemuxError } from "../remux/iso-demux";
@@ -180,6 +181,7 @@ export async function videoDecoderConfig(t: Track): Promise<VideoDecoderConfig |
     config.displayAspectWidth = t.displayWidth;
     config.displayAspectHeight = t.displayHeight;
   }
+  if (isSoftCodec(config.codec)) return config;
   try {
     return (await VideoDecoder.isConfigSupported(config)).supported ? config : null;
   } catch {
@@ -271,7 +273,7 @@ export async function encodeVideo(parts: VideoPart[], enc: { family: Family; con
     const m = drawMatrix(g);
     const bars = padded(g);
     const base = starts[k];
-    const decoder = new VideoDecoder({
+    const decoder = makeVideoDecoder(part.decoderConfig.codec, {
       output: (frame) => {
         const ts = frame.timestamp;
         if (ts < 0 || ts >= endUs || failure) {
@@ -531,7 +533,7 @@ export async function encodeAudio(parts: AudioPart[], want: "aac" | "opus", spee
       // Chromium's Opus decoder drops the pre-skip itself and starts its output at the chunk's time:
       // give it the time its first kept sample is shown, i.e. the Matroska block time.
       const preSkip = d.codec === "opus" && d.description ? C.opusPreSkip(d.description) / 48000 : 0;
-      const decoder = new AudioDecoder({
+      const decoder = makeAudioDecoder(d.codec, {
         output: (a) => {
           queue.push({ k, a });
           poke();

@@ -121,6 +121,8 @@ const VIDEO_TESTS = ["tests/unit/video-container.test.ts", "tests/e2e/video-tool
 const REMUX_TESTS = ["tests/unit/video-remux.test.ts", "tests/e2e/video-remux.spec.ts"];
 const CROSS_TESTS = ["tests/unit/video-cross.test.ts", "tests/e2e/video-cross.spec.ts"];
 const TRANSCODE_TESTS = ["tests/unit/video-transcode.test.ts", "tests/e2e/video-transcode.spec.ts"];
+const AVI_TESTS = ["tests/unit/avi.test.ts", "tests/e2e/avi.spec.ts"];
+const AVI_ENGINE: ToolDefinition["engine"] = { library: "Tulyra AVI reader and writer (OpenDML) and MP4 muxer · WebCodecs (browser)", license: "Own code (project license) · Web standard", worker: true };
 const TRANSCODE_ENGINE: ToolDefinition["engine"] = { library: "WebCodecs (browser) · Tulyra MP4 and Matroska muxer", license: "Web standard · Own code (project license)", worker: true };
 const REMUX_ENGINE: ToolDefinition["engine"] = { library: "Tulyra MP4 and Matroska remuxer", license: "Own code (project license)", worker: true };
 const remuxIn = (kinds: FileInputSpec["kinds"], extensions: string[], mimeTypes: string[]): FileInputSpec => ({
@@ -1393,6 +1395,8 @@ export const TOOLS: readonly ToolDefinition[] = [
   videoTool("T148", "add-video-watermark", "Stamp", ANY_TRANSCODE, SAME_VIDEO_OUT, TRANSCODE_ENGINE, ["add-subtitles-to-video", "crop-video", "compress-video", "add-pdf-text-watermark"], TRANSCODE_TESTS),
   videoTool("T147", "add-subtitles-to-video", "Captions", ANY_TRANSCODE, SAME_VIDEO_OUT, TRANSCODE_ENGINE, ["add-video-watermark", "change-video-speed", "trim-video", "compress-video"], TRANSCODE_TESTS),
   videoTool("T136", "merge-videos", "Merge", MERGE_VIDEOS_IN, SAME_VIDEO_OUT, TRANSCODE_ENGINE, ["trim-video", "compress-video", "change-video-aspect-ratio", "merge-audio"], TRANSCODE_TESTS),
+  videoTool("T127", "avi-to-mp4", "ArrowRightLeft", transcodeIn(["avi"], [".avi", ".divx"], ["video/x-msvideo", "video/avi", "video/msvideo"]), { type: "file", mimeType: "video/mp4", extension: ".mp4" }, AVI_ENGINE, ["mp4-to-avi", "mkv-to-mp4", "webm-to-mp4", "compress-video"], AVI_TESTS),
+  videoTool("T132", "mp4-to-avi", "ArrowRightLeft", transcodeIn(["mp4", "mov"], [".mp4", ".m4v", ".mov"], ["video/mp4", "video/quicktime"]), { type: "file", mimeType: "video/x-msvideo", extension: ".avi" }, AVI_ENGINE, ["avi-to-mp4", "mp4-to-mkv", "mp4-to-mov", "inspect-video-metadata"], AVI_TESTS),
   videoTool("T129", "webm-to-mp4", "ArrowRightLeft", transcodeIn(["webm", "mkv"], [".webm", ".mkv"], ["video/webm", "video/x-matroska", "video/matroska"]), { type: "file", mimeType: "video/mp4", extension: ".mp4" }, TRANSCODE_ENGINE, ["mkv-to-mp4", "mp4-to-webm", "compress-video", "inspect-video-metadata"], TRANSCODE_TESTS),
   videoTool("T130", "mp4-to-webm", "ArrowRightLeft", transcodeIn(["mp4", "mov"], [".mp4", ".m4v", ".mov"], ["video/mp4", "video/quicktime"]), { type: "file", mimeType: "video/webm", extension: ".webm" }, TRANSCODE_ENGINE, ["webm-to-mp4", "mp4-to-mkv", "compress-video", "inspect-video-metadata"], TRANSCODE_TESTS),
   {

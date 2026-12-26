@@ -26691,6 +26691,113 @@
         "err_too_big": "{name}, bu aracın tarayıcıda işleyebileceğinden fazla parça içeriyor.",
         "err_empty": "{name} hiç slayt içermiyor."
       }
+    },
+    "avi-to-mp4": {
+      "name": "AVI'den MP4'e",
+      "short": "AVI videolarını telefonda, televizyonda ve tarayıcıda oynayan MP4'e dönüştürün.",
+      "metaTitle": "AVI'den MP4'e — AVI videolarını MP4'e çevirin, ücretsiz ve gizli",
+      "metaDescription": "Kameralardan, Xvid ve DivX dosyalarından gelen AVI videolarını tarayıcınızda MP4'e çevirin. H.264 ve MPEG-4 görüntü ile MP3, AAC ve AC-3 ses kayıpsız kopyalanır. Hiçbir şey yüklenmez.",
+      "keywords": [
+        "avi mp4 çevirme",
+        "avi dosyasını mp4 yapma",
+        "xvid mp4 dönüştürme",
+        "divx mp4 dönüştürme",
+        "avi dönüştürücü"
+      ],
+      "howTo": [
+        "Bir AVI video seçin.",
+        "Dönüştürün: MP4'ün taşıyabildiği her şey olduğu gibi kopyalanır, gerisi yeniden kodlanır.",
+        "MP4 dosyasını indirin."
+      ],
+      "faq": [
+        {
+          "q": "Videom yükleniyor mu?",
+          "a": "Hayır. AVI dosyası tarayıcınızda okunur ve MP4 orada yazılır; hiçbir şey sunucuya gönderilmez ve sayfa bir kez yüklendikten sonra çevrimdışı da çalışır."
+        },
+        {
+          "q": "Kalite kaybı olur mu?",
+          "a": "Genellikle hayır. H.264 ve MPEG-4 Part 2 görüntü (Xvid, DivX) ile MP3, MP2, AAC ve AC-3 ses MP4'e kare kare, değişmeden kopyalanır. Kameraların Motion JPEG görüntüsü H.264 olarak, PCM ya da ADPCM ses AAC olarak kodlanır; her yeniden kodlamada olduğu gibi bu biraz kayıp getirir."
+        },
+        {
+          "q": "Hangi AVI dosyalarını okuyabilir?",
+          "a": "Bu tarayıcının açabildiği her boyuttaki AVI dosyasını; 1 GB'ı aşan OpenDML dosyaları ile dizini eksik ya da bozuk dosyalar da buna dahil. Eski Windows biçimlerindeki görüntüler (Microsoft MPEG-4 v1–v3, Windows Media Video, Cinepak, Indeo, DV) burada dönüştürülemez; araç bunu söyler."
+        },
+        {
+          "q": "MP4 her yerde oynar mı?",
+          "a": "H.264 hemen her cihazda oynar. MPEG-4 Part 2 (Xvid, DivX) çoğu masaüstü oynatıcıda ve birçok televizyonda oynar, ancak her tarayıcıda ya da iPhone'da oynamaz; bunlar için MP4'ü görüntüyü H.264 olarak kodlayan Video Sıkıştırma aracından geçirin."
+        },
+        {
+          "q": "B-karelere ne oluyor?",
+          "a": "Xvid ve DivX dosyaları B-kareleri çoğu zaman “paketli” saklar: bir parçada iki kare. Bunlar ayrılır ve her kare gösterim zamanını görüntünün kendi kare sırasından geri alır; böylece MP4'te hareket akıcı kalır."
+        }
+      ],
+      "ui": {
+        "hint": "Bir AVI video; cihazınızda işlenir.",
+        "wrongContainer": "Bu bir AVI video değil. Bir .avi dosyası seçin.",
+        "run": "MP4'e dönüştür",
+        "what": "H.264 ve MPEG-4 (Xvid, DivX) görüntü ile MP3, AAC ve AC-3 ses değişmeden kopyalanır. Motion JPEG görüntü H.264 olarak, PCM ya da ADPCM ses AAC olarak kodlanır.",
+        "note": "Kopyalamak hızlıdır. Bir şeyin yeniden kodlanması gerektiğinde biraz sürer; dosya her iki durumda da tarayıcınızdan çıkmaz.",
+        "noIndex": "Dosyada kullanılabilir bir dizin yoktu; verileri parça parça okundu.",
+        "errCodec": "{codec} video burada dönüştürülemez. Bu araç H.264, MPEG-4 Part 2 (Xvid, DivX) ve Motion JPEG görüntü alır.",
+        "errDamaged": "Video sonuna kadar okunamadı. Hasarlı olabilir ya da bu tarayıcı onu çözemiyor olabilir."
+      }
+    },
+    "mp4-to-avi": {
+      "name": "MP4'ten AVI'ye",
+      "short": "MP4 videolarını eski oynatıcılar, televizyonlar ve düzenleme programları için AVI'ye dönüştürün.",
+      "metaTitle": "MP4'ten AVI'ye — MP4 videolarını AVI'ye çevirin, ücretsiz ve gizli",
+      "metaDescription": "MP4 ve MOV videolarını tarayıcınızda AVI'ye çevirin. H.264 görüntü ile AAC, MP3 ya da AC-3 ses kayıpsız kopyalanır ya da eski programlar için ses PCM olarak yazılır. Hiçbir şey yüklenmez.",
+      "keywords": [
+        "mp4 avi çevirme",
+        "mp4 dosyasını avi yapma",
+        "mov avi çevirme",
+        "video avi dönüştürücü",
+        "h264 avi"
+      ],
+      "howTo": [
+        "Bir MP4 ya da MOV video seçin.",
+        "Sesin PCM olup olmayacağını seçin, ardından dönüştürün.",
+        "AVI dosyasını indirin."
+      ],
+      "faq": [
+        {
+          "q": "Videom yükleniyor mu?",
+          "a": "Hayır. MP4 tarayıcınızda okunur ve AVI orada yazılır; hiçbir şey sunucuya gönderilmez ve sayfa bir kez yüklendikten sonra çevrimdışı da çalışır."
+        },
+        {
+          "q": "Kalite kaybı olur mu?",
+          "a": "H.264 videoda olmaz: görüntü değişmeden kopyalanır. Diğer görüntüler (HEVC, VP9, AV1) ve telefonun döndürme ayarı olan videolar önce H.264 olarak kodlanır. AAC, MP3 ve AC-3 ses kopyalanır; diğer sesler PCM olur, bu hiçbir şey kaybettirmez ama daha çok yer kaplar."
+        },
+        {
+          "q": "PCM sesi ne zaman seçmeliyim?",
+          "a": "Eski bir oynatıcı, televizyon ya da düzenleme programı görüntüyü gösterip sesi çalmadığında. PCM sıkıştırılmamıştır; dosya her dakikalık stereo ses için yaklaşık 10 MB büyür."
+        },
+        {
+          "q": "Neden önizleme yok?",
+          "a": "Tarayıcılar AVI dosyalarını oynatmaz. Dosyayı VLC'de, Windows Media Player'da, bir düzenleme programında ya da televizyonunuzda açın."
+        },
+        {
+          "q": "Büyük dosyalarla çalışır mı?",
+          "a": "Evet. 1 GB'ı aşan dosyalar, AVI oynatıcılarının 1990'ların sonundan beri okuduğu OpenDML uzantısıyla ve her bölüm için bir dizinle yazılır."
+        },
+        {
+          "q": "Değişken kare hızına ne oluyor?",
+          "a": "AVI'de tek bir kare hızı vardır. Kare hızı oynayan telefon videoları zamanlamalarını korur: telefonun bıraktığı boşlukları, AVI oynatıcılarının beklediği gibi boş kareler doldurur."
+        }
+      ],
+      "ui": {
+        "hint": "Bir MP4 ya da MOV video; cihazınızda işlenir.",
+        "wrongContainer": "Bu bir MP4 ya da MOV video değil. Bir .mp4 ya da .mov dosyası seçin.",
+        "run": "AVI'ye dönüştür",
+        "what": "H.264 görüntü değişmeden kopyalanır; diğer görüntüler H.264 olarak kodlanır. AAC, MP3 ve AC-3 ses kopyalanır, diğer sesler PCM olarak yazılır.",
+        "note": "Kopyalamak hızlıdır. Bir şeyin yeniden kodlanması gerektiğinde biraz sürer; dosya her iki durumda da tarayıcınızdan çıkmaz.",
+        "pcm": "PCM ses (sıkıştırılmamış)",
+        "pcmHint": "AVI içindeki AAC'yi çalmayan eski oynatıcılar ve düzenleme programları için. Dosya çok daha büyük olur.",
+        "dropped": "Değişken kare hızının zamanlamasını koruyan boş kare: {count}.",
+        "noPreview": "Tarayıcılar AVI dosyalarını oynatmaz: dosyayı VLC'de, Windows Media Player'da, bir düzenleme programında ya da televizyonunuzda açın.",
+        "errCodec": "Bu tarayıcı videonun biçimini ({codec}) çözemiyor.",
+        "errDamaged": "Video sonuna kadar okunamadı. Hasarlı olabilir ya da bu tarayıcı onu çözemiyor olabilir."
+      }
     }
   }
 }

@@ -2804,3 +2804,62 @@ writer, so everything that writer and the slide renderer learned applies here to
   formatting.
 - PPTX to ODP and PPTX to PNG now point a .ppt file to this tool instead of asking for a
   re-save in PowerPoint.
+
+## D-155 — AVI to MP4 and MP4 to AVI with our own AVI reader and writer (2026-12-26)
+
+**Tools:** T127 `avi-to-mp4` and T132 `mp4-to-avi`. Own code in `tools/video/avi/`, no new
+dependency. Both run in the re-encoding worker, because each direction may have to decode and
+encode something with WebCodecs; everything the target can hold is copied byte for byte.
+
+- **Reading AVI.** The 'AVI ' RIFF and every OpenDML 'AVIX' RIFF after it are walked. Chunks come
+  from the OpenDML indexes (a super index per stream pointing at `ix##` standard indexes) when
+  every stream has one, else from the legacy `idx1` index (offsets from the `movi` list or, as
+  some writers store them, from the file start), else from a walk through the `movi` lists and
+  their `rec ` lists. Palette changes and index chunks are not taken for data.
+- **Times.** AVI stores frames in decode order with one time slot each; empty chunks are dropped
+  frames that keep their slot. H.264 frames get their display times back from the picture order
+  count in each first slice header (POC type 0; types 1 and 2 have no reordering to undo): the
+  sorted slot times are handed out in display order, per run between IDR pictures. MPEG-4 Part 2
+  B-VOPs are shown before the anchor decoded ahead of them. DivX/Xvid "packed" chunks (a P-VOP
+  and a B-VOP in one chunk, then an uncoded placeholder VOP) are split, and the B-VOP takes the
+  placeholder's slot.
+- **Into MP4, copied:** H.264 (start codes turned into lengths, parameter sets moved into the
+  sample entry when they never change, as for Matroska in D-129; length-prefixed AVC1 streams as
+  they are), MPEG-4 Part 2 (`mp4v`, the headers before the first VOP as the decoder
+  configuration), MP3 and MP2, AC-3 and AAC (ADTS headers removed, the configuration made from
+  them; raw AAC with its configuration from the format). Sound streams are cut into the codec's
+  own frames across chunk boundaries, since AVI writers split them anywhere.
+- **Into MP4, encoded again:** Motion JPEG pictures, decoded by the browser's image decoder
+  (frames without Huffman tables get the standard tables of ITU-T T.81 Annex K first), encoded
+  as H.264 (else VP9); PCM (8, 16, 24 and 32-bit, float) and IMA and Microsoft ADPCM sound, decoded
+  by our own code, encoded as AAC (else Opus). The decoders stand in for VideoDecoder and
+  AudioDecoder in the shared encoder under codec names starting `x-`.
+- **Left out, and said so:** pictures in other formats (Microsoft MPEG-4 v1–v3, Windows Media
+  Video, Cinepak, Indeo, DV, HEVC…), which stop the conversion with the format named, and other
+  sound (Windows Media Audio, DTS, GSM…), subtitles and data streams, which are listed.
+- **Writing AVI.** OpenDML: the first RIFF holds the headers (`avih`, a `strl` per stream with a
+  256-entry super index, `odml`/`dmlh` with the total frame count), its `movi` data with an
+  `ix##` per stream, and `idx1` for players that only read that; the rest goes into 'AVIX'
+  RIFFs, each under 1 GiB with its own standard indexes. Chunks are ranges of the source file or
+  new bytes, as in the MP4 writer. Sound and picture are interleaved by time.
+- **MP4 to AVI, picture.** H.264 is copied as Annex B (start codes for lengths, the parameter sets
+  before every keyframe) under the `H264` FourCC, in decode order, one frame per slot of the
+  frame rate (written as an exact rate over scale such as 30000/1001); gaps of a variable rate get
+  empty chunks. Other pictures, and pictures with a rotation setting (AVI has none), are encoded
+  as H.264; without an H.264 encoder the tool says so.
+- **MP4 to AVI, sound.** AAC (format 0xFF with its configuration), MP3 (MPEGLAYER3WAVEFORMAT) and
+  AC-3 are copied, one frame per chunk with the frame's samples as the stream scale (variable bit
+  rate, sample size 0). Other sound, or all of it when "PCM sound" is ticked, is decoded and
+  written as 16-bit PCM in quarter-second chunks; this is held in memory, and more than 2 GB of
+  PCM is refused.
+- Not done: AVI files' MP4-unfriendly extras (palette changes, text streams), H.264 picture order
+  count type 1 reordering, and B-frame display delay in written AVI files (players derive it from
+  the stream, as with every AVI writer).
+- Checks: unit tests of MP4 → AVI (structure, Annex B frames with parameter sets, AAC frames, the
+  three index paths), AVIX parts under a lowered size limit, AVI → MP4 round trip of the B-frame
+  clip (same frames, same display order on the 30 fps grid), Motion JPEG and PCM description,
+  packed MPEG-4 Part 2, MP3/AC-3/ADTS framing across chunk boundaries, and the ADPCM decoders
+  against the reconstruction of reference encoders; e2e tests of both tools in the browser,
+  including a Motion JPEG AVI made from browser JPEGs (half without Huffman tables) with a PCM
+  tone, whose MP4 keeps red and blue. No AVI from a real camera or Xvid encoder was available, so
+  files built from the specification stand in for them.
