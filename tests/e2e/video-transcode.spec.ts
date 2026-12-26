@@ -1,0 +1,151 @@
+import { readFileSync } from "node:fs";
+import { expect, test, type Page } from "@playwright/test";
+import { bytesReader, readVideoInfo } from "../../tools/video/container";
+import { assertNoFileUpload, downloadResult, fixture, near, recordRequests } from "./helpers";
+
+// Re-encoding runs on WebCodecs. VP8, VP9 and Opus decode and encode in every Chromium build, so
+// those results are played; H.264 and AAC depend on the platform (not in Linux CI builds), so the
+// tests ask the browser what it can do and check accordingly.
+const RED = [208, 16, 16];
+const BLUE = [16, 48, 208];
+const info = (b: Buffer) => readVideoInfo(bytesReader(new Uint8Array(b)), b.length);
+
+/** Plays a file and reads colours at points, at the given times. */
+async function look(page: Page, bytes: Buffer, type: string, times: number[], points: [number, number][] = [[2, 2]]) {
+  return page.evaluate(
+    async ({ data, type, times, points }) => {
+      const v = document.createElement("video");
+      v.muted = true;
+      v.src = URL.createObjectURL(new Blob([new Uint8Array(data)], { type }));
+      await new Promise((resolve, reject) => {
+        v.onloadeddata = resolve;
+        v.onerror = () => reject(new Error(v.error?.message));
+      });
+      const c = new OffscreenCanvas(v.videoWidth, v.videoHeight);
+      const ctx = c.getContext("2d", { willReadFrequently: true })!;
+      const colours: number[][][] = [];
+      for (const t of times) {
+        await new Promise((resolve) => {
+          v.onseeked = resolve;
+          v.currentTime = t;
+        });
+        ctx.drawImage(v, 0, 0);
+        colours.push(points.map(([x, y]) => Array.from(ctx.getImageData(x, y, 1, 1).data)));
+      }
+      return { duration: v.duration, width: v.videoWidth, height: v.videoHeight, colours };
+    },
+    { data: Array.from(bytes), type, times, points },
+  );
+}
+
+const canEncode = (page: Page, codec: string) => page.evaluate(async (codec) => !!(await VideoEncoder.isConfigSupported({ codec, width: 160, height: 120, bitrate: 300_000 })).supported, codec);
+const canDecode = (page: Page, codec: string) => page.evaluate(async (codec) => !!(await VideoDecoder.isConfigSupported({ codec })).supported, codec);
+const lines = (page: Page) => page.getByTestId("transcode-line").allTextContents();
+
+test.describe("Re-encoding video", () => {
+  test("Compress video encodes a WebM again as VP9, copies the Opus sound and plays, uploading nothing", async ({ page, baseURL }) => {
+    const requests = recordRequests(page);
+    await page.goto("/en/tools/compress-video/");
+    await page.getByTestId("file-input").setInputFiles(fixture("video/clip-vp9-opus.webm"));
+    await page.getByTestId("transcode-quality-small").check();
+    // The clip is 160 × 120: no smaller picture size to offer.
+    await expect(page.getByTestId("transcode-size")).toHaveCount(0);
+    await page.getByTestId("transcode-run").click();
+    const { path, name } = await downloadResult(page, "compressed.webm");
+    expect(name).toBe("clip-vp9-opus-compressed.webm");
+    const out = readFileSync(path);
+    const facts = await info(out);
+    expect(facts.container).toBe("webm");
+    expect(facts.tracks.map((t) => t.codec)).toEqual(["VP9", "Opus"]);
+    const said = await lines(page);
+    expect(said[0]).toMatch(/^29\.\d KB → \d+(\.\d)? KB\. \d+% (smaller|larger)/);
+    expect(said).toContain("Picture: VP9, 160 × 120.");
+    expect(said).toContain("Sound copied unchanged (Opus).");
+    const seen = await look(page, out, "video/webm", [0.3, 1.5]);
+    expect(seen.duration).toBeCloseTo(2.07, 1);
+    expect(near(seen.colours[0][0], RED, 60)).toBe(true);
+    expect(near(seen.colours[1][0], BLUE, 60)).toBe(true);
+    assertNoFileUpload(requests, new URL(baseURL!).origin);
+  });
+
+  test("Resize video scales to a typed width and keeps the shape", async ({ page }) => {
+    await page.goto("/en/tools/resize-video/");
+    await page.getByTestId("file-input").setInputFiles(fixture("video/clip-vp9-opus.webm"));
+    await expect(page.getByText("Now 160 × 120.")).toBeVisible();
+    await expect(page.getByTestId("transcode-resize-custom")).toBeChecked();
+    await page.getByTestId("transcode-width").fill("80");
+    await expect(page.getByTestId("transcode-height")).toHaveText("The result will be 80 × 60.");
+    await page.getByTestId("transcode-run").click();
+    const { path, name } = await downloadResult(page, "small.webm");
+    expect(name).toBe("clip-vp9-opus-80x60.webm");
+    const out = readFileSync(path);
+    expect((await info(out)).tracks[0]).toMatchObject({ width: 80, height: 60 });
+    const seen = await look(page, out, "video/webm", [1.5]);
+    expect([seen.width, seen.height]).toEqual([80, 60]);
+    expect(seen.duration).toBeCloseTo(2.07, 1);
+    expect(near(seen.colours[0][0], BLUE, 60)).toBe(true);
+  });
+
+  test("Flip video mirrors a VP8 recording, pixel for pixel", async ({ page }) => {
+    await page.goto("/en/tools/flip-video/");
+    await page.getByTestId("file-input").setInputFiles(fixture("video/clip-vp8-opus.webm"));
+    await expect(page.getByTestId("transcode-flip-h")).toBeChecked();
+    await page.getByTestId("transcode-run").click();
+    const { path, name } = await downloadResult(page, "flipped.webm");
+    expect(name).toBe("clip-vp8-opus-flipped.webm");
+    const out = readFileSync(path);
+    expect((await info(out)).tracks.map((t) => t.codec)).toEqual(["VP9", "Opus"]);
+    expect(await lines(page)).toContain("Sound copied unchanged (Opus).");
+    // Each output point shows what the source had at the mirrored column. The white square is
+    // at x 37–67 half a second in, so an unchanged copy would fail at x 50 and x 110.
+    const grid: [number, number][] = [];
+    for (const x of [10, 50, 90, 110, 150]) for (const y of [20, 60, 100]) grid.push([x, y]);
+    const source = await look(page, readFileSync(fixture("video/clip-vp8-opus.webm")), "video/webm", [0.5], grid.map(([x, y]) => [159 - x, y]));
+    const flipped = await look(page, out, "video/webm", [0.5], grid);
+    expect(flipped.colours[0].every((c, i) => near(c, source.colours[0][i], 70))).toBe(true);
+    expect(near(flipped.colours[0][grid.findIndex(([x, y]) => x === 110 && y === 60)], [255, 255, 255], 60)).toBe(true);
+    expect(near(flipped.colours[0][grid.findIndex(([x, y]) => x === 50 && y === 60)], RED, 60)).toBe(true);
+  });
+
+  test("WebM to MP4 makes H.264 and AAC where the browser can encode them", async ({ page }) => {
+    await page.goto("/en/tools/webm-to-mp4/");
+    const h264 = await canEncode(page, "avc1.42e00c");
+    await page.getByTestId("file-input").setInputFiles(fixture("video/clip-vp8-opus.webm"));
+    await page.getByTestId("transcode-run").click();
+    const { path, name } = await downloadResult(page, "converted.mp4");
+    expect(name).toBe("clip-vp8-opus.mp4");
+    const out = readFileSync(path);
+    const facts = await info(out);
+    expect(facts.container).toBe("mp4");
+    const [video, audio] = facts.tracks;
+    expect(video.codec).toMatch(h264 ? /^H\.264/ : /^VP9/);
+    expect(await lines(page)).toContain(`Picture: ${h264 ? "H.264" : "VP9"}, 160 × 120.`);
+    expect(["AAC-LC", "Opus"]).toContain(audio.codec);
+    if (await canDecode(page, video.mime ?? "vp09.00.10.08")) {
+      const seen = await look(page, out, "video/mp4", [0.3, 1.5]);
+      expect(seen.duration).toBeCloseTo(2.07, 1);
+      expect(near(seen.colours[0][0], RED, 60)).toBe(true);
+      expect(near(seen.colours[1][0], BLUE, 60)).toBe(true);
+    }
+  });
+
+  test("MP4 to WebM encodes H.264 as VP9, or says the browser can't decode it", async ({ page }) => {
+    await page.goto("/en/tools/mp4-to-webm/");
+    const decodes = await canDecode(page, "avc1.42C00C");
+    await page.getByTestId("file-input").setInputFiles(fixture("video/clip-h264-aac.mp4"));
+    await page.getByTestId("transcode-run").click();
+    if (!decodes) {
+      await expect(page.getByTestId("transcode-error")).toHaveText("This browser can't decode the video's format (H.264).");
+      return;
+    }
+    const { path, name } = await downloadResult(page, "converted.webm");
+    expect(name).toBe("clip-h264-aac.webm");
+    const out = readFileSync(path);
+    expect((await info(out)).tracks.map((t) => t.codec)).toEqual(["VP9", "Opus"]);
+    expect(await lines(page)).toEqual(expect.arrayContaining(["Picture: VP9, 160 × 120.", "Sound encoded again as Opus."]));
+    const seen = await look(page, out, "video/webm", [0.3, 1.5]);
+    expect(seen.duration).toBeCloseTo(2.15, 1);
+    expect(near(seen.colours[0][0], RED, 60)).toBe(true);
+    expect(near(seen.colours[1][0], BLUE, 60)).toBe(true);
+  });
+});

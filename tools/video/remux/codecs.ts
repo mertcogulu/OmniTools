@@ -231,6 +231,38 @@ export function dec3FromFrame(f: Uint8Array): { box: Uint8Array; rate: number; c
 }
 
 /** VP9 `vpcC` from the first keyframe's uncompressed header: profile, bit depth and chroma format. */
+/** A colour description the way WebCodecs takes it (VideoColorSpaceInit). */
+export interface Colour {
+  primaries?: string;
+  transfer?: string;
+  matrix?: string;
+  fullRange?: boolean;
+}
+// ISO/IEC 23091-2 code points, as MP4, Matroska, H.264 and VP9 write them, to WebCodecs names.
+const PRIMARIES: Record<number, string> = { 1: "bt709", 5: "bt470bg", 6: "smpte170m", 7: "smpte170m", 9: "bt2020", 12: "smpte432" };
+const TRANSFER: Record<number, string> = { 1: "bt709", 6: "smpte170m", 7: "smpte170m", 8: "linear", 13: "iec61966-2-1", 14: "bt709", 15: "bt709", 16: "pq", 18: "hlg" };
+const MATRIX: Record<number, string> = { 0: "rgb", 1: "bt709", 5: "bt470bg", 6: "smpte170m", 9: "bt2020-ncl" };
+
+/** Known values only: what a code leaves unspecified stays out, so the decoder's own guess stands. */
+export function colourOf(primaries: number, transfer: number, matrix: number, fullRange?: boolean): Colour | undefined {
+  const c: Colour = {};
+  if (PRIMARIES[primaries]) c.primaries = PRIMARIES[primaries];
+  if (TRANSFER[transfer]) c.transfer = TRANSFER[transfer];
+  if (MATRIX[matrix]) c.matrix = MATRIX[matrix];
+  if (fullRange !== undefined) c.fullRange = fullRange;
+  return Object.keys(c).length ? c : undefined;
+}
+/** From a colr box payload ("nclx" with the range flag, QuickTime's "nclc" without). */
+export function colourFromColr(p: Uint8Array): Colour | undefined {
+  const type = ascii(p, 0, 4);
+  if ((type !== "nclx" && type !== "nclc") || p.length < 10) return undefined;
+  return colourOf(u16(p, 4), u16(p, 6), u16(p, 8), type === "nclx" && p.length > 10 ? (p[10] & 0x80) !== 0 : undefined);
+}
+/** From a vpcC payload (full box: version and flags first). */
+export function colourFromVpcc(p: Uint8Array): Colour | undefined {
+  return p.length >= 10 ? colourOf(p[7], p[8], p[9], (p[6] & 1) === 1) : undefined;
+}
+
 export function vpccFromFrame(f: Uint8Array, width: number, height: number): Uint8Array {
   let bit = 0;
   const read = (n: number) => {

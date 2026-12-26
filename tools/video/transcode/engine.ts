@@ -1,0 +1,597 @@
+/**
+ * Re-encoding video in the browser with WebCodecs: the source's frames are decoded, drawn turned,
+ * cropped, flipped or scaled when asked (OffscreenCanvas), encoded again (H.264, VP9 or VP8), and
+ * written with the remuxer's MP4 and Matroska writers. Sound is copied when the target can hold
+ * it, else decoded and encoded again (AAC or Opus). Nothing leaves the browser.
+ */
+import { blobReader, detectVideoContainer, type ReadAt } from "../container";
+import * as C from "../remux/codecs";
+import { readIso, readMkv, type Left, type Source } from "../remux/cross";
+import { demuxIso, RemuxError } from "../remux/iso-demux";
+import { demuxMkv } from "../remux/mkv";
+import { writeMkv, writeMp4, type Frame, type Track } from "../remux/tracks";
+import { candidates, drawMatrix, geometry, untouched, videoBitrate, type Crop, type Family, type Geometry, type Quality } from "./choose";
+
+export type Target = "mp4" | "webm" | "mkv";
+
+export interface TranscodeOptions {
+  target: Target;
+  /** Video codecs to encode with, best first: the first this browser can encode is used. */
+  video: Family[];
+  /** Source codecs (WebCodecs strings' first part, as "avc1") copied unchanged when the picture is not edited. */
+  copyVideo?: string[];
+  /** Copied unchanged too, but only when this browser cannot encode the first codec of `video`. */
+  copyIfNoEncoder?: string[];
+  quality: Quality;
+  /** A box the picture is scaled down to fit in, or exact sizes with `exact`. */
+  fit?: { width: number; height: number } | null;
+  /** Scale down so the shorter side is at most this (720 for "720p"), keeping the shape. */
+  shortSide?: number | null;
+  exact?: boolean;
+  /** In the turned picture's pixels. */
+  crop?: Crop | null;
+  flipH?: boolean;
+  flipV?: boolean;
+  /** Encode sound again unless it is AAC or MP3, so the MP4 plays everywhere. */
+  compatibleAudio?: boolean;
+  keepTags: boolean;
+}
+
+export interface TranscodeResult {
+  blob: Blob;
+  video: { codec: string; width: number; height: number; copied: boolean };
+  audio: { codec: string; copied: boolean }[];
+  left: Left[];
+  /** The file's rotation setting, now part of the picture. */
+  turned: number;
+}
+
+type Progress = (done: number, total: number) => void;
+
+const FAMILY_NAME: Record<Family, string> = { avc: "H.264", vp9: "VP9", vp8: "VP8" };
+const WEBM_VIDEO = ["V_VP8", "V_VP9", "V_AV1"];
+const WEBM_AUDIO = ["A_OPUS", "A_VORBIS"];
+const KEY_EVERY = 2_000_000; // µs: a keyframe at least this often, so the result seeks well
+const QUEUE = 6;
+
+export function webCodecsAvailable(): boolean {
+  return typeof VideoEncoder !== "undefined" && typeof VideoDecoder !== "undefined" && typeof EncodedVideoChunk !== "undefined" && typeof OffscreenCanvas !== "undefined";
+}
+const audioCodecsAvailable = () => typeof AudioEncoder !== "undefined" && typeof AudioDecoder !== "undefined";
+
+/** A readable codec name for the result lines. */
+function nameOf(t: Track): string {
+  const c = t.decode?.codec ?? "";
+  const pairs: [string, string][] = [["avc", "H.264"], ["hvc1", "HEVC"], ["hev1", "HEVC"], ["av01", "AV1"], ["vp09", "VP9"], ["vp8", "VP8"], ["mp4a.40", "AAC"], ["mp3", "MP3"], ["opus", "Opus"], ["vorbis", "Vorbis"], ["flac", "FLAC"], ["ac-3", "AC-3"], ["ec-3", "E-AC-3"]];
+  return pairs.find(([p]) => c.startsWith(p))?.[1] ?? t.name;
+}
+
+async function aacEncodes(rate: number, channels: number): Promise<boolean> {
+  try {
+    return !!(await AudioEncoder.isConfigSupported({ codec: "mp4a.40.2", sampleRate: rate, numberOfChannels: Math.min(2, channels), bitrate: 128_000 })).supported;
+  } catch {
+    return false;
+  }
+}
+
+/** The source's frames in decode order, read in windows instead of one read per frame. */
+async function* frameBytes(read: ReadAt, frames: Frame[]): AsyncGenerator<[number, Uint8Array]> {
+  const WINDOW = 4 * 1024 * 1024;
+  const range = (k: number) => frames[k].data as [number, number];
+  for (let i = 0; i < frames.length; ) {
+    const from = range(i)[0];
+    let to = range(i)[1];
+    let j = i + 1;
+    while (j < frames.length) {
+      const [s, e] = range(j);
+      if (s < from || e - from > WINDOW) break;
+      to = Math.max(to, e);
+      j++;
+    }
+    const buf = await read(from, to - from);
+    for (let k = i; k < j; k++) {
+      const [s, e] = range(k);
+      yield [k, buf.subarray(s - from, e - from)];
+    }
+    i = j;
+  }
+}
+
+/** Resolves when a codec's queue shrinks (or soon anyway, so a stalled codec cannot hang us). */
+function settle(...codecs: { addEventListener(type: "dequeue", fn: () => void, o: { once: boolean }): void }[]): Promise<void> {
+  return new Promise((done) => {
+    const t = setTimeout(done, 25);
+    for (const c of codecs)
+      c.addEventListener(
+        "dequeue",
+        () => {
+          clearTimeout(t);
+          done();
+        },
+        { once: true },
+      );
+  });
+}
+
+const bytesOf = (b: AllowSharedBufferSource) => (ArrayBuffer.isView(b) ? new Uint8Array(b.buffer, b.byteOffset, b.byteLength) : new Uint8Array(b)).slice();
+const median = (v: number[]) => (v.length ? [...v].sort((a, b) => a - b)[v.length >> 1] : 0);
+
+/** Presentation durations (µs) of frames in decode order: up to the next frame shown. */
+function showDurations(pts: number[], last: number): number[] {
+  const order = pts.map((_, i) => i).sort((a, b) => pts[a] - pts[b]);
+  const out = new Array<number>(pts.length).fill(last);
+  for (let j = 0; j + 1 < order.length; j++) out[order[j]] = Math.max(1, pts[order[j + 1]] - pts[order[j]]);
+  return out;
+}
+
+interface Encoded {
+  ts: number;
+  dur: number;
+  key: boolean;
+  data: Uint8Array;
+}
+
+/** Frames out of an encoder, as track frames on the shared timeline. */
+function framesFrom(chunks: Encoded[], shift: number): Frame[] {
+  const pts = chunks.map((c) => c.ts / 1e6 - shift);
+  const order = [...pts].sort((a, b) => a - b);
+  return chunks.map((c, k) => ({ pts: pts[k], dts: order[k], dur: c.dur ? c.dur / 1e6 : undefined, key: c.key, size: c.data.length, data: c.data }));
+}
+
+async function pickEncoder(families: Family[], width: number, height: number, fps: number, bitrate: (f: Family) => number): Promise<{ family: Family; config: VideoEncoderConfig } | null> {
+  for (const family of families) {
+    for (const codec of candidates(family, width, height, fps)) {
+      const config: VideoEncoderConfig = { codec, width, height, bitrate: bitrate(family), framerate: fps, bitrateMode: "variable", latencyMode: "quality", hardwareAcceleration: "no-preference" };
+      if (family === "avc") config.avc = { format: "avc" };
+      try {
+        if ((await VideoEncoder.isConfigSupported(config)).supported) return { family, config };
+      } catch {
+        // An invalid string for this browser: try the next one.
+      }
+    }
+  }
+  return null;
+}
+
+async function videoDecoderConfig(t: Track): Promise<VideoDecoderConfig | null> {
+  if (!t.decode) return null;
+  const config: VideoDecoderConfig = { codec: t.decode.codec, codedWidth: t.width, codedHeight: t.height, hardwareAcceleration: "no-preference" };
+  if (t.decode.description) config.description = t.decode.description;
+  if (t.decode.colorSpace) config.colorSpace = t.decode.colorSpace as VideoColorSpaceInit;
+  if (t.displayWidth && t.displayHeight && (t.displayWidth !== t.width || t.displayHeight !== t.height)) {
+    config.displayAspectWidth = t.displayWidth;
+    config.displayAspectHeight = t.displayHeight;
+  }
+  try {
+    return (await VideoDecoder.isConfigSupported(config)).supported ? config : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Decodes, edits and encodes the picture. */
+async function encodeVideo(read: ReadAt, t: Track, decoderConfig: VideoDecoderConfig, g: Geometry, enc: { family: Family; config: VideoEncoderConfig }, progress: (n: number) => void): Promise<Track> {
+  const frames = t.frames;
+  const first = frames.findIndex((f) => f.key);
+  if (first < 0) throw new RemuxError("damaged", "no keyframe");
+  const ptsUs = frames.map((f) => Math.round(f.pts * 1e6));
+  const endUs = t.presentEnd !== undefined ? Math.round(t.presentEnd * 1e6) : Infinity;
+  const steps = ptsUs.slice(1).map((v, i) => Math.abs(v - ptsUs[i]));
+  const typical = Math.round((t.frameDuration ?? 0) * 1e6) || median(steps) || 33_333;
+  // How long the last frame shows: to the edit's end, its stated duration, or the file's end.
+  let lastIdx = 0;
+  ptsUs.forEach((v, k) => v >= ptsUs[lastIdx] && (lastIdx = k));
+  const lastPts = frames[lastIdx].pts;
+  let tail = t.presentEnd !== undefined ? t.presentEnd - lastPts : (frames[lastIdx].dur ?? (t.end !== undefined ? t.end - lastPts : 0));
+  if (!(tail > 0 && tail <= 1) || tail * 1e6 < typical / 2) tail = typical / 1e6;
+  const durUs = showDurations(ptsUs, Math.round(tail * 1e6));
+
+  const chunks: Encoded[] = [];
+  let config: EncodedVideoChunkMetadata["decoderConfig"];
+  let failure: unknown = null;
+  const encoder = new VideoEncoder({
+    output: (chunk, meta) => {
+      if (meta?.decoderConfig && !config) config = meta.decoderConfig;
+      const data = new Uint8Array(chunk.byteLength);
+      chunk.copyTo(data);
+      chunks.push({ ts: chunk.timestamp, dur: chunk.duration ?? 0, key: chunk.type === "key", data });
+    },
+    error: (e) => (failure ??= e),
+  });
+  encoder.configure(enc.config);
+
+  const direct = untouched(g, t.width, t.height);
+  const canvas = direct ? null : new OffscreenCanvas(g.width, g.height);
+  const ctx = canvas?.getContext("2d", { alpha: false }) ?? null;
+  if (!direct && !ctx) throw new RemuxError("not_supported", "canvas");
+  const m = drawMatrix(g);
+  let lastKey = -Infinity;
+  let done = 0;
+  const decoder = new VideoDecoder({
+    output: (frame) => {
+      const ts = frame.timestamp;
+      if (ts < 0 || ts >= endUs || failure) {
+        frame.close();
+        return;
+      }
+      let out = frame;
+      if (ctx && canvas) {
+        ctx.setTransform(...m);
+        ctx.imageSmoothingQuality = "high";
+        ctx.drawImage(frame, 0, 0, g.shownWidth, g.shownHeight);
+        out = new VideoFrame(canvas, { timestamp: ts, duration: frame.duration ?? undefined });
+        frame.close();
+      }
+      const key = ts - lastKey >= KEY_EVERY;
+      if (key) lastKey = ts;
+      encoder.encode(out, { keyFrame: key });
+      out.close();
+      progress(++done);
+    },
+    error: (e) => (failure ??= e),
+  });
+  decoder.configure(decoderConfig);
+  for await (const [k, data] of frameBytes(read, frames.slice(first))) {
+    const i = k + first;
+    while (!failure && (decoder.decodeQueueSize > QUEUE || encoder.encodeQueueSize > QUEUE)) await settle(decoder, encoder);
+    if (failure) break;
+    decoder.decode(new EncodedVideoChunk({ type: frames[i].key ? "key" : "delta", timestamp: ptsUs[i], duration: durUs[i], data }));
+  }
+  if (!failure) await decoder.flush().catch((e) => (failure ??= e));
+  if (!failure) await encoder.flush().catch((e) => (failure ??= e));
+  if (decoder.state !== "closed") decoder.close();
+  if (encoder.state !== "closed") encoder.close();
+  if (failure) throw new RemuxError("damaged", failure instanceof Error ? failure.message : String(failure));
+  if (!chunks.length) throw new RemuxError("damaged", "no frames");
+
+  const W = g.width;
+  const H = g.height;
+  const desc = config?.description ? bytesOf(config.description) : undefined;
+  let mp4: Track["mp4"] = null;
+  let mkv: Track["mkv"];
+  if (enc.family === "avc") {
+    if (!desc) throw new RemuxError("damaged", "no avcC");
+    mp4 = { entry: C.visualEntry("avc1", W, H, [C.box("avcC", desc)]), format: "avc1" };
+    mkv = { codec: "V_MPEG4/ISO/AVC", codecPrivate: desc };
+  } else if (enc.family === "vp9") {
+    mp4 = { entry: C.visualEntry("vp09", W, H, [C.vpccFromFrame(chunks.find((c) => c.key)!.data, W, H)]), format: "vp09" };
+    mkv = { codec: "V_VP9" };
+  } else mkv = { codec: "V_VP8" };
+  return {
+    kind: "video",
+    name: FAMILY_NAME[enc.family],
+    frames: framesFrom(chunks, 0),
+    timescale: t.timescale,
+    precision: t.timescale ? 0 : t.precision,
+    frameDuration: t.frameDuration,
+    presentEnd: t.presentEnd,
+    language: t.language,
+    width: W,
+    height: H,
+    displayWidth: W,
+    displayHeight: H,
+    rate: 0,
+    channels: 0,
+    bits: 0,
+    mp4,
+    mkv,
+  };
+}
+
+/** Samples an AAC encoder adds in front (its priming), measured: a tone burst in, found again out. */
+async function aacPriming(config: AudioEncoderConfig): Promise<number> {
+  const rate = config.sampleRate;
+  const channels = config.numberOfChannels;
+  const start = 8192;
+  const total = start + 8192;
+  const chunks: EncodedAudioChunk[] = [];
+  let description: Uint8Array | undefined;
+  const enc = new AudioEncoder({ output: (c, m) => (chunks.push(c), m?.decoderConfig?.description && !description && (description = bytesOf(m.decoderConfig.description))), error: () => {} });
+  enc.configure(config);
+  for (let at = 0; at < total; at += 4096) {
+    const d = new Float32Array(4096 * channels);
+    for (let i = 0; i < 4096; i++) {
+      const k = at + i;
+      const v = k >= start ? 0.5 * Math.sin(((k - start) * 2 * Math.PI * 1000) / rate) : 0;
+      for (let ch = 0; ch < channels; ch++) d[ch * 4096 + i] = v;
+    }
+    enc.encode(new AudioData({ format: "f32-planar", sampleRate: rate, numberOfFrames: 4096, numberOfChannels: channels, timestamp: Math.round((at / rate) * 1e6), data: d }));
+  }
+  await enc.flush();
+  enc.close();
+  const out: number[] = [];
+  const dec = new AudioDecoder({
+    output: (a) => {
+      const d = new Float32Array(a.numberOfFrames);
+      a.copyTo(d, { planeIndex: 0, format: "f32-planar" });
+      out.push(...d);
+      a.close();
+    },
+    error: () => {},
+  });
+  dec.configure({ codec: config.codec, sampleRate: rate, numberOfChannels: channels, description });
+  for (const c of chunks) dec.decode(c);
+  await dec.flush();
+  dec.close();
+  const at = out.findIndex((x) => Math.abs(x) > 0.25);
+  if (at < 0) return 2112;
+  const delay = at - start;
+  // Encoders use a handful of known values; the threshold lands a few samples into the burst.
+  for (const known of [0, 1024, 2048, 2112]) if (Math.abs(delay - known) <= 48) return known;
+  return Math.max(0, delay);
+}
+
+interface AudioPlan {
+  track: Track;
+  /** Encode again with this codec, or copy when null. */
+  encode: "aac" | "opus" | null;
+}
+
+/** Decodes the sound and encodes it again (AAC, else Opus). */
+async function encodeAudio(read: ReadAt, t: Track, want: "aac" | "opus", progress: (n: number) => void): Promise<Track> {
+  const d = t.decode!;
+  // Chromium's Opus decoder drops the pre-skip itself and starts its output at the chunk's time:
+  // give it the time its first kept sample is shown, i.e. the Matroska block time.
+  const preSkip = d.codec === "opus" && d.description ? C.opusPreSkip(d.description) / 48000 : 0;
+  const endUs = t.presentEnd !== undefined ? Math.round(t.presentEnd * 1e6) : Infinity;
+  const queue: AudioData[] = [];
+  let ended = false;
+  let wake: (() => void) | null = null;
+  let failure: unknown = null;
+  const poke = () => {
+    wake?.();
+    wake = null;
+  };
+  const decoder = new AudioDecoder({
+    output: (a) => {
+      queue.push(a);
+      poke();
+    },
+    error: (e) => {
+      failure ??= e;
+      poke();
+    },
+  });
+  decoder.configure({ codec: d.codec, description: d.description, sampleRate: t.rate || 48000, numberOfChannels: t.channels || 2 });
+
+  const chunks: Encoded[] = [];
+  let description: Uint8Array | undefined;
+  let encoder: AudioEncoder | null = null;
+  let config: AudioEncoderConfig | null = null;
+  let codec: "aac" | "opus" = want;
+  /** Where the sound fed to the encoder ends (µs): the encoder pads past it. */
+  let inputEnd = 0;
+
+  const produce = async () => {
+    for await (const [i, data] of frameBytes(read, t.frames)) {
+      while (!failure && (decoder.decodeQueueSize > QUEUE || queue.length > 32)) await settle(decoder);
+      if (failure) break;
+      const f = t.frames[i];
+      decoder.decode(new EncodedAudioChunk({ type: "key", timestamp: Math.round((f.pts + preSkip) * 1e6), duration: f.dur ? Math.round(f.dur * 1e6) : undefined, data }));
+      progress(1);
+    }
+    if (!failure) await decoder.flush().catch((e) => (failure ??= e));
+    ended = true;
+    poke();
+  };
+  const consume = async () => {
+    for (;;) {
+      if (!queue.length) {
+        if (ended || failure) break;
+        await new Promise<void>((r) => (wake = r));
+        continue;
+      }
+      const a = queue.shift()!;
+      if (failure) {
+        a.close();
+        continue;
+      }
+      const rate = a.sampleRate;
+      const n = a.numberOfFrames;
+      const from = Math.max(0, Math.ceil(((0 - a.timestamp) * rate) / 1e6));
+      const to = Math.min(n, Math.floor(((endUs - a.timestamp) * rate) / 1e6));
+      if (to <= from) {
+        a.close();
+        continue;
+      }
+      const inCh = a.numberOfChannels;
+      const outCh = Math.min(2, inCh);
+      if (!encoder) {
+        const bitrate = outCh > 1 ? (codec === "aac" ? 160_000 : 128_000) : codec === "aac" ? 96_000 : 64_000;
+        const aac: AudioEncoderConfig = { codec: "mp4a.40.2", sampleRate: rate, numberOfChannels: outCh, bitrate };
+        if (codec === "aac" && !(await AudioEncoder.isConfigSupported(aac).catch(() => ({ supported: false }))).supported) codec = "opus";
+        config = codec === "aac" ? aac : { codec: "opus", sampleRate: rate, numberOfChannels: outCh, bitrate };
+        encoder = new AudioEncoder({
+          output: (c, m) => {
+            if (m?.decoderConfig?.description && !description) description = bytesOf(m.decoderConfig.description);
+            const data = new Uint8Array(c.byteLength);
+            c.copyTo(data);
+            chunks.push({ ts: c.timestamp, dur: c.duration ?? 0, key: true, data });
+          },
+          error: (e) => (failure ??= e),
+        });
+        encoder.configure(config);
+      }
+      let input = a;
+      if (from > 0 || to < n || inCh !== outCh) {
+        const m = to - from;
+        const planes: Float32Array[] = [];
+        for (let ch = 0; ch < inCh; ch++) {
+          const p = new Float32Array(n);
+          a.copyTo(p, { planeIndex: ch, format: "f32-planar" });
+          planes.push(p.subarray(from, to));
+        }
+        const out = new Float32Array(m * outCh);
+        if (inCh > outCh) {
+          // Down to stereo; 5.1 (L R C LFE Ls Rs) with the usual -3 dB for centre and surround.
+          const w = 0.7071;
+          for (let i = 0; i < m; i++) {
+            const [l, r, c = 0, , ls = 0, rs = 0] = planes.map((p) => p[i]);
+            const norm = inCh >= 6 ? 1 / (1 + 2 * w) : 1;
+            out[i] = inCh >= 6 ? (l + w * c + w * ls) * norm : l;
+            out[m + i] = inCh >= 6 ? (r + w * c + w * rs) * norm : r;
+          }
+        } else planes.forEach((p, ch) => out.set(p, ch * m));
+        input = new AudioData({ format: "f32-planar", sampleRate: rate, numberOfFrames: m, numberOfChannels: outCh, timestamp: a.timestamp + Math.round((from * 1e6) / rate), data: out });
+        a.close();
+      }
+      while (!failure && encoder.encodeQueueSize > QUEUE) await settle(encoder);
+      inputEnd = Math.max(inputEnd, input.timestamp + Math.round((input.numberOfFrames * 1e6) / rate));
+      encoder.encode(input);
+      input.close();
+    }
+    if (encoder && !failure) await (encoder as AudioEncoder).flush().catch((e) => (failure ??= e));
+  };
+  await Promise.all([produce(), consume()]);
+  if (decoder.state !== "closed") decoder.close();
+  const e = encoder as AudioEncoder | null;
+  if (e && e.state !== "closed") e.close();
+  if (failure) throw new RemuxError("damaged", failure instanceof Error ? failure.message : String(failure));
+  if (!chunks.length || !config) throw new RemuxError("damaged", "no sound");
+  const cfg = config as AudioEncoderConfig;
+  const channels = cfg.numberOfChannels;
+  const end = Math.min(t.presentEnd ?? Infinity, inputEnd / 1e6);
+  const base = { kind: "audio" as const, precision: 0, presentEnd: end, language: t.language, width: 0, height: 0, displayWidth: 0, displayHeight: 0, channels, bits: 0 };
+  if (codec === "opus") {
+    const head = description && description.length >= 19 ? description : null;
+    if (!head) throw new RemuxError("damaged", "no OpusHead");
+    const skip = C.opusPreSkip(head);
+    const dops = C.dopsFromOpusHead(head);
+    return {
+      ...base,
+      name: "Opus",
+      frames: framesFrom(chunks, skip / 48000),
+      timescale: 48000,
+      rate: 48000,
+      mp4: dops ? { entry: C.audioEntry("Opus", channels, 16, 48000, [dops]), format: "Opus" } : null,
+      mkv: { codec: "A_OPUS", codecPrivate: head, codecDelay: Math.round((skip / 48000) * 1e9), seekPreRoll: 80_000_000 },
+    };
+  }
+  const rate = cfg.sampleRate;
+  const dsi = description ?? C.aacConfig(2, rate, channels);
+  const priming = await aacPriming(cfg);
+  return {
+    ...base,
+    name: "AAC",
+    frames: framesFrom(chunks, priming / rate),
+    timescale: rate,
+    rate,
+    mp4: { entry: C.audioEntry("mp4a", channels, 16, rate, [C.esdsBox(0x40, dsi)]), format: "mp4a" },
+    mkv: { codec: "A_AAC", codecPrivate: dsi },
+  };
+}
+
+export async function transcode(file: Blob, o: TranscodeOptions, progress?: Progress): Promise<TranscodeResult> {
+  if (!webCodecsAvailable()) throw new RemuxError("not_supported", "webcodecs");
+  const head = new Uint8Array(await file.slice(0, 64).arrayBuffer());
+  const container = detectVideoContainer(head);
+  const read = blobReader(file);
+  let src: Source;
+  let rotation = 0;
+  let tags: Uint8Array[] = [];
+  if (container === "mp4" || container === "mov") {
+    const m = await demuxIso(read, file.size);
+    const r = await readIso(read, m);
+    src = r;
+    rotation = r.rotation;
+    tags = m.tags;
+  } else if (container === "webm" || container === "mkv") src = await readMkv(read, await demuxMkv(read, file.size));
+  else throw new RemuxError("not_supported", container ?? "unknown");
+
+  const left: Left[] = [];
+  const tracks = src.items.filter((x): x is Track => !("reason" in x));
+  src.items.forEach((x) => "reason" in x && left.push(x));
+  const video = tracks.find((t) => t.kind === "video");
+  if (!video) throw new RemuxError("no_video");
+  tracks.filter((t) => t.kind === "video" && t !== video).forEach((t) => left.push({ kind: "video", codec: nameOf(t), reason: "codec" }));
+
+  // The picture.
+  const shownWidth = video.displayWidth || video.width;
+  const shownHeight = video.displayHeight || video.height;
+  let fit = o.fit;
+  if (o.shortSide && !fit) {
+    const full = geometry({ shownWidth, shownHeight, rotation, crop: o.crop });
+    const scale = Math.min(1, o.shortSide / Math.min(full.crop.width, full.crop.height));
+    fit = { width: full.crop.width * scale, height: full.crop.height * scale };
+  }
+  const g = geometry({ shownWidth, shownHeight, rotation, crop: o.crop, flipH: o.flipH, flipV: o.flipV, fit, exact: o.exact });
+  const shown = video.frames.map((f) => f.pts).sort((a, b) => a - b);
+  const span = shown.length > 1 ? shown[shown.length - 1] - shown[0] : 0;
+  const step = median(shown.slice(1).map((v, i) => v - shown[i]).filter((d) => d > 0));
+  const fps = Math.min(240, Math.max(1, Math.round((video.frameDuration ? 1 / video.frameDuration : step ? 1 / step : 30) * 1000) / 1000));
+  const bytes = video.frames.reduce((n, f) => n + ((f.data as [number, number])[1] - (f.data as [number, number])[0]), 0);
+  const sourceRate = span > 0 ? ((bytes * 8) / (span + (step || 1 / fps))) * ((g.width * g.height) / Math.max(1, shownWidth * shownHeight)) : 0;
+  const codecHead = video.decode?.codec.split(".")[0] ?? "";
+  const holds = o.target === "mp4" ? !!video.mp4 : o.target === "webm" ? !!video.mkv && WEBM_VIDEO.includes(video.mkv.codec) : !!video.mkv;
+  const asIs = o.quality === "keep" && holds && untouched(g, video.width, video.height) && rotation === 0;
+  let enc: Awaited<ReturnType<typeof pickEncoder>> = null;
+  let copyVideo = asIs && !!o.copyVideo?.includes(codecHead);
+  if (!copyVideo) {
+    enc = await pickEncoder(o.video, g.width, g.height, fps, (family) => videoBitrate(family, o.quality, g.width, g.height, fps, sourceRate));
+    // Without the preferred encoder, a codec the target holds is better copied than encoded again.
+    if (asIs && enc?.family !== o.video[0] && o.copyIfNoEncoder?.includes(codecHead)) copyVideo = true;
+  }
+
+  // The sound: copy what the target holds, encode the rest again where the browser can.
+  const audio: AudioPlan[] = [];
+  for (const t of tracks.filter((x) => x.kind === "audio")) {
+    const holdsAudio = o.target === "mp4" ? !!t.mp4 : o.target === "webm" ? !!t.mkv && WEBM_AUDIO.includes(t.mkv.codec) : !!t.mkv;
+    const wantAac = o.target === "mp4" && !!o.compatibleAudio && t.mp4?.format !== "mp4a";
+    if (holdsAudio && !wantAac) {
+      audio.push({ track: t, encode: null });
+      continue;
+    }
+    let decodable = false;
+    if (t.decode && audioCodecsAvailable()) {
+      try {
+        decodable = (await AudioDecoder.isConfigSupported({ codec: t.decode.codec, description: t.decode.description, sampleRate: t.rate || 48000, numberOfChannels: t.channels || 2 })).supported ?? false;
+      } catch {
+        decodable = false;
+      }
+    }
+    const aac = decodable && o.target !== "webm" && (await aacEncodes(t.rate || 48000, t.channels || 2));
+    // Opus encoded again as Opus gains nothing: copy it when AAC cannot be made here.
+    if (aac) audio.push({ track: t, encode: "aac" });
+    else if (holdsAudio) audio.push({ track: t, encode: null });
+    else if (decodable) audio.push({ track: t, encode: "opus" });
+    else left.push({ kind: "audio", codec: nameOf(t), reason: "codec" });
+  }
+
+  let outVideo: Track;
+  let videoCodec: string;
+  const showCount = video.frames.filter((f) => f.pts > -5e-7 && (video.presentEnd === undefined || f.pts < video.presentEnd - 5e-7)).length;
+  const audioFrames = audio.filter((a) => a.encode).reduce((n, a) => n + a.track.frames.length, 0);
+  const total = (copyVideo ? 0 : showCount) + audioFrames;
+  let done = 0;
+  const tick = (n: number) => {
+    done += n;
+    progress?.(Math.min(done, total), total);
+  };
+  if (copyVideo) {
+    outVideo = video;
+    videoCodec = nameOf(video);
+  } else {
+    const decoderConfig = await videoDecoderConfig(video);
+    if (!decoderConfig) throw new RemuxError("codec", nameOf(video));
+    if (!enc) throw new RemuxError("not_supported", "encoder");
+    outVideo = await encodeVideo(read, video, decoderConfig, g, enc, () => tick(1));
+    videoCodec = FAMILY_NAME[enc.family];
+  }
+  const outAudio: Track[] = [];
+  const audioInfo: TranscodeResult["audio"] = [];
+  for (const a of audio) {
+    if (!a.encode) {
+      outAudio.push(a.track);
+      audioInfo.push({ codec: nameOf(a.track), copied: true });
+      continue;
+    }
+    const t = await encodeAudio(read, a.track, a.encode, tick);
+    outAudio.push(t);
+    audioInfo.push({ codec: t.name, copied: false });
+  }
+
+  const created = o.keepTags ? src.created : 0;
+  const all = [outVideo, ...outAudio];
+  const blob = o.target === "mp4" ? writeMp4(file, all, { created, keepTags: o.keepTags, tags }) : writeMkv(file, all, { doc: o.target === "webm" ? "webm" : "matroska", created, keepTags: o.keepTags });
+  return { blob, video: { codec: videoCodec, width: copyVideo ? video.width : g.width, height: copyVideo ? video.height : g.height, copied: copyVideo }, audio: audioInfo, left, turned: copyVideo ? 0 : rotation };
+}

@@ -1408,6 +1408,35 @@
         "codec": "Video, yeniden kodlanmadan yeni kapsayıcıya konamayan bir biçimde ({codec}).",
         "empty_range": "Bu zamanlar arasında hiçbir şey kalmazdı. Daha uzun bir bölüm seçin."
       }
+    },
+    "transcode": {
+      "preparing": "Hazırlanıyor…",
+      "working": "Kodlanıyor… %{percent}",
+      "cancel": "Durdur",
+      "stopped": "Durduruldu. Hiçbir şey kaydedilmedi.",
+      "unsupported": "Bu tarayıcı video kodlayamıyor. Güncel bir Chrome, Edge, Firefox veya Safari kullanın.",
+      "note": "Görüntü bu cihazda yeniden kodlanır. Bu biraz sürer: çoğu zaman videonun süresinden kısa, uzun veya 4K videolarda daha uzun. Dosya tarayıcınızdan hiç çıkmaz.",
+      "sizes": "{before} → {after}.",
+      "smaller": "%{percent} daha küçük.",
+      "larger": "%{percent} daha büyük: orijinal zaten iyi sıkıştırılmış. Daha küçük bir görüntü boyutu veya en küçük dosya ayarını deneyin.",
+      "picture": "Görüntü: {codec}, {width} × {height}.",
+      "pictureCopied": "Görüntü değiştirilmeden kopyalandı ({codec}).",
+      "soundCopied": "Ses değiştirilmeden kopyalandı ({codec}).",
+      "soundEncoded": "Ses {codec} olarak yeniden kodlandı.",
+      "noSound": "Videoda ses yok.",
+      "turned": "Telefonun döndürme ayarı artık görüntünün bir parçası; video her oynatıcıda dik görünür.",
+      "leftOut": "Dışarıda bırakıldı: bu tarayıcının çözemediği veya bu biçimin taşıyamadığı {kind} ({codec}).",
+      "kinds": {
+        "video": "ikinci bir görüntü izi",
+        "audio": "bir ses izi",
+        "subtitle": "altyazılar",
+        "misc": "bir veri izi"
+      },
+      "errors": {
+        "encoder": "Bu tarayıcı, bu dosya türünün taşıyabildiği bir biçimde video kodlayamıyor.",
+        "codec": "Bu tarayıcı videonun biçimini ({codec}) çözemiyor.",
+        "damaged": "Video sonuna kadar çözülemedi. Hasarlı olabilir ya da bu tarayıcı onu işleyemiyor."
+      }
     }
   },
   "home": {
@@ -23769,7 +23798,7 @@
         },
         {
           "q": "MP4'e ne giremez?",
-          "a": "VP8 görüntü, Vorbis ve DTS ses ile altyazı izlerinin dönüştürülmeden MP4'te yeri yoktur: bu izler dışarıda bırakılır ve sonuçta listelenir. Görüntüsü VP8 olan dosyalar (WebM kayıtlarında yaygındır) kabul edilmez."
+          "a": "VP8 görüntü, Vorbis ve DTS ses ile altyazı izlerinin dönüştürülmeden MP4'te yeri yoktur: bu izler dışarıda bırakılır ve sonuçta listelenir. Görüntüsü VP8 olan dosyalar (WebM kayıtlarında yaygındır) burada kabul edilmez: WebM'den MP4'e aracı onları yeniden kodlar."
         },
         {
           "q": "Chrome ekran kayıtlarıyla çalışır mı?",
@@ -23858,6 +23887,265 @@
         "keepDate": "Kayıt tarihini koru",
         "keepDateHint": "Tarihi çıkarmak için işareti kaldırın.",
         "rotationLost": "Bu video {deg}° döndürülmüş gösterilecek şekilde işaretli. MKV'de böyle bir ayar yok, bu yüzden oynatıcılar onu döndürmeden gösterecek."
+      }
+    },
+    "compress-video": {
+      "name": "Video Sıkıştır",
+      "short": "Videoyu daha düşük bit hızında, isterseniz daha küçük boyutta yeniden kodlayarak dosyayı küçültün.",
+      "metaTitle": "Video Sıkıştır — MP4, MOV ve WebM dosyalarını küçült, ücretsiz ve gizli",
+      "metaDescription": "MP4, MOV, WebM ve MKV videoları tarayıcınızda küçültün: daha küçük dosya veya daha iyi kalite seçin, isterseniz 1080p, 720p ya da 480p. Hiçbir şey yüklenmez.",
+      "keywords": [
+        "video sıkıştırma",
+        "video boyutu küçültme",
+        "video sıkıştırıcı",
+        "mp4 küçültme",
+        "e-posta için video küçült"
+      ],
+      "howTo": [
+        "Bir video seçin (MP4, MOV, WebM veya MKV).",
+        "Ne kadar küçülmesi gerektiğini ve isterseniz daha küçük bir görüntü boyutunu seçin.",
+        "Sıkıştırın ve küçük dosyayı indirin."
+      ],
+      "faq": [
+        {
+          "q": "Videom yükleniyor mu?",
+          "a": "Hayır. Videoyu tarayıcınız kendi yerleşik video kodlayıcılarıyla cihazınızda çözer ve yeniden kodlar; hiçbir şey bir yere gönderilmez ve sayfa yüklendikten sonra çevrimdışı da çalışır."
+        },
+        {
+          "q": "Ne kadar küçülür?",
+          "a": "Videoya bağlı. Telefon videoları dengeli ayarda çoğu zaman üçte bire veya daha azına iner; en çok daha küçük görüntü boyutu işe yarar. Zaten sıkı sıkıştırılmış videolar pek küçülmeyebilir: sonuç, önceki ve sonraki boyutu gösterir."
+        },
+        {
+          "q": "Kalite kaybı olur mu?",
+          "a": "Yeniden kodlayan her sıkıştırmada olduğu gibi biraz olur. \"Daha iyi kalite\" orijinale yakın kalır; \"En küçük dosya\" boyut için görünür ayrıntıdan vazgeçer. Biçim izin verdiğinde ses değiştirilmeden kopyalanır."
+        },
+        {
+          "q": "Sonuç hangi biçimde olur?",
+          "a": "Aynı tür dosya: MP4 ve MOV, H.264 görüntülü MP4 olur; WebM, VP9 ile WebM kalır; MKV, MKV kalır. Tarayıcıda H.264 kodlayıcı yoksa MP4'ün içine VP9 konur."
+        },
+        {
+          "q": "Neden biraz sürüyor?",
+          "a": "Her kare çözülüp yeniden kodlanır. Çoğu cihaz bunun için donanımı kullanır ve video oynama süresinden kısa sürede biter; uzun veya 4K videolar daha uzun sürer. İstediğiniz an durdurabilirsiniz."
+        }
+      ],
+      "ui": {
+        "hint": "Bir MP4, MOV, WebM veya MKV video; cihazınızda işlenir.",
+        "wrongContainer": "Bu bir MP4, MOV, WebM veya MKV video değil.",
+        "run": "Videoyu sıkıştır",
+        "quality": "Ne kadar küçük",
+        "qualities": {
+          "small": "En küçük dosya",
+          "balanced": "Dengeli",
+          "high": "Daha iyi kalite"
+        },
+        "qualityHints": {
+          "small": "Görüntü belirgin biçimde yumuşar",
+          "balanced": "Paylaşım ve e-posta için iyi",
+          "high": "Orijinale yakın"
+        },
+        "size": "Görüntü boyutu",
+        "keepSize": "{width} × {height} olarak kalsın",
+        "sizeOption": "{p}p"
+      }
+    },
+    "resize-video": {
+      "name": "Video Boyutlandır",
+      "short": "Videonun görüntü boyutunu, örneğin 1080p'den 720p'ye, şeklini koruyarak değiştirin.",
+      "metaTitle": "Video Boyutlandır — video çözünürlüğünü değiştir, ücretsiz ve gizli",
+      "metaDescription": "MP4, MOV, WebM ve MKV videoları tarayıcınızda 1080p, 720p, 480p'ye veya seçtiğiniz bir genişliğe ölçekleyin. Şekil korunur ve hiçbir şey yüklenmez.",
+      "keywords": [
+        "video boyutlandırma",
+        "video çözünürlüğü değiştirme",
+        "video yeniden boyutlandır",
+        "1080p'den 720p'ye",
+        "video ölçekleme"
+      ],
+      "howTo": [
+        "Bir video seçin.",
+        "Bir boyut seçin veya bir genişlik yazın: yükseklik şekli korumak için ona göre ayarlanır.",
+        "Boyutlandırın ve yeni videoyu indirin."
+      ],
+      "faq": [
+        {
+          "q": "Videom yükleniyor mu?",
+          "a": "Hayır. Videoyu tarayıcınız kendi yerleşik video kodlayıcılarıyla cihazınızda çözer ve yeniden kodlar; hiçbir şey bir yere gönderilmez ve sayfa yüklendikten sonra çevrimdışı da çalışır."
+        },
+        {
+          "q": "Videoyu büyütebilir miyim?",
+          "a": "Özel genişlik altında daha büyük bir genişlik yazın. Büyütmek ayrıntı ekleyemez: yalnızca dosyayı büyütür ve görüntüyü yumuşatır."
+        },
+        {
+          "q": "Şekil korunuyor mu?",
+          "a": "Evet. Yükseklik genişlikten hesaplanır, böylece hiçbir şey gerilmez. Boyutlar, video biçimlerinin gerektirdiği gibi çift sayılara yuvarlanır."
+        },
+        {
+          "q": "Sonuç hangi biçimde olur?",
+          "a": "Aynı tür dosya: MP4 ve MOV, H.264 görüntülü MP4 olur; WebM, VP9 ile WebM kalır; MKV, MKV kalır. Tarayıcıda H.264 kodlayıcı yoksa MP4'ün içine VP9 konur."
+        },
+        {
+          "q": "Sese ne olur?",
+          "a": "Biçim izin verdiğinde değiştirilmeden kopyalanır; vermezse yeniden kodlanır ve sonuç bunu belirtir."
+        }
+      ],
+      "ui": {
+        "hint": "Bir MP4, MOV, WebM veya MKV video; cihazınızda işlenir.",
+        "wrongContainer": "Bu bir MP4, MOV, WebM veya MKV video değil.",
+        "run": "Videoyu boyutlandır",
+        "now": "Şu an {width} × {height}.",
+        "size": "Yeni boyut",
+        "preset": "{p}p",
+        "custom": "Özel genişlik",
+        "width": "Piksel olarak genişlik",
+        "widthRange": "16 ile 7680 piksel arasında.",
+        "heightFollows": "Sonuç {width} × {height} olacak."
+      }
+    },
+    "flip-video": {
+      "name": "Video Çevir (Ayna)",
+      "short": "Videoyu soldan sağa aynalayın veya baş aşağı çevirin.",
+      "metaTitle": "Video Çevir — videoyu aynala veya baş aşağı çevir, ücretsiz ve gizli",
+      "metaDescription": "MP4, MOV, WebM ve MKV videoları tarayıcınızda yatay olarak aynalayın veya dikey olarak çevirin; selfie videoları ve ters kayıtlar için. Hiçbir şey yüklenmez.",
+      "keywords": [
+        "video çevirme",
+        "video aynalama",
+        "videoyu yatay çevir",
+        "videoyu baş aşağı çevir",
+        "selfie video ayna düzeltme"
+      ],
+      "howTo": [
+        "Bir video seçin.",
+        "Ayna, baş aşağı veya ikisini birden seçin.",
+        "Çevirin ve yeni videoyu indirin."
+      ],
+      "faq": [
+        {
+          "q": "Videom yükleniyor mu?",
+          "a": "Hayır. Videoyu tarayıcınız kendi yerleşik video kodlayıcılarıyla cihazınızda çözer ve yeniden kodlar; hiçbir şey bir yere gönderilmez ve sayfa yüklendikten sonra çevrimdışı da çalışır."
+        },
+        {
+          "q": "Döndürmekten farkı ne?",
+          "a": "Video Döndür, görüntüyü 90°'lik adımlarla döndürür ve MP4'te bunu bir ayarı değiştirerek yeniden kodlamadan yapabilir. Çevirmek görüntüyü aynalar; bunun için her karenin yeniden çizilmesi gerekir."
+        },
+        {
+          "q": "Kalite kaybı olur mu?",
+          "a": "Çok az: görüntü, orijinalinkine yakın bir bit hızında yeniden kodlanır. Biçim izin verdiğinde ses değiştirilmeden kopyalanır."
+        },
+        {
+          "q": "Videodaki yazılar da aynalanır mı?",
+          "a": "Evet, görüntüdeki her şey aynada olduğu gibi aynalanır. İki yönü birden seçmek 180° döndürmekle aynıdır."
+        },
+        {
+          "q": "Sonuç hangi biçimde olur?",
+          "a": "Aynı tür dosya: MP4 ve MOV, H.264 görüntülü MP4 olur; WebM, VP9 ile WebM kalır; MKV, MKV kalır. Tarayıcıda H.264 kodlayıcı yoksa MP4'ün içine VP9 konur."
+        }
+      ],
+      "ui": {
+        "hint": "Bir MP4, MOV, WebM veya MKV video; cihazınızda işlenir.",
+        "wrongContainer": "Bu bir MP4, MOV, WebM veya MKV video değil.",
+        "run": "Videoyu çevir",
+        "direction": "Çevir",
+        "directions": {
+          "h": "Ayna",
+          "v": "Baş aşağı",
+          "both": "İkisi birden"
+        },
+        "directionHints": {
+          "h": "Sol ve sağ yer değiştirir",
+          "v": "Üst ve alt yer değiştirir",
+          "both": "180° döndürmekle aynı"
+        }
+      }
+    },
+    "webm-to-mp4": {
+      "name": "WebM'den MP4'e",
+      "short": "WebM videoyu, neredeyse her cihazda oynayan H.264 ve AAC ile MP4'e dönüştürün.",
+      "metaTitle": "WebM'den MP4'e — WebM videoları MP4'e dönüştür, ücretsiz ve gizli",
+      "metaDescription": "Ekran ve tarayıcı kayıtları gibi WebM ve MKV videoları tarayıcınızda H.264 ve AAC ile MP4'e dönüştürün. iPhone'da, televizyonlarda ve düzenleyicilerde oynar. Hiçbir şey yüklenmez.",
+      "keywords": [
+        "webm mp4 dönüştürme",
+        "webm'yi mp4'e çevir",
+        "webm dönüştürücü",
+        "webm h264 mp4",
+        "ekran kaydını mp4'e çevir"
+      ],
+      "howTo": [
+        "Bir WebM (veya MKV) video seçin.",
+        "Dönüştürün: görüntü H.264, ses AAC olur.",
+        "MP4 dosyasını indirin."
+      ],
+      "faq": [
+        {
+          "q": "Videom yükleniyor mu?",
+          "a": "Hayır. Videoyu tarayıcınız kendi yerleşik video kodlayıcılarıyla cihazınızda çözer ve yeniden kodlar; hiçbir şey bir yere gönderilmez ve sayfa yüklendikten sonra çevrimdışı da çalışır."
+        },
+        {
+          "q": "Neden yalnızca yeniden paketlemek yerine yeniden kodlanıyor?",
+          "a": "WebM genellikle VP8 veya VP9 görüntü ile Opus veya Vorbis ses taşır; birçok telefon, televizyon ve düzenleyici bunları MP4 içinde oynatmaz. H.264 ve AAC neredeyse her yerde oynar. Yalnızca kapsayıcının değişmesi gerekiyorsa ve biçimler uygunsa, MKV'den MP4'e aracı bunu yeniden kodlamadan yapar."
+        },
+        {
+          "q": "Kalite kaybı olur mu?",
+          "a": "Her yeniden kodlamada olduğu gibi biraz; bit hızı görüntüyü orijinale yakın tutacak şekilde seçilir. MKV içindeki H.264 görüntü değiştirilmeden kopyalanır."
+        },
+        {
+          "q": "Tarayıcım H.264 kodlayamıyorsa?",
+          "a": "O zaman VP9 ve AV1 görüntü MP4'e değiştirilmeden kopyalanır, diğerleri modern tarayıcıların oynattığı VP9 olarak kodlanır; ses de aynı şekilde Opus'a döner. Sonuç hangi biçimlerin kullanıldığını söyler."
+        },
+        {
+          "q": "Neden biraz sürüyor?",
+          "a": "Her kare çözülüp yeniden kodlanır. Çoğu cihaz bunun için donanımı kullanır ve video oynama süresinden kısa sürede biter; uzun veya 4K videolar daha uzun sürer. İstediğiniz an durdurabilirsiniz."
+        }
+      ],
+      "ui": {
+        "hint": "Bir WebM veya MKV video; cihazınızda işlenir.",
+        "wrongContainer": "Bu bir WebM veya MKV video değil. Bir WebM dosyası seçin.",
+        "run": "MP4'e dönüştür",
+        "what": "Görüntü H.264, ses AAC olarak kodlanır; bunlar neredeyse her telefonda, televizyonda ve bilgisayarda oynar."
+      }
+    },
+    "mp4-to-webm": {
+      "name": "MP4'ten WebM'e",
+      "short": "MP4 veya MOV videoyu web için VP9 ve Opus ile WebM'e dönüştürün.",
+      "metaTitle": "MP4'ten WebM'e — MP4 videoları WebM'e dönüştür, ücretsiz ve gizli",
+      "metaDescription": "MP4 ve MOV videoları tarayıcınızda VP9 görüntü ve Opus sesle WebM'e dönüştürün; web siteleri ve açık biçimler için. Hiçbir şey yüklenmez.",
+      "keywords": [
+        "mp4 webm dönüştürme",
+        "mp4'ü webm'e çevir",
+        "webm dönüştürücü",
+        "mov webm",
+        "vp9 webm"
+      ],
+      "howTo": [
+        "Bir MP4 veya MOV video seçin.",
+        "Dönüştürün: görüntü VP9, ses Opus olur.",
+        "WebM dosyasını indirin."
+      ],
+      "faq": [
+        {
+          "q": "Videom yükleniyor mu?",
+          "a": "Hayır. Videoyu tarayıcınız kendi yerleşik video kodlayıcılarıyla cihazınızda çözer ve yeniden kodlar; hiçbir şey bir yere gönderilmez ve sayfa yüklendikten sonra çevrimdışı da çalışır."
+        },
+        {
+          "q": "Neden WebM?",
+          "a": "WebM web için yapılmış açık bir biçimdir: tarayıcılar onu doğrudan oynatır ve VP9 aynı kalitede çoğu zaman H.264'ten daha küçük dosyalar verir."
+        },
+        {
+          "q": "Kalite kaybı olur mu?",
+          "a": "Her yeniden kodlamada olduğu gibi biraz. Zaten Opus olan ses ile VP9 veya AV1 görüntü değiştirilmeden kopyalanır."
+        },
+        {
+          "q": "Neden diğer dönüştürmelerden yavaş?",
+          "a": "Çoğu tarayıcı VP9'u yazılımla kodlar; bu yüzden özellikle 1080p ve üzerinde videonun süresinden uzun sürebilir. İstediğiniz an durdurabilirsiniz."
+        },
+        {
+          "q": "Safari ve iPhone WebM oynatır mı?",
+          "a": "Güncel Safari sürümleri VP9'lu WebM oynatır. Eski Apple cihazları için MP4 daha güvenli seçimdir."
+        }
+      ],
+      "ui": {
+        "hint": "Bir MP4 veya MOV video; cihazınızda işlenir.",
+        "wrongContainer": "Bu bir MP4 veya MOV video değil. Bir MP4 dosyası seçin.",
+        "run": "WebM'e dönüştür",
+        "what": "Görüntü VP9, ses Opus olarak kodlanır; WebM'in kullandığı biçimler bunlardır."
       }
     }
   }

@@ -2040,3 +2040,54 @@ re-encoding and wait for a later engine.
   to its full length, seekable, with the right colours. One player observation: when seeking,
   Chromium shows B-frame H.264 in Matroska one frame behind, although the block times equal the
   source's presentation times exactly and convert back to the source's timing.
+
+## D-130 — Re-encoding video in the browser with WebCodecs (2026-12-25)
+
+Compress video (T134), Resize video (T140), Flip video (T139), WebM to MP4 (T129) and MP4 to WebM
+(T130) decode and encode the picture again. They use the browser's built-in WebCodecs
+(`VideoDecoder`, `VideoEncoder`, `AudioDecoder`, `AudioEncoder`) in a worker and write the result
+with the project's own MP4 and Matroska writers. No new dependency: FFmpeg.wasm (still waiting
+for approval) is not needed for these five tools.
+
+- **Shared track model.** The MKV ↔ MP4 code (D-129) now reads both containers into one track
+  model (`tools/video/remux/tracks.ts`) with `writeMp4` and `writeMkv`; Matroska muxing moved to
+  `mkv-write.ts`. The refactor was checked byte for byte: 35 outputs (every fixture, with and
+  without tags, and round trips) are identical to the previous code's.
+- **Encoders.** Each target tries its formats in order and asks `isConfigSupported` first:
+  MP4 and MKV try H.264 (High, then Main, then Constrained Baseline, at the level the picture
+  size and frame rate need) and then VP9; WebM tries VP9 and then VP8. Bitrates come from bits
+  per pixel (small 0.05, balanced 0.08, high 0.12; VP9 needs 75 % of H.264's, VP8 125 %) and
+  never exceed 50 / 70 / 90 % of the source's own rate, so a compressed copy is smaller. Flip
+  and resize keep the source's bits per pixel (0.06–0.25). A keyframe every 2 seconds.
+- **Copying instead of encoding.** Video is copied unchanged when nothing about the picture
+  changes and the target can hold it: WebM to MP4 copies H.264 from MKV, and VP9 or AV1 when no
+  H.264 encoder exists; MP4 to WebM copies VP9, VP8 and AV1. Sound is copied when the target can
+  hold it. Otherwise it is encoded as AAC (MP4 and MKV, where the browser can encode AAC) or
+  Opus (WebM, and the fallback). It is downmixed to stereo (5.1 at −3 dB). Tracks the browser
+  can't decode or the target can't hold are left out and listed.
+- **Colours.** Chromium's VP8 and VP9 decoders ignore the WebM `Colour` element and the VP9
+  range, and report limited range. MediaRecorder's full-range WebM then came out too saturated
+  (219,0,5 instead of 208,16,18). The colour description is now read from Matroska `Colour`, MP4
+  `colr` (nclx and nclc) and `vpcC`, and passed to the decoder as `colorSpace`. The result
+  measures 207,15,17.
+- **Timing.** Presentation times carry over frame by frame. The last frame keeps its length
+  (from the stated duration or the track end; 2.146 s like the source, not 2.077 s). Chromium's
+  Opus decoder drops the pre-skip itself, so Opus packets are fed at their Matroska block times.
+  The AAC decoder does not drop encoder priming, so the priming is hidden by the MP4 edit list.
+  The AAC encoder's own priming is measured once per session with a tone burst and snapped to
+  0, 1024, 2048 or 2112 samples (2112 on macOS). The encoder's padding at the end is cut by
+  setting the track end to the input's end: 2.994 s for a 2.993 s source instead of 28 ms more.
+  Measured with sources that turn blue and start a 1 kHz tone at exactly 1.000 s: sound and
+  picture stay within 0.4 ms in eight transcodes (MP4 ↔ WebM, compress with copied AAC and
+  copied Opus, WebM to MKV, flip). AVFoundation decoded every MP4 output to the end.
+- **Geometry.** One canvas transform does rotation, crop, scaling and flips. A phone video's
+  rotation flag is drawn into the picture (the result says so), so it stands upright in players
+  that ignore the flag. Sizes are rounded to even numbers. Frames that need no change go to the
+  encoder directly.
+- **Limits.** Drawing through a canvas makes 8-bit SDR pictures: HDR and 10-bit sources lose
+  that. The new file is kept in memory until it is downloaded, so the input limit is 4 GB
+  instead of 8 GB. Stopping aborts the worker and saves nothing.
+- **Tests.** The e2e tests run in every Chromium build: VP8, VP9 and Opus are played and their
+  colours checked at set times; flip compares 15 pixels against the source's mirrored
+  positions; H.264 and AAC are checked by reading the files, and the MP4 to WebM test accepts
+  the "can't decode H.264" message on builds without an H.264 decoder (Linux CI).
