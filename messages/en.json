@@ -21962,7 +21962,7 @@
         },
         {
           "q": "Can I use old .doc files?",
-          "a": "Not directly: Word 97–2003 .doc files use a different, binary format. Open the file in Word, LibreOffice or Pages and save it as .docx first."
+          "a": "Not directly: Word 97–2003 .doc files use a different, binary format. Convert the file with DOC to DOCX first; it runs in your browser too."
         },
         {
           "q": "What about headers, footnotes and comments?",
@@ -21980,7 +21980,7 @@
         "copy": "Copy text",
         "preview": "Preview",
         "err_wrong_format": "This isn't a Word document (DOCX).",
-        "err_legacy": "This is an older Word 97–2003 (.doc) file. Save it as .docx in Word, LibreOffice or Pages first.",
+        "err_legacy": "This is an older Word 97–2003 (.doc) file. Convert it with DOC to DOCX first.",
         "err_encrypted": "This document is password-protected. Remove the password in Word first.",
         "err_corrupt": "The document could not be read. It may be damaged.",
         "dropTitle": "Drop a Word document here",
@@ -22024,7 +22024,7 @@
         },
         {
           "q": "Can I use old .doc files?",
-          "a": "Not directly: Word 97–2003 .doc files use a different, binary format. Open the file in Word, LibreOffice or Pages and save it as .docx first."
+          "a": "Not directly: Word 97–2003 .doc files use a different, binary format. Convert the file with DOC to DOCX first; it runs in your browser too."
         }
       ],
       "ui": {
@@ -22038,7 +22038,7 @@
         "copy": "Copy text",
         "preview": "Preview",
         "err_wrong_format": "This isn't a Word document (DOCX).",
-        "err_legacy": "This is an older Word 97–2003 (.doc) file. Save it as .docx in Word, LibreOffice or Pages first.",
+        "err_legacy": "This is an older Word 97–2003 (.doc) file. Convert it with DOC to DOCX first.",
         "err_encrypted": "This document is password-protected. Remove the password in Word first.",
         "err_corrupt": "The document could not be read. It may be damaged.",
         "dropTitle": "Drop a Word document here",
@@ -22082,7 +22082,7 @@
         },
         {
           "q": "Can I use old .doc files?",
-          "a": "Not directly: Word 97–2003 .doc files use a different, binary format. Open the file in Word, LibreOffice or Pages and save it as .docx first."
+          "a": "Not directly: Word 97–2003 .doc files use a different, binary format. Convert the file with DOC to DOCX first; it runs in your browser too."
         }
       ],
       "ui": {
@@ -22093,7 +22093,7 @@
         "downloadOne": "Download {name}",
         "noPreview": "No preview for this format",
         "err_wrong_format": "This isn't a Word document (DOCX).",
-        "err_legacy": "This is an older Word 97–2003 (.doc) file. Save it as .docx in Word, LibreOffice or Pages first.",
+        "err_legacy": "This is an older Word 97–2003 (.doc) file. Convert it with DOC to DOCX first.",
         "err_encrypted": "This document is password-protected. Remove the password in Word first.",
         "err_corrupt": "The document could not be read. It may be damaged.",
         "dropTitle": "Drop a Word document here",
@@ -22433,7 +22433,7 @@
         "revisedIs": "Revised: {name}",
         "truncated": "Showing the first {n} paragraphs; the report contains all of them.",
         "err_wrong_format": "{name} isn't a Word document (DOCX).",
-        "err_legacy": "{name} is an older Word 97–2003 (.doc) file. Save it as .docx first.",
+        "err_legacy": "{name} is an older Word 97–2003 (.doc) file. Convert it with DOC to DOCX first.",
         "err_encrypted": "{name} is password-protected. Remove the password in Word first.",
         "err_corrupt": "{name} could not be read. It may be damaged."
       }
@@ -22538,7 +22538,7 @@
         "skipped": "{n} images are in a format other than PNG, JPEG or GIF and were left out.",
         "note": "Carries over headings, paragraphs, alignment, bold, italic, underline, strikethrough, superscript, subscript, links, nested lists, tables and PNG, JPEG and GIF images. Fonts, colours, page layout, headers, footers, footnotes and comments are not carried over.",
         "err_wrong_format": "{name} isn't an OpenDocument text (ODT) file.",
-        "err_legacy": "{name} is an older binary Word 97–2003 (.doc) file, which can't be read here.",
+        "err_legacy": "{name} is an older binary Word 97–2003 (.doc) file. Convert it with DOC to DOCX first.",
         "err_encrypted": "{name} is password-protected. Remove the password first.",
         "err_corrupt": "{name} could not be read. It may be damaged."
       }
@@ -22591,7 +22591,7 @@
         "skipped": "{n} images are in a format other than PNG, JPEG or GIF and were left out.",
         "note": "Carries over headings, paragraphs, alignment, bold, italic, underline, strikethrough, superscript, subscript, links, nested lists, tables and PNG, JPEG and GIF images. Fonts, colours, page layout, headers, footers, footnotes and comments are not carried over.",
         "err_wrong_format": "{name} isn't a Word (DOCX) file.",
-        "err_legacy": "{name} is an older binary Word 97–2003 (.doc) file, which can't be read here.",
+        "err_legacy": "{name} is an older binary Word 97–2003 (.doc) file. Convert it with DOC to DOCX first.",
         "err_encrypted": "{name} is password-protected. Remove the password first.",
         "err_corrupt": "{name} could not be read. It may be damaged."
       }
@@ -22644,7 +22644,7 @@
         "skipped": "{n} pictures are in a format other than PNG or JPEG and were left out.",
         "note": "Carries over paragraphs, heading styles, alignment, bold, italic, underline, strikethrough, superscript, subscript, links, lists, tables and PNG and JPEG pictures. Fonts, colours, page layout, headers, footers, footnotes and comments are not carried over.",
         "err_wrong_format": "{name} isn't an RTF file.",
-        "err_legacy": "{name} is an older binary Word 97–2003 (.doc) file, which can't be read here.",
+        "err_legacy": "{name} is an older binary Word 97–2003 (.doc) file. Convert it with DOC to DOCX first.",
         "err_encrypted": "{name} is password-protected. Remove the password first.",
         "err_corrupt": "{name} could not be read. It may be damaged."
       }
@@ -26298,6 +26298,63 @@
         "limitRows": "Rows past 65,536 will be left out: {count}.",
         "limitCols": "Columns past 256 will be left out: up to {count} in a row.",
         "limitText": "Cells longer than 32,767 characters will be cut: {count}."
+      }
+    },
+    "doc-to-docx": {
+      "name": "DOC to DOCX",
+      "short": "Convert an old Word 97–2003 document (.doc) to a modern Word document (.docx).",
+      "metaTitle": "DOC to DOCX — convert old Word files to DOCX, free and private",
+      "metaDescription": "Convert Word 97–2003 .doc files to .docx in your browser: headings, paragraphs, bold, italic, links, lists, tables (nested too) and PNG and JPEG pictures carried over. No upload, no Word needed.",
+      "keywords": [
+        "doc to docx",
+        "convert doc to docx",
+        "old word to new word",
+        "word 97-2003 to docx",
+        "doc converter"
+      ],
+      "howTo": [
+        "Choose a .doc file.",
+        "Pick the font and text size for the new document.",
+        "Download the DOCX."
+      ],
+      "faq": [
+        {
+          "q": "Is my document uploaded?",
+          "a": "No. The DOC file is read and the DOCX is written in your browser. Nothing is sent to a server."
+        },
+        {
+          "q": "Which files can be converted?",
+          "a": "Documents and templates (.doc, .dot) saved in the Word 97–2003 format by Word 97, 2000, XP, 2003 and later, and by LibreOffice, WordPad, Pages and other programs that save that format. Files from Word 6 and Word 95 use an older format and aren't read."
+        },
+        {
+          "q": "What is kept?",
+          "a": "Paragraphs, headings, alignment, bold, italic, underline, strikethrough, superscript and subscript, links, bulleted and numbered lists, tables (including tables inside tables and merged cells), and PNG and JPEG pictures, inline or floating (placed where they're anchored). Text in any language is decoded."
+        },
+        {
+          "q": "What is not kept?",
+          "a": "Fonts, colours, page layout, headers and footers, footnotes, comments and text boxes. Hidden text is left out, and tracked changes count as accepted. Pictures stored as Windows metafiles or bitmaps are left out and counted."
+        },
+        {
+          "q": "What about password-protected files?",
+          "a": "They are encrypted, so they can't be read without the password. Open the file in Word, remove the password and save it, then convert it."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Drop a Word 97–2003 (.doc) file here",
+        "addFile": "Choose DOC file",
+        "hint": "One .doc file, up to 100 MB.",
+        "titleIs": "Title: {title}",
+        "stats": "{paragraphs} paragraphs · {tables} tables · {images} images · {words} words",
+        "font": "Font",
+        "size": "Body text size",
+        "points": "{n} pt",
+        "download": "Download DOCX",
+        "skipped": "{n} pictures are in a format other than PNG or JPEG and were left out.",
+        "note": "Carries over paragraphs, headings, alignment, bold, italic, underline, strikethrough, superscript, subscript, links, lists, tables and PNG and JPEG pictures. Fonts, colours, page layout, headers, footers, footnotes, comments and text boxes are not carried over.",
+        "err_wrong_format": "{name} isn't a Word 97–2003 (.doc) file.",
+        "err_old": "{name} was saved by Word 6 or Word 95, an older format this tool doesn't read. Open it in Word or LibreOffice and save it as .docx.",
+        "err_encrypted": "{name} is password-protected. Remove the password first.",
+        "err_corrupt": "{name} could not be read. It may be damaged."
       }
     }
   }

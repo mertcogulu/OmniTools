@@ -2614,3 +2614,26 @@ MP4 otherwise.
   bold header came through (its preview doesn't show TRUE/FALSE for XLSX either). The XLSX to
   ODS screen's message for .xls files now points to XLS to XLSX.
 
+## D-150 — DOC to DOCX with our own Word 97 binary reader (2026-12-26)
+
+- **DOC to DOCX** (T176) uses the screen of ODT and RTF to DOCX (font and size, statistics, the
+  pictures note) and the shared DOCX writer. No new dependency: `doc.ts` reads MS-DOC on top of
+  the compound file reader added for XLS (D-149) and returns the DOCX reader's document model.
+- Text comes from the piece table, so fast-saved files and pieces stored out of order read
+  right; 8-bit pieces are Windows-1252, the others UTF-16. Character properties come from the
+  formatted disk pages, the paragraph's style chain, character styles and piece modifiers, with
+  Word's toggles (on, off, as the style, opposite of the style). As in the DOCX reader a
+  heading's look comes from its style, so only direct formatting stays on heading runs.
+  Headings come from built-in heading styles, names and outline levels; lists from the list
+  tables (bullet or number by the level's number format); tables from the in-table, depth and
+  row-end properties, so tables inside tables are rebuilt, and older horizontal merges become
+  spans. Fields show their results; HYPERLINK fields with web or mail targets become links.
+  Hidden text and deleted revisions are dropped (tracked changes count as accepted). PNG and
+  JPEG pictures are read inline (PICF in the Data stream) and floating (anchor → shape → picture
+  store, embedded or in the delay stream); metafiles and bitmaps are counted as left out.
+- Word 6 and Word 95 files (nFib below 0xC0) get their own message, encrypted files the
+  password message. Every offset is bounds-checked; damaged list tables only drop numbering.
+- Checks: unit tests build Word 97 files from the specification (a small writer in
+  `tests/unit/doc-builder.ts`); Apple's own Word reader (`textutil`) opens those files with the
+  same text, styles and tables, and a file written by Apple's Word writer is a fixture. The
+  DOCX tools that refuse .doc files now point to DOC to DOCX.

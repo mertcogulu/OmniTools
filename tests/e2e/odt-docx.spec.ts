@@ -77,6 +77,6 @@ test.describe("ODT and DOCX conversion", () => {
     await expect(page.getByTestId("od-error")).toHaveText("report.docx isn't an OpenDocument text (ODT) file.");
     await page.goto("/en/tools/docx-to-odt/");
     await page.getByTestId("file-input").setInputFiles({ name: "old.doc", mimeType: "application/msword", buffer: Buffer.from([0xd0, 0xcf, 0x11, 0xe0, 0xa1, 0xb1, 0x1a, 0xe1, 0, 0]) });
-    await expect(page.getByTestId("od-error")).toHaveText("old.doc is an older binary Word 97–2003 (.doc) file, which can't be read here.");
+    await expect(page.getByTestId("od-error")).toHaveText("old.doc is an older binary Word 97–2003 (.doc) file. Convert it with DOC to DOCX first.");
   });
 });

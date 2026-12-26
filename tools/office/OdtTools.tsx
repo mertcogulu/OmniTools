@@ -1,6 +1,6 @@
 "use client";
 
-/** ODT to DOCX, DOCX to ODT and RTF to DOCX (own code) through one document model. */
+/** ODT to DOCX, DOCX to ODT, RTF to DOCX and DOC to DOCX (own code) through one document model. */
 import { CircleAlert, Download } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useI18n } from "@/components/layout/I18nProvider";
@@ -15,6 +15,7 @@ import type { ToolUiProps } from "@/tools/types";
 import { docxStats, readDocx, type DocxDocument } from "./docx";
 import { imageInfo, writeDocx } from "./docx-writer";
 import { mediaMap, readOdt, writeOdt } from "./odt";
+import { OldWordError, readDoc } from "./doc";
 import { readRtf } from "./rtf";
 
 type Ui = Record<string, string>;
@@ -40,11 +41,13 @@ export function OdtConvertTool({ slug, input, messages }: ToolUiProps<FileInputS
       if (f.size > input.maxFileBytes) return setError(format(common.errors.file_too_large, { size: formatBytes(input.maxFileBytes, locale) }));
       try {
         const bytes = new Uint8Array(await f.arrayBuffer());
+        const fromDoc = slug === "doc-to-docx";
         // Word 97–2003 (.doc) files are OLE containers, not ZIP packages.
-        if (bytes[0] === 0xd0 && bytes[1] === 0xcf) return setError(format(ui.err_legacy!, { name: f.name }));
-        setFile({ name: f.name, doc: toOdt ? readDocx(bytes) : slug === "rtf-to-docx" ? readRtf(bytes) : readOdt(bytes) });
+        if (!fromDoc && bytes[0] === 0xd0 && bytes[1] === 0xcf) return setError(format(ui.err_legacy!, { name: f.name }));
+        setFile({ name: f.name, doc: fromDoc ? readDoc(bytes) : toOdt ? readDocx(bytes) : slug === "rtf-to-docx" ? readRtf(bytes) : readOdt(bytes) });
         recordRecent(slug);
       } catch (e) {
+        if (e instanceof OldWordError) return setError(format(ui.err_old!, { name: f.name }));
         const key = e instanceof ToolError ? (e.code === "encrypted" || e.code === "encrypted_entry" ? "err_encrypted" : e.code === "wrong_format" ? "err_wrong_format" : "err_corrupt") : "err_corrupt";
         setError(format(ui[key]!, { name: f.name }));
       }

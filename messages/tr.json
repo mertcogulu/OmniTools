@@ -21962,7 +21962,7 @@
         },
         {
           "q": "Eski .doc dosyalarını kullanabilir miyim?",
-          "a": "Doğrudan değil: Word 97–2003 .doc dosyaları farklı, ikili bir biçim kullanır. Dosyayı Word, LibreOffice veya Pages'te açıp önce .docx olarak kaydedin."
+          "a": "Doğrudan değil: Word 97–2003 .doc dosyaları farklı, ikili bir biçim kullanır. Dosyayı önce DOC'tan DOCX'e aracıyla dönüştürün; o da tarayıcınızda çalışır."
         },
         {
           "q": "Üst bilgi, dipnot ve yorumlar ne olur?",
@@ -21980,7 +21980,7 @@
         "copy": "Metni kopyala",
         "preview": "Önizleme",
         "err_wrong_format": "Bu bir Word belgesi (DOCX) değil.",
-        "err_legacy": "Bu eski bir Word 97–2003 (.doc) dosyası. Önce Word, LibreOffice veya Pages'te .docx olarak kaydedin.",
+        "err_legacy": "Bu eski bir Word 97–2003 (.doc) dosyası. Önce DOC'tan DOCX'e aracıyla dönüştürün.",
         "err_encrypted": "Bu belge parolayla korunuyor. Önce Word'de parolayı kaldırın.",
         "err_corrupt": "Belge okunamadı. Hasarlı olabilir.",
         "dropTitle": "Word belgesini buraya bırakın",
@@ -22024,7 +22024,7 @@
         },
         {
           "q": "Eski .doc dosyalarını kullanabilir miyim?",
-          "a": "Doğrudan değil: Word 97–2003 .doc dosyaları farklı, ikili bir biçim kullanır. Dosyayı Word, LibreOffice veya Pages'te açıp önce .docx olarak kaydedin."
+          "a": "Doğrudan değil: Word 97–2003 .doc dosyaları farklı, ikili bir biçim kullanır. Dosyayı önce DOC'tan DOCX'e aracıyla dönüştürün; o da tarayıcınızda çalışır."
         }
       ],
       "ui": {
@@ -22038,7 +22038,7 @@
         "copy": "Metni kopyala",
         "preview": "Önizleme",
         "err_wrong_format": "Bu bir Word belgesi (DOCX) değil.",
-        "err_legacy": "Bu eski bir Word 97–2003 (.doc) dosyası. Önce Word, LibreOffice veya Pages'te .docx olarak kaydedin.",
+        "err_legacy": "Bu eski bir Word 97–2003 (.doc) dosyası. Önce DOC'tan DOCX'e aracıyla dönüştürün.",
         "err_encrypted": "Bu belge parolayla korunuyor. Önce Word'de parolayı kaldırın.",
         "err_corrupt": "Belge okunamadı. Hasarlı olabilir.",
         "dropTitle": "Word belgesini buraya bırakın",
@@ -22082,7 +22082,7 @@
         },
         {
           "q": "Eski .doc dosyalarını kullanabilir miyim?",
-          "a": "Doğrudan değil: Word 97–2003 .doc dosyaları farklı, ikili bir biçim kullanır. Dosyayı Word, LibreOffice veya Pages'te açıp önce .docx olarak kaydedin."
+          "a": "Doğrudan değil: Word 97–2003 .doc dosyaları farklı, ikili bir biçim kullanır. Dosyayı önce DOC'tan DOCX'e aracıyla dönüştürün; o da tarayıcınızda çalışır."
         }
       ],
       "ui": {
@@ -22093,7 +22093,7 @@
         "downloadOne": "{name} indir",
         "noPreview": "Bu biçim için önizleme yok",
         "err_wrong_format": "Bu bir Word belgesi (DOCX) değil.",
-        "err_legacy": "Bu eski bir Word 97–2003 (.doc) dosyası. Önce Word, LibreOffice veya Pages'te .docx olarak kaydedin.",
+        "err_legacy": "Bu eski bir Word 97–2003 (.doc) dosyası. Önce DOC'tan DOCX'e aracıyla dönüştürün.",
         "err_encrypted": "Bu belge parolayla korunuyor. Önce Word'de parolayı kaldırın.",
         "err_corrupt": "Belge okunamadı. Hasarlı olabilir.",
         "dropTitle": "Word belgesini buraya bırakın",
@@ -22433,7 +22433,7 @@
         "revisedIs": "Düzeltilmiş: {name}",
         "truncated": "İlk {n} paragraf gösteriliyor; rapor tümünü içerir.",
         "err_wrong_format": "{name} bir Word belgesi (DOCX) değil.",
-        "err_legacy": "{name} eski bir Word 97–2003 (.doc) dosyası. Önce .docx olarak kaydedin.",
+        "err_legacy": "{name} eski bir Word 97–2003 (.doc) dosyası. Önce DOC'tan DOCX'e aracıyla dönüştürün.",
         "err_encrypted": "{name} parolayla korunuyor. Önce Word'de parolayı kaldırın.",
         "err_corrupt": "{name} okunamadı. Hasarlı olabilir."
       }
@@ -22538,7 +22538,7 @@
         "skipped": "{n} görsel PNG, JPEG veya GIF dışında bir biçimde olduğu için dışarıda bırakıldı.",
         "note": "Başlıklar, paragraflar, hizalama, kalın, italik, altı çizili, üstü çizili, üst simge, alt simge, bağlantılar, iç içe listeler, tablolar ve PNG, JPEG, GIF görseller aktarılır. Yazı tipleri, renkler, sayfa düzeni, üst ve alt bilgiler, dipnotlar ve yorumlar aktarılmaz.",
         "err_wrong_format": "{name} bir ODT dosyası değil.",
-        "err_legacy": "{name} eski ikili Word 97–2003 (.doc) dosyası; burada okunamaz.",
+        "err_legacy": "{name} eski ikili Word 97–2003 (.doc) dosyası. Önce DOC'tan DOCX'e aracıyla dönüştürün.",
         "err_encrypted": "{name} parolayla korunuyor. Önce parolayı kaldırın.",
         "err_corrupt": "{name} okunamadı. Hasarlı olabilir."
       }
@@ -22591,7 +22591,7 @@
         "skipped": "{n} görsel PNG, JPEG veya GIF dışında bir biçimde olduğu için dışarıda bırakıldı.",
         "note": "Başlıklar, paragraflar, hizalama, kalın, italik, altı çizili, üstü çizili, üst simge, alt simge, bağlantılar, iç içe listeler, tablolar ve PNG, JPEG, GIF görseller aktarılır. Yazı tipleri, renkler, sayfa düzeni, üst ve alt bilgiler, dipnotlar ve yorumlar aktarılmaz.",
         "err_wrong_format": "{name} bir Word (DOCX) dosyası değil.",
-        "err_legacy": "{name} eski ikili Word 97–2003 (.doc) dosyası; burada okunamaz.",
+        "err_legacy": "{name} eski ikili Word 97–2003 (.doc) dosyası. Önce DOC'tan DOCX'e aracıyla dönüştürün.",
         "err_encrypted": "{name} parolayla korunuyor. Önce parolayı kaldırın.",
         "err_corrupt": "{name} okunamadı. Hasarlı olabilir."
       }
@@ -22644,7 +22644,7 @@
         "skipped": "{n} resim PNG veya JPEG dışında bir biçimde olduğu için dışarıda bırakıldı.",
         "note": "Paragraflar, başlık stilleri, hizalama, kalın, italik, altı çizili, üstü çizili, üst simge, alt simge, bağlantılar, listeler, tablolar ve PNG, JPEG resimler aktarılır. Yazı tipleri, renkler, sayfa düzeni, üst ve alt bilgiler, dipnotlar ve yorumlar aktarılmaz.",
         "err_wrong_format": "{name} bir RTF dosyası değil.",
-        "err_legacy": "{name} eski ikili Word 97–2003 (.doc) dosyası; burada okunamaz.",
+        "err_legacy": "{name} eski ikili Word 97–2003 (.doc) dosyası. Önce DOC'tan DOCX'e aracıyla dönüştürün.",
         "err_encrypted": "{name} parolayla korunuyor. Önce parolayı kaldırın.",
         "err_corrupt": "{name} okunamadı. Hasarlı olabilir."
       }
@@ -26298,6 +26298,63 @@
         "limitRows": "65.536'yı aşan satırlar alınmayacak: {count}.",
         "limitCols": "256'yı aşan sütunlar alınmayacak: bir satırda en çok {count}.",
         "limitText": "32.767 karakterden uzun hücreler kısaltılacak: {count}."
+      }
+    },
+    "doc-to-docx": {
+      "name": "DOC'tan DOCX'e",
+      "short": "Eski Word 97–2003 belgesini (.doc) modern Word belgesine (.docx) dönüştürün.",
+      "metaTitle": "DOC'tan DOCX'e — eski Word dosyalarını DOCX'e çevirin, ücretsiz ve gizli",
+      "metaDescription": "Word 97–2003 .doc dosyalarını tarayıcınızda .docx'e çevirin: başlıklar, paragraflar, kalın, italik, bağlantılar, listeler, tablolar (iç içe olanlar da) ve PNG, JPEG resimler aktarılır. Yükleme yok, Word gerekmez.",
+      "keywords": [
+        "doc docx çevirme",
+        "doc'u docx yapma",
+        "eski word yeni word",
+        "word 97-2003 docx",
+        "doc dönüştürücü"
+      ],
+      "howTo": [
+        "Bir .doc dosyası seçin.",
+        "Yeni belge için yazı tipini ve metin boyutunu seçin.",
+        "DOCX'i indirin."
+      ],
+      "faq": [
+        {
+          "q": "Belgem yükleniyor mu?",
+          "a": "Hayır. DOC dosyası tarayıcınızda okunur ve DOCX orada yazılır. Hiçbir şey sunucuya gönderilmez."
+        },
+        {
+          "q": "Hangi dosyalar dönüştürülebilir?",
+          "a": "Word 97, 2000, XP, 2003 ve sonraki sürümlerin Word 97–2003 biçiminde kaydettiği belgeler ve şablonlar (.doc, .dot) ile bu biçimde kaydeden LibreOffice, WordPad, Pages gibi programların dosyaları. Word 6 ve Word 95 dosyaları daha eski bir biçim kullanır ve okunmaz."
+        },
+        {
+          "q": "Neler korunuyor?",
+          "a": "Paragraflar, başlıklar, hizalama, kalın, italik, altı çizili, üstü çizili, üst ve alt simge, bağlantılar, madde işaretli ve numaralı listeler, tablolar (tablo içindeki tablolar ve birleştirilmiş hücreler dahil) ile satır içi ya da kayan PNG ve JPEG resimler (bağlı oldukları yere yerleştirilir). Her dildeki metin çözülür."
+        },
+        {
+          "q": "Neler korunmuyor?",
+          "a": "Yazı tipleri, renkler, sayfa düzeni, üst ve alt bilgiler, dipnotlar, yorumlar ve metin kutuları. Gizli metin alınmaz; izlenen değişiklikler kabul edilmiş sayılır. Windows meta dosyası ya da bit eşlem olarak saklanan resimler alınmaz ve sayılır."
+        },
+        {
+          "q": "Parolalı dosyalar ne olacak?",
+          "a": "Bu dosyalar şifrelidir, parola olmadan okunamaz. Dosyayı Word'de açın, parolayı kaldırıp kaydedin, sonra dönüştürün."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Word 97–2003 (.doc) dosyasını buraya bırakın",
+        "addFile": "DOC dosyası seç",
+        "hint": "Bir .doc dosyası, en fazla 100 MB.",
+        "titleIs": "Başlık: {title}",
+        "stats": "{paragraphs} paragraf · {tables} tablo · {images} görsel · {words} sözcük",
+        "font": "Yazı tipi",
+        "size": "Gövde metni boyutu",
+        "points": "{n} pt",
+        "download": "DOCX indir",
+        "skipped": "{n} resim PNG veya JPEG dışında bir biçimde olduğu için dışarıda bırakıldı.",
+        "note": "Paragraflar, başlıklar, hizalama, kalın, italik, altı çizili, üstü çizili, üst simge, alt simge, bağlantılar, listeler, tablolar ve PNG, JPEG resimler aktarılır. Yazı tipleri, renkler, sayfa düzeni, üst ve alt bilgiler, dipnotlar, yorumlar ve metin kutuları aktarılmaz.",
+        "err_wrong_format": "{name} bir Word 97–2003 (.doc) dosyası değil.",
+        "err_old": "{name}, Word 6 ya da Word 95 ile kaydedilmiş; bu araç o eski biçimi okumuyor. Dosyayı Word'de veya LibreOffice'te açıp .docx olarak kaydedin.",
+        "err_encrypted": "{name} parolayla korunuyor. Önce parolayı kaldırın.",
+        "err_corrupt": "{name} okunamadı. Hasarlı olabilir."
       }
     }
   }

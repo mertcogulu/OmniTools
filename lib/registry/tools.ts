@@ -1490,6 +1490,20 @@ export const TOOLS: readonly ToolDefinition[] = [
     tests: ["tests/unit/epub.test.ts", "tests/e2e/epub-tools.spec.ts"],
   },
   {
+    id: "T176",
+    slug: "doc-to-docx",
+    category: "office-documents",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/doc-to-docx.spec.ts
+    icon: "FileText",
+    input: { type: "files", kinds: ["any"], extensions: [".doc", ".dot"], mimeTypes: ["application/msword"], minFiles: 1, maxFiles: 1, maxFileBytes: 100 * MB, maxTotalBytes: 100 * MB },
+    output: { type: "file", mimeType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", extension: ".docx" },
+    engine: { library: "Tulyra compound file and Word 97 binary reader, DOCX writer", license: "Own code (project license)", worker: false },
+    related: ["docx-to-txt", "docx-to-odt", "rtf-to-docx", "xls-to-xlsx"],
+    tests: ["tests/unit/doc.test.ts", "tests/e2e/doc-to-docx.spec.ts"],
+  },
+  {
     id: "T177",
     slug: "docx-to-odt",
     category: "office-documents",
@@ -1528,7 +1542,7 @@ export const TOOLS: readonly ToolDefinition[] = [
     input: { type: "files", kinds: ["any"], extensions: [".rtf"], mimeTypes: ["application/rtf", "text/rtf"], minFiles: 1, maxFiles: 1, maxFileBytes: 100 * MB, maxTotalBytes: 100 * MB },
     output: { type: "file", mimeType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", extension: ".docx" },
     engine: { library: "Tulyra RTF reader and DOCX writer", license: "Own code (project license)", worker: false },
-    related: ["odt-to-docx", "html-to-docx", "txt-to-docx", "docx-to-txt"],
+    related: ["odt-to-docx", "doc-to-docx", "html-to-docx", "docx-to-txt"],
     tests: ["tests/unit/rtf.test.ts", "tests/e2e/rtf-to-docx.spec.ts"],
   },
   {
@@ -4567,7 +4581,7 @@ export const TOOLS: readonly ToolDefinition[] = [
     input: { type: "files", kinds: ["any"], extensions: [".xls"], mimeTypes: ["application/vnd.ms-excel"], minFiles: 1, maxFiles: 1, maxFileBytes: 100 * MB, maxTotalBytes: 100 * MB },
     output: { type: "file", mimeType: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", extension: ".xlsx" },
     engine: { library: "Tulyra compound file and BIFF reader, SpreadsheetML writer", license: "Own code (project license)", worker: false },
-    related: ["xlsx-to-xls", "xlsx-to-csv", "xlsx-to-ods", "pdf-to-excel"],
+    related: ["xlsx-to-xls", "xlsx-to-csv", "doc-to-docx", "pdf-to-excel"],
     tests: ["tests/unit/xls.test.ts", "tests/e2e/xls-xlsx.spec.ts"],
   },
   {
