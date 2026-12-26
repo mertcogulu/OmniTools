@@ -3079,3 +3079,21 @@ that reading is offered. For that hint a value is standard when it is in E24, or
 codes in E24 or E96: a two-digit value such as 21 is in E96 only as 210, which two digits can't show. Writing turns a value (4.7k, 4k7, 220) into bands, or one black band for a
 zero-ohm link, and explains when a value needs more digits than the bands hold or is outside the
 range the multipliers reach. Changing the band count keeps the value when the new count can hold it.
+
+## D-162 — Text in table cells in the presentation editor (2026-12-26)
+Table cells are edited like text boxes (D-160): with the table selected, a click on a cell opens
+the in-place editor over that cell, with the cell's fill (or the slide's background) behind it,
+and its text is read back into the cell run by run. Tab and Shift+Tab keep the text and move to the
+next or previous cell, skipping covered ones; the text tools (size, bold, italic, underline,
+colour, alignment, bullets, numbering) act on the selected cell. The editor is placed from
+`tableLayout` in `slide-render.ts`, the same layout the slide renderer draws with, so it sits
+exactly on the cell, rows grown to fit their text included. While typing, a cell can grow past its
+row; the table is laid out again when the text is committed. Adding and removing rows and columns
+is not offered yet.
+
+Extracting the layout fixed a renderer bug: rows hold one cell per grid column, cells covered by a
+spanning one included (as PPTX and ODP store them), but the renderer advanced past a spanning cell
+by its span and then again for each covered cell, so cells to the right of a horizontal merge were
+not drawn. This affected PPTX to PNG as well. The layout now takes a cell's column from its
+position in the row.
+

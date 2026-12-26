@@ -22708,7 +22708,7 @@
         },
         {
           "q": "Tablolardaki metni düzenleyebilir miyim?",
-          "a": "Henüz değil: tablolar taşınabilir, boyutlandırılabilir, öne veya arkaya alınabilir ve silinebilir; metinleri olduğu gibi korunur."
+          "a": "Evet. Bir tabloyu seçmek için tıklayın, ardından yazmak için bir hücreye tıklayın; Sekme ve Shift+Sekme sonraki veya önceki hücreye geçer, metin araçları seçili hücrede çalışır. Tablolar ayrıca taşınabilir, boyutlandırılabilir, öne veya arkaya alınabilir ve silinebilir; satır ve sütun ekleyip kaldırmak henüz mümkün değil."
         },
         {
           "q": "Sayfayı kapatırsam çalışmam kaydedilir mi?",
@@ -22768,7 +22768,8 @@
         "promptTitle": "Başlık eklemek için tıklayın",
         "promptText": "Metin eklemek için tıklayın",
         "editText": "Slayt metni",
-        "keys": "Seçmek için bir şekle tıklayın, yazmak için yeniden tıklayın; taşımak için sürükleyin, boyutlandırmak için bir tutamacı sürükleyin (Shift oranları korur). Ok tuşları kaydırır, Delete siler, Ctrl+D çoğaltır, Ctrl+Z geri alır; resimler yapıştırılabilir.",
+        "cellText": "Tablo hücresi, {row}. satır, {col}. sütun",
+        "keys": "Bir şekli seçmek için tıklayın, yazmak için yeniden tıklayın (tabloda hücreye tıklayın; Sekme sonrakine geçer); taşımak için sürükleyin, boyutlandırmak için bir tutamacı sürükleyin (Shift şeklin oranlarını korur). Ok tuşları kaydırır, Delete siler, Ctrl+D çoğaltır, Ctrl+Z geri alır; resimler yapıştırılabilir.",
         "notes": "Konuşmacı notları",
         "docTitle": "Sunu başlığı (isteğe bağlı)",
         "saveAs": "Farklı kaydet",

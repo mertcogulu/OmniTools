@@ -45,13 +45,14 @@ import type { ToolUiProps } from "@/tools/types";
 import { writeOdp, readOdp } from "../odp";
 import { readPpt } from "../ppt";
 import { pictureFormat, readPptx, type Presentation } from "../pptx";
-import { writePptx, type PptxShape, type PptxSlide, type PptxTextBox } from "../pptx-writer";
-import { decodePictures, drawSlide, slidePictures, type Pictures } from "../slide-render";
+import { writePptx, type PptxShape, type PptxSlide, type PptxTable, type PptxTextBox } from "../pptx-writer";
+import { canvasMeasure, CELL_INSETS, decodePictures, drawSlide, slidePictures, tableLayout, type CellBox, type Measure, type Pictures } from "../slide-render";
 import {
   addShape,
   alignBox,
   boxHas,
   boxSize,
+  cellOf,
   colorBox,
   copySlide,
   deckFrom,
@@ -69,6 +70,7 @@ import {
   paragraphsToHtml,
   pictureAt,
   plainText,
+  replaceCell,
   replaceShape,
   replaceSlide,
   resize,
@@ -100,6 +102,20 @@ interface Drag {
   moved: boolean;
   /** The shape was already selected: a click without moving starts editing its text. */
   wasSelected: boolean;
+}
+/** The table cell selected for typing and the text tools, by the grid column it starts at. */
+interface CellRef {
+  slide: number;
+  shape: number;
+  row: number;
+  col: number;
+}
+
+let measureCtx: CanvasRenderingContext2D | null = null;
+/** Text measuring for placing cell editors where the slide renderer draws the cells. */
+function textMeasure(): Measure {
+  measureCtx ??= document.createElement("canvas").getContext("2d");
+  return measureCtx ? canvasMeasure(measureCtx) : (t) => t.length * 8;
 }
 
 const HISTORY = 100;
@@ -186,6 +202,40 @@ function Thumb({ deck, slide, index, current, pics, version, font, label, onSele
   );
 }
 
+/** The in-place editor over a table cell; Tab and Shift+Tab move to the next or previous cell. */
+function CellEditor({ editRef, box, table, scale, background, label, lang, onCommit, onTab }: { editRef: React.RefObject<HTMLDivElement | null>; box: CellBox; table: PptxTable; scale: number; background: string; label: string; lang: string; onCommit: () => void; onTab: (step: 1 | -1) => void }) {
+  const [l, t, r, b] = CELL_INSETS.map((v) => v * scale);
+  const anchor = table.rows[box.row]?.cells[box.col]?.anchor;
+  return (
+    <div
+      ref={editRef}
+      contentEditable
+      suppressContentEditableWarning
+      role="textbox"
+      aria-multiline="true"
+      aria-label={label}
+      lang={lang}
+      spellCheck
+      className={`slide-edit absolute flex cursor-text flex-col text-black outline-none ${anchor === "ctr" ? "justify-center" : anchor === "b" ? "justify-end" : "justify-start"}`}
+      style={{ left: box.x, top: box.y, width: box.w, minHeight: box.h, padding: `${t}px ${r}px ${b}px ${l}px`, whiteSpace: "pre-wrap", lineHeight: 1.2, background: /^[0-9a-f]{6}$/i.test(background) ? `#${background}` : "#ffffff" }}
+      onPointerDown={(e) => e.stopPropagation()}
+      onBlur={onCommit}
+      onKeyDown={(e) => {
+        if (e.key === "Escape") {
+          e.preventDefault();
+          onCommit();
+          (e.currentTarget.parentElement as HTMLElement).focus();
+        } else if (e.key === "Tab") {
+          e.preventDefault();
+          onTab(e.shiftKey ? -1 : 1);
+        }
+        e.stopPropagation();
+      }}
+      data-testid="slides-text-editor"
+    />
+  );
+}
+
 export function PresentationEditorTool({ slug, input, messages }: ToolUiProps<FileInputSpec>) {
   const ui = (messages as { ui: Ui }).ui;
   const { common, locale } = useI18n();
@@ -194,6 +244,7 @@ export function PresentationEditorTool({ slug, input, messages }: ToolUiProps<Fi
   const [current, setCurrent] = useState(0);
   const [selected, setSelected] = useState(-1);
   const [editing, setEditing] = useState(false);
+  const [cell, setCell] = useState<CellRef | null>(null);
   const [drag, setDrag] = useState<Drag | null>(null);
   const [draft, setDraft] = useState<PptxShape | null>(null);
   const [stageW, setStageW] = useState(0);
@@ -218,6 +269,12 @@ export function PresentationEditorTool({ slug, input, messages }: ToolUiProps<Fi
   const shapes = slide.shapes.map((s, i) => (draft && drag?.index === i ? draft : s));
   const sel = selected >= 0 && selected < shapes.length ? shapes[selected]! : null;
   const selText = sel?.type === "text" ? sel : null;
+  const selTable = sel?.type === "table" ? sel : null;
+  const selCell = selTable && cell && cell.slide === slideIndex && cell.shape === selected && cellOf(selTable, cell.row, cell.col) ? cell : null;
+  // The selected cell's text, as a text box for the text tools.
+  const cellText: PptxTextBox | null = selTable && selCell ? { type: "text", x: 0, y: 0, w: 0, h: 0, paragraphs: cellOf(selTable, selCell.row, selCell.col)!.paragraphs } : null;
+  const target = selText ?? cellText;
+  const cellBoxes: CellBox[] = selTable && scale > 0 ? tableLayout(selTable, scale, textMeasure(), font) : [];
 
   /** Records a new version of the deck. */
   const apply = useCallback((f: (d: EditDeck) => EditDeck) => {
@@ -234,6 +291,8 @@ export function PresentationEditorTool({ slug, input, messages }: ToolUiProps<Fi
   const updateShape = (i: number, f: (s: PptxShape) => PptxShape) => updateSlide((s) => replaceShape(s, i, f(s.shapes[i]!)));
   const updateText = (f: (s: PptxTextBox) => PptxTextBox) => {
     if (selText) updateShape(selected, (s) => (s.type === "text" ? f(s) : s));
+    else if (cellText && selCell)
+      updateShape(selected, (s) => (s.type === "table" ? replaceCell(s, selCell.row, selCell.col, (c) => ({ ...c, paragraphs: f({ ...cellText, paragraphs: c.paragraphs }).paragraphs })) : s));
   };
 
   // The stage follows the width of its column.
@@ -273,23 +332,33 @@ export function PresentationEditorTool({ slug, input, messages }: ToolUiProps<Fi
   /* ---------- text editing ---------- */
 
   const startEdit = (i: number) => {
-    if (slide.shapes[i]?.type !== "text") return;
+    const s = slide.shapes[i];
+    if (s?.type === "table") {
+      setSelected(i);
+      if (!(cell && cell.slide === slideIndex && cell.shape === i && cellOf(s, cell.row, cell.col))) setCell({ slide: slideIndex, shape: i, row: 0, col: 0 });
+      setEditing(true);
+      return;
+    }
+    if (s?.type !== "text") return;
     setSelected(i);
     setEditing(true);
   };
-  /** The shape whose text was put in the editor: typing must not redraw the text under the caret. */
-  const editingShape = useRef(-1);
+  /** What is being edited: a text box ("3") or a table cell ("3:1:2"); empty when nothing is. */
+  const editKey = !editing ? "" : selText ? String(selected) : selCell ? `${selected}:${selCell.row}:${selCell.col}` : "";
+  /** The text put in the editor: typing must not redraw the text under the caret, and a commit happens once. */
+  const editingShape = useRef("");
   useLayoutEffect(() => {
     const el = editRef.current;
-    if (!editing || !el) {
-      editingShape.current = -1;
+    if (!editKey || !el) {
+      editingShape.current = "";
       return;
     }
-    if (editingShape.current === selected) return;
+    if (editingShape.current === editKey) return;
     const s = slide.shapes[selected];
-    if (s?.type !== "text") return;
-    editingShape.current = selected;
-    el.innerHTML = paragraphsToHtml(s.paragraphs, scale, font);
+    const paragraphs = s?.type === "text" ? s.paragraphs : s?.type === "table" && selCell ? cellOf(s, selCell.row, selCell.col)?.paragraphs : undefined;
+    if (!paragraphs) return;
+    editingShape.current = editKey;
+    el.innerHTML = paragraphsToHtml(paragraphs, scale, font);
     el.focus();
     const range = document.createRange();
     range.selectNodeContents(el);
@@ -297,15 +366,37 @@ export function PresentationEditorTool({ slug, input, messages }: ToolUiProps<Fi
     const selection = document.getSelection()!;
     selection.removeAllRanges();
     selection.addRange(range);
-  }, [editing, selected, slide.shapes, scale, font]);
-  const commitEdit = () => {
+  }, [editKey, selected, selCell, slide.shapes, scale, font]);
+  /** The edited shape with the editor's text put back; the shape itself when nothing changed. */
+  const fromEditor = (): PptxShape | null => {
     const el = editRef.current;
-    if (!editing || !el) return;
     const s = slide.shapes[selected];
+    if (!editing || !el || !s || !editingShape.current) return null;
+    if (s.type === "text") {
+      const paragraphs = htmlToParagraphs(el.innerHTML, s.paragraphs, scale);
+      return JSON.stringify(paragraphs) === JSON.stringify(s.paragraphs) ? s : { ...s, paragraphs };
+    }
+    const c = s.type === "table" && selCell ? cellOf(s, selCell.row, selCell.col) : null;
+    if (!c || s.type !== "table" || !selCell) return null;
+    const paragraphs = htmlToParagraphs(el.innerHTML, c.paragraphs, scale);
+    return JSON.stringify(paragraphs) === JSON.stringify(c.paragraphs) ? s : replaceCell(s, selCell.row, selCell.col, (x) => ({ ...x, paragraphs }));
+  };
+  const commitEdit = () => {
+    if (!editing || !editingShape.current) return;
+    const next = fromEditor();
+    editingShape.current = "";
     setEditing(false);
-    if (s?.type !== "text") return;
-    const paragraphs = htmlToParagraphs(el.innerHTML, s.paragraphs, scale);
-    if (JSON.stringify(paragraphs) !== JSON.stringify(s.paragraphs)) updateShape(selected, (x) => ({ ...x, paragraphs }) as PptxTextBox);
+    if (next && next !== slide.shapes[selected]) updateShape(selected, () => next);
+  };
+  /** Tab and Shift+Tab in a table: the text is kept and the next or previous cell edited. */
+  const moveCell = (step: 1 | -1) => {
+    if (!selCell) return;
+    const at = cellBoxes.findIndex((b) => b.row === selCell.row && b.col === selCell.col);
+    const to = cellBoxes[at + step];
+    if (at < 0 || !to) return;
+    const next = fromEditor();
+    if (next && next !== slide.shapes[selected]) updateShape(selected, () => next);
+    setCell({ ...selCell, row: to.row, col: to.col });
   };
   const runCommand = (command: string, value?: string) => {
     editRef.current?.focus();
@@ -315,7 +406,10 @@ export function PresentationEditorTool({ slug, input, messages }: ToolUiProps<Fi
   /* ---------- moving and resizing ---------- */
 
   const startDrag = (e: PointerEvent<HTMLElement>, index: number, handle: Handle | null) => {
-    if (e.button !== 0 || editing) return;
+    if (e.button !== 0) return;
+    // A click on another cell of the table being edited moves the editor there.
+    if (editing && !(handle === null && index === selected && slide.shapes[index]?.type === "table")) return;
+    commitEdit();
     e.preventDefault();
     e.stopPropagation();
     e.currentTarget.setPointerCapture(e.pointerId);
@@ -331,10 +425,22 @@ export function PresentationEditorTool({ slug, input, messages }: ToolUiProps<Fi
     if (!drag.moved) setDrag({ ...drag, moved: true });
     setDraft(drag.handle ? resize(drag.start, drag.handle, dx, dy, e.shiftKey || drag.start.type === "picture") : moveBy(drag.start, dx, dy));
   };
-  const endDrag = () => {
+  const endDrag = (e: PointerEvent<HTMLElement>) => {
     if (!drag) return;
+    const s = slide.shapes[drag.index];
     if (drag.moved && draft) updateShape(drag.index, () => draft);
-    else if (!drag.handle && drag.wasSelected && slide.shapes[drag.index]?.type === "text") startEdit(drag.index);
+    else if (!drag.handle && drag.wasSelected && s?.type === "text") startEdit(drag.index);
+    else if (!drag.handle && drag.wasSelected && s?.type === "table" && !s.rotation && scale > 0) {
+      // The cell under the pointer.
+      const r = e.currentTarget.getBoundingClientRect();
+      const x = e.clientX - r.left;
+      const y = e.clientY - r.top;
+      const hit = tableLayout(s, scale, textMeasure(), font).find((b) => x >= b.x && x < b.x + b.w && y >= b.y && y < b.y + b.h);
+      if (hit) {
+        setCell({ slide: slideIndex, shape: drag.index, row: hit.row, col: hit.col });
+        setEditing(true);
+      }
+    }
     setDrag(null);
     setDraft(null);
   };
@@ -499,12 +605,10 @@ export function PresentationEditorTool({ slug, input, messages }: ToolUiProps<Fi
   }, [slug, openFile]);
 
   function download() {
-    commitEdit();
     // The text being edited is committed in the same tick: read it straight from the page.
-    let slides = deck.slides;
-    const el = editRef.current;
-    const s = slide.shapes[selected];
-    if (editing && el && s?.type === "text") slides = replaceSlide(deck, slideIndex, replaceShape(slide, selected, { ...s, paragraphs: htmlToParagraphs(el.innerHTML, s.paragraphs, scale) })).slides;
+    const edited = fromEditor();
+    commitEdit();
+    const slides = edited && edited !== slide.shapes[selected] ? replaceSlide(deck, slideIndex, replaceShape(slide, selected, edited)).slides : deck.slides;
     const out = slides.map(visibleShapes);
     const o = { width: deck.width, height: deck.height, title: title.trim() || undefined, font, lang };
     const data = saveFormat === "pptx" ? writePptx(out, deck.media, o) : writeOdp(out, deck.media, o);
@@ -634,7 +738,7 @@ export function PresentationEditorTool({ slug, input, messages }: ToolUiProps<Fi
           <div role="toolbar" aria-label={ui.textTools} className="mt-1 flex flex-wrap items-center gap-1" data-testid="slides-text-tools">
             <ToolButton
               label={ui.smaller!}
-              disabled={!selText}
+              disabled={!target}
               onClick={() => {
                 commitEdit();
                 updateText((s) => stepSize(s, -1));
@@ -644,11 +748,11 @@ export function PresentationEditorTool({ slug, input, messages }: ToolUiProps<Fi
               <Minus size={16} aria-hidden="true" />
             </ToolButton>
             <span className="text-muted min-w-10 text-center text-sm tabular-nums" data-testid="slides-size">
-              {selText ? format(ui.points!, { size: String(boxSize(selText)) }) : "\u2013"}
+              {target ? format(ui.points!, { size: String(boxSize(target)) }) : "\u2013"}
             </span>
             <ToolButton
               label={ui.bigger!}
-              disabled={!selText}
+              disabled={!target}
               onClick={() => {
                 commitEdit();
                 updateText((s) => stepSize(s, 1));
@@ -658,22 +762,22 @@ export function PresentationEditorTool({ slug, input, messages }: ToolUiProps<Fi
               <Plus size={16} aria-hidden="true" />
             </ToolButton>
             <Sep />
-            <ToolButton label={ui.bold!} disabled={!selText} active={!!selText && !editing && boxHas(selText, "bold")} onClick={() => (editing ? runCommand("bold") : updateText((s) => toggleBox(s, "bold")))} testId="slides-bold">
+            <ToolButton label={ui.bold!} disabled={!target} active={!!target && !editing && boxHas(target, "bold")} onClick={() => (editing ? runCommand("bold") : updateText((s) => toggleBox(s, "bold")))} testId="slides-bold">
               <Bold size={16} aria-hidden="true" />
             </ToolButton>
-            <ToolButton label={ui.italic!} disabled={!selText} active={!!selText && !editing && boxHas(selText, "italic")} onClick={() => (editing ? runCommand("italic") : updateText((s) => toggleBox(s, "italic")))} testId="slides-italic">
+            <ToolButton label={ui.italic!} disabled={!target} active={!!target && !editing && boxHas(target, "italic")} onClick={() => (editing ? runCommand("italic") : updateText((s) => toggleBox(s, "italic")))} testId="slides-italic">
               <Italic size={16} aria-hidden="true" />
             </ToolButton>
-            <ToolButton label={ui.underline!} disabled={!selText} active={!!selText && !editing && boxHas(selText, "underline")} onClick={() => (editing ? runCommand("underline") : updateText((s) => toggleBox(s, "underline")))} testId="slides-underline">
+            <ToolButton label={ui.underline!} disabled={!target} active={!!target && !editing && boxHas(target, "underline")} onClick={() => (editing ? runCommand("underline") : updateText((s) => toggleBox(s, "underline")))} testId="slides-underline">
               <Underline size={16} aria-hidden="true" />
             </ToolButton>
-            <label className={`btn btn-ghost min-h-9 min-w-9 px-2 ${selText ? "cursor-pointer" : "opacity-50"}`} title={ui.color}>
+            <label className={`btn btn-ghost min-h-9 min-w-9 px-2 ${target ? "cursor-pointer" : "opacity-50"}`} title={ui.color}>
               <span className="sr-only">{ui.color}</span>
               <input
                 type="color"
                 className="h-5 w-6 cursor-pointer border-0 bg-transparent p-0"
-                disabled={!selText}
-                value={`#${selText?.paragraphs.flatMap((p) => p.runs)[0]?.color ?? "000000"}`}
+                disabled={!target}
+                value={`#${target?.paragraphs.flatMap((p) => p.runs)[0]?.color ?? "000000"}`}
                 onChange={(e) => {
                   commitEdit();
                   updateText((s) => colorBox(s, e.target.value.slice(1).toUpperCase()));
@@ -686,8 +790,8 @@ export function PresentationEditorTool({ slug, input, messages }: ToolUiProps<Fi
               <ToolButton
                 key={a}
                 label={ui[`align_${a}`]!}
-                disabled={!selText}
-                active={!!selText && selText.paragraphs.every((p) => (p.align ?? "l") === a)}
+                disabled={!target}
+                active={!!target && target.paragraphs.every((p) => (p.align ?? "l") === a)}
                 onClick={() => {
                   commitEdit();
                   updateText((s) => alignBox(s, a));
@@ -699,8 +803,8 @@ export function PresentationEditorTool({ slug, input, messages }: ToolUiProps<Fi
             ))}
             <ToolButton
               label={ui.bullets!}
-              disabled={!selText}
-              active={!!selText && selText.paragraphs.every((p) => !!p.bullet && "char" in p.bullet)}
+              disabled={!target}
+              active={!!target && target.paragraphs.every((p) => !!p.bullet && "char" in p.bullet)}
               onClick={() => {
                 commitEdit();
                 updateText((s) => toggleBullets(s, false));
@@ -711,8 +815,8 @@ export function PresentationEditorTool({ slug, input, messages }: ToolUiProps<Fi
             </ToolButton>
             <ToolButton
               label={ui.numbers!}
-              disabled={!selText}
-              active={!!selText && selText.paragraphs.every((p) => !!p.bullet && "numbered" in p.bullet)}
+              disabled={!target}
+              active={!!target && target.paragraphs.every((p) => !!p.bullet && "numbered" in p.bullet)}
               onClick={() => {
                 commitEdit();
                 updateText((s) => toggleBullets(s, true));
@@ -755,6 +859,8 @@ export function PresentationEditorTool({ slug, input, messages }: ToolUiProps<Fi
                   const top = s.y * scale - (h - s.h * scale) / 2;
                   const rotation = s.type === "line" ? 0 : (s.rotation ?? 0);
                   const editingThis = editing && isSel && s.type === "text";
+                  const editingCell = editing && isSel && s.type === "table" && selCell ? cellBoxes.find((b) => b.row === selCell.row && b.col === selCell.col) : undefined;
+                  const shownCell = isSel && s.type === "table" && selCell && !editing ? cellBoxes.find((b) => b.row === selCell.row && b.col === selCell.col) : undefined;
                   const insets = s.type === "text" ? (s.insets ?? [0, 0, 0, 0]) : [0, 0, 0, 0];
                   return (
                     <div
@@ -764,7 +870,7 @@ export function PresentationEditorTool({ slug, input, messages }: ToolUiProps<Fi
                       tabIndex={0}
                       aria-label={shapeLabel(s, i)}
                       aria-pressed={isSel}
-                      className={`absolute outline-none ${isSel ? "ring-2 ring-[var(--color-accent)]" : "hover:ring-1 hover:ring-[var(--color-accent)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"} ${editingThis ? "" : "cursor-move"}`}
+                      className={`absolute outline-none ${isSel ? "ring-2 ring-[var(--color-accent)]" : "hover:ring-1 hover:ring-[var(--color-accent)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"} ${editingThis ? "" : s.type === "table" && isSel ? "cursor-text" : "cursor-move"}`}
                       style={{ left, top, width: w, height: h, transform: rotation ? `rotate(${rotation}deg)` : undefined }}
                       onPointerDown={(e) => startDrag(e, i, null)}
                       onPointerMove={moveDrag}
@@ -809,8 +915,23 @@ export function PresentationEditorTool({ slug, input, messages }: ToolUiProps<Fi
                           data-testid="slides-text-editor"
                         />
                       )}
+                      {shownCell && <span className="pointer-events-none absolute ring-2 ring-[var(--color-accent)] ring-offset-1" style={{ left: shownCell.x, top: shownCell.y, width: shownCell.w, height: shownCell.h }} aria-hidden="true" data-testid="slides-cell" />}
+                      {editingCell && s.type === "table" && (
+                        <CellEditor
+                          editRef={editRef}
+                          box={editingCell}
+                          table={s}
+                          scale={scale}
+                          background={cellOf(s, editingCell.row, editingCell.col)?.fill ?? slide.backgroundColor ?? "FFFFFF"}
+                          label={format(ui.cellText!, { row: editingCell.row + 1, col: editingCell.col + 1 })}
+                          lang={lang}
+                          onCommit={commitEdit}
+                          onTab={moveCell}
+                        />
+                      )}
                       {isSel &&
                         !editingThis &&
+                        !editingCell &&
                         !rotation &&
                         HANDLES.map((hd) => (
                           <span

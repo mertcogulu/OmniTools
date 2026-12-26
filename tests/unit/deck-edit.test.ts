@@ -1,15 +1,18 @@
 import { describe, expect, it } from "vitest";
 import type { PptxParagraph, PptxSlide, PptxTable, PptxTextBox } from "@/tools/office/pptx-writer";
+import { cellAt, tableLayout } from "@/tools/office/slide-render";
 import {
   addShape,
   alignBox,
   boxHas,
   boxSize,
+  cellOf,
   colorBox,
   copySlide,
   deleteSlide,
   freeMediaKey,
   htmlToParagraphs,
+  replaceCell,
   insertSlide,
   layoutSlide,
   mainFont,
@@ -185,5 +188,40 @@ describe("editing text in place", () => {
   it("keeps an emptied box as one empty paragraph", () => {
     expect(htmlToParagraphs("<br>", PARAS, SCALE)).toEqual([{ align: "ctr", runs: [], size: 28 }]);
     expect(htmlToParagraphs("", [], SCALE)).toEqual([{ runs: [], size: 18 }]);
+  });
+
+  it("finds, replaces and places table cells, merged ones included", () => {
+    const p = (text: string): PptxParagraph[] => [{ runs: [{ text, size: 18 }] }];
+    // Row 0: a cell spanning two columns, then one; row 1: three cells.
+    const t: PptxTable = {
+      type: "table",
+      x: 0,
+      y: 0,
+      w: 3_000_000,
+      h: 800_000,
+      columns: [1_000_000, 1_000_000, 1_000_000],
+      rows: [
+        { height: 400_000, cells: [{ paragraphs: p("Wide"), span: 2 }, { paragraphs: [], merged: true }, { paragraphs: p("C") }] },
+        { height: 400_000, cells: [{ paragraphs: p("A") }, { paragraphs: p("B") }, { paragraphs: [] }] },
+      ],
+    };
+    // One cell per grid column; the one covered by the wide cell is marked merged.
+    expect([cellAt(t, 0, 0), cellAt(t, 0, 1), cellAt(t, 0, 2), cellAt(t, 1, 2), cellAt(t, 2, 0)]).toEqual([0, -1, 2, 2, -1]);
+    expect(cellOf(t, 0, 2)!.paragraphs).toEqual(p("C"));
+    expect(cellOf(t, 0, 1)).toBeNull();
+    const changed = replaceCell(t, 1, 2, (c) => ({ ...c, paragraphs: p("New") }));
+    expect(changed.rows[1]!.cells[2]!.paragraphs).toEqual(p("New"));
+    expect(changed.rows[0]).toBe(t.rows[0]);
+    expect(t.rows[1]!.cells[2]!.paragraphs).toEqual([]);
+    expect(replaceCell(t, 0, 1, (c) => c)).toBe(t);
+    // At 1 px per 10 000 EMU, with a measure that never wraps: rows keep their heights.
+    const boxes = tableLayout(t, 1e-4, () => 1, "Calibri");
+    expect(boxes.map((b) => [b.row, b.col, b.x, b.y, b.w, b.h].map(Math.round))).toEqual([
+      [0, 0, 0, 0, 200, 40],
+      [0, 2, 200, 0, 100, 40],
+      [1, 0, 0, 40, 100, 40],
+      [1, 1, 100, 40, 100, 40],
+      [1, 2, 200, 40, 100, 40],
+    ]);
   });
 });

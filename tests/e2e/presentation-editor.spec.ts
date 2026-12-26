@@ -3,7 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { readOdp } from "../../tools/office/odp";
 import { readPptx } from "../../tools/office/pptx";
-import { writePptx, type PptxShape, type PptxSlide, type PptxTextBox } from "../../tools/office/pptx-writer";
+import { writePptx, type PptxCell, type PptxShape, type PptxSlide, type PptxTable, type PptxTextBox } from "../../tools/office/pptx-writer";
 import { assertNoFileUpload, downloadResult, recordRequests } from "./helpers";
 
 const PPTX_MIME = "application/vnd.openxmlformats-officedocument.presentationml.presentation";
@@ -131,6 +131,71 @@ test.describe("Presentation editor", () => {
     expect(deck.slides.map((s) => texts(s)[0])).toEqual(["Üç", "Üç", "İki"]);
     expect(deck.slides.map((s) => !!s.hidden)).toEqual([false, true, false]);
     expect([deck.width, deck.height]).toEqual([9_144_000, 6_858_000]);
+  });
+
+  test("types in table cells, moving with Tab, beside merged cells, with the text tools on the selected cell", async ({ page }) => {
+    const p = (text: string) => [{ runs: [{ text, size: 18 }] }];
+    const COL = 2_438_400;
+    const ROW = 685_800;
+    const table: PptxTable = {
+      type: "table",
+      x: 914_400,
+      y: 1_828_800,
+      w: 3 * COL,
+      h: 2 * ROW,
+      columns: [COL, COL, COL],
+      border: { color: "000000", width: 12_700 },
+      rows: [
+        { height: ROW, cells: [{ paragraphs: p("Budget"), span: 2 }, { paragraphs: [], merged: true }, { paragraphs: p("State") }] },
+        { height: ROW, cells: [{ paragraphs: p("Rent") }, { paragraphs: [] }, { paragraphs: [] }] },
+      ],
+    };
+    const pptx = Buffer.from(writePptx([{ shapes: [table] }], new Map(), { width: 9_144_000, height: 6_858_000, font: "Calibri" }));
+    await page.goto("/en/tools/presentation-editor/");
+    await page.getByTestId("file-input").setInputFiles({ name: "budget.pptx", mimeType: PPTX_MIME, buffer: pptx });
+    await expect(shape(page, 0)).toHaveAccessibleName("Table");
+    const editor = page.getByTestId("slides-text-editor");
+
+    // The first click selects the table (scrolling it into view), the next one types in the cell under the pointer.
+    await shape(page, 0).click();
+    await expect(shape(page, 0)).toHaveAttribute("aria-pressed", "true");
+    const box = (await shape(page, 0).boundingBox())!;
+    const k = box.width / (3 * COL);
+    const cellPoint = (col: number, row: number) => [box.x + (col + 0.5) * COL * k, box.y + (row + 0.5) * ROW * k] as const;
+    await page.mouse.click(...cellPoint(1, 1));
+    await expect(editor).toBeFocused();
+    await expect(editor).toHaveAccessibleName("Table cell, row 2, column 2");
+    await page.keyboard.type("900");
+    await page.keyboard.press("Tab");
+    await expect(editor).toHaveAccessibleName("Table cell, row 2, column 3");
+    await page.keyboard.type("Paid");
+    await page.keyboard.press("ControlOrMeta+a");
+    await page.getByTestId("slides-bold").click();
+    await page.keyboard.press("Escape");
+    await expect(page.getByTestId("slides-cell")).toBeVisible();
+    await page.getByTestId("slides-bigger").click();
+    await expect(page.getByTestId("slides-size")).toHaveText("20 pt");
+
+    // The cell right of the merged one is where it belongs; Shift+Tab skips the covered cell.
+    await page.mouse.click(...cellPoint(2, 0));
+    await expect(editor).toHaveAccessibleName("Table cell, row 1, column 3");
+    await page.keyboard.press("Shift+Tab");
+    await expect(editor).toHaveAccessibleName("Table cell, row 1, column 1");
+    await page.keyboard.type(" 2026");
+    await page.keyboard.press("Escape");
+    // One undo takes back the last cell's typing.
+    await page.getByTestId("slides-undo").click();
+    await page.getByTestId("slides-redo").click();
+
+    const { path } = await downloadResult(page, "budget.pptx");
+    const saved = readPptx(new Uint8Array(readFileSync(path))).slides[0]!.shapes[0] as PptxTable;
+    const text = (c: PptxCell) => c.paragraphs.map((x) => x.runs.map((r) => r.text).join("")).join("\n");
+    expect(saved.rows.map((r) => r.cells.map((c) => (c.merged ? null : text(c))))).toEqual([
+      ["Budget 2026", null, "State"],
+      ["Rent", "900", "Paid"],
+    ]);
+    expect(saved.rows[1]!.cells[2]!.paragraphs[0]!.runs).toEqual([expect.objectContaining({ text: "Paid", bold: true, size: 20 })]);
+    expect(saved.rows[1]!.cells[1]!.paragraphs[0]!.runs[0]!.bold).toBeFalsy();
   });
 
   test("is accessible while a slide is edited", async ({ page }) => {

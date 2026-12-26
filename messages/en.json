@@ -22708,7 +22708,7 @@
         },
         {
           "q": "Can I edit text inside tables?",
-          "a": "Not yet: tables can be moved, resized, put in front or behind and deleted, and their text is kept as it was."
+          "a": "Yes. Click a table to select it, then click a cell to type in it; Tab and Shift+Tab move to the next or previous cell, and the text tools work on the selected cell. Tables can also be moved, resized, put in front or behind and deleted; adding or removing rows and columns isn't possible yet."
         },
         {
           "q": "Is my work saved if I close the page?",
@@ -22768,7 +22768,8 @@
         "promptTitle": "Click to add a title",
         "promptText": "Click to add text",
         "editText": "Slide text",
-        "keys": "Click a shape to select it and click again to type; drag to move, drag a handle to resize (Shift keeps the shape's proportions). Arrow keys nudge, Delete removes, Ctrl+D duplicates, Ctrl+Z undoes, and pictures can be pasted.",
+        "cellText": "Table cell, row {row}, column {col}",
+        "keys": "Click a shape to select it and click again to type (in a table, click the cell; Tab moves to the next one); drag to move, drag a handle to resize (Shift keeps the shape's proportions). Arrow keys nudge, Delete removes, Ctrl+D duplicates, Ctrl+Z undoes, and pictures can be pasted.",
         "notes": "Speaker notes",
         "docTitle": "Presentation title (optional)",
         "saveAs": "Save as",

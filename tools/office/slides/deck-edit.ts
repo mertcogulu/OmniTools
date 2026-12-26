@@ -4,8 +4,8 @@
  * edit returns new objects and leaves the old ones as they were, so the history can keep them.
  */
 import type { Presentation } from "../pptx";
-import type { PptxBullet, PptxParagraph, PptxPicture, PptxRun, PptxShape, PptxSlide, PptxTextBox } from "../pptx-writer";
-import { numberLabel } from "../slide-render";
+import type { PptxBullet, PptxCell, PptxParagraph, PptxPicture, PptxRun, PptxShape, PptxSlide, PptxTable, PptxTextBox } from "../pptx-writer";
+import { cellAt, numberLabel } from "../slide-render";
 import { escapeHtml, parseXml, type XNode } from "../xml";
 
 export interface EditDeck {
@@ -103,6 +103,23 @@ export const copySlide = (s: PptxSlide): PptxSlide => structuredClone(s);
 /* ---------- shapes ---------- */
 
 export const replaceShape = (slide: PptxSlide, i: number, shape: PptxShape): PptxSlide => ({ ...slide, shapes: slide.shapes.map((s, k) => (k === i ? shape : s)) });
+
+/** The cell starting at grid column `col` of row `row`, or null. */
+export function cellOf(t: PptxTable, row: number, col: number): PptxCell | null {
+  const i = cellAt(t, row, col);
+  return i < 0 ? null : t.rows[row]!.cells[i]!;
+}
+
+/** A table with the cell starting at grid column `col` of row `row` changed. */
+export function replaceCell(t: PptxTable, row: number, col: number, f: (c: PptxCell) => PptxCell): PptxTable {
+  const i = cellAt(t, row, col);
+  if (i < 0) return t;
+  const cells = t.rows[row]!.cells.slice();
+  cells[i] = f(cells[i]!);
+  const rows = t.rows.slice();
+  rows[row] = { ...t.rows[row]!, cells };
+  return { ...t, rows };
+}
 export const deleteShape = (slide: PptxSlide, i: number): PptxSlide => ({ ...slide, shapes: slide.shapes.filter((_, k) => k !== i) });
 export const addShape = (slide: PptxSlide, shape: PptxShape): PptxSlide => ({ ...slide, shapes: [...slide.shapes, shape] });
 /** Moves a shape one step towards the front (+1) or the back (−1). Returns the shape's new index. */

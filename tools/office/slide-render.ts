@@ -378,62 +378,90 @@ function drawLine(ctx: Ctx, s: PptxLine, scale: number) {
   ctx.restore();
 }
 
-function drawTable(ctx: Ctx, s: PptxTable, scale: number, measure: Measure, font: string) {
-  ctx.save();
-  place(ctx, s, scale, false);
+/** Table cell insets in EMU: left, top, right, bottom. */
+export const CELL_INSETS: [number, number, number, number] = [91440, 45720, 91440, 45720];
+
+/** A table cell placed on the slide, in pixels from the table's top-left corner. */
+export interface CellBox {
+  row: number;
+  col: number;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+/**
+ * Where each cell of a table goes at `scale`; rows grow to fit their text, as in PowerPoint.
+ * Rows hold one cell per grid column, as PPTX and ODP do: cells covered by a spanning one are
+ * there too, marked `merged`.
+ */
+export function tableLayout(s: PptxTable, scale: number, measure: Measure, font: string): CellBox[] {
   const cols = s.columns.map((c) => c * scale);
   const xs = cols.reduce<number[]>((a, c) => [...a, a[a.length - 1]! + c], [0]);
-  const insets: [number, number, number, number] = [91440, 45720, 91440, 45720];
-  // Rows grow to fit their text, as in PowerPoint.
+  const insets = CELL_INSETS;
   const heights = s.rows.map((row) => {
     let need = row.height * scale;
-    let c = 0;
-    for (const cell of row.cells) {
-      const span = cell.span ?? 1;
-      if (!cell.merged && (cell.rowSpan ?? 1) === 1) {
-        const width = (xs[Math.min(c + span, cols.length)] ?? 0) - (xs[c] ?? 0) - (insets[0] + insets[2]) * scale;
-        const laid = layoutText(cell.paragraphs, measure, { scale, width: Math.max(1, width), defaultFont: font });
-        need = Math.max(need, laid.height + (insets[1] + insets[3]) * scale);
-      }
-      c += cell.merged ? 1 : span;
-    }
+    row.cells.forEach((cell, c) => {
+      if (cell.merged || (cell.rowSpan ?? 1) !== 1 || c >= cols.length) return;
+      const span = Math.min(cell.span ?? 1, cols.length - c);
+      const width = xs[c + span]! - xs[c]! - (insets[0] + insets[2]) * scale;
+      const laid = layoutText(cell.paragraphs, measure, { scale, width: Math.max(1, width), defaultFont: font });
+      need = Math.max(need, laid.height + (insets[1] + insets[3]) * scale);
+    });
     return need;
   });
   const ys = heights.reduce<number[]>((a, v) => [...a, a[a.length - 1]! + v], [0]);
+  const out: CellBox[] = [];
   s.rows.forEach((row, r) => {
-    let c = 0;
-    for (const cell of row.cells) {
-      if (c >= cols.length) break;
-      if (cell.merged) {
-        c++;
-        continue;
-      }
+    row.cells.forEach((cell, c) => {
+      if (cell.merged || c >= cols.length) return;
       const span = Math.min(cell.span ?? 1, cols.length - c);
       const rows = Math.min(cell.rowSpan ?? 1, s.rows.length - r);
-      const x0 = xs[c]!;
-      const y0 = ys[r]!;
-      const cw = xs[c + span]! - x0;
-      const ch = ys[r + rows]! - y0;
-      if (cell.fill) {
-        ctx.fillStyle = hex(cell.fill);
-        ctx.fillRect(x0, y0, cw, ch);
-      }
-      if (s.border) {
-        ctx.strokeStyle = hex(s.border.color);
-        ctx.lineWidth = Math.max(0.75, s.border.width * scale);
-        ctx.strokeRect(x0, y0, cw, ch);
-      }
-      ctx.save();
-      ctx.translate(x0, y0);
-      ctx.beginPath();
-      ctx.rect(0, 0, cw, ch);
-      ctx.clip();
-      textArea(ctx, measure, cell.paragraphs, cw, ch, insets, cell.anchor, true, scale, font);
-      ctx.restore();
-      c += span;
-    }
+      out.push({ row: r, col: c, x: xs[c]!, y: ys[r]!, w: xs[c + span]! - xs[c]!, h: ys[r + rows]! - ys[r]! });
+    });
   });
+  return out;
+}
+
+/** The index of the cell at grid column `col` of row `row`, or -1 when it is covered or missing. */
+export function cellAt(s: PptxTable, row: number, col: number): number {
+  const cell = s.rows[row]?.cells[col];
+  return cell && !cell.merged ? col : -1;
+}
+
+function drawTable(ctx: Ctx, s: PptxTable, scale: number, measure: Measure, font: string) {
+  ctx.save();
+  place(ctx, s, scale, false);
+  for (const box of tableLayout(s, scale, measure, font)) {
+    const cell = s.rows[box.row]!.cells[cellAt(s, box.row, box.col)]!;
+    const { x: x0, y: y0, w: cw, h: ch } = box;
+    if (cell.fill) {
+      ctx.fillStyle = hex(cell.fill);
+      ctx.fillRect(x0, y0, cw, ch);
+    }
+    if (s.border) {
+      ctx.strokeStyle = hex(s.border.color);
+      ctx.lineWidth = Math.max(0.75, s.border.width * scale);
+      ctx.strokeRect(x0, y0, cw, ch);
+    }
+    ctx.save();
+    ctx.translate(x0, y0);
+    ctx.beginPath();
+    ctx.rect(0, 0, cw, ch);
+    ctx.clip();
+    textArea(ctx, measure, cell.paragraphs, cw, ch, CELL_INSETS, cell.anchor, true, scale, font);
+    ctx.restore();
+  }
   ctx.restore();
+}
+
+/** A measure for laying out text outside a drawing, such as for placing a cell editor. */
+export function canvasMeasure(ctx: Ctx): Measure {
+  return (text, f) => {
+    ctx.font = f;
+    return ctx.measureText(text).width;
+  };
 }
 
 /**
