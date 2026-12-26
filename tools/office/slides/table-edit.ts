@@ -152,3 +152,67 @@ export function deleteColumn(t: PptxTable, at: number): PptxTable {
   out.w = Math.max(1, t.w - width);
   return tidy(out);
 }
+
+/** Whether a cell has text, so merging keeps it. */
+const hasText = (c: PptxCell) => c.paragraphs.some((p) => p.runs.some((r) => r.text !== ""));
+
+/**
+ * The cell at (row, col) merged with the strip of cells to its right (`dir` "right") or below
+ * ("down"): as tall (or as wide) as the cell, and as wide (or as tall) as the cells there need,
+ * when every cell in that strip lies wholly inside it; the table unchanged otherwise. The text of
+ * the absorbed cells is added after the cell's own, in reading order, as PowerPoint does.
+ */
+export function mergeCells(t: PptxTable, row: number, col: number, dir: "right" | "down"): PptxTable {
+  const a = t.rows[row]?.cells[col];
+  if (!a || a.merged) return t;
+  const span = a.span ?? 1;
+  const rowSpan = a.rowSpan ?? 1;
+  // The strip: rows r0..r1-1 and columns c0..c1-1.
+  const r0 = dir === "right" ? row : row + rowSpan;
+  const c0 = dir === "right" ? col + span : col;
+  let r1 = dir === "right" ? row + rowSpan : r0;
+  let c1 = dir === "right" ? c0 : col + span;
+  if (dir === "right" ? c0 >= t.columns.length : r0 >= t.rows.length) return t;
+  if (dir === "right") for (let r = r0; r < r1; r++) c1 = Math.max(c1, c0 + (t.rows[r]!.cells[c0]!.merged ? 1 : (t.rows[r]!.cells[c0]!.span ?? 1)));
+  else for (let c = c0; c < c1; c++) r1 = Math.max(r1, r0 + (t.rows[r0]!.cells[c]!.merged ? 1 : (t.rows[r0]!.cells[c]!.rowSpan ?? 1)));
+  const absorbed: PptxCell[] = [];
+  for (let r = r0; r < r1; r++)
+    for (let c = c0; c < c1; c++) {
+      const at = anchorOf(t, r, c);
+      const b = t.rows[at.row]!.cells[at.col]!;
+      if (at.row < r0 || at.col < c0 || at.row + (b.rowSpan ?? 1) > r1 || at.col + (b.span ?? 1) > c1) return t;
+      if (at.row === r && at.col === c) absorbed.push(b);
+    }
+  const out = clone(t);
+  const cell = out.rows[row]!.cells[col]!;
+  if (dir === "right") cell.span = span + (c1 - c0);
+  else cell.rowSpan = rowSpan + (r1 - r0);
+  const texts = [a, ...absorbed].filter(hasText);
+  if (texts.length) cell.paragraphs = texts.flatMap((c) => c.paragraphs);
+  for (let r = r0; r < r1; r++) for (let c = c0; c < c1; c++) out.rows[r]!.cells[c] = { paragraphs: [], merged: true };
+  return tidy(out);
+}
+
+/** A merged cell split back into single cells: its text stays in the first, the others are empty and look like it. */
+export function splitCell(t: PptxTable, row: number, col: number): PptxTable {
+  const a = t.rows[row]?.cells[col];
+  if (!a || a.merged || ((a.span ?? 1) === 1 && (a.rowSpan ?? 1) === 1)) return t;
+  const out = clone(t);
+  for (let r = row; r < row + (a.rowSpan ?? 1); r++)
+    for (let c = col; c < col + (a.span ?? 1); c++) if (r !== row || c !== col) out.rows[r]!.cells[c] = style(a);
+  const cell = out.rows[row]!.cells[col]!;
+  delete cell.span;
+  delete cell.rowSpan;
+  return out;
+}
+
+/** The cell's fill colour set ("RRGGBB") or removed (null). */
+export function fillCell(t: PptxTable, row: number, col: number, fill: string | null): PptxTable {
+  const a = t.rows[row]?.cells[col];
+  if (!a || a.merged || (a.fill ?? null) === fill) return t;
+  const out = clone(t);
+  const cell = out.rows[row]!.cells[col]!;
+  if (fill) cell.fill = fill;
+  else delete cell.fill;
+  return out;
+}

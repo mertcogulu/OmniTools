@@ -245,6 +245,61 @@ test.describe("Presentation editor", () => {
     expect(saved.w).toBe(saved.columns.reduce((a, b) => a + b, 0));
   });
 
+  test("merges table cells right and down, splits them again and colours a cell", async ({ page }) => {
+    await page.goto("/en/tools/presentation-editor/");
+    await page.getByTestId("slides-add-table").click();
+    const table = shape(page, 2);
+    await expect(table).toHaveAttribute("aria-pressed", "true");
+    const editor = page.getByTestId("slides-text-editor");
+    /** Opens the top-left cell (rows grow with their text, so other cells are reached with Tab). */
+    const openFirst = async () => {
+      await table.scrollIntoViewIfNeeded();
+      const box = (await table.boundingBox())!;
+      await page.mouse.click(box.x + box.width / 6, box.y + box.height / 6);
+      await expect(editor).toHaveAccessibleName("Table cell, row 1, column 1");
+    };
+    await openFirst();
+    await page.keyboard.type("Q1");
+    await page.keyboard.press("Tab");
+    await page.keyboard.type("Q2");
+    await page.keyboard.press("Shift+Tab");
+    await page.keyboard.press("Escape");
+    await expect(page.getByTestId("slides-split-cell")).toBeDisabled();
+    await expect(page.getByTestId("slides-no-fill")).toBeDisabled();
+    // Right, then down: the top-left cell covers two rows and two columns, with both texts.
+    await page.getByTestId("slides-merge-right").click();
+    await page.getByTestId("slides-merge-down").click();
+    await expect(page.getByTestId("slides-split-cell")).toBeEnabled();
+    await page.getByTestId("slides-split-cell").click();
+    await expect(page.getByTestId("slides-split-cell")).toBeDisabled();
+    await page.getByTestId("slides-merge-right").click();
+    await page.getByTestId("slides-cell-fill").fill("#ffcc00");
+    await expect(page.getByTestId("slides-no-fill")).toBeEnabled();
+    // A cell in the last column can't merge right, nor one in the last row down.
+    await openFirst();
+    await page.keyboard.press("Tab");
+    await expect(editor).toHaveAccessibleName("Table cell, row 1, column 3");
+    await page.keyboard.press("Escape");
+    await expect(page.getByTestId("slides-merge-right")).toBeDisabled();
+    await expect(page.getByTestId("slides-merge-down")).toBeEnabled();
+    await openFirst();
+    for (let i = 0; i < 7; i++) await page.keyboard.press("Tab");
+    await expect(editor).toHaveAccessibleName("Table cell, row 3, column 3");
+    await page.keyboard.press("Escape");
+    await expect(page.getByTestId("slides-merge-right")).toBeDisabled();
+    await expect(page.getByTestId("slides-merge-down")).toBeDisabled();
+
+    const { path } = await downloadResult(page, "presentation.pptx");
+    const saved = readPptx(new Uint8Array(readFileSync(path))).slides[0]!.shapes.find((x) => x.type === "table") as PptxTable;
+    const first = saved.rows[0]!.cells[0]!;
+    expect(first.span).toBe(2);
+    expect(first.rowSpan ?? 1).toBe(1);
+    expect(first.fill).toBe("FFCC00");
+    expect(first.paragraphs.map((x) => x.runs.map((r) => r.text).join(""))).toEqual(["Q1", "Q2"]);
+    expect(saved.rows[0]!.cells[1]!.merged).toBe(true);
+    expect(saved.rows[1]!.cells.map((c) => !!c.merged)).toEqual([false, false, false]);
+  });
+
   test("is accessible while a slide is edited", async ({ page }) => {
     await page.goto("/en/tools/presentation-editor/");
     await shape(page, 0).click();

@@ -28,16 +28,20 @@ import {
   List,
   ListOrdered,
   Minus,
+  PaintBucket,
   Plus,
   Redo2,
   Rows2,
   SendToBack,
   Square,
   Table,
+  TableCellsMerge,
+  TableCellsSplit,
   Trash2,
   Type,
   Underline,
   Undo2,
+  X,
 } from "lucide-react";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ClipboardEvent, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import { useI18n } from "@/components/layout/I18nProvider";
@@ -92,7 +96,7 @@ import {
   type Handle,
   type SlideLayout,
 } from "./deck-edit";
-import { anchorOf, deleteColumn, deleteRow, insertColumn, insertRow, tableAt } from "./table-edit";
+import { anchorOf, deleteColumn, deleteRow, fillCell, insertColumn, insertRow, mergeCells, splitCell, tableAt } from "./table-edit";
 
 type Ui = Record<string, string>;
 type SaveFormat = "pptx" | "odp";
@@ -534,6 +538,13 @@ export function PresentationEditorTool({ slug, input, messages }: ToolUiProps<Fi
     const anchor = anchorOf(next, Math.max(0, row), Math.max(0, col));
     if (selCell) setCell({ slide: slideIndex, shape: index, row: anchor.row, col: anchor.col });
   };
+  /** Merges, splits or fills the selected cell; the selection stays on it. */
+  const cellOp = (f: (t: PptxTable, row: number, col: number) => PptxTable) => {
+    if (!selTable || !selCell) return;
+    commitEdit();
+    const { row, col } = selCell;
+    updateShape(selected, (s) => (s.type === "table" ? f(s, row, col) : s));
+  };
   const removeShape = () => {
     if (selected < 0) return;
     updateSlide((s) => deleteShape(s, selected));
@@ -890,6 +901,46 @@ export function PresentationEditorTool({ slug, input, messages }: ToolUiProps<Fi
                   </ToolButton>
                   <ToolButton label={ui.deleteCol!} disabled={selTable.columns.length < 2} onClick={() => tableOp("deleteCol")} testId="slides-delete-col">
                     <Columns2 size={16} aria-hidden="true" className="text-danger" />
+                  </ToolButton>
+                  <ToolButton
+                    label={ui.mergeRight!}
+                    disabled={!selCell || mergeCells(selTable, selCell.row, selCell.col, "right") === selTable}
+                    onClick={() => cellOp((t, r, c) => mergeCells(t, r, c, "right"))}
+                    testId="slides-merge-right"
+                  >
+                    <TableCellsMerge size={16} aria-hidden="true" />
+                  </ToolButton>
+                  <ToolButton
+                    label={ui.mergeDown!}
+                    disabled={!selCell || mergeCells(selTable, selCell.row, selCell.col, "down") === selTable}
+                    onClick={() => cellOp((t, r, c) => mergeCells(t, r, c, "down"))}
+                    testId="slides-merge-down"
+                  >
+                    <TableCellsMerge size={16} aria-hidden="true" className="rotate-90" />
+                  </ToolButton>
+                  <ToolButton label={ui.splitCell!} disabled={!selCell || splitCell(selTable, selCell.row, selCell.col) === selTable} onClick={() => cellOp(splitCell)} testId="slides-split-cell">
+                    <TableCellsSplit size={16} aria-hidden="true" />
+                  </ToolButton>
+                  <label className={`btn btn-ghost min-h-9 min-w-9 gap-1 px-2 ${selCell ? "cursor-pointer" : "opacity-50"}`} title={ui.cellFill}>
+                    <span className="sr-only">{ui.cellFill}</span>
+                    <PaintBucket size={16} aria-hidden="true" />
+                    <input
+                      type="color"
+                      className="h-5 w-6 cursor-pointer border-0 bg-transparent p-0"
+                      disabled={!selCell}
+                      value={`#${(selCell && selTable.rows[selCell.row]?.cells[selCell.col]?.fill) || "FFFFFF"}`}
+                      onChange={(e) => cellOp((t, r, c) => fillCell(t, r, c, e.target.value.slice(1).toUpperCase()))}
+                      data-testid="slides-cell-fill"
+                    />
+                  </label>
+                  <ToolButton
+                    label={ui.noFill!}
+                    disabled={!selCell || !selTable.rows[selCell.row]?.cells[selCell.col]?.fill}
+                    onClick={() => cellOp((t, r, c) => fillCell(t, r, c, null))}
+                    testId="slides-no-fill"
+                  >
+                    <PaintBucket size={16} aria-hidden="true" className="opacity-60" />
+                    <X size={10} aria-hidden="true" className="-ml-1.5 self-end" />
                   </ToolButton>
                 </span>
               </>

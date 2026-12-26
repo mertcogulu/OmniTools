@@ -22761,7 +22761,7 @@
         },
         {
           "q": "Can I edit text inside tables?",
-          "a": "Yes. Click a table to select it, then click a cell to type in it; Tab and Shift+Tab move to the next or previous cell, and the text tools work on the selected cell. Rows and columns are added above, below or beside the selected cell and removed with the table tools, with merged cells kept whole; new tables are added from the toolbar. Tables can also be moved, resized, put in front or behind and deleted."
+          "a": "Yes. Click a table to select it, then click a cell to type in it; Tab and Shift+Tab move to the next or previous cell, and the text tools work on the selected cell. Rows and columns are added above, below or beside the selected cell and removed with the table tools, with merged cells kept whole; the selected cell can be merged with the cells to its right or below, split again, and given a colour; new tables are added from the toolbar. Tables can also be moved, resized, put in front or behind and deleted."
         },
         {
           "q": "Is my work saved if I close the page?",
@@ -22816,6 +22816,11 @@
         "colRight": "Insert column right",
         "deleteRow": "Delete row",
         "deleteCol": "Delete column",
+        "mergeRight": "Merge with the cell to the right",
+        "mergeDown": "Merge with the cell below",
+        "splitCell": "Split cell",
+        "cellFill": "Cell colour",
+        "noFill": "No cell colour",
         "slides": "Slides",
         "slideN": "Slide {n}",
         "slideHidden": "Slide {n} (hidden)",

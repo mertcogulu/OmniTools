@@ -22761,7 +22761,7 @@
         },
         {
           "q": "Tablolardaki metni düzenleyebilir miyim?",
-          "a": "Evet. Bir tabloyu seçmek için tıklayın, ardından yazmak için bir hücreye tıklayın; Sekme ve Shift+Sekme sonraki veya önceki hücreye geçer, metin araçları seçili hücrede çalışır. Tablo araçlarıyla seçili hücrenin üstüne, altına veya yanına satır ve sütun eklenir ve kaldırılır; birleştirilmiş hücreler bozulmaz. Yeni tablolar araç çubuğundan eklenir. Tablolar ayrıca taşınabilir, boyutlandırılabilir, öne veya arkaya alınabilir ve silinebilir."
+          "a": "Evet. Bir tabloyu seçmek için tıklayın, ardından yazmak için bir hücreye tıklayın; Sekme ve Shift+Sekme sonraki veya önceki hücreye geçer, metin araçları seçili hücrede çalışır. Tablo araçlarıyla seçili hücrenin üstüne, altına veya yanına satır ve sütun eklenir ve kaldırılır; birleştirilmiş hücreler bozulmaz. Seçili hücre sağındaki veya altındaki hücrelerle birleştirilebilir, yeniden bölünebilir ve renklendirilebilir. Yeni tablolar araç çubuğundan eklenir. Tablolar ayrıca taşınabilir, boyutlandırılabilir, öne veya arkaya alınabilir ve silinebilir."
         },
         {
           "q": "Sayfayı kapatırsam çalışmam kaydedilir mi?",
@@ -22816,6 +22816,11 @@
         "colRight": "Sağa sütun ekle",
         "deleteRow": "Satırı sil",
         "deleteCol": "Sütunu sil",
+        "mergeRight": "Sağdaki hücreyle birleştir",
+        "mergeDown": "Alttaki hücreyle birleştir",
+        "splitCell": "Hücreyi böl",
+        "cellFill": "Hücre rengi",
+        "noFill": "Hücre rengi yok",
         "slides": "Slaytlar",
         "slideN": "Slayt {n}",
         "slideHidden": "Slayt {n} (gizli)",

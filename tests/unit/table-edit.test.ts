@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { PptxTable } from "@/tools/office/pptx-writer";
-import { anchorOf, deleteColumn, deleteRow, insertColumn, insertRow, tableAt } from "@/tools/office/slides/table-edit";
+import { anchorOf, deleteColumn, deleteRow, fillCell, insertColumn, insertRow, mergeCells, splitCell, tableAt } from "@/tools/office/slides/table-edit";
 
 const p = (text: string) => [{ runs: [{ text, size: 18 }] }];
 /** The grid as text: "·" for a covered cell, ">n" for a column span, "vn" for a row span. */
@@ -86,5 +86,51 @@ describe("table edits", () => {
   it("round-trips rows and columns added then removed", () => {
     expect(deleteRow(insertRow(T, 1), 1)).toEqual(T);
     expect(deleteColumn(insertColumn(T, 1), 1)).toEqual(T);
+  });
+
+  it("merges a cell with the strip of whole cells beside or below it, keeping all their text", () => {
+    const plain: PptxTable = {
+      ...T,
+      rows: [
+        { height: 100, cells: [{ paragraphs: p("A") }, { paragraphs: p("B") }, { paragraphs: [], fill: "FF0000" }] },
+        { height: 100, cells: [{ paragraphs: p("C") }, { paragraphs: [] }, { paragraphs: p("F") }] },
+        { height: 100, cells: [{ paragraphs: p("E") }, { paragraphs: p("G") }, { paragraphs: p("H") }] },
+      ],
+    };
+    const right = mergeCells(plain, 0, 0, "right");
+    expect(grid(right)).toEqual(["A>2 · _", "C _ F", "E G H"]);
+    expect(right.rows[0]!.cells[0]!.paragraphs.map((x) => x.runs[0]!.text)).toEqual(["A", "B"]);
+    // Below a two-column cell, the two cells under it are absorbed together; empty cells add no text.
+    const square = mergeCells(right, 0, 0, "down");
+    expect(grid(square)).toEqual(["A>2v2 · _", "· · F", "E G H"]);
+    expect(square.rows[0]!.cells[0]!.paragraphs.map((x) => x.runs[0]!.text)).toEqual(["A", "B", "C"]);
+    expect(grid(mergeCells(square, 0, 0, "right"))).toEqual(["A>3v2 · ·", "· · ·", "E G H"]);
+    // A strip that would cut a cell in two is refused, as are covered cells and the table's edge.
+    expect(grid(mergeCells(T, 1, 0, "right"))).toEqual(["A>2 · Bv2", "C>2 · ·", "E F G"]);
+    expect(mergeCells(T, 1, 1, "right")).toBe(T);
+    expect(mergeCells(T, 0, 1, "down")).toBe(T);
+    expect(mergeCells(T, 0, 2, "right")).toBe(T);
+    expect(mergeCells(T, 2, 0, "down")).toBe(T);
+    expect(grid(mergeCells(T, 2, 1, "right"))).toEqual(["A>2 · Bv2", "C D ·", "E F>2 ·"]);
+  });
+
+  it("splits a merged cell back, its text in the first cell and its look in all", () => {
+    const split = splitCell(T, 0, 0);
+    expect(grid(split)).toEqual(["A _ Bv2", "C D ·", "E F G"]);
+    expect(split.rows[0]!.cells[1]).toEqual({ paragraphs: [], fill: "FF0000" });
+    expect(grid(splitCell(T, 0, 2))).toEqual(["A>2 · B", "C D _", "E F G"]);
+    expect(splitCell(T, 1, 0)).toBe(T);
+    expect(splitCell(T, 1, 2)).toBe(T);
+    // The text of merged cells stays together in the first cell.
+    const back = splitCell(mergeCells(T, 2, 1, "right"), 2, 1);
+    expect(grid(back)).toEqual(["A>2 · Bv2", "C D ·", "E F _"]);
+    expect(back.rows[2]!.cells[1]!.paragraphs).toHaveLength(2);
+  });
+
+  it("sets and removes a cell's fill", () => {
+    expect(fillCell(T, 1, 0, "00FF00").rows[1]!.cells[0]!.fill).toBe("00FF00");
+    expect(fillCell(T, 0, 0, null).rows[0]!.cells[0]).not.toHaveProperty("fill");
+    expect(fillCell(T, 0, 0, "FF0000")).toBe(T);
+    expect(fillCell(T, 0, 1, "00FF00")).toBe(T);
   });
 });

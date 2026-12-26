@@ -3168,3 +3168,19 @@ step of undo and says how many. Replaced text goes through the same input rules 
 FALSE in capitals). The browser's own Ctrl+F still works everywhere else on the page. Searching the
 calculated values of formulas, all sheets at once, and regular expressions are not offered.
 
+## D-168 — Merging, splitting and colouring table cells in the presentation editor (2026-12-26)
+With a table cell selected, the table tools merge it with the cells to its right or below, split
+a merged cell back into single cells, and set or remove its fill colour. Merging right takes the
+strip of cells beside the cell, as tall as the cell; merging down takes the strip under it, as
+wide as the cell. The strip grows to whole cells (a two-row cell beside a one-row cell takes both
+rows), and a merge that would cut a cell in two, or that starts at the table's last column or
+row, is not offered (its button is disabled). The text of the absorbed cells is added after the
+cell's own, paragraph by paragraph and in reading order, as PowerPoint does; empty cells add
+nothing. Splitting keeps all the text in the first cell and gives the new cells the merged cell's
+fill and vertical alignment and no text, also as PowerPoint does. Each change is one step of undo.
+The table model's spans (gridSpan/rowSpan with hMerge/vMerge in PPTX,
+number-columns-spanned/number-rows-spanned with covered cells in ODP) and cell fills were already
+read, drawn and written, so saved files open merged and coloured in PowerPoint and Impress.
+Merging a rectangle chosen by dragging across cells, and splitting a cell into more cells than it
+covers, are not offered.
+
