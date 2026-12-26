@@ -1329,7 +1329,7 @@ export const TOOLS: readonly ToolDefinition[] = [
     privacyVerified: true, // tests/e2e/image-avif-convert.spec.ts
     icon: "Images",
     input: imageFiles(["jpeg", "png", "webp", "gif", "bmp", "avif"]),
-    output: { type: "file", mimeType: "image/*", extension: ".jpg/.png/.webp" },
+    output: { type: "file", mimeType: "image/*", extension: ".jpg/.png/.webp/.avif" },
     engine: IMAGE_CODEC_ENGINE,
     related: ["resize-image", "compress-jpg", "avif-to-jpg", "png-to-webp"],
     tests: ["tests/unit/validation.test.ts", "tests/e2e/image-avif-convert.spec.ts"],

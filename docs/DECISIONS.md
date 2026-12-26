@@ -2896,7 +2896,7 @@ HEIF boxes, which we write ourselves.
   claim against WebP.
 - Not done: lossless AVIF, 10-bit and 4:4:4 output (browsers' encoders take 8-bit 4:2:0 frames),
   and keeping ICC profiles (pixels are taken from the canvas in sRGB). AVIF isn't added to the
-  batch converter's targets yet.
+  batch converter's targets yet (added in D-165).
 - Checks: unit tests of the OBU splitter and sequence header reader on a frame from Chromium's
   encoder, the `av1C` record, the box layout with and without alpha (item locations pointing at
   the data), the colour conversion, the alpha test and the quality and level tables; browser
@@ -3129,3 +3129,12 @@ of the whole image would make them while every pixel outside the areas is left e
 pixelate blocks start at each area's top-left corner, so the blocks fit the area rather than the
 image's grid. The other adjustments still apply to the whole image. A solid cover for passwords or
 account numbers (which the pixelate FAQ recommends) and elliptical areas are not offered yet.
+
+## D-165 — AVIF as a target of the batch image converter (2026-12-26)
+The batch image converter (T074) writes AVIF as well as JPG, PNG and WebP, with the encoder of
+D-156 (the browser's AV1 encoder, in the image worker). Choosing AVIF shows the same note as the
+AVIF tools (current Chrome and Edge have the encoder; where it is missing, the run ends with the
+"can't save in this format" error), and moves the quality from 90 to 65, the AVIF tools' default,
+while the user hasn't changed it; going back to another format restores 90 the same way. No
+capability probe runs before the user asks for AVIF, so the page loads no encoder it doesn't need.
+

@@ -61,6 +61,33 @@ test.describe("Batch image converter", () => {
     await expect(page.getByTestId("download-link")).toHaveAttribute("download", "converted-images.zip");
   });
 
+  test("converts to AVIF with its own default quality, back to 90 for other formats", async ({ page }) => {
+    await page.goto("/en/tools/batch-image-converter/");
+    await page.getByTestId("file-input").setInputFiles([fixture("photo-landscape.jpg"), fixture("graphic-alpha.png")]);
+    await expect(page.getByRole("slider", { name: "Quality: 90" })).toBeVisible();
+    await page.getByLabel("AVIF").check();
+    await expect(page.getByRole("slider", { name: "Quality: 65" })).toBeVisible();
+    await expect(page.getByText(/Saving AVIF uses your browser's AV1 encoder/)).toBeVisible();
+    await page.getByLabel("WebP").check();
+    await expect(page.getByRole("slider", { name: "Quality: 90" })).toBeVisible();
+    await expect(page.getByText(/Saving AVIF uses your browser's AV1 encoder/)).toHaveCount(0);
+    await page.getByLabel("AVIF").check();
+    await page.getByRole("button", { name: "Convert images (2)" }).click();
+    await expect(page.getByRole("heading", { name: "Your converted images are ready" })).toBeFocused();
+    const names = await page.getByTestId("result-list").getByRole("link").evaluateAll((links) => links.map((a) => a.getAttribute("download")));
+    expect(names).toEqual(["photo-landscape.avif", "graphic-alpha.avif"]);
+    const [one] = await Promise.all([page.waitForEvent("download"), page.getByTestId("result-list").getByRole("link").nth(1).click()]);
+    const bytes = new Uint8Array(await readFile((await one.path())!));
+    expect(Buffer.from(bytes.subarray(4, 12)).toString("latin1")).toBe("ftypavif");
+    // Transparency is kept: a clear corner of the PNG stays clear, and its visible colours stay close.
+    const want = await pixels(page, new Uint8Array(await readFile(fixture("graphic-alpha.png"))), POINTS);
+    const got = await pixels(page, bytes, POINTS);
+    got.forEach((px, i) => {
+      expect(Math.abs(px[3]! - want[i]![3]!), `alpha at ${POINTS[i]}: ${px} vs ${want[i]}`).toBeLessThanOrEqual(12);
+      if (want[i]![3]! > 200) expect(near(px, want[i]!), `${POINTS[i]}: ${px} vs ${want[i]}`).toBe(true);
+    });
+  });
+
   test("PNG output in Russian", async ({ page }) => {
     await page.goto("/ru/tools/batch-image-converter/");
     await page.getByTestId("file-input").setInputFiles(fixture("photo-landscape.jpg"));

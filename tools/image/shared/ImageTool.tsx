@@ -64,7 +64,7 @@ const IMAGE_KINDS: readonly string[] = ["jpeg", "png", "webp", "gif", "bmp", "av
 const KIND_LABEL: Record<ImageKind, string> = { jpeg: "JPG", png: "PNG", webp: "WebP", gif: "GIF", bmp: "BMP", avif: "AVIF", heic: "HEIC" };
 const KIND_MIME: Record<ImageKind, string> = { jpeg: "image/jpeg", png: "image/png", webp: "image/webp", gif: "image/gif", bmp: "image/bmp", avif: "image/avif", heic: "image/heic" };
 /** Formats the batch converter can write. */
-const TARGETS: readonly OutputFormat[] = ["jpeg", "png", "webp"];
+const TARGETS: readonly OutputFormat[] = ["jpeg", "png", "webp", "avif"];
 const TARGET_LABEL: Record<OutputFormat, string> = { jpeg: "JPG", png: "PNG", webp: "WebP", avif: "AVIF" };
 /** Modes whose output name is the input's with a new extension, and whose size never changes. */
 const CONVERT_MODES: readonly ImageToolMode[] = ["to-png", "to-jpg", "to-webp", "to-avif", "convert"];
@@ -134,6 +134,12 @@ export function ImageTool({ mode, slug, input, messages: toolMessages }: ToolUiP
   const compressing = mode === "compress" || mode === "compress-webp";
   const [targetFormat, setTargetFormat] = useState<OutputFormat>("jpeg");
   const [quality, setQuality] = useState(compressing ? 75 : mode === "to-webp" ? 80 : mode === "to-avif" ? 65 : 90);
+  /** AVIF keeps the same detail at a lower quality number: its own default (65, as AVIF tools use) while the quality is untouched. */
+  const chooseTarget = (f: OutputFormat) => {
+    if (f === "avif" && targetFormat !== "avif" && quality === 90) setQuality(65);
+    if (f !== "avif" && targetFormat === "avif" && quality === 65) setQuality(90);
+    setTargetFormat(f);
+  };
   const [background, setBackground] = useState("#ffffff");
   const [borderColor, setBorderColor] = useState("#ffffff");
   const borderColorId = useId();
@@ -632,7 +638,7 @@ export function ImageTool({ mode, slug, input, messages: toolMessages }: ToolUiP
           {mode === "to-png" && <p className="text-muted text-sm">{accept.includes("jpeg") ? t.pngNote : t.losslessNote}</p>}
           {(accept.join() === "gif" || valid.some((x) => x.kind === "gif")) && <p className="text-muted text-sm">{t.gifNote}</p>}
           {mode === "to-webp" && <p className="text-muted text-sm">{t.webpNote}</p>}
-          {mode === "to-avif" && <p className="text-muted text-sm">{t.avifNote}</p>}
+          {(mode === "to-avif" || (mode === "convert" && targetFormat === "avif")) && <p className="text-muted text-sm">{t.avifNote}</p>}
           {accept.includes("heic") && <p className="text-muted text-sm">{t.heicNote}</p>}
 
           {mode === "rotate" && (
@@ -788,7 +794,7 @@ export function ImageTool({ mode, slug, input, messages: toolMessages }: ToolUiP
               <div className="flex flex-wrap gap-x-5 gap-y-2">
                 {TARGETS.map((f) => (
                   <label key={f} className="flex items-center gap-2 text-sm">
-                    <input type="radio" name="target" checked={targetFormat === f} onChange={() => setTargetFormat(f)} className="accent-[var(--color-accent)] size-4" />
+                    <input type="radio" name="target" checked={targetFormat === f} onChange={() => chooseTarget(f)} className="accent-[var(--color-accent)] size-4" />
                     {TARGET_LABEL[f]}
                   </label>
                 ))}

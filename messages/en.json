@@ -12252,19 +12252,20 @@
     },
     "batch-image-converter": {
       "name": "Batch image converter",
-      "short": "Convert many images at once to JPG, PNG or WebP.",
+      "short": "Convert many images at once to JPG, PNG, WebP or AVIF.",
       "metaTitle": "Batch image converter — JPG, PNG, WebP, GIF, BMP, AVIF online, private",
-      "metaDescription": "Convert up to 100 images at once between JPG, PNG and WebP, from JPG, PNG, WebP, GIF, BMP or AVIF, in your browser. Quality control, ZIP download, no upload.",
+      "metaDescription": "Convert up to 100 images at once to JPG, PNG, WebP or AVIF, from JPG, PNG, WebP, GIF, BMP or AVIF, in your browser. Quality control, ZIP download, no upload.",
       "keywords": [
         "batch image converter",
         "convert multiple images",
         "bulk convert to jpg",
         "image format converter",
-        "convert images to webp"
+        "convert images to webp",
+        "convert images to avif"
       ],
       "howTo": [
         "Add images in any supported format, mixed if you like.",
-        "Choose JPG, PNG or WebP, and the quality.",
+        "Choose JPG, PNG, WebP or AVIF, and the quality.",
         "Convert and download all images as one ZIP."
       ],
       "faq": [
@@ -12278,7 +12279,7 @@
         },
         {
           "q": "Which format should I pick?",
-          "a": "JPG for photos that must open everywhere, PNG for graphics, screenshots and transparency, WebP for the smallest files on the web."
+          "a": "JPG for photos that must open everywhere, PNG for graphics, screenshots and transparency, WebP for small files on the web, and AVIF for the smallest files at the same quality, with transparency. Saving AVIF needs your browser's AV1 encoder, which current Chrome and Edge have."
         },
         {
           "q": "Is anything else changed?",

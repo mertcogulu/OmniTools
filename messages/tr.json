@@ -12252,19 +12252,20 @@
     },
     "batch-image-converter": {
       "name": "Toplu görsel dönüştürücü",
-      "short": "Birçok görseli tek seferde JPG, PNG veya WebP'ye dönüştürün.",
+      "short": "Birçok görseli tek seferde JPG, PNG, WebP veya AVIF'e dönüştürün.",
       "metaTitle": "Toplu görsel dönüştürücü — JPG, PNG, WebP, GIF, BMP, AVIF, gizli",
-      "metaDescription": "Tarayıcınızda JPG, PNG, WebP, GIF, BMP veya AVIF'ten 100'e kadar görseli tek seferde JPG, PNG ve WebP arasında dönüştürün. Kalite ayarı, ZIP indirme, yükleme yok.",
+      "metaDescription": "Tarayıcınızda JPG, PNG, WebP, GIF, BMP veya AVIF'ten 100'e kadar görseli tek seferde JPG, PNG, WebP veya AVIF'e dönüştürün. Kalite ayarı, ZIP indirme, yükleme yok.",
       "keywords": [
         "toplu görsel dönüştürücü",
         "birden fazla görsel dönüştürme",
         "toplu jpg dönüştürme",
         "görsel biçim dönüştürücü",
-        "görselleri webp yap"
+        "görselleri webp yap",
+        "görselleri avif yap"
       ],
       "howTo": [
         "Desteklenen herhangi bir biçimde, isterseniz karışık, görseller ekleyin.",
-        "JPG, PNG veya WebP'yi ve kaliteyi seçin.",
+        "JPG, PNG, WebP veya AVIF'i ve kaliteyi seçin.",
         "Dönüştürün ve tüm görselleri tek bir ZIP olarak indirin."
       ],
       "faq": [
@@ -12278,7 +12279,7 @@
         },
         {
           "q": "Hangi biçimi seçmeliyim?",
-          "a": "Her yerde açılması gereken fotoğraflar için JPG, grafikler, ekran görüntüleri ve şeffaflık için PNG, web'de en küçük dosyalar için WebP."
+          "a": "Her yerde açılması gereken fotoğraflar için JPG, grafikler, ekran görüntüleri ve şeffaflık için PNG, web'de küçük dosyalar için WebP, aynı kalitede en küçük dosyalar ve şeffaflık için AVIF. AVIF kaydetmek tarayıcınızın AV1 kodlayıcısını gerektirir; güncel Chrome ve Edge'de bulunur."
         },
         {
           "q": "Başka bir şey değişiyor mu?",

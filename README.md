@@ -189,7 +189,7 @@ Released tools: **446** (PDF, PDF conversion, images, audio, video, office docum
 | View and remove EXIF | Camera, exposure, dates, GPS, serials, thumbnails with a privacy summary; lossless removal from JPG, PNG and WebP, keeping orientation and color profile by default |
 | SVG to PNG / JPG / WebP | Drawn directly at 1×, 2×, 4× or any width (sharp, not upscaled); transparent or colored background; scripts and linked resources never load |
 | ICO ⇄ PNG | Extracts every size from ICO/CUR (embedded PNGs byte for byte, 1–32-bit bitmaps with their mask); builds multi-size icons (16–256) with smooth per-size downscaling |
-| AVIF to JPG / PNG, batch converter | AVIF decoded by the browser; mixed JPG, PNG, WebP, GIF, BMP and AVIF converted to JPG, PNG or WebP in one go |
+| AVIF to JPG / PNG, batch converter | AVIF decoded by the browser; mixed JPG, PNG, WebP, GIF, BMP and AVIF converted to JPG, PNG, WebP or AVIF in one go |
 | Add text, add watermark | Text (font, size, colour, contrast outline) or a logo, at one of nine positions or repeated across the image, with opacity and rotation; live preview; batch with ZIP; sizes relative to each image |
 | Image collage maker | 2–30 images in a grid (square, 4:3, 3:4, 16:9 cells; crop or fit), side by side or stacked; order, spacing, background or transparency; PNG or JPG |
 | Compress PNG | Palette of up to 256 colours chosen per image (median cut + k-means), optional dithering, transparency kept; few-colour images stored losslessly; never bigger; batch with ZIP |
