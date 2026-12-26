@@ -7,6 +7,7 @@ import { readIso, readMkv } from "@/tools/video/remux/cross";
 import { demuxIso, presentation } from "@/tools/video/remux/iso-demux";
 import { demuxMkv } from "@/tools/video/remux/mkv";
 import { writeMkv, writeMp4, type Frame, type Track } from "@/tools/video/remux/tracks";
+import { TimeStretcher } from "@/tools/video/transcode/stretch";
 import { avcLevel, candidates, drawMatrix, geometry, padded, untouched, videoBitrate, vp9Level } from "@/tools/video/transcode/choose";
 
 const bytes = (name: string) => new Uint8Array(readFileSync(`tests/fixtures/video/${name}`));
@@ -185,5 +186,51 @@ describe("Writing newly encoded frames", () => {
     expect(blocks.map((b) => b.time)).toEqual(v.frames.map((fr) => Math.round(fr.pts * 1000)));
     expect(blocks.filter((b) => b.key).length).toBe(5);
     expect(Array.from(out.subarray(blocks[7].data!, blocks[7].dataEnd!))).toEqual(Array.from(v.frames[7].data as Uint8Array));
+  });
+});
+
+describe("Changing the speed of sound without changing its pitch", () => {
+  const rate = 48000;
+  const run = (speed: number, seconds: number) => {
+    const total = rate * seconds;
+    const s = new TimeStretcher(speed, rate, 2);
+    const parts: Float32Array[][] = [];
+    for (let at = 0; at < total; at += 4096) {
+      const m = Math.min(4096, total - at);
+      const l = new Float32Array(m);
+      const r = new Float32Array(m);
+      for (let i = 0; i < m; i++) {
+        l[i] = 0.5 * Math.sin((2 * Math.PI * 440 * (at + i)) / rate);
+        r[i] = 0.5 * Math.sin((2 * Math.PI * 1000 * (at + i)) / rate);
+      }
+      parts.push(s.push([l, r]));
+    }
+    parts.push(s.finish());
+    const join = (ch: number) => {
+      const out = new Float32Array(parts.reduce((n, p) => n + p[ch].length, 0));
+      let at = 0;
+      for (const p of parts) out.set(p[ch], (at += p[ch].length) - p[ch].length);
+      return out;
+    };
+    return [join(0), join(1)];
+  };
+  /** Frequency from upward zero crossings in the middle half. */
+  const pitch = (a: Float32Array) => {
+    const mid = a.subarray(a.length / 4, (3 * a.length) / 4);
+    let n = 0;
+    for (let i = 1; i < mid.length; i++) if (mid[i - 1] < 0 && mid[i] >= 0) n++;
+    return n / (mid.length / rate);
+  };
+  const rms = (a: Float32Array) => Math.sqrt(a.subarray(4800, -4800).reduce((x, v) => x + v * v, 0) / (a.length - 9600));
+
+  it.each([0.25, 0.5, 0.75, 1.5, 2, 4])("at %s× the length is divided and the tones and loudness stay", (speed) => {
+    const [l, r] = run(speed, 4);
+    expect(l.length).toBe(Math.round((rate * 4) / speed));
+    expect(r.length).toBe(l.length);
+    expect(Math.abs(pitch(l) - 440)).toBeLessThan(3);
+    expect(Math.abs(pitch(r) - 1000)).toBeLessThan(3);
+    expect(rms(l)).toBeCloseTo(0.5 / Math.SQRT2, 2);
+    // No fade in at the start.
+    expect(Math.abs(l[12] - 0.5 * Math.sin((2 * Math.PI * 440 * 12) / rate))).toBeLessThan(1e-6);
   });
 });

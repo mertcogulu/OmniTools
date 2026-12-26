@@ -2112,3 +2112,31 @@ Crop video (T137) and Change video aspect ratio (T149) use the WebCodecs engine 
   has is refused with a message.
 - **Black bars in the engine.** `geometry()` takes an output size to fit into and returns where
   the picture lands; the canvas paints the bars black on every frame before drawing.
+
+## D-132 — Change video speed and change video frame rate (2026-12-25)
+
+Change video speed (T142) and Change video frame rate (T141) use the WebCodecs engine of D-130.
+
+- **Speed.** 0.25× to 4×. Every presentation time is divided by the speed. Faster videos keep
+  the source's frame rate by leaving frames out (2× of 25 fps stays 25 fps, not 50); slower
+  ones show each frame longer and invent none in between.
+- **Sound at its pitch.** An own WSOLA time stretcher (`tools/video/transcode/stretch.ts`,
+  waveform-similarity overlap-add): 40 ms Hann frames every 20 ms, each read from where the speed
+  puts it and shifted by up to ±10 ms to where the waveform best continues the previous frame
+  (a coarse search on every 8th sample, then a fine one). It streams, so long videos don't need
+  their whole sound in memory, and gives exactly round(length / speed) samples. Tested on tones:
+  440 Hz and 1 kHz stay within 3 Hz at every speed and the loudness stays; 60 s of stereo takes
+  about 0.4 s. The stretched sound is encoded again (AAC for MP4 and MKV where the browser has
+  it, else Opus). "Keep the sound" can be unticked for a silent video. Measured on the sync
+  sources (D-130): at 2× the tone starts at 0.510 s and the picture turns blue at 0.52 s (0.500 s
+  expected; the 25 fps grid has no frame at 0.50 s); at 0.5× at 1.980 s and 2.000 s. The sound
+  is off by at most 20 ms, well inside what viewers notice.
+- **Frame rate.** 60, 50, 30, 25, 24 or 15 fps, constant: output slot k at k / rate shows the
+  latest source frame up to half a slot after it, so frames are dropped evenly or repeated. The
+  last slot stops where the source ends. Slot lengths are written exact (1/rate), so Matroska
+  gets a `DefaultDuration` and MP4 a constant sample delta (timescale 90000). Higher rates than
+  the source's are offered with a note that motion doesn't get smoother. Sound is copied.
+- **Matroska writer.** A constant `DefaultDuration` is now also written when only the last frame
+  is shorter (it carries its own BlockDuration), as with a constant-rate track cut at the end.
+- AVFoundation decoded every MP4 output to the end: 180 frames in 3 s at 60 fps, 75 frames in
+  6 s at 0.5×, 38 frames in 1.5 s at 2×.

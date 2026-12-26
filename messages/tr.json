@@ -1436,7 +1436,9 @@
         "encoder": "Bu tarayıcı, bu dosya türünün taşıyabildiği bir biçimde video kodlayamıyor.",
         "codec": "Bu tarayıcı videonun biçimini ({codec}) çözemiyor.",
         "damaged": "Video sonuna kadar çözülemedi. Hasarlı olabilir ya da bu tarayıcı onu işleyemiyor."
-      }
+      },
+      "soundRemoved": "Ses çıkarıldı.",
+      "frameRate": "Kare hızı: {fps} fps."
     }
   },
   "home": {
@@ -24260,6 +24262,108 @@
         },
         "result": "Sonuç {width} × {height} olacak.",
         "already": "Video zaten {ratio}."
+      }
+    },
+    "change-video-speed": {
+      "name": "Video Hızını Değiştir",
+      "short": "Videoyu 0,25× ile 4× arasında hızlandırın veya yavaşlatın; ses normal perdesinde kalır.",
+      "metaTitle": "Video Hızını Değiştir — MP4, MOV ve WebM videoları hızlandır veya yavaşlat, ücretsiz",
+      "metaDescription": "MP4, MOV, WebM ve MKV videoları tarayıcınızda 0,25× ile 4× arasında hızlandırın veya yavaşlatın; ses normal perdesinde kalır ya da kaldırılır. Hiçbir şey yüklenmez.",
+      "keywords": [
+        "video hızını değiştirme",
+        "video hızlandırma",
+        "video yavaşlatma",
+        "ağır çekim video",
+        "video hız ayarlama"
+      ],
+      "howTo": [
+        "Bir video seçin.",
+        "Yeni hızı ve sesin kalıp kalmayacağını seçin.",
+        "Hızı değiştirin ve yeni videoyu indirin."
+      ],
+      "faq": [
+        {
+          "q": "Videom yükleniyor mu?",
+          "a": "Hayır. Videoyu tarayıcınız kendi yerleşik video kodlayıcılarıyla cihazınızda çözer ve yeniden kodlar; hiçbir şey bir yere gönderilmez ve sayfa yüklendikten sonra çevrimdışı da çalışır."
+        },
+        {
+          "q": "Ses incelir veya kalınlaşır mı?",
+          "a": "Hayır. Ses, perdesini koruyan bir yöntemle (WSOLA) zamanda uzatılır veya sıkıştırılır; sesler normal duyulur, yalnızca daha hızlı ya da yavaş. Sessiz bir video için Sesi koru işaretini kaldırın."
+        },
+        {
+          "q": "Ağır çekim akıcı olur mu?",
+          "a": "Yavaşlatmak her kareyi daha uzun gösterir; araya yeni kareler uydurmaz. 60 fps bir video 0,5× hızda 30 fps gibi oynar. Hızlandırılan videolar kare atlayarak kare hızlarını korur."
+        },
+        {
+          "q": "Yeni video ne kadar uzun olur?",
+          "a": "Süre bölü hız: 1 dakikalık video 2× hızda 30 saniye, 0,5× hızda 2 dakika olur. Sayfa, başlamadan önce yeni süreyi gösterir."
+        },
+        {
+          "q": "Sonuç hangi biçimde olur?",
+          "a": "Aynı tür dosya: MP4 ve MOV, H.264 görüntülü MP4 olur; WebM, VP9 ile WebM kalır; MKV, MKV kalır."
+        }
+      ],
+      "ui": {
+        "hint": "Bir MP4, MOV, WebM veya MKV video; cihazınızda işlenir.",
+        "wrongContainer": "Bu bir MP4, MOV, WebM veya MKV video değil.",
+        "run": "Hızı değiştir",
+        "speed": "Yeni hız",
+        "slower": "Daha yavaş",
+        "faster": "Daha hızlı",
+        "length": "Süre: {before} → {after}",
+        "keepSound": "Sesi koru",
+        "keepSoundHint": "Normal perdesinde. Sessiz bir video için işareti kaldırın."
+      }
+    },
+    "change-video-frame-rate": {
+      "name": "Video Kare Hızını Değiştir",
+      "short": "Videoyu aynı hızda saniyede 60, 50, 30, 25, 24 veya 15 kareye dönüştürün.",
+      "metaTitle": "Video Kare Hızını Değiştir — 30, 25 veya 24 fps'ye dönüştür, ücretsiz ve gizli",
+      "metaDescription": "MP4, MOV, WebM ve MKV videoların kare hızını tarayıcınızda değiştirin: 60, 50, 30, 25, 24 veya 15 fps; aynı hız ve süre, sabit kare hızı. Hiçbir şey yüklenmez.",
+      "keywords": [
+        "video kare hızı değiştirme",
+        "video fps dönüştürme",
+        "60fps'den 30fps'ye",
+        "videoyu 24 fps yapma",
+        "video kare hızını düşürme"
+      ],
+      "howTo": [
+        "Bir video seçin.",
+        "Yeni kare hızını seçin.",
+        "Dönüştürün ve yeni videoyu indirin."
+      ],
+      "faq": [
+        {
+          "q": "Videom yükleniyor mu?",
+          "a": "Hayır. Videoyu tarayıcınız kendi yerleşik video kodlayıcılarıyla cihazınızda çözer ve yeniden kodlar; hiçbir şey bir yere gönderilmez ve sayfa yüklendikten sonra çevrimdışı da çalışır."
+        },
+        {
+          "q": "Video kısalır veya hızlanır mı?",
+          "a": "Hayır. Hız ve süre aynı kalır; yalnızca saniyede gösterilen görüntü sayısı değişir. Biçim izin verdiğinde ses değiştirilmeden kopyalanır."
+        },
+        {
+          "q": "Kare hızı düşürülünce ne olur?",
+          "a": "Kareler eşit aralıklarla çıkarılır, bu yüzden dosya genellikle küçülür. Hızlı hareketler, filmlerdeki ve televizyondaki 24 veya 25 fps gibi biraz daha az akıcı görünür."
+        },
+        {
+          "q": "Kare hızı artırılınca?",
+          "a": "Yeni hızı doldurmak için kareler birden fazla kez gösterilir. Belirli bir kare hızı isteyen bir düzenleyici veya site için uygundur ama araya kare uydurulmadığından hareket daha akıcı olmaz."
+        },
+        {
+          "q": "Sonuç hangi biçimde olur?",
+          "a": "Aynı tür dosya: MP4 ve MOV, H.264 görüntülü MP4 olur; WebM, VP9 ile WebM kalır; MKV, MKV kalır."
+        }
+      ],
+      "ui": {
+        "hint": "Bir MP4, MOV, WebM veya MKV video; cihazınızda işlenir.",
+        "wrongContainer": "Bu bir MP4, MOV, WebM veya MKV video değil.",
+        "run": "Kare hızını değiştir",
+        "now": "Şu an {fps} fps.",
+        "unknown": "Dosya kare hızını belirtmiyor.",
+        "rate": "Yeni kare hızı",
+        "rateOption": "{fps} fps",
+        "lower": "Daha az kare, daha küçük dosya",
+        "higher": "Kareler tekrarlanır; daha akıcı olmaz"
       }
     }
   }

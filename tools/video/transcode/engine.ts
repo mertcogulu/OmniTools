@@ -10,6 +10,7 @@ import { readIso, readMkv, type Left, type Source } from "../remux/cross";
 import { demuxIso, RemuxError } from "../remux/iso-demux";
 import { demuxMkv } from "../remux/mkv";
 import { writeMkv, writeMp4, type Frame, type Track } from "../remux/tracks";
+import { TimeStretcher } from "./stretch";
 import { candidates, drawMatrix, geometry, padded, untouched, videoBitrate, type Crop, type Family, type Geometry, type Quality } from "./choose";
 
 export type Target = "mp4" | "webm" | "mkv";
@@ -36,16 +37,24 @@ export interface TranscodeOptions {
   flipV?: boolean;
   /** Encode sound again unless it is AAC or MP3, so the MP4 plays everywhere. */
   compatibleAudio?: boolean;
+  /** Playback speed (0.25–4): times are divided by it; the sound keeps its pitch. */
+  speed?: number;
+  /** A constant output frame rate: frames are dropped or repeated to fill it. */
+  frameRate?: number | null;
+  /** Leave the sound out. */
+  mute?: boolean;
   keepTags: boolean;
 }
 
 export interface TranscodeResult {
   blob: Blob;
-  video: { codec: string; width: number; height: number; copied: boolean };
+  video: { codec: string; width: number; height: number; copied: boolean; frameRate?: number };
   audio: { codec: string; copied: boolean }[];
   left: Left[];
   /** The file's rotation setting, now part of the picture. */
   turned: number;
+  /** The sound was left out as asked. */
+  muted?: boolean;
 }
 
 type Progress = (done: number, total: number) => void;
@@ -172,7 +181,7 @@ async function videoDecoderConfig(t: Track): Promise<VideoDecoderConfig | null> 
 }
 
 /** Decodes, edits and encodes the picture. */
-async function encodeVideo(read: ReadAt, t: Track, decoderConfig: VideoDecoderConfig, g: Geometry, enc: { family: Family; config: VideoEncoderConfig }, progress: (n: number) => void): Promise<Track> {
+async function encodeVideo(read: ReadAt, t: Track, decoderConfig: VideoDecoderConfig, g: Geometry, enc: { family: Family; config: VideoEncoderConfig }, timing: { speed: number; fps: number | null }, progress: (n: number) => void): Promise<Track> {
   const frames = t.frames;
   const first = frames.findIndex((f) => f.key);
   if (first < 0) throw new RemuxError("damaged", "no keyframe");
@@ -187,6 +196,13 @@ async function encodeVideo(read: ReadAt, t: Track, decoderConfig: VideoDecoderCo
   let tail = t.presentEnd !== undefined ? t.presentEnd - lastPts : (frames[lastIdx].dur ?? (t.end !== undefined ? t.end - lastPts : 0));
   if (!(tail > 0 && tail <= 1) || tail * 1e6 < typical / 2) tail = typical / 1e6;
   const durUs = showDurations(ptsUs, Math.round(tail * 1e6));
+  const { speed, fps: outFps } = timing;
+  /** Where the output ends (µs): the source's end at the new speed. */
+  const outEndUs = Math.round(((t.presentEnd ?? lastPts + tail) * 1e6) / speed);
+  const slotUs = outFps ? 1e6 / outFps : 0;
+  const slotAt = (k: number) => Math.round(k * slotUs);
+  /** A slot's length; the last one stops where the source ends. */
+  const slotLength = (k: number) => Math.min(slotAt(k + 1), outEndUs) - slotAt(k);
 
   const chunks: Encoded[] = [];
   let config: EncodedVideoChunkMetadata["decoderConfig"];
@@ -210,6 +226,16 @@ async function encodeVideo(read: ReadAt, t: Track, decoderConfig: VideoDecoderCo
   const bars = padded(g);
   let lastKey = -Infinity;
   let done = 0;
+  const encodeAt = (frame: VideoFrame, timestamp: number, duration: number) => {
+    const copy = new VideoFrame(frame, { timestamp, duration: Math.max(1, Math.round(duration)) });
+    const key = timestamp - lastKey >= KEY_EVERY;
+    if (key) lastKey = timestamp;
+    encoder.encode(copy, { keyFrame: key });
+    copy.close();
+  };
+  // With a constant frame rate, each slot shows the latest frame up to half a slot after it.
+  let held: VideoFrame | null = null;
+  let slot = 0;
   const decoder = new VideoDecoder({
     output: (frame) => {
       const ts = frame.timestamp;
@@ -218,6 +244,7 @@ async function encodeVideo(read: ReadAt, t: Track, decoderConfig: VideoDecoderCo
         return;
       }
       let out = frame;
+      const duration = frame.duration;
       if (ctx && canvas) {
         if (bars) {
           ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -230,10 +257,18 @@ async function encodeVideo(read: ReadAt, t: Track, decoderConfig: VideoDecoderCo
         out = new VideoFrame(canvas, { timestamp: ts, duration: frame.duration ?? undefined });
         frame.close();
       }
-      const key = ts - lastKey >= KEY_EVERY;
-      if (key) lastKey = ts;
-      encoder.encode(out, { keyFrame: key });
-      out.close();
+      const at = Math.round(ts / speed);
+      if (!outFps) {
+        encodeAt(out, at, (duration ?? typical) / speed);
+        out.close();
+      } else if (held) {
+        for (; slotAt(slot) + slotUs / 2 <= at && slotAt(slot) < outEndUs; slot++) encodeAt(held, slotAt(slot), slotLength(slot));
+        held.close();
+        held = out;
+      } else {
+        slot = Math.max(0, Math.ceil((at - slotUs / 2) / slotUs));
+        held = out;
+      }
       progress(++done);
     },
     error: (e) => (failure ??= e),
@@ -246,6 +281,11 @@ async function encodeVideo(read: ReadAt, t: Track, decoderConfig: VideoDecoderCo
     decoder.decode(new EncodedVideoChunk({ type: frames[i].key ? "key" : "delta", timestamp: ptsUs[i], duration: durUs[i], data }));
   }
   if (!failure) await decoder.flush().catch((e) => (failure ??= e));
+  if (held) {
+    const last: VideoFrame = held;
+    if (!failure) for (; slotAt(slot) < outEndUs; slot++) encodeAt(last, slotAt(slot), slotLength(slot));
+    last.close();
+  }
   if (!failure) await encoder.flush().catch((e) => (failure ??= e));
   if (decoder.state !== "closed") decoder.close();
   if (encoder.state !== "closed") encoder.close();
@@ -265,14 +305,21 @@ async function encodeVideo(read: ReadAt, t: Track, decoderConfig: VideoDecoderCo
     mp4 = { entry: C.visualEntry("vp09", W, H, [C.vpccFromFrame(chunks.find((c) => c.key)!.data, W, H)]), format: "vp09" };
     mkv = { codec: "V_VP9" };
   } else mkv = { codec: "V_VP8" };
+  const outFrames = framesFrom(chunks, 0);
+  if (outFps) {
+    // Exact slot lengths (the encoder's are rounded to microseconds); the last stops at the end.
+    let last = 0;
+    outFrames.forEach((f, i) => f.pts > outFrames[last].pts && (last = i));
+    outFrames.forEach((f, i) => (f.dur = i === last ? Math.max(1e-3, Math.min(1 / outFps, outEndUs / 1e6 - f.pts)) : 1 / outFps));
+  }
   return {
     kind: "video",
     name: FAMILY_NAME[enc.family],
-    frames: framesFrom(chunks, 0),
-    timescale: t.timescale,
-    precision: t.timescale ? 0 : t.precision,
-    frameDuration: t.frameDuration,
-    presentEnd: t.presentEnd,
+    frames: outFrames,
+    timescale: speed !== 1 || outFps ? 90000 : t.timescale,
+    precision: t.timescale || speed !== 1 || outFps ? 0 : t.precision,
+    frameDuration: outFps ? 1 / outFps : t.frameDuration ? t.frameDuration / speed : undefined,
+    presentEnd: t.presentEnd !== undefined ? t.presentEnd / speed : undefined,
     language: t.language,
     width: W,
     height: H,
@@ -336,7 +383,7 @@ interface AudioPlan {
 }
 
 /** Decodes the sound and encodes it again (AAC, else Opus). */
-async function encodeAudio(read: ReadAt, t: Track, want: "aac" | "opus", progress: (n: number) => void): Promise<Track> {
+async function encodeAudio(read: ReadAt, t: Track, want: "aac" | "opus", speed: number, progress: (n: number) => void): Promise<Track> {
   const d = t.decode!;
   // Chromium's Opus decoder drops the pre-skip itself and starts its output at the chunk's time:
   // give it the time its first kept sample is shown, i.e. the Matroska block time.
@@ -369,6 +416,25 @@ async function encodeAudio(read: ReadAt, t: Track, want: "aac" | "opus", progres
   let codec: "aac" | "opus" = want;
   /** Where the sound fed to the encoder ends (µs): the encoder pads past it. */
   let inputEnd = 0;
+  let stretcher: TimeStretcher | null = null;
+  /** Output time of the stretcher's first sample (µs) and samples out so far. */
+  let stretchStart = 0;
+  let stretched = 0;
+  const feed = async (input: AudioData) => {
+    const rate = input.sampleRate;
+    while (!failure && encoder!.encodeQueueSize > QUEUE) await settle(encoder!);
+    inputEnd = Math.max(inputEnd, input.timestamp + Math.round((input.numberOfFrames * 1e6) / rate));
+    encoder!.encode(input);
+    input.close();
+  };
+  const feedStretched = async (planes: Float32Array[], rate: number) => {
+    const m = planes[0]?.length ?? 0;
+    if (!m) return;
+    const data = new Float32Array(m * planes.length);
+    planes.forEach((p, ch) => data.set(p, ch * m));
+    await feed(new AudioData({ format: "f32-planar", sampleRate: rate, numberOfFrames: m, numberOfChannels: planes.length, timestamp: stretchStart + Math.round((stretched * 1e6) / rate), data }));
+    stretched += m;
+  };
 
   const produce = async () => {
     for await (const [i, data] of frameBytes(read, t.frames)) {
@@ -443,11 +509,23 @@ async function encodeAudio(read: ReadAt, t: Track, want: "aac" | "opus", progres
         input = new AudioData({ format: "f32-planar", sampleRate: rate, numberOfFrames: m, numberOfChannels: outCh, timestamp: a.timestamp + Math.round((from * 1e6) / rate), data: out });
         a.close();
       }
-      while (!failure && encoder.encodeQueueSize > QUEUE) await settle(encoder);
-      inputEnd = Math.max(inputEnd, input.timestamp + Math.round((input.numberOfFrames * 1e6) / rate));
-      encoder.encode(input);
+      if (speed === 1) {
+        await feed(input);
+        continue;
+      }
+      if (!stretcher) {
+        stretcher = new TimeStretcher(speed, rate, outCh);
+        stretchStart = Math.round(input.timestamp / speed);
+      }
+      const planes = Array.from({ length: outCh }, (_, ch) => {
+        const p = new Float32Array(input.numberOfFrames);
+        input.copyTo(p, { planeIndex: ch, format: "f32-planar" });
+        return p;
+      });
       input.close();
+      await feedStretched(stretcher.push(planes), rate);
     }
+    if (stretcher && config && !failure) await feedStretched((stretcher as TimeStretcher).finish(), (config as AudioEncoderConfig).sampleRate);
     if (encoder && !failure) await (encoder as AudioEncoder).flush().catch((e) => (failure ??= e));
   };
   await Promise.all([produce(), consume()]);
@@ -458,7 +536,7 @@ async function encodeAudio(read: ReadAt, t: Track, want: "aac" | "opus", progres
   if (!chunks.length || !config) throw new RemuxError("damaged", "no sound");
   const cfg = config as AudioEncoderConfig;
   const channels = cfg.numberOfChannels;
-  const end = Math.min(t.presentEnd ?? Infinity, inputEnd / 1e6);
+  const end = Math.min(t.presentEnd !== undefined ? t.presentEnd / speed : Infinity, inputEnd / 1e6);
   const base = { kind: "audio" as const, precision: 0, presentEnd: end, language: t.language, width: 0, height: 0, displayWidth: 0, displayHeight: 0, channels, bits: 0 };
   if (codec === "opus") {
     const head = description && description.length >= 19 ? description : null;
@@ -527,23 +605,29 @@ export async function transcode(file: Blob, o: TranscodeOptions, progress?: Prog
   const span = shown.length > 1 ? shown[shown.length - 1] - shown[0] : 0;
   const step = median(shown.slice(1).map((v, i) => v - shown[i]).filter((d) => d > 0));
   const fps = Math.min(240, Math.max(1, Math.round((video.frameDuration ? 1 / video.frameDuration : step ? 1 / step : 30) * 1000) / 1000));
+  const speed = Math.min(4, Math.max(0.25, o.speed ?? 1));
+  // Faster playback keeps the source's frame rate (frames are dropped) unless one is asked for.
+  const outFps = o.frameRate ?? (speed > 1 ? fps : null);
+  const shownFps = Math.min(240, outFps ?? fps * speed);
+  const retimed = speed !== 1 || !!o.frameRate;
   const bytes = video.frames.reduce((n, f) => n + ((f.data as [number, number])[1] - (f.data as [number, number])[0]), 0);
-  const sourceRate = span > 0 ? ((bytes * 8) / (span + (step || 1 / fps))) * ((g.width * g.height) / Math.max(1, shownWidth * shownHeight)) : 0;
+  // Bits per output second at the same bits per frame and per pixel.
+  const sourceRate = span > 0 ? ((bytes * 8) / (span + (step || 1 / fps))) * ((g.width * g.height) / Math.max(1, shownWidth * shownHeight)) * (shownFps / fps) : 0;
   const codecHead = video.decode?.codec.split(".")[0] ?? "";
   const holds = o.target === "mp4" ? !!video.mp4 : o.target === "webm" ? !!video.mkv && WEBM_VIDEO.includes(video.mkv.codec) : !!video.mkv;
-  const asIs = o.quality === "keep" && holds && untouched(g, video.width, video.height) && rotation === 0;
+  const asIs = o.quality === "keep" && holds && untouched(g, video.width, video.height) && rotation === 0 && !retimed;
   let enc: Awaited<ReturnType<typeof pickEncoder>> = null;
   let copyVideo = asIs && !!o.copyVideo?.includes(codecHead);
   if (!copyVideo) {
-    enc = await pickEncoder(o.video, g.width, g.height, fps, (family) => videoBitrate(family, o.quality, g.width, g.height, fps, sourceRate));
+    enc = await pickEncoder(o.video, g.width, g.height, shownFps, (family) => videoBitrate(family, o.quality, g.width, g.height, shownFps, sourceRate));
     // Without the preferred encoder, a codec the target holds is better copied than encoded again.
     if (asIs && enc?.family !== o.video[0] && o.copyIfNoEncoder?.includes(codecHead)) copyVideo = true;
   }
 
   // The sound: copy what the target holds, encode the rest again where the browser can.
   const audio: AudioPlan[] = [];
-  for (const t of tracks.filter((x) => x.kind === "audio")) {
-    const holdsAudio = o.target === "mp4" ? !!t.mp4 : o.target === "webm" ? !!t.mkv && WEBM_AUDIO.includes(t.mkv.codec) : !!t.mkv;
+  for (const t of tracks.filter((x) => x.kind === "audio" && !o.mute)) {
+    const holdsAudio = speed === 1 && (o.target === "mp4" ? !!t.mp4 : o.target === "webm" ? !!t.mkv && WEBM_AUDIO.includes(t.mkv.codec) : !!t.mkv);
     const wantAac = o.target === "mp4" && !!o.compatibleAudio && t.mp4?.format !== "mp4a";
     if (holdsAudio && !wantAac) {
       audio.push({ track: t, encode: null });
@@ -582,7 +666,7 @@ export async function transcode(file: Blob, o: TranscodeOptions, progress?: Prog
     const decoderConfig = await videoDecoderConfig(video);
     if (!decoderConfig) throw new RemuxError("codec", nameOf(video));
     if (!enc) throw new RemuxError("not_supported", "encoder");
-    outVideo = await encodeVideo(read, video, decoderConfig, g, enc, () => tick(1));
+    outVideo = await encodeVideo(read, video, decoderConfig, g, enc, { speed, fps: outFps }, () => tick(1));
     videoCodec = FAMILY_NAME[enc.family];
   }
   const outAudio: Track[] = [];
@@ -593,7 +677,7 @@ export async function transcode(file: Blob, o: TranscodeOptions, progress?: Prog
       audioInfo.push({ codec: nameOf(a.track), copied: true });
       continue;
     }
-    const t = await encodeAudio(read, a.track, a.encode, tick);
+    const t = await encodeAudio(read, a.track, a.encode, speed, tick);
     outAudio.push(t);
     audioInfo.push({ codec: t.name, copied: false });
   }
@@ -601,5 +685,6 @@ export async function transcode(file: Blob, o: TranscodeOptions, progress?: Prog
   const created = o.keepTags ? src.created : 0;
   const all = [outVideo, ...outAudio];
   const blob = o.target === "mp4" ? writeMp4(file, all, { created, keepTags: o.keepTags, tags }) : writeMkv(file, all, { doc: o.target === "webm" ? "webm" : "matroska", created, keepTags: o.keepTags });
-  return { blob, video: { codec: videoCodec, width: copyVideo ? video.width : g.width, height: copyVideo ? video.height : g.height, copied: copyVideo }, audio: audioInfo, left, turned: copyVideo ? 0 : rotation };
+  const muted = !!o.mute && tracks.some((t) => t.kind === "audio");
+  return { blob, video: { codec: videoCodec, width: copyVideo ? video.width : g.width, height: copyVideo ? video.height : g.height, copied: copyVideo, frameRate: o.frameRate ?? undefined }, audio: audioInfo, left, turned: copyVideo ? 0 : rotation, muted };
 }

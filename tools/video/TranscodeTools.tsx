@@ -1,12 +1,12 @@
 "use client";
 
 /**
- * Video tools that encode the picture again: compress, resize, flip, crop, aspect ratio, WebM to MP4
- * and MP4 to WebM.
+ * Video tools that encode the picture again: compress, resize, flip, crop, aspect ratio, speed,
+ * frame rate, WebM to MP4 and MP4 to WebM.
  * The engine (tools/video/transcode) decodes and encodes with WebCodecs in a worker; sound the
  * target can hold is copied unchanged.
  */
-import { ArrowRightLeft, Crop, Download, FlipHorizontal2, LoaderCircle, Minimize2, Proportions, Scaling, Square } from "lucide-react";
+import { ArrowRightLeft, Crop, Download, FastForward, FlipHorizontal2, Gauge, LoaderCircle, Minimize2, Proportions, Scaling, Square } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { useI18n } from "@/components/layout/I18nProvider";
 import { format, formatBytes } from "@/lib/i18n/format";
@@ -63,9 +63,11 @@ function resultLines(res: Res, common: Common): string[] {
   const t = common.transcode;
   const out: string[] = [];
   if (res.video) out.push(res.video.copied ? format(t.pictureCopied, { codec: res.video.codec }) : format(t.picture, { codec: res.video.codec, width: res.video.width, height: res.video.height }));
+  if (res.video?.frameRate) out.push(format(t.frameRate, { fps: res.video.frameRate }));
   for (const a of res.audio ?? []) out.push(format(a.copied ? t.soundCopied : t.soundEncoded, { codec: a.codec }));
   const left = res.left ?? [];
-  if (!res.audio?.length && !left.some((l) => l.kind === "audio")) out.push(t.noSound);
+  if (res.muted) out.push(t.soundRemoved);
+  else if (!res.audio?.length && !left.some((l) => l.kind === "audio")) out.push(t.noSound);
   if (res.turned) out.push(t.turned);
   for (const l of left) out.push(format(t.leftOut, { kind: t.kinds[l.kind === "other" ? "misc" : l.kind], codec: l.codec }));
   return out;
@@ -523,6 +525,70 @@ export function AspectVideoTool({ slug, input, messages }: ToolUiProps<FileInput
           {same ? format(ui.already, { ratio: r.label }) : format(ui.result, { width: out.width, height: out.height })}
         </p>
       )}
+    </Shell>
+  );
+}
+
+const SPEEDS = [0.25, 0.5, 0.75, 1.25, 1.5, 2, 3, 4] as const;
+const speedLabel = (v: number, locale: string) => `${v.toLocaleString(locale)}×`;
+
+type SpeedUi = Messages["tools"]["change-video-speed"]["ui"];
+export function SpeedVideoTool({ slug, input, messages }: ToolUiProps<FileInputSpec>) {
+  const ui = (messages as { ui: SpeedUi }).ui;
+  const { locale } = useI18n();
+  const tool = useTranscodeTool(slug, input);
+  const [speed, setSpeed] = useState("2");
+  const [sound, setSound] = useState(true);
+  const info = tool.state.info;
+  const v = Number(speed);
+  const target = info ? SAME[info.container] : "mp4";
+  const hasSound = !!info?.tracks.some((t) => t.kind === "audio");
+  return (
+    <Shell tool={tool} input={input} hint={ui.hint} wrong={ui.wrongContainer} run={ui.run} icon={FastForward} onRun={() => info && void tool.run({ target, video: FAMILIES[target], quality: "keep", speed: v, mute: !sound }, `-${String(v).replace(".", "_")}x`)}>
+      <Choice legend={ui.speed} name="speed" value={speed} onChange={setSpeed} disabled={!!tool.busy} options={SPEEDS.map((x) => ({ value: String(x), label: speedLabel(x, locale), hint: x < 1 ? ui.slower : ui.faster }))} />
+      {info?.duration ? (
+        <p className="text-sm" data-testid="speed-length">
+          {format(ui.length, { before: clock(info.duration), after: clock(info.duration / v) })}
+        </p>
+      ) : null}
+      {hasSound && (
+        <label className="flex items-start gap-2 text-sm">
+          <input type="checkbox" className="mt-0.5 size-4 accent-[var(--color-accent)]" checked={sound} onChange={(e) => setSound(e.target.checked)} disabled={!!tool.busy} data-testid="speed-sound" />
+          <span>
+            {ui.keepSound}
+            <span className="text-muted block text-xs">{ui.keepSoundHint}</span>
+          </span>
+        </label>
+      )}
+    </Shell>
+  );
+}
+
+const RATES = [60, 50, 30, 25, 24, 15] as const;
+
+type RateUi = Messages["tools"]["change-video-frame-rate"]["ui"];
+export function FrameRateVideoTool({ slug, input, messages }: ToolUiProps<FileInputSpec>) {
+  const ui = (messages as { ui: RateUi }).ui;
+  const { locale } = useI18n();
+  const tool = useTranscodeTool(slug, input);
+  const [choice, setChoice] = useState<string | null>(null);
+  const info = tool.state.info;
+  const now = info?.tracks.find((t) => t.kind === "video")?.frameRate;
+  const options = RATES.filter((r) => !now || Math.abs(r - now) > 0.5);
+  const lower = options.filter((r) => now && r < now);
+  const pick = choice && options.some((r) => String(r) === choice) ? choice : String(lower.find((r) => r <= 30) ?? lower[0] ?? options[0]);
+  const target = info ? SAME[info.container] : "mp4";
+  return (
+    <Shell tool={tool} input={input} hint={ui.hint} wrong={ui.wrongContainer} run={ui.run} icon={Gauge} onRun={() => info && void tool.run({ target, video: FAMILIES[target], quality: "keep", frameRate: Number(pick) }, `-${pick}fps`)}>
+      {info && <p className="text-sm">{now ? format(ui.now, { fps: Math.round(now * 100) / 100 }) : ui.unknown}</p>}
+      <Choice
+        legend={ui.rate}
+        name="frame-rate"
+        value={pick}
+        onChange={setChoice}
+        disabled={!!tool.busy}
+        options={options.map((r) => ({ value: String(r), label: format(ui.rateOption, { fps: r.toLocaleString(locale) }), hint: now ? (r < now ? ui.lower : ui.higher) : undefined }))}
+      />
     </Shell>
   );
 }

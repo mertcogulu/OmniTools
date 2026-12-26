@@ -284,8 +284,14 @@ export function writeMkv(source: Blob, tracks: Track[], opts: { doc: "webm" | "m
       .map((f, i) => ({ f, i }))
       .filter(({ i }) => keep[k][i])
       .map(({ f, i }) => ({ time: ms(pts[k][i]), dts: f.dts, key: t.kind === "audio" || f.key, duration: durs[k][i] * 1000, data: flat(f.data) }));
+    // Constant when every frame lasts the same, the last one allowed to be shorter (it carries
+    // its own BlockDuration): a constant-rate track cut where the source ends.
     const d = durs[k];
-    const constant = d.length > 1 && d.every((x) => Math.abs(x - d[0]) < 1e-9) ? Math.round(d[0] * 1e9) : 0;
+    let lastShown = 0;
+    pts[k].forEach((p, i) => p > pts[k][lastShown] && (lastShown = i));
+    const rest = d.filter((_, i) => i !== lastShown);
+    const step = rest[0] ?? 0;
+    const constant = d.length > 1 && rest.every((x) => Math.abs(x - step) < 1e-9) && d[lastShown] <= step + 1e-9 ? Math.round(step * 1e9) : 0;
     return { number: k + 1, video: t.kind === "video", entry: trackEntry(k + 1, t, constant), frames };
   });
   const info: Uint8Array[] = [];
