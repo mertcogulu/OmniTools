@@ -116,6 +116,7 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **Mute video, trim video, rotate video, MOV to MP4, MP4 to MOV (lossless, no re-encoding)** | ✅ released |
 | **MKV to MP4, MP4 to MKV (lossless, no re-encoding)** | ✅ released |
 | **Compress video, resize video, flip video, WebM to MP4, MP4 to WebM (re-encoded in the browser with WebCodecs)** | ✅ released |
+| **Crop video, change video aspect ratio (9:16, 16:9, 1:1, 4:5, 4:3; black bars or crop)** | ✅ released |
 | **WAV to FLAC (lossless), MP3 to FLAC** | ✅ released |
 | **DOCX to TXT, DOCX to HTML, extract DOCX images, TXT to DOCX** | ✅ released |
 | **EPUB to TXT, EPUB to HTML** | ✅ released |
@@ -135,7 +136,7 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **399** (PDF, PDF conversion, images, audio, video, office documents, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **101**.
+Released tools: **401** (PDF, PDF conversion, images, audio, video, office documents, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **99**.
 
 | Tool | What it does |
 |---|---|

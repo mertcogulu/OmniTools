@@ -7,7 +7,7 @@ import { readIso, readMkv } from "@/tools/video/remux/cross";
 import { demuxIso, presentation } from "@/tools/video/remux/iso-demux";
 import { demuxMkv } from "@/tools/video/remux/mkv";
 import { writeMkv, writeMp4, type Frame, type Track } from "@/tools/video/remux/tracks";
-import { avcLevel, candidates, drawMatrix, geometry, untouched, videoBitrate, vp9Level } from "@/tools/video/transcode/choose";
+import { avcLevel, candidates, drawMatrix, geometry, padded, untouched, videoBitrate, vp9Level } from "@/tools/video/transcode/choose";
 
 const bytes = (name: string) => new Uint8Array(readFileSync(`tests/fixtures/video/${name}`));
 const tracksOf = async (name: string) => {
@@ -104,6 +104,23 @@ describe("Encoder choices", () => {
     expect(untouched(geometry({ shownWidth: 160, shownHeight: 120, rotation: 0 }), 160, 120)).toBe(true);
     expect(untouched(geometry({ shownWidth: 160, shownHeight: 120, rotation: 0, flipV: true }), 160, 120)).toBe(false);
     expect(untouched(geometry({ shownWidth: 160, shownHeight: 90, rotation: 0 }), 120, 90)).toBe(false); // non-square pixels
+  });
+
+  it("fits the picture into a padded output, centred between black bars", () => {
+    // 160 × 120 into 9:16 at the same short side: 120 × 214, the picture 120 × 90 in the middle.
+    const g = geometry({ shownWidth: 160, shownHeight: 120, rotation: 0, pad: { width: 120, height: 213.3 } });
+    expect([g.width, g.height]).toEqual([120, 214]);
+    expect(g.place).toEqual({ x: 0, y: 62, width: 120, height: 90 });
+    expect(padded(g)).toBe(true);
+    expect(untouched(g, 160, 120)).toBe(false);
+    const m = drawMatrix(g);
+    expect(apply(m, 0, 0)).toEqual([0, 62]);
+    expect(apply(m, 160, 120)).toEqual([120, 152]);
+    // Bars at the sides for a wider target; a phone video is turned first.
+    const wide = geometry({ shownWidth: 160, shownHeight: 120, rotation: 90, pad: { width: 214, height: 120 } });
+    expect(wide.place).toEqual({ x: 62, y: 0, width: 90, height: 120 });
+    expect(apply(drawMatrix(wide), 0, 0)).toEqual([152, 0]);
+    expect(padded(geometry({ shownWidth: 160, shownHeight: 120, rotation: 0 }))).toBe(false);
   });
 });
 

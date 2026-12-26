@@ -107,6 +107,55 @@ test.describe("Re-encoding video", () => {
     expect(near(flipped.colours[0][grid.findIndex(([x, y]) => x === 50 && y === 60)], RED, 60)).toBe(true);
   });
 
+  test("Crop video keeps the typed area: the square shows up only once it moves into it", async ({ page }) => {
+    await page.goto("/en/tools/crop-video/");
+    await page.getByTestId("file-input").setInputFiles(fixture("video/clip-vp8-opus.webm"));
+    await expect(page.getByTestId("crop-frame")).toBeVisible();
+    await expect(page.getByTestId("transcode-run")).toBeDisabled();
+    // Keep the right half: width first, so the left offset fits.
+    await page.getByLabel("Width", { exact: true }).fill("80");
+    await page.getByLabel("Left", { exact: true }).fill("80");
+    await expect(page.getByTestId("crop-size")).toHaveText("The result will be 80 × 120.");
+    await expect(page.getByTestId("crop-frame")).toHaveAccessibleName("Crop area: 80 × 120 pixels at 80, 0");
+    await page.getByTestId("transcode-run").click();
+    const { path, name } = await downloadResult(page, "cropped.webm");
+    expect(name).toBe("clip-vp8-opus-cropped.webm");
+    const out = readFileSync(path);
+    expect((await info(out)).tracks[0]).toMatchObject({ width: 80, height: 120 });
+    // Half a second in, the square (x 37–67) is outside the kept half; near the end it is inside.
+    const seen = await look(page, out, "video/webm", [0.5, 1.8], [[44, 60], [70, 10]]);
+    expect([seen.width, seen.height]).toEqual([80, 120]);
+    expect(near(seen.colours[0][0], RED, 60)).toBe(true);
+    expect(near(seen.colours[1][0], [255, 255, 255], 60)).toBe(true);
+    expect(near(seen.colours[1][1], BLUE, 60)).toBe(true);
+  });
+
+  test("Change aspect ratio adds black bars for 9:16 or crops to a square", async ({ page }) => {
+    await page.goto("/en/tools/change-video-aspect-ratio/");
+    await page.getByTestId("file-input").setInputFiles(fixture("video/clip-vp9-opus.webm"));
+    await expect(page.getByTestId("aspect-ratio-tall")).toBeChecked();
+    await expect(page.getByTestId("aspect-mode-bars")).toBeChecked();
+    await expect(page.getByTestId("aspect-size")).toHaveText("The result will be 120 × 214.");
+    await page.getByTestId("transcode-run").click();
+    const tall = await downloadResult(page, "tall.webm");
+    expect(tall.name).toBe("clip-vp9-opus-9x16.webm");
+    const bars = await look(page, readFileSync(tall.path), "video/webm", [0.3], [[60, 10], [60, 107], [60, 204]]);
+    expect([bars.width, bars.height]).toEqual([120, 214]);
+    expect(near(bars.colours[0][0], [0, 0, 0], 30)).toBe(true);
+    expect(near(bars.colours[0][1], RED, 60)).toBe(true);
+    expect(near(bars.colours[0][2], [0, 0, 0], 30)).toBe(true);
+
+    await page.getByTestId("aspect-ratio-square").check();
+    await page.getByTestId("aspect-mode-crop").check();
+    await expect(page.getByTestId("aspect-size")).toHaveText("The result will be 120 × 120.");
+    await page.getByTestId("transcode-run").click();
+    const square = await downloadResult(page, "square.webm");
+    expect(square.name).toBe("clip-vp9-opus-1x1.webm");
+    const sq = await look(page, readFileSync(square.path), "video/webm", [1.5], [[60, 60]]);
+    expect([sq.width, sq.height]).toEqual([120, 120]);
+    expect(near(sq.colours[0][0], BLUE, 60)).toBe(true);
+  });
+
   test("WebM to MP4 makes H.264 and AAC where the browser can encode them", async ({ page }) => {
     await page.goto("/en/tools/webm-to-mp4/");
     const h264 = await canEncode(page, "avc1.42e00c");

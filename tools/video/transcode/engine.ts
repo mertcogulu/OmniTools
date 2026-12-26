@@ -10,7 +10,7 @@ import { readIso, readMkv, type Left, type Source } from "../remux/cross";
 import { demuxIso, RemuxError } from "../remux/iso-demux";
 import { demuxMkv } from "../remux/mkv";
 import { writeMkv, writeMp4, type Frame, type Track } from "../remux/tracks";
-import { candidates, drawMatrix, geometry, untouched, videoBitrate, type Crop, type Family, type Geometry, type Quality } from "./choose";
+import { candidates, drawMatrix, geometry, padded, untouched, videoBitrate, type Crop, type Family, type Geometry, type Quality } from "./choose";
 
 export type Target = "mp4" | "webm" | "mkv";
 
@@ -30,6 +30,8 @@ export interface TranscodeOptions {
   exact?: boolean;
   /** In the turned picture's pixels. */
   crop?: Crop | null;
+  /** An output size the picture is fitted into, centred, with black bars. */
+  pad?: { width: number; height: number } | null;
   flipH?: boolean;
   flipV?: boolean;
   /** Encode sound again unless it is AAC or MP3, so the MP4 plays everywhere. */
@@ -205,6 +207,7 @@ async function encodeVideo(read: ReadAt, t: Track, decoderConfig: VideoDecoderCo
   const ctx = canvas?.getContext("2d", { alpha: false }) ?? null;
   if (!direct && !ctx) throw new RemuxError("not_supported", "canvas");
   const m = drawMatrix(g);
+  const bars = padded(g);
   let lastKey = -Infinity;
   let done = 0;
   const decoder = new VideoDecoder({
@@ -216,6 +219,11 @@ async function encodeVideo(read: ReadAt, t: Track, decoderConfig: VideoDecoderCo
       }
       let out = frame;
       if (ctx && canvas) {
+        if (bars) {
+          ctx.setTransform(1, 0, 0, 1, 0, 0);
+          ctx.fillStyle = "#000";
+          ctx.fillRect(0, 0, g.width, g.height);
+        }
         ctx.setTransform(...m);
         ctx.imageSmoothingQuality = "high";
         ctx.drawImage(frame, 0, 0, g.shownWidth, g.shownHeight);
@@ -514,7 +522,7 @@ export async function transcode(file: Blob, o: TranscodeOptions, progress?: Prog
     const scale = Math.min(1, o.shortSide / Math.min(full.crop.width, full.crop.height));
     fit = { width: full.crop.width * scale, height: full.crop.height * scale };
   }
-  const g = geometry({ shownWidth, shownHeight, rotation, crop: o.crop, flipH: o.flipH, flipV: o.flipV, fit, exact: o.exact });
+  const g = geometry({ shownWidth, shownHeight, rotation, crop: o.crop, flipH: o.flipH, flipV: o.flipV, fit, exact: o.exact, pad: o.pad });
   const shown = video.frames.map((f) => f.pts).sort((a, b) => a - b);
   const span = shown.length > 1 ? shown[shown.length - 1] - shown[0] : 0;
   const step = median(shown.slice(1).map((v, i) => v - shown[i]).filter((d) => d > 0));
