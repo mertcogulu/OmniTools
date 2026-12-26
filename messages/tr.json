@@ -23065,6 +23065,77 @@
         },
         "suffix": "-kilitsiz"
       }
+    },
+    "redact-pdf-securely": {
+      "name": "PDF karartma",
+      "short": "PDF'teki metin ve görselleri yalnızca örtmeden, gerçekten silinecek biçimde karartın.",
+      "metaTitle": "PDF karartma — metni güvenle kapat, ücretsiz ve gizli",
+      "metaDescription": "Tarayıcınızda bir PDF'i karartın: kutular çizin veya bir sözcüğün tüm eşleşmelerini işaretleyin; altlarındaki içerik yalnızca gizlenmez, kalıcı olarak kaldırılır. Yükleme yok.",
+      "keywords": [
+        "pdf karartma",
+        "pdf metin karartma",
+        "pdf sansürleme",
+        "pdf'ten hassas bilgi silme",
+        "pdf redaksiyon"
+      ],
+      "howTo": [
+        "Bir PDF seçin.",
+        "Tüm eşleşmeleri işaretlemek için sözcük arayın veya kaldırılacak yerlere kutu çizin.",
+        "Karartmaları uygulayın ve yeni PDF'i indirin."
+      ],
+      "faq": [
+        {
+          "q": "PDF'im yükleniyor mu?",
+          "a": "Hayır. Sayfalar tarayıcınızda okunur, işlenir ve yeniden yazılır. Hiçbir şey bir sunucuya gönderilmez."
+        },
+        {
+          "q": "Neden yalnızca siyah bir dikdörtgen çizmiyorsunuz?",
+          "a": "Üste çizilen siyah bir şekil alttaki metni dosyada bırakır: metin hâlâ seçilebilir, kopyalanabilir veya çıkarılabilir. Burada karartma içeren her sayfa, kutuları düz siyaha boyanmış bir sayfa görüntüsüyle değiştirilir; böylece altlarında hiçbir şey kalmaz."
+        },
+        {
+          "q": "Belgenin geri kalanına ne olur?",
+          "a": "Karartma olmayan sayfalar seçilebilir metinleri ve web bağlantılarıyla olduğu gibi kopyalanır. Karartılan sayfalar görüntüye dönüşür, bu yüzden metinleri artık seçilemez veya aranamaz. Yer imleri, ekler, form alanları, yorumlar, belge içi bağlantılar, belge özellikleri ve meta veriler aktarılmaz, çünkü karartılan metni tekrar edebilir veya ona işaret edebilirler."
+        },
+        {
+          "q": "Arama her şeyi bulur mu?",
+          "a": "PDF'in metin olarak sakladığı metni, bir sözcük parçalara bölünmüş olsa da bulur. Taranmış sayfalar ve resimlerin içindeki metin görüntüdür, arama bunları göremez: onların üzerine elle kutu çizin ve sonucu paylaşmadan önce her sayfayı kontrol edin."
+        },
+        {
+          "q": "Hangi kaliteyi seçmeliyim?",
+          "a": "Standart (150 DPI) dosyaları küçük tutar ve ekranda okumak için yeterlidir. Yüksek (300 DPI) baskı için daha nettir ama daha büyük dosyalar oluşturur."
+        }
+      ],
+      "ui": {
+        "searchLabel": "Karartılacak metni bul",
+        "searchPlaceholder": "Bir ad, numara veya sözcük",
+        "markAll": "Tümünü işaretle",
+        "matchCase": "Büyük/küçük harf duyarlı",
+        "matches": "{pages} sayfada {count} eşleşme işaretlendi; aşağıda kontrol edin.",
+        "noMatches": "Metin bulunamadı. Taranmış sayfalar veya resimlerdeki metin aranamaz; bunun yerine kutu çizin.",
+        "previousPage": "Önceki sayfa",
+        "nextPage": "Sonraki sayfa",
+        "pageOf": "Sayfa {page} / {total}",
+        "wholePage": "Tüm sayfa",
+        "removeBox": "Kutuyu kaldır",
+        "clearPage": "Sayfayı temizle",
+        "drawHint": "Kutu çizmek için sayfa üzerinde sürükleyin. Kaldırmak için bir kutu seçin.",
+        "surfaceLabel": "Sayfa önizlemesi: karartma kutusu çizmek için sürükleyin",
+        "pagesWithBoxes": "Karartılacak sayfalar: {list}",
+        "noBoxesYet": "Henüz karartma yok.",
+        "quality": "Karartılan sayfaların görüntü kalitesi",
+        "qualities": {
+          "standard": "Standart (150 DPI)",
+          "high": "Yüksek (300 DPI)"
+        },
+        "note": "Kutulu sayfalar düz siyah alanlı görüntülere dönüşür; metinleri sonradan seçilemez. Yer imleri, ekler, form alanları, yorumlar ve meta veriler dışarıda bırakılır.",
+        "run": "Karartmaları uygula",
+        "working": "Karartılıyor… {done} / {total}",
+        "resultTitle": "PDF'iniz karartıldı",
+        "resultLine": "{total} sayfadan {count} tanesi karartıldı · {size}",
+        "resultNote": "Paylaşmadan önce dosyayı açın ve her sayfayı kontrol edin.",
+        "backToEditing": "Düzenlemeye dön",
+        "suffix": "-karartilmis"
+      }
     }
   }
 }

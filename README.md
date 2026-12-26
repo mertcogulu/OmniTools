@@ -127,10 +127,11 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **Repair PDF** | ✅ released |
 | **Password-protect PDF** | ✅ released |
 | **Unlock PDF** | ✅ released |
+| **Redact PDF** | ✅ released |
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **382** (PDF, PDF conversion, images, audio, office documents, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **118**.
+Released tools: **383** (PDF, PDF conversion, images, audio, office documents, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **117**.
 
 | Tool | What it does |
 |---|---|

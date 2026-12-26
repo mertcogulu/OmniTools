@@ -23065,6 +23065,77 @@
         },
         "suffix": "-unlocked"
       }
+    },
+    "redact-pdf-securely": {
+      "name": "Redact PDF",
+      "short": "Black out text and images in a PDF so they are really gone, not just covered.",
+      "metaTitle": "Redact PDF — black out text securely, free and private",
+      "metaDescription": "Redact a PDF in your browser: draw boxes or mark every match of a word, and the content under them is removed for good, not just hidden. No upload.",
+      "keywords": [
+        "redact pdf",
+        "black out pdf text",
+        "pdf redaction tool",
+        "remove sensitive information from pdf",
+        "censor pdf"
+      ],
+      "howTo": [
+        "Choose a PDF.",
+        "Search for words to mark every match, or draw boxes over what must go.",
+        "Apply the redactions and download the new PDF."
+      ],
+      "faq": [
+        {
+          "q": "Is my PDF uploaded?",
+          "a": "No. The pages are read, rendered and rewritten in your browser. Nothing is sent to a server."
+        },
+        {
+          "q": "Why not just draw a black rectangle?",
+          "a": "A black shape drawn on top leaves the text underneath in the file: it can still be selected, copied or extracted. Here every page with a redaction is replaced by an image of the page with the boxes painted solid black, so nothing under them survives."
+        },
+        {
+          "q": "What happens to the rest of the document?",
+          "a": "Pages without redactions are copied unchanged, with selectable text and their web links. Redacted pages become images, so their text can no longer be selected or searched. Bookmarks, attachments, form fields, comments, links inside the document, document properties and metadata are not carried over, because they can repeat or point to the redacted text."
+        },
+        {
+          "q": "Does search find everything?",
+          "a": "It finds text the PDF stores as text, also when a word is split into pieces. Scanned pages and text inside pictures are images, so search can't see them: draw boxes over those by hand, and check every page before you share the result."
+        },
+        {
+          "q": "Which quality should I choose?",
+          "a": "Standard (150 DPI) keeps files small and is fine for reading on screen. High (300 DPI) is sharper for printing but makes larger files."
+        }
+      ],
+      "ui": {
+        "searchLabel": "Find text to redact",
+        "searchPlaceholder": "A name, number or word",
+        "markAll": "Mark all",
+        "matchCase": "Match case",
+        "matches": "Marked {count} matches on {pages} pages; check them below.",
+        "noMatches": "No text found. Scanned pages or text in pictures can't be searched; draw boxes instead.",
+        "previousPage": "Previous page",
+        "nextPage": "Next page",
+        "pageOf": "Page {page} of {total}",
+        "wholePage": "Whole page",
+        "removeBox": "Remove box",
+        "clearPage": "Clear page",
+        "drawHint": "Drag on the page to draw a box. Select a box to remove it.",
+        "surfaceLabel": "Page preview: drag to draw a redaction box",
+        "pagesWithBoxes": "Pages to redact: {list}",
+        "noBoxesYet": "No redactions yet.",
+        "quality": "Image quality of redacted pages",
+        "qualities": {
+          "standard": "Standard (150 DPI)",
+          "high": "High (300 DPI)"
+        },
+        "note": "Pages with boxes become images with solid black areas; their text can't be selected afterwards. Bookmarks, attachments, form fields, comments and metadata are left out.",
+        "run": "Apply redactions",
+        "working": "Redacting… {done} of {total}",
+        "resultTitle": "Your PDF is redacted",
+        "resultLine": "{count} of {total} pages redacted · {size}",
+        "resultNote": "Open the file and check every page before you share it.",
+        "backToEditing": "Back to editing",
+        "suffix": "-redacted"
+      }
     }
   }
 }

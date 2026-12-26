@@ -1881,3 +1881,44 @@ and used only to open older files.
   their own copy for now). Engine labels avoid English words that appear inside translated
   sentences ("Canvas API", "Web Crypto API").
 
+## D-126 — Redact PDF by rasterising only the redacted pages (2026-12-25)
+
+**Tool:** T023 `redact-pdf-securely`. Own code in `tools/pdf/redact/`, no new dependency.
+
+- **What "secure" means here.** A black shape drawn over text leaves the text in the content
+  stream, so it can still be selected, copied or extracted. Removing glyphs from content streams
+  reliably needs a full content-stream rewriter (text, images, forms, clipping, Type 3 fonts), which
+  is easy to get subtly wrong. Instead, every page that has at least one box is rendered by PDF.js
+  at 150 or 300 DPI, the boxes are painted solid black on the canvas before encoding, and the page
+  is replaced by that JPEG at the exact shown page size in points. Nothing under a box survives,
+  whatever the page contained. Pages without boxes are copied unchanged with their text.
+- **Secure by construction.** The output is a new document (`PDFDocument.create`) with only the
+  pages copied in: bookmarks, named destinations, attachments, form fields, JavaScript, the Info
+  dictionary and XMP metadata of the original are not carried over, because any of them can repeat
+  the redacted text. The FAQ and the note before the button say so.
+- **Nothing rides along with a kept page.** `copyPages` copies everything a page references, so a
+  link on a kept page into a redacted page, or a resource dictionary shared by both, would have
+  brought the redacted page's content into the file (caught by the automated security review and
+  pinned by a unit test). Before copying: kept pages keep only an allowlist of entries (boxes,
+  rotation, contents, resources, group); their resources are pruned to the names their own content
+  mentions, recursively for forms, tiling patterns, soft-mask groups and Type 3 fonts (an unreadable
+  content stream keeps only fonts, colour spaces and graphics states); annotations are dropped
+  except links to web addresses, rebuilt from scratch; and the redacted source pages are emptied
+  of contents and resources, so anything that still points at one carries nothing.
+- **Search and mark.** `PdfJsDocument.textItems` returns each text piece with its box on the shown
+  page (after /Rotate), from a quarter of the font size below the baseline to a full size above it.
+  A match can span pieces and line breaks; whitespace in the query matches any whitespace. Case
+  folding keeps every character one character long, with Turkish dotted and dotless i treated as
+  the same letter. Where in a piece the match starts is taken from character widths measured with
+  canvas `measureText` in the piece's generic family, scaled to the piece's real width, plus 12%
+  of the font size padding per side. An equal share per character was tried first and left part
+  of a letter uncovered in the visual check ("Kiraci: Ayse": narrow letters before the match), so
+  it is only the fallback. Vertical text marks the whole piece.
+- The search cannot see scanned pages or text inside pictures; the empty-result message and the
+  FAQ point to drawing boxes by hand, and the result card asks to check every page before sharing.
+- `PdfJsDocument.renderImage` gained an optional paint callback and returns the page size in points
+  (`widthPt`, `heightPt`) as optional fields, so existing callers are unchanged.
+- Independent check: the e2e reads the output with PDF.js (redacted pages have no text, others keep
+  theirs, no title), and the visual check confirmed the names and the ID number appear nowhere in
+  the file, raw or inflated.
+
