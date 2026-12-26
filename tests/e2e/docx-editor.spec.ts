@@ -1,0 +1,192 @@
+import { readFileSync } from "node:fs";
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test, type Page } from "@playwright/test";
+import { docxToText, readDocx, type Paragraph, type Table } from "../../tools/office/docx";
+import { writeDocx } from "../../tools/office/docx-writer";
+import { readOdt } from "../../tools/office/odt";
+import { assertNoFileUpload, downloadResult, recordRequests } from "./helpers";
+
+const DOCX_MIME = "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+// 2×1 PNG.
+const PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAIAAAABCAIAAAB7QOjdAAAADUlEQVR4nGP4zwAE/wEHAAH/4iOeWQAAAABJRU5ErkJggg==", "base64");
+
+async function paste(page: Page, html: string, text: string) {
+  await page.getByTestId("doc-editor").evaluate(
+    (el, [h, t]) => {
+      const data = new DataTransfer();
+      data.setData("text/html", h!);
+      data.setData("text/plain", t!);
+      el.dispatchEvent(new ClipboardEvent("paste", { clipboardData: data, bubbles: true, cancelable: true }));
+    },
+    [html, text],
+  );
+}
+/** A run's text and the formatting it has, without the keys a reader sets to false. */
+const runs = (p: Paragraph) => p.runs.map((r) => Object.fromEntries(Object.entries(r).filter(([k, v]) => v || k === "text")));
+const paragraphs = (blocks: (Paragraph | Table)[]) => blocks.filter((b): b is Paragraph => b.type === "p" && b.runs.length > 0);
+
+test.describe("Document editor", () => {
+  test("typing and formatting a document, then saving a DOCX that keeps it, uploading nothing", async ({ page, baseURL }) => {
+    const requests = recordRequests(page);
+    await page.goto("/en/tools/docx-visual-editor/");
+    const editor = page.getByTestId("doc-editor");
+    await editor.click();
+    await page.getByTestId("doc-style").selectOption("h1");
+    await page.keyboard.type("Report");
+    await page.keyboard.press("Enter");
+    await expect(page.getByTestId("doc-style")).toHaveValue("p");
+    await page.keyboard.type("Plain and ");
+    await page.getByTestId("doc-bold").click();
+    await expect(page.getByTestId("doc-bold")).toHaveAttribute("aria-pressed", "true");
+    await page.keyboard.type("bold");
+    await page.getByTestId("doc-bold").click();
+    await page.keyboard.type(" text.");
+    await page.keyboard.press("Enter");
+    await page.getByTestId("doc-bullets").click();
+    await page.keyboard.type("One");
+    await page.keyboard.press("Enter");
+    await page.keyboard.type("Two");
+    await page.keyboard.press("Enter");
+    await page.keyboard.press("Enter");
+    await page.keyboard.type("Visit ");
+    await page.getByTestId("doc-link").click();
+    await page.getByTestId("doc-link-url").fill("javascript:alert(1)");
+    await page.getByTestId("doc-link-apply").click();
+    await expect(page.getByTestId("doc-link-error")).toHaveText("Enter a web address (https://\u2026) or an email address.");
+    await page.getByTestId("doc-link-url").fill("example.com");
+    await page.getByTestId("doc-link-url").press("Enter");
+    await expect(editor.locator("a")).toHaveAttribute("href", "https://example.com");
+
+    await page.getByTestId("doc-table").click();
+    await page.getByTestId("doc-table-rows").fill("2");
+    await page.getByTestId("doc-table-cols").fill("2");
+    await page.getByTestId("doc-table-insert").click();
+    await expect(editor.locator("td")).toHaveCount(4);
+    await editor.locator("td").nth(0).click();
+    await page.keyboard.type("Name");
+    await editor.locator("td").nth(1).click();
+    await page.keyboard.type("Value");
+    await page.getByTestId("doc-addRow").click();
+    await expect(editor.locator("tr")).toHaveCount(3);
+    await expect(page.getByTestId("doc-stats")).toHaveText("12 words \u00b7 66 characters");
+
+    const { path, name } = await downloadResult(page, "document.docx");
+    expect(name).toBe("document.docx");
+    const doc = readDocx(new Uint8Array(readFileSync(path)));
+    const paras = paragraphs(doc.blocks);
+    expect(paras[0]).toMatchObject({ heading: 1, runs: [{ text: "Report" }] });
+    expect(runs(paras[1]!)).toEqual([{ text: "Plain and " }, { text: "bold", bold: true }, { text: " text." }]);
+    expect(paras.slice(2, 4).map((p) => [p.list?.ordered, p.runs.map((r) => r.text).join("")])).toEqual([
+      [false, "One"],
+      [false, "Two"],
+    ]);
+    expect(runs(paras[4]!)).toEqual([{ text: "Visit " }, { text: "https://example.com", href: "https://example.com" }]);
+    const table = doc.blocks.find((b): b is Table => b.type === "table")!;
+    expect(table.rows.map((r) => r.cells.map((c) => paragraphs(c.blocks).map((p) => p.runs[0]!.text).join("")))).toEqual([
+      ["Name", "Value"],
+      ["", ""],
+      ["", ""],
+    ]);
+    assertNoFileUpload(requests, new URL(baseURL!).origin);
+  });
+
+  test("opens a DOCX with a picture, then saves it as ODT and as a web page", async ({ page }) => {
+    const docx = Buffer.from(
+      writeDocx(
+        [
+          { type: "p", heading: 2, runs: [{ text: "Quarterly notes" }] },
+          { type: "p", heading: 0, align: "center", runs: [{ text: "Centred " }, { text: "italic", italic: true }, { text: "", image: { path: "chart", alt: "Chart" } }] },
+          { type: "p", heading: 0, list: { ordered: true, level: 0, numId: "1" }, runs: [{ text: "First" }] },
+          { type: "p", heading: 0, list: { ordered: true, level: 1, numId: "1" }, runs: [{ text: "Nested" }] },
+        ],
+        new Map([["chart", new Uint8Array(PNG)]]),
+        { font: "Arial", size: 11, title: "Notes 2026" },
+      ),
+    );
+    await page.goto("/en/tools/docx-visual-editor/");
+    await page.getByTestId("file-input").setInputFiles({ name: "notes.docx", mimeType: DOCX_MIME, buffer: docx });
+    await expect(page.getByTestId("doc-opened")).toHaveText("notes.docx opened.");
+    const editor = page.getByTestId("doc-editor");
+    await expect(editor.locator("h2")).toHaveText("Quarterly notes");
+    await expect(editor.locator("p").first()).toHaveAttribute("style", "text-align: center");
+    await expect(editor.locator("img")).toHaveAttribute("alt", "Chart");
+    await expect(editor.locator("ol ol li")).toHaveText("Nested");
+    await expect(page.getByTestId("doc-title")).toHaveValue("Notes 2026");
+
+    // Add to the end of the heading, then save as ODT.
+    await editor.locator("h2").click();
+    await editor.locator("h2").evaluate((h) => {
+      const range = document.createRange();
+      range.selectNodeContents(h);
+      range.collapse(false);
+      document.getSelection()!.removeAllRanges();
+      document.getSelection()!.addRange(range);
+    });
+    await page.keyboard.type(" (draft)");
+    await page.getByTestId("doc-format").selectOption("odt");
+    const odt = await downloadResult(page, "notes.odt");
+    expect(odt.name).toBe("notes.odt");
+    const back = readOdt(new Uint8Array(readFileSync(odt.path)));
+    expect(back.title).toBe("Notes 2026");
+    expect(docxToText(back, { listMarkers: true })).toBe("Quarterly notes (draft)\nCentred italic\n1. First\n  1. Nested\n");
+    expect(back.media).toHaveLength(1);
+
+    await page.getByTestId("doc-format").selectOption("html");
+    const html = await downloadResult(page, "notes.html");
+    expect(html.name).toBe("notes.html");
+    const page2 = readFileSync(html.path, "utf8");
+    expect(page2).toContain("<title>Notes 2026</title>");
+    expect(page2).toContain("<h2>Quarterly notes (draft)</h2>");
+    expect(page2).toContain('<p style="text-align: center">Centred <i>italic</i><img src="data:image/png;base64,');
+    expect(page2).toContain("<ol><li>First<ol><li>Nested</li></ol></li></ol>");
+  });
+
+  test("Turkish page: pasting from a word processor keeps the structure and drops the rest, then saves text", async ({ page }) => {
+    await page.goto("/tr/tools/docx-visual-editor/");
+    const editor = page.getByTestId("doc-editor");
+    await editor.click();
+    await paste(
+      page,
+      '<html><head><style>.x{color:red}</style></head><body><h1 class="MsoTitle" style="color:red">Toplantı notları</h1><p style="font-family:Calibri" onclick="alert(1)">Katılımcılar: <b>Ayşe</b> ve <i>Mehmet</i>.</p><ol><li>Bütçe</li><li>Takvim</li></ol><script>alert(1)</script><p><a href="javascript:alert(1)">tehlikeli</a> <a href="https://example.com/rapor">rapor</a></p></body></html>',
+      "Toplantı notları",
+    );
+    await expect(editor.locator("h1")).toHaveText("Toplantı notları");
+    const html = await editor.innerHTML();
+    expect(html).not.toMatch(/style=|class=|onclick|script|javascript/);
+    await expect(editor.locator("a")).toHaveCount(1);
+    await expect(editor.locator("ol li")).toHaveCount(2);
+    await expect(page.getByTestId("doc-stats")).toHaveText("10 kelime \u00b7 71 karakter");
+
+    // Undo removes the paste.
+    await page.getByTestId("doc-undo").click();
+    await expect(editor.locator("h1")).toHaveCount(0);
+    await page.getByTestId("doc-redo").click();
+    await expect(editor.locator("h1")).toHaveText("Toplantı notları");
+
+    await page.getByTestId("doc-format").selectOption("txt");
+    const { path, name } = await downloadResult(page, "belge.txt");
+    expect(name).toBe("belge.txt");
+    expect(readFileSync(path, "utf8")).toBe("Toplantı notları\nKatılımcılar: Ayşe ve Mehmet.\n1. Bütçe\n2. Takvim\ntehlikeli rapor\n");
+  });
+
+  test("is accessible while a document is being edited", async ({ page }) => {
+    await page.goto("/en/tools/docx-visual-editor/");
+    await page.getByTestId("doc-editor").click();
+    await page.keyboard.type("Hello");
+    await page.getByTestId("doc-table").click();
+    await page.getByTestId("doc-table-insert").click();
+    await page.getByTestId("doc-editor").locator("td").first().click();
+    await expect(page.getByTestId("doc-addRow")).toBeVisible();
+    await page.getByTestId("doc-link").click();
+    const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+    expect(results.violations).toEqual([]);
+  });
+
+  test("refuses files that aren't documents", async ({ page }) => {
+    await page.goto("/en/tools/docx-visual-editor/");
+    await page.getByTestId("file-input").setInputFiles({ name: "broken.docx", mimeType: DOCX_MIME, buffer: Buffer.from([0x50, 0x4b, 3, 4, 0, 0, 0, 0, 0, 0]) });
+    await expect(page.getByTestId("doc-error")).toContainText("broken.docx");
+    await page.getByTestId("file-input").setInputFiles({ name: "image.png", mimeType: "image/png", buffer: PNG });
+    await expect(page.getByTestId("doc-error")).toHaveText("image.png isn't a document this editor can open (DOCX, ODT, DOC, RTF, HTML, Markdown or text).");
+  });
+});

@@ -22380,6 +22380,114 @@
         "err_corrupt": "Çalışma kitabı okunamadı. Hasarlı olabilir."
       }
     },
+    "docx-visual-editor": {
+      "name": "Belge düzenleyici",
+      "short": "Tarayıcınızda Word belgesi yazın ve düzenleyin: DOCX, ODT, DOC, RTF veya Markdown açın ya da boş başlayın.",
+      "metaTitle": "Belge düzenleyici — Word (DOCX) ve ODT dosyalarını çevrim içi düzenleyin, ücretsiz ve gizli",
+      "metaDescription": "Tarayıcınızda başlıklar, kalın ve italik yazı, listeler, bağlantılar, tablolar ve resimlerle belge yazıp düzenleyin; DOCX, ODT, HTML veya metin olarak kaydedin. DOCX, ODT, DOC, RTF ve Markdown açar. Yükleme yok, üyelik yok.",
+      "keywords": [
+        "docx düzenleyici",
+        "word belgesi düzenleme online",
+        "online word editörü",
+        "ücretsiz docx düzenle",
+        "odt düzenleyici"
+      ],
+      "howTo": [
+        "Boş sayfaya yazmaya başlayın ya da bir DOCX, ODT, DOC, RTF, HTML, Markdown veya metin dosyası açın.",
+        "Yazın ve biçimlendirin: başlıklar, kalın, italik, listeler, bağlantılar, tablolar ve resimler; geri alma da var.",
+        "Biçimi, yazı tipini ve boyutunu seçip belgeyi indirin."
+      ],
+      "faq": [
+        {
+          "q": "Belgem yükleniyor mu?",
+          "a": "Hayır. Dosyalar tarayıcınızda açılır, düzenlenir ve kaydedilir. Hiçbir şey sunucuya gönderilmez; sayfa yüklendikten sonra çevrim dışı da çalışır."
+        },
+        {
+          "q": "Düzenleyicide neler yapabilirim?",
+          "a": "Başlıklar, normal metin, alıntılar ve kod blokları; kalın, italik, altı çizili, üstü çizili, üst simge ve alt simge; bağlantılar; girintili düzeyleriyle madde işaretli ve numaralı listeler; hizalama; satır ve sütun ekleyip silebileceğiniz tablolar; eklediğiniz, yapıştırdığınız veya sürüklediğiniz resimler."
+        },
+        {
+          "q": "Açtığım dosyalardan neler korunur?",
+          "a": "Metin, başlıklar, kalın, italik ve diğer yazı biçimleri, bağlantılar, listeler, hizalama, tablolar ve PNG, JPEG veya GIF resimler. Yazı tipleri, renkler, boyutlar, üst ve alt bilgiler, dipnotlar, yorumlar, izlenen değişiklikler, metin kutuları ve sayfa düzeni gösterilmez ve kaydedilmez; bunlara ihtiyacınız varsa özgün dosyayı saklayın."
+        },
+        {
+          "q": "Hangi biçimlerde kaydedebilirim?",
+          "a": "Word (.docx) ve OpenDocument (.odt): Word, LibreOffice, Pages ve Google Dokümanlar açar; seçtiğiniz yazı tipi ve boyutla kaydedilir. Ayrıca resimleri içinde bir web sayfası (.html) veya düz metin (.txt)."
+        },
+        {
+          "q": "Word'den veya bir web sayfasından yapıştırabilir miyim?",
+          "a": "Evet. Yapıştırılan metin başlıklarını, biçimlerini, listelerini, bağlantılarını, tablolarını ve resimlerini korur; belgenin tutamadığı her şey (renkler, yazı tipleri, betikler) dışarıda kalır, böylece sayfa kaydedilecek olanı gösterir."
+        },
+        {
+          "q": "Sayfayı kapatırsam çalışmam kaydedilir mi?",
+          "a": "Hayır. Tarayıcıda hiçbir şey saklanmaz; ayrılmadan önce belgeyi indirin. Kaydedilmemiş değişiklikler varken sayfa kapanmadan önce sorar."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Bir belge açın: dosyayı buraya bırakın",
+        "addFile": "Dosya aç",
+        "hint": "DOCX, ODT, DOC, RTF, HTML, Markdown veya metin, en fazla 50 MB. Ya da doğrudan aşağıdaki boş sayfaya yazın.",
+        "opened": "{name} açıldı.",
+        "err_wrong_format": "{name} bu düzenleyicinin açabildiği bir belge değil (DOCX, ODT, DOC, RTF, HTML, Markdown veya metin).",
+        "err_corrupt": "{name} okunamadı: dosya bozuk görünüyor.",
+        "err_encrypted": "{name} parolayla korunuyor. Parolayı Word'de veya LibreOffice'te kaldırıp yeniden açın.",
+        "toolbar": "Biçimlendirme",
+        "undo": "Geri al",
+        "redo": "Yinele",
+        "style": "Paragraf stili",
+        "styleNormal": "Normal metin",
+        "styleH1": "Başlık 1",
+        "styleH2": "Başlık 2",
+        "styleH3": "Başlık 3",
+        "styleQuote": "Alıntı",
+        "styleCode": "Kod",
+        "bold": "Kalın",
+        "italic": "İtalik",
+        "underline": "Altı çizili",
+        "strike": "Üstü çizili",
+        "superscript": "Üst simge",
+        "subscript": "Alt simge",
+        "link": "Bağlantı",
+        "clearFormat": "Biçimlendirmeyi temizle",
+        "bullets": "Madde işaretli liste",
+        "numbers": "Numaralı liste",
+        "outdent": "Girintiyi azalt",
+        "indent": "Girintiyi artır",
+        "alignLeft": "Sola hizala",
+        "alignCenter": "Ortala",
+        "alignRight": "Sağa hizala",
+        "alignJustify": "İki yana yasla",
+        "table": "Tablo ekle",
+        "image": "Resim ekle",
+        "tableTools": "Tablo",
+        "addRow": "Satır ekle",
+        "addCol": "Sütun ekle",
+        "delRow": "Satırı sil",
+        "delCol": "Sütunu sil",
+        "linkUrl": "Web veya e-posta adresi",
+        "linkApply": "Uygula",
+        "linkRemove": "Bağlantıyı kaldır",
+        "linkInvalid": "Bir web adresi (https://…) veya e-posta adresi girin.",
+        "rows": "Satır",
+        "cols": "Sütun",
+        "tableInsert": "Ekle",
+        "editor": "Belge",
+        "stats": "{words} kelime · {characters} karakter",
+        "keys": "Ctrl+B, Ctrl+I ve Ctrl+U metni biçimlendirir, Ctrl+K bağlantı ekler, Ctrl+Z geri alır, Tab liste öğesini girintiler. Resimler sayfaya yapıştırılabilir veya sürüklenebilir.",
+        "docTitle": "Belge başlığı (isteğe bağlı)",
+        "saveAs": "Farklı kaydet",
+        "fmtDocx": "Word belgesi (.docx)",
+        "fmtOdt": "OpenDocument metni (.odt)",
+        "fmtHtml": "Web sayfası (.html)",
+        "fmtTxt": "Düz metin (.txt)",
+        "font": "Yazı tipi",
+        "size": "Yazı boyutu",
+        "points": "{size} pt",
+        "download": "İndir",
+        "note": "Sayfa, dosyanın içereceğini gösterir: tüm belge için tek yazı tipi ve boyut; renkler, üst ve alt bilgiler, dipnotlar ve yorumlar olmadan.",
+        "defaultName": "belge"
+      }
+    },
     "spreadsheet-editor": {
       "name": "Hesap tablosu düzenleyici",
       "short": "Tarayıcınızda formüllerle hesap tablosu düzenleyin: XLSX, XLS, ODS veya CSV açın ya da boş başlayın.",

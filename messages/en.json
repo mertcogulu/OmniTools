@@ -22380,6 +22380,114 @@
         "err_corrupt": "The workbook could not be read. It may be damaged."
       }
     },
+    "docx-visual-editor": {
+      "name": "Document editor",
+      "short": "Write and edit Word documents in your browser: open DOCX, ODT, DOC, RTF or Markdown, or start blank.",
+      "metaTitle": "Document editor — edit Word (DOCX) and ODT files online, free and private",
+      "metaDescription": "Write and edit documents in your browser with headings, bold and italic, lists, links, tables and pictures, then save as DOCX, ODT, HTML or text. Opens DOCX, ODT, DOC, RTF and Markdown. No upload, no sign-up.",
+      "keywords": [
+        "docx editor",
+        "edit word document online",
+        "online word editor",
+        "edit docx file free",
+        "odt editor online"
+      ],
+      "howTo": [
+        "Start typing on the empty page, or open a DOCX, ODT, DOC, RTF, HTML, Markdown or text file.",
+        "Write and format: headings, bold, italic, lists, links, tables and pictures, with undo.",
+        "Choose a format, font and size, and download the document."
+      ],
+      "faq": [
+        {
+          "q": "Is my document uploaded?",
+          "a": "No. Files are opened, edited and saved in your browser. Nothing is sent to a server, and the page keeps working offline once loaded."
+        },
+        {
+          "q": "What can I do in the editor?",
+          "a": "Headings, normal text, quotes and code blocks; bold, italic, underline, strikethrough, superscript and subscript; links; bulleted and numbered lists with indented levels; alignment; tables with rows and columns you can add or remove; and pictures you insert, paste or drop."
+        },
+        {
+          "q": "What is kept from the files I open?",
+          "a": "Text, headings, bold, italic and the other text styles, links, lists, alignment, tables and PNG, JPEG or GIF pictures. Fonts, colours, sizes, headers and footers, footnotes, comments, tracked changes, text boxes and page layout are not shown and are not saved, so keep the original if you need them."
+        },
+        {
+          "q": "Which formats can I save?",
+          "a": "Word (.docx) and OpenDocument (.odt), which Word, LibreOffice, Pages and Google Docs open, with the font and size you choose; a web page (.html) with pictures inside it; or plain text (.txt)."
+        },
+        {
+          "q": "Can I paste from Word or a web page?",
+          "a": "Yes. Pasted text keeps its headings, styles, lists, links, tables and pictures, and everything the document can't hold (colours, fonts, scripts) is left out, so the page shows what will be saved."
+        },
+        {
+          "q": "Is my work saved if I close the page?",
+          "a": "No. Nothing is stored in the browser, so download the document before you leave; the page asks before closing while there are unsaved changes."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Open a document: drop a file here",
+        "addFile": "Open file",
+        "hint": "DOCX, ODT, DOC, RTF, HTML, Markdown or text, up to 50 MB. Or type straight onto the empty page below.",
+        "opened": "{name} opened.",
+        "err_wrong_format": "{name} isn't a document this editor can open (DOCX, ODT, DOC, RTF, HTML, Markdown or text).",
+        "err_corrupt": "{name} could not be read: the file seems damaged.",
+        "err_encrypted": "{name} is password-protected. Remove the password in Word or LibreOffice and open it again.",
+        "toolbar": "Formatting",
+        "undo": "Undo",
+        "redo": "Redo",
+        "style": "Paragraph style",
+        "styleNormal": "Normal text",
+        "styleH1": "Heading 1",
+        "styleH2": "Heading 2",
+        "styleH3": "Heading 3",
+        "styleQuote": "Quote",
+        "styleCode": "Code",
+        "bold": "Bold",
+        "italic": "Italic",
+        "underline": "Underline",
+        "strike": "Strikethrough",
+        "superscript": "Superscript",
+        "subscript": "Subscript",
+        "link": "Link",
+        "clearFormat": "Clear formatting",
+        "bullets": "Bulleted list",
+        "numbers": "Numbered list",
+        "outdent": "Decrease indent",
+        "indent": "Increase indent",
+        "alignLeft": "Align left",
+        "alignCenter": "Centre",
+        "alignRight": "Align right",
+        "alignJustify": "Justify",
+        "table": "Insert table",
+        "image": "Insert picture",
+        "tableTools": "Table",
+        "addRow": "Add row",
+        "addCol": "Add column",
+        "delRow": "Delete row",
+        "delCol": "Delete column",
+        "linkUrl": "Web or email address",
+        "linkApply": "Apply",
+        "linkRemove": "Remove link",
+        "linkInvalid": "Enter a web address (https://…) or an email address.",
+        "rows": "Rows",
+        "cols": "Columns",
+        "tableInsert": "Insert",
+        "editor": "Document",
+        "stats": "{words} words · {characters} characters",
+        "keys": "Ctrl+B, Ctrl+I and Ctrl+U format text, Ctrl+K adds a link, Ctrl+Z undoes, and Tab indents a list item. Pictures can be pasted or dropped onto the page.",
+        "docTitle": "Document title (optional)",
+        "saveAs": "Save as",
+        "fmtDocx": "Word document (.docx)",
+        "fmtOdt": "OpenDocument text (.odt)",
+        "fmtHtml": "Web page (.html)",
+        "fmtTxt": "Plain text (.txt)",
+        "font": "Font",
+        "size": "Text size",
+        "points": "{size} pt",
+        "download": "Download",
+        "note": "The page shows what the file will hold: one font and size for the whole document, without colours, headers and footers, footnotes or comments.",
+        "defaultName": "document"
+      }
+    },
     "spreadsheet-editor": {
       "name": "Spreadsheet editor",
       "short": "Edit spreadsheets with formulas in your browser: open XLSX, XLS, ODS or CSV, or start blank.",

@@ -3001,3 +3001,30 @@ blank sheet is ready when the page opens; XLSX, XLS, ODS, CSV and TSV files open
   forced text. The browser tests type a small table with formulas and save it as XLSX, open an
   XLSX with formulas and an unknown function, insert a row, undo and redo and save CSV, and on the
   Turkish page paste cells, copy a formula, add and rename sheets and save ODS.
+
+## D-159 — Document editor on the shared document model (2026-12-26)
+
+- **What.** T196, a DOCX editor in the browser (`docx-visual-editor`): headings, quote and code
+  paragraphs, bold, italic, underline, strikethrough, superscript, subscript, links, nested
+  bulleted and numbered lists, alignment, tables and pictures. It opens DOCX, ODT, DOC, RTF, HTML,
+  Markdown and text, and saves DOCX, ODT, HTML or text. No new dependency.
+- **How.** The page is a `contenteditable` area that uses the browser's own editing commands, so
+  typing, selection, spelling, input methods and undo behave as in any text field on the
+  platform. It never holds anything the file can't: documents are drawn from the shared document
+  model (`blocksToEditorHtml`), pasted and dropped HTML is converted to that model and drawn again
+  (`cleanHtml`), and saving reads the page back through the HTML-to-DOCX converter
+  (`editorHtmlToModel`) into the same DOCX and ODT writers the converters use. Styles, classes,
+  scripts, event attributes and links other than http, https and mailto never reach the page.
+- **Pictures.** PNG, JPEG and GIF are kept as they are; other pictures that are inserted are
+  redrawn as PNG. Pictures in other formats inside opened files (EMF, WMF) are left out.
+- Not done: fonts, colours and sizes per run (one font and size for the whole document, chosen
+  when saving), headers and footers, footnotes, comments, tracked changes, text boxes, page
+  size and margins, images resized on the page. The FAQ and the note under the editor say what is
+  kept. Nothing is stored in the browser; the page asks before closing while there are unsaved
+  changes.
+- Checks: unit tests of the model-to-page round trip (a second pass changes nothing), of what
+  browsers produce while editing (indented lists beside their parent, aligned blocks), of pasted
+  HTML cleaning and of opening each format, also with the wrong extension. The browser tests
+  type and format a document with a list, a link and a table and save DOCX (read back with the
+  DOCX reader), open a DOCX and save ODT and HTML, paste HTML from a word processor on the Turkish
+  page, check accessibility and refuse files that aren't documents.
