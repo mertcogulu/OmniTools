@@ -22579,6 +22579,113 @@
         "defaultName": "hesap-tablosu"
       }
     },
+    "presentation-editor": {
+      "name": "Sunu düzenleyici",
+      "short": "Slaytları tarayıcınızda düzenleyin: PPTX, ODP veya PPT açın ya da yeni bir sunu başlatın; PPTX veya ODP olarak kaydedin.",
+      "metaTitle": "Sunu düzenleyici — PowerPoint (PPTX) ve ODP slaytlarını çevrim içi düzenleyin, ücretsiz ve gizli",
+      "metaDescription": "Sunuları tarayıcınızda düzenleyin: metni yerinde değiştirin, şekilleri ve resimleri taşıyıp boyutlandırın, slayt ekleyin, kopyalayın, sıralayın ve gizleyin, konuşmacı notları yazın; PPTX veya ODP olarak kaydedin. PPTX, ODP ve PPT açar. Yükleme yok, üyelik yok.",
+      "keywords": [
+        "sunu düzenleyici",
+        "pptx düzenleme online",
+        "online powerpoint editörü",
+        "ücretsiz slayt düzenle",
+        "odp düzenleyici"
+      ],
+      "howTo": [
+        "Bir PPTX, ODP veya PPT dosyası açın ya da gösterilen yeni sunuyla başlayın.",
+        "Yazmak için bir metin kutusuna tıklayın; şekilleri ve resimleri sürükleyerek taşıyın, tutamaçlarıyla boyutlandırın; slayt ekleyin, kopyalayın, sıralayın veya gizleyin.",
+        "PPTX veya ODP'yi seçip sunuyu indirin."
+      ],
+      "faq": [
+        {
+          "q": "Sunum yükleniyor mu?",
+          "a": "Hayır. Dosyalar tarayıcınızda açılır, düzenlenir ve kaydedilir. Hiçbir şey sunucuya gönderilmez; sayfa yüklendikten sonra çevrim dışı da çalışır."
+        },
+        {
+          "q": "Neleri düzenleyebilirim?",
+          "a": "Metin kutularındaki ve şekillerdeki metni (kalın, italik, altı çizili, renk, boyut, hizalama, madde işaretleri ve numaralandırmayla), her şeklin, resmin, çizginin ve tablonun konumunu, boyutunu ve sırasını, yeni metin kutularını, resimleri, dikdörtgenleri ve elipsleri, konuşmacı notlarını ve slaytların kendisini: ekleme, kopyalama, taşıma, gizleme ve silme."
+        },
+        {
+          "q": "Açtığım dosyalardan neler korunur?",
+          "a": "Slaytların gösterdikleri: yazı tipleri, boyutları ve renkleriyle metin, şekiller, resimler, çizgiler, tablolar, arka planlar, notlar ve gizli slaytlar; asıl slaydın ve düzenin yerleştirdiği yerde; asıl slayttaki logo gibi şekiller her slaydın parçası olur. Animasyonlar, geçişler, grafikler, video ve ses ile asıl slayt ve düzenlerin kendisi korunmaz; bunlara ihtiyacınız varsa özgün dosyayı saklayın."
+        },
+        {
+          "q": "Hangi biçimlerde kaydedebilirim?",
+          "a": "PowerPoint (.pptx) ve OpenDocument (.odp): PowerPoint, Keynote, LibreOffice Impress ve Google Slaytlar açar."
+        },
+        {
+          "q": "Tablolardaki metni düzenleyebilir miyim?",
+          "a": "Henüz değil: tablolar taşınabilir, boyutlandırılabilir, öne veya arkaya alınabilir ve silinebilir; metinleri olduğu gibi korunur."
+        },
+        {
+          "q": "Sayfayı kapatırsam çalışmam kaydedilir mi?",
+          "a": "Hayır. Tarayıcıda hiçbir şey saklanmaz; ayrılmadan önce sunuyu indirin. Kaydedilmemiş değişiklikler varken sayfa kapanmadan önce sorar."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Bir sunu açın: dosyayı buraya bırakın",
+        "addFile": "Dosya aç",
+        "hint": "PPTX, ODP veya PPT, en fazla 200 MB. Ya da aşağıdaki yeni sunuyu düzenleyin.",
+        "opened": "{name} açıldı: {slides} slayt.",
+        "err_wrong_format": "{name} bu düzenleyicinin açabildiği bir sunu değil (PPTX, ODP veya PPT).",
+        "err_corrupt": "{name} okunamadı: dosya bozuk görünüyor.",
+        "err_encrypted": "{name} parolayla korunuyor. Parolayı PowerPoint'te veya LibreOffice'te kaldırıp yeniden açın.",
+        "toolbar": "Slaytlar ve şekiller",
+        "undo": "Geri al",
+        "redo": "Yinele",
+        "newSlide": "Yeni slayt",
+        "layoutContent": "Başlık ve içerik",
+        "layoutTitle": "Başlık slaydı",
+        "layoutBlank": "Boş",
+        "duplicateSlide": "Slaydı çoğalt",
+        "moveUp": "Slaydı yukarı taşı",
+        "moveDown": "Slaydı aşağı taşı",
+        "hideSlide": "Slaydı slayt gösterisinde gizle",
+        "deleteSlide": "Slaydı sil",
+        "addText": "Metin kutusu ekle",
+        "addPicture": "Resim ekle",
+        "addRect": "Dikdörtgen ekle",
+        "addEllipse": "Elips ekle",
+        "bringForward": "Öne getir",
+        "sendBackward": "Arkaya gönder",
+        "deleteShape": "Şekli sil",
+        "textTools": "Metin",
+        "smaller": "Daha küçük metin",
+        "bigger": "Daha büyük metin",
+        "points": "{size} pt",
+        "bold": "Kalın",
+        "italic": "İtalik",
+        "underline": "Altı çizili",
+        "color": "Metin rengi",
+        "align_l": "Sola hizala",
+        "align_ctr": "Ortala",
+        "align_r": "Sağa hizala",
+        "bullets": "Madde işaretleri",
+        "numbers": "Numaralandırma",
+        "slides": "Slaytlar",
+        "slideN": "Slayt {n}",
+        "slideHidden": "Slayt {n} (gizli)",
+        "shapeTitle": "Başlık: {text}",
+        "shapeText": "Metin kutusu: {text}",
+        "shapeShape": "Şekil: {text}",
+        "shapePicture": "Resim: {name}",
+        "shapeTable": "Tablo",
+        "shapeLine": "Çizgi",
+        "empty": "boş",
+        "promptTitle": "Başlık eklemek için tıklayın",
+        "promptText": "Metin eklemek için tıklayın",
+        "editText": "Slayt metni",
+        "keys": "Seçmek için bir şekle tıklayın, yazmak için yeniden tıklayın; taşımak için sürükleyin, boyutlandırmak için bir tutamacı sürükleyin (Shift oranları korur). Ok tuşları kaydırır, Delete siler, Ctrl+D çoğaltır, Ctrl+Z geri alır; resimler yapıştırılabilir.",
+        "notes": "Konuşmacı notları",
+        "docTitle": "Sunu başlığı (isteğe bağlı)",
+        "saveAs": "Farklı kaydet",
+        "fmtPptx": "PowerPoint (.pptx)",
+        "fmtOdp": "OpenDocument sunusu (.odp)",
+        "download": "İndir",
+        "note": "Açılan dosyalardaki animasyonlar, geçişler, grafikler, video ve ses korunmaz; boş metin kutuları kaydedilirken dışarıda bırakılır.",
+        "defaultName": "sunu"
+      }
+    },
     "compare-docx-documents": {
       "name": "DOCX belgelerini karşılaştır",
       "short": "Bir Word belgesinin iki sürümü arasında neyin değiştiğini görün.",

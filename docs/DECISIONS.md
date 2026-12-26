@@ -3028,3 +3028,35 @@ blank sheet is ready when the page opens; XLSX, XLS, ODS, CSV and TSV files open
   type and format a document with a list, a link and a table and save DOCX (read back with the
   DOCX reader), open a DOCX and save ODT and HTML, paste HTML from a word processor on the Turkish
   page, check accessibility and refuse files that aren't documents.
+
+## D-160 — Presentation editor on the shared slide model (2026-12-26)
+
+- **What.** T198, a presentation editor in the browser (`presentation-editor`). It opens PPTX,
+  ODP and PPT (the readers resolve layouts, masters and themes into positioned shapes), and
+  saves PPTX or ODP with the existing writers. No new dependency.
+- **Drawing.** The slide and its thumbnails are drawn on canvases by the same renderer as PPTX to
+  PNG, so the editor shows what the converters produce. Above the canvas, each shape has a
+  transparent, focusable box (a button with the shape's kind and text as its name) that takes
+  clicks, drags, the resize handles and the keyboard.
+- **Text.** A text box is edited in place: its paragraphs are turned into HTML with each run as a
+  styled span that names the run it came from (`paragraphsToHtml`), the browser edits that HTML,
+  and on leaving the box it is read back (`htmlToParagraphs`): each top-level element is a
+  paragraph that keeps the settings of the one it was split from, and each piece of text keeps its
+  run, with bold, italic, underline, strikethrough, colour and size changed in place on top. Run
+  colours and font names reach the page only as plain values. Formatting buttons used outside a
+  box apply to the whole box.
+- **History.** Every edit makes a new deck object; moves and resizes are shown at once and
+  recorded when the pointer is let go. Undo keeps 100 steps.
+- **Saving.** Empty text boxes without fill or outline (the prompts of new slides) are left out.
+  Master and layout shapes, which the readers draw on each slide, are saved on each slide.
+- Not done: text in tables, rotating shapes and resizing rotated ones (they can be moved), crop,
+  shape and line styles, charts, animations and transitions, slide masters and layouts, and a
+  slide show. The FAQ says what is kept.
+- Checks: unit tests of the slide and shape edits (layouts, reordering, restacking, resizing from
+  each handle with and without the ratio, tables, lines), of whole-box formatting, of leaving out
+  empty boxes, and of the text round trip including what Chrome produces while typing (cloned
+  paragraphs and spans, <b>, <font>, inline styles, line breaks, loose text). The browser tests
+  type on a new deck's title and body, add slides, a text box and a picture, move and resize
+  shapes, undo and save PPTX (read back with the PPTX reader); open a PPTX, reorder, duplicate,
+  hide and delete slides, write notes and save ODP; check accessibility; and refuse files that
+  aren't presentations.

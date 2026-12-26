@@ -1,0 +1,155 @@
+import { readFileSync } from "node:fs";
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test, type Page } from "@playwright/test";
+import { readOdp } from "../../tools/office/odp";
+import { readPptx } from "../../tools/office/pptx";
+import { writePptx, type PptxShape, type PptxSlide, type PptxTextBox } from "../../tools/office/pptx-writer";
+import { assertNoFileUpload, downloadResult, recordRequests } from "./helpers";
+
+const PPTX_MIME = "application/vnd.openxmlformats-officedocument.presentationml.presentation";
+// 2×1 PNG.
+const PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAIAAAABCAIAAAB7QOjdAAAADUlEQVR4nGP4zwAE/wEHAAH/4iOeWQAAAABJRU5ErkJggg==", "base64");
+
+const shape = (page: Page, i: number) => page.getByTestId(`slides-shape-${i}`);
+/** Selects a text box and clicks it again to type in it. */
+async function editText(page: Page, i: number) {
+  await shape(page, i).click();
+  await expect(shape(page, i)).toHaveAttribute("aria-pressed", "true");
+  await shape(page, i).click();
+  await expect(page.getByTestId("slides-text-editor")).toBeFocused();
+}
+/** Drags from the middle of an element by (dx, dy) pixels. */
+async function drag(page: Page, testId: string, dx: number, dy: number) {
+  const box = (await page.getByTestId(testId).boundingBox())!;
+  const x = box.x + box.width / 2;
+  const y = box.y + box.height / 2;
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x + dx / 2, y + dy / 2, { steps: 4 });
+  await page.mouse.move(x + dx, y + dy, { steps: 4 });
+  await page.mouse.up();
+}
+const texts = (slide: PptxSlide) => slide.shapes.filter((s): s is PptxTextBox => s.type === "text").map((s) => s.paragraphs.map((p) => p.runs.map((r) => r.text).join("")).join("\n"));
+const textBox = (slide: PptxSlide, text: string) => slide.shapes.find((s): s is PptxTextBox => s.type === "text" && s.paragraphs.some((p) => p.runs.some((r) => r.text === text)))!;
+
+test.describe("Presentation editor", () => {
+  test("typing on a new deck, adding slides, shapes and a picture, then saving a PPTX, uploading nothing", async ({ page, baseURL }) => {
+    const requests = recordRequests(page);
+    await page.goto("/en/tools/presentation-editor/");
+    await expect(shape(page, 0)).toHaveAccessibleName("Title: Click to add a title");
+
+    await editText(page, 0);
+    await page.keyboard.type("Quarterly review");
+    await page.keyboard.press("Escape");
+    await expect(shape(page, 0)).toHaveAccessibleName("Title: Quarterly review");
+    await editText(page, 1);
+    await page.keyboard.type("Results");
+    await page.keyboard.press("Escape");
+
+    // A second slide: a title and two bullets made bold while typing.
+    await page.getByTestId("slides-new").selectOption("content");
+    await expect(page.getByTestId("slide-thumb-1")).toHaveAttribute("aria-current", "true");
+    await editText(page, 0);
+    await page.keyboard.type("Highlights");
+    await editText(page, 1);
+    await page.keyboard.type("Revenue up 12%");
+    await page.keyboard.press("Enter");
+    await page.keyboard.type("Two new markets");
+    await page.keyboard.press("ControlOrMeta+a");
+    await page.getByTestId("slides-bold").click();
+    await page.keyboard.press("Escape");
+    await expect(shape(page, 1)).toHaveAccessibleName("Text box: Revenue up 12%\nTwo new markets");
+
+    // A text box typed into at once, moved and widened; one step undone and redone.
+    await page.getByTestId("slides-add-text").click();
+    await expect(page.getByTestId("slides-text-editor")).toBeFocused();
+    await page.keyboard.type("Note");
+    await page.keyboard.press("Escape");
+    const stageWidth = (await page.getByTestId("slides-stage").boundingBox())!.width;
+    await drag(page, "slides-shape-2", -60, 40);
+    await drag(page, "slides-handle-e", 30, 0);
+    await page.getByTestId("slides-undo").click();
+    await page.getByTestId("slides-redo").click();
+    // A picture, nudged with the keyboard.
+    await page.getByTestId("slides-picture-input").setInputFiles({ name: "chart.png", mimeType: "image/png", buffer: PNG });
+    await expect(shape(page, 3)).toHaveAccessibleName("Picture: chart");
+    await shape(page, 3).focus();
+    await page.keyboard.press("Shift+ArrowDown");
+    await page.getByTestId("slides-notes").fill("Speak slowly");
+    await page.getByTestId("slides-title").fill("Review 2026");
+
+    const { path, name } = await downloadResult(page, "presentation.pptx");
+    expect(name).toBe("presentation.pptx");
+    const deck = readPptx(new Uint8Array(readFileSync(path)));
+    expect(deck.title).toBe("Review 2026");
+    expect(deck.slides).toHaveLength(2);
+    expect(texts(deck.slides[0]!)).toEqual(["Quarterly review", "Results"]);
+    const second = deck.slides[1]!;
+    expect(texts(second)).toEqual(["Highlights", "Revenue up 12%\nTwo new markets", "Note"]);
+    const body = textBox(second, "Revenue up 12%");
+    expect(body.paragraphs.map((p) => [p.bullet, p.runs.every((r) => r.bold)])).toEqual([
+      [{ char: "\u2022" }, true],
+      [{ char: "\u2022" }, true],
+    ]);
+    // The new box started in the middle (40% of the width); it was moved 60 px left and 40 px down, then widened by 30 px.
+    const emuPerPx = deck.width / stageWidth;
+    // Within two pixels: the mouse moves in whole pixels.
+    const near = (got: number, want: number) => expect(Math.abs(got - want)).toBeLessThan(2 * emuPerPx);
+    const note = textBox(second, "Note");
+    near(note.x, deck.width * 0.3 - 60 * emuPerPx);
+    near(note.w, deck.width * 0.4 + 30 * emuPerPx);
+    const picture = second.shapes.find((s) => s.type === "picture")!;
+    expect(deck.media.get((picture as Extract<PptxShape, { type: "picture" }>).media)).toEqual(new Uint8Array(PNG));
+    near(picture.y + picture.h / 2, deck.height / 2 + 10 * emuPerPx);
+    expect(second.notes!.map((p) => p.runs.map((r) => r.text).join(""))).toEqual(["Speak slowly"]);
+    assertNoFileUpload(requests, new URL(baseURL!).origin);
+  });
+
+  test("Turkish page: opens a PPTX, reorders, duplicates, hides and deletes slides, and saves ODP", async ({ page }) => {
+    const title = (t: string): PptxSlide => ({ shapes: [{ type: "text", x: 457_200, y: 274_638, w: 8_229_600, h: 1_143_000, title: true, wrap: true, paragraphs: [{ runs: [{ text: t, size: 40 }] }] }] });
+    const pptx = Buffer.from(writePptx([title("Bir"), title("İki"), title("Üç")], new Map(), { width: 9_144_000, height: 6_858_000, font: "Calibri" }));
+    await page.goto("/tr/tools/presentation-editor/");
+    await page.getByTestId("file-input").setInputFiles({ name: "sunu.pptx", mimeType: PPTX_MIME, buffer: pptx });
+    await expect(page.getByTestId("slides-opened")).toHaveText("sunu.pptx açıldı: 3 slayt.");
+    await expect(shape(page, 0)).toHaveAccessibleName("Başlık: Bir");
+
+    await page.getByTestId("slide-thumb-2").click();
+    await page.getByTestId("slides-up").click();
+    await expect(page.getByTestId("slide-thumb-1")).toHaveAttribute("aria-current", "true");
+    await page.getByTestId("slides-duplicate").click();
+    await expect(page.getByTestId("slide-thumb-2")).toHaveAttribute("aria-current", "true");
+    await page.getByTestId("slides-hide").click();
+    await expect(page.getByTestId("slide-thumb-2")).toHaveAccessibleName("Slayt 3 (gizli)");
+    await page.getByTestId("slide-thumb-0").click();
+    await page.getByTestId("slides-delete").click();
+    await expect(shape(page, 0)).toHaveAccessibleName("Başlık: Üç");
+
+    await page.getByTestId("slides-format").selectOption("odp");
+    const { path, name } = await downloadResult(page, "sunu.odp");
+    expect(name).toBe("sunu.odp");
+    const deck = readOdp(new Uint8Array(readFileSync(path)));
+    expect(deck.slides.map((s) => texts(s)[0])).toEqual(["Üç", "Üç", "İki"]);
+    expect(deck.slides.map((s) => !!s.hidden)).toEqual([false, true, false]);
+    expect([deck.width, deck.height]).toEqual([9_144_000, 6_858_000]);
+  });
+
+  test("is accessible while a slide is edited", async ({ page }) => {
+    await page.goto("/en/tools/presentation-editor/");
+    await shape(page, 0).click();
+    await expect(page.getByTestId("slides-handle-se")).toBeVisible();
+    let results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+    expect(results.violations).toEqual([]);
+    await shape(page, 0).click();
+    await expect(page.getByTestId("slides-text-editor")).toBeFocused();
+    results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+    expect(results.violations).toEqual([]);
+  });
+
+  test("refuses files that aren't presentations", async ({ page }) => {
+    await page.goto("/en/tools/presentation-editor/");
+    await page.getByTestId("file-input").setInputFiles({ name: "broken.pptx", mimeType: PPTX_MIME, buffer: Buffer.from([0x50, 0x4b, 3, 4, 0, 0, 0, 0, 0, 0]) });
+    await expect(page.getByTestId("slides-error")).toContainText("broken.pptx");
+    await page.getByTestId("file-input").setInputFiles({ name: "image.png", mimeType: "image/png", buffer: PNG });
+    await expect(page.getByTestId("slides-error")).toHaveText("image.png isn't a presentation this editor can open (PPTX, ODP or PPT).");
+  });
+});

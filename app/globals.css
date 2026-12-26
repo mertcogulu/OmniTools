@@ -287,6 +287,14 @@ body {
     max-width: 100%;
     height: auto;
   }
+
+  /* Text typed over a slide: bullets and numbers drawn from the paragraph's data-bullet. */
+  .slide-edit > [data-bullet]::before {
+    content: attr(data-bullet);
+  }
+  .slide-edit > div {
+    margin: 0;
+  }
 }
 
 .sr-only-focusable:not(:focus):not(:focus-within) {

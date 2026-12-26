@@ -22579,6 +22579,113 @@
         "defaultName": "spreadsheet"
       }
     },
+    "presentation-editor": {
+      "name": "Presentation editor",
+      "short": "Edit slides in your browser: open PPTX, ODP or PPT, or start a new deck, and save PPTX or ODP.",
+      "metaTitle": "Presentation editor — edit PowerPoint (PPTX) and ODP slides online, free and private",
+      "metaDescription": "Edit presentations in your browser: change text in place, move and resize shapes and pictures, add, copy, reorder and hide slides, write speaker notes, then save as PPTX or ODP. Opens PPTX, ODP and PPT. No upload, no sign-up.",
+      "keywords": [
+        "presentation editor",
+        "edit pptx online",
+        "online powerpoint editor",
+        "edit slides free",
+        "odp editor online"
+      ],
+      "howTo": [
+        "Open a PPTX, ODP or PPT file, or start with the new deck shown.",
+        "Click a text box to type in it; drag shapes and pictures to move them and their handles to resize; add, copy, reorder or hide slides.",
+        "Choose PPTX or ODP and download the presentation."
+      ],
+      "faq": [
+        {
+          "q": "Is my presentation uploaded?",
+          "a": "No. Files are opened, edited and saved in your browser. Nothing is sent to a server, and the page keeps working offline once loaded."
+        },
+        {
+          "q": "What can I edit?",
+          "a": "Text in text boxes and shapes (with bold, italic, underline, colour, size, alignment, bullets and numbering), the position, size and order of every shape, picture, line and table, new text boxes, pictures, rectangles and ellipses, speaker notes, and the slides themselves: add, copy, move, hide and delete."
+        },
+        {
+          "q": "What is kept from the files I open?",
+          "a": "What the slides show: text with its fonts, sizes and colours, shapes, pictures, lines, tables, backgrounds, notes and hidden slides, placed where the slide master and layout put them; shapes from the master, such as a logo, become part of each slide. Animations, transitions, charts, video and sound, and the master and layouts themselves are not kept, so keep the original if you need them."
+        },
+        {
+          "q": "Which formats can I save?",
+          "a": "PowerPoint (.pptx) and OpenDocument (.odp), which PowerPoint, Keynote, LibreOffice Impress and Google Slides open."
+        },
+        {
+          "q": "Can I edit text inside tables?",
+          "a": "Not yet: tables can be moved, resized, put in front or behind and deleted, and their text is kept as it was."
+        },
+        {
+          "q": "Is my work saved if I close the page?",
+          "a": "No. Nothing is stored in the browser, so download the presentation before you leave; the page asks before closing while there are unsaved changes."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Open a presentation: drop a file here",
+        "addFile": "Open file",
+        "hint": "PPTX, ODP or PPT, up to 200 MB. Or edit the new deck below.",
+        "opened": "{name} opened: {slides} slide(s).",
+        "err_wrong_format": "{name} isn't a presentation this editor can open (PPTX, ODP or PPT).",
+        "err_corrupt": "{name} could not be read: the file seems damaged.",
+        "err_encrypted": "{name} is password-protected. Remove the password in PowerPoint or LibreOffice and open it again.",
+        "toolbar": "Slides and shapes",
+        "undo": "Undo",
+        "redo": "Redo",
+        "newSlide": "New slide",
+        "layoutContent": "Title and content",
+        "layoutTitle": "Title slide",
+        "layoutBlank": "Blank",
+        "duplicateSlide": "Duplicate slide",
+        "moveUp": "Move slide up",
+        "moveDown": "Move slide down",
+        "hideSlide": "Hide slide in slide shows",
+        "deleteSlide": "Delete slide",
+        "addText": "Add text box",
+        "addPicture": "Add picture",
+        "addRect": "Add rectangle",
+        "addEllipse": "Add ellipse",
+        "bringForward": "Bring forward",
+        "sendBackward": "Send backward",
+        "deleteShape": "Delete shape",
+        "textTools": "Text",
+        "smaller": "Smaller text",
+        "bigger": "Bigger text",
+        "points": "{size} pt",
+        "bold": "Bold",
+        "italic": "Italic",
+        "underline": "Underline",
+        "color": "Text colour",
+        "align_l": "Align left",
+        "align_ctr": "Centre",
+        "align_r": "Align right",
+        "bullets": "Bullets",
+        "numbers": "Numbering",
+        "slides": "Slides",
+        "slideN": "Slide {n}",
+        "slideHidden": "Slide {n} (hidden)",
+        "shapeTitle": "Title: {text}",
+        "shapeText": "Text box: {text}",
+        "shapeShape": "Shape: {text}",
+        "shapePicture": "Picture: {name}",
+        "shapeTable": "Table",
+        "shapeLine": "Line",
+        "empty": "empty",
+        "promptTitle": "Click to add a title",
+        "promptText": "Click to add text",
+        "editText": "Slide text",
+        "keys": "Click a shape to select it and click again to type; drag to move, drag a handle to resize (Shift keeps the shape's proportions). Arrow keys nudge, Delete removes, Ctrl+D duplicates, Ctrl+Z undoes, and pictures can be pasted.",
+        "notes": "Speaker notes",
+        "docTitle": "Presentation title (optional)",
+        "saveAs": "Save as",
+        "fmtPptx": "PowerPoint (.pptx)",
+        "fmtOdp": "OpenDocument presentation (.odp)",
+        "download": "Download",
+        "note": "Animations, transitions, charts, video and sound in opened files are not kept, and empty text boxes are left out when saving.",
+        "defaultName": "presentation"
+      }
+    },
     "compare-docx-documents": {
       "name": "Compare DOCX documents",
       "short": "See what changed between two versions of a Word document.",
