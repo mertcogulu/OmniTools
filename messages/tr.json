@@ -1369,6 +1369,27 @@
       "enterNumber": "Bir sayı girin; k, m veya µ gibi önekler kullanılabilir (4,7k, 20m).",
       "between": "{min} ile {max} arasında bir değer girin.",
       "enterList": "Her satıra bir değer girin, her biri 0 veya daha büyük (4,7k gibi önekler kullanılabilir)."
+    },
+    "video": {
+      "dropTitle": "Videoyu buraya bırakın",
+      "addFile": "Video seç",
+      "hint": "Tek bir MP4, MOV, WebM, MKV veya AVI dosyası; cihazınızda okunur.",
+      "reading": "Video okunuyor…",
+      "notVideo": "Bu dosya bir MP4, MOV, WebM, MKV veya AVI videosu değil. Dosya adı ne derse desin içeriği başka bir şey söylüyor.",
+      "damaged": "Bu videonun başlığı okunamadı. Dosya eksik veya hasarlı olabilir.",
+      "cannotDecode": "Tarayıcınız bu videoyu çözemiyor ({codec}). Tarayıcılar H.264, VP8, VP9 ve AV1 oynatır; HEVC yalnızca bazı cihazlarda. Önce bir masaüstü programıyla MP4'e (H.264) dönüştürün.",
+      "summary": "{container} · {duration} · {size}",
+      "noVideoTrack": "görüntü yok",
+      "timeHint": "Saniye veya d:ss, örn. 1:05.5",
+      "useCurrent": "Geçerli konumu kullan",
+      "preview": "Video önizlemesi",
+      "cancel": "İptal",
+      "working": "{stage}… {done} / {total}",
+      "capturing": "Kareler yakalanıyor",
+      "encoding": "Kodlanıyor",
+      "decoding": "Ses çözülüyor",
+      "badTime": "0 ile {max} arasında bir zaman girin.",
+      "privacy": "Video cihazınızda kalır: yerel bir kopyadan tarayıcınızın kendi çözücüsüyle oynatılır ve hiçbir şey yüklenmez."
     }
   },
   "home": {
@@ -23135,6 +23156,300 @@
         "resultNote": "Paylaşmadan önce dosyayı açın ve her sayfayı kontrol edin.",
         "backToEditing": "Düzenlemeye dön",
         "suffix": "-karartilmis"
+      }
+    },
+    "inspect-video-metadata": {
+      "name": "Video meta verisi görüntüleyici",
+      "short": "Bir videonun kodeklerini, çözünürlüğünü, kare hızını, süresini ve GPS konumu gibi gizli etiketlerini görün.",
+      "metaTitle": "Video meta verisi görüntüleyici — kodekler, çözünürlük, GPS etiketleri, ücretsiz ve gizli",
+      "metaDescription": "MP4, MOV, WebM, MKV ve AVI dosyalarını tarayıcınızda inceleyin: kapsayıcı, kodekler, çözünürlük, kare hızı, bit hızı ve GPS konumu, cihaz, çekim tarihi gibi gizli etiketler. Yükleme yok.",
+      "keywords": [
+        "video meta verisi görüntüleyici",
+        "video kodek kontrolü",
+        "mp4 meta verisi",
+        "video gps konumu",
+        "mediainfo çevrimiçi"
+      ],
+      "howTo": [
+        "Bir video dosyası seçin.",
+        "Dosyanın neleri açığa çıkardığını okuyun: konum, cihaz, tarihler ve yazılım.",
+        "Kapsayıcıyı ve her izi kontrol edin, gerekirse raporu indirin."
+      ],
+      "faq": [
+        {
+          "q": "Videom yükleniyor mu?",
+          "a": "Hayır. Yalnızca dosyanın başlıkları cihazınızda küçük parçalar halinde okunur. Birkaç gigabaytlık bir dosya bile hiçbir yere gönderilmez ve tamamı belleğe alınmaz."
+        },
+        {
+          "q": "Bir video benim hakkımda neyi açığa çıkarabilir?",
+          "a": "Telefonlar genellikle videonun nerede kaydedildiğini (GPS koordinatları), cihazın markasını ve modelini, yazılım sürümünü ve çekim tarihini saklar. Üstteki özet bunları önce gösterir; böylece klibi paylaşırken neyi de paylaşacağınızı bilirsiniz."
+        },
+        {
+          "q": "Hangi biçimler destekleniyor?",
+          "a": "MP4, M4V, MOV ve 3GP (ISO temel medya), WebM ve MKV (Matroska) ve AVI. Kodekler dosyanın kendi başlıklarından adlandırılır: H.264 ve HEVC profilleri ve seviyeleri, AV1, VP8, VP9, AAC, Opus, FLAC, Dolby Digital ve daha fazlası."
+        },
+        {
+          "q": "“Bu tarayıcıda oynatılır” ne anlama geliyor?",
+          "a": "Tarayıcınıza o izin tam kodekini çözüp çözemeyeceği sorulur. Bu, bu cihazdaki bu tarayıcı içindir: başka bir tarayıcı, özellikle HEVC için, farklı yanıt verebilir."
+        },
+        {
+          "q": "Süre neden tahmini olarak işaretlenmiş?",
+          "a": "Tarayıcıda canlı kaydedilen videolar (ekran veya web kamerası kaydedicilerinden WebM) çoğu zaman sürelerini saklamaz. Araç bu durumda süreyi dosyanın son kısmından tahmin eder."
+        },
+        {
+          "q": "Bir videodan konumu nasıl kaldırırım?",
+          "a": "Bu araç yalnızca okur. Dosyayı meta veri olmadan yeniden yazan bir masaüstü programı (örneğin meta veri kaldırma seçeneği olan bir video dönüştürücü) gerekir; ardından sonucu burada kontrol edin."
+        }
+      ],
+      "ui": {
+        "revealsTitle": "Bu dosyanın açığa çıkardıkları",
+        "nothingRevealed": "Konum, cihaz, tarih veya yazılım etiketi bulunamadı.",
+        "location": "Kayıt yeri",
+        "altitude": "{value} m yükseklik",
+        "device": "Cihaz",
+        "software": "Yazılım",
+        "created": "Oluşturulma",
+        "title": "Başlık",
+        "generalTitle": "Dosya",
+        "container": "Kapsayıcı",
+        "duration": "Süre",
+        "estimated": "≈ {value} (tahmini)",
+        "fileSize": "Dosya boyutu",
+        "overallBitrate": "Toplam bit hızı",
+        "fastStart": "Dizin başta (tamamı inmeden oynar)",
+        "fragmented": "Parçalı (akış biçimi)",
+        "yes": "Evet",
+        "no": "Hayır",
+        "tracksTitle": "İzler",
+        "kinds": {
+          "video": "Görüntü",
+          "audio": "Ses",
+          "subtitle": "Altyazı",
+          "misc": "Diğer"
+        },
+        "codec": "Kodek",
+        "resolution": "Çözünürlük",
+        "displayAs": "{size} olarak gösterilir",
+        "frameRate": "Kare hızı",
+        "fps": "{value} fps",
+        "variable": "{value} fps (değişken)",
+        "rotation": "Döndürme",
+        "degrees": "{value}°",
+        "bitDepth": "Bit derinliği",
+        "bits": "{value} bit",
+        "channels": "Kanallar",
+        "sampleRate": "Örnekleme hızı",
+        "hz": "{value} Hz",
+        "language": "Dil",
+        "trackName": "Ad",
+        "bitrate": "Bit hızı",
+        "kbps": "{value} kb/sn",
+        "trackDuration": "Süre",
+        "frames": "Kare sayısı",
+        "default": "Varsayılan iz",
+        "plays": "Bu tarayıcıda oynatılır",
+        "playsYes": "Evet",
+        "playsNo": "Hayır",
+        "playsUnknown": "Belirlenemiyor",
+        "tagsTitle": "Diğer etiketler",
+        "download": "Raporu indir (JSON)",
+        "noTracks": "İz bulunamadı."
+      }
+    },
+    "extract-video-frames": {
+      "name": "Videodan kare çıkarma",
+      "short": "Bir videodan kareleri PNG, JPG veya WebP olarak kaydedin: aralıklarla, eşit dağıtılmış ya da seçtiğiniz anlarda.",
+      "metaTitle": "Videodan kare çıkarma — PNG veya JPG olarak kaydet, ücretsiz ve gizli",
+      "metaDescription": "MP4, WebM ve MOV videolarından tarayıcınızda kare çıkarın: birkaç saniyede bir, eşit dağıtılmış belirli sayıda ya da tam anlarda; PNG, JPG veya WebP olarak. Yükleme yok.",
+      "keywords": [
+        "videodan kare çıkarma",
+        "videoyu resme çevirme",
+        "video kare yakalama",
+        "video karesini png kaydetme",
+        "video ekran görüntüsü"
+      ],
+      "howTo": [
+        "Bir video seçin.",
+        "Karelerin nasıl seçileceğini belirleyin: aralıklarla, eşit dağıtılmış ya da izlerken eklediğiniz zamanlarda.",
+        "Çıkarın, ardından kareleri tek tek ya da hepsini ZIP olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Videom yükleniyor mu?",
+          "a": "Hayır. Tarayıcınız videoyu yerel bir kopyadan oynatır ve her kareyi cihazınızda bir tuvale çizer. Hiçbir şey gönderilmez."
+        },
+        {
+          "q": "Hangi videolar çalışır?",
+          "a": "Tarayıcınızın oynatabildiği her video: H.264'lü MP4, VP8 veya VP9'lu WebM ve güncel tarayıcılarda AV1; kodekleri destekleniyorsa MOV ve MKV. HEVC yalnızca cihazın desteklediği yerlerde çalışır. Eski AVI kodekleri tarayıcılarda oynatılamaz."
+        },
+        {
+          "q": "Zamanlar ne kadar kesin?",
+          "a": "Her kare, tarayıcınız istenen zamana atladığında ekranda olan karedir. Kare hızı değişken olan videolarda en yakın kare kullanılır."
+        },
+        {
+          "q": "Hangi biçimi seçmeliyim?",
+          "a": "PNG her pikseli tam olarak korur (daha büyük dosyalar), JPG küçüktür ve fotoğraflar ile önizlemeler için yeterlidir, WebP benzer kalitede JPG'den küçüktür."
+        },
+        {
+          "q": "Bir sınır var mı?",
+          "a": "Sayfanın akıcı kalması için her işlemde en fazla 500 kare. Daha fazlası gerekiyorsa aralığı birkaç işlemde çıkarın."
+        }
+      ],
+      "ui": {
+        "mode": "Hangi kareler",
+        "modes": {
+          "interval": "Her…",
+          "count": "Eşit dağıt",
+          "times": "Bu zamanlarda"
+        },
+        "intervalLabel": "Her (saniye)",
+        "countLabel": "Kare sayısı",
+        "timesLabel": "Zamanlar (her satıra bir tane veya virgülle)",
+        "timesHint": "Saniye veya d:ss, örn. 0:05, 1:30.5",
+        "addCurrent": "Geçerli konumu ekle",
+        "format": "Görüntü biçimi",
+        "formats": {
+          "png": "PNG (kayıpsız)",
+          "jpeg": "JPG",
+          "webp": "WebP"
+        },
+        "size": "Boyut",
+        "sizes": {
+          "original": "Orijinal ({size})",
+          "1280": "En fazla 1280 px genişlik",
+          "640": "En fazla 640 px genişlik",
+          "320": "En fazla 320 px genişlik"
+        },
+        "plan": "{count} kare",
+        "tooMany": "Bu {count} kare eder; sınır işlem başına {max}. Daha uzun bir aralık veya daha az kare kullanın.",
+        "noTimes": "En az bir geçerli zaman ekleyin.",
+        "run": "Kareleri çıkar",
+        "resultTitle": "{count} kare çıkarıldı",
+        "zip": "Tümünü indir (ZIP)",
+        "frameAlt": "{time} anındaki kare",
+        "suffix": "-kareler"
+      }
+    },
+    "video-to-gif": {
+      "name": "Videodan GIF",
+      "short": "Bir videonun bir bölümünü, seçtiğiniz kare hızı, boyut ve renklerle hareketli GIF'e dönüştürün.",
+      "metaTitle": "Videodan GIF — MP4 veya WebM'den hareketli GIF yap, ücretsiz ve gizli",
+      "metaDescription": "MP4, WebM veya MOV videosundan bir klibi tarayıcınızda hareketli GIF'e dönüştürün. Başlangıç ve bitişi, kare hızını, genişliği ve renkleri seçin. Yükleme yok, filigran yok.",
+      "keywords": [
+        "videodan gif",
+        "mp4'ten gif",
+        "webm'den gif",
+        "videodan gif yapma",
+        "gif oluşturucu"
+      ],
+      "howTo": [
+        "Bir video seçin ve istediğiniz bölümü bulun.",
+        "Başlangıcı ve bitişi, ardından kare hızını, genişliği ve renkleri ayarlayın.",
+        "GIF'i oluşturun ve indirin."
+      ],
+      "faq": [
+        {
+          "q": "Videom yükleniyor mu?",
+          "a": "Hayır. Tarayıcınız videoyu yerel bir kopyadan oynatır, kareler cihazınızda yakalanır ve GIF sayfadaki kendi kodlayıcımızla yazılır. Hiçbir şey gönderilmez."
+        },
+        {
+          "q": "GIF'ler neden bu kadar büyük?",
+          "a": "GIF en fazla 256 renkli ve basit sıkıştırmalı eski bir biçimdir. Dosyaları küçük tutmak için kısa bir klip, düşük bir kare hızı (genellikle 10 fps yeterli) ve daha küçük bir genişlik kullanın. Kareler arasında yalnızca değişen kısımlar saklanır."
+        },
+        {
+          "q": "Titreme (dithering) ne işe yarar?",
+          "a": "GIF'in gösteremediği renkleri taklit etmek için palet renklerini ince bir desenle karıştırır ve geçişleri yumuşatır. Desen kareden kareye sabit kalır, bu yüzden duran alanlar parıldamaz. Düz grafikler veya ekran kayıtları için kapatın."
+        },
+        {
+          "q": "Hangi videolar çalışır?",
+          "a": "Tarayıcınızın oynatabildiği her video: H.264'lü MP4, VP8 veya VP9'lu WebM, güncel tarayıcılarda AV1 ve kodekleri destekleniyorsa MOV veya MKV."
+        },
+        {
+          "q": "Süre sınırı var mı?",
+          "a": "Sayfanın akıcı kalması için en fazla 300 kare (örneğin 10 fps'de 30 saniye) ve toplamda yaklaşık 60 milyon piksel. Ses dahil edilmez: GIF'te ses yoktur."
+        }
+      ],
+      "ui": {
+        "start": "Başlangıç",
+        "end": "Bitiş",
+        "fps": "Kare hızı",
+        "fpsValue": "{value} fps",
+        "width": "Genişlik",
+        "widthValue": "{value} px",
+        "colours": "Renk sayısı",
+        "coloursValue": "{value}",
+        "dither": "Geçişleri yumuşat (dithering)",
+        "loop": "Oynatma",
+        "loops": {
+          "forever": "Sürekli döngü",
+          "once": "Bir kez oynat"
+        },
+        "plan": "{count} kare · {width} × {height} px · {seconds} sn",
+        "tooMany": "Bu {count} kare eder; sınır {max}. Klibi kısaltın veya kare hızını düşürün.",
+        "tooBig": "Tek bir GIF için çok fazla piksel. Genişliği veya kare hızını düşürün ya da klibi kısaltın.",
+        "badRange": "Bitiş, başlangıçtan sonra olmalı.",
+        "run": "GIF oluştur",
+        "resultTitle": "GIF'iniz hazır",
+        "resultLine": "{count} kare · {width} × {height} px · {size}",
+        "gifAlt": "Hareketli GIF",
+        "again": "Ayarları değiştir"
+      }
+    },
+    "extract-audio-from-video": {
+      "name": "Videodan ses çıkarma",
+      "short": "Bir videonun sesini cihazınızda çözülmüş WAV veya FLAC dosyası olarak kaydedin.",
+      "metaTitle": "Videodan ses çıkarma — MP4 veya WebM'den WAV ya da FLAC, ücretsiz ve gizli",
+      "metaDescription": "MP4, WebM, MOV veya MKV videosundaki ses izini tarayıcınızda çıkarın ve kayıpsız WAV ya da FLAC olarak kaydedin. Yükleme yok, kayıt yok.",
+      "keywords": [
+        "videodan ses çıkarma",
+        "videoyu sese çevirme",
+        "mp4'ten wav",
+        "webm'den ses",
+        "videonun sesini alma"
+      ],
+      "howTo": [
+        "Bir video seçin.",
+        "WAV veya FLAC seçin.",
+        "Sesi çıkarın, dinleyin ve indirin."
+      ],
+      "faq": [
+        {
+          "q": "Videom yükleniyor mu?",
+          "a": "Hayır. Tarayıcınız sesi cihazınızdaki dosyadan çözer ve ses dosyası sayfada yazılır. Hiçbir şey gönderilmez."
+        },
+        {
+          "q": "Neden MP3 değil de WAV veya FLAC?",
+          "a": "Tarayıcılar sıkıştırılmış sesi çözebilir ama yazamaz ve biz bir MP3 kodlayıcı dağıtmıyoruz. WAV ve FLAC kayıpsızdır: çözülen sesi tam olarak korurlar, bu yüzden dosyalar orijinal izden büyüktür. FLAC, WAV'ın yaklaşık yarısı kadardır."
+        },
+        {
+          "q": "Hangi videolar çalışır?",
+          "a": "Sesini tarayıcınızın çözebildiği videolar: MP4 ve MOV'da AAC veya MP3, WebM ve MKV'de Opus veya Vorbis. Dolby Digital ve DTS genellikle tarayıcılarda çözülemez."
+        },
+        {
+          "q": "Ses değişiyor mu?",
+          "a": "Orijinal örnekleme hızı ve kanallar korunur. Çözülen ses 16 veya 24 bit olarak saklanır; orijinal sıkıştırılmış iz bayt bayt kopyalanmaz."
+        },
+        {
+          "q": "Süre sınırı var mı?",
+          "a": "48 kHz stereo için yaklaşık 20 dakika, çünkü çözülen sesin tarayıcınızın belleğine sığması gerekir. Mono veya daha düşük örnekleme hızları daha uzun dosyalara izin verir."
+        }
+      ],
+      "ui": {
+        "format": "Kaydetme biçimi",
+        "formats": {
+          "wav16": "WAV, 16 bit",
+          "wav24": "WAV, 24 bit",
+          "flac16": "FLAC, 16 bit (daha küçük)",
+          "flac24": "FLAC, 24 bit"
+        },
+        "trackLine": "Ses izi: {codec} · {channels} kanal · {rate} Hz",
+        "noAudio": "Bu videoda ses izi yok.",
+        "cannotDecode": "Tarayıcınız bu videonun sesini çözemiyor ({codec}).",
+        "tooLong": "Bu ses tarayıcınızda çözülemeyecek kadar uzun (stereo için en fazla yaklaşık 20 dakika).",
+        "run": "Sesi çıkar",
+        "resultTitle": "Sesiniz hazır",
+        "resultLine": "{duration} · {size}",
+        "preview": "Ses önizlemesi"
       }
     }
   }

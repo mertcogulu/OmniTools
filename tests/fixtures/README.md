@@ -27,3 +27,7 @@ JPEG and PNG fixtures are written by the small encoders in `scripts/lib/image-en
 | `archive.zip` | Folders, a Turkish UTF-8 name, macOS metadata, a `../escape.txt` entry and an entry flagged as encrypted (Extract ZIP). |
 | `folder/` | Two small text files, one in a subfolder, for Create ZIP's "Add a folder". |
 | `7zip-aes256.zip`, `7zip-zipcrypto.zip` | Made by 7-Zip 26.01 (`7zz a -tzip -p… -mem=AES256` / `-mem=ZipCrypto`), password `Secret123`: a folder, `docs/report.txt` (deflated) and `small.txt` (stored), for Extract encrypted ZIP. |
+| `video/clip-vp8-opus.webm` | 2 s at 160×120, recorded by Chromium's MediaRecorder (`scripts/generate-video-fixtures.mjs`): red for the first second, blue for the second, a white square moving right and a 440 Hz tone. VP8 + Opus, written live without a Duration element. Decoded in the browser tests (frames, GIF, audio). |
+| `video/clip-h264.mkv`, `video/clip-recorded.mp4` | The same clip as Matroska (H.264) and as the fragmented MP4 MediaRecorder writes. |
+| `video/clip-h264-aac.mp4`, `video/clip-h264-aac.mov` | `clip-recorded.mp4` rewritten by macOS AVFoundation (`avconvert`, passthrough) into a progressive MP4 and a QuickTime file with full sample tables. |
+| `video/clip-tagged.mov` | `clip-h264-aac.mp4` with phone-style QuickTime metadata added by AVFoundation (`scripts/video-fixture-tags.swift`): location +41.0082+028.9784+039.000, make Apple, model iPhone 15 Pro, software 18.2, a creation date and a title. All values are invented. |

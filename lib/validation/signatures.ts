@@ -39,6 +39,8 @@ export function detectFileKind(bytes: Uint8Array): FileKind | null {
   // "BM", then a DIB header whose size is one of the known versions (rules out text starting "BM").
   if (startsWith(bytes, [0x42, 0x4d]) && bytes.length > 15 && [12, 40, 52, 56, 64, 108, 124].includes(bytes[14]!) && bytes[15] === 0) return "bmp";
   if (isAvif(bytes)) return "avif";
+  const video = videoKind(bytes);
+  if (video) return video;
   if (isIco(bytes)) return "ico";
   if (startsWith(bytes, [0x50, 0x4b, 0x03, 0x04]) || startsWith(bytes, [0x50, 0x4b, 0x05, 0x06])) return "zip";
   if (startsWith(bytes, [0x1f, 0x8b, 0x08])) return "gzip";
@@ -80,6 +82,25 @@ export async function sniffBlob(blob: Blob): Promise<FileKind | null> {
 }
 
 /** True for an ICO or CUR header with a plausible directory. */
+/**
+ * Video containers: ISO-BMFF (MP4, MOV) except the image and audio-only brands (HEIC, AVIF, M4A…),
+ * Matroska (WebM by its DocType, MKV otherwise) and AVI.
+ */
+export function videoKind(b: Uint8Array): "mp4" | "mov" | "webm" | "mkv" | "avi" | null {
+  const ascii = (from: number, n: number) => String.fromCharCode(...b.subarray(from, from + n));
+  if (b.length >= 12 && ascii(4, 4) === "ftyp") {
+    const size = Math.min(((b[0]! << 24) | (b[1]! << 16) | (b[2]! << 8) | b[3]!) >>> 0, b.length);
+    const brands = [ascii(8, 4)];
+    for (let p = 16; p + 4 <= size; p += 4) brands.push(ascii(p, 4));
+    if (brands.some((x) => /^(avif|avis|mif1|msf1|heic|heix|heim|heis|hevc|hevx|crx )$/.test(x)) || /^M4[ABP] $/.test(brands[0]!)) return null;
+    return brands[0] === "qt  " ? "mov" : "mp4";
+  }
+  if (b.length >= 8 && /^(moov|mdat|wide)$/.test(ascii(4, 4))) return "mov";
+  if (startsWith(b, [0x1a, 0x45, 0xdf, 0xa3])) return ascii(0, Math.min(b.length, 64)).includes("webm") ? "webm" : "mkv";
+  if (startsWith(b, [0x52, 0x49, 0x46, 0x46]) && ascii(8, 4) === "AVI ") return "avi";
+  return null;
+}
+
 export function isIco(b: Uint8Array): boolean {
   if (b.length < 22 || b[0] !== 0 || b[1] !== 0 || (b[2] !== 1 && b[2] !== 2) || b[3] !== 0) return false;
   const count = b[4]! | (b[5]! << 8);

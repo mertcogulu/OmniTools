@@ -1,4 +1,4 @@
-import type { ToolDefinition } from "./types";
+import type { FileInputSpec, ToolDefinition } from "./types";
 
 const MB = 1024 * 1024;
 const GB = 1024 * MB;
@@ -90,6 +90,32 @@ const audioTool = (id: string, slug: string, icon: ToolDefinition["icon"], kinds
   tests: ["tests/unit/audio.test.ts", "tests/e2e/audio-tools.spec.ts"],
 });
 const ANY_AUDIO: AudioKind[] = ["mp3", "wav", "ogg", "flac"];
+const VIDEO_IN = (maxBytes: number): FileInputSpec => ({
+  type: "files",
+  kinds: ["mp4", "mov", "webm", "mkv", "avi"],
+  extensions: [".mp4", ".m4v", ".mov", ".webm", ".mkv", ".avi", ".3gp"],
+  mimeTypes: ["video/mp4", "video/quicktime", "video/webm", "video/x-matroska", "video/matroska", "video/x-msvideo", "video/avi", "video/3gpp"],
+  minFiles: 1,
+  maxFiles: 1,
+  maxFileBytes: maxBytes,
+  maxTotalBytes: maxBytes,
+});
+const videoTool = (id: string, slug: string, icon: ToolDefinition["icon"], input: FileInputSpec, output: ToolDefinition["output"], engine: ToolDefinition["engine"], related: string[], tests: string[]): ToolDefinition => ({
+  id,
+  slug,
+  category: "video",
+  status: "released",
+  processing: "local",
+  privacyVerified: true, // tests/e2e/video-tools.spec.ts
+  icon,
+  input,
+  output,
+  engine,
+  related,
+  tests,
+});
+const VIDEO_TESTS = ["tests/unit/video-container.test.ts", "tests/e2e/video-tools.spec.ts"];
+const BROWSER_VIDEO: ToolDefinition["engine"] = { library: "HTML video, Canvas API (browser)", license: "Web standard", worker: false };
 const imageToolTests = (slug: string) => ["tests/unit/image-geometry.test.ts", `tests/e2e/${slug}.spec.ts`];
 const pageToolTests = (slug: string) => [
   "tests/unit/page-ops.engine.test.ts",
@@ -1208,6 +1234,10 @@ export const TOOLS: readonly ToolDefinition[] = [
     output: { type: "file", mimeType: "image/png", extension: ".png" },
     tests: ["tests/unit/audio.test.ts", "tests/e2e/audio-more.spec.ts"],
   },
+  videoTool("T150", "inspect-video-metadata", "FileVideo", VIDEO_IN(20 * 1024 * MB), { type: "report" }, { library: "Tulyra video readers (ISO-BMFF, Matroska, RIFF)", license: "Own code (project license)", worker: false }, ["extract-video-frames", "video-to-gif", "extract-audio-from-video", "view-exif-metadata"], VIDEO_TESTS),
+  videoTool("T146", "extract-video-frames", "Camera", VIDEO_IN(4 * 1024 * MB), { type: "file", mimeType: "application/zip", extension: ".zip" }, BROWSER_VIDEO, ["video-to-gif", "inspect-video-metadata", "extract-audio-from-video", "jpg-to-pdf"], VIDEO_TESTS),
+  videoTool("T145", "video-to-gif", "Clapperboard", VIDEO_IN(4 * 1024 * MB), { type: "file", mimeType: "image/gif", extension: ".gif" }, { library: "HTML video, Canvas API · Tulyra GIF encoder", license: "Web standard · Own code (project license)", worker: true }, ["extract-video-frames", "animated-gif-to-webp", "inspect-video-metadata", "extract-audio-from-video"], [...VIDEO_TESTS, "tests/unit/video-gif.test.ts"]),
+  videoTool("T144", "extract-audio-from-video", "AudioLines", VIDEO_IN(1024 * MB), { type: "file", mimeType: "audio/wav", extension: ".wav" }, { library: "Web Audio API · Tulyra FLAC encoder", license: "Web standard · Own code (project license)", worker: false }, ["mp3-to-wav", "trim-audio", "normalize-volume", "inspect-video-metadata"], VIDEO_TESTS),
   {
     ...audioTool("T174", "edit-audio-metadata", "Tags", ["mp3", "flac", "wav"], ["audio-waveform-viewer", "trim-audio", "mp3-to-wav", "normalize-volume"]),
     privacyVerified: true, // tests/e2e/audio-tags.spec.ts

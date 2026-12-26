@@ -1369,6 +1369,27 @@
       "enterNumber": "Enter a number; prefixes like k, m or µ are fine (4.7k, 20m).",
       "between": "Enter a value from {min} to {max}.",
       "enterList": "Enter one value per line, each 0 or more (prefixes like 4.7k are fine)."
+    },
+    "video": {
+      "dropTitle": "Drop a video here",
+      "addFile": "Choose a video",
+      "hint": "One MP4, MOV, WebM, MKV or AVI file, read on your device.",
+      "reading": "Reading the video…",
+      "notVideo": "This file isn't an MP4, MOV, WebM, MKV or AVI video. Its content says otherwise, whatever the file name says.",
+      "damaged": "This video's header couldn't be read. The file may be incomplete or damaged.",
+      "cannotDecode": "Your browser can't decode this video ({codec}). Browsers play H.264, VP8, VP9 and AV1, and HEVC only on some devices. Convert it to MP4 (H.264) with a desktop program first.",
+      "summary": "{container} · {duration} · {size}",
+      "noVideoTrack": "no picture",
+      "timeHint": "Seconds or m:ss, e.g. 1:05.5",
+      "useCurrent": "Use current position",
+      "preview": "Video preview",
+      "cancel": "Cancel",
+      "working": "{stage}… {done} of {total}",
+      "capturing": "Capturing frames",
+      "encoding": "Encoding",
+      "decoding": "Decoding the audio",
+      "badTime": "Enter a time between 0 and {max}.",
+      "privacy": "The video stays on your device: it is played by your browser's own decoder from a local copy, and nothing is uploaded."
     }
   },
   "home": {
@@ -23135,6 +23156,300 @@
         "resultNote": "Open the file and check every page before you share it.",
         "backToEditing": "Back to editing",
         "suffix": "-redacted"
+      }
+    },
+    "inspect-video-metadata": {
+      "name": "Video metadata viewer",
+      "short": "See a video's codecs, resolution, frame rate, length and the hidden tags it carries, such as GPS location.",
+      "metaTitle": "Video metadata viewer — codecs, resolution, GPS tags, free and private",
+      "metaDescription": "Inspect MP4, MOV, WebM, MKV and AVI files in your browser: container, codecs, resolution, frame rate, bitrate, and hidden tags like GPS location, device and capture date. No upload.",
+      "keywords": [
+        "video metadata viewer",
+        "video codec checker",
+        "mp4 metadata",
+        "video gps location",
+        "mediainfo online"
+      ],
+      "howTo": [
+        "Choose a video file.",
+        "Read what the file reveals: location, device, dates and software.",
+        "Check the container and each track, and download the report if you need it."
+      ],
+      "faq": [
+        {
+          "q": "Is my video uploaded?",
+          "a": "No. Only the file's headers are read, in small pieces, on your device. Even a multi-gigabyte file is never sent anywhere or loaded whole."
+        },
+        {
+          "q": "What can a video reveal about me?",
+          "a": "Phones often store where a video was recorded (GPS coordinates), the device make and model, its software version and the capture date. The summary at the top shows these first, so you know what you'd share along with the clip."
+        },
+        {
+          "q": "Which formats are supported?",
+          "a": "MP4, M4V, MOV and 3GP (ISO base media), WebM and MKV (Matroska), and AVI. The codecs are named from the file's own headers, including H.264 and HEVC profiles and levels, AV1, VP8, VP9, AAC, Opus, FLAC, Dolby Digital and more."
+        },
+        {
+          "q": "What does “plays in this browser” mean?",
+          "a": "It asks your browser whether it can decode that track's exact codec. It is about this browser on this device: another browser may answer differently, HEVC especially."
+        },
+        {
+          "q": "Why is the length marked as estimated?",
+          "a": "Videos recorded live in a browser (WebM from screen or webcam recorders) often don't store their length. The tool then estimates it from the last part of the file."
+        },
+        {
+          "q": "How do I remove the location from a video?",
+          "a": "This tool only reads. A desktop program that rewrites the file without metadata (for example a video converter with metadata removal) is needed; then check the result here."
+        }
+      ],
+      "ui": {
+        "revealsTitle": "What this file reveals",
+        "nothingRevealed": "No location, device, date or software tags were found.",
+        "location": "Recorded at",
+        "altitude": "{value} m altitude",
+        "device": "Device",
+        "software": "Software",
+        "created": "Created",
+        "title": "Title",
+        "generalTitle": "File",
+        "container": "Container",
+        "duration": "Length",
+        "estimated": "≈ {value} (estimated)",
+        "fileSize": "File size",
+        "overallBitrate": "Overall bitrate",
+        "fastStart": "Index at the start (streams before fully downloaded)",
+        "fragmented": "Fragmented (streaming format)",
+        "yes": "Yes",
+        "no": "No",
+        "tracksTitle": "Tracks",
+        "kinds": {
+          "video": "Video",
+          "audio": "Audio",
+          "subtitle": "Subtitles",
+          "misc": "Other"
+        },
+        "codec": "Codec",
+        "resolution": "Resolution",
+        "displayAs": "shown as {size}",
+        "frameRate": "Frame rate",
+        "fps": "{value} fps",
+        "variable": "{value} fps (variable)",
+        "rotation": "Rotation",
+        "degrees": "{value}°",
+        "bitDepth": "Bit depth",
+        "bits": "{value}-bit",
+        "channels": "Channels",
+        "sampleRate": "Sample rate",
+        "hz": "{value} Hz",
+        "language": "Language",
+        "trackName": "Name",
+        "bitrate": "Bitrate",
+        "kbps": "{value} kb/s",
+        "trackDuration": "Length",
+        "frames": "Frames",
+        "default": "Default track",
+        "plays": "Plays in this browser",
+        "playsYes": "Yes",
+        "playsNo": "No",
+        "playsUnknown": "Can't tell",
+        "tagsTitle": "Other tags",
+        "download": "Download report (JSON)",
+        "noTracks": "No tracks found."
+      }
+    },
+    "extract-video-frames": {
+      "name": "Extract video frames",
+      "short": "Save frames from a video as PNG, JPG or WebP images: at intervals, evenly spread, or at the moments you pick.",
+      "metaTitle": "Extract frames from video — save stills as PNG or JPG, free and private",
+      "metaDescription": "Extract frames from MP4, WebM and MOV videos in your browser: one every few seconds, a set number spread evenly, or exact moments, as PNG, JPG or WebP. No upload.",
+      "keywords": [
+        "extract frames from video",
+        "video to images",
+        "video frame grabber",
+        "save video frame as png",
+        "video screenshot"
+      ],
+      "howTo": [
+        "Choose a video.",
+        "Pick how to choose frames: at intervals, evenly spread, or at the times you add while watching.",
+        "Extract, then download single frames or all of them as a ZIP."
+      ],
+      "faq": [
+        {
+          "q": "Is my video uploaded?",
+          "a": "No. Your browser plays the video from a local copy and draws each frame onto a canvas on your device. Nothing is sent anywhere."
+        },
+        {
+          "q": "Which videos work?",
+          "a": "Any video your browser can play: MP4 with H.264, WebM with VP8 or VP9, and AV1 in current browsers; MOV and MKV when their codecs are supported. HEVC works only where the device supports it. Old AVI codecs are not playable in browsers."
+        },
+        {
+          "q": "How exact are the times?",
+          "a": "Each frame is the one on screen at the requested time, as your browser seeks to it. In videos with a variable frame rate, the nearest frame is used."
+        },
+        {
+          "q": "Which format should I choose?",
+          "a": "PNG keeps every pixel exactly (larger files), JPG is small and fine for photos and previews, WebP is smaller than JPG at similar quality."
+        },
+        {
+          "q": "Is there a limit?",
+          "a": "Up to 500 frames per run, so the page stays responsive. Extract a range in several runs if you need more."
+        }
+      ],
+      "ui": {
+        "mode": "Which frames",
+        "modes": {
+          "interval": "One every…",
+          "count": "Spread evenly",
+          "times": "At these times"
+        },
+        "intervalLabel": "Every (seconds)",
+        "countLabel": "Number of frames",
+        "timesLabel": "Times (one per line or comma-separated)",
+        "timesHint": "Seconds or m:ss, e.g. 0:05, 1:30.5",
+        "addCurrent": "Add current position",
+        "format": "Image format",
+        "formats": {
+          "png": "PNG (exact)",
+          "jpeg": "JPG",
+          "webp": "WebP"
+        },
+        "size": "Size",
+        "sizes": {
+          "original": "Original ({size})",
+          "1280": "Up to 1280 px wide",
+          "640": "Up to 640 px wide",
+          "320": "Up to 320 px wide"
+        },
+        "plan": "{count} frames",
+        "tooMany": "That would be {count} frames; the limit is {max} per run. Use a longer interval or fewer frames.",
+        "noTimes": "Add at least one valid time.",
+        "run": "Extract frames",
+        "resultTitle": "{count} frames extracted",
+        "zip": "Download all (ZIP)",
+        "frameAlt": "Frame at {time}",
+        "suffix": "-frames"
+      }
+    },
+    "video-to-gif": {
+      "name": "Video to GIF",
+      "short": "Turn a part of a video into an animated GIF, with the frame rate, size and colours you choose.",
+      "metaTitle": "Video to GIF — make animated GIFs from MP4 or WebM, free and private",
+      "metaDescription": "Convert a clip from an MP4, WebM or MOV video into an animated GIF in your browser. Pick start and end, frame rate, width and colours. No upload, no watermark.",
+      "keywords": [
+        "video to gif",
+        "mp4 to gif",
+        "webm to gif",
+        "make gif from video",
+        "gif maker"
+      ],
+      "howTo": [
+        "Choose a video and find the part you want.",
+        "Set the start and end, then the frame rate, width and colours.",
+        "Create the GIF and download it."
+      ],
+      "faq": [
+        {
+          "q": "Is my video uploaded?",
+          "a": "No. Your browser plays the video from a local copy, the frames are captured on your device, and the GIF is written by our own encoder in the page. Nothing is sent anywhere."
+        },
+        {
+          "q": "Why are GIFs so large?",
+          "a": "GIF is an old format with at most 256 colours and simple compression. To keep files small, use a short clip, a lower frame rate (10 fps is usually enough) and a smaller width. Only the parts that change between frames are stored."
+        },
+        {
+          "q": "What does dithering do?",
+          "a": "It mixes palette colours in a fine pattern to imitate the colours GIF can't show, which smooths gradients. The pattern stays fixed from frame to frame, so still areas don't shimmer. Turn it off for flat graphics or screen recordings."
+        },
+        {
+          "q": "Which videos work?",
+          "a": "Any video your browser can play: MP4 with H.264, WebM with VP8 or VP9, AV1 in current browsers, and MOV or MKV when their codecs are supported."
+        },
+        {
+          "q": "Is there a length limit?",
+          "a": "Up to 300 frames (for example 30 seconds at 10 fps) and about 60 million pixels in total, so the page stays responsive. The sound is not included: GIF has no audio."
+        }
+      ],
+      "ui": {
+        "start": "Start",
+        "end": "End",
+        "fps": "Frame rate",
+        "fpsValue": "{value} fps",
+        "width": "Width",
+        "widthValue": "{value} px",
+        "colours": "Colours",
+        "coloursValue": "{value}",
+        "dither": "Smooth gradients (dithering)",
+        "loop": "Playback",
+        "loops": {
+          "forever": "Loop forever",
+          "once": "Play once"
+        },
+        "plan": "{count} frames · {width} × {height} px · {seconds} s",
+        "tooMany": "That's {count} frames; the limit is {max}. Shorten the clip or lower the frame rate.",
+        "tooBig": "Too many pixels for one GIF. Lower the width or frame rate, or shorten the clip.",
+        "badRange": "The end must come after the start.",
+        "run": "Create GIF",
+        "resultTitle": "Your GIF is ready",
+        "resultLine": "{count} frames · {width} × {height} px · {size}",
+        "gifAlt": "The animated GIF",
+        "again": "Change settings"
+      }
+    },
+    "extract-audio-from-video": {
+      "name": "Extract audio from video",
+      "short": "Save the sound of a video as a WAV or FLAC file, decoded on your device.",
+      "metaTitle": "Extract audio from video — MP4 or WebM to WAV or FLAC, free and private",
+      "metaDescription": "Extract the audio track from an MP4, WebM, MOV or MKV video in your browser and save it as lossless WAV or FLAC. No upload, no sign-up.",
+      "keywords": [
+        "extract audio from video",
+        "video to audio",
+        "mp4 to wav",
+        "webm to audio",
+        "get sound from video"
+      ],
+      "howTo": [
+        "Choose a video.",
+        "Pick WAV or FLAC.",
+        "Extract the audio, listen to it and download it."
+      ],
+      "faq": [
+        {
+          "q": "Is my video uploaded?",
+          "a": "No. Your browser decodes the sound from the file on your device, and the audio file is written in the page. Nothing is sent anywhere."
+        },
+        {
+          "q": "Why WAV or FLAC and not MP3?",
+          "a": "Browsers can decode compressed audio but not write it, and we don't ship an MP3 encoder. WAV and FLAC are lossless: they keep the decoded sound exactly, so the files are larger than the original track. FLAC is about half the size of WAV."
+        },
+        {
+          "q": "Which videos work?",
+          "a": "Videos whose sound your browser can decode: AAC or MP3 in MP4 and MOV, Opus or Vorbis in WebM and MKV. Dolby Digital and DTS usually can't be decoded in browsers."
+        },
+        {
+          "q": "Is the sound changed?",
+          "a": "It keeps the original sample rate and channels. The decoded sound is stored as 16-bit or 24-bit audio; the original compressed track isn't copied byte for byte."
+        },
+        {
+          "q": "Is there a length limit?",
+          "a": "About 20 minutes of stereo sound at 48 kHz, because the decoded audio has to fit in your browser's memory. Mono or lower sample rates allow longer files."
+        }
+      ],
+      "ui": {
+        "format": "Save as",
+        "formats": {
+          "wav16": "WAV, 16-bit",
+          "wav24": "WAV, 24-bit",
+          "flac16": "FLAC, 16-bit (smaller)",
+          "flac24": "FLAC, 24-bit"
+        },
+        "trackLine": "Audio track: {codec} · {channels} ch · {rate} Hz",
+        "noAudio": "This video has no audio track.",
+        "cannotDecode": "Your browser can't decode this video's sound ({codec}).",
+        "tooLong": "This sound is too long to decode in your browser (about 20 minutes of stereo at most).",
+        "run": "Extract audio",
+        "resultTitle": "Your audio is ready",
+        "resultLine": "{duration} · {size}",
+        "preview": "Audio preview"
       }
     }
   }
