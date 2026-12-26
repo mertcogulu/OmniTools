@@ -22684,7 +22684,7 @@
         },
         {
           "q": "Biçimlendirme ne olacak?",
-          "a": "Kalın, italik, altı çizili, üstü çizili, yazı ve dolgu renkleri, hizalama ve sayı biçimleri (ondalık basamaklar, binlik ayırıcılar, yüzde, para birimi ve bilimsel gösterim) gösterilir ve ızgaranın üstündeki düğmelerle (Ctrl+B, Ctrl+I ve Ctrl+U ile de) değiştirilebilir. XLSX ve ODS dosyalarından okunur ve onlara kaydedilir; sıraladığınızda ya da satır ve sütun eklediğinizde hücreleriyle birlikte taşınır. Yazı tipleri ve boyutları, kenarlıklar, birleştirilmiş hücreler, grafikler, resimler ve açıklamalar gösterilmez ve kaydedilmez, tarihler de yıl-ay-gün olarak gösterilir: bunlara ihtiyacınız varsa özgün dosyayı saklayın."
+          "a": "Kalın, italik, altı çizili, üstü çizili, yazı ve dolgu renkleri, hizalama ve sayı biçimleri (ondalık basamaklar, binlik ayırıcılar, yüzde, para birimi, bilimsel gösterim, tarihler ve saatler) gösterilir ve ızgaranın üstündeki düğmelerle (Ctrl+B, Ctrl+I ve Ctrl+U ile de) değiştirilebilir. XLSX ve ODS dosyalarından okunur ve onlara kaydedilir; sıraladığınızda ya da satır ve sütun eklediğinizde hücreleriyle birlikte taşınır. Biçimi olmayan bir tarih ya da saat yıl-ay-gün ve saat:dakika:saniye olarak gösterilir. Yazı tipleri ve boyutları, kenarlıklar, birleştirilmiş hücreler, grafikler, resimler ve açıklamalar gösterilmez ve kaydedilmez: bunlara ihtiyacınız varsa özgün dosyayı saklayın."
         },
         {
           "q": "Dosya düzenleyicinin bilmediği bir işlev kullanıyorsa?",
@@ -22735,6 +22735,10 @@
         "fmtPercent": "Yüzde",
         "fmtCurrency": "Para birimi",
         "fmtScientific": "Bilimsel",
+        "fmtDate": "Tarih",
+        "fmtDateTime": "Tarih ve saat",
+        "fmtTime": "Saat",
+        "fmtDuration": "Süre",
         "fmtCustom": "Özel: {code}",
         "moreDecimals": "Ondalık basamak ekle",
         "fewerDecimals": "Ondalık basamak azalt",
@@ -22805,7 +22809,7 @@
         "fmtCsv": "CSV (.csv) — bu sayfanın değerleri",
         "download": "İndir",
         "limitXls": ".xls biçimi sayfa başına en fazla 65.536 satır, 256 sütun ve hücre başına 32.767 karakter tutar: fazlası dışarıda kalır. Her şeyi korumak için .xlsx seçin.",
-        "note": "Açılan dosyalardaki yazı tipleri, kenarlıklar, tarih biçimleri, birleştirilmiş hücreler, grafikler ve açıklamalar korunmaz: düzenleyici değerleri, formülleri, sütun genişliklerini ve değiştirebildiği biçimlendirmeyi korur.",
+        "note": "Açılan dosyalardaki yazı tipleri, kenarlıklar, birleştirilmiş hücreler, grafikler ve açıklamalar korunmaz: düzenleyici değerleri, formülleri, sütun genişliklerini ve değiştirebildiği biçimlendirmeyi korur.",
         "functionsTitle": "Kullanabileceğiniz işlevler ({count})",
         "functionsHelp": "Formüller = ile başlar, örneğin =SUM({example}). Bağımsız değişkenler arasında virgül veya noktalı virgül kullanın.",
         "defaultName": "hesap-tablosu"

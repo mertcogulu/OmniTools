@@ -11,7 +11,7 @@ import { ToolError } from "@/lib/validation/errors";
 import { extractEntry, listZip, type ZipEntry } from "@/tools/archive/zip-reader";
 import { ooxmlColor, styleKey, tidyStyle, tidyStyles, type CellStyle, type StyleGrid } from "./cell-style";
 import { roundWidth, tidyWidths } from "./col-width";
-import { BUILTIN_FORMATS } from "./num-format";
+import { BUILTIN_DATE_FORMATS, BUILTIN_FORMATS, isPlainDateCode } from "./num-format";
 import { shiftFormula } from "./sheet/formula";
 import { elements, find, localName, parseXml, type XNode } from "./xml";
 
@@ -253,9 +253,11 @@ export function readXlsx(data: Uint8Array, o: ReadOptions = {}): XlsxBook {
       children(first(root, "cellXfs"), "xf").forEach((xf, i) => {
         const h = first(xf, "alignment")?.attrs.horizontal;
         const align = h === "left" || h === "right" ? h : h === "center" || h === "centerContinuous" ? "center" : undefined;
-        // Number formats other than dates (whose cells are read as ISO text) and text (@).
+        // Number, date and time formats; none for text (@) or for dates shown as their cells are
+        // anyway (year-month-day, as the cells are read).
         const id = Number(xf.attrs.numFmtId ?? 0);
-        const code = dateStyle[i] ? undefined : (custom.get(id) ?? BUILTIN_FORMATS[id]);
+        const own = custom.get(id) ?? (dateStyle[i] ? BUILTIN_DATE_FORMATS[id] : BUILTIN_FORMATS[id]);
+        const code = own && own !== "@" && !(dateStyle[i] && isPlainDateCode(own)) ? own : undefined;
         xfStyle.push(tidyStyle({ ...fonts[Number(xf.attrs.fontId ?? 0)], fill: fills[Number(xf.attrs.fillId ?? 0)] ?? undefined, align, numFmt: code && code !== "@" ? code : undefined }));
       });
     }
@@ -472,7 +474,7 @@ export function writeXlsx(sheets: Sheet[], o: WriteXlsxOptions): Uint8Array {
   const xfXml: string[] = [];
   const xfIndex = new Map<string, number>();
   // Number formats: built-in codes by their id, others from 167 on (164–166 are the date formats).
-  const builtinId = new Map(Object.entries(BUILTIN_FORMATS).map(([id, code]) => [code, Number(id)]));
+  const builtinId = new Map(Object.entries({ ...BUILTIN_FORMATS, ...BUILTIN_DATE_FORMATS }).map(([id, code]) => [code, Number(id)]));
   const numFmtXml: string[] = [];
   const numFmtIndex = new Map<string, number>();
   const numFmtId = (code: string) => {
@@ -504,8 +506,8 @@ export function writeXlsx(sheets: Sheet[], o: WriteXlsxOptions): Uint8Array {
         fillXml.push(`<fill><patternFill patternType="solid"><fgColor rgb="FF${st.fill}"/><bgColor indexed="64"/></patternFill></fill>`);
       }
     }
-    // A date keeps its date format; other values take the style's number format.
-    const numFmt = base >= 2 ? ([0, 0, 164, 165, 166][base] ?? 0) : st.numFmt ? numFmtId(st.numFmt) : 0;
+    // The style's format, else a date's year-month-day.
+    const numFmt = st.numFmt ? numFmtId(st.numFmt) : base >= 2 ? ([0, 0, 164, 165, 166][base] ?? 0) : 0;
     const i = 5 + xfXml.length;
     xfIndex.set(key, i);
     const apply = `${numFmt ? ' applyNumberFormat="1"' : ""}${font ? ' applyFont="1"' : ""}${fill ? ' applyFill="1"' : ""}`;

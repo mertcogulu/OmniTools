@@ -12,6 +12,7 @@ import { styleKey, tidyStyle, tidyStyles, type CellStyle, type StyleGrid } from 
 import { lengthToWidth, tidyWidths, widthToLength } from "./col-width";
 import { cssColor } from "./text-color";
 import { NUMBER_STYLES, odfCode, odfNumberStyles } from "./odf-number";
+import { isDateCode, isPlainDateCode } from "./num-format";
 import { odfText } from "./odt";
 import { asNumber, MAX_CELLS, numberText, sheetName, type Sheet, type XlsxBook } from "./xlsx";
 import { elements, find, parseXml, type XNode } from "./xml";
@@ -145,7 +146,11 @@ export function readOds(data: Uint8Array, o: { widths?: boolean; styles?: boolea
         else if (NUMBER_STYLES.has(st.name)) numberStyles.set(st.attrs["style:name"] ?? "", st);
       }
   }
-  const numberFormat = (name: string) => odfCode(name, numberStyles);
+  // Dates in year-month-day need no format: that is how their cells are read.
+  const numberFormat = (name: string) => {
+    const code = odfCode(name, numberStyles);
+    return code && !(isDateCode(code) && isPlainDateCode(code)) ? code : undefined;
+  };
   const looks = new Map<string, CellStyle | undefined>();
   const lookOf = (name: string | undefined, depth = 0): CellStyle | undefined => {
     if (!name || depth > 20) return undefined;
@@ -354,11 +359,11 @@ export function writeOds(sheets: Sheet[], o: WriteOdsOptions): Uint8Array {
       const d = ISO_DATE.exec(value);
       if (d && validDate(d)) {
         const iso = d[4] ? `${d[1]}-${d[2]}-${d[3]}T${d[4]}:${d[5]}:${d[6] ?? "00"}` : `${d[1]}-${d[2]}-${d[3]}`;
-        return `<table:table-cell${named(d[4] ? "ceDT" : "ceD", look, d[4] ? "N2" : "N1")} office:value-type="date" office:date-value="${iso}">${text}</table:table-cell>`;
+        return `<table:table-cell${named(d[4] ? "ceDT" : "ceD", look, numberStyle(look?.numFmt) || (d[4] ? "N2" : "N1"))} office:value-type="date" office:date-value="${iso}">${text}</table:table-cell>`;
       }
       const t = ISO_TIME.exec(value);
       if (t && Number(t[2]) < 60 && Number(t[3] ?? 0) < 60)
-        return `<table:table-cell${named("ceT", look, "N3")} office:value-type="time" office:time-value="PT${pad(Number(t[1]))}H${t[2]}M${t[3] ?? "00"}S">${text}</table:table-cell>`;
+        return `<table:table-cell${named("ceT", look, numberStyle(look?.numFmt) || "N3")} office:value-type="time" office:time-value="PT${pad(Number(t[1]))}H${t[2]}M${t[3] ?? "00"}S">${text}</table:table-cell>`;
       if (value === "TRUE" || value === "FALSE") return `<table:table-cell${named("", look)} office:value-type="boolean" office:boolean-value="${value === "TRUE"}"><text:p>${value}</text:p></table:table-cell>`;
     }
     return `<table:table-cell${named("", look)} office:value-type="string">${text}</table:table-cell>`;

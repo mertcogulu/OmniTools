@@ -498,6 +498,47 @@ test.describe("Spreadsheet editor", () => {
     ]);
   });
 
+  test("shows dates and times in their formats, month names in the page's language, and keeps them in XLSX and ODS", async ({ page }) => {
+    await page.goto("/en/tools/spreadsheet-editor/");
+    await clickCell(page, "A1");
+    await page.keyboard.type("2024-03-01");
+    await page.keyboard.press("Tab");
+    await page.keyboard.type("14:30:00");
+    await page.keyboard.press("Tab");
+    await page.keyboard.type("=A1+1");
+    await page.keyboard.press("Enter");
+    await expect(cell(page, "C1")).toHaveText("45353");
+
+    await clickCell(page, "A1");
+    await page.getByTestId("sheet-numfmt").selectOption("d mmmm yyyy");
+    await expect(cell(page, "A1")).toHaveText("1 March 2024");
+    await expect(page.getByTestId("sheet-formula")).toHaveValue("2024-03-01");
+    // Decimal places don't change a date.
+    await page.getByTestId("sheet-more-decimals").click();
+    await expect(cell(page, "A1")).toHaveText("1 March 2024");
+    await clickCell(page, "B1");
+    await page.getByTestId("sheet-numfmt").selectOption("h:mm AM/PM");
+    await expect(cell(page, "B1")).toHaveText("2:30 PM");
+    await clickCell(page, "C1");
+    await page.getByTestId("sheet-numfmt").selectOption("dd.mm.yyyy");
+    await expect(cell(page, "C1")).toHaveText("02.03.2024");
+
+    const codes = (styles: ({ numFmt?: string } | undefined)[][] | undefined) => styles?.map((row) => row.map((st) => st?.numFmt));
+    let { path } = await downloadResult(page, "dates.xlsx");
+    const xlsx = readXlsx(new Uint8Array(readFileSync(path)), { styles: true }).sheets[0]!;
+    expect(xlsx.rows).toEqual([["2024-03-01", "14:30:00", "2024-03-02"]]);
+    expect(codes(xlsx.styles)).toEqual([["d mmmm yyyy", "h:mm AM/PM", "dd.mm.yyyy"]]);
+    await page.getByTestId("sheet-format").selectOption("ods");
+    ({ path } = await downloadResult(page, "dates.ods"));
+    expect(codes(readOds(new Uint8Array(readFileSync(path)), { styles: true }).sheets[0]!.styles)).toEqual([["d mmmm yyyy", "h:mm AM/PM", "dd.mm.yyyy"]]);
+
+    // Opened in Turkish, the month is named in Turkish.
+    await page.goto("/tr/tools/spreadsheet-editor/");
+    await page.getByTestId("file-input").setInputFiles(path);
+    await expect(cell(page, "A1")).toHaveText("1 Mart 2024");
+    await expect(cell(page, "B1")).toHaveText("2:30 PM");
+  });
+
   test("has no serious accessibility problems while editing", async ({ page }) => {
     await page.goto("/en/tools/spreadsheet-editor/");
     await clickCell(page, "A1");

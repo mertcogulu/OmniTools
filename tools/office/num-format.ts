@@ -2,9 +2,10 @@
  * Excel number format codes applied to numbers (unit-tested): sections for positive, negative and
  * zero, 0 # ? digits, decimals, thousands separators and scaling commas, percent, scientific
  * notation, quoted and escaped text, currency symbols ([$€-407]), spacing (_x), fills (*x, shown
- * as nothing) and colours ([Red]). Dates are not handled here (the readers turn date cells into ISO
- * text), nor fractions or conditions: for those, and for "General" and "@", the value is shown as usual.
+ * as nothing) and colours ([Red]). Date and time codes go to date-format.ts. Fractions and conditions
+ * are not handled: for those, and for "General" and "@", the value is shown as usual.
  */
+import { formatDateSection, isDateSection } from "./date-format";
 
 /** Excel's built-in formats that aren't dates, by id (ECMA-376 §18.8.30, with the en-US currency ones). */
 export const BUILTIN_FORMATS: Record<number, string> = {
@@ -31,6 +32,23 @@ export const BUILTIN_FORMATS: Record<number, string> = {
   44: '_("$"* #,##0.00_);_("$"* \\(#,##0.00\\);_("$"* "-"??_);_(@_)',
   48: "##0.0E+0",
   49: "@",
+};
+
+/**
+ * Excel's built-in date and time formats, by id. The locale's own short date (14) and date with time
+ * (22) are left out: those cells show year-month-day, as dates without a format do.
+ */
+export const BUILTIN_DATE_FORMATS: Record<number, string> = {
+  15: "d-mmm-yy",
+  16: "d-mmm",
+  17: "mmm-yy",
+  18: "h:mm AM/PM",
+  19: "h:mm:ss AM/PM",
+  20: "h:mm",
+  21: "h:mm:ss",
+  45: "mm:ss",
+  46: "[h]:mm:ss",
+  47: "mm:ss.0",
 };
 
 const COLORS: Record<string, string> = {
@@ -229,14 +247,31 @@ function formatSection(value: number, s: Section): string | null {
   return out;
 }
 
+/** Whether a code shows dates or times. */
+export function isDateCode(code: string): boolean {
+  return !!code && !/^general$/i.test(code.trim()) && isDateSection(splitSections(code)[0]!);
+}
+
+/** Whether a date code shows what a date cell without a format shows anyway (year-month-day, hours:minutes:seconds). */
+export function isPlainDateCode(code: string): boolean {
+  const plain = code
+    .replace(/"([^"]*)"/g, "$1")
+    .replace(/\\(.)/g, "$1")
+    .toLowerCase();
+  return ["yyyy-mm-dd", "yyyy-mm-dd hh:mm:ss", "[hh]:mm:ss", "[h]:mm:ss", "hh:mm:ss"].includes(plain);
+}
+
 /**
  * A number shown in a format code, with the section's colour; null when the code is General, text
- * (@) or something this doesn't show (fractions, conditions, very large numbers).
+ * (@) or something this doesn't show (fractions, conditions, very large numbers, negative dates).
+ * Month and weekday names are in `locale` unless the code names its own.
  */
-export function formatNumber(value: number, code: string): { text: string; color?: string } | null {
+export function formatNumber(value: number, code: string, locale = "en"): { text: string; color?: string } | null {
   if (!Number.isFinite(value) || !code || /^general$/i.test(code.trim()) || code.trim() === "@") return null;
+  const sections = splitSections(code);
+  if (isDateSection(sections[0]!)) return formatDateSection(value, sections[0]!, locale);
   // Up to three sections for numbers (an empty one shows nothing); a fourth is for text.
-  const numeric = splitSections(code).slice(0, 3).map(parseSection);
+  const numeric = sections.slice(0, 3).map(parseSection);
   let section = numeric[0]!;
   let sign = value < 0 ? "-" : "";
   if (value < 0 && numeric.length >= 2) {

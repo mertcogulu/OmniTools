@@ -1,19 +1,86 @@
 /**
- * OpenDocument number styles (number:number-style, number:percentage-style, number:currency-style)
- * read as Excel format codes and written from them (unit-tested), so a spreadsheet's number formats
- * survive between XLSX and ODS. Fractions, embedded text and other calendars are left out.
+ * OpenDocument number styles (number:number-style, number:percentage-style, number:currency-style,
+ * number:date-style, number:time-style) read as Excel format codes and written from them
+ * (unit-tested), so a spreadsheet's number, date and time formats survive between XLSX and ODS.
+ * Fractions, embedded text, eras, quarters and weeks are left out.
  */
+import { isDateSection, parseDateSection } from "./date-format";
 import { CODE_COLORS, sectionParts, splitSections, type SectionParts } from "./num-format";
 import { cssColor } from "./text-color";
 import { elements, textOf, type XNode } from "./xml";
 
-export const NUMBER_STYLES = new Set(["number:number-style", "number:percentage-style", "number:currency-style"]);
+export const NUMBER_STYLES = new Set(["number:number-style", "number:percentage-style", "number:currency-style", "number:date-style", "number:time-style"]);
+
+const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 const quote = (s: string) => (s ? `"${s.replace(/"/g, "")}"` : "");
+
+/** A date or time style as a code; null for parts a code can't hold. */
+function dateCode(st: XNode): string | null {
+  // In a time style, the first unit may run past its usual limit (elapsed time, [h]).
+  const elapsed = st.name === "number:time-style" && st.attrs["number:truncate-on-overflow"] === "false";
+  let first = true;
+  let code = "";
+  let color = "";
+  for (const c of elements(st)) {
+    const a = c.attrs;
+    const long = a["number:style"] === "long";
+    if (c.name === "style:text-properties") {
+      const hex = cssColor(a["fo:color"]);
+      if (hex && CODE_COLORS[hex]) color = `[${CODE_COLORS[hex]}]`;
+    } else if (c.name === "number:year") code += long ? "yyyy" : "yy";
+    else if (c.name === "number:month") code += a["number:textual"] === "true" ? (long ? "mmmm" : "mmm") : long ? "mm" : "m";
+    else if (c.name === "number:day") code += long ? "dd" : "d";
+    else if (c.name === "number:day-of-week") code += long ? "dddd" : "ddd";
+    else if (c.name === "number:hours" || c.name === "number:minutes" || c.name === "number:seconds") {
+      const unit = c.name === "number:hours" ? "h" : c.name === "number:minutes" ? "m" : "s";
+      const part = long ? unit + unit : unit;
+      code += elapsed && first ? `[${part}]` : part;
+      first = false;
+      const places = Math.min(3, Number(a["number:decimal-places"] ?? 0) || 0);
+      if (unit === "s" && places) code += "." + "0".repeat(places);
+    } else if (c.name === "number:am-pm") code += "AM/PM";
+    else if (c.name === "number:text") {
+      const t = textOf(c);
+      code += /^[\s/:.,-]+$/.test(t) ? t : quote(t);
+    } else if (c.name !== "style:map") return null;
+  }
+  return code ? color + code : null;
+}
+
+/** A code's date or time section as a date or time style. */
+function dateStyleXml(src: string, name: string): string | null {
+  const s = parseDateSection(src);
+  if (s.unsupported) return null;
+  const long = (yes: boolean) => (yes ? ' number:style="long"' : "");
+  const isDate = s.tokens.some((t) => t.t === "y" || t.t === "m" || t.t === "d");
+  let elapsed = false;
+  let body = "";
+  s.tokens.forEach((tok, i) => {
+    const next = s.tokens[i + 1];
+    if (tok.t === "lit") body += `<number:text>${esc(tok.s)}</number:text>`;
+    else if (tok.t === "y") body += `<number:year${long(tok.n > 2)}/>`;
+    else if (tok.t === "m") body += `<number:month${long(tok.n === 2 || tok.n >= 4)}${tok.n >= 3 ? ' number:textual="true"' : ""}/>`;
+    else if (tok.t === "d") body += tok.n <= 2 ? `<number:day${long(tok.n === 2)}/>` : `<number:day-of-week${long(tok.n >= 4)}/>`;
+    else if (tok.t === "h") body += `<number:hours${long(tok.n >= 2)}/>`;
+    else if (tok.t === "min") body += `<number:minutes${long(tok.n >= 2)}/>`;
+    else if (tok.t === "s") body += `<number:seconds${long(tok.n >= 2)}${next?.t === "frac" ? ` number:decimal-places="${next.n}"` : ""}/>`;
+    else if (tok.t === "ampm") body += "<number:am-pm/>";
+    else if (tok.t === "elapsed") {
+      elapsed = true;
+      const el = { h: "hours", m: "minutes", s: "seconds" }[tok.unit];
+      body += `<number:${el}${long(tok.n >= 2)}${tok.unit === "s" && next?.t === "frac" ? ` number:decimal-places="${next.n}"` : ""}/>`;
+    }
+  });
+  const kind = isDate ? "number:date-style" : "number:time-style";
+  const color = s.color ? `<style:text-properties fo:color="#${s.color.toLowerCase()}"/>` : "";
+  return `<${kind} style:name="${name}"${elapsed && !isDate ? ' number:truncate-on-overflow="false"' : ""}>${color}${body}</${kind}>`;
+}
 
 /** One style's own section as a code; null if it can't be read. */
 function sectionCode(st: XNode | undefined): string | null {
   if (!st || !NUMBER_STYLES.has(st.name)) return null;
+  if (st.name === "number:date-style" || st.name === "number:time-style") return dateCode(st);
   let code = "";
   let color = "";
   for (const c of elements(st)) {
@@ -64,8 +131,6 @@ export function odfCode(name: string | undefined, styles: Map<string, XNode>): s
   return code && code !== "General" ? code : undefined;
 }
 
-const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-
 function styleXml(p: SectionParts, name: string, maps: string): string {
   const text = (s: string) => (s ? `<number:text>${esc(s)}</number:text>` : "");
   const kind = p.percent ? "number:percentage-style" : "number:number-style";
@@ -80,7 +145,9 @@ function styleXml(p: SectionParts, name: string, maps: string): string {
 
 /** Number styles for a format code under the given name (its sections as name P0, P1 with maps); null if it can't be written. */
 export function odfNumberStyles(code: string, name: string): string | null {
-  const parts = splitSections(code).slice(0, 3).map(sectionParts);
+  const sections = splitSections(code);
+  if (isDateSection(sections[0]!)) return dateStyleXml(sections[0]!, name);
+  const parts = sections.slice(0, 3).map(sectionParts);
   if (!parts.length || parts.some((p) => p === null)) return null;
   const [a, b, c] = parts as SectionParts[];
   if (!b) return styleXml(a!, name, "");

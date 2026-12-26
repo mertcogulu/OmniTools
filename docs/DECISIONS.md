@@ -3313,4 +3313,33 @@ values they were shown as before, and the formats can be chosen and are kept in 
   scientific, each showing an example, plus the cell's own code when it is another; buttons add or
   remove a decimal place in each section, starting from the decimals a General number shows. The
   formula bar shows the number itself, and fitting a column's width measures the formatted text.
-- Dates keep the year-month-day display: date and time format codes are not drawn yet.
+- Dates keep the year-month-day display: date and time format codes are not drawn yet (since
+  added, D-174).
+
+## D-174 — Date and time formats in the spreadsheet editor (2026-12-26)
+Dates and times show in their cells' formats (1 March 2024, 01.03.2024 14:30, 2:30 PM, 36:00:00)
+instead of always as year-month-day, and the formats are kept in XLSX and ODS files.
+
+- Engine (`tools/office/date-format.ts`, own code, unit-tested), used by `formatNumber` (D-173) when
+  a code's first section has date or time parts: y, m, d (numbers, month names, weekdays), h, m, s
+  (an m after hours or before seconds is minutes, as in Excel), fractions of a second, AM/PM and A/P,
+  elapsed [h], [m] and [s], colours, and a `[$-41F]`-style locale for the names. Serials are Excel's
+  1900 system with its 29 February 1900; times are rounded to the second (or to the fractions shown)
+  and the units then cut, not rounded, as Excel shows them. Negative serials and years past 9999,
+  eras and Buddhist years are shown as usual instead.
+- Names: month and weekday names come from the browser's own locale data, in the page's language
+  unless the code names a locale, as Excel uses the system's. Digits and the separators of number
+  codes stay Excel's English ones, as typed numbers, formulas and General numbers in the editor do.
+- Cells: a date cell's value is already its serial (D-158), so the format only changes what is drawn;
+  the formula bar keeps the year-month-day text. A number or a formula's result can be given a date
+  format too, and a date a number format (it then shows as its serial, as in Excel). Decimal places
+  don't change dates.
+- XLSX: a date cell's format code is read with it (the built-in ones by id, except the locale's own
+  short date and date with time, 14 and 22, which show as year-month-day); a code that shows
+  year-month-day or hours:minutes:seconds needs none, since date cells are read as such text. Written
+  as the cell's own format, built-in codes by their id.
+- ODS: date and time styles are read into codes and written from them (an elapsed first unit as
+  `number:truncate-on-overflow="false"`); eras, quarters and weeks of the year have no code, and their
+  cells show year-month-day.
+- The format menu adds dates (2024-03-01, 01.03.2024, 01/03/2024, 3/1/2024, 1 March 2024), a date
+  with time, times (14:30, 2:30 PM) and a duration ([h]:mm:ss).

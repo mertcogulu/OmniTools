@@ -52,7 +52,7 @@ import { decodeText } from "@/tools/text/read-text-file";
 import type { ToolUiProps } from "@/tools/types";
 import { readOds, writeOds } from "../ods";
 import { readXls, writeXls, xlsLimits } from "../xls";
-import { MAX_CELLS, readXlsx, writeXlsx, type Sheet } from "../xlsx";
+import { MAX_CELLS, isoToSerial, readXlsx, writeXlsx, type Sheet } from "../xlsx";
 import { cellName, colName, displayValue, FUNCTIONS, isError, MAX_COLS, MAX_ROWS, parseFormula, shiftFormula, spanText } from "./formula";
 import type { CellStyle } from "../cell-style";
 import { MAX_COL_WIDTH, pxToWidth, widthToPx } from "../col-width";
@@ -73,6 +73,8 @@ const TEXT_COLORS = [
   ["7030A0", "cPurple"],
   ["7F7F7F", "cGray"],
 ] as const;
+/** 1 March 2024, 14:30, as an Excel serial: the example dates and times show. */
+const DATE_SAMPLE = 45352 + 14.5 / 24;
 /** Number formats offered, with the message key of each one's name and the number its example shows. */
 const NUMBER_FORMATS = [
   ["#,##0.00", "fmtNumber", 1234.5],
@@ -85,6 +87,15 @@ const NUMBER_FORMATS = [
   ['#,##0.00 "₺"', "fmtCurrency", 1234.5],
   ['#,##0.00 "₽"', "fmtCurrency", 1234.5],
   ["0.00E+00", "fmtScientific", 1234.5],
+  ["yyyy-mm-dd", "fmtDate", DATE_SAMPLE],
+  ["dd.mm.yyyy", "fmtDate", DATE_SAMPLE],
+  ["dd/mm/yyyy", "fmtDate", DATE_SAMPLE],
+  ["m/d/yyyy", "fmtDate", DATE_SAMPLE],
+  ["d mmmm yyyy", "fmtDate", DATE_SAMPLE],
+  ["dd.mm.yyyy hh:mm", "fmtDateTime", DATE_SAMPLE],
+  ["hh:mm", "fmtTime", DATE_SAMPLE],
+  ["h:mm AM/PM", "fmtTime", DATE_SAMPLE],
+  ["[h]:mm:ss", "fmtDuration", 1.5],
 ] as const;
 const FILL_COLORS = [
   ["FFFF00", "cYellow"],
@@ -349,6 +360,8 @@ export function SpreadsheetEditorTool({ slug, input, messages }: ToolUiProps<Fil
     formatCells((st, r, c) => {
       let code = st?.numFmt;
       if (!code) {
+        // A date or time without a format keeps it: decimal places don't apply.
+        if (isoToSerial(cells[r]?.[c] ?? "")) return st;
         const v = calc.value(sheet, r, c);
         if (v !== null && typeof v !== "number") return st;
         const shown = typeof v === "number" ? (calc.display(sheet, r, c).split(".")[1] ?? "").replace(/e.*$/i, "").length : 0;
@@ -420,7 +433,7 @@ export function SpreadsheetEditorTool({ slug, input, messages }: ToolUiProps<Fil
   const shownText = (r: number, c: number) => {
     const v = calc.value(sheet, r, c);
     const code = book.sheets[sheet]!.styles?.[r]?.[c]?.numFmt;
-    return (typeof v === "number" && code && formatNumber(v, code)?.text) || calc.display(sheet, r, c);
+    return (typeof v === "number" && code && formatNumber(v, code, locale)?.text) || calc.display(sheet, r, c);
   };
   const fitWidth = (c: number, measure: CanvasRenderingContext2D) => {
     let widest = 0;
@@ -862,7 +875,7 @@ export function SpreadsheetEditorTool({ slug, input, messages }: ToolUiProps<Fil
       const v = calc.value(sheet, r, c);
       if (typeof v === "number") {
         align = "text-right";
-        const shown = look?.numFmt ? formatNumber(v, look.numFmt) : null;
+        const shown = look?.numFmt ? formatNumber(v, look.numFmt, locale) : null;
         if (shown) {
           text = shown.text;
           codeColor = shown.color;
@@ -1094,7 +1107,7 @@ export function SpreadsheetEditorTool({ slug, input, messages }: ToolUiProps<Fil
           >
             <option value="">{ui.fmtGeneral}</option>
             {NUMBER_FORMATS.map(([code, name, sample]) => (
-              <option key={code} value={code}>{`${ui[name]} (${formatNumber(sample, code)?.text ?? code})`}</option>
+              <option key={code} value={code}>{`${ui[name]} (${formatNumber(sample, code, locale)?.text ?? code})`}</option>
             ))}
             {activeStyle?.numFmt && !NUMBER_FORMATS.some(([code]) => code === activeStyle.numFmt) && <option value={activeStyle.numFmt}>{format(ui.fmtCustom!, { code: activeStyle.numFmt })}</option>}
           </select>

@@ -76,7 +76,7 @@ describe("number formats in files", () => {
     styles: [[{ numFmt: "0.00%" }, { numFmt: "#,##0.00", bold: true }, { numFmt: BUILTIN_FORMATS[8] }, { numFmt: "0.00E+00" }, { numFmt: "0.00" }, { numFmt: '#,##0,"K"' }]],
   };
 
-  it("keeps them in XLSX, built-in ones by their id, dates with their date format", () => {
+  it("keeps them in XLSX, built-in ones by their id, a date given a number format too", () => {
     const bytes = writeXlsx([sheet], { numbers: true, header: false, dates: true });
     const styles = new TextDecoder().decode(unzipSync(bytes)["xl/styles.xml"]!);
     // Only the "K" format isn't one of Excel's own.
@@ -86,14 +86,15 @@ describe("number formats in files", () => {
     expect(styles).toMatch(/<xf numFmtId="11" /);
     expect(styles).toMatch(/<xf numFmtId="8" /);
     const back = readXlsx(bytes, { styles: true }).sheets[0]!;
-    expect(back.rows[0]![4]).toBe("2024-03-01");
-    expect(back.styles).toEqual([[{ numFmt: "0.00%" }, { numFmt: "#,##0.00", bold: true }, { numFmt: BUILTIN_FORMATS[8] }, { numFmt: "0.00E+00" }, undefined, { numFmt: '#,##0,"K"' }]]);
+    // A date shown as a number is a number, as in Excel.
+    expect(back.rows[0]![4]).toBe("45352");
+    expect(back.styles).toEqual([[{ numFmt: "0.00%" }, { numFmt: "#,##0.00", bold: true }, { numFmt: BUILTIN_FORMATS[8] }, { numFmt: "0.00E+00" }, { numFmt: "0.00" }, { numFmt: '#,##0,"K"' }]]);
   });
 
   it("keeps them in ODS as number styles, written and read back as equivalent codes", () => {
     const back = readOds(writeOds([sheet], { types: true, header: false }), { styles: true }).sheets[0]!;
     const codes = back.styles![0]!.map((st) => st?.numFmt);
-    expect(codes).toEqual(["0.00%", "#,##0.00", '"$"#,##0.00" ";[Red]"($"#,##0.00")"', "0.00E+00", undefined, '#,##0,"K"']);
+    expect(codes).toEqual(["0.00%", "#,##0.00", '"$"#,##0.00" ";[Red]"($"#,##0.00")"', "0.00E+00", "0.00", '#,##0,"K"']);
     expect(back.styles![0]![1]!.bold).toBe(true);
     // Each shows its number as the original code does.
     sheet.styles![0]!.forEach((st, i) => {
