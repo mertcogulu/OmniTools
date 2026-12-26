@@ -1967,3 +1967,40 @@ an owner decision; these four tools do not need it.
   the WebM clip, which every Chromium build decodes, and check frame colours at known times.
 - **Video category.** With these tools the Video category has a page; the site test now uses
   OCR & AI as the example of an empty category without a page.
+
+## D-128 — Lossless video edits with our own MP4 and Matroska remuxer (2026-12-25)
+
+**Tools:** T143 `mute-video`, T135 `trim-video`, T138 `rotate-video`, T126 `mov-to-mp4`, T131
+`mp4-to-mov`. Own code in `tools/video/remux/`, no new dependency; FFmpeg.wasm stays an owner
+decision.
+
+- **Remux, never re-encode.** The demuxers read only indexes: every sample's offset, size, decode
+  time, composition offset and keyframe flag (MP4/MOV `stbl` and fragmented `moof`/`trun`;
+  Matroska blocks, including the unknown-size clusters MediaRecorder writes). The muxers write a
+  new index and build the output Blob from byte ranges of the source file, so the picture and
+  sound are copied unchanged, memory stays small for multi-gigabyte files and the work takes
+  seconds. MP4 output puts the index first (plays while downloading); Matroska output gets a seek
+  table, the real duration and Cues, which also makes live-recorded WebM files seekable.
+- **Times stay right.** Each track's presentation times are kept through its edit list: B-frame
+  composition offsets, leading empty edits and the edit end that hides AAC encoder padding. A cut
+  moves every track by the same amount, and the MP4 edit list starts the sound exactly at the
+  cut.
+- **Cuts start on a keyframe.** Without re-encoding, a video can only start on a keyframe. The
+  tool asks the engine where the cut really starts (the last keyframe at or before the chosen
+  start) and says so before cutting; the end is exact to the frame (MP4 edit list) or to the
+  block (Matroska).
+- **Rotation is a flag.** MP4 and MOV carry a display matrix that browsers, phones, QuickTime and
+  VLC apply; Rotate rewrites only that 36-byte matrix, as cameras write it (90° clockwise =
+  `[0 1 −1 0]` with the height as offset). WebM, MKV and AVI have no flag players respect, so
+  they are refused with that reason instead of being re-encoded.
+- **MOV ↔ MP4.** Tracks whose codec MP4 cannot hold (ProRes video, PCM sound) are refused or left
+  out, and the result names what was left out and why; QuickTime timecode and metadata tracks
+  are dropped. AAC sound descriptions are rewritten between QuickTime's version 1 with `wave`
+  (what QuickTime needs) and ISO's version 0.
+- **Tags are a choice.** "Keep location, device and other tags" is on by default (an edit should
+  not lose the date or place); unticked, moov-level `udta`/`meta`, Matroska title, date and tags,
+  and the creation times are left out.
+- **Checked independently.** Outputs were decoded frame by frame with macOS AVFoundation
+  (durations, track lengths, rotation transforms) and played in Chromium (duration, seeking,
+  colours at known times); the browser tests repeat the Chromium checks with WebM, which every
+  Chromium build decodes.

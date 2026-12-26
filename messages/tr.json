@@ -1390,6 +1390,24 @@
       "decoding": "Ses çözülüyor",
       "badTime": "0 ile {max} arasında bir zaman girin.",
       "privacy": "Video cihazınızda kalır: yerel bir kopyadan tarayıcınızın kendi çözücüsüyle oynatılır ve hiçbir şey yüklenmez."
+    },
+    "remux": {
+      "keepTags": "Konum, cihaz ve diğer etiketleri koru",
+      "keepTagsHint": "Yeni dosyaya eklenmemeleri için işareti kaldırın; oluşturma tarihi de çıkarılır.",
+      "reading": "Dosya okunuyor… %{percent}",
+      "working": "Yeni dosya yazılıyor…",
+      "lossless": "Hiçbir şey yeniden kodlanmaz: görüntü ve ses olduğu gibi kalır, bu yüzden büyük dosyalarda bile saniyeler sürer.",
+      "resultTitle": "Yeni videonuz hazır",
+      "preview": "Yeni videonun önizlemesi",
+      "errors": {
+        "not_supported": "Bu dosyanın yapısı burada desteklenmiyor.",
+        "damaged": "Bu video hasarlı ya da eksik görünüyor, bu yüzden yeniden yazılamıyor.",
+        "too_big": "Bu videonun dizini tarayıcıda işlenemeyecek kadar büyük.",
+        "no_audio": "Bu videoda ses izi yok.",
+        "no_video": "Bu dosyada görüntü izi yok.",
+        "codec": "Video, yeniden kodlanmadan yeni kapsayıcıya konamayan bir biçimde ({codec}).",
+        "empty_range": "Bu zamanlar arasında hiçbir şey kalmazdı. Daha uzun bir bölüm seçin."
+      }
     }
   },
   "home": {
@@ -23450,6 +23468,277 @@
         "resultTitle": "Sesiniz hazır",
         "resultLine": "{duration} · {size}",
         "preview": "Ses önizlemesi"
+      }
+    },
+    "mute-video": {
+      "name": "Videonun sesini kapat",
+      "short": "Bir videonun sesini yeniden kodlamadan kaldırın.",
+      "metaTitle": "Video sesini kaldır — MP4, MOV, WebM'den sesi sil, ücretsiz ve gizli",
+      "metaDescription": "Bir MP4, MOV, WebM veya MKV videonun ses izini tarayıcınızda kaldırın. Görüntü yeniden kodlanmaz, hiçbir şey yüklenmez ve saniyeler sürer.",
+      "keywords": [
+        "videonun sesini kapat",
+        "videodan sesi kaldır",
+        "mp4 ses silme",
+        "sessiz video",
+        "ses izini çıkar"
+      ],
+      "howTo": [
+        "Bir video seçin.",
+        "Kaldırılacak ses izlerini ve etiketlerin korunup korunmayacağını kontrol edin.",
+        "Sesi kaldırın ve sessiz videoyu indirin."
+      ],
+      "faq": [
+        {
+          "q": "Videom yükleniyor mu?",
+          "a": "Hayır. Dosyayı tarayıcınız cihazınızda yeniden yazar; hiçbir şey bir yere gönderilmez ve sayfa yüklendikten sonra çevrimdışı da çalışır."
+        },
+        {
+          "q": "Görüntü kalitesi düşer mi?",
+          "a": "Hayır. Video kareleri yeni dosyaya bayt bayt kopyalanır; yalnızca ses izi dışarıda bırakılır."
+        },
+        {
+          "q": "Hangi dosyalar çalışır?",
+          "a": "MP4, M4V, MOV, 3GP, WebM ve MKV. AVI dosyaları henüz desteklenmiyor."
+        },
+        {
+          "q": "Neden bu kadar hızlı?",
+          "a": "Hiçbir şey çözülmez ya da kodlanmaz: araç yalnızca mevcut video verisinin etrafındaki dizini yeniden yazar, bu yüzden uzun bir film bile saniyeler sürer."
+        },
+        {
+          "q": "Yeni dosya daha küçük mü?",
+          "a": "Evet, artık içermediği ses izinin boyutu kadar."
+        }
+      ],
+      "ui": {
+        "hint": "Tek bir MP4, MOV, WebM veya MKV video; cihazınızda okunur.",
+        "wrongContainer": "AVI dosyaları burada henüz yeniden yazılamıyor. MP4, MOV, WebM veya MKV bir video seçin.",
+        "audioLine": "Kaldırılacak ses: {tracks}",
+        "noAudio": "Bu videoda ses izi yok, kaldırılacak bir şey yok.",
+        "run": "Sesi kaldır",
+        "done": "Kaldırıldı: {tracks}",
+        "suffix": "-sessiz"
+      }
+    },
+    "trim-video": {
+      "name": "Video kırp",
+      "short": "Bir videodan bir bölümü yeniden kodlamadan kesin.",
+      "metaTitle": "Video kırpma — MP4, MOV, WebM'i yeniden kodlamadan kes, ücretsiz ve gizli",
+      "metaDescription": "Bir MP4, MOV, WebM veya MKV videodan istediğiniz bölümü tarayıcınızda kesin. Yeniden kodlama yok, kalite kaybı yok, hiçbir şey yüklenmez.",
+      "keywords": [
+        "video kırp",
+        "video kes",
+        "video kesici",
+        "mp4 yeniden kodlamadan kes",
+        "videoyu kısalt"
+      ],
+      "howTo": [
+        "Bir video seçin ve oynatıcıyla istediğiniz bölümü bulun.",
+        "Başlangıcı ve bitişi ayarlayın; araç kesimin gerçekte nerede başladığını gösterir.",
+        "Kesin ve kısalan videoyu indirin."
+      ],
+      "faq": [
+        {
+          "q": "Videom yükleniyor mu?",
+          "a": "Hayır. Dosyayı tarayıcınız cihazınızda keser; hiçbir şey bir yere gönderilmez ve sayfa yüklendikten sonra çevrimdışı da çalışır."
+        },
+        {
+          "q": "Kesim neden seçtiğimden biraz önce başlıyor?",
+          "a": "Yeniden kodlama olmadan bir video yalnızca bir anahtar karede, yani sonraki karelerin dayandığı tam bir resimde başlayabilir. Araç, başlangıcınızdaki ya da ondan önceki en yakın anahtar kareden başlar ve tam zamanı söyler."
+        },
+        {
+          "q": "Bitiş tam mı?",
+          "a": "Evet, kare hassasiyetinde: yeni dosya seçtiğiniz bitişte görüntü göstermeyi bırakır."
+        },
+        {
+          "q": "Kalite kaybı olur mu?",
+          "a": "Hayır. Kareler ve ses olduğu gibi kopyalanır; yalnızca dosyanın dizini yeniden yazılır."
+        },
+        {
+          "q": "Hangi dosyalar çalışır?",
+          "a": "MP4, M4V, MOV, 3GP, WebM ve MKV. AVI dosyaları henüz desteklenmiyor."
+        }
+      ],
+      "ui": {
+        "hint": "Tek bir MP4, MOV, WebM veya MKV video; cihazınızda okunur.",
+        "wrongContainer": "AVI dosyaları burada henüz yeniden yazılamıyor. MP4, MOV, WebM veya MKV bir video seçin.",
+        "start": "Başlangıç",
+        "end": "Bitiş",
+        "plan": "Yeni video {start} ile {end} arasını kapsar ({length} sn).",
+        "snapped": "{start} anında başlar; bu, {asked} anındaki ya da ondan önceki en yakın anahtar kare: yeniden kodlama olmadan bir video yalnızca anahtar karede başlayabilir.",
+        "badRange": "Bitiş, başlangıçtan sonra olmalı.",
+        "run": "Videoyu kes",
+        "done": "Orijinalin {start} ile {end} arası kesildi.",
+        "suffix": "-kesit"
+      }
+    },
+    "rotate-video": {
+      "name": "Video döndür",
+      "short": "Yan ya da ters duran bir MP4 veya MOV videoyu yeniden kodlamadan döndürün.",
+      "metaTitle": "Video döndürme — MP4 ve MOV'u 90° veya 180° çevir, ücretsiz ve gizli",
+      "metaDescription": "Yan ya da ters çekilmiş bir telefon videosunu düzeltin: MP4 veya MOV dosyalarını tarayıcınızda yeniden kodlamadan ve yüklemeden 90° ya da 180° döndürün.",
+      "keywords": [
+        "video döndür",
+        "mp4 döndür",
+        "yan video düzelt",
+        "ters videoyu düzelt",
+        "videoyu 90 derece çevir"
+      ],
+      "howTo": [
+        "Bir MP4 veya MOV video seçin.",
+        "Dönüşü seçin ve önizlemeyi kontrol edin.",
+        "Döndürün ve videoyu indirin."
+      ],
+      "faq": [
+        {
+          "q": "Videom yükleniyor mu?",
+          "a": "Hayır. Dosyayı tarayıcınız cihazınızda değiştirir; hiçbir şey bir yere gönderilmez ve sayfa yüklendikten sonra çevrimdışı da çalışır."
+        },
+        {
+          "q": "Yeniden kodlamadan nasıl döndürüyor?",
+          "a": "MP4 ve MOV dosyaları, oynatıcıların videoyu gösterirken uyguladığı bir döndürme ayarı taşır; telefonlar dikey videolar için bunu kullanır. Araç yalnızca bu ayarı değiştirir; diğer her bayt aynı kalır."
+        },
+        {
+          "q": "Neden yalnızca MP4 ve MOV?",
+          "a": "WebM, MKV ve AVI'de oynatıcıların dikkate aldığı bir döndürme ayarı yoktur; bunları çevirmek her karenin yeniden kodlanması demektir."
+        },
+        {
+          "q": "Her oynatıcı döndürülmüş gösterir mi?",
+          "a": "Tarayıcılar, telefonlar, QuickTime, VLC ve video siteleri bu ayarı okur. Nadir, eski bir oynatıcı ayarı yok sayıp videoyu çekildiği gibi gösterebilir."
+        },
+        {
+          "q": "Kalite kaybı olur mu?",
+          "a": "Hayır. Görüntü verisine hiç dokunulmaz."
+        }
+      ],
+      "ui": {
+        "hint": "Tek bir MP4 veya MOV video; cihazınızda okunur.",
+        "wrongContainer": "Yalnızca MP4 ve MOV dosyalarında döndürme ayarı vardır. WebM, MKV ve AVI yeniden kodlama gerektirir; bu araç bunu yapmaz.",
+        "current": "Oynatıcılar şu an {deg}° döndürülmüş gösteriyor.",
+        "turn": "Dönüş",
+        "turns": {
+          "right": "90° sağa (saat yönünde)",
+          "left": "90° sola (saat yönünün tersine)",
+          "half": "180° (baş aşağı)"
+        },
+        "previewLabel": "Dönüş uygulanmış önizleme",
+        "note": "Dosyada yalnızca döndürme ayarı değişir; bu ayarı yok sayan (nadir) oynatıcılar videoyu çekildiği gibi gösterir.",
+        "run": "Videoyu döndür",
+        "done": "Oynatıcılar {deg}° döndürülmüş gösterecek.",
+        "suffix": "-dondurulmus"
+      }
+    },
+    "mov-to-mp4": {
+      "name": "MOV'dan MP4'e",
+      "short": "iPhone klibi gibi bir MOV videoyu yeniden kodlamadan MP4'e çevirin.",
+      "metaTitle": "MOV'dan MP4'e — iPhone videolarını yeniden kodlamadan dönüştür, ücretsiz ve gizli",
+      "metaDescription": "iPhone klipleri gibi MOV videoları tarayıcınızda MP4'e dönüştürün. Görüntü ve ses olduğu gibi kopyalanır: kalite kaybı yok, hiçbir şey yüklenmez.",
+      "keywords": [
+        "mov mp4 dönüştür",
+        "mov'dan mp4'e",
+        "iphone videosunu mp4 yap",
+        "quicktime mp4",
+        "mov dönüştürücü"
+      ],
+      "howTo": [
+        "Bir MOV video seçin.",
+        "Konum gibi etiketlerin korunup korunmayacağına karar verin.",
+        "Dönüştürün ve MP4'ü indirin."
+      ],
+      "faq": [
+        {
+          "q": "Videom yükleniyor mu?",
+          "a": "Hayır. Dosyayı tarayıcınız cihazınızda yeniden yazar; hiçbir şey bir yere gönderilmez ve sayfa yüklendikten sonra çevrimdışı da çalışır."
+        },
+        {
+          "q": "Video yeniden kodlanıyor mu?",
+          "a": "Hayır. MOV ve MP4 yakın akrabadır; H.264, HEVC ya da başka bir görüntü ve AAC ses MP4 dosyasına olduğu gibi taşınır, bu yüzden hiçbir şey kaybolmaz ve saniyeler sürer."
+        },
+        {
+          "q": "Bir şey MP4'e sığmazsa ne olur?",
+          "a": "ProRes görüntü yeniden kodlanmadan MP4'te saklanamaz, bu yüzden bu tür dosyalar reddedilir. Sıkıştırılmamış PCM ses, zaman kodu ve diğer QuickTime veri izleri dışarıda bırakılır ve sonuç bunu belirtir."
+        },
+        {
+          "q": "HEVC (H.265) iPhone videoları her yerde oynar mı?",
+          "a": "MP4, HEVC'yi olduğu gibi korur. Çoğu telefon, Mac ve yeni Windows bilgisayar bunu oynatır; eski cihazlar H.264 isteyebilir, bu da yeniden kodlama gerektirir."
+        },
+        {
+          "q": "Konum ve tarih korunuyor mu?",
+          "a": "Varsayılan olarak evet. Çıkarmak için “Konum, cihaz ve diğer etiketleri koru” işaretini kaldırın."
+        }
+      ],
+      "ui": {
+        "hint": "Tek bir MOV video; cihazınızda okunur.",
+        "wrongContainer": "Bu bir MOV dosyası değil. Bir MOV video seçin.",
+        "what": "Görüntü ve ses olduğu gibi bir MP4 dosyasına taşınır.",
+        "run": "MP4 biçimine dönüştür",
+        "leftTitle": "Dışarıda bırakıldı",
+        "reasons": {
+          "codec": "{kind} ({codec}): MP4 bu biçimi taşıyamaz",
+          "data": "{kind} ({codec}): bir QuickTime veri izi (zaman kodu ya da meta veri)"
+        },
+        "kinds": {
+          "video": "Görüntü",
+          "audio": "Ses",
+          "subtitle": "Altyazı",
+          "misc": "Veri"
+        }
+      }
+    },
+    "mp4-to-mov": {
+      "name": "MP4'ten MOV'a",
+      "short": "Bir MP4 videoyu yeniden kodlamadan QuickTime MOV'a çevirin.",
+      "metaTitle": "MP4'ten MOV'a — yeniden kodlamadan QuickTime'a dönüştür, ücretsiz ve gizli",
+      "metaDescription": "MOV isteyen düzenleyiciler ve iş akışları için MP4 videoları tarayıcınızda QuickTime MOV'a dönüştürün. Görüntü ve ses olduğu gibi kopyalanır.",
+      "keywords": [
+        "mp4 mov dönüştür",
+        "mp4'ten mov'a",
+        "mp4 quicktime",
+        "final cut için mov",
+        "mp4 dönüştürücü"
+      ],
+      "howTo": [
+        "Bir MP4 video seçin.",
+        "Etiketlerin korunup korunmayacağına karar verin.",
+        "Dönüştürün ve MOV'u indirin."
+      ],
+      "faq": [
+        {
+          "q": "Videom yükleniyor mu?",
+          "a": "Hayır. Dosyayı tarayıcınız cihazınızda yeniden yazar; hiçbir şey bir yere gönderilmez ve sayfa yüklendikten sonra çevrimdışı da çalışır."
+        },
+        {
+          "q": "Video yeniden kodlanıyor mu?",
+          "a": "Hayır. Görüntü ve ses MOV dosyasına olduğu gibi taşınır, bu yüzden hiçbir şey kaybolmaz ve saniyeler sürer."
+        },
+        {
+          "q": "MOV'a neden ihtiyacım olsun?",
+          "a": "Bazı düzenleme uygulamaları, kameralar ve Apple iş akışları QuickTime dosyası bekler. İçerik aynıdır; yalnızca kapsayıcı değişir."
+        },
+        {
+          "q": "QuickTime'da oynar mı?",
+          "a": "QuickTime kodeği oynatabiliyorsa (H.264, HEVC, AAC ve diğerleri) evet. VP9 gibi QuickTime'ın tanımadığı bir kodek korunur ama orada oynamayabilir."
+        },
+        {
+          "q": "Etiketler korunuyor mu?",
+          "a": "Varsayılan olarak evet. Çıkarmak için “Konum, cihaz ve diğer etiketleri koru” işaretini kaldırın."
+        }
+      ],
+      "ui": {
+        "hint": "Tek bir MP4 video; cihazınızda okunur.",
+        "wrongContainer": "Bu bir MP4 dosyası değil. Bir MP4 video seçin.",
+        "what": "Görüntü ve ses olduğu gibi bir MOV dosyasına taşınır.",
+        "run": "MOV biçimine dönüştür",
+        "leftTitle": "Dışarıda bırakıldı",
+        "reasons": {
+          "codec": "{kind} ({codec}): MOV bu biçimi taşıyamaz",
+          "data": "{kind} ({codec}): bir QuickTime veri izi (zaman kodu ya da meta veri)"
+        },
+        "kinds": {
+          "video": "Görüntü",
+          "audio": "Ses",
+          "subtitle": "Altyazı",
+          "misc": "Veri"
+        }
       }
     }
   }
