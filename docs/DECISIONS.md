@@ -2438,3 +2438,23 @@ MP4 otherwise.
   run `7zz t` and `7zz x` on solid, per-file, stored and encrypted archives and compare every byte
   and date; the check is skipped where 7-Zip isn't installed. A 458-file archive was also tested
   with 7-Zip 26.01 by hand: no errors, and a wrong password is refused.
+
+## D-142 — Study schedule maker and reading progress tracker (2026-12-26)
+
+- **Study schedule maker** (T429) and **Reading progress tracker** (T440) join the printable
+  planners (`tools/student/PlannerTools.tsx`), with their planning in `tools/student/schedule.ts`.
+- Study schedule: each weekday's study time is cut into sessions of the chosen length (a shorter
+  last one if at least 15 minutes). Each session goes to the subject with the least time to spare:
+  the minutes it still needs divided by the study minutes left up to the day before its exam; the
+  previous subject of the same day counts 30% less, so subjects take turns when urgency is close.
+  Nothing is planned on or after an exam day. An optional review session opens the day before each
+  exam. Whatever doesn't fit is reported per subject rather than squeezed in. Plans run up to a
+  year.
+- Sessions get clock times from a start time plus breaks. The calendar file has one event per
+  session with floating local times (no time zone), so a session at 17:00 stays at 17:00 wherever
+  the calendar is opened.
+- Reading plan: the remaining pages are shared evenly over the chosen weekdays up to the finish
+  date (rounded so the last day ends on the last page; days that would get no page are left out),
+  or read at a fixed pace until the end. Plans over 1,000 reading days are refused.
+- Nothing is stored (ARCHITECTURE.md keeps only tool slugs in localStorage): the plan lives in the
+  page until it is printed, saved as PDF or downloaded.

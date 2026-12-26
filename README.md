@@ -137,6 +137,7 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **TIFF to PNG** | ✅ released |
 | **Extract 7Z** | ✅ released |
 | **Create 7Z** | ✅ released |
+| **Study schedule maker and reading progress tracker** | ✅ released |
 | **Add handwritten signature to PDF** | ✅ released |
 | **Compress PDF** | ✅ released |
 | **Repair PDF** | ✅ released |
@@ -146,7 +147,7 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **414** (PDF, PDF conversion, images, audio, video, office documents, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **86**.
+Released tools: **416** (PDF, PDF conversion, images, audio, video, office documents, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **84**.
 
 | Tool | What it does |
 |---|---|
@@ -182,6 +183,7 @@ Released tools: **414** (PDF, PDF conversion, images, audio, video, office docum
 | TAR, TAR.GZ, GZIP | Create POSIX TARs (pax for long or non-ASCII names) and gzipped tarballs from files and folders; extract TARs of any size by reading only headers, and TAR.GZ up to 2 GB unpacked, with the same safe paths and folder saving as ZIP; gzip or gunzip single files, keeping the stored name |
 | Extract 7Z | Opens 7z archives with our own reader: LZMA2, LZMA, Deflate and stored data, BCJ, BCJ2, ARM64 and other filters, solid or not; AES-256 passwords, including encrypted file lists; single files, "Save all to a folder" or everything as one ZIP; every file checked against its CRC |
 | Create 7Z | Packs files and folders into 7z with our own LZMA encoder and 7z writer: solid or one block per file, four levels, incompressible blocks stored; optional AES-256 password with encrypted file names; checked against 7-Zip itself |
+| Study schedule maker, Reading progress tracker | Spread each subject's study hours over the days before its exam by urgency, in sessions at set times with an optional review the day before, report what doesn't fit, print the plan or download it as an .ics calendar; share a book's remaining pages evenly up to a finish date (or at a set pace) on chosen weekdays and print a reading log |
 | ZIP ⇄ TAR, Detect file type | Convert ZIP to TAR or TAR.GZ and back, keeping paths and dates and listing what the target can't hold (encrypted entries, links); identify ~80 formats from their content signature, including Office, OpenDocument, EPUB, JAR and APK inside ZIPs, flag wrong or missing extensions and save a correctly named copy |
 | Split, join, bulk rename | Split files of any size into .001, .002… parts (Blob slices, nothing copied) with join commands for Windows and macOS/Linux; join parts in number order with checks for gaps, duplicates and mixed sets; rename many files with find/replace (regex), case, spaces, numbering, prefix/suffix and extension rules, live preview, safe unique names, and copies as a stored ZIP or into a folder |
 | Word counter | Words, characters, sentences, paragraphs and reading time, in any language |

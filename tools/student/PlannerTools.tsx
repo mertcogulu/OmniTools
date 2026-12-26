@@ -5,6 +5,7 @@
  * Sheets are laid out in millimetres and printed by the browser ("Save as PDF" makes a PDF), so
  * every script the browser can show prints correctly. Nothing leaves the tab.
  */
+import { CalendarPlus } from "lucide-react";
 import { useId, useState, type CSSProperties, type ReactNode } from "react";
 import { PrintBar as SharedPrintBar, PrintSheet, SHEET_INK, SHEET_RULE, SHEET_SHADE } from "@/components/tool-ui/PrintSheet";
 import { useI18n } from "@/components/layout/I18nProvider";
@@ -33,6 +34,7 @@ import {
   type Weekday,
   type Ymd,
 } from "./planner";
+import { clockText, planReading, planStudy, studyIcs, type ReadingPlan, type Subject } from "./schedule";
 
 type Ui = Record<string, string>;
 const uiOf = (m: unknown) => (m as { ui: Ui }).ui;
@@ -643,6 +645,321 @@ export function PrintableCalendarTool({ slug, messages }: ToolUiProps) {
       </div>
       <PrintBar ui={ui} pages={pages.length} />
       <Sheet paper={c.paper} landscape={landscape} pages={pages} label={ui.preview!} />
+    </div>
+  );
+}
+
+/* ---------- shared for the plans ---------- */
+
+/** "2 h 30 min" style durations from the tool's own unit messages. */
+function duration(ui: Ui, minutes: number): string {
+  const h = Math.floor(minutes / 60);
+  const m = Math.round(minutes % 60);
+  if (!h) return format(ui.minutesShort!, { m });
+  return m ? format(ui.hoursMinutes!, { h, m }) : format(ui.hoursShort!, { h });
+}
+
+function downloadText(text: string, name: string, type: string) {
+  const url = URL.createObjectURL(new Blob([text], { type }));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+/** Weekday indexes (Sunday = 0) in the order the locale's week runs. */
+const weekOrder = (first: Weekday) => Array.from({ length: 7 }, (_, i) => ((first + i) % 7) as Weekday);
+
+/* ---------- T429 study schedule maker ---------- */
+
+interface SubjectRow {
+  id: number;
+  name: string;
+  hours: string;
+  due: string;
+}
+let subjectId = 0;
+
+export function StudyScheduleTool({ slug, messages }: ToolUiProps) {
+  const ui = uiOf(messages);
+  const { locale } = useI18n();
+  const c = useCommon(locale);
+  const now = today();
+  const [rows, setRows] = useState<SubjectRow[]>(() => [
+    { id: ++subjectId, name: ui.sample1!, hours: "6", due: toIso(addDays(now, 8)) },
+    { id: ++subjectId, name: ui.sample2!, hours: "4", due: toIso(addDays(now, 12)) },
+    { id: ++subjectId, name: ui.sample3!, hours: "3", due: "" },
+  ]);
+  const [start, setStart] = useState(() => toIso(now));
+  const [end, setEnd] = useState(() => toIso(addDays(now, 13)));
+  const [hours, setHours] = useState<string[]>(["0", "2", "2", "2", "2", "2", "1"]);
+  const [session, setSession] = useState("50");
+  const [pause, setPause] = useState("10");
+  const [startTime, setStartTime] = useState("17:00");
+  const [review, setReview] = useState(true);
+  const touch = () => recordRecent(slug);
+
+  const startDay = ymdFromInput(start, now);
+  const endDay = ymdFromInput(end, addDays(startDay, 13));
+  const subjects: Subject[] = rows
+    .map((r) => ({ name: r.name.trim(), hours: Math.min(500, Math.max(0, Number(r.hours.replace(",", ".")) || 0)), due: parseIso(r.due) }))
+    .filter((r) => r.name && r.hours > 0);
+  const [hh, mm] = /^\d{2}:\d{2}$/.test(startTime) ? startTime.split(":").map(Number) : [17, 0];
+  const plan = planStudy(subjects, {
+    start: startDay,
+    end: endDay,
+    minutesByWeekday: hours.map((h) => Math.round(Math.min(16, Math.max(0, Number(h.replace(",", ".")) || 0)) * 60)),
+    session: Number(session),
+    breakMinutes: Number(pause),
+    startTime: hh! * 60 + mm!,
+    review,
+  });
+  const used = plan.days.filter((d) => d.sessions.length);
+  const update = (id: number, patch: Partial<SubjectRow>) => (touch(), setRows((list) => list.map((r) => (r.id === id ? { ...r, ...patch } : r))));
+  const dayName = (d: Ymd) => formatDay(locale, d, { weekday: "short", day: "numeric", month: "short" });
+
+  const PER_PAGE = 7;
+  const pages = [];
+  for (let i = 0; i < plan.days.length; i += PER_PAGE) {
+    const chunk = plan.days.slice(i, i + PER_PAGE);
+    pages.push(
+      <>
+        <Title sub={`${dayName(chunk[0]!.date)} – ${dayName(chunk[chunk.length - 1]!.date)}`}>{ui.sheetTitle}</Title>
+        <table className="w-full border-collapse text-[10pt]">
+          <tbody>
+            {chunk.map((day) => (
+              <tr key={toIso(day.date)} className="align-top" style={{ background: isWeekend(day.date) ? SHADE : undefined }}>
+                <th className="w-[34mm] border px-[2mm] py-[1.5mm] text-left font-semibold" style={{ borderColor: INK }}>
+                  {dayName(day.date)}
+                </th>
+                <td className="border px-[2mm] py-[1mm]" style={{ borderColor: INK }}>
+                  {day.sessions.length === 0 ? (
+                    <span style={{ color: RULE }}>—</span>
+                  ) : (
+                    day.sessions.map((x, k) => (
+                      <div key={k} className="flex items-center gap-[2mm] py-[0.5mm]">
+                        <span className="inline-block size-[3.5mm] shrink-0 border" style={{ borderColor: INK }} />
+                        <span className="tabular-nums">{clockText(x.start)}</span>
+                        <span className="font-semibold">{subjects[x.subject]!.name}</span>
+                        <span>
+                          {duration(ui, x.minutes)}
+                          {x.review && ` · ${ui.review}`}
+                        </span>
+                      </div>
+                    ))
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        {i === 0 && (
+          <table className="mt-[5mm] w-full border-collapse text-[9pt]">
+            <tbody>
+              {subjects.map((sub, k) => (
+                <tr key={k}>
+                  <td className="border px-[2mm] py-[1mm]" style={{ borderColor: INK }}>
+                    {sub.name}
+                  </td>
+                  <td className="border px-[2mm] py-[1mm]" style={{ borderColor: INK }}>
+                    {duration(ui, plan.planned[k]!)}
+                  </td>
+                  <td className="border px-[2mm] py-[1mm]" style={{ borderColor: INK }}>
+                    {sub.due ? format(ui.examOn!, { date: dayName(sub.due) }) : ""}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </>,
+    );
+  }
+
+  return (
+    <div className="space-y-4">
+      <div className="card space-y-3 p-3 sm:p-4">
+        <p className="text-sm font-semibold">{ui.subjects}</p>
+        <ul className="space-y-2" data-testid="st-subjects">
+          {rows.map((r, k) => (
+            <li key={r.id} className="grid grid-cols-[1fr_5.5rem] gap-2 sm:grid-cols-[1fr_6rem_10rem_auto]">
+              <input className="input" value={r.name} maxLength={60} placeholder={ui.subjectName} aria-label={`${ui.subjectName} ${k + 1}`} onChange={(e) => update(r.id, { name: e.target.value })} data-testid="st-name" />
+              <input className="input" inputMode="decimal" value={r.hours} maxLength={5} aria-label={`${ui.hoursNeeded} ${k + 1}`} onChange={(e) => update(r.id, { hours: e.target.value })} data-testid="st-hours" />
+              <input className="input" type="date" value={r.due} aria-label={`${ui.examDate} ${k + 1}`} onChange={(e) => update(r.id, { due: e.target.value })} data-testid="st-due" />
+              <button type="button" className="btn btn-ghost min-h-10 px-3 text-sm" onClick={() => setRows((list) => list.filter((x) => x.id !== r.id))} aria-label={format(ui.removeSubject!, { name: r.name || k + 1 })}>
+                ✕
+              </button>
+            </li>
+          ))}
+        </ul>
+        <p className="text-muted text-xs">{ui.subjectHint}</p>
+        <button type="button" className="btn btn-secondary min-h-10 px-3 text-sm" disabled={rows.length >= 20} onClick={() => setRows((list) => [...list, { id: ++subjectId, name: "", hours: "2", due: "" }])} data-testid="st-add">
+          {ui.addSubject}
+        </button>
+      </div>
+      <div className="card grid gap-4 p-3 sm:grid-cols-2 sm:p-4">
+        <Text label={ui.start!} type="date" value={start} onChange={(v) => (touch(), setStart(v))} testId="st-start" />
+        <Text label={ui.end!} type="date" value={end} onChange={(v) => (touch(), setEnd(v))} testId="st-end" />
+        <fieldset className="sm:col-span-2">
+          <legend className="text-sm font-semibold">{ui.hoursPerDay}</legend>
+          <div className="mt-1 grid grid-cols-4 gap-2 sm:grid-cols-7">
+            {weekOrder(c.first).map((w) => (
+              <label key={w} className="text-xs">
+                <span className="text-muted block">{weekdayNames(locale, 0, "short")[w]}</span>
+                <input className="input mt-0.5 w-full" inputMode="decimal" maxLength={4} value={hours[w]} onChange={(e) => (touch(), setHours((list) => list.map((h, i) => (i === w ? e.target.value : h))))} data-testid={`st-day-${w}`} />
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <Select label={ui.session!} value={session} options={["25", "30", "45", "50", "60", "90"].map((m) => [m, format(ui.minutesShort!, { m })] as [string, string])} onChange={setSession} testId="st-session" />
+        <Select label={ui.pause!} value={pause} options={["0", "5", "10", "15"].map((m) => [m, format(ui.minutesShort!, { m })] as [string, string])} onChange={setPause} testId="st-pause" />
+        <Text label={ui.startTime!} type="time" value={startTime} onChange={setStartTime} testId="st-time" />
+        <PaperSelect ui={ui} value={c.paper} onChange={c.setPaper} />
+        <Check label={ui.reviewDayBefore!} checked={review} onChange={setReview} testId="st-review" />
+      </div>
+      <div className="card space-y-2 p-3 sm:p-4" data-testid="st-summary" role="status">
+        {subjects.length === 0 ? (
+          <p className="text-sm">{ui.noSubjects}</p>
+        ) : (
+          <>
+            <p className="text-sm font-semibold">{format(ui.summary!, { sessions: used.reduce((n, d) => n + d.sessions.length, 0), days: used.length })}</p>
+            {subjects.map((sub, k) =>
+              plan.missing[k]! > 0 ? (
+                <p key={k} className="text-danger text-sm" data-testid="st-missing">
+                  {format(ui.missing!, { name: sub.name, time: duration(ui, plan.missing[k]!), total: duration(ui, Math.round(sub.hours * 60)) })}
+                </p>
+              ) : null,
+            )}
+          </>
+        )}
+      </div>
+      <SharedPrintBar
+        label={ui.print!}
+        hint={ui.printHint!}
+        pagesText={format(ui.pages!, { n: pages.length })}
+        extra={
+          <button type="button" className="btn btn-secondary min-h-11 px-4" disabled={!used.length} onClick={() => downloadText(studyIcs(plan, subjects, { reviewLabel: ui.review!, stamp: new Date(), uid: String(Date.now()) }), "study-schedule.ics", "text/calendar")} data-testid="st-ics">
+            <CalendarPlus size={18} aria-hidden="true" /> {ui.downloadIcs}
+          </button>
+        }
+      />
+      {pages.length > 0 && <Sheet paper={c.paper} landscape={false} pages={pages} label={ui.preview!} />}
+    </div>
+  );
+}
+
+/* ---------- T440 reading progress tracker ---------- */
+
+export function ReadingTrackerTool({ slug, messages }: ToolUiProps) {
+  const ui = uiOf(messages);
+  const { locale } = useI18n();
+  const c = useCommon(locale);
+  const now = today();
+  const [title, setTitle] = useState("");
+  const [total, setTotal] = useState(320);
+  const [done, setDone] = useState(0);
+  const [start, setStart] = useState(() => toIso(now));
+  const [mode, setMode] = useState<"by" | "pace">("by");
+  const [by, setBy] = useState(() => toIso(addDays(now, 29)));
+  const [pace, setPace] = useState(20);
+  const [days, setDays] = useState([true, true, true, true, true, true, true]);
+  const touch = () => recordRecent(slug);
+
+  const startDay = ymdFromInput(start, now);
+  const plan: ReadingPlan = planReading({ total, done, start: startDay, days, target: mode === "by" ? { by: ymdFromInput(by, addDays(startDay, 29)) } : { pace } });
+  const dayName = (d: Ymd) => formatDay(locale, d, { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+  const percent = total > 0 ? Math.min(100, Math.round((Math.min(done, total) / total) * 100)) : 0;
+
+  const PER_PAGE = 32;
+  const pages = [];
+  if (plan.ok) {
+    for (let i = 0; i < plan.rows.length; i += PER_PAGE) {
+      const chunk = plan.rows.slice(i, i + PER_PAGE);
+      pages.push(
+        <>
+          <Title sub={title.trim() || undefined}>{ui.sheetTitle}</Title>
+          {i === 0 && <p className="mb-[3mm] text-[10pt]">{format(ui.sheetSummary!, { pages: total - done, pace: plan.pace, date: dayName(plan.finish) })}</p>}
+          <table className="w-full border-collapse text-[10pt]">
+            <thead>
+              <tr>
+                {[ui.colDate, ui.colPages, ui.colDone, ui.colNotes].map((h, k) => (
+                  <th key={k} className="border px-[2mm] py-[1mm] text-left" style={{ borderColor: INK, width: k === 3 ? undefined : k === 2 ? "14mm" : "42mm" }}>
+                    {h}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {chunk.map((r) => (
+                <tr key={toIso(r.date)} style={{ height: "7mm" }}>
+                  <td className="border px-[2mm]" style={{ borderColor: INK }}>
+                    {dayName(r.date)}
+                  </td>
+                  <td className="border px-[2mm] tabular-nums" style={{ borderColor: INK }}>
+                    {r.from === r.to ? r.from : `${r.from}–${r.to}`}
+                  </td>
+                  <td className="border" style={{ borderColor: INK }} />
+                  <td className="border" style={{ borderColor: INK }} />
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </>,
+      );
+    }
+  }
+
+  return (
+    <div className="space-y-4">
+      <div className="card grid gap-4 p-3 sm:grid-cols-2 sm:p-4">
+        <Text label={ui.bookTitle!} value={title} onChange={(v) => (touch(), setTitle(v))} testId="rp-title" max={100} />
+        <Count label={ui.totalPages!} value={total} min={1} max={100_000} onChange={(n) => (touch(), setTotal(n))} testId="rp-total" />
+        <Count label={ui.pagesRead!} value={done} min={0} max={100_000} onChange={setDone} testId="rp-done" />
+        <Text label={ui.start!} type="date" value={start} onChange={setStart} testId="rp-start" />
+        <Select
+          label={ui.goal!}
+          value={mode}
+          options={[
+            ["by", ui.goalDate!],
+            ["pace", ui.goalPace!],
+          ]}
+          onChange={setMode}
+          testId="rp-mode"
+        />
+        {mode === "by" ? <Text label={ui.finishBy!} type="date" value={by} onChange={setBy} testId="rp-by" /> : <Count label={ui.pagesPerDay!} value={pace} min={1} max={5000} onChange={setPace} testId="rp-pace" />}
+        <fieldset className="sm:col-span-2">
+          <legend className="text-sm font-semibold">{ui.readingDays}</legend>
+          <div className="mt-1 flex flex-wrap gap-x-4">
+            {weekOrder(c.first).map((w) => (
+              <Check key={w} label={weekdayNames(locale, 0, "short")[w]!} checked={days[w]!} onChange={(v) => setDays((list) => list.map((x, i) => (i === w ? v : x)))} testId={`rp-day-${w}`} />
+            ))}
+          </div>
+        </fieldset>
+        <PaperSelect ui={ui} value={c.paper} onChange={c.setPaper} />
+      </div>
+      <div className="card space-y-3 p-3 sm:p-4" role="status" data-testid="rp-summary">
+        <div>
+          <div className="flex justify-between text-sm">
+            <span>{format(ui.progress!, { done: Math.min(done, total), total })}</span>
+            <span className="font-semibold">{percent}%</span>
+          </div>
+          <div className="bg-surface-2 mt-1 h-2 overflow-hidden rounded-full" aria-hidden="true">
+            <div className="bg-accent h-full rounded-full" style={{ width: `${percent}%` }} />
+          </div>
+        </div>
+        {plan.ok ? (
+          <p className="text-sm font-semibold" data-testid="rp-result">
+            {mode === "by" ? format(ui.resultDate!, { pace: plan.pace, days: plan.rows.length, date: dayName(plan.finish) }) : format(ui.resultPace!, { pace: plan.pace, days: plan.rows.length, date: dayName(plan.finish) })}
+          </p>
+        ) : (
+          <p className="text-danger text-sm" data-testid="rp-error">
+            {ui[`error_${plan.error}`]}
+          </p>
+        )}
+      </div>
+      <PrintBar ui={ui} pages={pages.length} />
+      {pages.length > 0 && <Sheet paper={c.paper} landscape={false} pages={pages} label={ui.preview!} />}
     </div>
   );
 }
