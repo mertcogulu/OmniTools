@@ -134,6 +134,8 @@ const ANY_REMUX = remuxIn(["mp4", "mov", "webm", "mkv"], [".mp4", ".m4v", ".mov"
 /** Re-encoding keeps the new file in memory, so the limit is lower than for remuxing. */
 const transcodeIn = (kinds: FileInputSpec["kinds"], extensions: string[], mimeTypes: string[]): FileInputSpec => ({ ...remuxIn(kinds, extensions, mimeTypes), maxFileBytes: 4 * 1024 * MB, maxTotalBytes: 4 * 1024 * MB });
 const ANY_TRANSCODE = transcodeIn(["mp4", "mov", "webm", "mkv"], [".mp4", ".m4v", ".mov", ".3gp", ".webm", ".mkv"], ["video/mp4", "video/quicktime", "video/3gpp", "video/webm", "video/x-matroska", "video/matroska"]);
+/** Merging: 2 to 20 clips, up to 4 GB together. */
+const MERGE_VIDEOS_IN: FileInputSpec = { ...ANY_TRANSCODE, minFiles: 2, maxFiles: 20 };
 const SAME_VIDEO_OUT: ToolDefinition["output"] = { type: "file", mimeType: "video/mp4", extension: ".mp4/.mov/.webm/.mkv" };
 const BROWSER_VIDEO: ToolDefinition["engine"] = { library: "HTML video, Canvas API (browser)", license: "Web standard", worker: false };
 const imageToolTests = (slug: string) => ["tests/unit/image-geometry.test.ts", `tests/e2e/${slug}.spec.ts`];
@@ -1274,6 +1276,7 @@ export const TOOLS: readonly ToolDefinition[] = [
   videoTool("T141", "change-video-frame-rate", "Gauge", ANY_TRANSCODE, SAME_VIDEO_OUT, TRANSCODE_ENGINE, ["change-video-speed", "compress-video", "resize-video", "inspect-video-metadata"], TRANSCODE_TESTS),
   videoTool("T148", "add-video-watermark", "Stamp", ANY_TRANSCODE, SAME_VIDEO_OUT, TRANSCODE_ENGINE, ["add-subtitles-to-video", "crop-video", "compress-video", "add-pdf-text-watermark"], TRANSCODE_TESTS),
   videoTool("T147", "add-subtitles-to-video", "Captions", ANY_TRANSCODE, SAME_VIDEO_OUT, TRANSCODE_ENGINE, ["add-video-watermark", "change-video-speed", "trim-video", "compress-video"], TRANSCODE_TESTS),
+  videoTool("T136", "merge-videos", "Merge", MERGE_VIDEOS_IN, SAME_VIDEO_OUT, TRANSCODE_ENGINE, ["trim-video", "compress-video", "change-video-aspect-ratio", "merge-audio"], TRANSCODE_TESTS),
   videoTool("T129", "webm-to-mp4", "ArrowRightLeft", transcodeIn(["webm", "mkv"], [".webm", ".mkv"], ["video/webm", "video/x-matroska", "video/matroska"]), { type: "file", mimeType: "video/mp4", extension: ".mp4" }, TRANSCODE_ENGINE, ["mkv-to-mp4", "mp4-to-webm", "compress-video", "inspect-video-metadata"], TRANSCODE_TESTS),
   videoTool("T130", "mp4-to-webm", "ArrowRightLeft", transcodeIn(["mp4", "mov"], [".mp4", ".m4v", ".mov"], ["video/mp4", "video/quicktime"]), { type: "file", mimeType: "video/webm", extension: ".webm" }, TRANSCODE_ENGINE, ["webm-to-mp4", "mp4-to-mkv", "compress-video", "inspect-video-metadata"], TRANSCODE_TESTS),
   {

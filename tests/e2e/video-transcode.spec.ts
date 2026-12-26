@@ -305,6 +305,75 @@ test.describe("Re-encoding video", () => {
     expect(await whiteIn(page, out, 1.4, band)).toBe(0);
   });
 
+  test("Merge videos joins same-settings WebM clips without encoding again, uploading nothing", async ({ page, baseURL }) => {
+    const requests = recordRequests(page);
+    await page.goto("/en/tools/merge-videos/");
+    await page.getByTestId("file-input").setInputFiles([fixture("video/clip-vp9-opus.webm"), fixture("video/clip-vp9-opus.webm")]);
+    await expect(page.getByTestId("merge-item")).toHaveCount(2);
+    await expect(page.getByTestId("merge-plan")).toContainText("joined without encoding again");
+    await page.getByTestId("transcode-run").click();
+    const { path, name } = await downloadResult(page, "merged.webm");
+    expect(name).toBe("clip-vp9-opus-merged.webm");
+    expect(await lines(page)).toEqual(["2 clips joined, 0:04.1 long.", "Picture copied unchanged (VP9).", "Sound copied unchanged (Opus)."]);
+    const out = readFileSync(path);
+    const facts = await info(out);
+    expect(facts.container).toBe("webm");
+    expect(facts.tracks.map((t) => t.codec)).toEqual(["VP9", "Opus"]);
+    const seen = await look(page, out, "video/webm", [0.5, 1.5, 2.6, 3.6]);
+    expect(seen.duration).toBeCloseTo(4.15, 1);
+    expect(seen.colours.map((c) => (near(c[0], RED, 60) ? "red" : near(c[0], BLUE, 60) ? "blue" : "?"))).toEqual(["red", "blue", "red", "blue"]);
+    const sound = await page.evaluate(async (data) => (await new OfflineAudioContext(1, 1, 48000).decodeAudioData(new Uint8Array(data).buffer)).duration, Array.from(out));
+    expect(sound).toBeGreaterThan(3.9);
+    assertNoFileUpload(requests, new URL(baseURL!).origin);
+  });
+
+  test("Merge videos copies same-settings MP4 pictures and encodes sound again when it would not line up", async ({ page }) => {
+    await page.goto("/en/tools/merge-videos/");
+    await page.getByTestId("file-input").setInputFiles([fixture("video/clip-h264-aac.mp4"), fixture("video/clip-h264-aac.mp4"), fixture("video/clip-h264-aac.mp4")]);
+    await page.getByTestId("transcode-run").click();
+    const { path, name } = await downloadResult(page, "merged.mp4");
+    expect(name).toBe("clip-h264-aac-merged.mp4");
+    // The picture is copied anywhere. This clip's sound ends 80 ms before its picture, so copied
+    // frames can't line up at the joins: the sound is encoded again where the browser decodes AAC.
+    const [joined, picture, sound] = await lines(page);
+    expect([joined, picture]).toEqual(["3 clips joined, 0:06.4 long.", "Picture copied unchanged (H.264)."]);
+    const decodesAac = await page.evaluate(async () => !!(await AudioDecoder.isConfigSupported({ codec: "mp4a.40.2", sampleRate: 48000, numberOfChannels: 1 })).supported);
+    expect(sound).toMatch(decodesAac ? /^Sound encoded again as (AAC|Opus)\.$/ : /^Left out: a sound track \(AAC/);
+    const facts = await info(readFileSync(path));
+    expect(facts.container).toBe("mp4");
+    expect(facts.tracks[0].codec).toMatch(/^H\.264/);
+    expect(facts.duration).toBeCloseTo(6.44, 1);
+  });
+
+  test("Merge videos encodes different clips again into one, in the chosen order", async ({ page }) => {
+    await page.goto("/en/tools/merge-videos/");
+    await page.getByTestId("file-input").setInputFiles([fixture("video/clip-vp9-opus.webm"), fixture("video/clip-vp8-opus.webm")]);
+    await expect(page.getByTestId("merge-plan")).toHaveText("These clips differ in size, format or codec, so they'll be encoded again at 160 × 120, the first clip's size; clips of another shape get black bars. The result is a WebM file.");
+    await page.getByRole("button", { name: "Move clip-vp8-opus.webm up" }).click();
+    await expect(page.getByTestId("merge-item").first()).toContainText("clip-vp8-opus.webm");
+    await page.getByTestId("transcode-run").click();
+    const { path, name } = await downloadResult(page, "mixed.webm");
+    expect(name).toBe("clip-vp8-opus-merged.webm");
+    expect(await lines(page)).toEqual(["2 clips joined, 0:04.1 long.", "Picture: VP9, 160 × 120.", "Sound encoded again as Opus."]);
+    const out = readFileSync(path);
+    const seen = await look(page, out, "video/webm", [0.5, 1.5, 2.6, 3.6]);
+    expect(seen.duration).toBeCloseTo(4.14, 1);
+    expect(seen.colours.map((c) => (near(c[0], RED, 60) ? "red" : near(c[0], BLUE, 60) ? "blue" : "?"))).toEqual(["red", "blue", "red", "blue"]);
+  });
+
+  test("Merge videos needs two videos and names files it can't use", async ({ page }) => {
+    await page.goto("/en/tools/merge-videos/");
+    await page.getByTestId("file-input").setInputFiles(fixture("video/clip-vp9-opus.webm"));
+    await expect(page.getByText("Add at least two videos.")).toBeVisible();
+    await expect(page.getByTestId("transcode-run")).toBeDisabled();
+    await page.getByTestId("file-input").setInputFiles({ name: "notes.mp4", mimeType: "video/mp4", buffer: Buffer.from("just some notes, not a video") });
+    await expect(page.getByTestId("merge-item").nth(1)).toContainText("This isn't an MP4, MOV, WebM or MKV video.");
+    await expect(page.getByTestId("transcode-run")).toBeDisabled();
+    await page.getByRole("button", { name: "Remove notes.mp4" }).click();
+    await page.getByTestId("file-input").setInputFiles(fixture("video/clip-vp8-opus.webm"));
+    await expect(page.getByTestId("transcode-run")).toBeEnabled();
+  });
+
   test("WebM to MP4 makes H.264 and AAC where the browser can encode them", async ({ page }) => {
     await page.goto("/en/tools/webm-to-mp4/");
     const h264 = await canEncode(page, "avc1.42e00c");

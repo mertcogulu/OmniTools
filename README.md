@@ -119,6 +119,7 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **Crop video, change video aspect ratio (9:16, 16:9, 1:1, 4:5, 4:3; black bars or crop)** | ✅ released |
 | **Change video speed (0.25× to 4×, sound keeps its pitch), change video frame rate** | ✅ released |
 | **Add watermark to video (text or logo), add subtitles to video (burn in SRT or WebVTT)** | ✅ released |
+| **Merge videos (same-settings clips joined without re-encoding)** | ✅ released |
 | **WAV to FLAC (lossless), MP3 to FLAC** | ✅ released |
 | **DOCX to TXT, DOCX to HTML, extract DOCX images, TXT to DOCX** | ✅ released |
 | **EPUB to TXT, EPUB to HTML** | ✅ released |
@@ -138,7 +139,7 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **405** (PDF, PDF conversion, images, audio, video, office documents, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **95**.
+Released tools: **406** (PDF, PDF conversion, images, audio, video, office documents, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **94**.
 
 | Tool | What it does |
 |---|---|

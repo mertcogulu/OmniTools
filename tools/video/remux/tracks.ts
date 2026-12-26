@@ -8,7 +8,7 @@ import * as C from "./codecs";
 import type { Colour } from "./codecs";
 import type { IsoMovie, IsoTrack, Samples } from "./iso-demux";
 import { muxIso, type MuxTrack } from "./iso-mux";
-import { isoFtyp } from "./iso-ops";
+import { isoFtyp, rotationMatrix } from "./iso-ops";
 import { concat, el, floatEl, ID, strEl, uintEl } from "./mkv";
 import { muxMatroska, type OutTrack } from "./mkv-write";
 
@@ -144,7 +144,7 @@ function timeTrack(t: Track): Timed {
   return { timescale: ts, ticks, lastDuration: stated !== undefined ? Math.round(stated * ts) : m || Math.round(ts * 0.02) };
 }
 
-export function writeMp4(source: Blob, tracks: Track[], opts: { created: number; keepTags: boolean; tags?: Uint8Array[] }): Blob {
+export function writeMp4(source: Blob, tracks: Track[], opts: { created: number; keepTags: boolean; tags?: Uint8Array[]; rotation?: number }): Blob {
   const mux: MuxTrack[] = tracks.map((t, n) => {
     const timed = timeTrack(t);
     const P = timed.ticks;
@@ -193,7 +193,7 @@ export function writeMp4(source: Blob, tracks: Track[], opts: { created: number;
       language: C.packLanguage(t.language),
       stsd,
       format: t.mp4!.format,
-      tkhd: { flags: 3, layer: 0, alternateGroup: video ? 0 : 1, volume: video ? 0 : 0x100, matrix: C.identityMatrix(), width: video ? dw * 0x10000 : 0, height: video ? dh * 0x10000 : 0 },
+      tkhd: { flags: 3, layer: 0, alternateGroup: video ? 0 : 1, volume: video ? 0 : 0x100, matrix: video && opts.rotation ? rotationMatrix(opts.rotation, dw, dh) : C.identityMatrix(), width: video ? dw * 0x10000 : 0, height: video ? dh * 0x10000 : 0 },
       matrixOffset: 0,
       mediaStart: 0,
       emptyStart: 0,
