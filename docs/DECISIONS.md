@@ -2280,3 +2280,38 @@ MP4 otherwise.
   HUFF/CDIC coder with 8-bit codes. Both unit and e2e tests build books with Turkish text crossing
   record boundaries, a contents page, links, an image, a cover and EXTH metadata, then read the
   EPUB back. The unit tests open it with our EPUB reader.
+
+## D-137 — QR code reader (2026-12-26)
+
+- **QR code reader** (T327) reads QR codes from images with our own decoder
+  (`tools/qr/qr-decode.ts`, following ISO/IEC 18004). No dependency was added; qrcode-generator
+  stays the generator only, and the tests use it to make codes to read.
+- How a picture is read:
+  - Luminance, with transparent pixels on white. A local threshold (8×8 blocks, each judged against
+    the 5×5 blocks around it) handles uneven light; one global (Otsu) threshold is the fallback.
+    Each is also tried inverted, for light-on-dark codes.
+  - Finder patterns are found from 1:1:3:1:1 runs, checked across, down and diagonally. Triples are
+    ranked by how square and even they are; the corner opposite the longest side is the top left.
+  - The size comes from the finder distance and module size, with ±4 and ±8 tried, and from the
+    version information for version 7 and up. Several alignment-pattern candidates near the
+    expected place are tried, because perspective moves it.
+  - The grid is sampled through a perspective transform (four points). Each grid is also read
+    transposed, which is how mirrored codes are read.
+  - Format and version words are matched to the nearest valid word (up to 3 wrong bits). Data
+    codewords are de-interleaved and corrected with Reed–Solomon (Berlekamp–Massey, Chien search,
+    Forney); a block with more errors than it can fix makes the read fail rather than guess.
+  - Segments: numeric, alphanumeric, byte (UTF-8, or Latin-1 when not valid UTF-8, or the ECI's
+    character set), kanji (Shift JIS) and ECI; structured append is reported; FNC1 is accepted.
+  - Pictures over 4 megapixels are first read at a smaller size, then at full size.
+- `tools/qr/qr-content.ts` says what the text is, from the same formats the generators write:
+  links (only `http`/`https` become links; the address is shown first and opens in a new tab with
+  `noopener noreferrer nofollow`), Wi-Fi, `mailto:` and MATMSG, `tel:`, `SMSTO:` and `sms:`,
+  `geo:`, vCard and MECARD (saved as .vcf), and VEVENT or VCALENDAR (saved as .ics). Anything else
+  is plain text.
+- Images come from the drop area or the file picker, or are pasted anywhere on the page (except
+  into a text field). There is no camera: the Permissions-Policy blocks it (`camera=()`).
+- Not read: Micro QR, rMQR and other barcodes. A 1D barcode reader is a separate backlog item.
+- Unit tests read every version (1–40) at every level filled to capacity, mixed segments, hand-made
+  kanji, ECI and structured-append bit streams, and damaged symbols. They also read pictures that
+  are turned, tilted in true perspective, noisy, unevenly lit, low-contrast, inverted and mirrored,
+  drawn by `tests/helpers/qr-images.ts`, which the e2e tests also use to write PNGs.

@@ -24774,6 +24774,97 @@
         "err_drm": "{name} DRM ile korunuyor, bu yüzden dönüştürülemez.",
         "err_corrupt": "{name} okunamadı. Bozuk olabilir."
       }
+    },
+    "qr-code-reader": {
+      "name": "QR kod okuyucu",
+      "short": "Bir resimdeki veya ekran görüntüsündeki QR kodu okuyun.",
+      "metaTitle": "QR kod okuyucu — resimlerdeki QR kodları tarayıcınızda okuyun, ücretsiz ve gizli",
+      "metaDescription": "Fotoğraflardaki, ekran görüntülerindeki ve yapıştırılan resimlerdeki QR kodları tarayıcınızda okuyun: bağlantılar, Wi-Fi ağları, kişiler, etkinlikler, e-postalar ve metin. Hiçbir şey yüklenmez.",
+      "keywords": [
+        "qr kod okuyucu",
+        "resimden qr kod okuma",
+        "online qr kod tarayıcı",
+        "ekran görüntüsünden qr okuma",
+        "qr kod çözme"
+      ],
+      "howTo": [
+        "QR kod içeren bir resmi bırakın veya seçin ya da bir ekran görüntüsü yapıştırın (Ctrl+V veya ⌘V).",
+        "Kodun ne içerdiğini görün: bağlantı, Wi-Fi ağı, kişi, etkinlik veya metin.",
+        "Metni kopyalayın, bağlantıyı açın ya da kişiyi veya etkinliği telefonunuza veya takviminize kaydedin."
+      ],
+      "faq": [
+        {
+          "q": "Resmim yükleniyor mu?",
+          "a": "Hayır. Resim bu sayfa tarafından cihazınızda okunur ve kod orada çözülür; hiçbir şey bir yere gönderilmez ve sayfa yüklendikten sonra çevrimdışı da çalışır."
+        },
+        {
+          "q": "Kameramı kullanabilir mi?",
+          "a": "Hayır. Bu site kamera erişimi istemez. Bunun yerine bir fotoğraf veya ekran görüntüsü alıp burada açın."
+        },
+        {
+          "q": "Kod neden bulunmuyor?",
+          "a": "Bulanık, resimde çok küçük kalan, kesilmiş veya kavisli bir yüzeye sarılmış kodlar her zaman okunamaz. Resmi koda daha yakın kırpın, kodu karşıdan ve eşit ışıkta çekin, çevresinde biraz boşluk bırakın."
+        },
+        {
+          "q": "Bağlantıyı açmak güvenli mi?",
+          "a": "Sayfa kendiliğinden hiçbir şey açmaz: önce adresi gösterir, böylece tıklamadan önce kodun nereye götürdüğünü kontrol edebilirsiniz. Kaynağını bilmediğiniz kodlara karşı dikkatli olun."
+        },
+        {
+          "q": "Hangi kodları okur?",
+          "a": "Her boyuttaki (sürüm 1–40) ve her hata düzeltme düzeyindeki standart QR kodları, aynalanmış ve koyu zemin üzerine açık renkli olanlar dahil. Micro QR, rMQR ve diğer barkodlar okunmaz."
+        }
+      ],
+      "ui": {
+        "dropTitle": "QR kod içeren resmi buraya bırakın",
+        "addFile": "Resim seç",
+        "hint": "En fazla 50 MB PNG, JPG, WebP, GIF veya BMP. Ekran görüntüsü de yapıştırabilirsiniz.",
+        "pasteNote": "İpucu: bir ekran görüntüsünü kopyalayıp bu sayfaya yapıştırın (Ctrl+V veya ⌘V).",
+        "pasted": "Yapıştırılan resim",
+        "reading": "Kod okunuyor…",
+        "imageAlt": "Resim: {name}",
+        "notImage": "{name} bu tarayıcının açabildiği bir resim değil.",
+        "noneTitle": "Bu resimde okunabilen bir QR kod yok.",
+        "noneTip1": "Resmi koda daha yakın kırpın veya daha net bir resim kullanın.",
+        "noneTip2": "Kodu karşıdan, eşit ışıkta ve üzerinde parlama olmadan çekin.",
+        "noneTip3": "Kodun çevresinde açık renkli bir boşluk bırakın; kesilmiş bir kod okunamaz.",
+        "copyText": "Metni kopyala",
+        "saveText": "Metin olarak kaydet",
+        "info": "Sürüm {version} ({size}×{size} modül) · hata düzeltme {level} · {chars} karakter",
+        "corrected": "{count} hasarlı kod sözcüğü düzeltildi",
+        "sequence": "{total} parçanın {part}. parçası",
+        "kind_url": "Bağlantı",
+        "kind_wifi": "Wi-Fi ağı",
+        "kind_email": "E-posta",
+        "kind_phone": "Telefon numarası",
+        "kind_sms": "SMS",
+        "kind_geo": "Konum",
+        "kind_vcard": "Kişi",
+        "kind_event": "Takvim etkinliği",
+        "kind_text": "Metin",
+        "openLink": "Bağlantıyı aç",
+        "linkNote": "Açmadan önce adresi kontrol edin. Yeni sekmede açılır.",
+        "wifiName": "Ağ adı",
+        "wifiPassword": "Şifre",
+        "wifiSecurity": "Güvenlik",
+        "wifiOpen": "Yok (açık ağ)",
+        "wifiHidden": "Gizli ağ",
+        "yes": "Evet",
+        "emailTo": "Alıcı",
+        "emailSubject": "Konu",
+        "emailBody": "İleti",
+        "phone": "Telefon",
+        "smsMessage": "İleti",
+        "geoPlace": "Koordinatlar",
+        "contactName": "Ad",
+        "contactOrg": "Kurum",
+        "contactEmail": "E-posta",
+        "saveContact": "Kişiyi kaydet (.vcf)",
+        "eventTitle": "Başlık",
+        "eventStart": "Başlangıç",
+        "eventEnd": "Bitiş",
+        "eventPlace": "Yer",
+        "saveEvent": "Etkinliği kaydet (.ics)"
+      }
     }
   }
 }
