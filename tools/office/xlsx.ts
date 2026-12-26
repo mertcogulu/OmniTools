@@ -11,6 +11,7 @@ import { ToolError } from "@/lib/validation/errors";
 import { extractEntry, listZip, type ZipEntry } from "@/tools/archive/zip-reader";
 import { ooxmlColor, styleKey, tidyStyle, tidyStyles, type CellStyle, type StyleGrid } from "./cell-style";
 import { roundWidth, tidyWidths } from "./col-width";
+import { parseRangeRef, rangeRef, tidyMerges, type MergedRange } from "./merges";
 import { BUILTIN_DATE_FORMATS, BUILTIN_FORMATS, isPlainDateCode } from "./num-format";
 import { shiftFormula } from "./sheet/formula";
 import { elements, find, localName, parseXml, type XNode } from "./xml";
@@ -30,6 +31,8 @@ export interface Sheet {
    * column. When writing, cells with a style are stored with it, empty ones too.
    */
   styles?: StyleGrid;
+  /** With ReadOptions.merges: merged cell ranges (see merges.ts). When writing, they are stored as they are. */
+  merges?: MergedRange[];
 }
 
 export interface XlsxBook {
@@ -160,6 +163,8 @@ export interface ReadOptions {
   widths?: boolean;
   /** Also return the cells' formatting (bold, italic, underline, strikethrough, colours, alignment). */
   styles?: boolean;
+  /** Also return the sheets' merged cells. */
+  merges?: boolean;
 }
 
 export function readXlsx(data: Uint8Array, o: ReadOptions = {}): XlsxBook {
@@ -378,6 +383,11 @@ export function readXlsx(data: Uint8Array, o: ReadOptions = {}): XlsxBook {
       const tidy = tidyStyles(grid);
       if (tidy) sheet.styles = tidy;
     }
+    if (o.merges) {
+      const list = children(find(doc, "mergeCells") ?? find(doc, "x:mergeCells"), "mergeCell").flatMap((m) => parseRangeRef(m.attrs.ref ?? "") ?? []);
+      const merges = tidyMerges(list, 1_048_576, 16_384);
+      if (merges) sheet.merges = merges;
+    }
     sheets.push(sheet);
   }
   if (!sheets.length) throw new ToolError("wrong_format");
@@ -577,8 +587,9 @@ export function writeXlsx(sheets: Sheet[], o: WriteXlsxOptions): Uint8Array {
     }
     const cols = colXml.length ? `<cols>${colXml.join("")}</cols>` : "";
     const views = o.header && sheet.rows.length > 1 ? '<sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>' : '<sheetViews><sheetView workbookViewId="0"/></sheetViews>';
+    const mergeXml = sheet.merges?.length ? `<mergeCells count="${sheet.merges.length}">${sheet.merges.map((m) => `<mergeCell ref="${rangeRef(m)}"/>`).join("")}</mergeCells>` : "";
     return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">${views}<sheetFormatPr defaultRowHeight="15"/>${cols}<sheetData>${rowsXml.join("")}</sheetData></worksheet>`;
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">${views}<sheetFormatPr defaultRowHeight="15"/>${cols}<sheetData>${rowsXml.join("")}</sheetData>${mergeXml}</worksheet>`;
   });
   const enc = new TextEncoder();
   const files: Record<string, string> = {

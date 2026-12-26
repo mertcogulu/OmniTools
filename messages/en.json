@@ -22684,7 +22684,7 @@
         },
         {
           "q": "What about formatting?",
-          "a": "Bold, italic, underline, strikethrough, text and fill colours, alignment and number formats (decimal places, thousands separators, percent, currency, scientific notation, dates and times) are shown and can be changed with the buttons above the grid (Ctrl+B, Ctrl+I and Ctrl+U too). They are read from XLSX and ODS files and saved in them, and they move with their cells when you sort or insert rows and columns. A date or time without a format is shown as year-month-day and hours:minutes:seconds. Fonts and sizes, borders, merged cells, charts, pictures and comments are not shown or saved: keep the original if you need them."
+          "a": "Bold, italic, underline, strikethrough, text and fill colours, alignment and number formats (decimal places, thousands separators, percent, currency, scientific notation, dates and times) are shown and can be changed with the buttons above the grid (Ctrl+B, Ctrl+I and Ctrl+U too). Merge and centre joins the selected cells into one, keeping the top-left cell's content (Ctrl+Z brings the rest back), and splits merged cells again. All of this is read from XLSX and ODS files and saved in them, and it moves with its cells when you sort or insert rows and columns; rows with merged cells can't be sorted, as in Excel. A date or time without a format is shown as year-month-day and hours:minutes:seconds. Fonts and sizes, borders, charts, pictures and comments are not shown or saved: keep the original if you need them."
         },
         {
           "q": "What if a file uses a function the editor doesn't know?",
@@ -22727,6 +22727,8 @@
         "alignLeft": "Align left",
         "alignCenter": "Centre",
         "alignRight": "Align right",
+        "merge": "Merge and centre",
+        "unmerge": "Unmerge cells",
         "clearFormat": "Clear formatting",
         "numberFormat": "Number format",
         "fmtGeneral": "General",
@@ -22764,6 +22766,7 @@
         "sortHeader": "First row is a header (stays in place)",
         "sortAsc": "Ascending",
         "sortDesc": "Descending",
+        "sortMerged": "Rows with merged cells can't be sorted: unmerge them first, or sort a range without them.",
         "width": "Width",
         "widthTitle": "Column width",
         "widthOf": "Width of {cols} (characters)",
@@ -22809,7 +22812,7 @@
         "fmtCsv": "CSV (.csv) — this sheet's values",
         "download": "Download",
         "limitXls": "The .xls format holds at most 65,536 rows, 256 columns and 32,767 characters per cell: anything beyond that is left out. Choose .xlsx to keep everything.",
-        "note": "Fonts, borders, merged cells, charts and comments from opened files are not kept: the editor keeps values, formulas, column widths and the formatting it can change.",
+        "note": "Fonts, borders, charts and comments from opened files are not kept: the editor keeps values, formulas, column widths, merged cells and the formatting it can change.",
         "functionsTitle": "Functions you can use ({count})",
         "functionsHelp": "Formulas start with =, for example =SUM({example}). Use commas or semicolons between arguments.",
         "defaultName": "spreadsheet"

@@ -5,6 +5,7 @@
  */
 import { styleKey, tidyStyle, tidyStyles, type CellStyle, type StyleGrid } from "../cell-style";
 import { roundWidth, tidyWidths } from "../col-width";
+import { growToMerges, overlaps, shiftMerges, type MergedRange } from "../merges";
 import { asNumber, isoToSerial, sheetName as excelSheetName, type Sheet, type XlsxCell } from "../xlsx";
 import {
   displayValue,
@@ -30,6 +31,8 @@ export interface EditSheet {
   cached?: string[][];
   /** Column widths in Excel's unit (see col-width.ts); 0 or missing: the editor's default width. */
   widths?: number[];
+  /** Merged cell ranges (see merges.ts); the top-left cell of each holds its value. */
+  merges?: MergedRange[];
   /** Each cell's formatting (see cell-style.ts); rows may be shorter or missing where cells have none. */
   styles?: StyleGrid;
 }
@@ -185,6 +188,10 @@ export function insertDelete(book: EditBook, sheet: number, axis: "row" | "col",
       const st = styles(s.styles);
       if (st) next.styles = st;
       else delete next.styles;
+      // Merged ranges move with their cells, growing or shrinking with lines inserted or deleted inside them.
+      const merges = shiftMerges(s.merges, axis, at, count);
+      if (merges) next.merges = merges;
+      else delete next.merges;
       return next;
     }),
   };
@@ -417,6 +424,7 @@ export function bookFromSheets(sheets: Sheet[]): EditBook {
       const sheet: EditSheet = { name: s.name, cells, cached: hasFormulas ? s.rows : undefined };
       if (s.widths) sheet.widths = s.widths;
       if (s.styles) sheet.styles = s.styles;
+      if (s.merges) sheet.merges = s.merges;
       return sheet;
     }),
   };
@@ -434,7 +442,9 @@ function trimmed(cells: string[][]): string[][] {
 
 /** Sheets for the XLSX writer, with the cell override that stores formulas with their values and forced text as text. */
 export function xlsxSheets(book: EditBook, calc: Calculator): { sheets: Sheet[]; cell: (sheet: number, row: number, col: number) => XlsxCell | null } {
-  const sheets = book.sheets.map((s): Sheet => ({ name: s.name, rows: trimmed(s.cells), ...(s.widths ? { widths: s.widths } : {}), ...(s.styles ? { styles: s.styles } : {}) }));
+  const sheets = book.sheets.map(
+    (s): Sheet => ({ name: s.name, rows: trimmed(s.cells), ...(s.widths ? { widths: s.widths } : {}), ...(s.styles ? { styles: s.styles } : {}), ...(s.merges ? { merges: s.merges } : {}) }),
+  );
   const cell = (si: number, r: number, c: number): XlsxCell | null => {
     const raw = sheets[si]!.rows[r]![c]!;
     if (raw.startsWith("'")) return { text: raw.slice(1) };
@@ -454,5 +464,41 @@ export function valueSheets(book: EditBook, calc: Calculator): Sheet[] {
     rows: trimmed(s.cells).map((row, r) => row.map((raw, c) => (isFormula(raw) ? calc.display(si, r, c) : raw.startsWith("'") ? raw.slice(1) : raw))),
     ...(s.widths ? { widths: s.widths } : {}),
     ...(s.styles ? { styles: s.styles } : {}),
+    ...(s.merges ? { merges: s.merges } : {}),
   }));
+}
+
+/**
+ * The cells of a box merged into one, as Excel's Merge & Center does: the top-left cell keeps its
+ * value and is centred, the others are cleared, and merged ranges it touches become part of it.
+ */
+export function mergeCells(book: EditBook, sheet: number, box: MergedRange): EditBook {
+  const s = book.sheets[sheet]!;
+  const m = growToMerges({ top: box.top, left: box.left, bottom: box.bottom, right: box.right }, s.merges);
+  if (m.top === m.bottom && m.left === m.right) return book;
+  const clear = (grid: string[][] | undefined) =>
+    grid?.map((row, r) => {
+      if (r < m.top || r > m.bottom) return row;
+      let line = row;
+      for (let c = m.left; c <= Math.min(m.right, row.length - 1); c++)
+        if ((r !== m.top || c !== m.left) && line[c] !== "") {
+          if (line === row) line = row.slice();
+          line[c] = "";
+        }
+      return line;
+    });
+  const next: EditSheet = { ...s, cells: clear(s.cells)!, cached: clear(s.cached), merges: [...(s.merges ?? []).filter((x) => !overlaps(x, m)), m] };
+  const merged = { sheets: book.sheets.map((x, i) => (i === sheet ? next : x)) };
+  return setStyles(merged, sheet, m.top, m.left, m.top, m.left, (st) => ({ ...st, align: "center" }));
+}
+
+/** The merged ranges a box touches split back into their cells; the same book when there are none. */
+export function unmergeCells(book: EditBook, sheet: number, box: MergedRange): EditBook {
+  const s = book.sheets[sheet]!;
+  const kept = (s.merges ?? []).filter((m) => !overlaps(m, box));
+  if (kept.length === (s.merges?.length ?? 0)) return book;
+  const next: EditSheet = { ...s };
+  if (kept.length) next.merges = kept;
+  else delete next.merges;
+  return { sheets: book.sheets.map((x, i) => (i === sheet ? next : x)) };
 }

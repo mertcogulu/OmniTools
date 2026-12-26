@@ -33,6 +33,8 @@ import {
   RemoveFormatting,
   Search,
   Strikethrough,
+  TableCellsMerge,
+  TableCellsSplit,
   Trash2,
   Underline,
   Undo2,
@@ -56,10 +58,11 @@ import { MAX_CELLS, isoToSerial, readXlsx, writeXlsx, type Sheet } from "../xlsx
 import { cellName, colName, displayValue, FUNCTIONS, isError, MAX_COLS, MAX_ROWS, parseFormula, shiftFormula, spanText } from "./formula";
 import type { CellStyle } from "../cell-style";
 import { MAX_COL_WIDTH, pxToWidth, widthToPx } from "../col-width";
+import { growToMerges, mergeIndex, overlaps } from "../merges";
 import { changeDecimals, formatNumber } from "../num-format";
 import { findMatches, replaceIn, stepMatch } from "./find";
 import { currentRegion, looksLikeHeader, sortRange, type Range } from "./sort";
-import { addSheet, bookFromSheets, Calculator, type CellEdit, deleteSheet, type EditBook, freeSheetName, insertDelete, isFormula, normalizeInput, pasteEdits, renameSheet, setCells, setStyles, setWidths, sheetSize, valueSheets, xlsxSheets } from "./model";
+import { addSheet, bookFromSheets, Calculator, type CellEdit, deleteSheet, type EditBook, freeSheetName, insertDelete, isFormula, normalizeInput, pasteEdits, renameSheet, setCells, mergeCells, setStyles, unmergeCells, setWidths, sheetSize, valueSheets, xlsxSheets } from "./model";
 
 type Ui = Record<string, string>;
 /** Colours offered for text and for fills, with the message key of each one's name. */
@@ -142,9 +145,9 @@ const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v
 const box = (s: Selection) => ({ top: Math.min(s.row, s.row2), bottom: Math.max(s.row, s.row2), left: Math.min(s.col, s.col2), right: Math.max(s.col, s.col2) });
 const single = (row: number, col: number): Selection => ({ row, col, row2: row, col2: col });
 
-function selectionName(s: Selection): string {
-  const b = box(s);
-  return b.top === b.bottom && b.left === b.right ? cellName(s.row, s.col) : `${cellName(b.top, b.left)}:${cellName(b.bottom, b.right)}`;
+/** The selection's name: its cell, or the range it covers (grown over merged cells, as `b` is). */
+function selectionName(s: Selection, b = box(s)): string {
+  return s.row === s.row2 && s.col === s.col2 ? cellName(s.row, s.col) : `${cellName(b.top, b.left)}:${cellName(b.bottom, b.right)}`;
 }
 
 export function SpreadsheetEditorTool({ slug, input, messages }: ToolUiProps<FileInputSpec>) {
@@ -203,9 +206,13 @@ export function SpreadsheetEditorTool({ slug, input, messages }: ToolUiProps<Fil
   }, [findOpen]);
   const cells = book.sheets[sheet]!.cells;
   const used = useMemo(() => sheetSize(book.sheets[sheet]!), [book, sheet]);
-  const b = box(sel);
-  const rows = Math.min(MAX_ROWS, Math.max(100, used.rows, b.bottom + 1) + 50);
-  const cols = Math.min(MAX_COLS, Math.max(26, used.cols, b.right + 1) + 10);
+  // Merged cells: a selection grows to hold every merged range it touches, as in Excel.
+  const merges = book.sheets[sheet]!.merges;
+  const mergeOf = useMemo(() => mergeIndex(merges), [merges]);
+  const mergeEnd = useMemo(() => (merges ?? []).reduce((e, m) => ({ row: Math.max(e.row, m.bottom + 1), col: Math.max(e.col, m.right + 1) }), { row: 0, col: 0 }), [merges]);
+  const b = growToMerges(box(sel), merges);
+  const rows = Math.min(MAX_ROWS, Math.max(100, used.rows, b.bottom + 1, mergeEnd.row) + 50);
+  const cols = Math.min(MAX_COLS, Math.max(26, used.cols, b.right + 1, mergeEnd.col) + 10);
   /* ----- column widths: each column's left edge, with the one being dragged at its live width ----- */
   const [resize, setResize] = useState<{ col: number; px: number } | null>(null);
   const resizeStart = useRef<{ col: number; x: number; px: number } | null>(null);
@@ -299,10 +306,20 @@ export function SpreadsheetEditorTool({ slug, input, messages }: ToolUiProps<Fil
 
   /* ----- selection and editing ----- */
 
+  /** A single selected cell: a cell inside a merged range selects its top-left cell. */
+  const pick = (row: number, col: number): Selection => {
+    const m = mergeOf(row, col);
+    return m ? single(m.top, m.left) : single(row, col);
+  };
+  /** Where a step from a cell starts: the far edge of its merged range in the step's direction. */
+  const stepFrom = (row: number, col: number, dr: number, dc: number) => {
+    const m = mergeOf(row, col);
+    return m ? { row: dr > 0 ? m.bottom : dr < 0 ? m.top : row, col: dc > 0 ? m.right : dc < 0 ? m.left : col } : { row, col };
+  };
   const go = (row: number, col: number, extend = false) => {
     row = clamp(row, 0, MAX_ROWS - 1);
     col = clamp(col, 0, MAX_COLS - 1);
-    setSel((s) => (extend ? { ...s, row2: row, col2: col } : single(row, col)));
+    setSel((s) => (extend ? { ...s, row2: row, col2: col } : pick(row, col)));
   };
   const commit = (move?: [number, number]) => {
     const ed = editRef.current;
@@ -354,6 +371,13 @@ export function SpreadsheetEditorTool({ slug, input, messages }: ToolUiProps<Fil
     const value = activeStyle?.align === align ? undefined : align;
     formatCells((st) => ({ ...st, align: value }));
   };
+  /** Merges the selection into one cell, or splits the merged cells it touches. */
+  const mergeSelection = () => {
+    commit();
+    if ((merges ?? []).some((m) => overlaps(m, b))) apply((bk) => unmergeCells(bk, sheet, b));
+    else if ((b.bottom - b.top + 1) * (b.right - b.left + 1) <= MAX_BLOCK) apply((bk) => mergeCells(bk, sheet, b));
+  };
+  const selectionMerged = (merges ?? []).some((m) => overlaps(m, b));
   const setNumberFormat = (code: string) => formatCells((st) => ({ ...st, numFmt: code || undefined }));
   /** One more or one fewer decimal place: from the cell's format, or else from the decimals its number shows. */
   const stepDecimals = (step: 1 | -1) =>
@@ -416,10 +440,13 @@ export function SpreadsheetEditorTool({ slug, input, messages }: ToolUiProps<Fil
     setSorting(null);
     focusGrid();
   };
+  // Rows with merged cells can't be sorted, as in Excel.
+  const sortBlocked = !!sorting && (merges ?? []).some((m) => overlaps(m, sorting.header ? { ...sorting.range, top: sorting.range.top + 1 } : sorting.range));
   const doSort = (descending: boolean) => {
     if (!sorting) return;
     const { range, header, key } = sorting;
     const rows: Range = header ? { ...range, top: range.top + 1 } : range;
+    if (sortBlocked) return;
     if (rows.bottom > rows.top && (rows.bottom - rows.top + 1) * (rows.right - rows.left + 1) <= MAX_BLOCK)
       apply((bk) => {
         const c = new Calculator(bk);
@@ -438,7 +465,9 @@ export function SpreadsheetEditorTool({ slug, input, messages }: ToolUiProps<Fil
   const fitWidth = (c: number, measure: CanvasRenderingContext2D) => {
     let widest = 0;
     for (let r = 0; r < Math.min(used.rows, FIT_ROWS); r++) {
-      if (!cells[r]?.[c]) continue;
+      // A merged cell spanning columns is left out, as in Excel.
+      const m = mergeOf(r, c);
+      if (!cells[r]?.[c] || (m && m.left !== m.right)) continue;
       for (const line of shownText(r, c).split("\n")) widest = Math.max(widest, measure.measureText(line).width);
     }
     // The cell's padding on both sides, and a little room.
@@ -522,7 +551,7 @@ export function SpreadsheetEditorTool({ slug, input, messages }: ToolUiProps<Fil
   const findStep = (back: boolean) => {
     const next = stepMatch(matches, { row: sel.row, col: sel.col }, back);
     setFindNote(null);
-    if (next) setSel(single(next.row, next.col));
+    if (next) setSel(pick(next.row, next.col));
   };
   const replaceOne = () => {
     if (!finding) return;
@@ -533,7 +562,7 @@ export function SpreadsheetEditorTool({ slug, input, messages }: ToolUiProps<Fil
     // The next match after this cell, among the cells as they will be.
     const after = matches.filter((m) => m.row !== sel.row || m.col !== sel.col);
     const step = stepMatch(after, { row: sel.row, col: sel.col }, false);
-    if (step) setSel(single(step.row, step.col));
+    if (step) setSel(pick(step.row, step.col));
     setFindNote(null);
   };
   const replaceAll = () => {
@@ -562,8 +591,15 @@ export function SpreadsheetEditorTool({ slug, input, messages }: ToolUiProps<Fil
     const arrow = ARROWS[k];
     if (arrow) {
       e.preventDefault();
-      const fromR = e.shiftKey ? sel.row2 : sel.row;
-      const fromC = e.shiftKey ? sel.col2 : sel.col;
+      // A selection grows from the edge of what it already holds; a cell steps out of its merged range.
+      const from = e.shiftKey
+        ? {
+            row: arrow[0] > 0 && sel.row2 >= sel.row ? b.bottom : arrow[0] < 0 && sel.row2 <= sel.row ? b.top : sel.row2,
+            col: arrow[1] > 0 && sel.col2 >= sel.col ? b.right : arrow[1] < 0 && sel.col2 <= sel.col ? b.left : sel.col2,
+          }
+        : stepFrom(sel.row, sel.col, arrow[0], arrow[1]);
+      const fromR = shortcut ? (e.shiftKey ? sel.row2 : sel.row) : from.row;
+      const fromC = shortcut ? (e.shiftKey ? sel.col2 : sel.col) : from.col;
       if (shortcut) {
         const r = arrow[0] < 0 ? 0 : arrow[0] > 0 ? Math.max(used.rows - 1, fromR) : fromR;
         const c = arrow[1] < 0 ? 0 : arrow[1] > 0 ? Math.max(used.cols - 1, fromC) : fromC;
@@ -583,10 +619,12 @@ export function SpreadsheetEditorTool({ slug, input, messages }: ToolUiProps<Fil
       go(Math.max(0, used.rows - 1), Math.max(0, used.cols - 1), e.shiftKey);
     } else if (k === "Enter") {
       e.preventDefault();
-      go(sel.row + (e.shiftKey ? -1 : 1), sel.col);
+      const step = e.shiftKey ? -1 : 1;
+      go(stepFrom(sel.row, sel.col, step, 0).row + step, sel.col);
     } else if (k === "Tab") {
       e.preventDefault();
-      go(sel.row, sel.col + (e.shiftKey ? -1 : 1));
+      const step = e.shiftKey ? -1 : 1;
+      go(sel.row, stepFrom(sel.row, sel.col, 0, step).col + step);
     } else if (k === "F2") {
       e.preventDefault();
       startEdit("edit");
@@ -659,7 +697,7 @@ export function SpreadsheetEditorTool({ slug, input, messages }: ToolUiProps<Fil
     e.preventDefault();
     commit();
     focusGrid();
-    setSel((s) => (e.shiftKey ? { ...s, row2: hit.row, col2: hit.col } : single(hit.row, hit.col)));
+    setSel((s) => (e.shiftKey ? { ...s, row2: hit.row, col2: hit.col } : pick(hit.row, hit.col)));
     drag.current = true;
     bodyRef.current!.setPointerCapture(e.pointerId);
   };
@@ -673,14 +711,15 @@ export function SpreadsheetEditorTool({ slug, input, messages }: ToolUiProps<Fil
     const hit = cellAt(e, true);
     if (!hit) return;
     commit();
-    setSel(single(hit.row, hit.col));
+    setSel(pick(hit.row, hit.col));
   };
   const onDoubleClick = (e: MouseEvent<HTMLDivElement>) => {
     if (e.target === cellInputRef.current) return;
     const hit = cellAt(e, true);
     if (!hit) return;
-    setSel(single(hit.row, hit.col));
-    startEdit("edit", undefined, hit);
+    const at = pick(hit.row, hit.col);
+    setSel(at);
+    startEdit("edit", undefined, { row: at.row, col: at.col });
   };
   const selectLine = (axis: "row" | "col", i: number, extend: boolean) => {
     commit();
@@ -754,10 +793,10 @@ export function SpreadsheetEditorTool({ slug, input, messages }: ToolUiProps<Fil
         if (bytes[0] === 0x50 && bytes[1] === 0x4b) {
           let sheets: Sheet[];
           try {
-            sheets = readXlsx(bytes, { formulas: true, widths: true, styles: true }).sheets;
+            sheets = readXlsx(bytes, { formulas: true, widths: true, styles: true, merges: true }).sheets;
           } catch (e) {
             if (!(e instanceof ToolError && e.code === "wrong_format")) throw e;
-            sheets = readOds(bytes, { widths: true, styles: true }).sheets;
+            sheets = readOds(bytes, { widths: true, styles: true, merges: true }).sheets;
           }
           next = bookFromSheets(sheets);
         } else if (bytes[0] === 0xd0 && bytes[1] === 0xcf) next = bookFromSheets(readXls(bytes).sheets);
@@ -852,14 +891,32 @@ export function SpreadsheetEditorTool({ slug, input, messages }: ToolUiProps<Fil
   /* ----- drawing ----- */
 
   const editingCell = editing && editing.sheet === sheet ? editing : null;
+  const activeMerge = mergeOf(sel.row, sel.col);
   const sheetStyles = book.sheets[sheet]!.styles;
   // Fills in view, drawn under the selection and the text.
   const fillEls: React.ReactNode[] = [];
   for (let r = r0; r <= r1 && sheetStyles; r++) {
     const line = sheetStyles[r];
-    if (line) for (let c = c0; c <= Math.min(c1, line.length - 1); c++) if (line[c]?.fill) fillEls.push(<div key={`${r}-${c}`} className="absolute" style={{ top: r * ROW_H, left: lefts[c], width: colW(c), height: ROW_H, background: `#${line[c]!.fill}` }} aria-hidden="true" />);
+    if (line) for (let c = c0; c <= Math.min(c1, line.length - 1); c++) if (line[c]?.fill && !mergeOf(r, c)) fillEls.push(<div key={`${r}-${c}`} className="absolute" style={{ top: r * ROW_H, left: lefts[c], width: colW(c), height: ROW_H, background: `#${line[c]!.fill}` }} aria-hidden="true" />);
+  }
+  // Merged ranges in view: one cell each, over the grid lines, with the top-left cell's fill.
+  const mergesInView = (merges ?? []).filter((m) => m.bottom >= r0 && m.top <= r1 && m.right >= c0 && m.left <= c1);
+  for (const m of mergesInView) {
+    const fill = sheetStyles?.[m.top]?.[m.left]?.fill;
+    fillEls.push(
+      <div
+        key={`m${m.top}-${m.left}`}
+        className="bg-surface absolute"
+        style={{ top: m.top * ROW_H, left: lefts[m.left], width: lefts[m.right + 1]! - lefts[m.left]!, height: (m.bottom - m.top + 1) * ROW_H, background: fill ? `#${fill}` : undefined }}
+        aria-hidden="true"
+        data-testid={`sheet-merged-${cellName(m.top, m.left)}`}
+      />,
+    );
   }
   const drawCell = (r: number, c: number) => {
+    const merged = mergeOf(r, c);
+    // Cells covered by a merged range aren't drawn.
+    if (merged && (merged.top !== r || merged.left !== c)) return null;
     const raw = cells[r]?.[c] ?? "";
     const isActive = r === sel.row && c === sel.col;
     const editingHere = editingCell && editingCell.row === r && editingCell.col === c;
@@ -893,11 +950,20 @@ export function SpreadsheetEditorTool({ slug, input, messages }: ToolUiProps<Fil
         id={`sc-${r}-${c}`}
         role="gridcell"
         aria-colindex={c + 1}
+        aria-colspan={merged && merged.right > merged.left ? merged.right - merged.left + 1 : undefined}
+        aria-rowspan={merged && merged.bottom > merged.top ? merged.bottom - merged.top + 1 : undefined}
         aria-selected={r >= b.top && r <= b.bottom && c >= b.left && c <= b.right}
         aria-label={text ? `${cellName(r, c)} ${text}` : cellName(r, c)}
         data-cell={cellName(r, c)}
         className={`absolute top-0 px-1.5 text-sm whitespace-pre ${inCell ? "z-10 overflow-visible" : "truncate"} ${align} ${tone} ${look?.bold ? "font-bold" : ""} ${look?.italic ? "italic" : ""}`}
-        style={{ left: lefts[c], width: colW(c), height: ROW_H, lineHeight: `${ROW_H}px`, textDecorationLine: lines || undefined, color: codeColor ? `#${codeColor}` : look?.color && !tone ? `#${look.color}` : undefined }}
+        style={{
+          left: lefts[c],
+          // A merged cell spans its range, its text on the bottom line as in Excel.
+          width: merged ? lefts[merged.right + 1]! - lefts[c]! : colW(c),
+          height: merged ? (merged.bottom - merged.top + 1) * ROW_H : ROW_H,
+          paddingTop: merged ? (merged.bottom - merged.top) * ROW_H : undefined,
+          lineHeight: `${ROW_H}px`,
+          textDecorationLine: lines || undefined, color: codeColor ? `#${codeColor}` : look?.color && !tone ? `#${look.color}` : undefined }}
       >
         {inCell ? (
           <input
@@ -931,6 +997,7 @@ export function SpreadsheetEditorTool({ slug, input, messages }: ToolUiProps<Fil
     drawn.get(r)!.set(c, el);
   };
   for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) put(r, c);
+  for (const m of mergesInView) put(m.top, m.left);
   put(sel.row, sel.col);
   if (editingCell) put(editingCell.row, editingCell.col);
   const rowEls = [...drawn.entries()]
@@ -1093,6 +1160,18 @@ export function SpreadsheetEditorTool({ slug, input, messages }: ToolUiProps<Fil
               <Icon size={16} aria-hidden="true" />
             </button>
           ))}
+          <button
+            type="button"
+            className={`btn min-h-9 min-w-9 px-2 ${selectionMerged ? "bg-accent-soft text-accent-text" : "btn-ghost"}`}
+            aria-label={selectionMerged ? ui.unmerge : ui.merge}
+            aria-pressed={selectionMerged}
+            title={selectionMerged ? ui.unmerge : ui.merge}
+            onClick={mergeSelection}
+            disabled={!selectionMerged && b.top === b.bottom && b.left === b.right}
+            data-testid="sheet-merge"
+          >
+            {selectionMerged ? <TableCellsSplit size={16} aria-hidden="true" /> : <TableCellsMerge size={16} aria-hidden="true" />}
+          </button>
           <button type="button" className="btn btn-ghost min-h-9 min-w-9 px-2" aria-label={ui.clearFormat} title={ui.clearFormat} onClick={() => formatCells(() => undefined)} data-testid="sheet-clear-format">
             <RemoveFormatting size={16} aria-hidden="true" />
           </button>
@@ -1355,25 +1434,30 @@ export function SpreadsheetEditorTool({ slug, input, messages }: ToolUiProps<Fil
               {ui.sortHeader}
             </label>
             <span className="flex flex-wrap gap-1">
-              <button type="button" className="btn btn-secondary min-h-9 gap-1.5 px-3 text-sm" onClick={() => doSort(false)} data-testid="sheet-sort-asc">
+              <button type="button" className="btn btn-secondary min-h-9 gap-1.5 px-3 text-sm" onClick={() => doSort(false)} disabled={sortBlocked} data-testid="sheet-sort-asc">
                 <ArrowDownAZ size={16} aria-hidden="true" /> {ui.sortAsc}
               </button>
-              <button type="button" className="btn btn-secondary min-h-9 gap-1.5 px-3 text-sm" onClick={() => doSort(true)} data-testid="sheet-sort-desc">
+              <button type="button" className="btn btn-secondary min-h-9 gap-1.5 px-3 text-sm" onClick={() => doSort(true)} disabled={sortBlocked} data-testid="sheet-sort-desc">
                 <ArrowDownZA size={16} aria-hidden="true" /> {ui.sortDesc}
               </button>
               <button type="button" className="btn btn-ghost min-h-9 px-3 text-sm" onClick={closeSort} data-testid="sheet-sort-cancel">
                 {common.actions.cancel}
               </button>
             </span>
+            {sortBlocked && (
+              <span className="text-danger w-full" role="alert" data-testid="sheet-sort-merged">
+                {ui.sortMerged}
+              </span>
+            )}
           </div>
         )}
         <div className="flex items-center gap-2">
           <input
             className="input min-h-9 w-28 shrink-0 font-mono text-sm"
             aria-label={ui.nameBox}
-            value={nameDraft ?? selectionName(sel)}
+            value={nameDraft ?? selectionName(sel, b)}
             onFocus={(e) => {
-              setNameDraft(selectionName(sel));
+              setNameDraft(selectionName(sel, b));
               e.currentTarget.select();
             }}
             onChange={(e) => setNameDraft(e.target.value)}
@@ -1479,7 +1563,11 @@ export function SpreadsheetEditorTool({ slug, input, messages }: ToolUiProps<Fil
                   style={{ top: b.top * ROW_H, left: lefts[b.left], width: lefts[b.right + 1]! - lefts[b.left]!, height: (b.bottom - b.top + 1) * ROW_H }}
                   aria-hidden="true"
                 />
-                <div className="pointer-events-none absolute border-2 border-[var(--color-accent)]" style={{ top: sel.row * ROW_H, left: lefts[sel.col], width: colW(sel.col), height: ROW_H }} aria-hidden="true" />
+                <div
+                  className="pointer-events-none absolute border-2 border-[var(--color-accent)]"
+                  style={activeMerge ? { top: activeMerge.top * ROW_H, left: lefts[activeMerge.left], width: lefts[activeMerge.right + 1]! - lefts[activeMerge.left]!, height: (activeMerge.bottom - activeMerge.top + 1) * ROW_H } : { top: sel.row * ROW_H, left: lefts[sel.col], width: colW(sel.col), height: ROW_H }}
+                  aria-hidden="true"
+                />
                 {rowEls}
               </div>
             </div>

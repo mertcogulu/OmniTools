@@ -3343,3 +3343,31 @@ instead of always as year-month-day, and the formats are kept in XLSX and ODS fi
   cells show year-month-day.
 - The format menu adds dates (2024-03-01, 01.03.2024, 01/03/2024, 3/1/2024, 1 March 2024), a date
   with time, times (14:30, 2:30 PM) and a duration ([h]:mm:ss).
+
+## D-175 — Merged cells in the spreadsheet editor (2026-12-26)
+Merged cells are shown as one cell, can be merged and split, and are kept in XLSX and ODS files.
+Before this, a title merged across a table showed in its first column and lost its merge on saving.
+
+- Model: a sheet's `merges` lists ranges (`tools/office/merges.ts`, unit-tested), each at least two
+  cells, none overlapping. The top-left cell holds the value and the formatting shown; the others are
+  covered and not drawn. Looking up a cell's range files the ranges by blocks of 64 rows, so sheets
+  with many ranges stay quick.
+- Merge and centre (one button, pressed when the selection touches a merged range, which it then
+  splits): the selection becomes one range with any ranges it touches, the top-left value is kept and
+  centred and the other cells are cleared, as Excel does after its warning. Here there is no warning:
+  Ctrl+Z brings the cleared cells back. Splitting keeps the value in the top-left cell.
+- Selection as in Excel: a selection grows until it holds every range it touches (the name box shows
+  that range), a click inside a range selects its top-left cell, and arrows, Enter and Tab step from
+  the far edge of the range in their direction. Shift and an arrow grow from the edge of what the
+  selection already holds.
+- Inserted and deleted rows and columns move ranges as Excel does: a range grows when lines are
+  inserted inside it and shrinks when some of its lines are deleted, and goes when one cell is left.
+  Rows whose sorted part touches a range can't be sorted (the sort panel says so), as in Excel.
+  Fitting a column's width leaves out merged cells that span columns, as Excel does.
+- Drawing: each range in view is one cell over the grid lines (with the top-left cell's fill), its
+  text on the bottom line, as Excel puts it by default; the active cell's outline covers the range.
+- XLSX: `<mergeCells>` read (with `merges: true`, so other tools see the same sheets) and written
+  after the sheet data. ODS: cells with `table:number-columns-spanned` and `-rows-spanned` read, and
+  written with the cells they cover as `table:covered-table-cell` (which were already read as empty).
+  Ranges that overlap an earlier one or lie past the sheet's limits are dropped when reading.
+- XLS and CSV are saved without merged cells, and XLS files are read without them.

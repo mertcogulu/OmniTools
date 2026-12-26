@@ -10,6 +10,7 @@ import { ToolError } from "@/lib/validation/errors";
 import { extractEntry, listZip, type ZipEntry } from "@/tools/archive/zip-reader";
 import { styleKey, tidyStyle, tidyStyles, type CellStyle, type StyleGrid } from "./cell-style";
 import { lengthToWidth, tidyWidths, widthToLength } from "./col-width";
+import { ordered, rowMerges, tidyMerges, type MergedRange } from "./merges";
 import { cssColor } from "./text-color";
 import { NUMBER_STYLES, odfCode, odfNumberStyles } from "./odf-number";
 import { isDateCode, isPlainDateCode } from "./num-format";
@@ -110,7 +111,7 @@ function cellLook(st: XNode, base: CellStyle, numberFormat: (name: string) => st
   return out;
 }
 
-export function readOds(data: Uint8Array, o: { widths?: boolean; styles?: boolean } = {}): XlsxBook {
+export function readOds(data: Uint8Array, o: { widths?: boolean; styles?: boolean; merges?: boolean } = {}): XlsxBook {
   let entries: ZipEntry[];
   try {
     entries = listZip(data, { maxEntries: 50_000 }).entries;
@@ -180,6 +181,8 @@ export function readOds(data: Uint8Array, o: { widths?: boolean; styles?: boolea
     let emptyRows = 0;
     // With o.styles: the cells that name their style, as [first column, count, style] for rows from `at`.
     const named: { at: number; repeat: number; runs: [number, number, string][] }[] = [];
+    // With o.merges: cells spanning others (the cells they cover are table:covered-table-cell).
+    const mergeList: MergedRange[] = [];
     const addRow = (row: XNode) => {
       const repeatRows = Math.max(1, Number(row.attrs["table:number-rows-repeated"] ?? "1") || 1);
       const at = rows.length + emptyRows;
@@ -191,6 +194,12 @@ export function readOds(data: Uint8Array, o: { widths?: boolean; styles?: boolea
         if (c.name !== "table:table-cell" && c.name !== "table:covered-table-cell") continue;
         const repeat = Math.max(1, Number(c.attrs["table:number-columns-repeated"] ?? "1") || 1);
         if (o.styles && c.attrs["table:style-name"] && col < 16_384) runs.push([col, repeat, c.attrs["table:style-name"]]);
+        if (o.merges && c.name === "table:table-cell") {
+          const across = Number(c.attrs["table:number-columns-spanned"] ?? "1") || 1;
+          const down = Number(c.attrs["table:number-rows-spanned"] ?? "1") || 1;
+          const m = across > 1 || down > 1 ? ordered(at, col, at + down - 1, col + across - 1) : null;
+          if (m) mergeList.push(m);
+        }
         col += repeat;
         const v = c.name === "table:covered-table-cell" ? "" : cellValue(c);
         if (v === "") {
@@ -224,6 +233,10 @@ export function readOds(data: Uint8Array, o: { widths?: boolean; styles?: boolea
     const width = rows.reduce((w, r) => Math.max(w, r.length), 0);
     for (const r of rows) while (r.length < width) r.push("");
     const sheet: Sheet = { name: table.attrs["table:name"] ?? `Sheet${sheets.length + 1}`, rows };
+    if (o.merges) {
+      const merges = tidyMerges(mergeList, 1_048_576, 16_384);
+      if (merges) sheet.merges = merges;
+    }
     if (o.widths) {
       // Repeated columns (often a thousand to the sheet's edge) are cut a little past the data.
       const cap = Math.max(width, 64);
@@ -379,25 +392,45 @@ export function writeOds(sheets: Sheet[], o: WriteOdsOptions): Uint8Array {
       );
       const cols = widths.map((w) => `<table:table-column table:style-name="${colStyle(w)}" table:default-cell-style-name="Default"/>`).join("") || '<table:table-column table:default-cell-style-name="Default"/>';
       const styleRows = sheet.styles ?? [];
-      const rows = Array.from({ length: Math.max(sheet.rows.length, styleRows.length) }, (_, r) => {
+      // A merged range's top-left cell spans it; the others are covered cells.
+      const inRow = rowMerges(sheet.merges);
+      const mergeEnd = (sheet.merges ?? []).reduce((end, m) => Math.max(end, m.bottom + 1), 0);
+      const rows = Array.from({ length: Math.max(sheet.rows.length, styleRows.length, mergeEnd) }, (_, r) => {
         const row = sheet.rows[r] ?? [];
         const rowStyles = styleRows[r] ?? [];
+        const merges = inRow(r);
         let last = row.length;
         while (last > 0 && row[last - 1] === "") last--;
-        last = Math.max(last, rowStyles.length);
+        last = merges.reduce((end, m) => Math.max(end, m.right + 1), Math.max(last, rowStyles.length));
         let cells = "";
         let empty = 0;
+        let covered = 0;
+        const flush = () => {
+          if (empty) cells += empty > 1 ? `<table:table-cell table:number-columns-repeated="${empty}"/>` : "<table:table-cell/>";
+          if (covered) cells += covered > 1 ? `<table:covered-table-cell table:number-columns-repeated="${covered}"/>` : "<table:covered-table-cell/>";
+          empty = 0;
+          covered = 0;
+        };
         for (let c = 0; c < last; c++) {
+          const m = merges.find((x) => c >= x.left && c <= x.right);
+          if (m && (m.top !== r || m.left !== c)) {
+            if (empty) flush();
+            covered++;
+            continue;
+          }
           const v = row[c] ?? "";
           const look = rowStyles[c];
-          if (v === "" && !look) {
+          const span = m ? ` table:number-columns-spanned="${m.right - m.left + 1}" table:number-rows-spanned="${m.bottom - m.top + 1}"` : "";
+          if (v === "" && !look && !span) {
+            if (covered) flush();
             empty++;
             continue;
           }
-          if (empty) cells += empty > 1 ? `<table:table-cell table:number-columns-repeated="${empty}"/>` : "<table:table-cell/>";
-          empty = 0;
-          cells += cellXml(v, o.header && r === 0, look);
+          flush();
+          const xml = cellXml(v, o.header && r === 0, look);
+          cells += span ? xml.replace(/^<table:table-cell/, `<table:table-cell${span}`) : xml;
         }
+        flush();
         return `<table:table-row>${cells || "<table:table-cell/>"}</table:table-row>`;
       }).join("");
       return `<table:table table:name="${esc(sheetName(sheet.name, used))}">${cols}${rows || "<table:table-row><table:table-cell/></table:table-row>"}</table:table>`;

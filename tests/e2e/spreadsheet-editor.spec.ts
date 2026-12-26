@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { rangeRef, type MergedRange } from "../../tools/office/merges";
 import { readOds } from "../../tools/office/ods";
 import { readXlsx, writeXlsx } from "../../tools/office/xlsx";
 import { assertNoFileUpload, downloadResult, recordRequests } from "./helpers";
@@ -537,6 +538,71 @@ test.describe("Spreadsheet editor", () => {
     await page.getByTestId("file-input").setInputFiles(path);
     await expect(cell(page, "A1")).toHaveText("1 Mart 2024");
     await expect(cell(page, "B1")).toHaveText("2:30 PM");
+  });
+
+  test("merges cells keeping the top-left value, steps over them as Excel does, and keeps them in XLSX and ODS", async ({ page }) => {
+    await page.goto("/en/tools/spreadsheet-editor/");
+    const xlsx = writeXlsx([{ name: "Sheet1", rows: [["Report", "", ""], ["Item", "Q1", "Q2"], ["Tea", "4", "5"], ["Coffee", "7", "8"]], merges: [{ top: 0, left: 0, bottom: 0, right: 2 }] }], { numbers: true, header: false });
+    await page.getByTestId("file-input").setInputFiles({ name: "report.xlsx", mimeType: XLSX_MIME, buffer: Buffer.from(xlsx) });
+    await expect(cell(page, "A1")).toHaveAttribute("aria-colspan", "3");
+    await expect(cell(page, "B1")).toHaveCount(0);
+    const a1 = (await cell(page, "A1").boundingBox())!;
+    const a2 = (await cell(page, "A2").boundingBox())!;
+    expect(Math.abs(a1.width - a2.width * 3)).toBeLessThan(2);
+
+    // A click inside a merged cell selects it, arrow keys step over it, and a selection grows over it.
+    await clickCell(page, "B1");
+    await expect(page.getByTestId("sheet-namebox")).toHaveValue("A1");
+    await expect(page.getByTestId("sheet-merge")).toHaveAttribute("aria-pressed", "true");
+    await page.keyboard.press("ArrowRight");
+    await expect(page.getByTestId("sheet-namebox")).toHaveValue("D1");
+    await page.keyboard.press("ArrowLeft");
+    await expect(page.getByTestId("sheet-namebox")).toHaveValue("A1");
+    await page.keyboard.press("Shift+ArrowDown");
+    await expect(page.getByTestId("sheet-namebox")).toHaveValue("A1:C2");
+
+    // Merging keeps the top-left value, centred; undo brings the others back.
+    await clickCell(page, "B3");
+    await page.keyboard.press("Shift+ArrowDown");
+    await page.keyboard.press("Shift+ArrowRight");
+    await page.getByTestId("sheet-merge").click();
+    await expect(cell(page, "B3")).toHaveAttribute("aria-rowspan", "2");
+    await expect(cell(page, "B3")).toHaveText("4");
+    await expect(cell(page, "B3")).toHaveCSS("text-align", "center");
+    await expect(cell(page, "C4")).toHaveCount(0);
+    await page.getByTestId("sheet-undo").click();
+    await expect(cell(page, "C4")).toHaveText("8");
+    await page.getByTestId("sheet-redo").click();
+    await expect(cell(page, "C4")).toHaveCount(0);
+
+    // Rows with merged cells can't be sorted.
+    await clickCell(page, "A2");
+    await page.keyboard.press("Shift+ArrowDown");
+    await page.keyboard.press("Shift+ArrowDown");
+    await page.keyboard.press("Shift+ArrowRight");
+    await page.getByTestId("sheet-sort-open").click();
+    await expect(page.getByTestId("sheet-sort-merged")).toBeVisible();
+    await expect(page.getByTestId("sheet-sort-asc")).toBeDisabled();
+    await page.getByTestId("sheet-sort-cancel").click();
+
+    // Inserted rows move the merged cells with them.
+    await clickCell(page, "A1");
+    await page.getByTestId("sheet-insert-rows").click();
+    await expect(cell(page, "A2")).toHaveAttribute("aria-colspan", "3");
+    await expect(cell(page, "A2")).toHaveText("Report");
+
+    const ranges = (sheet: { merges?: MergedRange[] }) => sheet.merges?.map(rangeRef);
+    let { path } = await downloadResult(page, "merged.xlsx");
+    expect(ranges(readXlsx(new Uint8Array(readFileSync(path)), { merges: true }).sheets[0]!)).toEqual(["A2:C2", "B4:C5"]);
+    await page.getByTestId("sheet-format").selectOption("ods");
+    ({ path } = await downloadResult(page, "merged.ods"));
+    expect(ranges(readOds(new Uint8Array(readFileSync(path)), { merges: true }).sheets[0]!)).toEqual(["A2:C2", "B4:C5"]);
+
+    // A merged cell split again.
+    await clickCell(page, "C2");
+    await page.getByTestId("sheet-merge").click();
+    await expect(cell(page, "A2")).not.toHaveAttribute("aria-colspan");
+    await expect(page.getByTestId("sheet-merge")).toHaveAttribute("aria-pressed", "false");
   });
 
   test("has no serious accessibility problems while editing", async ({ page }) => {
