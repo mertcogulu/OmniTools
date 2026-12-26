@@ -12,6 +12,7 @@ import { readDocx, type Block, type DocxDocument, type Paragraph, type Run } fro
 import { htmlToDocxModel, type HtmlConversion } from "./html-to-docx";
 import { readOdt } from "./odt";
 import { readRtf } from "./rtf";
+import { ptCss } from "./text-size";
 import { escapeHtml } from "./xml";
 
 const BROWSER_IMAGES: Record<string, string> = { png: "image/png", jpeg: "image/jpeg", jpg: "image/jpeg", gif: "image/gif" };
@@ -50,7 +51,7 @@ function inline(runs: Run[], read: (path: string) => Uint8Array | null): string 
     if (r.underline) t = `<u>${t}</u>`;
     if (r.italic) t = `<i>${t}</i>`;
     if (r.bold) t = `<b>${t}</b>`;
-    if (r.color || r.highlight) t = `<span style="${[r.color && `color: #${r.color}`, r.highlight && `background-color: #${r.highlight}`].filter(Boolean).join("; ")}">${t}</span>`;
+    if (r.color || r.highlight || r.size) t = `<span style="${[r.color && `color: #${r.color}`, r.highlight && `background-color: #${r.highlight}`, r.size && `font-size: ${ptCss(r.size)}`].filter(Boolean).join("; ")}">${t}</span>`;
     const href = r.href && safeHref(r.href);
     if (href) t = `<a href="${escapeHtml(href)}">${t}</a>`;
     html += t;
@@ -154,12 +155,13 @@ export function cleanHtml(html: string): string {
 }
 
 /**
- * A document file as editable HTML and its title: DOCX and ODT (told apart by content when the
- * name is wrong), Word 97–2003 DOC, RTF, HTML, Markdown and plain text, one paragraph a line.
+ * A document file as editable HTML, its title and its text size when the file gives one: DOCX and
+ * ODT (told apart by content when the name is wrong), Word 97–2003 DOC, RTF, HTML, Markdown and
+ * plain text, one paragraph a line.
  */
-export function loadDocument(bytes: Uint8Array, fileName: string): { html: string; title: string } {
+export function loadDocument(bytes: Uint8Array, fileName: string): { html: string; title: string; size?: number } {
   const name = fileName.toLowerCase();
-  const fromDoc = (doc: DocxDocument) => ({ html: blocksToEditorHtml(doc.blocks, doc.read), title: doc.title });
+  const fromDoc = (doc: DocxDocument) => ({ html: blocksToEditorHtml(doc.blocks, doc.read), title: doc.title, ...(doc.size ? { size: doc.size } : {}) });
   if (bytes[0] === 0x50 && bytes[1] === 0x4b) {
     const [first, second] = name.endsWith(".odt") ? [readOdt, readDocx] : [readDocx, readOdt];
     try {

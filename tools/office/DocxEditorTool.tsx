@@ -50,6 +50,7 @@ import { findInBlocks, locate } from "./doc-find";
 import { docxToText } from "./docx";
 import { writeDocx } from "./docx-writer";
 import { writeOdt } from "./odt";
+import { FONT_SIZE_STEPS } from "./text-size";
 import { escapeHtml } from "./xml";
 
 type Ui = Record<string, string>;
@@ -89,6 +90,8 @@ interface Formats {
   justifyFull: boolean;
   block: BlockStyle;
   inTable: boolean;
+  /** The size of the text at the caret as the page draws it, in points. */
+  size: number | null;
 }
 
 const FONTS = ["Calibri", "Arial", "Times New Roman", "Georgia", "Verdana", "Courier New"];
@@ -115,6 +118,7 @@ const NO_FORMATS: Formats = {
   justifyFull: false,
   block: "p",
   inTable: false,
+  size: null,
 };
 const STATE_COMMANDS = ["bold", "italic", "underline", "strikeThrough", "superscript", "subscript", "insertUnorderedList", "insertOrderedList", "justifyLeft", "justifyCenter", "justifyRight", "justifyFull"] as const;
 
@@ -230,6 +234,9 @@ export function DocxEditorTool({ slug, input, messages }: ToolUiProps<FileInputS
     let n: Node | null = sel.anchorNode;
     while (n && n !== el && !(n instanceof HTMLTableElement)) n = n.parentNode;
     next.inTable = !!n && n !== el;
+    const at = sel.anchorNode instanceof Element ? sel.anchorNode : sel.anchorNode?.parentElement;
+    const px = at ? parseFloat(getComputedStyle(at).fontSize) : NaN;
+    next.size = Number.isFinite(px) ? Math.round(px * 1.5) / 2 : null;
     setFormats(next);
   }, []);
 
@@ -542,6 +549,8 @@ export function DocxEditorTool({ slug, input, messages }: ToolUiProps<FileInputS
         const loaded = loadDocument(bytes, f.name);
         showDocument(loaded.html);
         setTitle(loaded.title);
+        // The size most of the text has is the document's size; text in other sizes keeps its own.
+        if (loaded.size) setSize(loaded.size);
         setFileName(f.name);
         setDirty(false);
         setOpened(format(ui.opened!, { name: f.name }));
@@ -552,7 +561,7 @@ export function DocxEditorTool({ slug, input, messages }: ToolUiProps<FileInputS
         setError(code === "file_too_large" ? tooLarge : format(ui[key]!, { name: f.name }));
       }
     },
-    [maxBytes, tooLarge, showDocument, slug, ui, setTitle, setDirty],
+    [maxBytes, tooLarge, showDocument, slug, ui, setTitle, setDirty, setSize],
   );
   useEffect(() => {
     const [handed] = takeHandedOffFiles(slug);
@@ -569,7 +578,7 @@ export function DocxEditorTool({ slug, input, messages }: ToolUiProps<FileInputS
     else if (saveFormat === "txt") data = docxToText({ title: docTitle ?? "", blocks: model.blocks, media: [], read: () => null }, { listMarkers: true });
     else {
       const body = blocksToEditorHtml(model.blocks, (p) => model.media.get(p) ?? null);
-      data = `<!DOCTYPE html>\n<html lang="${lang}">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>${escapeHtml(docTitle ?? base)}</title>\n<style>body{font-family:${font.includes(" ") ? `"${font}"` : font},sans-serif;line-height:1.5;max-width:46rem;margin:2rem auto;padding:0 1rem}img{max-width:100%;height:auto}table{border-collapse:collapse}td{border:1px solid #999;padding:.3rem .5rem;vertical-align:top}blockquote{border-left:3px solid #ccc;margin-left:0;padding-left:1rem;color:#444}pre{background:#f4f4f5;padding:.75rem;overflow:auto}</style>\n</head>\n<body>\n${body}\n</body>\n</html>\n`;
+      data = `<!DOCTYPE html>\n<html lang="${lang}">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>${escapeHtml(docTitle ?? base)}</title>\n<style>body{font-family:${font.includes(" ") ? `"${font}"` : font},sans-serif;font-size:${size}pt;line-height:1.5;max-width:46rem;margin:2rem auto;padding:0 1rem}img{max-width:100%;height:auto}table{border-collapse:collapse}td{border:1px solid #999;padding:.3rem .5rem;vertical-align:top}blockquote{border-left:3px solid #ccc;margin-left:0;padding-left:1rem;color:#444}pre{background:#f4f4f5;padding:.75rem;overflow:auto}</style>\n</head>\n<body>\n${body}\n</body>\n</html>\n`;
     }
     const blob = new Blob([typeof data === "string" ? data : (data as Uint8Array<ArrayBuffer>)], { type: typeof data === "string" ? `${MIME[saveFormat]};charset=utf-8` : MIME[saveFormat] });
     const url = URL.createObjectURL(blob);
@@ -620,6 +629,30 @@ export function DocxEditorTool({ slug, input, messages }: ToolUiProps<FileInputS
               <option value="h3">{ui.styleH3}</option>
               <option value="blockquote">{ui.styleQuote}</option>
               <option value="pre">{ui.styleCode}</option>
+            </select>
+            {/* The browser's own fontSize command (one step of its undo) writes <font size>, drawn and saved in points (FONT_SIZE_STEPS). */}
+            <select
+              className="input min-h-9 w-32 text-sm"
+              aria-label={ui.fontSize}
+              value=""
+              onFocus={rememberSelection}
+              onChange={(e) => {
+                // The selection on the page, if it is still there; otherwise the one the menu was opened with.
+                const sel = document.getSelection();
+                if (sel && sel.rangeCount && editorRef.current!.contains(sel.anchorNode)) savedRange.current = sel.getRangeAt(0).cloneRange();
+                restoreSelection();
+                run("fontSize", e.target.value);
+              }}
+              data-testid="doc-font-size"
+            >
+              <option value="" hidden>
+                {formats.size ? format(ui.points!, { size: String(formats.size) }) : ui.fontSize}
+              </option>
+              {FONT_SIZE_STEPS.map((pt, i) => (
+                <option key={i} value={String(i + 1)}>
+                  {pt ? format(ui.points!, { size: String(pt) }) : format(ui.sizeDocument!, { size: String(size) })}
+                </option>
+              ))}
             </select>
             <Sep />
             <ToolButton label={ui.bold!} active={formats.bold} onClick={() => run("bold")} testId="doc-bold">
@@ -903,7 +936,8 @@ export function DocxEditorTool({ slug, input, messages }: ToolUiProps<FileInputS
             spellCheck
             lang={lang}
             className="doc-editor bg-surface mx-auto min-h-[24rem] max-w-[46rem] rounded-md px-5 py-6 shadow-sm outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] sm:px-10 sm:py-10"
-            style={{ fontFamily: `${font.includes(" ") ? `"${font}"` : font}, sans-serif` }}
+            // The document's font and size; text in the size menu's "document size" (and headings' own) follows --doc-size.
+            style={{ fontFamily: `${font.includes(" ") ? `"${font}"` : font}, sans-serif`, fontSize: `${size}pt`, ["--doc-size" as string]: `${size}pt` }}
             onInput={() => {
               setDirty(true);
               refresh();
@@ -947,11 +981,11 @@ export function DocxEditorTool({ slug, input, messages }: ToolUiProps<FileInputS
               </select>
             </label>
           )}
-          {(saveFormat === "docx" || saveFormat === "odt") && (
+          {(saveFormat === "docx" || saveFormat === "odt" || saveFormat === "html") && (
             <label className="flex flex-col gap-1 text-sm">
               <span className="font-semibold">{ui.size}</span>
               <select className="input min-h-11" value={size} onChange={(e) => setSize(Number(e.target.value))} data-testid="doc-size">
-                {SIZES.map((s) => (
+                {(SIZES.includes(size) ? SIZES : [...SIZES, size].sort((a, b) => a - b)).map((s) => (
                   <option key={s} value={s}>
                     {format(ui.points!, { size: String(s) })}
                   </option>

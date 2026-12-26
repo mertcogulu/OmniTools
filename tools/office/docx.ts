@@ -10,6 +10,7 @@
 import { ToolError } from "@/lib/validation/errors";
 import { extractEntry, listZip, type ZipEntry } from "@/tools/archive/zip-reader";
 import { hexColor, WORD_HIGHLIGHT } from "./text-color";
+import { halfPoints, liftBodySize } from "./text-size";
 import { elements, escapeHtml, find, parseXml, type XNode } from "./xml";
 
 export interface Run {
@@ -27,6 +28,8 @@ export interface Run {
   color?: string;
   /** Highlight (shading behind the text), six hex digits. */
   highlight?: string;
+  /** Size in points, when it isn't the document's own size (DocxDocument.size, or the size chosen when saving). See text-size.ts. */
+  size?: number;
   /** Embedded image (path in the package) instead of text. */
   image?: { path: string; alt: string };
 }
@@ -47,7 +50,7 @@ export interface Table {
 }
 export type Block = Paragraph | Table;
 
-const FORMAT_KEYS = ["bold", "italic", "underline", "strike", "sup", "sub", "href", "mono", "color", "highlight"] as const;
+const FORMAT_KEYS = ["bold", "italic", "underline", "strike", "sup", "sub", "href", "mono", "color", "highlight", "size"] as const;
 /** Whether a text run has exactly the given formatting (so new text can join it). */
 export function sameFormat(run: Run, f: Omit<Run, "text" | "image">): boolean {
   return !run.image && FORMAT_KEYS.every((k) => (run[k] || undefined) === (f[k] || undefined));
@@ -66,6 +69,12 @@ function runColors(pr: XNode): { color?: string; highlight?: string } {
   return out;
 }
 
+/** A DOCX run's own size (w:sz, in half points), not a tracked change's. */
+function runSize(pr: XNode): { size?: number } {
+  const size = halfPoints(elements(pr).find((c) => c.name === "w:sz")?.attrs["w:val"]);
+  return size ? { size } : {};
+}
+
 export interface DocxMedia {
   path: string;
   name: string;
@@ -81,6 +90,8 @@ export interface DocxDocument {
   read: (path: string) => Uint8Array | null;
   /** Pictures a reader found but could not include (unsupported formats). */
   skippedImages?: number;
+  /** The size most of the text has, in points, when the reader found one; runs in it carry no size. */
+  size?: number;
 }
 
 const MIME: Record<string, string> = { png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", gif: "image/gif", bmp: "image/bmp", tif: "image/tiff", tiff: "image/tiff", svg: "image/svg+xml", webp: "image/webp", emf: "image/emf", wmf: "image/wmf", wdp: "image/vnd.ms-photo" };
@@ -130,12 +141,34 @@ export function readDocx(data: Uint8Array): DocxDocument {
   const rels = new Map<string, { target: string; external: boolean }>();
   for (const r of relsXml ? elements(find(relsXml, "Relationships") ?? relsXml) : []) rels.set(r.attrs.Id ?? "", { target: r.attrs.Target ?? "", external: r.attrs.TargetMode === "External" });
 
-  // Styles: which paragraph styles are headings (by name or outline level), following basedOn.
+  // Styles: which paragraph styles are headings (by name or outline level), following basedOn, and
+  // the text size of each paragraph style, of the default one and of the document (10 points when
+  // none is given, as in Word).
   const headingOf = new Map<string, number>();
+  const sizeOf = new Map<string, number | undefined>();
+  let defaultStyle: string | undefined;
+  let defaultSize = 10;
   const stylesXml = xml(resolve(main, "styles.xml"));
   if (stylesXml) {
     const styles = new Map<string, XNode>();
-    for (const s of elements(find(stylesXml, "w:styles") ?? stylesXml)) if (s.name === "w:style") styles.set(s.attrs["w:styleId"] ?? "", s);
+    const root = find(stylesXml, "w:styles") ?? stylesXml;
+    for (const s of elements(root)) {
+      if (s.name !== "w:style") continue;
+      styles.set(s.attrs["w:styleId"] ?? "", s);
+      if (s.attrs["w:type"] === "paragraph" && ["1", "true", "on"].includes(s.attrs["w:default"] ?? "")) defaultStyle ??= s.attrs["w:styleId"];
+    }
+    const defaults = find(root, "w:rPrDefault");
+    defaultSize = halfPoints((defaults && find(defaults, "w:sz"))?.attrs["w:val"]) ?? defaultSize;
+    const styleSize = (id: string, seen = 0): number | undefined => {
+      const s = styles.get(id);
+      if (!s || seen > 10) return undefined;
+      const rPr = elements(s).find((c) => c.name === "w:rPr");
+      const own = rPr && halfPoints(elements(rPr).find((c) => c.name === "w:sz")?.attrs["w:val"]);
+      if (own) return own;
+      const based = find(s, "w:basedOn")?.attrs["w:val"];
+      return based ? styleSize(based, seen + 1) : undefined;
+    };
+    for (const id of styles.keys()) sizeOf.set(id, styleSize(id));
     const level = (id: string, seen = 0): number => {
       const s = styles.get(id);
       if (!s || seen > 10) return 0;
@@ -172,7 +205,7 @@ export function readDocx(data: Uint8Array): DocxDocument {
         case "w:r": {
           const pr = find(c, "w:rPr");
           const fmt = pr
-            ? { bold: on(find(pr, "w:b")), italic: on(find(pr, "w:i")), underline: !!find(pr, "w:u") && find(pr, "w:u")!.attrs["w:val"] !== "none", strike: on(find(pr, "w:strike")) || on(find(pr, "w:dstrike")), sup: find(pr, "w:vertAlign")?.attrs["w:val"] === "superscript", sub: find(pr, "w:vertAlign")?.attrs["w:val"] === "subscript", ...runColors(pr) }
+            ? { bold: on(find(pr, "w:b")), italic: on(find(pr, "w:i")), underline: !!find(pr, "w:u") && find(pr, "w:u")!.attrs["w:val"] !== "none", strike: on(find(pr, "w:strike")) || on(find(pr, "w:dstrike")), sup: find(pr, "w:vertAlign")?.attrs["w:val"] === "superscript", sub: find(pr, "w:vertAlign")?.attrs["w:val"] === "subscript", ...runColors(pr), ...runSize(pr) }
             : {};
           for (const r of elements(c)) {
             let text = "";
@@ -232,7 +265,13 @@ export function readDocx(data: Uint8Array): DocxDocument {
     }
     const jc = pr && find(pr, "w:jc")?.attrs["w:val"];
     const align = jc === "center" ? "center" : jc === "right" || jc === "end" ? "right" : jc === "both" || jc === "distribute" ? "justify" : undefined;
-    return { type: "p", heading, list, align, runs: runsOf(p, []) };
+    const runs = runsOf(p, []);
+    // Text without a size of its own has its paragraph style's (headings keep their heading size).
+    if (!heading) {
+      const size = (style ? sizeOf.get(style) : undefined) ?? (defaultStyle ? sizeOf.get(defaultStyle) : undefined) ?? defaultSize;
+      for (const r of runs) if (!r.image && r.size === undefined) r.size = size;
+    }
+    return { type: "p", heading, list, align, runs };
   };
 
   const blocksOf = (node: XNode, out: Block[] = []): Block[] => {
@@ -262,7 +301,9 @@ export function readDocx(data: Uint8Array): DocxDocument {
   const media = entries
     .filter((e) => !e.dir && /^word\/media\//i.test(e.path))
     .map((e) => ({ path: e.path, name: e.path.split("/").pop()!, size: e.size, mime: mimeOf(e.path) }));
-  return { title, blocks: blocksOf(body), media, read };
+  const blocks = blocksOf(body);
+  const size = liftBodySize(blocks);
+  return { title, blocks, media, read, ...(size ? { size } : {}) };
 }
 
 /* ---------- plain text ---------- */
@@ -341,6 +382,7 @@ export function docxToHtml(doc: DocxDocument, o: HtmlOptions): string {
       if (r.underline && !r.href) t = `<u>${t}</u>`;
       if (r.italic) t = `<em>${t}</em>`;
       if (r.bold) t = `<strong>${t}</strong>`;
+      // Sizes are left out: the page is for the web, to be styled there.
       if (r.color || r.highlight) t = `<span style="${[r.color && `color: #${r.color}`, r.highlight && `background-color: #${r.highlight}`].filter(Boolean).join("; ")}">${t}</span>`;
       if (r.href) t = `<a href="${escapeHtml(r.href)}">${t}</a>`;
       html += t;

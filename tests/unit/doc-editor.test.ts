@@ -123,8 +123,9 @@ describe("opening documents", () => {
     const docx = writeDocx(model, media, { font: "Arial", size: 11, title: "Başlık" });
     const odt = writeOdt(model, media, { font: "Arial", size: 11, title: "ODT başlık" });
     const expected = "<h1>Rapor</h1><p>Gövde <b>kalın</b></p><ol><li>Madde</li></ol>";
-    expect(loadDocument(docx, "a.docx")).toEqual({ html: expected, title: "Başlık" });
-    expect(loadDocument(odt, "a.odt")).toEqual({ html: expected, title: "ODT başlık" });
+    // The size the files were written in is their own size, which the editor takes.
+    expect(loadDocument(docx, "a.docx")).toEqual({ html: expected, title: "Başlık", size: 11 });
+    expect(loadDocument(odt, "a.odt")).toEqual({ html: expected, title: "ODT başlık", size: 11 });
     expect(loadDocument(odt, "a.docx").html).toBe(expected);
     expect(loadDocument(docx, "a.odt").html).toBe(expected);
   });

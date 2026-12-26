@@ -6,6 +6,7 @@
  */
 import { sameFormat, type Block, type Paragraph, type Run, type Table } from "./docx";
 import { cssColor, styleColors } from "./text-color";
+import { cssFontSize, FONT_SIZE_STEPS } from "./text-size";
 import { parseXml, textOf, type XNode } from "./xml";
 
 export interface HtmlConversion {
@@ -234,6 +235,16 @@ export function htmlToDocxModel(html: string): HtmlConversion {
       // Black is the automatic colour, and white behind the text on a white page is no highlight.
       if (g.color === "000000") delete g.color;
       if (g.highlight === "FFFFFF") delete g.highlight;
+      // Sizes: <font size> 1 to 7 (what the editor's size menu writes; 3 is the document's own size)
+      // and CSS sizes in points (see cssFontSize).
+      const step = name === "font" ? /^\s*([1-7])\s*$/.exec(n.attrs.size ?? "") : null;
+      if (step) {
+        const size = FONT_SIZE_STEPS[Number(step[1]) - 1];
+        if (size) g.size = size;
+        else delete g.size;
+      }
+      const size = cssFontSize(style);
+      if (size) g.size = size;
       for (const c of n.children) walk(c, g);
     };
 

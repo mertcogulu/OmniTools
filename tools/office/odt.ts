@@ -11,6 +11,7 @@ import { extractEntry, listZip, type ZipEntry } from "@/tools/archive/zip-reader
 import { imageInfo } from "./docx-writer";
 import { mimeOf, sameFormat, type Block, type DocxDocument, type DocxMedia, type Paragraph, type Run, type Table } from "./docx";
 import { cssColor } from "./text-color";
+import { lengthPt, liftBodySize } from "./text-size";
 import { elements, find, parseXml, textOf, type XNode } from "./xml";
 
 const utf8 = new TextDecoder();
@@ -42,6 +43,9 @@ function textProps(n: XNode | undefined): Format {
   if (color) f.color = color;
   const highlight = cssColor(a["fo:background-color"]);
   if (highlight) f.highlight = highlight;
+  // Sizes in points or other absolute lengths; percentages of the parent style's size aren't read.
+  const size = lengthPt(a["fo:font-size"]);
+  if (size) f.size = size;
   return f;
 }
 
@@ -101,6 +105,9 @@ export function readOdt(data: Uint8Array): DocxDocument {
   };
   collect(stylesDoc);
   collect(content);
+  // The size of text in paragraphs whose styles give none (12 points when the file says nothing, as in LibreOffice).
+  const defaults = stylesDoc && elements(find(stylesDoc, "office:styles") ?? stylesDoc).find((s) => s.name === "style:default-style" && s.attrs["style:family"] === "paragraph");
+  const defaultSize = lengthPt((defaults ? find(defaults, "style:text-properties") : undefined)?.attrs["fo:font-size"]) ?? 12;
   const resolved = new Map<string, StyleInfo>();
   const style = (name: string | undefined, depth = 0): StyleInfo => {
     if (!name || depth > 20) return { fmt: {} };
@@ -290,6 +297,7 @@ export function readOdt(data: Uint8Array): DocxDocument {
   };
 
   const blocks = convert(officeText);
+  const size = liftBodySize(blocks, defaultSize);
   const metaBytes = read("meta.xml");
   const meta = metaBytes ? parseXml(utf8.decode(metaBytes)) : null;
   let title = meta ? textOf(find(meta, "dc:title") ?? { name: "", attrs: {}, children: [] }).trim() : "";
@@ -297,7 +305,7 @@ export function readOdt(data: Uint8Array): DocxDocument {
     const h = blocks.find((b): b is Paragraph => b.type === "p" && b.heading > 0);
     title = h ? h.runs.map((r) => r.text).join("").trim() : "";
   }
-  return { title, blocks, media: [...media.values()], read };
+  return { title, blocks, media: [...media.values()], read, ...(size ? { size } : {}) };
 }
 
 // ---------------------------------------------------------------- writer
@@ -350,7 +358,8 @@ export function writeOdt(blocks: Block[], media: Map<string, Uint8Array>, o: Wri
       (r.sup ? ' style:text-position="super 58%"' : r.sub ? ' style:text-position="sub 58%"' : "") +
       (r.mono ? ' style:font-name="Courier New"' : "") +
       (r.color ? ` fo:color="#${r.color.toLowerCase()}"` : "") +
-      (r.highlight ? ` fo:background-color="#${r.highlight.toLowerCase()}"` : "");
+      (r.highlight ? ` fo:background-color="#${r.highlight.toLowerCase()}"` : "") +
+      (r.size ? ` fo:font-size="${r.size}pt" style:font-size-asian="${r.size}pt" style:font-size-complex="${r.size}pt"` : "");
     if (!props) return "";
     let name = textStyles.get(props);
     if (!name) {

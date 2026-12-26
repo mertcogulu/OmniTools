@@ -295,6 +295,52 @@ test.describe("Document editor", () => {
     await expect(editor.getByText("Plain", { exact: false })).toHaveCSS("color", "rgb(21, 21, 28)");
   });
 
+  test("sizes text from the size menu, keeping the sizes in the saved DOCX and taking an opened file's own size", async ({ page }) => {
+    await page.goto("/en/tools/docx-visual-editor/");
+    const editor = page.getByTestId("doc-editor");
+    await editor.click();
+    await page.keyboard.type("Body text with a big word and small print.");
+    // The page is drawn in the document's size (11 points).
+    await expect(editor).toHaveCSS("font-size", /^14\.66/);
+    const select = (word: string) =>
+      editor.evaluate((el, w) => {
+        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+          const at = n.textContent!.indexOf(w);
+          if (at < 0) continue;
+          const r = document.createRange();
+          r.setStart(n, at);
+          r.setEnd(n, at + w.length);
+          getSelection()!.removeAllRanges();
+          getSelection()!.addRange(r);
+          return;
+        }
+      }, word);
+    const menu = page.getByTestId("doc-font-size");
+    await expect(menu.locator("option").nth(3)).toHaveText("Document size (11 pt)");
+    await select("big");
+    await menu.selectOption("6");
+    await expect(editor.getByText("big", { exact: true })).toHaveCSS("font-size", "32px");
+    await select("small print");
+    await menu.selectOption("1");
+    await expect(editor.getByText("small print", { exact: true })).toHaveCSS("font-size", /^10\.66/);
+    // The menu shows the size of the text at the caret.
+    await select("big");
+    await expect(menu.locator("option").first()).toHaveText("24 pt");
+
+    const { path } = await downloadResult(page, "document.docx");
+    const saved = readFileSync(path);
+    expect(runs(paragraphs(readDocx(new Uint8Array(saved)).blocks)[0]!)).toEqual([{ text: "Body text with a " }, { text: "big", size: 24 }, { text: " word and " }, { text: "small print", size: 8 }, { text: "." }]);
+
+    // A file written in 12 points opens in its own size, with its larger text kept.
+    const twelve = writeDocx([{ type: "p", heading: 0, runs: [{ text: "Twelve point body text, " }, { text: "twenty", size: 20 }] }], new Map(), { font: "Calibri", size: 12 });
+    await page.reload();
+    await page.getByTestId("file-input").setInputFiles({ name: "twelve.docx", mimeType: DOCX_MIME, buffer: Buffer.from(twelve) });
+    await expect(page.getByTestId("doc-size")).toHaveValue("12");
+    await expect(editor).toHaveCSS("font-size", "16px");
+    await expect(editor.getByText("twenty", { exact: true })).toHaveCSS("font-size", /^26\.66/);
+  });
+
   test("is accessible while a document is being edited", async ({ page }) => {
     await page.goto("/en/tools/docx-visual-editor/");
     await page.getByTestId("doc-editor").click();

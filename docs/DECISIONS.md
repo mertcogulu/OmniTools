@@ -3410,3 +3410,34 @@ Inspect archive contents lists 7z archives, which it used to name and turn away.
   ("BCJ + LZMA2", "LZMA2 + 7zAES").
 - Encrypted file names need the password, which this tool doesn't ask for: the message points to
   Extract 7Z. RAR stays recognised and explained, not listed.
+
+## D-178 — Text sizes in documents (2026-12-26)
+The document model's runs gain a size in points (`size`, in half-point steps as Word keeps them),
+and the document editor can set it. Before this, every size in an opened or converted document was
+lost and the whole document took the one size chosen when saving.
+
+- The body size: the size most characters of ordinary paragraphs have (`liftBodySize` in
+  `tools/office/text-size.ts`, unit-tested) becomes the document's own size (`DocxDocument.size`)
+  and is taken off those runs, so the size chosen when saving still applies to the body, and the
+  editor and the DOCX/ODT/RTF/DOC converters preselect it. Only text in other sizes (a title, small
+  print) keeps a size of its own. Without this, files that size every run (Google Docs, RTF) would
+  make the size option do nothing. Headings and code keep what they have, so headings keep their
+  heading styles' sizes.
+- Reading: DOCX `w:sz` from the run's own properties, and otherwise the paragraph style's size
+  (following `basedOn`), the default paragraph style's or `w:docDefaults` (10 points when none, as in
+  Word); headings take only their runs' own sizes. ODT `fo:font-size` in points or other absolute
+  lengths through the style chain (percentages are left out, so headings keep theirs), with the
+  default paragraph style's size, 12 points when none, for text without one. RTF `\fs` (24 half
+  points after `\plain`). HTML: CSS sizes in points (what Word, LibreOffice and Google Docs copy) and
+  `<font size>` 1–7 as 8, 10, the document's size, 14, 18, 24 and 36 points; sizes in pixels, ems or
+  names are left out, so text pasted from web pages takes the document's size. Word 97–2003 files are
+  read without sizes (their sizes are relative to their styles), as before.
+- Writing: DOCX `w:sz` and `w:szCs`; ODT `fo:font-size` with the Asian and complex sizes; the
+  editor's page and HTML export draw sizes in points, and the export's body takes the document size.
+  DOCX to HTML leaves sizes out, as it leaves out fonts: its pages are meant to be styled on the web.
+- Editing: a size menu (the selection's current size shown) runs the browser's own `fontSize`
+  command, one step of its undo like the other formatting (D-159); it writes `<font size>`, which
+  the page draws in the points above (3 as the document's size, or a heading's in a heading) and
+  saving reads back. The page itself is drawn in the document's size.
+- The converters' notes now say that text colours and highlights (D-171) and sizes are carried over
+  where they are.

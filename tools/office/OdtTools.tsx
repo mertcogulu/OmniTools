@@ -44,7 +44,10 @@ export function OdtConvertTool({ slug, input, messages }: ToolUiProps<FileInputS
         const fromDoc = slug === "doc-to-docx";
         // Word 97–2003 (.doc) files are OLE containers, not ZIP packages.
         if (!fromDoc && bytes[0] === 0xd0 && bytes[1] === 0xcf) return setError(format(ui.err_legacy!, { name: f.name }));
-        setFile({ name: f.name, doc: fromDoc ? readDoc(bytes) : toOdt ? readDocx(bytes) : slug === "rtf-to-docx" ? readRtf(bytes) : readOdt(bytes) });
+        const doc = fromDoc ? readDoc(bytes) : toOdt ? readDocx(bytes) : slug === "rtf-to-docx" ? readRtf(bytes) : readOdt(bytes);
+        setFile({ name: f.name, doc });
+        // The size most of the text has; text in other sizes keeps its own.
+        if (doc.size) setSize(doc.size);
         recordRecent(slug);
       } catch (e) {
         if (e instanceof OldWordError) return setError(format(ui.err_old!, { name: f.name }));
@@ -112,7 +115,7 @@ export function OdtConvertTool({ slug, input, messages }: ToolUiProps<FileInputS
           <label className="flex flex-col gap-1 text-sm">
             <span className="font-semibold">{ui.size}</span>
             <select className="input min-h-11" value={size} onChange={(e) => setSize(Number(e.target.value))} data-testid="od-size">
-              {SIZES.map((s) => (
+              {(SIZES.includes(size) ? SIZES : [...SIZES, size].sort((a, b) => a - b)).map((s) => (
                 <option key={s} value={s}>
                   {format(ui.points!, { n: nf.format(s) })}
                 </option>

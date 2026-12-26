@@ -236,12 +236,37 @@ body {
   }
   .doc-editor h1 {
     font-size: 1.75rem;
+    --doc-size: 1.75rem;
   }
   .doc-editor h2 {
     font-size: 1.4rem;
+    --doc-size: 1.4rem;
   }
   .doc-editor h3 {
     font-size: 1.15rem;
+    --doc-size: 1.15rem;
+  }
+  /* Sizes from the size menu (FONT_SIZE_STEPS in tools/office/text-size.ts): 3 is the document's own size, or a heading's. */
+  .doc-editor font[size="1"] {
+    font-size: 8pt;
+  }
+  .doc-editor font[size="2"] {
+    font-size: 10pt;
+  }
+  .doc-editor font[size="3"] {
+    font-size: var(--doc-size);
+  }
+  .doc-editor font[size="4"] {
+    font-size: 14pt;
+  }
+  .doc-editor font[size="5"] {
+    font-size: 18pt;
+  }
+  .doc-editor font[size="6"] {
+    font-size: 24pt;
+  }
+  .doc-editor font[size="7"] {
+    font-size: 36pt;
   }
   .doc-editor :is(ul, ol) {
     padding-inline-start: 1.75em;

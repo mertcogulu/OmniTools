@@ -1,7 +1,7 @@
 /**
  * Read Rich Text Format (RTF 1.x) into the document model the DOCX writer uses:
  * paragraphs with heading styles and alignment, bold/italic/underline/strike,
- * super/subscript, monospace fonts, HYPERLINK fields, Word list tables and old
+ * super/subscript, text sizes, monospace fonts, HYPERLINK fields, Word list tables and old
  * \pn bullets, tables (with horizontal merges) and PNG/JPEG pictures. Text is
  * decoded with the document code page or the font's charset; \u escapes give
  * Unicode. Headers, footers, footnotes, comments and other destinations are
@@ -9,6 +9,7 @@
  */
 import { ToolError } from "@/lib/validation/errors";
 import { sameFormat, type Block, type DocxDocument, type DocxMedia, type Paragraph, type Run, type Table } from "./docx";
+import { halfPoints, liftBodySize } from "./text-size";
 
 type Format = Omit<Run, "text" | "image">;
 
@@ -21,6 +22,8 @@ interface State {
   sup: boolean;
   sub: boolean;
   font: number;
+  /** Text size in half points (\fs), when the file sets one; text without one is 12 points. */
+  fs?: number;
   uc: number;
   href?: string;
   field?: { inst: string };
@@ -127,6 +130,8 @@ export function readRtf(data: Uint8Array): DocxDocument {
     if (st.sup) f.sup = true;
     else if (st.sub) f.sub = true;
     if (fontMono.has(st.font)) f.mono = true;
+    const size = st.fs === undefined ? undefined : halfPoints(st.fs);
+    if (size) f.size = size;
     if (st.href) f.href = st.href;
     return f;
   };
@@ -233,6 +238,7 @@ export function readRtf(data: Uint8Array): DocxDocument {
   const resetChar = () => {
     st.b = st.i = st.ul = st.strike = st.sup = st.sub = false;
     st.font = defaultFont;
+    st.fs = undefined;
   };
   const resetPara = () => {
     st.align = undefined;
@@ -484,6 +490,9 @@ export function readRtf(data: Uint8Array): DocxDocument {
       case "f":
         st.font = param ?? 0;
         return;
+      case "fs":
+        st.fs = param ?? 24;
+        return;
       default:
     }
     const sym = SYMBOLS[word];
@@ -640,5 +649,6 @@ export function readRtf(data: Uint8Array): DocxDocument {
     const last = b.runs[b.runs.length - 1]!;
     if (!last.image) last.text = last.text.replace(/[ \u00a0]+$/, "");
   }
-  return { title: title.trim(), blocks, media: mediaList, read: (path) => media.get(path) ?? null, skippedImages };
+  const size = liftBodySize(blocks, 12);
+  return { title: title.trim(), blocks, media: mediaList, read: (path) => media.get(path) ?? null, skippedImages, ...(size ? { size } : {}) };
 }

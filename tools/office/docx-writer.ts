@@ -122,9 +122,10 @@ export function writeDocx(blocks: Block[], media: Map<string, Uint8Array>, o: Wr
       (r.bold ? "<w:b/>" : "") +
       (r.italic ? "<w:i/>" : "") +
       (r.strike ? "<w:strike/>" : "") +
-      // The schema's order: color, highlight, u, shd. One of Word's highlight colours is written as
+      // The schema's order: color, sz, szCs, highlight, u, shd. One of Word's highlight colours is written as
       // a highlight (so Word's own highlight button clears it); any other colour as shading.
       (r.color ? `<w:color w:val="${r.color}"/>` : "") +
+      (r.size ? `<w:sz w:val="${Math.round(r.size * 2)}"/><w:szCs w:val="${Math.round(r.size * 2)}"/>` : "") +
       (r.highlight && HIGHLIGHT_NAME.has(r.highlight) ? `<w:highlight w:val="${HIGHLIGHT_NAME.get(r.highlight)}"/>` : "") +
       (r.underline && !r.href ? '<w:u w:val="single"/>' : "") +
       (r.highlight && !HIGHLIGHT_NAME.has(r.highlight) ? `<w:shd w:val="clear" w:color="auto" w:fill="${r.highlight}"/>` : "") +

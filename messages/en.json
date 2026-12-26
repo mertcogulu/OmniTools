@@ -22133,7 +22133,7 @@
         },
         {
           "q": "What does the HTML look like?",
-          "a": "Clean and semantic: Word headings become <h1>–<h6>, lists become <ul> and <ol> with their nesting, plus links, tables, bold, italic, underline, strikethrough and images. Fonts, colours and spacing from Word are not copied, so the page is easy to restyle or paste into a website."
+          "a": "Clean and semantic: Word headings become <h1>–<h6>, lists become <ul> and <ol> with their nesting, plus links, tables, bold, italic, underline, strikethrough, text colours, highlights and images. Fonts, sizes and spacing from Word are not copied, so the page is easy to restyle or paste into a website."
         },
         {
           "q": "Are images included?",
@@ -22522,7 +22522,7 @@
         },
         {
           "q": "What can I do in the editor?",
-          "a": "Headings, normal text, quotes and code blocks; bold, italic, underline, strikethrough, superscript and subscript; text colours and highlights; links; bulleted and numbered lists with indented levels; alignment; tables with rows and columns you can add or remove; and pictures you insert, paste or drop."
+          "a": "Headings, normal text, quotes and code blocks; bold, italic, underline, strikethrough, superscript and subscript; text sizes, colours and highlights; links; bulleted and numbered lists with indented levels; alignment; tables with rows and columns you can add or remove; and pictures you insert, paste or drop."
         },
         {
           "q": "Can I find and replace text?",
@@ -22530,15 +22530,15 @@
         },
         {
           "q": "What is kept from the files I open?",
-          "a": "Text, headings, bold, italic and the other text styles, text colours and highlights, links, lists, alignment, tables and PNG, JPEG or GIF pictures. Fonts, sizes, headers and footers, footnotes, comments, tracked changes, text boxes and page layout are not shown and are not saved, so keep the original if you need them."
+          "a": "Text, headings, bold, italic and the other text styles, text sizes, colours and highlights, links, lists, alignment, tables and PNG, JPEG or GIF pictures. The size most of the text has becomes the document's size, which you can change before saving; text in other sizes keeps its own. Fonts, headers and footers, footnotes, comments, tracked changes, text boxes and page layout are not shown and are not saved, so keep the original if you need them. Word 97–2003 (.doc) files are opened without their sizes."
         },
         {
           "q": "Which formats can I save?",
-          "a": "Word (.docx) and OpenDocument (.odt), which Word, LibreOffice, Pages and Google Docs open, with the font and size you choose; a web page (.html) with pictures inside it; or plain text (.txt)."
+          "a": "Word (.docx) and OpenDocument (.odt), which Word, LibreOffice, Pages and Google Docs open, with the font and document size you choose; a web page (.html) with pictures inside it; or plain text (.txt)."
         },
         {
           "q": "Can I paste from Word or a web page?",
-          "a": "Yes. Pasted text keeps its headings, styles, text colours and highlights, lists, links, tables and pictures, and everything the document can't hold (fonts, sizes, scripts) is left out, so the page shows what will be saved."
+          "a": "Yes. Pasted text keeps its headings, styles, sizes given in points (as Word, LibreOffice and Google Docs copy them), text colours and highlights, lists, links, tables and pictures. Everything the document can't hold (fonts, scripts) is left out, and sizes from web pages, which are given for the screen, give way to the document's size, so the page shows what will be saved."
         },
         {
           "q": "Is my work saved if I close the page?",
@@ -22636,9 +22636,11 @@
         "fmtTxt": "Plain text (.txt)",
         "font": "Font",
         "size": "Text size",
+        "fontSize": "Size of the selected text",
+        "sizeDocument": "Document size ({size} pt)",
         "points": "{size} pt",
         "download": "Download",
-        "note": "The page shows what the file will hold: one font and size for the whole document, without headers and footers, footnotes or comments.",
+        "note": "The page shows what the file will hold: one font for the whole document and the sizes of its text, without headers and footers, footnotes or comments.",
         "defaultName": "document"
       }
     },
@@ -23051,7 +23053,7 @@
         },
         {
           "q": "Is the page design preserved?",
-          "a": "No. CSS layout, colours, fonts, backgrounds, forms and scripts are not converted; the result is a clean document in the font you choose. Scripts are never run."
+          "a": "No. CSS layout, fonts, backgrounds, forms and scripts are not converted; text colours and highlights and sizes given in points are kept, and the result is a clean document in the font you choose. Scripts are never run."
         }
       ],
       "ui": {
@@ -23068,7 +23070,7 @@
         "empty": "Paste or open HTML to convert.",
         "noContent": "No text found in this HTML.",
         "skipped": "{n} images link to other addresses and were left out. Only images embedded as data: URIs are included; nothing is downloaded.",
-        "note": "Converts headings, paragraphs, bold, italic, underline, strikethrough, links, lists, tables, quotes, code and embedded images. CSS layout, colours, forms and scripts are not carried over."
+        "note": "Converts headings, paragraphs, bold, italic, underline, strikethrough, text colours and highlights, sizes given in points, links, lists, tables, quotes, code and embedded images. CSS layout, forms and scripts are not carried over."
       }
     },
     "odt-to-docx": {
@@ -23099,7 +23101,7 @@
         },
         {
           "q": "What is not kept?",
-          "a": "Fonts and colours (the document uses the font you choose), page size and margins, headers and footers, footnote text, comments and tracked changes. For a pixel-exact copy, save as DOCX in LibreOffice instead."
+          "a": "Fonts (the document uses the font you choose, and the size most of its text has unless you choose another), page size and margins, headers and footers, footnote text, comments and tracked changes. For a pixel-exact copy, save as DOCX in LibreOffice instead."
         },
         {
           "q": "Does it work with .ott templates or .fodt files?",
@@ -23117,7 +23119,7 @@
         "points": "{n} pt",
         "download": "Download DOCX",
         "skipped": "{n} images are in a format other than PNG, JPEG or GIF and were left out.",
-        "note": "Carries over headings, paragraphs, alignment, bold, italic, underline, strikethrough, superscript, subscript, links, nested lists, tables and PNG, JPEG and GIF images. Fonts, colours, page layout, headers, footers, footnotes and comments are not carried over.",
+        "note": "Carries over headings, paragraphs, alignment, bold, italic, underline, strikethrough, superscript, subscript, text sizes, colours and highlights, links, nested lists, tables and PNG, JPEG and GIF images. Fonts, page layout, headers, footers, footnotes and comments are not carried over.",
         "err_wrong_format": "{name} isn't an OpenDocument text (ODT) file.",
         "err_legacy": "{name} is an older binary Word 97–2003 (.doc) file. Convert it with DOC to DOCX first.",
         "err_encrypted": "{name} is password-protected. Remove the password first.",
@@ -23152,7 +23154,7 @@
         },
         {
           "q": "What is not kept?",
-          "a": "Fonts and colours (the document uses the font you choose), page size and margins, headers and footers, footnotes, comments and tracked changes (insertions are kept as accepted). Images in other formats, such as EMF or TIFF, are left out and counted."
+          "a": "Fonts (the document uses the font you choose, and the size most of its text has unless you choose another), page size and margins, headers and footers, footnotes, comments and tracked changes (insertions are kept as accepted). Images in other formats, such as EMF or TIFF, are left out and counted."
         },
         {
           "q": "Which programs open the result?",
@@ -23170,7 +23172,7 @@
         "points": "{n} pt",
         "download": "Download ODT",
         "skipped": "{n} images are in a format other than PNG, JPEG or GIF and were left out.",
-        "note": "Carries over headings, paragraphs, alignment, bold, italic, underline, strikethrough, superscript, subscript, links, nested lists, tables and PNG, JPEG and GIF images. Fonts, colours, page layout, headers, footers, footnotes and comments are not carried over.",
+        "note": "Carries over headings, paragraphs, alignment, bold, italic, underline, strikethrough, superscript, subscript, text sizes, colours and highlights, links, nested lists, tables and PNG, JPEG and GIF images. Fonts, page layout, headers, footers, footnotes and comments are not carried over.",
         "err_wrong_format": "{name} isn't a Word (DOCX) file.",
         "err_legacy": "{name} is an older binary Word 97–2003 (.doc) file. Convert it with DOC to DOCX first.",
         "err_encrypted": "{name} is password-protected. Remove the password first.",
@@ -23223,7 +23225,7 @@
         "points": "{n} pt",
         "download": "Download DOCX",
         "skipped": "{n} pictures are in a format other than PNG or JPEG and were left out.",
-        "note": "Carries over paragraphs, heading styles, alignment, bold, italic, underline, strikethrough, superscript, subscript, links, lists, tables and PNG and JPEG pictures. Fonts, colours, page layout, headers, footers, footnotes and comments are not carried over.",
+        "note": "Carries over paragraphs, heading styles, alignment, bold, italic, underline, strikethrough, superscript, subscript, text sizes, links, lists, tables and PNG and JPEG pictures. Fonts, colours, page layout, headers, footers, footnotes and comments are not carried over.",
         "err_wrong_format": "{name} isn't an RTF file.",
         "err_legacy": "{name} is an older binary Word 97–2003 (.doc) file. Convert it with DOC to DOCX first.",
         "err_encrypted": "{name} is password-protected. Remove the password first.",
