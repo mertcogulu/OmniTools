@@ -3,7 +3,7 @@
  * rotation sizes, the canvas transform for rotating and flipping, and
  * per-pixel colour filters on RGBA data.
  */
-import type { Size } from "./geometry";
+import type { Rect, Size } from "./geometry";
 
 export type Rotation = 0 | 90 | 180 | 270;
 export type PixelFilter = "grayscale" | "invert";
@@ -72,9 +72,34 @@ export interface Pixels {
  * CSS filter functions (factor 1 + amount / 100). Blur is three box-blur passes
  * (close to a Gaussian); blur and pixelate weight colours by alpha so
  * transparent pixels don't darken edges.
+ *
+ * With `areas`, blur and pixelate change only the pixels inside those
+ * rectangles (in image pixels): a blurred area takes in the pixels around it,
+ * as a blur of the whole image would, and pixelate blocks start at each area's
+ * top-left corner.
  */
-export function applyAdjustment(img: Pixels, adj: Adjustment): void {
+export function applyAdjustment(img: Pixels, adj: Adjustment, areas?: readonly Rect[]): void {
   const d = img.data;
+  if (areas && (adj.kind === "blur" || adj.kind === "pixelate")) {
+    // Each pass of the box blur reaches `box` pixels further, so three passes need that margin.
+    const margin = adj.kind === "blur" ? 3 * Math.max(1, Math.round(Math.max(0, Math.round(adj.radius)) / Math.sqrt(3))) : 0;
+    for (const area of areas) {
+      const x0 = Math.max(0, Math.round(area.x));
+      const y0 = Math.max(0, Math.round(area.y));
+      const x1 = Math.min(img.width, Math.round(area.x + area.width));
+      const y1 = Math.min(img.height, Math.round(area.y + area.height));
+      if (x1 <= x0 || y1 <= y0) continue;
+      const px = Math.max(0, x0 - margin);
+      const py = Math.max(0, y0 - margin);
+      const part = crop(img, px, py, Math.min(img.width, x1 + margin) - px, Math.min(img.height, y1 + margin) - py);
+      applyAdjustment(part, adj);
+      for (let y = y0; y < y1; y++) {
+        const from = ((y - py) * part.width + (x0 - px)) * 4;
+        d.set(part.data.subarray(from, from + (x1 - x0) * 4), (y * img.width + x0) * 4);
+      }
+    }
+    return;
+  }
   if (adj.kind === "blur" || adj.kind === "pixelate") {
     premultiply(d);
     if (adj.kind === "blur") {
@@ -106,6 +131,16 @@ export function applyAdjustment(img: Pixels, adj: Adjustment): void {
       d[i + 2] = y + (b - y) * f;
     }
   }
+}
+
+/** A copy of the `width`×`height` block at (x, y). */
+function crop(img: Pixels, x: number, y: number, width: number, height: number): Pixels {
+  const data = new Uint8ClampedArray(width * height * 4);
+  for (let row = 0; row < height; row++) {
+    const from = ((y + row) * img.width + x) * 4;
+    data.set(img.data.subarray(from, from + width * 4), row * width * 4);
+  }
+  return { data, width, height };
 }
 
 // Premultiplied in place: a float copy would cost 4× the memory; 8-bit

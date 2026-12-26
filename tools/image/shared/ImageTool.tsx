@@ -18,6 +18,7 @@ import { sanitizeFileName } from "@/lib/validation/files";
 import { sniffBlob } from "@/lib/validation/signatures";
 import { zipFiles } from "@/tools/pdf/shared/zip";
 import type { ToolUiProps } from "@/tools/types";
+import { AreaEditor } from "./AreaEditor";
 import { ImageProcessor } from "./client";
 import { CropFrame, NumberField } from "./CropFrame";
 import { cornerRadius, framedSize, rotatedSize, type Adjustment, type Rotation } from "./filters";
@@ -147,6 +148,12 @@ export function ImageTool({ mode, slug, input, messages: toolMessages }: ToolUiP
   const [flip, setFlip] = useState<FlipAxis>("x");
   const [amount, setAmount] = useState(hasSlider(mode) ? SLIDER[mode].initial : 0);
   const amountId = useId();
+  // Blur and pixelate can work on chosen areas of each image instead of the whole of it.
+  const areaCapable = mode === "blur" || mode === "pixelate";
+  const [where, setWhere] = useState<"all" | "areas">("all");
+  const [areas, setAreas] = useState<Record<string, Rect[]>>({});
+  const [active, setActive] = useState<string | null>(null);
+  const areaMode = areaCapable && where === "areas";
 
   const processorRef = useRef<ImageProcessor | null>(null);
   const abortRef = useRef<AbortController | null>(null);
@@ -270,6 +277,8 @@ export function ImageTool({ mode, slug, input, messages: toolMessages }: ToolUiP
     itemsRef.current = [];
     setItems([]);
     setCrop(null);
+    setAreas({});
+    setActive(null);
     setPhase({ kind: "idle" });
   }
 
@@ -278,6 +287,8 @@ export function ImageTool({ mode, slug, input, messages: toolMessages }: ToolUiP
   const checking = items.some((x) => x.status === "checking");
   const invalidCount = items.filter((x) => x.status === "error").length;
   const working = phase.kind === "working";
+  const activeItem = areaMode ? (valid.find((x) => x.id === active) ?? valid[0]) : undefined;
+  const areasOf = (item: Item) => areas[item.id] ?? [];
 
   const resizeSpec = useMemo((): ResizeSpec | null => {
     const n = (s: string) => (Number.isFinite(Number(s)) && Number(s) > 0 ? Number(s) : null);
@@ -310,7 +321,7 @@ export function ImageTool({ mode, slug, input, messages: toolMessages }: ToolUiP
     if (mode === "grayscale-png") return { filter: "grayscale(1)" };
     return mode === "brightness" || mode === "contrast" || mode === "saturation"
       ? { filter: `${mode === "saturation" ? "saturate" : mode}(${1 + amount / 100})` }
-      : mode === "blur" && item.size
+      : mode === "blur" && item.size && !areaMode
         ? { filter: `blur(${((amount / 1.7) * THUMB_PX) / Math.max(item.size.width, item.size.height)}px)` }
         : mode === "rotate"
       ? { transform: `rotate(${rotation}deg)` }
@@ -329,6 +340,7 @@ export function ImageTool({ mode, slug, input, messages: toolMessages }: ToolUiP
   if (mode === "resize" && !resizeSpec) blocked = t.invalidSize;
   else if (oversized) blocked = format(t.tooBig, { pixels: Math.floor(MAX_OUTPUT_PIXELS / 1_000_000) });
   else if (invalidCount > 0) blocked = t.removeInvalid;
+  else if (areaMode && valid.some((x) => !areasOf(x).length)) blocked = valid.length > 1 ? t.needAreasEach : t.needAreas;
   const canRun = valid.length > 0 && !checking && !blocked && !working;
 
   // ── Run ──────────────────────────────────────────────────────────────────
@@ -364,6 +376,7 @@ export function ImageTool({ mode, slug, input, messages: toolMessages }: ToolUiP
             corners: mode === "corners" ? amount : undefined,
             border: mode === "border" ? { width: amount, color: borderColor } : undefined,
             adjust: isAdjust(mode) ? adjustment(mode, amount) : undefined,
+            areas: areaMode ? areasOf(item) : undefined,
           },
           controller.signal,
         );
@@ -556,6 +569,7 @@ export function ImageTool({ mode, slug, input, messages: toolMessages }: ToolUiP
                         <LoaderCircle size={12} aria-hidden="true" className="inline animate-spin" /> {t.checking}
                       </>
                     )}
+                    {areaMode && item.status === "ok" && <> · {format(t.areaCount, { count: areasOf(item).length })}</>}
                   </p>
                   {item.status === "error" && item.error && (
                     <p className="text-danger mt-0.5 text-xs font-medium">
@@ -563,6 +577,18 @@ export function ImageTool({ mode, slug, input, messages: toolMessages }: ToolUiP
                     </p>
                   )}
                 </div>
+                {areaMode && item.status === "ok" && valid.length > 1 && (
+                  <button
+                    type="button"
+                    className={`btn min-h-9 px-2.5 text-sm ${activeItem?.id === item.id ? "btn-primary" : "btn-secondary"}`}
+                    aria-pressed={activeItem?.id === item.id}
+                    onClick={() => setActive(item.id)}
+                    disabled={working}
+                    data-testid="area-choose"
+                  >
+                    {t.chooseAreas}
+                  </button>
+                )}
                 <button
                   type="button"
                   className="btn btn-ghost btn-icon min-h-10 min-w-10"
@@ -680,6 +706,41 @@ export function ImageTool({ mode, slug, input, messages: toolMessages }: ToolUiP
                 ))}
               </div>
             </fieldset>
+          )}
+
+          {areaCapable && (
+            <fieldset disabled={working}>
+              <legend className="mb-2 text-sm font-semibold">{t.applyTo}</legend>
+              <div className="flex flex-wrap gap-x-5 gap-y-2">
+                {(["all", "areas"] as const).map((w) => (
+                  <label key={w} className="flex items-center gap-2 text-sm">
+                    <input type="radio" name="where" checked={where === w} onChange={() => setWhere(w)} className="accent-[var(--color-accent)] size-4" data-testid={`apply-${w}`} />
+                    {w === "all" ? t.applyWhole : t.applyAreas}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          )}
+
+          {activeItem?.size && (mode === "blur" || mode === "pixelate") && (
+            <div className="space-y-2">
+              {valid.length > 1 && (
+                <p className="truncate text-sm font-medium" data-testid="area-file">
+                  {format(t.areasOn, { name: activeItem.file.name })}
+                </p>
+              )}
+              <AreaEditor
+                key={activeItem.id}
+                url={activeItem.url}
+                bounds={activeItem.size}
+                areas={areasOf(activeItem)}
+                setAreas={(list) => setAreas((all) => ({ ...all, [activeItem.id]: list }))}
+                effect={mode}
+                amount={amount}
+                disabled={working}
+                helpId={`${activeItem.id}-areas-help`}
+              />
+            </div>
           )}
 
           {hasSlider(mode) && (

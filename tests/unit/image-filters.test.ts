@@ -93,6 +93,56 @@ describe("adjustments", () => {
   });
 });
 
+describe("adjusting chosen areas", () => {
+  /** A 12×8 image with a distinct value in every pixel's red channel. */
+  const picture = () => {
+    const data = new Uint8ClampedArray(12 * 8 * 4);
+    for (let i = 0; i < 12 * 8; i++) data.set([(i * 37) % 256, 0, 0, 255], i * 4);
+    return { data, width: 12, height: 8 };
+  };
+  const red = (img: { data: Uint8ClampedArray; width: number }, x: number, y: number) => img.data[(y * img.width + x) * 4]!;
+  const changed = (a: ReturnType<typeof picture>, b: ReturnType<typeof picture>) => {
+    const out: string[] = [];
+    for (let y = 0; y < 8; y++) for (let x = 0; x < 12; x++) if (red(a, x, y) !== red(b, x, y)) out.push(`${x},${y}`);
+    return out;
+  };
+
+  it("blurs only inside the areas, taking in the pixels around them as a whole-image blur does", () => {
+    const img = picture();
+    applyAdjustment(img, { kind: "blur", radius: 2 }, [{ x: 3, y: 2, width: 4, height: 3 }]);
+    const inside = changed(picture(), img);
+    expect(inside.length).toBeGreaterThan(8);
+    expect(inside.every((p) => { const [x, y] = p.split(",").map(Number); return x! >= 3 && x! < 7 && y! >= 2 && y! < 5; })).toBe(true);
+    const whole = picture();
+    applyAdjustment(whole, { kind: "blur", radius: 2 });
+    for (let y = 2; y < 5; y++) for (let x = 3; x < 7; x++) expect(red(img, x, y)).toBe(red(whole, x, y));
+  });
+
+  it("pixelates in blocks from each area's corner, clipped to the image", () => {
+    const img = picture();
+    const p0 = picture();
+    applyAdjustment(img, { kind: "pixelate", size: 2 }, [{ x: 9, y: 5, width: 10, height: 10 }, { x: 1, y: 1, width: 2, height: 2 }]);
+    const inAreas = (x: number, y: number) => (x >= 9 && y >= 5) || (x >= 1 && x < 3 && y >= 1 && y < 3);
+    expect(changed(p0, img).every((p) => inAreas(...(p.split(",").map(Number) as [number, number])))).toBe(true);
+    const near = (v: number, ...ps: [number, number][]) => Math.abs(v - ps.reduce((a, [x, y]) => a + red(p0, x, y), 0) / ps.length) <= 1;
+    // Blocks start at the area's corner (1, 1), not at the image's.
+    for (const [x, y] of [[1, 1], [2, 2]] as const) expect(near(red(img, x, y), [1, 1], [2, 1], [1, 2], [2, 2])).toBe(true);
+    // From (9, 5): a block of 2×2, a block cut to 1 column at x = 11, and the image's last row a block of its own.
+    expect(near(red(img, 10, 6), [9, 5], [10, 5], [9, 6], [10, 6])).toBe(true);
+    expect(near(red(img, 11, 5), [11, 5], [11, 6])).toBe(true);
+    expect(near(red(img, 9, 7), [9, 7], [10, 7])).toBe(true);
+    expect(red(img, 0, 0)).toBe(red(p0, 0, 0));
+  });
+
+  it("ignores areas outside the image and leaves other adjustments to the whole image", () => {
+    const img = picture();
+    applyAdjustment(img, { kind: "blur", radius: 3 }, [{ x: 20, y: 0, width: 5, height: 5 }, { x: 2, y: 2, width: 0, height: 4 }]);
+    expect(changed(picture(), img)).toEqual([]);
+    applyAdjustment(img, { kind: "pixelate", size: 4 }, []);
+    expect(changed(picture(), img)).toEqual([]);
+  });
+});
+
 describe("corners and frames", () => {
   it("measures corner radius on the shorter side, at most half of it", () => {
     expect(cornerRadius({ width: 200, height: 100 }, 10)).toBe(10);

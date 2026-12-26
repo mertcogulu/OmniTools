@@ -359,11 +359,25 @@
         "brightness": "+%100 ışığı ikiye katlar; −%100 siyahtır.",
         "contrast": "Negatif değerler görüntüyü griye doğru düzleştirir.",
         "saturation": "−%100 tüm rengi kaldırır; +%100 ikiye katlar.",
-        "blur": "Görselin pikselleri cinsinden: büyük fotoğraflar daha büyük yarıçap ister. Küçük resimler önizleme gösterir.",
+        "blur": "Görselin pikselleri cinsinden: büyük fotoğraflar daha büyük yarıçap ister. Küçük resimler ya da alanlar önizleme gösterir.",
         "pixelate": "Bu kadar piksellik her blok tek bir renk olur.",
         "corners": "Kısa kenarın yüzdesi; %50 kareden daire yapar.",
         "border": "Görselin pikselleri cinsinden, her kenara eklenir."
       },
+      "applyTo": "Uygulanacak yer",
+      "applyWhole": "Görselin tamamı",
+      "applyAreas": "Yalnızca seçilen alanlar",
+      "areasHelp": "Bir alan çizmek için resmin üzerinde sürükleyin; taşımak için alanı, boyutlandırmak için köşelerini sürükleyin. Bir alan odaktayken ok tuşları onu taşır (Shift ile 10 piksel), Alt ve ok tuşları boyutunu değiştirir, Delete onu kaldırır.",
+      "addArea": "Alan ekle",
+      "removeArea": "Alanı kaldır",
+      "clearAreas": "Tüm alanları kaldır",
+      "areaCount": "Alanlar: {count}",
+      "areaLabel": "Alan {n}: {x}, {y} konumunda {width} × {height} piksel",
+      "areaNumbers": "{n}. alanın konumu ve boyutu",
+      "needAreas": "Görselin üzerine en az bir alan çizin.",
+      "needAreasEach": "Her görselin üzerine en az bir alan çizin ya da gerekmeyen görselleri kaldırın.",
+      "chooseAreas": "Alanlar",
+      "areasOn": "{name} üzerindeki alanlar",
       "borderColor": "Kenarlık rengi",
       "cornersNote": "Köşeler saydam olur. JPG saydam olamaz, bu yüzden JPG görseller PNG olarak kaydedilir.",
       "convertTo": "Dönüştürülecek biçim"
@@ -11348,20 +11362,22 @@
     },
     "blur-image": {
       "name": "Görseli bulanıklaştır",
-      "short": "Görsellerin tamamını yumuşak bir bulanıklıkla yumuşatın.",
+      "short": "Görsellerin tamamını ya da yalnızca seçtiğiniz yüzleri, plakaları ve ayrıntıları bulanıklaştırın.",
       "metaTitle": "Görseli bulanıklaştır — fotoğrafları çevrimiçi bulanıklaştırın, ücretsiz",
-      "metaDescription": "Fotoğrafları ve görselleri tarayıcınızda ayarlanabilir yumuşak bir bulanıklıkla bulanıklaştırın; arka planlar, duvar kâğıtları veya yumuşak önizlemeler için. Saydamlık korunur, toplu işlem, yükleme yok.",
+      "metaDescription": "Fotoğrafları ve görselleri tarayıcınızda yumuşak, ayarlanabilir bir bulanıklıkla bulanıklaştırın: resmin tamamını ya da yalnızca üzerine kutu çizdiğiniz yüzleri, plakaları ve ayrıntıları. Saydamlık korunur, toplu işlem, yükleme yok.",
       "keywords": [
         "görsel bulanıklaştırma",
         "fotoğraf bulanıklaştırma çevrimiçi",
         "resim bulanıklaştırma",
         "gauss bulanıklığı",
-        "görseli yumuşatma"
+        "görseli yumuşatma",
+        "görselin bir kısmını bulanıklaştır"
       ],
       "howTo": [
         "Bir veya daha fazla görsel ekleyin.",
-        "Bulanıklık yarıçapını ayarlayın; küçük resimler önizleme gösterir.",
-        "Bulanıklaştırın ve görselleri ya da hepsini tek bir ZIP olarak indirin."
+        "Görselin tamamını ya da seçilen alanları seçin ve gizlenecek her bölümün üzerine bir kutu çizin.",
+        "Bulanıklık yarıçapını ayarlayın; küçük resimler ya da kutular önizleme gösterir.",
+        "Bulanıklaştırıp görselleri tek tek ya da tek bir ZIP olarak indirin."
       ],
       "faq": [
         {
@@ -11370,7 +11386,7 @@
         },
         {
           "q": "Yalnızca bir yüzü veya plakayı bulanıklaştırabilir miyim?",
-          "a": "Henüz değil: bu araç görselin tamamını bulanıklaştırır. Bir bölümü gizlemek için Görsel kırp ile çıkarın ya da bir kopyada Pikselleştir'i kullanın."
+          "a": "Evet. “Yalnızca seçilen alanlar”ı seçin, ardından her yüzün veya plakanın üzerine bir kutu çizin; her görsel kendi alanlarını korur ve kutular kaydetmeden önce bulanıklığı gösterir. Yalnızca kutuların içindeki pikseller değişir."
         },
         {
           "q": "Ne tür bir bulanıklık?",
@@ -11392,25 +11408,31 @@
     },
     "pixelate-image": {
       "name": "Görseli pikselleştir",
-      "short": "Görselleri büyük renk bloklarına dönüştürün.",
+      "short": "Görsellerin tamamını ya da yalnızca seçtiğiniz bölümleri büyük renk bloklarına dönüştürün.",
       "metaTitle": "Görseli pikselleştir — fotoğrafları çevrimiçi pikselleştirin, ücretsiz",
-      "metaDescription": "Fotoğrafları ve görselleri tarayıcınızda ayarlanabilir blok boyutuyla pikselleştirin; retro bir görünüm için veya ayrıntıları okunmaz yapmak için. Toplu işlem, yükleme yok.",
+      "metaDescription": "Fotoğrafları ve görselleri tarayıcınızda ayarlanabilir blok boyutuyla pikselleştirin: retro bir görünüm için resmin tamamını ya da yalnızca üzerine kutu çizdiğiniz yüzleri, plakaları ve ayrıntıları. Toplu işlem, yükleme yok.",
       "keywords": [
         "görsel pikselleştirme",
         "fotoğraf pikselleştirme çevrimiçi",
         "fotoğraftan piksel sanatı",
         "mozaik görsel",
-        "görsel sansürleme"
+        "görsel sansürleme",
+        "görselin bir kısmını pikselleştir"
       ],
       "howTo": [
         "Bir veya daha fazla görsel ekleyin.",
+        "Görselin tamamını ya da seçilen alanları seçin ve gizlenecek her bölümün üzerine bir kutu çizin.",
         "Blok boyutunu ayarlayın.",
-        "Pikselleştirin ve görselleri ya da hepsini tek bir ZIP olarak indirin."
+        "Pikselleştirip görselleri tek tek ya da tek bir ZIP olarak indirin."
       ],
       "faq": [
         {
           "q": "Görsellerim yükleniyor mu?",
           "a": "Hayır. Tarayıcınız onları cihazınızda düzenler; hiçbir şey sunucuya gönderilmez."
+        },
+        {
+          "q": "Görselin yalnızca bir kısmını pikselleştirebilir miyim?",
+          "a": "Evet. “Yalnızca seçilen alanlar”ı seçin, ardından gizlenecek her bölümün üzerine bir kutu çizin; her görsel kendi alanlarını korur ve kutular kaydetmeden önce blokları gösterir. Bloklar her kutunun sol üst köşesinden başlar."
         },
         {
           "q": "Pikselleştirme metni gizlemek için güvenli mi?",

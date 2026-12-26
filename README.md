@@ -183,7 +183,7 @@ Released tools: **446** (PDF, PDF conversion, images, audio, video, office docum
 | WebP, BMP and GIF converters | JPG/PNG to WebP with a quality setting and transparency kept; WebP to JPG (background colour) or PNG; BMP and GIF (first frame) to lossless PNG; inputs checked by content |
 | TIFF to PNG | Every page of a TIFF to lossless PNG with our own reader: LZW, Deflate, PackBits, fax (CCITT Group 3 and 4) and JPEG compression, strips or tiles, 1–16-bit, float, palette, CMYK and transparency, BigTIFF; resolution kept, pictures turned upright; several pages as one ZIP |
 | Rotate, flip, grayscale, invert | Batch edits with live thumbnail previews; exact pixel results; transparency kept; JPG stays JPG, PNG stays PNG |
-| Blur, pixelate, brightness, contrast, saturation | One slider each, live thumbnail preview; CSS-filter formulas; blur and pixelate weighted by transparency |
+| Blur, pixelate, brightness, contrast, saturation | One slider each, live thumbnail preview; CSS-filter formulas; blur and pixelate weighted by transparency, on the whole image or only on areas drawn over it (faces, plates), each image with its own areas and a live preview in each |
 | Compress WebP, grayscale PNG, round corners, border | WebP never made bigger; corners transparent (JPG becomes PNG); border added outside, transparency inside kept |
 | Image ⇄ Base64, color picker | Data URI, HTML, CSS or Markdown snippets; pasted data checked by content; exact full-size pixel colors as HEX, RGB, HSL, keyboard picking |
 | View and remove EXIF | Camera, exposure, dates, GPS, serials, thumbnails with a privacy summary; lossless removal from JPG, PNG and WebP, keeping orientation and color profile by default |

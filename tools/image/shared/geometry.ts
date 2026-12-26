@@ -74,6 +74,35 @@ export function clampRect(rect: Rect, bounds: Size): Rect {
   return { x, y, width, height };
 }
 
+/** What a drag acts on: the whole rectangle, or one of its corners. */
+export type RectHandle = "move" | "nw" | "ne" | "sw" | "se";
+
+/**
+ * `start` moved by (dx, dy) image pixels, or resized from a corner with the
+ * opposite corner kept in place, inside `bounds`.
+ */
+export function dragRect(start: Rect, handle: RectHandle, dx: number, dy: number, bounds: Size): Rect {
+  if (handle === "move") return clampRect({ ...start, x: start.x + dx, y: start.y + dy }, bounds);
+  const west = handle.includes("w");
+  const north = handle.includes("n");
+  const right = start.x + start.width;
+  const bottom = start.y + start.height;
+  const x1 = west ? Math.max(0, Math.min(start.x + dx, right - 1)) : start.x;
+  const y1 = north ? Math.max(0, Math.min(start.y + dy, bottom - 1)) : start.y;
+  const x2 = west ? right : Math.min(bounds.width, Math.max(right + dx, x1 + 1));
+  const y2 = north ? bottom : Math.min(bounds.height, Math.max(bottom + dy, y1 + 1));
+  return clampRect({ x: x1, y: y1, width: x2 - x1, height: y2 - y1 }, bounds);
+}
+
+/** The rectangle with corners at (ax, ay) and (bx, by), inside `bounds`. */
+export function rectBetween(ax: number, ay: number, bx: number, by: number, bounds: Size): Rect {
+  const cx = (v: number) => Math.max(0, Math.min(bounds.width, Math.round(v)));
+  const cy = (v: number) => Math.max(0, Math.min(bounds.height, Math.round(v)));
+  const x1 = Math.min(cx(ax), cx(bx));
+  const y1 = Math.min(cy(ay), cy(by));
+  return clampRect({ x: x1, y: y1, width: Math.max(cx(ax), cx(bx)) - x1, height: Math.max(cy(ay), cy(by)) - y1 }, bounds);
+}
+
 /**
  * The largest rectangle with aspect `ratio` (width / height) centred in
  * `bounds`, or the whole image when `ratio` is null (free cropping).

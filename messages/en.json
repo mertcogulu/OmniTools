@@ -359,11 +359,25 @@
         "brightness": "+100% doubles the light; −100% is black.",
         "contrast": "Negative values flatten the image towards gray.",
         "saturation": "−100% removes all color; +100% doubles it.",
-        "blur": "In pixels of the image: large photos need a bigger radius. The thumbnails show a preview.",
+        "blur": "In pixels of the image: large photos need a bigger radius. The thumbnails, or the areas, show a preview.",
         "pixelate": "Each block of this many pixels becomes one color.",
         "corners": "Percent of the shorter side; 50% makes a circle from a square.",
         "border": "In pixels of the image, added on every side."
       },
+      "applyTo": "Apply to",
+      "applyWhole": "The whole image",
+      "applyAreas": "Chosen areas only",
+      "areasHelp": "Drag on the picture to draw an area; drag an area to move it, or its corners to resize it. With an area focused, the arrow keys move it (Shift moves 10 pixels), Alt and the arrow keys change its size, and Delete removes it.",
+      "addArea": "Add area",
+      "removeArea": "Remove area",
+      "clearAreas": "Remove all areas",
+      "areaCount": "Areas: {count}",
+      "areaLabel": "Area {n}: {width} × {height} pixels at {x}, {y}",
+      "areaNumbers": "Position and size of area {n}",
+      "needAreas": "Draw at least one area on the image.",
+      "needAreasEach": "Draw at least one area on every image, or remove the images you don't need.",
+      "chooseAreas": "Areas",
+      "areasOn": "Areas on {name}",
       "borderColor": "Border color",
       "cornersNote": "The corners become transparent. JPG can't be transparent, so JPG images are saved as PNG.",
       "convertTo": "Convert to"
@@ -11348,19 +11362,21 @@
     },
     "blur-image": {
       "name": "Blur image",
-      "short": "Soften whole images with a smooth blur.",
+      "short": "Blur whole images, or just the faces, plates and details you choose.",
       "metaTitle": "Blur image — blur photos online, free and private",
-      "metaDescription": "Blur photos and images in your browser with a smooth, adjustable blur, for backgrounds, wallpapers or soft previews. Transparency kept, batch processing, no upload.",
+      "metaDescription": "Blur photos and images in your browser with a smooth, adjustable blur: the whole picture, or only the faces, number plates and details you draw a box over. Transparency kept, batch processing, no upload.",
       "keywords": [
         "blur image",
         "blur photo online",
         "blur picture",
         "gaussian blur online",
-        "soften image"
+        "soften image",
+        "blur part of image"
       ],
       "howTo": [
         "Add one or more images.",
-        "Set the blur radius; the thumbnails show a preview.",
+        "Choose the whole image or chosen areas, and draw a box over each part to hide.",
+        "Set the blur radius; the thumbnails or the boxes show a preview.",
         "Blur and download the images, or all of them as one ZIP."
       ],
       "faq": [
@@ -11370,7 +11386,7 @@
         },
         {
           "q": "Can I blur just a face or a number plate?",
-          "a": "Not yet: this tool blurs the whole image. To hide a part, crop it out with Crop image, or use Pixelate on a copy."
+          "a": "Yes. Choose “Chosen areas only”, then draw a box over each face or plate; each image keeps its own areas, and the boxes show the blur before you save. Only the pixels inside the boxes change."
         },
         {
           "q": "What kind of blur is it?",
@@ -11392,18 +11408,20 @@
     },
     "pixelate-image": {
       "name": "Pixelate image",
-      "short": "Turn images into large blocks of color.",
+      "short": "Turn whole images, or just the parts you choose, into large blocks of color.",
       "metaTitle": "Pixelate image — pixelate photos online, free and private",
-      "metaDescription": "Pixelate photos and images in your browser with an adjustable block size, for a retro look or to make details unreadable. Batch processing, no upload.",
+      "metaDescription": "Pixelate photos and images in your browser with an adjustable block size: the whole picture for a retro look, or only the faces, plates and details you draw a box over. Batch processing, no upload.",
       "keywords": [
         "pixelate image",
         "pixelate photo online",
         "pixel art from photo",
         "mosaic image",
-        "censor image"
+        "censor image",
+        "pixelate part of image"
       ],
       "howTo": [
         "Add one or more images.",
+        "Choose the whole image or chosen areas, and draw a box over each part to hide.",
         "Set the block size.",
         "Pixelate and download the images, or all of them as one ZIP."
       ],
@@ -11411,6 +11429,10 @@
         {
           "q": "Are my images uploaded?",
           "a": "No. Your browser edits them on your device; nothing is sent to a server."
+        },
+        {
+          "q": "Can I pixelate just part of an image?",
+          "a": "Yes. Choose “Chosen areas only”, then draw a box over each part to hide; each image keeps its own areas, and the boxes show the blocks before you save. The blocks start at each box's top-left corner."
         },
         {
           "q": "Is pixelation safe for hiding text?",

@@ -824,6 +824,7 @@ exact block averages; both work on premultiplied colour so transparent pixels do
 The blur radius is in image pixels and the thumbnail preview scales it down. Blurring part of an
 image (faces, plates) needs a region editor and is left for later; the FAQ says so and points to
 crop and pixelate, and warns that small-block pixelation of short text can sometimes be reversed.
+(Region editing was added in D-164.)
 
 ## D-060 — Compress WebP, grayscale PNG, rounded corners and borders (2026-12-23)
 Four more modes of the image tool (T082, T073, T096, T095). Compress WebP shares the compress
@@ -3109,3 +3110,22 @@ of the cells they are copied from. A new column is as wide as its neighbour and 
 unless that takes it past the slide's right edge: then all columns narrow in proportion so the
 table ends at the edge. Merging and splitting cells, column widths dragged with the mouse and cell
 borders and fills are not offered yet.
+
+## D-164 — Blur or pixelate only chosen areas of an image (2026-12-26)
+Blur image (T085) and Pixelate image can work on chosen areas instead of the whole picture, to
+hide faces, number plates or details. "Chosen areas only" shows the image with an area editor:
+drag on the picture to draw an area, drag an area to move it or its corners to resize it, or set
+its position and size in pixels. For keyboard use, "Add area" puts a quarter-size area in the
+middle and focuses it; the arrow keys move a focused area (Shift: 10 pixels), Alt and the arrow
+keys resize it and Delete removes it. Each image keeps its own areas; with several images, a button
+on each row picks the one shown in the editor, and running is blocked until every image has an
+area. The areas preview the effect live: blur with a CSS `backdrop-filter` of the same strength as
+the thumbnails' preview, pixelate with a small canvas of one pixel per block shown stretched
+without smoothing.
+
+`applyAdjustment` takes the areas in pixels of the finished image. A blurred area is computed on a
+copy of the area plus the blur's reach (three box passes), so the pixels inside come out as a blur
+of the whole image would make them while every pixel outside the areas is left exactly as it was;
+pixelate blocks start at each area's top-left corner, so the blocks fit the area rather than the
+image's grid. The other adjustments still apply to the whole image. A solid cover for passwords or
+account numbers (which the pixelate FAQ recommends) and elliptical areas are not offered yet.

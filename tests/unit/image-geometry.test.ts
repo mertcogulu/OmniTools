@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
+  dragRect,
+  rectBetween,
   capLongestSide,
   centredRect,
   clampRect,
@@ -60,6 +62,25 @@ describe("crop rectangles", () => {
   it("resizes around the centre keeping a ratio", () => {
     expect(withAspect({ x: 100, y: 100, width: 100, height: 10 }, 1, bounds)).toEqual({ x: 100, y: 55, width: 100, height: 100 });
     expect(withAspect({ x: 0, y: 0, width: 1000, height: 1 }, 1, bounds)).toEqual({ x: 100, y: 0, width: 300, height: 300 });
+  });
+});
+
+describe("area rectangles", () => {
+  const bounds = { width: 100, height: 50 };
+  const r = { x: 10, y: 10, width: 20, height: 10 };
+  it("moves and resizes from a corner, inside the image", () => {
+    expect(dragRect(r, "move", 5, -3, bounds)).toEqual({ x: 15, y: 7, width: 20, height: 10 });
+    expect(dragRect(r, "move", 500, 500, bounds)).toEqual({ x: 80, y: 40, width: 20, height: 10 });
+    expect(dragRect(r, "se", 5, 5, bounds)).toEqual({ x: 10, y: 10, width: 25, height: 15 });
+    expect(dragRect(r, "nw", -20, -20, bounds)).toEqual({ x: 0, y: 0, width: 30, height: 20 });
+    // Dragged past the opposite corner, a rectangle stays one pixel wide.
+    expect(dragRect(r, "ne", -50, 30, bounds)).toEqual({ x: 10, y: 19, width: 1, height: 1 });
+    expect(dragRect(r, "sw", 3, 500, bounds)).toEqual({ x: 13, y: 10, width: 17, height: 40 });
+  });
+  it("spans two points in either order, clipped to the image", () => {
+    expect(rectBetween(30, 40, 10.4, 5.6, bounds)).toEqual({ x: 10, y: 6, width: 20, height: 34 });
+    expect(rectBetween(-10, -10, 200, 200, bounds)).toEqual({ x: 0, y: 0, width: 100, height: 50 });
+    expect(rectBetween(5, 5, 5, 5, bounds)).toEqual({ x: 5, y: 5, width: 1, height: 1 });
   });
 });
 

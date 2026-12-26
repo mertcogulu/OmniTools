@@ -39,6 +39,8 @@ export interface ImageJob {
   filter?: PixelFilter;
   /** Slider edit (brightness, blur…) applied to the finished pixels. */
   adjust?: Adjustment;
+  /** Where blur or pixelate apply, in pixels of the finished image; the whole image when absent. */
+  areas?: Rect[];
   /** Round the corners: radius as a percentage of the shorter side (corners become transparent). */
   corners?: number;
   /** Add a solid frame around the image. */
@@ -173,7 +175,7 @@ export async function processImage(job: ImageJob): Promise<ImageResult> {
     if (job.filter || job.adjust) {
       const pixels = ctx.getImageData(0, 0, final.width, final.height);
       if (job.filter) applyFilter(pixels.data, job.filter);
-      if (job.adjust) applyAdjustment(pixels, job.adjust);
+      if (job.adjust) applyAdjustment(pixels, job.adjust, job.areas);
       ctx.putImageData(pixels, 0, 0);
     }
 
