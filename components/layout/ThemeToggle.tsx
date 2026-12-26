@@ -3,11 +3,7 @@
 import { Moon, Sun } from "lucide-react";
 import { useEffect, useSyncExternalStore } from "react";
 import { useI18n } from "./I18nProvider";
-
-export const THEME_KEY = "tulyra:theme";
-
-/** Inline, render-blocking script that applies the theme before first paint. */
-export const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('${THEME_KEY}');var d=t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;if(d)document.documentElement.classList.add('dark');}catch(e){}})();`;
+import { THEME_KEY } from "./theme";
 
 function subscribe(cb: () => void) {
   const obs = new MutationObserver(cb);
@@ -27,8 +23,9 @@ function preferredDark(): boolean | null {
 
 export function ThemeToggle() {
   const { common } = useI18n();
-  // If React ever re-renders <html> on the client (it does after a hydration error), it resets
-  // the element's attributes and drops the class set by THEME_INIT_SCRIPT. Put it back.
+  // If React ever re-renders <html> on the client (it does after a hydration error, which a
+  // browser extension can still cause), it resets the element's attributes and drops the class
+  // set by THEME_INIT_SCRIPT. Put it back (D-037).
   useEffect(() => {
     const html = document.documentElement;
     const restore = () => {
