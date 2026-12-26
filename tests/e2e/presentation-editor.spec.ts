@@ -198,6 +198,53 @@ test.describe("Presentation editor", () => {
     expect(saved.rows[1]!.cells[1]!.paragraphs[0]!.runs[0]!.bold).toBeFalsy();
   });
 
+  test("adds a table and inserts and removes rows and columns around the selected cell", async ({ page }) => {
+    await page.goto("/en/tools/presentation-editor/");
+    await page.getByTestId("slides-add-table").click();
+    const table = shape(page, 2);
+    await expect(table).toHaveAccessibleName("Table");
+    await expect(table).toHaveAttribute("aria-pressed", "true");
+    const editor = page.getByTestId("slides-text-editor");
+    /** Clicks the middle of a cell; rows and columns of a new table are all the same size. */
+    const clickCell = async (row: number, col: number, rows: number, cols: number) => {
+      await table.scrollIntoViewIfNeeded();
+      const box = (await table.boundingBox())!;
+      await page.mouse.click(box.x + ((col + 0.5) * box.width) / cols, box.y + ((row + 0.5) * box.height) / rows);
+      await expect(editor).toHaveAccessibleName(`Table cell, row ${row + 1}, column ${col + 1}`);
+    };
+
+    await clickCell(0, 0, 3, 3);
+    await page.keyboard.type("Name");
+    await page.keyboard.press("Tab");
+    await page.keyboard.type("Score");
+    await page.keyboard.press("Escape");
+    // A column left of "Score" and a row above it: the selection follows "Score".
+    await page.getByTestId("slides-col-left").click();
+    await page.getByTestId("slides-row-above").click();
+    await expect(page.getByTestId("slides-cell")).toBeVisible();
+    // Remove the new row and the new column again, from cells in them.
+    await clickCell(0, 0, 4, 4);
+    await page.keyboard.press("Escape");
+    await page.getByTestId("slides-delete-row").click();
+    await clickCell(0, 1, 3, 4);
+    await page.keyboard.press("Escape");
+    await page.getByTestId("slides-delete-col").click();
+    // Undo brings the column back, redo removes it again.
+    await page.getByTestId("slides-undo").click();
+    await page.getByTestId("slides-redo").click();
+    // With no cell selected, rows and columns go after the last ones.
+    await page.getByTestId("slides-stage").click({ position: { x: 5, y: 5 } });
+    await table.click();
+    await page.getByTestId("slides-row-below").click();
+
+    const { path } = await downloadResult(page, "presentation.pptx");
+    const saved = readPptx(new Uint8Array(readFileSync(path))).slides[0]!.shapes.find((x) => x.type === "table") as PptxTable;
+    const text = (c: PptxCell) => c.paragraphs.map((x) => x.runs.map((r) => r.text).join("")).join("");
+    expect(saved.rows.map((r) => r.cells.map(text))).toEqual([["Name", "Score", ""], ["", "", ""], ["", "", ""], ["", "", ""]]);
+    expect(saved.columns).toHaveLength(3);
+    expect(saved.w).toBe(saved.columns.reduce((a, b) => a + b, 0));
+  });
+
   test("is accessible while a slide is edited", async ({ page }) => {
     await page.goto("/en/tools/presentation-editor/");
     await shape(page, 0).click();

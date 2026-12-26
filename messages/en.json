@@ -22696,7 +22696,7 @@
         },
         {
           "q": "What can I edit?",
-          "a": "Text in text boxes and shapes (with bold, italic, underline, colour, size, alignment, bullets and numbering), the position, size and order of every shape, picture, line and table, new text boxes, pictures, rectangles and ellipses, speaker notes, and the slides themselves: add, copy, move, hide and delete."
+          "a": "Text in text boxes and shapes (with bold, italic, underline, colour, size, alignment, bullets and numbering), the position, size and order of every shape, picture, line and table, new text boxes, pictures, rectangles, ellipses and tables, text in table cells, table rows and columns added and removed, speaker notes, and the slides themselves: add, copy, move, hide and delete."
         },
         {
           "q": "What is kept from the files I open?",
@@ -22708,7 +22708,7 @@
         },
         {
           "q": "Can I edit text inside tables?",
-          "a": "Yes. Click a table to select it, then click a cell to type in it; Tab and Shift+Tab move to the next or previous cell, and the text tools work on the selected cell. Tables can also be moved, resized, put in front or behind and deleted; adding or removing rows and columns isn't possible yet."
+          "a": "Yes. Click a table to select it, then click a cell to type in it; Tab and Shift+Tab move to the next or previous cell, and the text tools work on the selected cell. Rows and columns are added above, below or beside the selected cell and removed with the table tools, with merged cells kept whole; new tables are added from the toolbar. Tables can also be moved, resized, put in front or behind and deleted."
         },
         {
           "q": "Is my work saved if I close the page?",
@@ -22739,6 +22739,7 @@
         "addPicture": "Add picture",
         "addRect": "Add rectangle",
         "addEllipse": "Add ellipse",
+        "addTable": "Add table",
         "bringForward": "Bring forward",
         "sendBackward": "Send backward",
         "deleteShape": "Delete shape",
@@ -22755,6 +22756,13 @@
         "align_r": "Align right",
         "bullets": "Bullets",
         "numbers": "Numbering",
+        "tableTools": "Table",
+        "rowAbove": "Insert row above",
+        "rowBelow": "Insert row below",
+        "colLeft": "Insert column left",
+        "colRight": "Insert column right",
+        "deleteRow": "Delete row",
+        "deleteCol": "Delete column",
         "slides": "Slides",
         "slideN": "Slide {n}",
         "slideHidden": "Slide {n} (hidden)",

@@ -3088,8 +3088,8 @@ next or previous cell, skipping covered ones; the text tools (size, bold, italic
 colour, alignment, bullets, numbering) act on the selected cell. The editor is placed from
 `tableLayout` in `slide-render.ts`, the same layout the slide renderer draws with, so it sits
 exactly on the cell, rows grown to fit their text included. While typing, a cell can grow past its
-row; the table is laid out again when the text is committed. Adding and removing rows and columns
-is not offered yet.
+row; the table is laid out again when the text is committed. Rows and columns are added and
+removed in D-163.
 
 Extracting the layout fixed a renderer bug: rows hold one cell per grid column, cells covered by a
 spanning one included (as PPTX and ODP store them), but the renderer advanced past a spanning cell
@@ -3097,3 +3097,15 @@ by its span and then again for each covered cell, so cells to the right of a hor
 not drawn. This affected PPTX to PNG as well. The layout now takes a cell's column from its
 position in the row.
 
+## D-163 — Tables, rows and columns in the presentation editor (2026-12-26)
+New tables (3 × 3, 60 % of the slide's width, thin black borders) are added from the toolbar.
+With a table selected, the table tools insert a row above or below, or a column left or right, of
+the selected cell (after the last row or column when no cell is selected), and delete the
+selected cell's row or column; the last row and column can't be deleted. `table-edit.ts` keeps
+merged cells whole: a cell spanning across the insertion point grows over the new row or column,
+a deleted row or column shrinks the spans across it, and a spanning cell that starts in it hands
+its text and the rest of its span to the next cell. New cells take the fill and vertical alignment
+of the cells they are copied from. A new column is as wide as its neighbour and the table grows,
+unless that takes it past the slide's right edge: then all columns narrow in proportion so the
+table ends at the edge. Merging and splitting cells, column widths dragged with the mouse and cell
+borders and fills are not offered yet.

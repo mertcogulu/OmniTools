@@ -11,10 +11,15 @@ import {
   AlignRight,
   ArrowDown,
   ArrowUp,
+  BetweenHorizontalEnd,
+  BetweenHorizontalStart,
+  BetweenVerticalEnd,
+  BetweenVerticalStart,
   BringToFront,
   Bold,
   Circle,
   CircleAlert,
+  Columns2,
   Copy,
   Download,
   EyeOff,
@@ -25,8 +30,10 @@ import {
   Minus,
   Plus,
   Redo2,
+  Rows2,
   SendToBack,
   Square,
+  Table,
   Trash2,
   Type,
   Underline,
@@ -85,6 +92,7 @@ import {
   type Handle,
   type SlideLayout,
 } from "./deck-edit";
+import { anchorOf, deleteColumn, deleteRow, insertColumn, insertRow, tableAt } from "./table-edit";
 
 type Ui = Record<string, string>;
 type SaveFormat = "pptx" | "odp";
@@ -493,6 +501,39 @@ export function PresentationEditorTool({ slug, input, messages }: ToolUiProps<Fi
       setSelected(slide.shapes.length);
     }
   };
+  /** Rows and columns around the selected cell, or after the last ones when no cell is selected. */
+  const tableOp = (op: "rowAbove" | "rowBelow" | "colLeft" | "colRight" | "deleteRow" | "deleteCol") => {
+    if (!selTable) return;
+    commitEdit();
+    const lastRow = selTable.rows.length - 1;
+    const lastCol = selTable.columns.length - 1;
+    const at = selCell ?? anchorOf(selTable, lastRow, lastCol);
+    const c = selTable.rows[at.row]!.cells[at.col]!;
+    const index = selected;
+    let row = at.row;
+    let col = at.col;
+    let f: (t: PptxTable) => PptxTable;
+    if (op === "rowAbove") {
+      f = (t) => insertRow(t, at.row);
+      row = at.row + 1;
+    } else if (op === "rowBelow") f = (t) => insertRow(t, at.row + (c.rowSpan ?? 1));
+    else if (op === "colLeft") {
+      f = (t) => insertColumn(t, at.col, deck.width);
+      col = at.col + 1;
+    } else if (op === "colRight") f = (t) => insertColumn(t, at.col + (c.span ?? 1), deck.width);
+    else if (op === "deleteRow") {
+      f = (t) => deleteRow(t, at.row);
+      row = Math.min(at.row, lastRow - 1);
+    } else {
+      f = (t) => deleteColumn(t, at.col);
+      col = Math.min(at.col, lastCol - 1);
+    }
+    const next = f(selTable);
+    if (next === selTable) return;
+    updateShape(index, (s) => (s.type === "table" ? f(s) : s));
+    const anchor = anchorOf(next, Math.max(0, row), Math.max(0, col));
+    if (selCell) setCell({ slide: slideIndex, shape: index, row: anchor.row, col: anchor.col });
+  };
   const removeShape = () => {
     if (selected < 0) return;
     updateSlide((s) => deleteShape(s, selected));
@@ -711,6 +752,9 @@ export function PresentationEditorTool({ slug, input, messages }: ToolUiProps<Fi
             <ToolButton label={ui.addEllipse!} onClick={() => insertShape(shapeAt(deck, "ellipse", centre().cx, centre().cy))} testId="slides-add-ellipse">
               <Circle size={16} aria-hidden="true" />
             </ToolButton>
+            <ToolButton label={ui.addTable!} onClick={() => insertShape(tableAt(centre().cx, centre().cy, 3, 3, Math.round(deck.width * 0.6)))} testId="slides-add-table">
+              <Table size={16} aria-hidden="true" />
+            </ToolButton>
             <input
               ref={pictureInputRef}
               type="file"
@@ -825,6 +869,31 @@ export function PresentationEditorTool({ slug, input, messages }: ToolUiProps<Fi
             >
               <ListOrdered size={16} aria-hidden="true" />
             </ToolButton>
+            {selTable && (
+              <>
+                <Sep />
+                <span role="group" aria-label={ui.tableTools} className="flex flex-wrap items-center gap-1" data-testid="slides-table-tools">
+                  <ToolButton label={ui.rowAbove!} onClick={() => tableOp("rowAbove")} testId="slides-row-above">
+                    <BetweenHorizontalStart size={16} aria-hidden="true" />
+                  </ToolButton>
+                  <ToolButton label={ui.rowBelow!} onClick={() => tableOp("rowBelow")} testId="slides-row-below">
+                    <BetweenHorizontalEnd size={16} aria-hidden="true" />
+                  </ToolButton>
+                  <ToolButton label={ui.colLeft!} onClick={() => tableOp("colLeft")} testId="slides-col-left">
+                    <BetweenVerticalStart size={16} aria-hidden="true" />
+                  </ToolButton>
+                  <ToolButton label={ui.colRight!} onClick={() => tableOp("colRight")} testId="slides-col-right">
+                    <BetweenVerticalEnd size={16} aria-hidden="true" />
+                  </ToolButton>
+                  <ToolButton label={ui.deleteRow!} disabled={selTable.rows.length < 2} onClick={() => tableOp("deleteRow")} testId="slides-delete-row">
+                    <Rows2 size={16} aria-hidden="true" className="text-danger" />
+                  </ToolButton>
+                  <ToolButton label={ui.deleteCol!} disabled={selTable.columns.length < 2} onClick={() => tableOp("deleteCol")} testId="slides-delete-col">
+                    <Columns2 size={16} aria-hidden="true" className="text-danger" />
+                  </ToolButton>
+                </span>
+              </>
+            )}
           </div>
         </div>
 

@@ -22696,7 +22696,7 @@
         },
         {
           "q": "Neleri düzenleyebilirim?",
-          "a": "Metin kutularındaki ve şekillerdeki metni (kalın, italik, altı çizili, renk, boyut, hizalama, madde işaretleri ve numaralandırmayla), her şeklin, resmin, çizginin ve tablonun konumunu, boyutunu ve sırasını, yeni metin kutularını, resimleri, dikdörtgenleri ve elipsleri, konuşmacı notlarını ve slaytların kendisini: ekleme, kopyalama, taşıma, gizleme ve silme."
+          "a": "Metin kutularındaki ve şekillerdeki metni (kalın, italik, altı çizili, renk, boyut, hizalama, madde işaretleri ve numaralandırmayla), her şeklin, resmin, çizginin ve tablonun konumunu, boyutunu ve sırasını, yeni metin kutularını, resimleri, dikdörtgenleri, elipsleri ve tabloları, tablo hücrelerindeki metni, eklenen ve kaldırılan tablo satırlarını ve sütunlarını, konuşmacı notlarını ve slaytların kendisini: ekleme, kopyalama, taşıma, gizleme ve silme."
         },
         {
           "q": "Açtığım dosyalardan neler korunur?",
@@ -22708,7 +22708,7 @@
         },
         {
           "q": "Tablolardaki metni düzenleyebilir miyim?",
-          "a": "Evet. Bir tabloyu seçmek için tıklayın, ardından yazmak için bir hücreye tıklayın; Sekme ve Shift+Sekme sonraki veya önceki hücreye geçer, metin araçları seçili hücrede çalışır. Tablolar ayrıca taşınabilir, boyutlandırılabilir, öne veya arkaya alınabilir ve silinebilir; satır ve sütun ekleyip kaldırmak henüz mümkün değil."
+          "a": "Evet. Bir tabloyu seçmek için tıklayın, ardından yazmak için bir hücreye tıklayın; Sekme ve Shift+Sekme sonraki veya önceki hücreye geçer, metin araçları seçili hücrede çalışır. Tablo araçlarıyla seçili hücrenin üstüne, altına veya yanına satır ve sütun eklenir ve kaldırılır; birleştirilmiş hücreler bozulmaz. Yeni tablolar araç çubuğundan eklenir. Tablolar ayrıca taşınabilir, boyutlandırılabilir, öne veya arkaya alınabilir ve silinebilir."
         },
         {
           "q": "Sayfayı kapatırsam çalışmam kaydedilir mi?",
@@ -22739,6 +22739,7 @@
         "addPicture": "Resim ekle",
         "addRect": "Dikdörtgen ekle",
         "addEllipse": "Elips ekle",
+        "addTable": "Tablo ekle",
         "bringForward": "Öne getir",
         "sendBackward": "Arkaya gönder",
         "deleteShape": "Şekli sil",
@@ -22755,6 +22756,13 @@
         "align_r": "Sağa hizala",
         "bullets": "Madde işaretleri",
         "numbers": "Numaralandırma",
+        "tableTools": "Tablo",
+        "rowAbove": "Üste satır ekle",
+        "rowBelow": "Alta satır ekle",
+        "colLeft": "Sola sütun ekle",
+        "colRight": "Sağa sütun ekle",
+        "deleteRow": "Satırı sil",
+        "deleteCol": "Sütunu sil",
         "slides": "Slaytlar",
         "slideN": "Slayt {n}",
         "slideHidden": "Slayt {n} (gizli)",
