@@ -1,12 +1,13 @@
 /**
- * List what is inside a ZIP or TAR archive without extracting it. Only the
+ * List what is inside a ZIP, TAR or 7z archive without extracting it. Only the
  * parts that describe the entries are read: a ZIP's central directory at its
- * end, or a TAR's 512-byte headers (file contents are skipped over).
+ * end, a TAR's 512-byte headers (file contents are skipped over), or a 7z's
+ * headers at its end.
  */
 import { ToolError } from "@/lib/validation/errors";
 import { listZip, safePath } from "./zip-reader";
 
-export type ArchiveFormat = "zip" | "tar";
+export type ArchiveFormat = "zip" | "tar" | "7z";
 export type EntryKind = "file" | "dir" | "symlink" | "hardlink" | "other";
 
 export interface ArchiveItem {
@@ -31,6 +32,8 @@ export interface ArchiveItem {
 export interface Listing {
   format: ArchiveFormat;
   items: ArchiveItem[];
+  /** 7z: the packed size of all the data, which blocks of several files don't give file by file. */
+  packedSize?: number;
 }
 
 const utf8 = new TextDecoder("utf-8", { fatal: false });
@@ -230,6 +233,35 @@ export async function listTarBlob(blob: Blob, maxEntries: number): Promise<Listi
   return { format: "tar", items };
 }
 
+/* ----------------------------------- 7z ------------------------------------ */
+
+/**
+ * List a 7z archive from its headers (see read7zHeaders): file data is not read. A file alone in its
+ * block gets the block's packed size; files packed together in one block (solid) get none. Throws
+ * `encrypted` when the file names are hidden behind a password.
+ */
+export async function list7zBlob(blob: Blob, maxEntries: number): Promise<Listing> {
+  const { read7zHeaders } = await import("./sevenzip");
+  const a = await read7zHeaders(blob.size, async (at, len) => new Uint8Array(await blob.slice(at, at + len).arrayBuffer()), { maxEntries });
+  const packed = a.folders.map((f) => f.packedStreams.reduce((n, _, i) => n + (a.packSizes[f.firstPack + i] ?? 0), 0));
+  const filesIn = new Map<number, number>();
+  for (const e of a.entries) if (e.folder >= 0) filesIn.set(e.folder, (filesIn.get(e.folder) ?? 0) + 1);
+  const items = a.entries.map(
+    (e): ArchiveItem => ({
+      name: e.rawName,
+      kind: e.anti ? "other" : e.dir ? "dir" : "file",
+      size: e.size,
+      compressedSize: e.folder >= 0 && filesIn.get(e.folder) === 1 ? packed[e.folder]! : null,
+      method: e.methods.length ? e.methods.join(" + ") : null,
+      encrypted: e.encrypted,
+      modified: e.modified,
+      link: null,
+      unsafe: isUnsafeName(e.rawName),
+    }),
+  );
+  return { format: "7z", items, packedSize: a.packSizes.reduce((n, s) => n + s, 0) };
+}
+
 /* --------------------------------- Report ---------------------------------- */
 
 /** A file is flagged when it expands more than this many times (and to over 1 MB). */
@@ -265,7 +297,7 @@ export function summarize(listing: Listing): ArchiveSummary {
     folders: listing.items.filter((i) => i.kind === "dir").length,
     links: listing.items.filter((i) => i.kind === "symlink" || i.kind === "hardlink").length,
     totalSize: files.reduce((n, i) => n + i.size, 0),
-    compressedSize: listing.format === "zip" ? files.reduce((n, i) => n + (i.compressedSize ?? 0), 0) : null,
+    compressedSize: listing.format === "zip" ? files.reduce((n, i) => n + (i.compressedSize ?? 0), 0) : (listing.packedSize ?? null),
     encrypted: listing.items.filter((i) => i.encrypted).length,
     unsafe: listing.items.filter((i) => i.unsafe).length,
     highRatio: files.filter(isHighRatio).length,

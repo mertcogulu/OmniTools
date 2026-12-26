@@ -1,6 +1,6 @@
 import { strToU8, zipSync } from "fflate";
 import { expect, test } from "@playwright/test";
-import { assertNoFileUpload, recordRequests } from "./helpers";
+import { assertNoFileUpload, fixture, recordRequests } from "./helpers";
 
 const file = (name: string, data: Uint8Array | string) => ({ name, mimeType: "application/octet-stream", buffer: Buffer.from(typeof data === "string" ? strToU8(data) : data) });
 
@@ -149,6 +149,21 @@ test.describe("inspect archive contents", () => {
     await page.getByTestId("file-input").setInputFiles(file("x.tar.gz", new Uint8Array([0x1f, 0x8b, 8, 0, 0, 0, 0, 0])));
     await expect(page.getByTestId("ai-error")).toContainText("GZIP-compressed file");
     await page.getByTestId("file-input").setInputFiles(file("notes.zip", "just some text, not an archive"));
-    await expect(page.getByTestId("ai-error")).toHaveText("This doesn't look like a ZIP or TAR archive.");
+    await expect(page.getByTestId("ai-error")).toHaveText("This doesn't look like a ZIP, TAR or 7z archive.");
+  });
+
+  test("lists a 7z archive from its headers, and explains hidden names, in Turkish", async ({ page, baseURL }) => {
+    const requests = recordRequests(page);
+    await page.goto("/tr/tools/inspect-archive-contents/");
+    await page.getByTestId("file-input").setInputFiles(fixture("7z/lzma2-solid.7z"));
+    await expect(page.getByTestId("ai-format")).toHaveText("7Z");
+    await expect(page.getByTestId("ai-counts")).toHaveText("4 dosya · 4 klasör");
+    await expect(page.getByTestId("ai-compressed")).toBeVisible();
+    await expect(page.getByTestId("ai-list")).toContainText("docs/notes/Türkçe ğüşıöç.txt");
+    await expect(page.getByTestId("ai-csv")).toHaveValue(/docs\/report\.txt,file,\d+,,,2024-03-01T12:00:00\.000Z,LZMA2,no,/);
+    await page.getByRole("button", { name: "Başka bir arşiv aç" }).click();
+    await page.getByTestId("file-input").setInputFiles(fixture("7z/aes-header.7z"));
+    await expect(page.getByTestId("ai-error")).toContainText("dosya adlarını bir parolayla gizliyor");
+    assertNoFileUpload(requests, new URL(baseURL!).origin);
   });
 });

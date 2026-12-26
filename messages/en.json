@@ -10102,33 +10102,34 @@
     },
     "inspect-archive-contents": {
       "name": "Inspect archive contents",
-      "short": "See what's inside a ZIP or TAR archive without extracting it.",
-      "metaTitle": "Inspect ZIP and TAR contents — list files without extracting",
-      "metaDescription": "List every entry in a ZIP or TAR archive (and DOCX, XLSX, JAR, APK…) in your browser: sizes, compression, dates, links, and warnings for unsafe paths, encryption and zip bombs. Export as CSV. No upload.",
+      "short": "See what's inside a ZIP, TAR or 7z archive without extracting it.",
+      "metaTitle": "Inspect ZIP, TAR and 7z contents — list files without extracting",
+      "metaDescription": "List every entry in a ZIP, TAR or 7z archive (and DOCX, XLSX, JAR, APK…) in your browser: sizes, compression, dates, links, and warnings for unsafe paths, encryption and zip bombs. Export as CSV. No upload.",
       "keywords": [
         "view zip contents",
         "list zip files",
         "tar file viewer",
         "zip file inspector",
-        "check zip for zip bomb"
+        "check zip for zip bomb",
+        "7z file viewer"
       ],
       "howTo": [
-        "Add a ZIP or TAR archive.",
+        "Add a ZIP, TAR or 7z archive.",
         "Read the summary and any warnings.",
         "Filter the list by name, or download it as CSV."
       ],
       "faq": [
         {
           "q": "Does it extract anything?",
-          "a": "No. It reads only the archive's directory (ZIP) or its headers (TAR); file contents are skipped. To get files out, use Extract ZIP."
+          "a": "No. It reads only the archive's directory (ZIP) or its headers (TAR, 7z); file contents are skipped. To get files out, use Extract ZIP or Extract 7Z."
         },
         {
           "q": "What do the warnings mean?",
           "a": "An unsafe path tries to write outside the folder you extract to. A very high ratio means a small entry unpacks to a lot of data, which is how decompression bombs work. Both are worth a look before extracting with another program."
         },
         {
-          "q": "Why can't I open .tar.gz, 7z or RAR?",
-          "a": "A .tar.gz is compressed as a whole, so it has to be decompressed before its headers can be read. 7z and RAR are not supported yet."
+          "q": "Why can't I open .tar.gz or RAR?",
+          "a": "A .tar.gz is compressed as a whole, so it has to be decompressed before its headers can be read. RAR is not supported yet."
         },
         {
           "q": "Are my files uploaded?",
@@ -10136,14 +10137,15 @@
         }
       ],
       "ui": {
-        "dropTitle": "Drop a ZIP or TAR archive here",
-        "hint": "ZIP (and ZIP-based files such as DOCX, XLSX, JAR, APK, EPUB) or TAR. Only the archive's directory is read, so size isn't a problem.",
+        "dropTitle": "Drop a ZIP, TAR or 7z archive here",
+        "hint": "ZIP (and ZIP-based files such as DOCX, XLSX, JAR, APK, EPUB), TAR or 7z. Only the archive's directory or headers are read, so size isn't a problem.",
         "reading": "Reading {name}…",
         "another": "Open another archive",
         "compressed": "This is a {format}-compressed file. If it is a .tar.gz/.bz2/.xz, decompress it first, then open the .tar here.",
-        "otherFormat": "{format} archives aren't supported yet. ZIP and TAR are.",
-        "unknownFormat": "This doesn't look like a ZIP or TAR archive.",
+        "otherFormat": "{format} archives aren't supported yet. ZIP, TAR and 7z are.",
+        "unknownFormat": "This doesn't look like a ZIP, TAR or 7z archive.",
         "corrupt": "This archive appears to be damaged and couldn't be read.",
+        "namesEncrypted": "This 7z archive hides its file names behind a password. Extract 7Z lists and extracts it with the password.",
         "folders": {
           "one": "{count} folder",
           "other": "{count} folders"
@@ -10192,7 +10194,7 @@
           "other": "…and {count} more entries. Narrow the filter or download the CSV."
         },
         "csv": "Contents (CSV)",
-        "note": "Sizes and dates are as the archive records them; nothing is extracted or checked against the file data. ZIP times have no time zone and are shown as stored."
+        "note": "Sizes and dates are as the archive records them; nothing is extracted or checked against the file data. ZIP times have no time zone and are shown as stored. 7z archives can pack several files together in one block: a packed size is shown only for a file in a block of its own."
       }
     },
     "create-tar": {

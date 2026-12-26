@@ -5664,10 +5664,10 @@ export const TOOLS: readonly ToolDefinition[] = [
     processing: "local",
     privacyVerified: true, // tests/e2e/mime-binary-archive.spec.ts
     icon: "PackageSearch",
-    // Only the ZIP central directory or the TAR headers are read.
-    input: { type: "files", kinds: ["zip", "tar"], extensions: [".zip", ".tar", ".jar", ".apk", ".epub", ".docx", ".xlsx", ".pptx", ".odt", ".ods", ".odp"], mimeTypes: ["application/zip", "application/x-zip-compressed", "application/x-tar"], minFiles: 1, maxFiles: 1, maxFileBytes: 64 * GB, maxTotalBytes: 64 * GB },
+    // Only the ZIP central directory, the TAR headers or the 7z headers are read.
+    input: { type: "files", kinds: ["zip", "tar"], extensions: [".zip", ".tar", ".7z", ".jar", ".apk", ".epub", ".docx", ".xlsx", ".pptx", ".odt", ".ods", ".odp"], mimeTypes: ["application/zip", "application/x-zip-compressed", "application/x-tar", "application/x-7z-compressed"], minFiles: 1, maxFiles: 1, maxFileBytes: 64 * GB, maxTotalBytes: 64 * GB },
     output: { type: "report" },
-    engine: { library: "Tulyra ZIP and TAR readers", license: "Own code (project license)", worker: false },
+    engine: { library: "Tulyra ZIP, TAR and 7z readers", license: "Own code (project license)", worker: false },
     related: ["extract-zip", "create-zip", "file-size-analyzer"],
     tests: ["tests/unit/mime-binary-archive.test.ts", "tests/e2e/mime-binary-archive.spec.ts"],
   },

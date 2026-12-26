@@ -16,7 +16,7 @@ import { recordRecent } from "@/lib/storage/local-prefs";
 import { ToolError } from "@/lib/validation/errors";
 import type { ToolUiProps } from "@/tools/types";
 import { Output } from "@/tools/web/SeoTools";
-import { detectFormat, flagsOf, listingCsv, listTarBlob, listZipBlob, ratioOf, summarize, type ArchiveItem, type ArchiveSummary, type Listing } from "./archive-inspect";
+import { detectFormat, flagsOf, list7zBlob, listingCsv, listTarBlob, listZipBlob, ratioOf, summarize, type ArchiveItem, type ArchiveSummary, type Listing } from "./archive-inspect";
 import { compareChunk, contextStart, finishCompare, hex2, hexOffset, hexRows, MAX_RANGES, newCompareState, rangesCsv, type CompareResult, type HexRow } from "./binary-compare";
 
 const CHUNK = 4 * 1024 * 1024;
@@ -347,7 +347,8 @@ export function InspectArchiveTool({ slug, input, messages }: ToolUiProps) {
         if (detected === "tar") listing = await listTarBlob(file, MAX_ENTRIES);
         else if (detected === "zip") listing = await listZipBlob(file, MAX_ENTRIES);
         else if (detected === "gzip" || detected === "bzip2" || detected === "xz") throw new Error(format(ui.compressed, { format: detected.toUpperCase() }));
-        else if (detected === "7z" || detected === "rar") throw new Error(format(ui.otherFormat, { format: detected === "7z" ? "7-Zip" : "RAR" }));
+        else if (detected === "7z") listing = await list7zBlob(file, MAX_ENTRIES);
+        else if (detected === "rar") throw new Error(format(ui.otherFormat, { format: "RAR" }));
         else {
           // Self-extracting and prefixed ZIPs start with other data.
           try {
@@ -362,7 +363,16 @@ export function InspectArchiveTool({ slug, input, messages }: ToolUiProps) {
       } catch (err) {
         if (token.current !== t) return;
         if (err instanceof ToolError) {
-          const msg = err.code === "too_many_entries" ? format(common.errors.too_many_entries, { max: new Intl.NumberFormat(locale).format(MAX_ENTRIES) }) : err.code === "corrupt_archive" ? ui.corrupt : common.errors.unknown;
+          const msg =
+            err.code === "too_many_entries"
+              ? format(common.errors.too_many_entries, { max: new Intl.NumberFormat(locale).format(MAX_ENTRIES) })
+              : err.code === "corrupt_archive"
+                ? ui.corrupt
+                : err.code === "encrypted"
+                  ? ui.namesEncrypted
+                  : err.code === "unsupported_method"
+                    ? common.errors.unsupported_method
+                    : common.errors.unknown;
           setPhase({ kind: "empty", error: msg });
         } else setPhase({ kind: "empty", error: err instanceof Error && err.message ? err.message : common.errors.unknown });
       }

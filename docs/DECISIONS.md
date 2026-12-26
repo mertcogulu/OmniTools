@@ -3396,3 +3396,17 @@ this, the lines of tables and invoices were not shown and were lost on saving.
   `fo:border` when all four edges are the same. Dash-dots and hair lines are written as dashes and dots,
   the styles every reader knows.
 - XLS and CSV are saved without borders, and XLS files are read without them.
+
+## D-177 — 7z archives in Inspect archive contents (2026-12-26)
+Inspect archive contents lists 7z archives, which it used to name and turn away.
+
+- The 7z reader of Extract 7Z (D-140) reads its headers through a byte source (`read7zHeaders`):
+  the start header, the headers at the end and, when those are compressed as 7-Zip writes them by
+  default, their packed bytes, which are decoded. File data is not read, so archives of any size
+  within the tool's limit are listed at once. `open7z` keeps its signature and reads from memory.
+- A file alone in its block gets the block's packed size, so the ratio warning works for the usual
+  bomb (one huge file); files packed together in one block (solid) get no packed size of their own,
+  and the summary shows the packed size of the whole archive. Methods are the block's coders
+  ("BCJ + LZMA2", "LZMA2 + 7zAES").
+- Encrypted file names need the password, which this tool doesn't ask for: the message points to
+  Extract 7Z. RAR stays recognised and explained, not listed.

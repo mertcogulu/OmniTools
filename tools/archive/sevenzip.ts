@@ -471,22 +471,33 @@ export interface OpenOptions {
   maxEntries: number;
 }
 
-/**
- * Reads the archive's headers. Throws `encrypted` when the headers are encrypted and no password
- * was given, `wrong_password`-like `corrupt_archive` with detail "password" when it doesn't fit.
- */
+/** Reads the archive's headers from the whole file in memory (see read7zHeaders). */
 export async function open7z(data: Uint8Array, o: OpenOptions): Promise<SevenZipArchive> {
-  if (data.length < 32 || !is7z(data)) throw new ToolError("wrong_format");
-  const r0 = new Reader(data, 8);
+  return { data, ...(await read7zHeaders(data.length, async (at, len) => data.subarray(at, at + len), o)) };
+}
+
+/** Hands out `len` bytes of the archive from offset `at`. */
+export type ByteSource = (at: number, len: number) => Promise<Uint8Array>;
+
+/**
+ * Reads the headers of an archive of `size` bytes. Only the start header, the headers at the end
+ * and, when those are compressed, their packed bytes are read, so a large archive can be listed
+ * without loading it. Throws `encrypted` when the headers are encrypted and no password was given,
+ * `wrong_password`-like `corrupt_archive` with detail "password" when it doesn't fit.
+ */
+export async function read7zHeaders(size: number, read: ByteSource, o: OpenOptions): Promise<Omit<SevenZipArchive, "data">> {
+  const start = size < 32 ? new Uint8Array(0) : await read(0, 32);
+  if (start.length < 32 || !is7z(start)) throw new ToolError("wrong_format");
+  const r0 = new Reader(start, 8);
   const startCrc = r0.uint32();
   const nextOffset = r0.uint64();
   const nextSize = r0.uint64();
   const nextCrc = r0.uint32();
-  if (crc32(data.subarray(12, 32)) !== startCrc) corrupt("start header crc");
-  if (nextSize === 0) return { data, folders: [], packPos: 0, packSizes: [], entries: [], headerEncrypted: false };
+  if (crc32(start.subarray(12, 32)) !== startCrc) corrupt("start header crc");
+  if (nextSize === 0) return { folders: [], packPos: 0, packSizes: [], entries: [], headerEncrypted: false };
   const headerAt = 32 + nextOffset;
-  if (headerAt + nextSize > data.length) throw new ToolError("corrupt_archive", { detail: "truncated" });
-  let header = data.subarray(headerAt, headerAt + nextSize);
+  if (headerAt + nextSize > size) throw new ToolError("corrupt_archive", { detail: "truncated" });
+  let header = await read(headerAt, nextSize);
   if (crc32(header) !== nextCrc) corrupt("header crc");
   let headerEncrypted = false;
   // Compressed (and possibly encrypted) headers: decode until a plain header appears.
@@ -498,9 +509,11 @@ export async function open7z(data: Uint8Array, o: OpenOptions): Promise<SevenZip
     if (!f) corrupt("encoded header");
     if (folderEncrypted(f)) headerEncrypted = true;
     if (!folderSupported(f)) throw new ToolError("unsupported_method", { detail: `header: ${folderMethods(f).join(" ")}` });
+    const packedSize = info.packSizes.reduce((a, b) => a + b, 0);
+    if (32 + info.packPos + packedSize > size) throw new ToolError("corrupt_archive", { detail: "truncated" });
     let decoded: Uint8Array;
     try {
-      decoded = await decodeFolder(data, 32 + info.packPos, info.packSizes, f, o.password);
+      decoded = await decodeFolder(await read(32 + info.packPos, packedSize), 0, info.packSizes, f, o.password);
     } catch (e) {
       if (headerEncrypted && e instanceof ToolError && e.code === "corrupt_archive") throw new ToolError("corrupt_archive", { detail: "password" });
       throw e;
@@ -620,7 +633,7 @@ export async function open7z(data: Uint8Array, o: OpenOptions): Promise<SevenZip
     id = r.byte();
   }
   if (id !== P.End) corrupt("header end");
-  return { data, folders: streams.folders, packPos: 32 + streams.packPos, packSizes: streams.packSizes, entries, headerEncrypted };
+  return { folders: streams.folders, packPos: 32 + streams.packPos, packSizes: streams.packSizes, entries, headerEncrypted };
 }
 
 /** Decodes the folders one at a time and hands out files; the last folder stays cached for the next file. */

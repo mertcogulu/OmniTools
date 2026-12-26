@@ -10102,33 +10102,34 @@
     },
     "inspect-archive-contents": {
       "name": "Arşiv içeriğini incele",
-      "short": "Bir ZIP veya TAR arşivinin içinde ne olduğunu açmadan görün.",
-      "metaTitle": "ZIP ve TAR içeriğini incele — açmadan dosyaları listele",
-      "metaDescription": "Bir ZIP veya TAR arşivindeki (ve DOCX, XLSX, JAR, APK…) her öğeyi tarayıcınızda listeleyin: boyutlar, sıkıştırma, tarihler, bağlantılar ve güvensiz yollar, şifreleme ve zip bombaları için uyarılar. CSV olarak dışa aktarın. Yükleme yok.",
+      "short": "Bir ZIP, TAR veya 7z arşivinin içinde ne olduğunu açmadan görün.",
+      "metaTitle": "ZIP, TAR ve 7z içeriğini incele — açmadan dosyaları listele",
+      "metaDescription": "Bir ZIP, TAR veya 7z arşivindeki (ve DOCX, XLSX, JAR, APK…) her öğeyi tarayıcınızda listeleyin: boyutlar, sıkıştırma, tarihler, bağlantılar ve güvensiz yollar, şifreleme ve zip bombaları için uyarılar. CSV olarak dışa aktarın. Yükleme yok.",
       "keywords": [
         "zip içeriğini görüntüle",
         "zip dosyalarını listele",
         "tar dosyası görüntüleyici",
         "zip dosyası inceleme",
-        "zip bombası kontrolü"
+        "zip bombası kontrolü",
+        "7z dosyası görüntüleyici"
       ],
       "howTo": [
-        "Bir ZIP veya TAR arşivi ekleyin.",
+        "Bir ZIP, TAR veya 7z arşivi ekleyin.",
         "Özeti ve varsa uyarıları okuyun.",
         "Listeyi ada göre süzün veya CSV olarak indirin."
       ],
       "faq": [
         {
           "q": "Bir şey çıkarıyor mu?",
-          "a": "Hayır. Yalnızca arşivin dizinini (ZIP) veya başlıklarını (TAR) okur; dosya içerikleri atlanır. Dosyaları çıkarmak için ZIP Çıkar aracını kullanın."
+          "a": "Hayır. Yalnızca arşivin dizinini (ZIP) veya başlıklarını (TAR, 7z) okur; dosya içerikleri atlanır. Dosyaları çıkarmak için ZIP açma veya 7Z çıkarma aracını kullanın."
         },
         {
           "q": "Uyarılar ne anlama geliyor?",
           "a": "Güvensiz yol, çıkardığınız klasörün dışına yazmaya çalışır. Çok yüksek oran, küçük bir öğenin çok büyük veriye açıldığı anlamına gelir; sıkıştırma bombaları böyle çalışır. Başka bir programla açmadan önce ikisine de bakmaya değer."
         },
         {
-          "q": ".tar.gz, 7z veya RAR neden açılmıyor?",
-          "a": ".tar.gz bütün olarak sıkıştırılır; başlıkları okunmadan önce sıkıştırmasının açılması gerekir. 7z ve RAR henüz desteklenmiyor."
+          "q": ".tar.gz veya RAR neden açılmıyor?",
+          "a": ".tar.gz bütün olarak sıkıştırılır; başlıkları okunmadan önce sıkıştırmasının açılması gerekir. RAR henüz desteklenmiyor."
         },
         {
           "q": "Dosyalarım yükleniyor mu?",
@@ -10136,14 +10137,15 @@
         }
       ],
       "ui": {
-        "dropTitle": "Bir ZIP veya TAR arşivini buraya bırakın",
-        "hint": "ZIP (ve DOCX, XLSX, JAR, APK, EPUB gibi ZIP tabanlı dosyalar) veya TAR. Yalnızca arşivin dizini okunur; boyut sorun olmaz.",
+        "dropTitle": "Bir ZIP, TAR veya 7z arşivini buraya bırakın",
+        "hint": "ZIP (ve DOCX, XLSX, JAR, APK, EPUB gibi ZIP tabanlı dosyalar), TAR veya 7z. Yalnızca arşivin dizini ya da başlıkları okunur; boyut sorun olmaz.",
         "reading": "{name} okunuyor…",
         "another": "Başka bir arşiv aç",
         "compressed": "Bu dosya {format} ile sıkıştırılmış. .tar.gz/.bz2/.xz ise önce sıkıştırmayı açın, ardından .tar dosyasını burada açın.",
-        "otherFormat": "{format} arşivleri henüz desteklenmiyor. ZIP ve TAR destekleniyor.",
-        "unknownFormat": "Bu bir ZIP veya TAR arşivine benzemiyor.",
+        "otherFormat": "{format} arşivleri henüz desteklenmiyor. ZIP, TAR ve 7z destekleniyor.",
+        "unknownFormat": "Bu bir ZIP, TAR veya 7z arşivine benzemiyor.",
         "corrupt": "Bu arşiv hasarlı görünüyor ve okunamadı.",
+        "namesEncrypted": "Bu 7z arşivi dosya adlarını bir parolayla gizliyor. 7Z çıkarma aracı onu parolayla listeler ve çıkarır.",
         "folders": {
           "one": "{count} klasör",
           "other": "{count} klasör"
@@ -10192,7 +10194,7 @@
           "other": "…ve {count} öğe daha. Süzgeci daraltın veya CSV'yi indirin."
         },
         "csv": "İçerik (CSV)",
-        "note": "Boyutlar ve tarihler arşivin kaydettiği gibidir; hiçbir şey çıkarılmaz veya dosya verisiyle karşılaştırılmaz. ZIP saatlerinde saat dilimi yoktur ve kaydedildiği gibi gösterilir."
+        "note": "Boyutlar ve tarihler arşivin kaydettiği gibidir; hiçbir şey çıkarılmaz veya dosya verisiyle karşılaştırılmaz. ZIP saatlerinde saat dilimi yoktur ve kaydedildiği gibi gösterilir. 7z arşivleri birkaç dosyayı tek blokta sıkıştırabilir: sıkıştırılmış boyut yalnızca kendi bloğundaki bir dosya için gösterilir."
       }
     },
     "create-tar": {
