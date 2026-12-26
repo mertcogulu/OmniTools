@@ -85,6 +85,7 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | **Email signature generator** | ✅ released |
 | **GPA, weighted grade and final exam score calculators** | ✅ released |
 | **Ohm's law, electrical power, series/parallel resistor, voltage divider and LED resistor calculators** | ✅ released |
+| **Resistor colour code calculator** | ✅ released |
 | **Circle, triangle, gear ratio, torque, density and scale model calculators** | ✅ released |
 | **CSS gradient, box shadow and border radius generators; aspect ratio, px ↔ rem and type scale** | ✅ released |
 | **CMYK converter, colour palette generator, CSS colour name finder; flexbox, clip-path and transform playgrounds** | ✅ released |
@@ -165,7 +166,7 @@ No sign-up, no ads, no watermarks, no uploads for local tools.
 | Unit, integration, browser (desktop + mobile), accessibility, offline and network-privacy tests | ✅ passing |
 | Launch gate (20 tools) | ✅ complete |
 
-Released tools: **445** (PDF, PDF conversion, images, audio, video, office documents, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **55**.
+Released tools: **446** (PDF, PDF conversion, images, audio, video, office documents, archives, text, developer, QR and generators, security, math and units, daily and finance, data and spreadsheets). Planned (backlog, not available): **54**.
 
 | Tool | What it does |
 |---|---|
@@ -297,6 +298,7 @@ Released tools: **445** (PDF, PDF conversion, images, audio, video, office docum
 | Series / parallel resistor calculators | A list of values (4.7k, 4k7, 1M) to the total; a 0 Ω parallel branch is reported as a short |
 | Voltage divider calculator | Vout, current and resistor power, unloaded or with a load |
 | LED resistor calculator | Exact value, next E12/E24 standard value, actual current, dissipation and a rating with 2× margin; says when the supply is too low |
+| Resistor colour code calculator | 3 to 6 bands (IEC 60062:2016) to the value, tolerance, range, temperature coefficient, letter code (4K7J) and E6–E96 series, with a hint when the bands read better from the other end; or a value to its bands |
 | Circle / triangle calculators | A circle from any one measure; a triangle from three sides (angles, Heron area, height, type), with a clear message when the sides can't meet |
 | Gear ratio and torque calculators | Ratio, output speed and torque with optional efficiency; torque from force, lever arm and angle in N·m and lbf·ft |
 | Density and scale model calculators | Solve ρ = m/V for any of the three; real ↔ model sizes for any 1:N scale |

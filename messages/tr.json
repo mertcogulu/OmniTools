@@ -13929,6 +13929,99 @@
         }
       }
     },
+    "resistor-color-code-calculator": {
+      "name": "Direnç renk kodu hesaplayıcı",
+      "short": "Bir direncin renk bantlarını değere çevirin ya da bir değerin bantlarını bulun.",
+      "metaTitle": "Direnç renk kodu hesaplayıcı — 3, 4, 5 ve 6 bant, ücretsiz",
+      "metaDescription": "Direncin 3, 4, 5 veya 6 renk bandını seçip direnç değerini, toleransını, aralığını ve sıcaklık katsayısını bulun ya da 4.7k gibi bir değer yazıp bantlarını görün. IEC 60062 renkleri, E serisi denetimi. Ücretsiz ve gizli.",
+      "keywords": [
+        "direnç renk kodu hesaplama",
+        "direnç renk kodu",
+        "4 bantlı direnç hesaplama",
+        "5 bantlı direnç renk kodu",
+        "renklerden direnç değeri"
+      ],
+      "howTo": [
+        "Renkleri okumak mı yoksa bir değerin renklerini bulmak mı istediğinizi ve direncin kaç bandı olduğunu seçin.",
+        "Her bandın rengini soldan seçin, tolerans bandı en sonda; ya da direnç değerini yazın.",
+        "Değeri, toleransı, aralığı ve kodu ya da aramanız gereken bantları okuyun."
+      ],
+      "faq": [
+        {
+          "q": "Bir şey gönderiliyor ya da saklanıyor mu?",
+          "a": "Hayır. Her şey tarayıcınızda hesaplanır; seçtiğiniz ya da yazdığınız hiçbir şey yüklenmez veya saklanmaz."
+        },
+        {
+          "q": "Hangi uçtan başlamalıyım?",
+          "a": "Tolerans bandının uzağındaki uçtan. Tolerans bandı çoğunlukla altın veya gümüş renklidir ve diğerlerinden biraz ayrıdır. Değer standart değilse hesaplayıcı, bantlar diğer uçtan okunduğunda ne verdiğini söyler."
+        },
+        {
+          "q": "Bantlar ne anlama gelir?",
+          "a": "3 veya 4 bantta: iki basamak, bir çarpan ve (4 bantta) tolerans; tolerans bandı yoksa ±%20 demektir. 5 veya 6 bantta: üç basamak, bir çarpan ve tolerans; altıncı bant ppm/K cinsinden sıcaklık katsayısıdır."
+        },
+        {
+          "q": "Hangi renk tablosu kullanılıyor?",
+          "a": "IEC 60062:2016: basamaklar için siyah 0'dan beyaz 9'a; çarpanlar pembe (×0,001), gümüş (×0,01) ve altından (×0,1) beyaza (×1.000.000.000) kadar; toleranslar gümüş ±%10, altın ±%5, kırmızı ±%2, kahverengi ±%1, yeşil ±%0,5, mavi ±%0,25, mor ±%0,1, turuncu ±%0,05, sarı ±%0,02 ve gri ±%0,01."
+        },
+        {
+          "q": "4K7J gibi kod nedir?",
+          "a": "Küçük parçaların üzerine basılan harf ve rakam kodu (IEC 60062): R, K, M veya G harfi ondalık virgülün ve birimin yerini tutar (4K7 4,7 kΩ, R47 0,47 Ω'dur), son harf toleranstır (J ±%5, F ±%1)."
+        },
+        {
+          "q": "Standart seri satırı ne anlama gelir?",
+          "a": "Dirençler IEC 60063 E serisi değerlerinde üretilir. Okunan değer E6, E12, E24, E48 veya E96 serilerinin hiçbirinde yoksa büyük olasılıkla bir renk yanlış okunmuştur ya da direnç ters uçtan okunuyordur."
+        }
+      ],
+      "ui": {
+        "mode": "Ne yapılacak",
+        "modeRead": "Renklerden değere",
+        "modeWrite": "Değerden renklere",
+        "bandCount": "Bant sayısı",
+        "bandsN": "{n} bant",
+        "band": "{n}. bant: {role}",
+        "role_d1": "1. basamak",
+        "role_d2": "2. basamak",
+        "role_d3": "3. basamak",
+        "role_multiplier": "çarpan",
+        "role_tolerance": "tolerans",
+        "role_tcr": "sıcaklık katsayısı",
+        "c_black": "Siyah",
+        "c_brown": "Kahverengi",
+        "c_red": "Kırmızı",
+        "c_orange": "Turuncu",
+        "c_yellow": "Sarı",
+        "c_green": "Yeşil",
+        "c_blue": "Mavi",
+        "c_violet": "Mor",
+        "c_grey": "Gri",
+        "c_white": "Beyaz",
+        "c_gold": "Altın",
+        "c_silver": "Gümüş",
+        "c_pink": "Pembe",
+        "value": "Direnç",
+        "valueHint": "4,7k, 1M veya 470m gibi ön ekler ve 4k7 ya da 2R2 gibi direnç gösterimi kullanılabilir. Sıfır ohm köprü tek siyah banttır.",
+        "tolerance": "Tolerans",
+        "tcr": "Sıcaklık katsayısı",
+        "range": "Aralık",
+        "rangeValue": "{min} ile {max} arası",
+        "code": "Kod",
+        "series": "Standart seri",
+        "notStandard": "Standart bir değer değil",
+        "percent": "±%{n}",
+        "ppm": "{n} ppm/K",
+        "noBand": "{tolerance} (tolerans bandı yok)",
+        "drawing": "{count} bantlı direnç: {colors}",
+        "zeroOhm": "Sıfır ohm köprü: tek siyah bant.",
+        "hint": "Çoğunlukla altın veya gümüş renkli olan ve biraz ayrı duran tolerans bandının uzağındaki uçtan başlayın.",
+        "firstBlack": "İlk bandın siyah olması olağan değil: direnç ters uçtan okunuyor olabilir.",
+        "reversed": "Diğer uçtan okunduğunda bu bantlar standart bir değer verir: {value} {tolerance}.",
+        "err_invalid": "Bir direnç değeri girin, örneğin 4,7k, 4k7 veya 220.",
+        "err_digits_more": "Bu değerde {digits} anlamlı basamak var, ama bu bant sayısı {max} basamak taşır. 5 veya 6 bant seçin.",
+        "err_digits_round": "Bu değerde {digits} anlamlı basamak var, ama renk kodları en çok {max} basamak taşır. Değeri standart bir değere yuvarlayın.",
+        "err_too_small": "{max} basamakla renk kodları en küçük {min} değerine iner.",
+        "err_too_large": "{digits} basamakla renk kodları en büyük {max} değerine çıkar."
+      }
+    },
     "series-resistor-calculator": {
       "name": "Seri direnç hesaplama",
       "short": "Seri bağlı dirençleri toplayın.",

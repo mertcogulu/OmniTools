@@ -3060,3 +3060,22 @@ blank sheet is ready when the page opens; XLSX, XLS, ODS, CSV and TSV files open
   shapes, undo and save PPTX (read back with the PPTX reader); open a PPTX, reorder, duplicate,
   hide and delete slides, write notes and save ODP; check accessibility; and refuse files that
   aren't presentations.
+
+## D-161 — Resistor colour code calculator (2026-12-26)
+T491, left out of D-083 because it needs a band picker, gets its own tool
+(`tools/engineering/ResistorColorCodeTool.tsx`) over a unit-tested module
+(`tools/engineering/resistor-code.ts`). The colours follow IEC 60062:2016: digits black to white;
+multipliers pink (10⁻³), silver, gold and black to white (10⁹); tolerances silver ±10 %, gold ±5 %,
+red ±2 %, brown ±1 %, green ±0.5 %, blue ±0.25 %, violet ±0.1 %, orange ±0.05 %, yellow ±0.02 %
+and grey ±0.01 %, and ±20 % without a band; temperature coefficients black 250, brown 100, red 50,
+yellow 25, green 20, orange 15, blue 10, violet 5 and grey 1 ppm/K. Three and four bands hold two
+significant digits, five and six hold three; the sixth band is the temperature coefficient.
+Each band is a labelled native select with a swatch beside it, so the picker works with the
+keyboard and screen readers, and a drawing shows the resistor with the tolerance band set apart.
+Reading gives the value, tolerance, range, temperature coefficient, the letter code (R47, 4K7,
+1M0, followed by the tolerance letter) and which IEC 60063 series (E6, E12, E24, E48, E96) hold
+the value; when the code is not a standard value and the bands read from the other end give one,
+that reading is offered. For that hint a value is standard when it is in E24, or for three-digit
+codes in E24 or E96: a two-digit value such as 21 is in E96 only as 210, which two digits can't show. Writing turns a value (4.7k, 4k7, 220) into bands, or one black band for a
+zero-ohm link, and explains when a value needs more digits than the bands hold or is outside the
+range the multipliers reach. Changing the band count keeps the value when the new count can hold it.

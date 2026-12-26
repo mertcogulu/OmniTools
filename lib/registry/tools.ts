@@ -3262,6 +3262,20 @@ export const TOOLS: readonly ToolDefinition[] = [
     tests: ["tests/unit/electrical.test.ts", "tests/e2e/electrical-calculators.spec.ts"],
   },
   {
+    id: "T491",
+    slug: "resistor-color-code-calculator",
+    category: "3d-engineering",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/resistor-color-code.spec.ts
+    icon: "SwatchBook",
+    input: { type: "values", precision: "double" },
+    output: { type: "report" },
+    engine: { library: "Tulyra resistor color code (IEC 60062:2016 colors, IEC 60063 E6 to E96 series)", license: "Own code (project license)", worker: false },
+    related: ["series-resistor-calculator", "led-resistor-calculator", "ohms-law-calculator"],
+    tests: ["tests/unit/resistor-code.test.ts", "tests/e2e/resistor-color-code.spec.ts"],
+  },
+  {
     id: "T492",
     slug: "series-resistor-calculator",
     category: "3d-engineering",

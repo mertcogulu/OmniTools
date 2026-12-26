@@ -203,6 +203,7 @@ const loaders = {
   "scale-model-calculator": dynamic(() => import("./engineering/MechanicsTools").then((m) => m.ScaleModelTool), { ssr: false, loading: () => <ToolLoading /> }),
   "ohms-law-calculator": dynamic(() => import("./engineering/ElectricalTools").then((m) => m.OhmsLawTool), { ssr: false, loading: () => <ToolLoading /> }),
   "electrical-power-calculator": dynamic(() => import("./engineering/ElectricalTools").then((m) => m.ElectricalPowerTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "resistor-color-code-calculator": dynamic(() => import("./engineering/ResistorColorCodeTool").then((m) => m.ResistorColorCodeTool), { ssr: false, loading: () => <ToolLoading /> }),
   "series-resistor-calculator": dynamic(() => import("./engineering/ElectricalTools").then((m) => m.SeriesResistorTool), { ssr: false, loading: () => <ToolLoading /> }),
   "parallel-resistor-calculator": dynamic(() => import("./engineering/ElectricalTools").then((m) => m.ParallelResistorTool), { ssr: false, loading: () => <ToolLoading /> }),
   "voltage-divider-calculator": dynamic(() => import("./engineering/ElectricalTools").then((m) => m.VoltageDividerTool), { ssr: false, loading: () => <ToolLoading /> }),

@@ -13929,6 +13929,99 @@
         }
       }
     },
+    "resistor-color-code-calculator": {
+      "name": "Resistor color code calculator",
+      "short": "Read a resistor's color bands as a value, or find the bands for a value.",
+      "metaTitle": "Resistor color code calculator — 3, 4, 5 and 6 bands, free",
+      "metaDescription": "Pick a resistor's 3, 4, 5 or 6 color bands to get its resistance, tolerance, range and temperature coefficient, or type a value like 4.7k to see its bands. IEC 60062 colors, E-series check. Free and private.",
+      "keywords": [
+        "resistor color code calculator",
+        "resistor color code",
+        "4 band resistor calculator",
+        "5 band resistor color code",
+        "resistor value from colors"
+      ],
+      "howTo": [
+        "Choose whether to read colors or find the colors for a value, and how many bands the resistor has.",
+        "Pick each band's color from the left, the tolerance band last, or type the resistance.",
+        "Read the value, tolerance, range and code, or the bands to look for."
+      ],
+      "faq": [
+        {
+          "q": "Is anything sent or saved?",
+          "a": "No. Everything is worked out in your browser; nothing you pick or type is uploaded or stored."
+        },
+        {
+          "q": "Which end do I start from?",
+          "a": "From the end away from the tolerance band. The tolerance band is often gold or silver and set a little apart from the others. If a value isn't a standard one, the calculator says what the bands give when read from the other end."
+        },
+        {
+          "q": "What do the bands mean?",
+          "a": "With 3 or 4 bands: two digits, a multiplier and (on 4 bands) the tolerance; no tolerance band means ±20 %. With 5 or 6 bands: three digits, a multiplier and the tolerance; the sixth band is the temperature coefficient in ppm/K."
+        },
+        {
+          "q": "Which color table is used?",
+          "a": "IEC 60062:2016: black 0 to white 9 for digits; multipliers from pink (×0.001), silver (×0.01) and gold (×0.1) up to white (×1,000,000,000); tolerances silver ±10 %, gold ±5 %, red ±2 %, brown ±1 %, green ±0.5 %, blue ±0.25 %, violet ±0.1 %, orange ±0.05 %, yellow ±0.02 % and grey ±0.01 %."
+        },
+        {
+          "q": "What is the code like 4K7J?",
+          "a": "The letter and digit code printed on small parts (IEC 60062): the letter R, K, M or G stands for the decimal point and the unit (4K7 is 4.7 kΩ, R47 is 0.47 Ω), and the last letter is the tolerance (J is ±5 %, F is ±1 %)."
+        },
+        {
+          "q": "What does the standard series line mean?",
+          "a": "Resistors are made in the IEC 60063 E-series values. If a reading is in none of E6, E12, E24, E48 or E96, a color was probably misread or the resistor is read from the wrong end."
+        }
+      ],
+      "ui": {
+        "mode": "What to do",
+        "modeRead": "Colors to value",
+        "modeWrite": "Value to colors",
+        "bandCount": "Bands",
+        "bandsN": "{n} bands",
+        "band": "Band {n}: {role}",
+        "role_d1": "1st digit",
+        "role_d2": "2nd digit",
+        "role_d3": "3rd digit",
+        "role_multiplier": "multiplier",
+        "role_tolerance": "tolerance",
+        "role_tcr": "temperature coefficient",
+        "c_black": "Black",
+        "c_brown": "Brown",
+        "c_red": "Red",
+        "c_orange": "Orange",
+        "c_yellow": "Yellow",
+        "c_green": "Green",
+        "c_blue": "Blue",
+        "c_violet": "Violet",
+        "c_grey": "Grey",
+        "c_white": "White",
+        "c_gold": "Gold",
+        "c_silver": "Silver",
+        "c_pink": "Pink",
+        "value": "Resistance",
+        "valueHint": "Prefixes like 4.7k, 1M or 470m and resistor notation like 4k7 or 2R2 work. A zero-ohm link is one black band.",
+        "tolerance": "Tolerance",
+        "tcr": "Temperature coefficient",
+        "range": "Range",
+        "rangeValue": "{min} to {max}",
+        "code": "Code",
+        "series": "Standard series",
+        "notStandard": "Not a standard value",
+        "percent": "±{n}%",
+        "ppm": "{n} ppm/K",
+        "noBand": "{tolerance} (no tolerance band)",
+        "drawing": "Resistor with {count} bands: {colors}",
+        "zeroOhm": "Zero-ohm link: one black band.",
+        "hint": "Start from the end away from the tolerance band, which is often gold or silver and set a little apart.",
+        "firstBlack": "A black first band is unusual: the resistor may be read from the wrong end.",
+        "reversed": "Read from the other end, these bands give {value} {tolerance}, a standard value.",
+        "err_invalid": "Enter a resistance, for example 4.7k, 4k7 or 220.",
+        "err_digits_more": "This value has {digits} significant digits, but this many bands hold {max}. Choose 5 or 6 bands.",
+        "err_digits_round": "This value has {digits} significant digits, but color codes hold at most {max}. Round it to a standard value.",
+        "err_too_small": "With {max} digits, color codes go down to {min}.",
+        "err_too_large": "With {digits} digits, color codes go up to {max}."
+      }
+    },
     "series-resistor-calculator": {
       "name": "Series resistor calculator",
       "short": "Add up resistors connected in series.",
