@@ -5314,8 +5314,23 @@ export const TOOLS: readonly ToolDefinition[] = [
     input: { type: "files", kinds: ["any"], extensions: [".7z"], mimeTypes: ["application/x-7z-compressed"], minFiles: 1, maxFiles: 1, maxFileBytes: 1 * GB, maxTotalBytes: 1 * GB },
     output: { type: "file", mimeType: "application/octet-stream", extension: "*" },
     engine: { library: "Tulyra 7z reader (LZMA, LZMA2, BCJ2 and filters, 7zAES) · Web Crypto (AES-256, SHA-256) · fflate 0.8.4 (Deflate, ZIP)", license: "Own code (project license) · Web standard · MIT", worker: true },
-    related: ["extract-zip", "create-zip", "extract-tar-gz", "extract-encrypted-zip-with-password"],
+    related: ["create-7z", "extract-zip", "extract-tar-gz", "extract-encrypted-zip-with-password"],
     tests: ["tests/unit/sevenzip.test.ts", "tests/e2e/extract-7z.spec.ts"],
+  },
+  {
+    id: "T111",
+    slug: "create-7z",
+    category: "archive-files",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/create-7z.spec.ts
+    icon: "PackagePlus",
+    // Files are read into memory and compressed in blocks of up to 64 MB (a larger file is one block).
+    input: { type: "files", kinds: ["any"], extensions: [], mimeTypes: [], minFiles: 1, maxFiles: 10_000, maxFileBytes: 500 * MB, maxTotalBytes: 500 * MB },
+    output: { type: "file", mimeType: "application/x-7z-compressed", extension: ".7z" },
+    engine: { library: "Tulyra 7z writer and LZMA encoder · Web Crypto (AES-256, SHA-256)", license: "Own code (project license) · Web standard", worker: true },
+    related: ["extract-7z", "create-zip", "create-encrypted-zip", "create-tar-gz"],
+    tests: ["tests/unit/sevenzip-writer.test.ts", "tests/e2e/create-7z.spec.ts"],
   },
   {
     id: "T112",

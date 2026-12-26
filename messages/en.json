@@ -25079,6 +25079,79 @@
         "zippedWithErrors": "ZIP ready; {failed} files couldn't be extracted and are missing from it.",
         "moreEntries": "…and {count} more. “Download all as ZIP” or “Save all to a folder” gets every file."
       }
+    },
+    "create-7z": {
+      "name": "Create 7Z",
+      "short": "Pack files and folders into a 7z archive, with an optional AES-256 password.",
+      "metaTitle": "Create 7Z — make 7z archives online, with a password, free and private",
+      "metaDescription": "Pack files and folders into a 7z archive in your browser: LZMA compression, solid or per file, optional AES-256 password and encrypted file names. Nothing is uploaded.",
+      "keywords": [
+        "create 7z",
+        "make 7z file",
+        "7z compressor online",
+        "7z with password",
+        "compress to 7z"
+      ],
+      "howTo": [
+        "Add files or drop whole folders; their structure is kept.",
+        "Choose the compression, and set a password if the archive should be protected.",
+        "Create the archive and download the .7z file."
+      ],
+      "faq": [
+        {
+          "q": "Are my files uploaded?",
+          "a": "No. They are compressed and encrypted by this page on your device; nothing is sent anywhere, not even the password."
+        },
+        {
+          "q": "How small will the archive be?",
+          "a": "Files are compressed with LZMA, 7-Zip's classic method, usually clearly smaller than a ZIP. Our encoder is simpler than 7-Zip's own, so the same files in 7-Zip at its normal setting often come out 10–20% smaller. Photos, videos and other already-compressed files barely shrink: those blocks are stored as they are."
+        },
+        {
+          "q": "What does solid mean?",
+          "a": "Solid packs several files as one stream, so similar files share what they have in common and the archive gets smaller. Taking out a single file then means unpacking what comes before it in its block. Blocks are cut at 64 MB."
+        },
+        {
+          "q": "How safe is the password?",
+          "a": "Contents are encrypted with AES-256, as 7-Zip does, with the key derived from the password over 2^19 SHA-256 rounds. With “Encrypt file names”, even the list of files can't be seen without the password. The protection is only as strong as the password: use a long one."
+        },
+        {
+          "q": "Which programs open the archive?",
+          "a": "7-Zip, NanaZip, PeaZip, Keka, The Unarchiver, p7zip and WinRAR, as well as our own Extract 7Z tool. Windows 11's built-in extractor opens it too, but asks for passwords only in recent versions."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Drop files or folders here",
+        "addFiles": "Choose files",
+        "hint": "Any files, up to {size} in total.",
+        "selected": "{files} · {size}",
+        "clearAll": "Remove all",
+        "fileList": "Files to pack",
+        "remove": "Remove {name}",
+        "moreFiles": "…and {count} more.",
+        "duplicates": "Two files have the same path. Remove one of them.",
+        "compression": "Compression",
+        "level_normal": "Normal",
+        "level_max": "Maximum (slower)",
+        "level_fast": "Fast",
+        "level_store": "None (store)",
+        "name": "Archive name",
+        "defaultName": "archive",
+        "solid": "Solid archive",
+        "solidNote": "Smaller archive. Taking out one file later means unpacking what comes before it.",
+        "protect": "Password (optional)",
+        "password": "Password",
+        "confirm": "Repeat password",
+        "showPassword": "Show password",
+        "hidePassword": "Hide password",
+        "mismatch": "The passwords don't match.",
+        "weak": "Short passwords are easy to guess. Use at least 8 characters, or better, several words.",
+        "encryptNames": "Encrypt file names",
+        "encryptNamesNote": "Without the password, nobody can see which files are inside.",
+        "create": "Create 7z archive",
+        "working": "Compressing… {pct}%",
+        "done": "7z archive ready: {size} ({files}, {original} before compression).",
+        "remember": "Keep the password safe: it can't be recovered, and without it the files can't be opened."
+      }
     }
   }
 }

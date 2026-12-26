@@ -2413,3 +2413,28 @@ MP4 otherwise.
 - Test archives are written by 7-Zip 26.01 from synthetic files (`scripts/generate-7z-fixtures.mjs`);
   unit tests compare every extracted byte for each method and filter, and check passwords, damaged
   and truncated files and the methods that aren't read.
+
+## D-141 — Create 7Z (2026-12-26)
+
+- **Create 7Z** (T111) packs files and folders into 7z archives with our own LZMA encoder
+  (`tools/archive/lzma-encoder.ts`) and 7z writer (`tools/archive/sevenzip-writer.ts`), in a
+  worker. No dependency was added; AES and SHA-256 come from Web Crypto.
+- The encoder writes standard LZMA (lc=3, lp=0, pb=2) with a range coder, hash chains over 3-byte
+  prefixes, the four repeat distances and one step of lazy matching. It doesn't do 7-Zip's
+  price-based optimal parsing, so archives come out larger than 7-Zip's: about 20% on source code
+  at the normal level (1.69 MB against 1.41 MB for 458 project files). The FAQ says so. Speed is
+  about 5 MB/s for text at the normal level in a browser engine; levels Fast, Normal and Maximum
+  trade speed for size, and None stores.
+- Solid blocks hold up to 64 MB of input; one file larger than that is one block. Blocks that don't
+  shrink are stored (Copy). Dictionaries are the block size rounded up, at most 4, 16 or 32 MB by
+  level, which keeps the encoder's memory and the extractor's in check. Input is limited to 500 MB.
+- With a password, every block and optionally the file list are encrypted with 7zAES: AES-256-CBC,
+  key from 2^19 SHA-256 rounds as 7-Zip does, a random IV per block. Web Crypto's CBC always adds
+  padding, which 7z doesn't use: data is zero-filled to whole blocks and encrypted in chained
+  pieces with each piece's padding block dropped.
+- The header is LZMA-compressed like 7-Zip's (stored plain when tiny); files keep their folder
+  structure, modification times and the directory attribute. Duplicate paths are refused.
+- Unit tests read every archive back with our reader and, where 7-Zip is installed (`7zz` or `7z`),
+  run `7zz t` and `7zz x` on solid, per-file, stored and encrypted archives and compare every byte
+  and date; the check is skipped where 7-Zip isn't installed. A 458-file archive was also tested
+  with 7-Zip 26.01 by hand: no errors, and a wrong password is refused.
