@@ -22520,7 +22520,7 @@
         },
         {
           "q": "Düzenleyicide neler yapabilirim?",
-          "a": "Başlıklar, normal metin, alıntılar ve kod blokları; kalın, italik, altı çizili, üstü çizili, üst simge ve alt simge; bağlantılar; girintili düzeyleriyle madde işaretli ve numaralı listeler; hizalama; satır ve sütun ekleyip silebileceğiniz tablolar; eklediğiniz, yapıştırdığınız veya sürüklediğiniz resimler."
+          "a": "Başlıklar, normal metin, alıntılar ve kod blokları; kalın, italik, altı çizili, üstü çizili, üst simge ve alt simge; yazı renkleri ve vurgular; bağlantılar; girintili düzeyleriyle madde işaretli ve numaralı listeler; hizalama; satır ve sütun ekleyip silebileceğiniz tablolar; eklediğiniz, yapıştırdığınız veya sürüklediğiniz resimler."
         },
         {
           "q": "Metin bulup değiştirebilir miyim?",
@@ -22569,6 +22569,24 @@
         "subscript": "Alt simge",
         "link": "Bağlantı",
         "clearFormat": "Biçimlendirmeyi temizle",
+        "textColor": "Yazı rengi",
+        "highlight": "Vurgu",
+        "colorAuto": "Otomatik",
+        "noHighlight": "Vurgu yok",
+        "customColor": "Özel",
+        "cDarkRed": "Koyu kırmızı",
+        "cRed": "Kırmızı",
+        "cOrange": "Turuncu",
+        "cGreen": "Yeşil",
+        "cBlue": "Mavi",
+        "cDarkBlue": "Lacivert",
+        "cPurple": "Mor",
+        "cGray": "Gri",
+        "cYellow": "Sarı",
+        "cBrightGreen": "Parlak yeşil",
+        "cTurquoise": "Turkuaz",
+        "cPink": "Pembe",
+        "cLightGray": "Açık gri",
         "bullets": "Madde işaretli liste",
         "numbers": "Numaralı liste",
         "outdent": "Girintiyi azalt",

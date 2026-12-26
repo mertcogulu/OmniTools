@@ -22520,7 +22520,7 @@
         },
         {
           "q": "What can I do in the editor?",
-          "a": "Headings, normal text, quotes and code blocks; bold, italic, underline, strikethrough, superscript and subscript; links; bulleted and numbered lists with indented levels; alignment; tables with rows and columns you can add or remove; and pictures you insert, paste or drop."
+          "a": "Headings, normal text, quotes and code blocks; bold, italic, underline, strikethrough, superscript and subscript; text colours and highlights; links; bulleted and numbered lists with indented levels; alignment; tables with rows and columns you can add or remove; and pictures you insert, paste or drop."
         },
         {
           "q": "Can I find and replace text?",
@@ -22569,6 +22569,24 @@
         "subscript": "Subscript",
         "link": "Link",
         "clearFormat": "Clear formatting",
+        "textColor": "Text colour",
+        "highlight": "Highlight",
+        "colorAuto": "Automatic",
+        "noHighlight": "No highlight",
+        "customColor": "Custom",
+        "cDarkRed": "Dark red",
+        "cRed": "Red",
+        "cOrange": "Orange",
+        "cGreen": "Green",
+        "cBlue": "Blue",
+        "cDarkBlue": "Dark blue",
+        "cPurple": "Purple",
+        "cGray": "Grey",
+        "cYellow": "Yellow",
+        "cBrightGreen": "Bright green",
+        "cTurquoise": "Turquoise",
+        "cPink": "Pink",
+        "cLightGray": "Light grey",
         "bullets": "Bulleted list",
         "numbers": "Numbered list",
         "outdent": "Decrease indent",

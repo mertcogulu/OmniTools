@@ -226,6 +226,75 @@ test.describe("Document editor", () => {
     expect(saved).toContain("concatenate");
   });
 
+  test("colours and highlights text, keeping them in the saved DOCX and when it is opened again, on a white page in either theme", async ({ page }) => {
+    await page.goto("/en/tools/docx-visual-editor/");
+    const editor = page.getByTestId("doc-editor");
+    await editor.click();
+    await page.keyboard.type("Plain red marked blue.");
+    /** Selects the first occurrence of a word on the page. */
+    const select = (word: string) =>
+      editor.evaluate((el, w) => {
+        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+          const at = n.textContent!.indexOf(w);
+          if (at < 0) continue;
+          const r = document.createRange();
+          r.setStart(n, at);
+          r.setEnd(n, at + w.length);
+          getSelection()!.removeAllRanges();
+          getSelection()!.addRange(r);
+          return;
+        }
+      }, word);
+
+    await select("red");
+    await page.getByTestId("doc-color").click();
+    await expect(page.getByTestId("doc-color-panel")).toBeVisible();
+    await page.getByTestId("doc-swatch-C00000").click();
+    await expect(page.getByTestId("doc-color-panel")).toBeHidden();
+    await expect(editor.getByText("red", { exact: true })).toHaveCSS("color", "rgb(192, 0, 0)");
+    await select("marked");
+    await page.getByTestId("doc-highlight").click();
+    await expect(page.getByTestId("doc-color-none")).toHaveText("No highlight");
+    await page.getByTestId("doc-swatch-FFFF00").click();
+    await expect(editor.getByText("marked", { exact: true })).toHaveCSS("background-color", "rgb(255, 255, 0)");
+    // A colour of one's own, applied when the picker closes.
+    await select("blue");
+    await page.getByTestId("doc-color").click();
+    await page.getByTestId("doc-color-custom").fill("#1f4e79");
+    await expect(editor.getByText("blue", { exact: true })).toHaveCSS("color", "rgb(31, 78, 121)");
+    // Automatic takes a colour away again.
+    await select("Plain");
+    await page.getByTestId("doc-color").click();
+    await page.getByTestId("doc-swatch-C00000").click();
+    await select("Plain");
+    await page.getByTestId("doc-color").click();
+    await page.getByTestId("doc-color-none").click();
+
+    const { path } = await downloadResult(page, "document.docx");
+    const saved = readFileSync(path);
+    const doc = readDocx(new Uint8Array(saved));
+    expect(runs(paragraphs(doc.blocks)[0]!)).toEqual([
+      { text: "Plain " },
+      { text: "red", color: "C00000" },
+      { text: " " },
+      { text: "marked", highlight: "FFFF00" },
+      { text: " " },
+      { text: "blue", color: "1F4E79" },
+      { text: "." },
+    ]);
+
+    await page.reload();
+    await page.getByTestId("file-input").setInputFiles({ name: "colours.docx", mimeType: DOCX_MIME, buffer: saved });
+    await expect(page.getByTestId("doc-opened")).toHaveText("colours.docx opened.");
+    await expect(editor.getByText("red", { exact: true })).toHaveCSS("color", "rgb(192, 0, 0)");
+    await expect(editor.getByText("marked", { exact: true })).toHaveCSS("background-color", "rgb(255, 255, 0)");
+    // The page stays white paper with dark text in the dark theme.
+    await page.evaluate(() => document.documentElement.classList.add("dark"));
+    await expect(editor).toHaveCSS("background-color", "rgb(255, 255, 255)");
+    await expect(editor.getByText("Plain", { exact: false })).toHaveCSS("color", "rgb(21, 21, 28)");
+  });
+
   test("is accessible while a document is being edited", async ({ page }) => {
     await page.goto("/en/tools/docx-visual-editor/");
     await page.getByTestId("doc-editor").click();
@@ -236,6 +305,10 @@ test.describe("Document editor", () => {
     await expect(page.getByTestId("doc-addRow")).toBeVisible();
     await page.getByTestId("doc-link").click();
     let results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+    expect(results.violations).toEqual([]);
+    await page.getByTestId("doc-color").click();
+    await expect(page.getByTestId("doc-color-panel")).toBeVisible();
+    results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
     expect(results.violations).toEqual([]);
     await page.getByTestId("doc-find").click();
     await page.getByTestId("doc-find-query").fill("Hello");

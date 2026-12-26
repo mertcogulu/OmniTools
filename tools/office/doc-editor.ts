@@ -50,6 +50,7 @@ function inline(runs: Run[], read: (path: string) => Uint8Array | null): string 
     if (r.underline) t = `<u>${t}</u>`;
     if (r.italic) t = `<i>${t}</i>`;
     if (r.bold) t = `<b>${t}</b>`;
+    if (r.color || r.highlight) t = `<span style="${[r.color && `color: #${r.color}`, r.highlight && `background-color: #${r.highlight}`].filter(Boolean).join("; ")}">${t}</span>`;
     const href = r.href && safeHref(r.href);
     if (href) t = `<a href="${escapeHtml(href)}">${t}</a>`;
     html += t;

@@ -10,6 +10,7 @@ import { ToolError } from "@/lib/validation/errors";
 import { extractEntry, listZip, type ZipEntry } from "@/tools/archive/zip-reader";
 import { imageInfo } from "./docx-writer";
 import { mimeOf, sameFormat, type Block, type DocxDocument, type DocxMedia, type Paragraph, type Run, type Table } from "./docx";
+import { cssColor } from "./text-color";
 import { elements, find, parseXml, textOf, type XNode } from "./xml";
 
 const utf8 = new TextDecoder();
@@ -36,6 +37,11 @@ function textProps(n: XNode | undefined): Format {
   else if (/^sub|^-/.test(pos)) f.sub = true;
   const font = (a["style:font-name"] ?? a["fo:font-family"] ?? "").toLowerCase();
   if (/courier|mono|consolas|menlo/.test(font)) f.mono = true;
+  // A font colour that follows the background (style:use-window-font-color) is the automatic one.
+  const color = a["style:use-window-font-color"] === "true" ? null : cssColor(a["fo:color"]);
+  if (color) f.color = color;
+  const highlight = cssColor(a["fo:background-color"]);
+  if (highlight) f.highlight = highlight;
   return f;
 }
 
@@ -342,7 +348,9 @@ export function writeOdt(blocks: Block[], media: Map<string, Uint8Array>, o: Wri
       (r.underline && !r.href ? ' style:text-underline-style="solid" style:text-underline-width="auto" style:text-underline-color="font-color"' : "") +
       (r.strike ? ' style:text-line-through-style="solid"' : "") +
       (r.sup ? ' style:text-position="super 58%"' : r.sub ? ' style:text-position="sub 58%"' : "") +
-      (r.mono ? ' style:font-name="Courier New"' : "");
+      (r.mono ? ' style:font-name="Courier New"' : "") +
+      (r.color ? ` fo:color="#${r.color.toLowerCase()}"` : "") +
+      (r.highlight ? ` fo:background-color="#${r.highlight.toLowerCase()}"` : "");
     if (!props) return "";
     let name = textStyles.get(props);
     if (!name) {

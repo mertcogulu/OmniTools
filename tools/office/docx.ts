@@ -9,6 +9,7 @@
  */
 import { ToolError } from "@/lib/validation/errors";
 import { extractEntry, listZip, type ZipEntry } from "@/tools/archive/zip-reader";
+import { hexColor, WORD_HIGHLIGHT } from "./text-color";
 import { elements, escapeHtml, find, parseXml, type XNode } from "./xml";
 
 export interface Run {
@@ -22,6 +23,10 @@ export interface Run {
   href?: string;
   /** Monospace (code) text; set by writers, not read from DOCX. */
   mono?: boolean;
+  /** Text colour, six hex digits ("C00000"); none for the automatic colour. */
+  color?: string;
+  /** Highlight (shading behind the text), six hex digits. */
+  highlight?: string;
   /** Embedded image (path in the package) instead of text. */
   image?: { path: string; alt: string };
 }
@@ -42,10 +47,23 @@ export interface Table {
 }
 export type Block = Paragraph | Table;
 
-const FORMAT_KEYS = ["bold", "italic", "underline", "strike", "sup", "sub", "href", "mono"] as const;
+const FORMAT_KEYS = ["bold", "italic", "underline", "strike", "sup", "sub", "href", "mono", "color", "highlight"] as const;
 /** Whether a text run has exactly the given formatting (so new text can join it). */
 export function sameFormat(run: Run, f: Omit<Run, "text" | "image">): boolean {
   return !run.image && FORMAT_KEYS.every((k) => (run[k] || undefined) === (f[k] || undefined));
+}
+
+/** A DOCX run's colour (w:color) and highlight (w:highlight, or else shading), from its own properties (not tracked changes). */
+function runColors(pr: XNode): { color?: string; highlight?: string } {
+  const own = (name: string) => elements(pr).find((c) => c.name === name);
+  const out: { color?: string; highlight?: string } = {};
+  const color = hexColor(own("w:color")?.attrs["w:val"]);
+  if (color) out.color = color;
+  const named = WORD_HIGHLIGHT[own("w:highlight")?.attrs["w:val"] ?? ""];
+  const shd = own("w:shd");
+  const shading = shd && shd.attrs["w:val"] !== "nil" ? hexColor(shd.attrs["w:fill"]) : null;
+  if (named ?? shading) out.highlight = (named ?? shading)!;
+  return out;
 }
 
 export interface DocxMedia {
@@ -154,7 +172,7 @@ export function readDocx(data: Uint8Array): DocxDocument {
         case "w:r": {
           const pr = find(c, "w:rPr");
           const fmt = pr
-            ? { bold: on(find(pr, "w:b")), italic: on(find(pr, "w:i")), underline: !!find(pr, "w:u") && find(pr, "w:u")!.attrs["w:val"] !== "none", strike: on(find(pr, "w:strike")) || on(find(pr, "w:dstrike")), sup: find(pr, "w:vertAlign")?.attrs["w:val"] === "superscript", sub: find(pr, "w:vertAlign")?.attrs["w:val"] === "subscript" }
+            ? { bold: on(find(pr, "w:b")), italic: on(find(pr, "w:i")), underline: !!find(pr, "w:u") && find(pr, "w:u")!.attrs["w:val"] !== "none", strike: on(find(pr, "w:strike")) || on(find(pr, "w:dstrike")), sup: find(pr, "w:vertAlign")?.attrs["w:val"] === "superscript", sub: find(pr, "w:vertAlign")?.attrs["w:val"] === "subscript", ...runColors(pr) }
             : {};
           for (const r of elements(c)) {
             let text = "";
@@ -323,6 +341,7 @@ export function docxToHtml(doc: DocxDocument, o: HtmlOptions): string {
       if (r.underline && !r.href) t = `<u>${t}</u>`;
       if (r.italic) t = `<em>${t}</em>`;
       if (r.bold) t = `<strong>${t}</strong>`;
+      if (r.color || r.highlight) t = `<span style="${[r.color && `color: #${r.color}`, r.highlight && `background-color: #${r.highlight}`].filter(Boolean).join("; ")}">${t}</span>`;
       if (r.href) t = `<a href="${escapeHtml(r.href)}">${t}</a>`;
       html += t;
     }

@@ -9,6 +9,7 @@
 import { zipSync } from "fflate";
 import { imageSize } from "@/tools/audio/tags";
 import type { Block, Paragraph, Run } from "./docx";
+import { WORD_HIGHLIGHT } from "./text-color";
 
 export interface WriteDocxOptions {
   font: string;
@@ -49,6 +50,8 @@ export function imageInfo(b: Uint8Array): { kind: "png" | "jpeg" | "gif"; ext: s
 /**
  * @param media Image bytes by the path used in `Run.image.path`.
  */
+const HIGHLIGHT_NAME = new Map(Object.entries(WORD_HIGHLIGHT).map(([name, hex]) => [hex, name]));
+
 export function writeDocx(blocks: Block[], media: Map<string, Uint8Array>, o: WriteDocxOptions): Uint8Array {
   const rels: string[] = ['<Relationship Id="rId1" Type="' + REL + '/styles" Target="styles.xml"/>', '<Relationship Id="rId2" Type="' + REL + '/numbering" Target="numbering.xml"/>'];
   let relId = 3;
@@ -119,7 +122,12 @@ export function writeDocx(blocks: Block[], media: Map<string, Uint8Array>, o: Wr
       (r.bold ? "<w:b/>" : "") +
       (r.italic ? "<w:i/>" : "") +
       (r.strike ? "<w:strike/>" : "") +
+      // The schema's order: color, highlight, u, shd. One of Word's highlight colours is written as
+      // a highlight (so Word's own highlight button clears it); any other colour as shading.
+      (r.color ? `<w:color w:val="${r.color}"/>` : "") +
+      (r.highlight && HIGHLIGHT_NAME.has(r.highlight) ? `<w:highlight w:val="${HIGHLIGHT_NAME.get(r.highlight)}"/>` : "") +
       (r.underline && !r.href ? '<w:u w:val="single"/>' : "") +
+      (r.highlight && !HIGHLIGHT_NAME.has(r.highlight) ? `<w:shd w:val="clear" w:color="auto" w:fill="${r.highlight}"/>` : "") +
       (r.sup ? '<w:vertAlign w:val="superscript"/>' : r.sub ? '<w:vertAlign w:val="subscript"/>' : "");
     return `<w:r>${pr ? `<w:rPr>${pr}</w:rPr>` : ""}${content}</w:r>`;
   };

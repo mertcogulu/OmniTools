@@ -8,7 +8,9 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-:root {
+/* The document editor's page is white paper in both themes, so text and highlight colours show as printed. */
+:root,
+.doc-editor {
   color-scheme: light;
   --bg: #f7f7f9;
   --surface: #ffffff;
@@ -211,6 +213,7 @@ body {
     color: #111827;
   }
   .doc-editor {
+    color: var(--text);
     line-height: 1.6;
     overflow-wrap: anywhere;
   }

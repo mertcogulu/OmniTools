@@ -10,11 +10,13 @@ import {
   AlignJustify,
   AlignLeft,
   AlignRight,
+  Baseline,
   Bold,
   ChevronDown,
   ChevronUp,
   CircleAlert,
   Download,
+  Highlighter,
   ImagePlus,
   IndentDecrease,
   IndentIncrease,
@@ -51,6 +53,25 @@ import { writeOdt } from "./odt";
 import { escapeHtml } from "./xml";
 
 type Ui = Record<string, string>;
+/** Colours offered for text and for highlighting, with the message key of each one's name. */
+const TEXT_COLORS = [
+  ["C00000", "cDarkRed"],
+  ["FF0000", "cRed"],
+  ["E36C09", "cOrange"],
+  ["00B050", "cGreen"],
+  ["0070C0", "cBlue"],
+  ["002060", "cDarkBlue"],
+  ["7030A0", "cPurple"],
+  ["7F7F7F", "cGray"],
+] as const;
+/** Word's own highlight colours, so a saved DOCX keeps them as highlights. */
+const HIGHLIGHTS = [
+  ["FFFF00", "cYellow"],
+  ["00FF00", "cBrightGreen"],
+  ["00FFFF", "cTurquoise"],
+  ["FF00FF", "cPink"],
+  ["C0C0C0", "cLightGray"],
+] as const;
 type SaveFormat = "docx" | "odt" | "html" | "txt";
 type BlockStyle = "p" | "h1" | "h2" | "h3" | "blockquote" | "pre";
 interface Formats {
@@ -180,7 +201,7 @@ export function DocxEditorTool({ slug, input, messages }: ToolUiProps<FileInputS
   const [fileName, setFileName] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [opened, setOpened] = useState<string | null>(null);
-  const [panel, setPanel] = useState<null | "link" | "table" | "find">(null);
+  const [panel, setPanel] = useState<null | "link" | "table" | "find" | "color" | "highlight">(null);
   const [find, setFind] = useState({ query: "", replacement: "", matchCase: false, wholeWord: false, replacing: false });
   const [found, setFound] = useState<{ count: number; current: number; note: string | null }>({ count: 0, current: -1, note: null });
   const matchRanges = useRef<Range[]>([]);
@@ -436,6 +457,22 @@ export function DocxEditorTool({ slug, input, messages }: ToolUiProps<FileInputS
     rememberSelection();
     setPanel(panel === "table" ? null : "table");
   };
+  const openColorPanel = (kind: "color" | "highlight") => {
+    rememberSelection();
+    setPanel(panel === kind ? null : kind);
+  };
+  /** Colours the selected text (or what is typed next), or takes its colour away (null): one step of undo. */
+  const colorText = (kind: "color" | "highlight", hex: string | null) => {
+    // The selection the person sees, if it is still on the page; otherwise the one the panel opened with
+    // (the custom colour's picker takes the focus).
+    const sel = document.getSelection();
+    if (sel && sel.rangeCount && editorRef.current!.contains(sel.anchorNode)) savedRange.current = sel.getRangeAt(0).cloneRange();
+    restoreSelection();
+    // Black is the automatic colour: it is saved without a colour.
+    if (kind === "color") run("foreColor", `#${hex ?? "000000"}`);
+    else run("hiliteColor", hex ? `#${hex}` : "transparent");
+    setPanel(null);
+  };
   const insertPictures = async (files: File[]) => {
     for (const f of files) {
       if (!f.type.startsWith("image/") || f.size > MAX_IMAGE) continue;
@@ -606,6 +643,12 @@ export function DocxEditorTool({ slug, input, messages }: ToolUiProps<FileInputS
             <ToolButton label={ui.link!} active={panel === "link"} onClick={openLinkPanel} testId="doc-link">
               <Link2 size={16} aria-hidden="true" />
             </ToolButton>
+            <ToolButton label={ui.textColor!} active={panel === "color"} onClick={() => openColorPanel("color")} testId="doc-color">
+              <Baseline size={16} aria-hidden="true" />
+            </ToolButton>
+            <ToolButton label={ui.highlight!} active={panel === "highlight"} onClick={() => openColorPanel("highlight")} testId="doc-highlight">
+              <Highlighter size={16} aria-hidden="true" />
+            </ToolButton>
             <ToolButton label={ui.clearFormat!} onClick={() => run("removeFormat")} testId="doc-clear">
               <RemoveFormatting size={16} aria-hidden="true" />
             </ToolButton>
@@ -748,6 +791,45 @@ export function DocxEditorTool({ slug, input, messages }: ToolUiProps<FileInputS
               <button type="button" className="btn btn-ghost btn-icon min-h-9 min-w-9 shrink-0" onClick={closeFind} aria-label={ui.findClose} title={ui.findClose} data-testid="doc-find-close">
                 <X size={16} aria-hidden="true" />
               </button>
+            </div>
+          )}
+          {(panel === "color" || panel === "highlight") && (
+            <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label={panel === "color" ? ui.textColor : ui.highlight} data-testid="doc-color-panel">
+              <span className="mr-1 text-sm font-semibold">{panel === "color" ? ui.textColor : ui.highlight}</span>
+              <button type="button" className="btn btn-secondary min-h-9 px-3 text-sm" onMouseDown={(e) => e.preventDefault()} onClick={() => colorText(panel, null)} data-testid="doc-color-none">
+                {panel === "color" ? ui.colorAuto : ui.noHighlight}
+              </button>
+              {(panel === "color" ? TEXT_COLORS : HIGHLIGHTS).map(([hex, name]) => (
+                <button
+                  key={hex}
+                  type="button"
+                  className="h-8 w-8 rounded-md border border-[var(--color-border-strong)]"
+                  style={{ background: `#${hex}` }}
+                  aria-label={ui[name]}
+                  title={ui[name]}
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => colorText(panel, hex)}
+                  data-testid={`doc-swatch-${hex}`}
+                />
+              ))}
+              <label className="btn btn-ghost min-h-9 cursor-pointer gap-1.5 px-2 text-sm">
+                {ui.customColor}
+                <input
+                  key={panel}
+                  type="color"
+                  className="h-6 w-7 cursor-pointer border-0 bg-transparent p-0"
+                  defaultValue={panel === "color" ? "#c00000" : "#ffff00"}
+                  // Applied when the picker closes (change), not on every colour passed on the way (input).
+                  ref={(el) => {
+                    if (!el) return;
+                    const kind = panel;
+                    const apply = () => colorText(kind, el.value.slice(1).toUpperCase());
+                    el.addEventListener("change", apply);
+                    return () => el.removeEventListener("change", apply);
+                  }}
+                  data-testid="doc-color-custom"
+                />
+              </label>
             </div>
           )}
           {panel === "link" && (

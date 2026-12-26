@@ -5,6 +5,7 @@
  * addresses are counted and left out. Own code on the forgiving XHTML parser.
  */
 import { sameFormat, type Block, type Paragraph, type Run, type Table } from "./docx";
+import { cssColor, styleColors } from "./text-color";
 import { parseXml, textOf, type XNode } from "./xml";
 
 export interface HtmlConversion {
@@ -222,6 +223,17 @@ export function htmlToDocxModel(html: string): HtmlConversion {
       if (/font-style\s*:\s*italic/i.test(style)) g.italic = true;
       if (/text-decoration[^;]*underline/i.test(style)) g.underline = true;
       if (/text-decoration[^;]*line-through/i.test(style)) g.strike = true;
+      // Colours: <font color> (what browsers' editing writes), CSS colour and background, <mark>.
+      if (name === "mark") g.highlight = "FFFF00";
+      const fontColor = name === "font" ? cssColor(n.attrs.color) : null;
+      if (fontColor) g.color = fontColor;
+      const colors = styleColors(style);
+      if (colors.color) g.color = colors.color;
+      if (colors.highlight) g.highlight = colors.highlight;
+      if (/background(?:-color)?\s*:\s*(?:transparent|none)\b/i.test(style)) delete g.highlight;
+      // Black is the automatic colour, and white behind the text on a white page is no highlight.
+      if (g.color === "000000") delete g.color;
+      if (g.highlight === "FFFFFF") delete g.highlight;
       for (const c of n.children) walk(c, g);
     };
 

@@ -3234,3 +3234,27 @@ technology, as before). Each change is one step of undo.
   background. The letter and row-number strips are `overflow: clip`, so nothing (a script or a
   test scrolling an element into view) can scroll them out of step with the grid.
 
+## D-171 — Text colours and highlights in documents (2026-12-26)
+The document model's runs gain a text colour and a highlight (`color`, `highlight`: six hex digits,
+none for the automatic colour), and the document editor can set and clear both.
+
+- Reading: DOCX `w:color` (not "auto") and `w:highlight` (Word's sixteen names) or, failing that,
+  `w:shd` shading, from the run's own properties only (a tracked change's old properties are not
+  read). ODT `fo:color` (unless `style:use-window-font-color`) and `fo:background-color`. HTML
+  `<font color>` (what the browser's own editing writes), CSS `color` and `background-color` (hex,
+  `rgb()`, a few names), `mso-highlight` from Word's clipboard, and `<mark>` as yellow. Black text
+  is treated as the automatic colour and white behind text as no highlight, so text pasted from a
+  web page in its default colours stays plain.
+- Writing: DOCX writes a highlight that is one of Word's colours as `w:highlight` (so Word's own
+  highlight button clears it) and any other as `w:shd`; ODT writes `fo:color` and
+  `fo:background-color`; the HTML export and the editor draw a span with those colours. The colour
+  conversions live in `tools/office/text-color.ts`. The conversions between DOCX, ODT and HTML that
+  use these readers and writers now keep colours too; RTF and Word 97 files are read without them.
+- Editing: "Text colour" and "Highlight" open a row of colours (eight text colours, five of Word's
+  highlight colours), "Automatic" or "No highlight", and "Custom", a colour picker applied when it
+  closes rather than at every colour passed on the way. Colours go through the browser's own
+  editing commands (`foreColor`, `hiliteColor`), so each is one step of the browser's undo, as the
+  other formatting is (D-159); "Automatic" writes black, which is read back as no colour.
+- The editor's page is now white paper in both themes (the light theme's colours are set on it),
+  so colours and highlights look as they will in print and stay readable in the dark theme.
+
