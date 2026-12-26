@@ -72,7 +72,7 @@ export interface LayoutOptions {
   dropRepeated: boolean;
 }
 
-interface Seg {
+export interface Seg {
   x0: number;
   x1: number;
   y: number;
@@ -80,7 +80,7 @@ interface Seg {
   runs: LayoutRun[];
   text: string;
 }
-interface Line {
+export interface Line {
   x0: number;
   x1: number;
   y: number;
@@ -95,7 +95,7 @@ const CJK = /[\u2e80-\u9fff\uac00-\ud7af\uf900-\ufaff\uff00-\uffef\u3000-\u303f]
 const BULLET = /^([\u2022\u25e6\u25aa\u25ab\u2023\u2043\u25cf\u25cb\u25a0\u25a1\u2013\u2014\u00b7\u2219*\u27a2\u2794\u25ba\u25b8\u2192\uf0b7\uf0a7-])\s+/;
 const LETTER = /[A-Za-z\u00c0-\u024f\u0370-\u03ff\u0400-\u04ff\u0590-\u06ff\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]/;
 const NUMBERED = /^(\(?(\d{1,3}|[a-zA-Z]|[ivxlcIVXLC]{1,6})[.)])\s+/;
-const median = (v: number[]) => {
+export const median = (v: number[]) => {
   if (!v.length) return 0;
   const s = [...v].sort((a, b) => a - b);
   return s[Math.floor(s.length / 2)]!;
@@ -114,7 +114,7 @@ function joinRuns(runs: LayoutRun[]): string {
 }
 
 /** Pieces on one baseline, split where a gap is wide enough to be a column or a table gap. */
-function linesOf(page: LayoutPage): Line[] {
+export function linesOf(page: LayoutPage): Line[] {
   const runs = page.runs.filter((r) => r.str && r.size > 0 && Number.isFinite(r.x) && Number.isFinite(r.y)).sort((a, b) => a.y - b.y || a.x - b.x);
   const rows: LayoutRun[][] = [];
   for (const r of runs) {
@@ -170,7 +170,7 @@ function lineOf(segs: Seg[]): Line {
   };
 }
 
-function seg(runs: LayoutRun[]): Seg {
+export function seg(runs: LayoutRun[]): Seg {
   const text = joinRuns(runs).trim();
   // The line's size is that of most of its characters, so a small footnote mark doesn't count.
   const bySize = new Map<number, number>();
@@ -188,7 +188,7 @@ const normal = (s: string) =>
 const PAGE_NUMBER = /^(page\s*|sayfa\s*|стр\.?\s*|seite\s*|p\.\s*)?[-–—(]?\s*#\s*[-–—)]?(\s*(of|\/|из|von)\s*#)?$/i;
 
 /** Header and footer lines: the top or bottom band, repeated on most pages, or a page number. */
-function repeatedLines(pages: { page: LayoutPage; lines: Line[] }[]): Set<Line> {
+export function repeatedLines(pages: { page: LayoutPage; lines: Line[] }[]): Set<Line> {
   const out = new Set<Line>();
   const counts = new Map<string, number>();
   const band = (p: LayoutPage, l: Line) => l.y < p.height * 0.1 || l.y > p.height * 0.9;

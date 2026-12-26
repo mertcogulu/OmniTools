@@ -26110,6 +26110,71 @@
         "contents": "İçindekiler",
         "cover": "Kapak"
       }
+    },
+    "pdf-to-excel": {
+      "name": "PDF'ten Excel'e",
+      "short": "PDF'teki tabloları, sayılar gerçek sayı olacak şekilde bir Excel çalışma kitabına aktarın.",
+      "metaTitle": "PDF'ten Excel'e dönüştürücü — tabloları XLSX'e çıkarın, ücretsiz ve gizli",
+      "metaDescription": "PDF tablolarını tarayıcınızda Excel'e (XLSX) çevirin: sütunlar düzenden bulunur, alt satıra sarılan hücreler birleşir, binlik ayırıcılar ve ondalık virgüller gerçek sayıya dönüşür, üst bilgiler ve sayfa numaraları çıkarılır. Yükleme yok.",
+      "keywords": [
+        "pdf excel çevirme",
+        "pdf tablo excel",
+        "pdf xlsx dönüştürme",
+        "pdf'ten tablo çıkarma",
+        "hesap özeti pdf excel"
+      ],
+      "howTo": [
+        "Bir PDF seçin.",
+        "Yalnızca tabloları ya da tüm metni, tek çalışma sayfasını ya da her PDF sayfası için birini ve ondalık işaretini seçin.",
+        "Dönüştürün, önizlemeye bakın ve çalışma kitabını indirin."
+      ],
+      "faq": [
+        {
+          "q": "Tablolar nasıl bulunuyor?",
+          "a": "PDF her metin parçasının nereye çizildiğini saklar. Parçaları birkaç satır boyunca aynı konumlarda duran satırlar tablo olur; sütunlar, her satırdan aşağı inen bir boşlukta ayrılır. Üstteki satıra, satırların genelde olduğundan daha yakın duran ve yalnızca sonraki sütunlarda metin bulunan bir satır alt satıra sarılmış bir hücredir ve üstteki satıra eklenir."
+        },
+        {
+          "q": "Sayılar Excel'de gerçek sayı mı oluyor?",
+          "a": "Evet. 1,234.56, 1.234,56, 1 234, (12.50) ve 12.50- gibi değerler toplanabilen düz sayılara dönüşür. Ondalık işareti belgeden belirlenir ya da siz seçebilirsiniz. Para birimi ya da yüzde işareti taşıyan değerler, tarihler ve başında sıfır olan kodlar yanlış okunmasın diye metin olarak kalır."
+        },
+        {
+          "q": "“Tüm metin” ne yapar?",
+          "a": "Her sayfanın tüm satırlarını tutar: tablolar kendi sütunlarında, diğer satırlar A sütunundan başlayarak hücre hücre; böylece iki sütunlu metin iki tablo sütununa düşer. Bir tablo bulunamadığında ya da çevresindeki metin gerektiğinde kullanın."
+        },
+        {
+          "q": "Neler aktarılmıyor?",
+          "a": "Hücre kenarlıkları, renkler, birleştirilmiş hücreler ve yazı tipleri. Resim olarak çizilmiş tablolarda ve taranmış sayfalarda okunacak metin yoktur; metin tanıma (OCR) henüz yok. Sonucu kontrol edin: sütunları arasında belirgin boşluk olmayan tablolar düzeltme isteyebilir."
+        },
+        {
+          "q": "PDF'im yükleniyor mu?",
+          "a": "Hayır. Bu sayfa tarafından cihazınızda okunur ve dönüştürülür; hiçbir şey sunucuya gönderilmez."
+        }
+      ],
+      "ui": {
+        "run": "Excel'e dönüştür",
+        "reading": "Sayfa okunuyor: {done} / {total}…",
+        "content": "İçerik",
+        "modeTables": "Yalnızca tablolar",
+        "modeAll": "Tüm metin, tablolar sütunlarında",
+        "sheets": "Çalışma sayfaları",
+        "sheetsOne": "Hepsi tek çalışma sayfasında",
+        "sheetsPage": "Her PDF sayfası için bir çalışma sayfası",
+        "pageSheet": "Sayfa {n}",
+        "decimal": "Ondalık işareti",
+        "decimalAuto": "Belgeden belirle",
+        "decimalDot": "Nokta (1,234.56)",
+        "decimalComma": "Virgül (1.234,56)",
+        "dropRepeated": "Sayfa üst ve alt bilgilerini ve sayfa numaralarını çıkar",
+        "note": "Sütunlar, hizalı metin arasındaki boşluklardan bulunur. Kenarlıklar, renkler, birleştirilmiş hücreler ve resim olarak çizilmiş tablolar okunmaz.",
+        "noTables": "Tablo bulunamadı: hiçbir satırda iki ya da daha çok sütunda hizalı metin yok. Her satırı tabloya koymak için “Tüm metin” seçeneğini seçin.",
+        "resultTitle": "Excel çalışma kitabınız hazır",
+        "resultLine": "Sayfa: {pages} · tablo: {tables} · satır: {rows} · sayı: {numbers} · ondalık işareti: {decimal}",
+        "previewTable": "İlk tablo (sayfa {page})",
+        "previewPage": "Sayfa {page} başı",
+        "removedNote": "Çıkarılan tekrarlı üst bilgi, alt bilgi ve sayfa numarası satırı: {count}.",
+        "textlessNote": "Metin içermeyen sayfa (boş, taranmış ya da fotoğrafı çekilmiş metin): {count}. Metin tanıma (OCR) henüz yok.",
+        "resultNote": "Kullanmadan önce sonucu kontrol edin: sütunları arasında belirgin boşluk olmayan tablolar düzeltme isteyebilir."
+      }
     }
   }
 }
