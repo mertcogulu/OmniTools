@@ -13,6 +13,8 @@ const apply = (m: M, x: number, y: number) => [m[0] * x + m[2] * y + m[4], m[1] 
 
 interface FontInfo {
   name?: string;
+  /** For fonts that aren't embedded, the standard font PDF.js stands in with ("Times"). */
+  loadedName?: string;
   bold?: boolean;
   black?: boolean;
   italic?: boolean;
@@ -91,6 +93,7 @@ export async function extractLayoutPage(page: PDFPageProxy, OPS: LayoutOps): Pro
       ...(font.bold || font.black || /bold|black|heavy|semibold|demi/i.test(name) ? { bold: true } : {}),
       ...(font.italic || /italic|oblique/i.test(name) ? { italic: true } : {}),
       ...(font.isMonospace || family === "monospace" || /mono|courier|consol/i.test(name) ? { mono: true } : {}),
+      ...(name || font.loadedName ? { font: name || font.loadedName } : {}),
     });
   }
 

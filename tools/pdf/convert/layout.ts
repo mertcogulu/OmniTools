@@ -23,6 +23,8 @@ export interface LayoutRun {
   bold?: boolean;
   italic?: boolean;
   mono?: boolean;
+  /** The PDF font's name (BaseFont), when known. */
+  font?: string;
 }
 /** A picture's box in points from the shown page's top left. */
 export interface LayoutImage {

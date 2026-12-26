@@ -26356,6 +26356,69 @@
         "err_encrypted": "{name} is password-protected. Remove the password first.",
         "err_corrupt": "{name} could not be read. It may be damaged."
       }
+    },
+    "pdf-to-powerpoint": {
+      "name": "PDF to PowerPoint",
+      "short": "Turn PDF pages into PowerPoint slides with editable text.",
+      "metaTitle": "PDF to PowerPoint — convert PDF to editable PPTX slides, free and private",
+      "metaDescription": "Convert a PDF to a PowerPoint presentation in your browser: every page becomes a slide with editable text boxes in the original fonts, sizes and colours, over the page's own look. No upload.",
+      "keywords": [
+        "pdf to powerpoint",
+        "pdf to pptx",
+        "convert pdf to ppt",
+        "pdf to slides",
+        "editable powerpoint from pdf"
+      ],
+      "howTo": [
+        "Choose a PDF file.",
+        "Pick how the slides are built: editable text on the page's look, editable text and pictures on white slides, or pictures of the pages.",
+        "Convert and download the PPTX."
+      ],
+      "faq": [
+        {
+          "q": "Is my file uploaded?",
+          "a": "No. The PDF is read and the presentation is written in your browser; nothing is sent to a server."
+        },
+        {
+          "q": "Is the text editable?",
+          "a": "Yes, in the first two kinds of slides. Lines of text become text boxes where they stand on the page, with their size, bold, italics and colour, in the closest common font. Each line stays a line, so the layout matches the page."
+        },
+        {
+          "q": "How does “Editable text on the page's look” work?",
+          "a": "The page is drawn as a picture without its text and set as the slide's background, so backgrounds, shapes, charts and photos look as in the PDF, and the text sits on top in text boxes. Rotated text stays part of the picture."
+        },
+        {
+          "q": "What about scanned PDFs?",
+          "a": "A scan has no text, only a picture of it, so its slides show the scan. Text added by OCR software is invisible in the PDF and stays out of the slides."
+        },
+        {
+          "q": "Which programs open the file?",
+          "a": "PowerPoint, Keynote, LibreOffice Impress and Google Slides. The slide size is the first page's size; pages of another shape are fitted on their slides."
+        }
+      ],
+      "ui": {
+        "slides": "Slides",
+        "modeLook": "Editable text on the page's look",
+        "modeLookHint": "Each page as the slide's background picture, drawn without its text; the text on top in text boxes.",
+        "modeWhite": "Editable text and pictures on white slides",
+        "modeWhiteHint": "Text boxes and the page's pictures as separate objects; backgrounds, shapes and charts are left out.",
+        "modePictures": "Pictures of the pages",
+        "modePicturesHint": "Each page as one picture: it looks exactly like the PDF, but the text can't be edited.",
+        "note": "Fonts that aren't on the computer opening the presentation are replaced by similar ones, so lines can come out a little longer or shorter.",
+        "run": "Convert to PowerPoint",
+        "stages": {
+          "reading": "Reading page {done} of {total}…",
+          "writing": "Writing…"
+        },
+        "resultTitle": "Your presentation is ready",
+        "resultLine": "Slides: {slides} · text boxes: {boxes} · pictures: {pictures}",
+        "fittedNote": "Pages of another shape than the first, fitted on their slides: {count}.",
+        "textlessNote": "Pages without text, kept as pictures: {count}.",
+        "rotatedLook": "Pieces of rotated text kept in the page picture: {count}.",
+        "rotatedWhite": "Pieces of rotated text left out: {count}.",
+        "resultNote": "Text boxes keep each line of the page as a line; join lines in PowerPoint to let the text wrap again.",
+        "resultNotePictures": "Each slide is a picture of its page; the text can't be edited."
+      }
     }
   }
 }

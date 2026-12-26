@@ -22,6 +22,7 @@ const loaders = {
   "pdf-to-png": dynamic(() => import("./pdf/page-ops/tools").then((m) => m.PdfToPngTool), { ssr: false, loading: () => <ToolLoading /> }),
   "pdf-to-text": dynamic(() => import("./pdf/page-ops/tools").then((m) => m.PdfToTextTool), { ssr: false, loading: () => <ToolLoading /> }),
   "pdf-to-word": dynamic(() => import("./pdf/convert/PdfToDocTools").then((m) => m.PdfToWordTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "pdf-to-powerpoint": dynamic(() => import("./pdf/convert/PdfToPptxTool").then((m) => m.PdfToPptxTool), { ssr: false, loading: () => <ToolLoading /> }),
   "pdf-to-html": dynamic(() => import("./pdf/convert/PdfToDocTools").then((m) => m.PdfToHtmlTool), { ssr: false, loading: () => <ToolLoading /> }),
   "pdf-to-epub": dynamic(() => import("./pdf/convert/PdfToDocTools").then((m) => m.PdfToEpubTool), { ssr: false, loading: () => <ToolLoading /> }),
   "pdf-to-excel": dynamic(() => import("./pdf/convert/PdfToExcelTool").then((m) => m.PdfToExcelTool), { ssr: false, loading: () => <ToolLoading /> }),

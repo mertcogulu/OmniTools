@@ -257,6 +257,52 @@ export class PdfJsDocument {
   }
 
   /**
+   * Page `index` (0-based) rendered at `dpi` for a slide. With `text` false, horizontal text (what
+   * the layout reads) isn't drawn: where it would have been and its colour are returned instead,
+   * in points from the top left. Rotated text is drawn as usual. With `encode` false only the
+   * glyphs are returned. Returns null once destroyed.
+   */
+  renderSlide(index: number, dpi: number, o: { text: boolean; encode: boolean }): Promise<{ blob: Blob | null; glyphs: { x: number; y: number; color: string }[]; widthPt: number; heightPt: number } | null> {
+    return this.enqueue(async () => {
+      const canvas = document.createElement("canvas");
+      const glyphs: { x: number; y: number; color: string }[] = [];
+      let plan: RenderPlan | undefined;
+      try {
+        const ctx = canvas.getContext("2d", { alpha: false });
+        if (!ctx) throw new Error("canvas 2d context unavailable");
+        const fill = ctx.fillText.bind(ctx);
+        const stroke = ctx.strokeText.bind(ctx);
+        const colour = (style: unknown) => {
+          if (typeof style !== "string") return "";
+          const m = /^#([0-9a-f]{6})$/i.exec(style) ?? /^rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(style);
+          if (!m) return "";
+          return m.length === 2 ? m[1]!.toUpperCase() : [m[1], m[2], m[3]].map((v) => Number(v).toString(16).padStart(2, "0")).join("").toUpperCase();
+        };
+        const intercept = (draw: typeof fill, style: () => unknown) => (text: string, x: number, y: number, maxWidth?: number) => {
+          const m = ctx.getTransform();
+          // Horizontal left-to-right text in device space, as the layout reads it.
+          const horizontal = m.a > 0 && Math.abs(m.b) <= m.a * 0.18;
+          if (horizontal && plan) {
+            const k = plan.scale;
+            glyphs.push({ x: (m.a * x + m.c * y + m.e) / k, y: (m.b * x + m.d * y + m.f) / k, color: colour(style()) });
+            if (!o.text) return;
+          }
+          if (maxWidth === undefined) draw(text, x, y);
+          else draw(text, x, y, maxWidth);
+        };
+        ctx.fillText = intercept(fill, () => ctx.fillStyle);
+        ctx.strokeText = intercept(stroke, () => ctx.strokeStyle);
+        const { base } = await this.draw(index, canvas, (w, h) => (plan = planRender(w, h, o.encode ? dpi : Math.min(dpi, 36))));
+        if (this.destroyed) return null;
+        const blob = o.encode ? await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.88)) : null;
+        return { blob, glyphs, widthPt: base.width, heightPt: base.height };
+      } finally {
+        canvas.width = canvas.height = 0;
+      }
+    });
+  }
+
+  /**
    * Page `index` (0-based) drawn on white so its longer side is `size` pixels. The caller owns the
    * canvas and should free it (width = height = 0) when done.
    */

@@ -2637,3 +2637,31 @@ MP4 otherwise.
   `tests/unit/doc-builder.ts`); Apple's own Word reader (`textutil`) opens those files with the
   same text, styles and tables, and a file written by Apple's Word writer is a fixture. The
   DOCX tools that refuse .doc files now point to DOC to DOCX.
+
+## D-151 — PDF to PowerPoint with our own slide builder and PPTX writer (2026-12-26)
+
+- **PDF to PowerPoint** (T043) makes one slide per page, the slide sized from the first page
+  within PowerPoint's limits; pages of another shape are fitted and counted. No new
+  dependency: `pptx-writer.ts` writes PresentationML (one master, a blank layout, a full theme,
+  pictures stored once) with fflate, and `pdf-to-pptx.ts` turns PDF.js text positions into
+  slides. The writer is shared code for later presentation tools (PPTX ⇄ ODP).
+- Three kinds of slides. **Editable text on the page's look** (the default): the page is drawn
+  with PDF.js while horizontal text isn't painted (the canvas's `fillText`/`strokeText` are
+  intercepted), so backgrounds, shapes, charts, photos and rotated text stay in the picture, and
+  where each glyph would have been and its colour are recorded. **Editable text and pictures on
+  white**: text boxes and the page's own pictures as objects; very light text turns black;
+  pages without text keep a picture of the page. **Pictures of the pages**: one JPEG per page.
+  Page pictures are 150 DPI JPEGs; they're slide backgrounds (not moved by mistake) unless a
+  page of another shape is in the deck, where all become pictures, since Apple's preview mixes
+  up backgrounds and pictures in one deck.
+- Text boxes: lines that stand below one another with the same size and spacing and overlapping
+  columns form one box; each line stays a paragraph (indent or alignment from the line edges,
+  exact line spacing, no wrapping or autofit), so the slide matches the page. Runs keep bold,
+  italics, size, the drawn colour and the closest common font from the PDF font's name (Times,
+  Helvetica/Arial, Calibri, Courier…; other names as written, unreadable ones the fallback).
+  Text with no drawn glyph is invisible (an OCR layer) or drawn as shapes (Type 3 fonts,
+  patterns): it's left out over the page's look, and on white only where it lies over a
+  picture. The layout run model gained an optional `font` field (backward compatible).
+- Checks: unit tests for grouping, styles, colours, sizes and the written parts; e2e tests read
+  the downloaded PPTX back in all three modes; Apple's presentation reader (Quick Look) shows the
+  decks with the text in place over its page.

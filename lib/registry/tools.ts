@@ -669,8 +669,22 @@ export const TOOLS: readonly ToolDefinition[] = [
     input: SINGLE_PDF,
     output: { type: "file", mimeType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", extension: ".docx" },
     engine: LAYOUT_ENGINE,
-    related: ["pdf-to-text", "pdf-to-html", "pdf-to-excel", "pdf-to-epub"],
+    related: ["pdf-to-text", "pdf-to-powerpoint", "pdf-to-excel", "pdf-to-epub"],
     tests: ["tests/unit/pdf-layout.test.ts", "tests/e2e/pdf-to-doc.spec.ts"],
+  },
+  {
+    id: "T043",
+    slug: "pdf-to-powerpoint",
+    category: "pdf-conversion",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/pdf-to-powerpoint.spec.ts
+    icon: "Presentation",
+    input: SINGLE_PDF,
+    output: { type: "file", mimeType: "application/vnd.openxmlformats-officedocument.presentationml.presentation", extension: ".pptx" },
+    engine: { library: "PDF.js 6.5 · Tulyra slide layout and PPTX writer · fflate 0.8.4", license: "Apache-2.0 · Own code (project license) · MIT", worker: false },
+    related: ["pdf-to-word", "pdf-to-image", "pdf-to-excel", "pdf-to-html"],
+    tests: ["tests/unit/pdf-to-pptx.test.ts", "tests/e2e/pdf-to-powerpoint.spec.ts"],
   },
   {
     id: "T044",

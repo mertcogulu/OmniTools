@@ -26356,6 +26356,69 @@
         "err_encrypted": "{name} parolayla korunuyor. Önce parolayı kaldırın.",
         "err_corrupt": "{name} okunamadı. Hasarlı olabilir."
       }
+    },
+    "pdf-to-powerpoint": {
+      "name": "PDF'ten PowerPoint'e",
+      "short": "PDF sayfalarını düzenlenebilir metinli PowerPoint slaytlarına dönüştürün.",
+      "metaTitle": "PDF'ten PowerPoint'e — PDF'yi düzenlenebilir PPTX slaytlarına çevirin, ücretsiz ve gizli",
+      "metaDescription": "PDF'yi tarayıcınızda PowerPoint sunusuna çevirin: her sayfa, özgün yazı tipi, boyut ve renklerde düzenlenebilir metin kutularıyla, sayfanın kendi görünümü üzerinde bir slayt olur. Yükleme yok.",
+      "keywords": [
+        "pdf powerpoint çevirme",
+        "pdf pptx",
+        "pdf'yi ppt yapma",
+        "pdf slayt",
+        "düzenlenebilir powerpoint"
+      ],
+      "howTo": [
+        "Bir PDF dosyası seçin.",
+        "Slaytların nasıl oluşturulacağını seçin: sayfanın görünümü üzerinde düzenlenebilir metin, beyaz slaytlarda düzenlenebilir metin ve resimler ya da sayfaların resimleri.",
+        "Dönüştürün ve PPTX'i indirin."
+      ],
+      "faq": [
+        {
+          "q": "Dosyam yükleniyor mu?",
+          "a": "Hayır. PDF tarayıcınızda okunur ve sunu orada yazılır; hiçbir şey sunucuya gönderilmez."
+        },
+        {
+          "q": "Metin düzenlenebilir mi?",
+          "a": "Evet, ilk iki slayt türünde. Metin satırları, sayfada durdukları yerde boyutları, kalınlıkları, italikleri ve renkleriyle, en yakın yaygın yazı tipinde metin kutularına dönüşür. Her satır satır olarak kalır, böylece düzen sayfayla eşleşir."
+        },
+        {
+          "q": "“Sayfanın görünümü üzerinde düzenlenebilir metin” nasıl çalışıyor?",
+          "a": "Sayfa metni olmadan bir resim olarak çizilir ve slaytın arka planı yapılır; böylece arka planlar, şekiller, grafikler ve fotoğraflar PDF'deki gibi görünür, metin de üstte metin kutularında durur. Döndürülmüş metin resmin parçası olarak kalır."
+        },
+        {
+          "q": "Taranmış PDF'ler ne olacak?",
+          "a": "Taramada metin yoktur, yalnızca metnin resmi vardır; bu yüzden slaytlarında tarama görünür. OCR yazılımının eklediği metin PDF'de görünmezdir ve slaytlara alınmaz."
+        },
+        {
+          "q": "Dosya hangi programlarda açılır?",
+          "a": "PowerPoint, Keynote, LibreOffice Impress ve Google Slaytlar. Slayt boyutu ilk sayfanın boyutudur; başka biçimdeki sayfalar slaytlarına sığdırılır."
+        }
+      ],
+      "ui": {
+        "slides": "Slaytlar",
+        "modeLook": "Sayfanın görünümü üzerinde düzenlenebilir metin",
+        "modeLookHint": "Her sayfa, metni olmadan çizilmiş arka plan resmi olur; metin üstte metin kutularında durur.",
+        "modeWhite": "Beyaz slaytlarda düzenlenebilir metin ve resimler",
+        "modeWhiteHint": "Metin kutuları ve sayfanın resimleri ayrı nesneler olur; arka planlar, şekiller ve grafikler alınmaz.",
+        "modePictures": "Sayfaların resimleri",
+        "modePicturesHint": "Her sayfa tek bir resim olur: PDF'nin tıpkısı görünür ama metin düzenlenemez.",
+        "note": "Sunuyu açan bilgisayarda bulunmayan yazı tipleri benzerleriyle değiştirilir; bu yüzden satırlar biraz uzun ya da kısa çıkabilir.",
+        "run": "PowerPoint'e dönüştür",
+        "stages": {
+          "reading": "Sayfa okunuyor: {done} / {total}…",
+          "writing": "Yazılıyor…"
+        },
+        "resultTitle": "Sununuz hazır",
+        "resultLine": "Slayt: {slides} · metin kutusu: {boxes} · resim: {pictures}",
+        "fittedNote": "İlk sayfadan farklı biçimde olup slaytına sığdırılan sayfa: {count}.",
+        "textlessNote": "Metni olmadığı için resim olarak tutulan sayfa: {count}.",
+        "rotatedLook": "Sayfa resminde kalan döndürülmüş metin parçası: {count}.",
+        "rotatedWhite": "Alınmayan döndürülmüş metin parçası: {count}.",
+        "resultNote": "Metin kutuları sayfadaki her satırı satır olarak tutar; metnin yeniden kaydırılması için satırları PowerPoint'te birleştirin.",
+        "resultNotePictures": "Her slayt sayfasının bir resmidir; metin düzenlenemez."
+      }
     }
   }
 }
