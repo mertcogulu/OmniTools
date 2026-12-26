@@ -18,6 +18,7 @@ const PDF_OUT: ToolDefinition["output"] = { type: "file", mimeType: "application
 const PAGE_ENGINE: ToolDefinition["engine"] = { library: "pdf-lib 1.17.1 · PDF.js 6.5 (previews)", license: "MIT · Apache-2.0", worker: true };
 const PDFJS_ENGINE: ToolDefinition["engine"] = { library: "PDF.js 6.5", license: "Apache-2.0", worker: true };
 const IMAGE_ENGINE: ToolDefinition["engine"] = { library: "pdf-lib 1.17.1", license: "MIT", worker: true };
+const CRYPT_ENGINE: ToolDefinition["engine"] = { library: "pdf-lib 1.17.1 · Web Crypto API · MD5/RC4", license: "MIT", worker: true };
 const imageInput = (kind: "jpeg" | "png"): ToolDefinition["input"] => ({
   type: "files",
   kinds: [kind],
@@ -376,7 +377,7 @@ export const TOOLS: readonly ToolDefinition[] = [
     icon: "Minimize2",
     input: SINGLE_PDF,
     output: PDF_OUT,
-    engine: { library: "pdf-lib 1.17.1 · fflate · browser canvas (JPEG)", license: "MIT · MIT", worker: true },
+    engine: { library: "pdf-lib 1.17.1 · fflate · Canvas API", license: "MIT · MIT", worker: true },
     related: ["compress-jpg", "remove-pdf-metadata", "pdf-to-jpg", "merge-pdf"],
     tests: ["tests/unit/pdf-compress.test.ts", "tests/e2e/pdf-compress.spec.ts"],
   },
@@ -393,6 +394,34 @@ export const TOOLS: readonly ToolDefinition[] = [
     engine: IMAGE_ENGINE,
     related: ["compress-pdf", "remove-pdf-metadata", "merge-pdf", "pdf-to-jpg"],
     tests: ["tests/unit/pdf-repair.test.ts", "tests/e2e/pdf-repair.spec.ts"],
+  },
+  {
+    id: "T024",
+    slug: "password-protect-pdf",
+    category: "pdf",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/pdf-password.spec.ts
+    icon: "FileLock",
+    input: SINGLE_PDF,
+    output: PDF_OUT,
+    engine: CRYPT_ENGINE,
+    related: ["unlock-pdf-with-known-password", "create-encrypted-zip", "remove-pdf-metadata", "compress-pdf"],
+    tests: ["tests/unit/pdf-password.test.ts", "tests/e2e/pdf-password.spec.ts"],
+  },
+  {
+    id: "T025",
+    slug: "unlock-pdf-with-known-password",
+    category: "pdf",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/pdf-password.spec.ts
+    icon: "LockOpen",
+    input: SINGLE_PDF,
+    output: PDF_OUT,
+    engine: CRYPT_ENGINE,
+    related: ["password-protect-pdf", "repair-pdf", "merge-pdf", "compress-pdf"],
+    tests: ["tests/unit/pdf-password.test.ts", "tests/e2e/pdf-password.spec.ts"],
   },
 
   {
