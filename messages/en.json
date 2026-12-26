@@ -22523,6 +22523,10 @@
           "a": "Headings, normal text, quotes and code blocks; bold, italic, underline, strikethrough, superscript and subscript; links; bulleted and numbered lists with indented levels; alignment; tables with rows and columns you can add or remove; and pictures you insert, paste or drop."
         },
         {
+          "q": "Can I find and replace text?",
+          "a": "Yes. Choose Find and replace, or press Ctrl+F (Cmd+F on a Mac) in the document; Ctrl+H opens it with Replace. Matches are marked on the page, Enter goes to the next one and Shift+Enter to the previous one, and Match case and Whole words narrow the search. Replace keeps the formatting of the text it replaces. Each replacement is a step of undo, so after Replace all, Ctrl+Z takes them back one by one."
+        },
+        {
           "q": "What is kept from the files I open?",
           "a": "Text, headings, bold, italic and the other text styles, links, lists, alignment, tables and PNG, JPEG or GIF pictures. Fonts, colours, sizes, headers and footers, footnotes, comments, tracked changes, text boxes and page layout are not shown and are not saved, so keep the original if you need them."
         },
@@ -22575,6 +22579,20 @@
         "alignJustify": "Justify",
         "table": "Insert table",
         "image": "Insert picture",
+        "find": "Find and replace",
+        "findTitle": "Find and replace",
+        "findWhat": "Find",
+        "findPrev": "Previous match",
+        "findNext": "Next match",
+        "findCount": "{at} of {count}",
+        "findNone": "No matches",
+        "findCase": "Match case",
+        "findWhole": "Whole words",
+        "findClose": "Close find",
+        "replaceWith": "Replace with",
+        "replace": "Replace",
+        "replaceAll": "Replace all",
+        "findReplaced": "Replaced {count}",
         "tableTools": "Table",
         "addRow": "Add row",
         "addCol": "Add column",
@@ -22589,7 +22607,7 @@
         "tableInsert": "Insert",
         "editor": "Document",
         "stats": "{words} words · {characters} characters",
-        "keys": "Ctrl+B, Ctrl+I and Ctrl+U format text, Ctrl+K adds a link, Ctrl+Z undoes, and Tab indents a list item. Pictures can be pasted or dropped onto the page.",
+        "keys": "Ctrl+B, Ctrl+I and Ctrl+U format text, Ctrl+K adds a link, Ctrl+F finds and Ctrl+H replaces, Ctrl+Z undoes, and Tab indents a list item. Pictures can be pasted or dropped onto the page.",
         "docTitle": "Document title (optional)",
         "saveAs": "Save as",
         "fmtDocx": "Word document (.docx)",

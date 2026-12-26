@@ -202,6 +202,14 @@ body {
   }
 
   /* The document editor's page: the blocks a DOCX can hold, styled as the saved file shows them. */
+  /* Find matches in the document editor (CSS Custom Highlight API). */
+  ::highlight(doc-find) {
+    background-color: color-mix(in srgb, var(--color-accent) 28%, transparent);
+  }
+  ::highlight(doc-find-current) {
+    background-color: #facc15;
+    color: #111827;
+  }
   .doc-editor {
     line-height: 1.6;
     overflow-wrap: anywhere;

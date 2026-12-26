@@ -11,6 +11,8 @@ import {
   AlignLeft,
   AlignRight,
   Bold,
+  ChevronDown,
+  ChevronUp,
   CircleAlert,
   Download,
   ImagePlus,
@@ -22,12 +24,14 @@ import {
   ListOrdered,
   Redo2,
   RemoveFormatting,
+  Search,
   Strikethrough,
   Subscript,
   Superscript,
   Table,
   Underline,
   Undo2,
+  X,
 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type ClipboardEvent, type DragEvent, type KeyboardEvent, type ReactNode } from "react";
 import { useI18n } from "@/components/layout/I18nProvider";
@@ -40,6 +44,7 @@ import { ToolError } from "@/lib/validation/errors";
 import { sanitizeFileName } from "@/lib/validation/files";
 import type { ToolUiProps } from "@/tools/types";
 import { blocksToEditorHtml, cleanHtml, dataUri, documentStats, editorHtmlToModel, imageMime, loadDocument } from "./doc-editor";
+import { findInBlocks, locate } from "./doc-find";
 import { docxToText } from "./docx";
 import { writeDocx } from "./docx-writer";
 import { writeOdt } from "./odt";
@@ -111,6 +116,39 @@ async function pictureBytes(file: Blob): Promise<{ bytes: Uint8Array; mime: stri
   }
 }
 
+/** Elements whose text is searched apart from the text around them. */
+const FIND_BLOCKS = new Set(["P", "H1", "H2", "H3", "H4", "H5", "H6", "LI", "TD", "TH", "BLOCKQUOTE", "PRE", "DIV", "TABLE", "TR", "UL", "OL"]);
+
+/** The page's text nodes, grouped by the block they are in; a line break or a picture starts a new group. */
+function textBlocks(root: HTMLElement): Text[][] {
+  const groups: Text[][] = [];
+  let group: Text[] | null = null;
+  let owner: Node | null = null;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+  while (walker.nextNode()) {
+    const n = walker.currentNode;
+    if (n instanceof Text) {
+      let b: Node | null = n.parentNode;
+      while (b && b !== root && !FIND_BLOCKS.has(b.nodeName)) b = b.parentNode;
+      if (!group || b !== owner) {
+        group = [];
+        groups.push(group);
+        owner = b;
+      }
+      group.push(n);
+    } else if (n.nodeName === "BR" || n.nodeName === "IMG" || FIND_BLOCKS.has(n.nodeName)) group = null;
+  }
+  return groups;
+}
+
+/** Shows the matches with the CSS Custom Highlight API, where the browser has it. */
+function paintMatches(ranges: Range[], current: number) {
+  if (typeof Highlight === "undefined" || !("highlights" in CSS)) return;
+  CSS.highlights.set("doc-find", new Highlight(...ranges.filter((_, i) => i !== current)));
+  if (ranges[current]) CSS.highlights.set("doc-find-current", new Highlight(ranges[current]));
+  else CSS.highlights.delete("doc-find-current");
+}
+
 function ToolButton({ label, active, onClick, testId, children }: { label: string; active?: boolean; onClick: () => void; testId: string; children: ReactNode }) {
   return (
     <button
@@ -142,7 +180,13 @@ export function DocxEditorTool({ slug, input, messages }: ToolUiProps<FileInputS
   const [fileName, setFileName] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [opened, setOpened] = useState<string | null>(null);
-  const [panel, setPanel] = useState<null | "link" | "table">(null);
+  const [panel, setPanel] = useState<null | "link" | "table" | "find">(null);
+  const [find, setFind] = useState({ query: "", replacement: "", matchCase: false, wholeWord: false, replacing: false });
+  const [found, setFound] = useState<{ count: number; current: number; note: string | null }>({ count: 0, current: -1, note: null });
+  const matchRanges = useRef<Range[]>([]);
+  const bulkReplace = useRef(false);
+  const findRef = useRef<HTMLInputElement>(null);
+  const replaceRef = useRef<HTMLInputElement>(null);
   const [linkUrl, setLinkUrl] = useState("");
   const [linkError, setLinkError] = useState(false);
   const [tableSize, setTableSize] = useState({ rows: 3, cols: 3 });
@@ -183,6 +227,20 @@ export function DocxEditorTool({ slug, input, messages }: ToolUiProps<FileInputS
     return () => window.removeEventListener("beforeunload", warn);
   }, [dirty]);
 
+  const findOpen = panel === "find";
+  useEffect(() => {
+    if (findOpen) {
+      findRef.current?.focus();
+      findRef.current?.select();
+      return;
+    }
+    matchRanges.current = [];
+    if (typeof Highlight !== "undefined" && "highlights" in CSS) {
+      CSS.highlights.delete("doc-find");
+      CSS.highlights.delete("doc-find-current");
+    }
+  }, [findOpen]);
+
   /** Runs an editing command on the page, keeping the browser's own undo history. */
   const run = (command: string, value?: string) => {
     editorRef.current!.focus();
@@ -203,6 +261,112 @@ export function DocxEditorTool({ slug, input, messages }: ToolUiProps<FileInputS
     }
   };
   const insertHtml = (html: string) => run("insertHTML", html);
+
+  /* ----- find and replace ----- */
+  /** Brings a match into view, in the middle of what the sticky toolbar and find bar leave visible. */
+  const reveal = (r: Range | undefined) => {
+    if (!r) return;
+    const box = r.getBoundingClientRect();
+    const top = (findRef.current?.closest(".sticky")?.getBoundingClientRect().bottom ?? 120) + 8;
+    if (box.top < top || box.bottom > window.innerHeight - 24) window.scrollBy({ top: box.top - (top + window.innerHeight) / 2 });
+  };
+  /** Finds the matches on the page; the current one is the first at or after `from` (the first of all without it). */
+  const search = (opts: typeof find, from: Range | null, note: string | null = null) => {
+    const groups = textBlocks(editorRef.current!);
+    const matches = findInBlocks(
+      groups.map((g) => g.map((t) => t.data).join("")),
+      opts.query,
+      opts,
+    );
+    const ranges = matches.map((m) => {
+      const lengths = groups[m.block]!.map((t) => t.data.length);
+      const a = locate(lengths, m.start, false);
+      const b = locate(lengths, m.end, true);
+      const r = document.createRange();
+      r.setStart(groups[m.block]![a.node]!, a.offset);
+      r.setEnd(groups[m.block]![b.node]!, b.offset);
+      return r;
+    });
+    let current = ranges.length ? 0 : -1;
+    if (from && ranges.length) {
+      const i = ranges.findIndex((r) => r.compareBoundaryPoints(Range.START_TO_START, from) >= 0);
+      current = i < 0 ? 0 : i;
+    }
+    matchRanges.current = ranges;
+    paintMatches(ranges, current);
+    setFound({ count: ranges.length, current, note });
+    return ranges[current];
+  };
+  const caretRange = () => {
+    const sel = document.getSelection();
+    return sel && sel.rangeCount && editorRef.current!.contains(sel.anchorNode) ? sel.getRangeAt(0).cloneRange() : null;
+  };
+  const openFind = (replacing: boolean) => {
+    rememberSelection();
+    const next = { ...find, replacing: find.replacing || replacing };
+    setFind(next);
+    setPanel("find");
+    reveal(search(next, savedRange.current));
+    findRef.current?.focus();
+    findRef.current?.select();
+  };
+  const changeFind = (next: typeof find) => {
+    setFind(next);
+    reveal(search(next, savedRange.current));
+  };
+  const closeFind = () => {
+    const r = matchRanges.current[found.current];
+    setPanel(null);
+    editorRef.current!.focus();
+    const sel = document.getSelection();
+    if (r && sel) {
+      sel.removeAllRanges();
+      sel.addRange(r);
+    } else restoreSelection();
+  };
+  const findStep = (back: boolean) => {
+    const ranges = matchRanges.current;
+    if (!ranges.length) return;
+    const current = (found.current + (back ? ranges.length - 1 : 1)) % ranges.length;
+    paintMatches(ranges, current);
+    setFound({ count: ranges.length, current, note: null });
+    savedRange.current = ranges[current]!.cloneRange();
+    reveal(ranges[current]);
+  };
+  /** Replaces the current match and moves to the next one. */
+  const replaceOne = () => {
+    const r = matchRanges.current[found.current];
+    if (!r) return;
+    const sel = document.getSelection()!;
+    editorRef.current!.focus();
+    sel.removeAllRanges();
+    sel.addRange(r);
+    if (find.replacement) run("insertText", find.replacement);
+    else run("delete");
+    savedRange.current = caretRange();
+    reveal(search(find, savedRange.current));
+    replaceRef.current?.focus();
+  };
+  /** Replaces every match, last first so the others stay where they are; each is a step of the browser's undo. */
+  const replaceAll = () => {
+    const ranges = matchRanges.current.slice();
+    if (!ranges.length) return;
+    const sel = document.getSelection()!;
+    editorRef.current!.focus();
+    bulkReplace.current = true;
+    for (let i = ranges.length - 1; i >= 0; i--) {
+      sel.removeAllRanges();
+      sel.addRange(ranges[i]!);
+      if (find.replacement) document.execCommand("insertText", false, find.replacement);
+      else document.execCommand("delete");
+    }
+    bulkReplace.current = false;
+    setDirty(true);
+    refresh();
+    savedRange.current = caretRange();
+    search(find, null, format(ui.findReplaced!, { count: ranges.length }));
+    replaceRef.current?.focus();
+  };
 
   const applyLink = () => {
     let url = linkUrl.trim();
@@ -313,6 +477,9 @@ export function DocxEditorTool({ slug, input, messages }: ToolUiProps<FileInputS
     if (mod && e.key.toLowerCase() === "k") {
       e.preventDefault();
       if (panel !== "link") openLinkPanel();
+    } else if (mod && !e.altKey && (e.key.toLowerCase() === "f" || e.key.toLowerCase() === "h")) {
+      e.preventDefault();
+      openFind(e.key.toLowerCase() === "h");
     } else if (e.key === "Tab" && (formats.insertOrderedList || formats.insertUnorderedList)) {
       e.preventDefault();
       run(e.shiftKey ? "outdent" : "indent");
@@ -324,6 +491,7 @@ export function DocxEditorTool({ slug, input, messages }: ToolUiProps<FileInputS
     const el = editorRef.current!;
     el.innerHTML = html;
     setStats(documentStats(el.innerText));
+    setPanel(null);
   }, []);
   const maxBytes = input.maxFileBytes;
   const tooLarge = format(common.errors.file_too_large, { size: formatBytes(maxBytes, locale) });
@@ -488,6 +656,10 @@ export function DocxEditorTool({ slug, input, messages }: ToolUiProps<FileInputS
               }}
               data-testid="doc-image-input"
             />
+            <Sep />
+            <ToolButton label={ui.find!} active={findOpen} onClick={() => (findOpen ? closeFind() : openFind(true))} testId="doc-find">
+              <Search size={16} aria-hidden="true" />
+            </ToolButton>
           </div>
           {formats.inTable && (
             <div className="flex flex-wrap items-center gap-1 text-sm" role="group" aria-label={ui.tableTools}>
@@ -497,6 +669,85 @@ export function DocxEditorTool({ slug, input, messages }: ToolUiProps<FileInputS
                   {ui[k]}
                 </button>
               ))}
+            </div>
+          )}
+          {findOpen && (
+            <div
+              role="search"
+              aria-label={ui.findTitle}
+              className="bg-surface-2 flex items-start gap-2 rounded-lg p-2 text-sm"
+              data-testid="doc-find-bar"
+              onKeyDown={(e) => {
+                if (e.key === "Escape") {
+                  e.preventDefault();
+                  closeFind();
+                }
+              }}
+            >
+              <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-2">
+                <input
+                  ref={findRef}
+                  className="input min-h-9 w-48 py-1"
+                  aria-label={ui.findWhat}
+                  placeholder={ui.findWhat}
+                  value={find.query}
+                  onChange={(e) => changeFind({ ...find, query: e.target.value })}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") {
+                      e.preventDefault();
+                      findStep(e.shiftKey);
+                    }
+                  }}
+                  data-testid="doc-find-query"
+                />
+                <span className="flex gap-1">
+                  <button type="button" className="btn btn-ghost btn-icon min-h-9 min-w-9" onClick={() => findStep(true)} disabled={!found.count} aria-label={ui.findPrev} title={ui.findPrev} data-testid="doc-find-prev">
+                    <ChevronUp size={16} aria-hidden="true" />
+                  </button>
+                  <button type="button" className="btn btn-ghost btn-icon min-h-9 min-w-9" onClick={() => findStep(false)} disabled={!found.count} aria-label={ui.findNext} title={ui.findNext} data-testid="doc-find-next">
+                    <ChevronDown size={16} aria-hidden="true" />
+                  </button>
+                </span>
+                <span className="text-muted tabular-nums" role="status" data-testid="doc-find-status">
+                  {found.note ?? (find.query ? (found.count ? format(ui.findCount!, { at: found.current + 1, count: found.count }) : ui.findNone) : "")}
+                </span>
+                <label className="flex items-center gap-2">
+                  <input type="checkbox" checked={find.matchCase} onChange={(e) => changeFind({ ...find, matchCase: e.target.checked })} className="accent-[var(--color-accent)] size-4" data-testid="doc-find-case" />
+                  {ui.findCase}
+                </label>
+                <label className="flex items-center gap-2">
+                  <input type="checkbox" checked={find.wholeWord} onChange={(e) => changeFind({ ...find, wholeWord: e.target.checked })} className="accent-[var(--color-accent)] size-4" data-testid="doc-find-whole" />
+                  {ui.findWhole}
+                </label>
+                {find.replacing && (
+                  <span className="flex w-full flex-wrap items-center gap-2">
+                    <input
+                      ref={replaceRef}
+                      className="input min-h-9 w-48 py-1"
+                      aria-label={ui.replaceWith}
+                      placeholder={ui.replaceWith}
+                      value={find.replacement}
+                      onChange={(e) => setFind({ ...find, replacement: e.target.value })}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter") {
+                          e.preventDefault();
+                          replaceOne();
+                        }
+                      }}
+                      data-testid="doc-replace-with"
+                    />
+                    <button type="button" className="btn btn-secondary min-h-9 px-3 text-sm" onClick={replaceOne} disabled={!found.count} data-testid="doc-replace">
+                      {ui.replace}
+                    </button>
+                    <button type="button" className="btn btn-secondary min-h-9 px-3 text-sm" onClick={replaceAll} disabled={!found.count} data-testid="doc-replace-all">
+                      {ui.replaceAll}
+                    </button>
+                  </span>
+                )}
+              </div>
+              <button type="button" className="btn btn-ghost btn-icon min-h-9 min-w-9 shrink-0" onClick={closeFind} aria-label={ui.findClose} title={ui.findClose} data-testid="doc-find-close">
+                <X size={16} aria-hidden="true" />
+              </button>
             </div>
           )}
           {panel === "link" && (
@@ -574,6 +825,7 @@ export function DocxEditorTool({ slug, input, messages }: ToolUiProps<FileInputS
             onInput={() => {
               setDirty(true);
               refresh();
+              if (findOpen && !bulkReplace.current) search(find, caretRange());
             }}
             onKeyDown={onKeyDown}
             onPaste={onPaste}

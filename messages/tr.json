@@ -22523,6 +22523,10 @@
           "a": "Başlıklar, normal metin, alıntılar ve kod blokları; kalın, italik, altı çizili, üstü çizili, üst simge ve alt simge; bağlantılar; girintili düzeyleriyle madde işaretli ve numaralı listeler; hizalama; satır ve sütun ekleyip silebileceğiniz tablolar; eklediğiniz, yapıştırdığınız veya sürüklediğiniz resimler."
         },
         {
+          "q": "Metin bulup değiştirebilir miyim?",
+          "a": "Evet. Bul ve değiştir'i seçin ya da belgede Ctrl+F'ye (Mac'te Cmd+F) basın; Ctrl+H onu Değiştir ile açar. Eşleşmeler sayfada işaretlenir; Enter sonrakine, Shift+Enter öncekine gider; Büyük/küçük harf eşleşsin ve Tam sözcük aramayı daraltır. Değiştirilen metnin biçimi korunur. Her değiştirme bir geri alma adımıdır; Tümünü değiştir'den sonra Ctrl+Z onları tek tek geri alır."
+        },
+        {
           "q": "Açtığım dosyalardan neler korunur?",
           "a": "Metin, başlıklar, kalın, italik ve diğer yazı biçimleri, bağlantılar, listeler, hizalama, tablolar ve PNG, JPEG veya GIF resimler. Yazı tipleri, renkler, boyutlar, üst ve alt bilgiler, dipnotlar, yorumlar, izlenen değişiklikler, metin kutuları ve sayfa düzeni gösterilmez ve kaydedilmez; bunlara ihtiyacınız varsa özgün dosyayı saklayın."
         },
@@ -22575,6 +22579,20 @@
         "alignJustify": "İki yana yasla",
         "table": "Tablo ekle",
         "image": "Resim ekle",
+        "find": "Bul ve değiştir",
+        "findTitle": "Bul ve değiştir",
+        "findWhat": "Bul",
+        "findPrev": "Önceki eşleşme",
+        "findNext": "Sonraki eşleşme",
+        "findCount": "{at} / {count}",
+        "findNone": "Eşleşme yok",
+        "findCase": "Büyük/küçük harf eşleşsin",
+        "findWhole": "Tam sözcük",
+        "findClose": "Bulmayı kapat",
+        "replaceWith": "Yerine",
+        "replace": "Değiştir",
+        "replaceAll": "Tümünü değiştir",
+        "findReplaced": "{count} yerde değiştirildi",
         "tableTools": "Tablo",
         "addRow": "Satır ekle",
         "addCol": "Sütun ekle",
@@ -22589,7 +22607,7 @@
         "tableInsert": "Ekle",
         "editor": "Belge",
         "stats": "{words} kelime · {characters} karakter",
-        "keys": "Ctrl+B, Ctrl+I ve Ctrl+U metni biçimlendirir, Ctrl+K bağlantı ekler, Ctrl+Z geri alır, Tab liste öğesini girintiler. Resimler sayfaya yapıştırılabilir veya sürüklenebilir.",
+        "keys": "Ctrl+B, Ctrl+I ve Ctrl+U metni biçimlendirir, Ctrl+K bağlantı ekler, Ctrl+F bulur ve Ctrl+H değiştirir, Ctrl+Z geri alır, Tab liste öğesini girintiler. Resimler sayfaya yapıştırılabilir veya sürüklenebilir.",
         "docTitle": "Belge başlığı (isteğe bağlı)",
         "saveAs": "Farklı kaydet",
         "fmtDocx": "Word belgesi (.docx)",

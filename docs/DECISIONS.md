@@ -3184,3 +3184,27 @@ read, drawn and written, so saved files open merged and coloured in PowerPoint a
 Merging a rectangle chosen by dragging across cells, and splitting a cell into more cells than it
 covers, are not offered.
 
+## D-169 — Find and replace in the document editor (2026-12-26)
+"Find and replace" in the toolbar (or Ctrl+F / Cmd+F with the caret in the document; Ctrl+H opens
+it with Replace) shows a search bar in the sticky toolbar. The page is searched block by block
+(paragraphs, headings, list items, table cells; a line break or a picture also ends a stretch of
+text), so a match may run across formatting inside a block ("ca" in bold, "t" plain) but never
+from one block into the next. "Match case" and "Whole words" (no letter or digit of any script
+just before or after) narrow it; the text is matched literally, and no-break spaces, which
+browsers leave in some typed text, are found as spaces. Matches are marked with the CSS Custom
+Highlight API, the current one in its own colour, so the document's HTML is never touched to show
+them; where a browser lacks the API the count, the stepping and replacing still work without the
+marks. Enter and the arrows go to the next or previous match from the caret, wrapping around, and
+the match is scrolled into the part of the page the sticky bars leave visible; Escape closes the
+bar with the current match selected in the document. The matches are found again whenever the
+page changes while the bar is open.
+
+Replacing goes through the browser's own editing (the current match selected, then insertText, or
+delete for an empty replacement), like every other change in this editor (D-159): the replacement
+takes the formatting of the match's first character, and the browser's undo takes it back. Replace
+all does the same for every match, last first so the others stay where they are. The browser's
+undo history has no way to group several changes, and rewriting the whole page as one change
+(insertHTML) was tried and rejected because the browser restructures the page (paragraphs moved
+inside the heading before them), so each replacement is its own step of undo; the FAQ says so.
+Regular expressions and searching by formatting (styles, fonts) are not offered.
+

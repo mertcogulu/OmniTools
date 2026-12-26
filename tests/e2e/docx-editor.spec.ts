@@ -169,6 +169,63 @@ test.describe("Document editor", () => {
     expect(readFileSync(path, "utf8")).toBe("Toplantı notları\nKatılımcılar: Ayşe ve Mehmet.\n1. Bütçe\n2. Takvim\ntehlikeli rapor\n");
   });
 
+  test("finds and replaces text with Ctrl+F and Ctrl+H, across formatting, keeping it", async ({ page }) => {
+    await page.goto("/en/tools/docx-visual-editor/");
+    const editor = page.getByTestId("doc-editor");
+    await editor.click();
+    await paste(page, "<h1>The cat report</h1><p>One <b>ca</b>t, two cats and a Cat.</p><ul><li>concatenate</li></ul>", "");
+    await page.keyboard.press("ControlOrMeta+f");
+    const query = page.getByTestId("doc-find-query");
+    const status = page.getByTestId("doc-find-status");
+    await expect(query).toBeFocused();
+    await query.fill("cat");
+    // The caret is at the end, so the first match after it is the first of all.
+    await expect(status).toHaveText("1 of 5");
+    await query.press("Enter");
+    await expect(status).toHaveText("2 of 5");
+    await query.press("Shift+Enter");
+    await query.press("Shift+Enter");
+    await expect(status).toHaveText("5 of 5");
+    await page.getByTestId("doc-find-case").check();
+    await expect(status).toHaveText("4 of 4");
+    await page.getByTestId("doc-find-case").uncheck();
+    await page.getByTestId("doc-find-whole").check();
+    await expect(status).toHaveText("1 of 3");
+    await query.fill("dog");
+    await expect(status).toHaveText("No matches");
+    await query.fill("cat");
+    // Escape goes back to the document with the match selected.
+    await query.press("Escape");
+    await expect(page.getByTestId("doc-find-bar")).toHaveCount(0);
+    await expect(editor).toBeFocused();
+    expect(await page.evaluate(() => document.getSelection()!.toString())).toBe("cat");
+
+    await page.keyboard.press("ControlOrMeta+h");
+    await expect(status).toHaveText("1 of 3");
+    await page.getByTestId("doc-replace-with").fill("dog");
+    await page.getByTestId("doc-replace").click();
+    await expect(editor.locator("h1")).toHaveText("The dog report");
+    await expect(status).toHaveText("1 of 2");
+    await page.getByTestId("doc-replace-all").click();
+    await expect(status).toHaveText("Replaced 2");
+    const text = async () => (await editor.innerText()).replace(/\u00a0/g, " ");
+    expect(await text()).toContain("One dog, two cats and a dog.");
+    // The match that ran across bold and plain text became bold, like its first letter.
+    await expect(editor.locator("b")).toHaveText("dog");
+    // Each replacement is a step of undo: the last one made (the first match) comes back first.
+    await page.getByTestId("doc-undo").click();
+    expect(await text()).toContain("One cat, two cats and a dog.");
+    await expect(status).toHaveText("1 of 1");
+    await page.getByTestId("doc-find-close").click();
+    await expect(page.getByTestId("doc-find-bar")).toHaveCount(0);
+
+    const { path } = await downloadResult(page, "document.docx");
+    const saved = docxToText(readDocx(new Uint8Array(readFileSync(path)))).replace(/\u00a0/g, " ");
+    expect(saved).toContain("The dog report");
+    expect(saved).toContain("One cat, two cats and a dog.");
+    expect(saved).toContain("concatenate");
+  });
+
   test("is accessible while a document is being edited", async ({ page }) => {
     await page.goto("/en/tools/docx-visual-editor/");
     await page.getByTestId("doc-editor").click();
@@ -178,7 +235,12 @@ test.describe("Document editor", () => {
     await page.getByTestId("doc-editor").locator("td").first().click();
     await expect(page.getByTestId("doc-addRow")).toBeVisible();
     await page.getByTestId("doc-link").click();
-    const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+    let results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+    expect(results.violations).toEqual([]);
+    await page.getByTestId("doc-find").click();
+    await page.getByTestId("doc-find-query").fill("Hello");
+    await expect(page.getByTestId("doc-find-status")).toHaveText("1 of 1");
+    results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
     expect(results.violations).toEqual([]);
   });
 
