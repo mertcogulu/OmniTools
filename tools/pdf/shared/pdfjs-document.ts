@@ -14,6 +14,7 @@
  */
 import type { PDFDocumentLoadingTask, PDFDocumentProxy, PDFWorker } from "pdfjs-dist";
 import { planRender, type RenderPlan } from "@/tools/pdf/convert/render-scale";
+import { extractLayoutPage, type ExtractedPage } from "@/tools/pdf/convert/layout-extract";
 import { pageText, type TextRun } from "@/tools/pdf/convert/text";
 
 export interface Thumbnail {
@@ -353,6 +354,48 @@ export class PdfJsDocument {
       } finally {
         page.cleanup();
       }
+    });
+  }
+
+  /**
+   * Text pieces, picture boxes and small shapes of page `index` (0-based), for layout
+   * reconstruction. With `pictures`, also the decoded pictures at least 16 pt on each side, except
+   * a full-page one under text; the canvases are the caller's to free.
+   */
+  layoutPage(index: number, pictures = false): Promise<(ExtractedPage & { canvases: Map<string, HTMLCanvasElement> }) | null> {
+    return this.enqueue(async () => {
+      const { OPS } = await import("pdfjs-dist");
+      const page = await this.doc.getPage(index + 1);
+      try {
+        const r = await extractLayoutPage(page, OPS);
+        const canvases = new Map<string, HTMLCanvasElement>();
+        if (pictures) {
+          const { width, height, runs, images } = r.layout;
+          const hasText = runs.some((x) => x.str.trim());
+          const ops = await page.getOperatorList();
+          for (const im of images) {
+            if (im.w < 16 || im.h < 16 || (hasText && im.w * im.h >= width * height * 0.8)) continue;
+            const o = r.objects.get(im.key);
+            if (!o) continue;
+            const data = o.id ? await objectOf(o.id.startsWith("g_") ? page.commonObjs : page.objs, o.id) : ops.argsArray[o.op]?.[0];
+            const canvas = imageCanvas(data);
+            if (canvas) canvases.set(im.key, canvas);
+          }
+        }
+        return { ...r, canvases };
+      } finally {
+        page.cleanup();
+      }
+    });
+  }
+
+  /** Title and author from the document information. */
+  info(): Promise<{ title?: string; author?: string } | null> {
+    return this.enqueue(async () => {
+      const meta = await this.doc.getMetadata().catch(() => null);
+      const info = (meta?.info ?? {}) as { Title?: unknown; Author?: unknown };
+      const str = (v: unknown) => (typeof v === "string" && v.trim() ? v.trim() : undefined);
+      return { title: str(info.Title), author: str(info.Author) };
     });
   }
 

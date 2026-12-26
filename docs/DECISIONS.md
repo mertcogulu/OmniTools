@@ -2532,3 +2532,34 @@ MP4 otherwise.
   (existing content is wrapped in q/Q first); notes always stay annotations. Existing annotations,
   links, fields and bookmarks are kept. The site tests' example of a planned tool moved from
   Annotate PDF to Edit existing PDF text.
+
+## D-147 — PDF to Word, HTML and EPUB with our own layout rebuilder (2026-12-26)
+
+- **PDF to Word** (T041), **PDF to HTML** (T044) and **PDF to EPUB** (T050) share one layout
+  rebuilder (`tools/pdf/convert/layout.ts`), a pure function over the text pieces, picture boxes
+  and small filled shapes PDF.js reports for each page. No new dependency: the output is written
+  by the existing DOCX writer, the DOCX-to-HTML renderer and the EPUB packager.
+- Rows are formed from pieces on one baseline and split at wide gaps; a page is read as two
+  columns only in bands where both sides hold full-width lines and a gutter stays empty, so a
+  title or table across the page keeps its place. Paragraphs break on larger gaps, indents,
+  outdents, a change of size, a short line ending a sentence or a list marker, and continue across
+  pages and columns when the sentence does. Words split by a hyphen at a line end are joined when
+  the next line starts in lower case.
+- Headings are lines in a larger size than the body text (each distinct size a level), or short
+  lines entirely in bold. Lists come from bullet and number markers or from small filled shapes
+  left of the line (how Chromium and Word draw bullets); levels follow the indent. Tables are
+  only made from lines whose pieces start at the same positions in two to twelve columns, so
+  prose is not cut into cells. Fonts give bold, italic and monospace runs; superscripts are kept.
+- Lines repeated in the top or bottom tenth of at least half of the pages, and page numbers, are
+  left out by default (an option keeps them). Pictures at least 16 pt on each side are kept in
+  reading order, as PNG, or JPEG when large and opaque, scaled to about 220 DPI at their size on
+  the page; a full-page picture under text (a scan with a text layer) is skipped.
+- Text drawn at an angle is left out and counted. Pages without any text (blank pages, scans and
+  photos of text) are counted and keep only their pictures; with pictures turned off a scan gives
+  the "no text found" message (OCR is not available). Exact positions, fonts, colours and
+  vector drawings are not reproduced; the tool pages say this before and after converting.
+- The EPUB is split into chapters at the top heading level used at least twice (or every 400
+  blocks without headings), with a table of contents of up to three heading levels, the PDF's
+  title and author when present, else the first heading and the file name. Unit tests read the
+  DOCX and EPUB back with our own readers; the e2e tests check all three files and that nothing
+  is uploaded.

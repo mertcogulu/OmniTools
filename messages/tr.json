@@ -25933,6 +25933,183 @@
         "backToEditing": "Düzenlemeye dön",
         "suffix": "-notlu"
       }
+    },
+    "pdf-to-word": {
+      "name": "PDF'ten Word'e",
+      "short": "PDF'i başlıkları, paragrafları, listeleri, tabloları ve görselleriyle düzenlenebilir bir Word belgesine çevirin.",
+      "metaTitle": "PDF'ten Word'e dönüştürücü — düzenlenebilir DOCX, ücretsiz ve gizli",
+      "metaDescription": "PDF'i tarayıcınızda Word'e (DOCX) çevirin: başlıklar, paragraflar, listeler, basit tablolar ve görseller düzenlenebilir metin olarak yeniden kurulur, tireyle bölünen sözcükler birleşir, üst bilgiler ve sayfa numaraları çıkarılır. Yükleme yok.",
+      "keywords": [
+        "pdf word çevirme",
+        "pdf docx dönüştürme",
+        "pdf düzenlenebilir word",
+        "pdf'i word yapma",
+        "ücretsiz pdf word"
+      ],
+      "howTo": [
+        "Bir PDF seçin.",
+        "Görsellerin eklenip eklenmeyeceğini ve üst/alt bilgilerle sayfa numaralarının çıkarılıp çıkarılmayacağını seçin.",
+        "Dönüştürüp Word belgesini indirin."
+      ],
+      "faq": [
+        {
+          "q": "Word dosyası PDF'in tıpatıp aynısı mı olur?",
+          "a": "Hayır: gerçek başlık stilleri, listeler ve tablolarla akan, düzenlenebilir metin olarak yeniden kurulur; normal bir belge gibi okunur ve düzenlenir. Her sayfanın birebir görüntüsü gerekiyorsa PDF'ten PNG'ye ya da JPG'ye aracını kullanın."
+        },
+        {
+          "q": "Düzen nasıl yeniden kuruluyor?",
+          "a": "PDF'ler paragrafları değil, her metin parçasının nereye çizildiğini saklar. Aynı taban çizgisindeki parçalar satır olur, satırlar sütun sütun okunur, paragraflar daha büyük boşluklarda, girintilerde ve kısa son satırlarda ayrılır. Daha büyük ya da kalın kısa satırlar başlık, madde imi veya numarayla başlayan satırlar liste, hizalı sütunlar basit tablo olur; satır sonunda tireyle bölünmüş sözcükler yeniden birleştirilir."
+        },
+        {
+          "q": "Üst bilgi, alt bilgi ve sayfa numaralarına ne oluyor?",
+          "a": "Sayfaların çoğunun üstünde ya da altında tekrarlanan satırlar ve sayfa numaraları, metni bölmesin diye varsayılan olarak çıkarılır. Korumak için seçeneğin işaretini kaldırın."
+        },
+        {
+          "q": "Neler aktarılmıyor?",
+          "a": "Tam konumlar, yazı tipleri, renkler, vektör çizimler, form alanları ve yorumlar. Eğik çizilmiş metin alınmaz. Taranmış sayfalarda okunacak metin yoktur; metin tanıma (OCR) henüz olmadığı için yalnızca görselleri alınır."
+        },
+        {
+          "q": "PDF'im yükleniyor mu?",
+          "a": "Hayır. Bu sayfa tarafından cihazınızda okunur ve dönüştürülür; hiçbir şey sunucuya gönderilmez."
+        }
+      ],
+      "ui": {
+        "run": "Word'e dönüştür",
+        "resultTitle": "Word belgeniz hazır",
+        "note": "Düzen; düzenlenebilir başlıklar, paragraflar, listeler, basit tablolar ve görseller olarak yeniden kurulur. Tam konumlar, sütunlar, yazı tipleri ve vektör çizimler kopyalanmaz.",
+        "resultNote": "Kullanmadan önce sonucu kontrol edin: birleştirilmiş ya da boş hücreli tablolar ve karmaşık düzenler düzeltme isteyebilir.",
+        "options": "Seçenekler",
+        "images": "Görselleri dahil et",
+        "dropRepeated": "Sayfa üst ve alt bilgilerini ve sayfa numaralarını çıkar",
+        "stages": {
+          "reading": "Sayfa okunuyor: {done} / {total}…",
+          "writing": "Yazılıyor…"
+        },
+        "resultLine": "Sayfa: {pages} · başlık: {headings} · paragraf: {paragraphs} · liste öğesi: {lists} · tablo: {tables} · görsel: {pictures}",
+        "removedNote": "Çıkarılan tekrarlı üst bilgi, alt bilgi ve sayfa numarası satırı: {count}.",
+        "textlessNote": "Metin içermeyen sayfa (boş, taranmış ya da fotoğrafı çekilmiş metin): {count}. Görseller dahilse alınır; metin tanıma (OCR) henüz yok.",
+        "rotatedNote": "Alınmayan eğik metin parçası (damgalar, yan etiketler): {count}.",
+        "contents": "İçindekiler",
+        "cover": "Kapak"
+      }
+    },
+    "pdf-to-html": {
+      "name": "PDF'ten HTML'ye",
+      "short": "PDF'i başlıkları, paragrafları, listeleri, tabloları ve görselleriyle tek ve temiz bir HTML sayfasına çevirin.",
+      "metaTitle": "PDF'ten HTML'ye dönüştürücü — temiz, tek dosya HTML, ücretsiz ve gizli",
+      "metaDescription": "PDF'i tarayıcınızda HTML'ye çevirin: anlamsal başlıklar, paragraflar, listeler, basit tablolar ve gömülü görsellerle her ekranda okunabilen tek bir dosya. Yükleme yok.",
+      "keywords": [
+        "pdf html çevirme",
+        "pdf html dönüştürme",
+        "pdf web sayfası yapma",
+        "pdf html5",
+        "ücretsiz pdf html"
+      ],
+      "howTo": [
+        "Bir PDF seçin.",
+        "Görsellerin eklenip eklenmeyeceğini ve üst/alt bilgilerle sayfa numaralarının çıkarılıp çıkarılmayacağını seçin.",
+        "Dönüştürüp HTML dosyasını indirin."
+      ],
+      "faq": [
+        {
+          "q": "Nasıl bir HTML oluşuyor?",
+          "a": "Anlamsal h1–h6, p, ul, ol ve table öğeleri içeren, görselleri gömülü tek bir dosya: çevrimdışı çalışır, telefonlarda akar ve bir içerik yönetim sistemine yapıştırılabilir. Sayfanın birebir görünümünü kopyalamaz."
+        },
+        {
+          "q": "Düzen nasıl yeniden kuruluyor?",
+          "a": "PDF'ler paragrafları değil, her metin parçasının nereye çizildiğini saklar. Aynı taban çizgisindeki parçalar satır olur, satırlar sütun sütun okunur, paragraflar daha büyük boşluklarda, girintilerde ve kısa son satırlarda ayrılır. Daha büyük ya da kalın kısa satırlar başlık, madde imi veya numarayla başlayan satırlar liste, hizalı sütunlar basit tablo olur; satır sonunda tireyle bölünmüş sözcükler yeniden birleştirilir."
+        },
+        {
+          "q": "Üst bilgi, alt bilgi ve sayfa numaralarına ne oluyor?",
+          "a": "Sayfaların çoğunun üstünde ya da altında tekrarlanan satırlar ve sayfa numaraları, metni bölmesin diye varsayılan olarak çıkarılır. Korumak için seçeneğin işaretini kaldırın."
+        },
+        {
+          "q": "Neler aktarılmıyor?",
+          "a": "Tam konumlar, yazı tipleri, renkler, vektör çizimler, form alanları ve yorumlar. Eğik çizilmiş metin alınmaz. Taranmış sayfalarda okunacak metin yoktur; metin tanıma (OCR) henüz olmadığı için yalnızca görselleri alınır."
+        },
+        {
+          "q": "PDF'im yükleniyor mu?",
+          "a": "Hayır. Bu sayfa tarafından cihazınızda okunur ve dönüştürülür; hiçbir şey sunucuya gönderilmez."
+        }
+      ],
+      "ui": {
+        "run": "HTML'ye dönüştür",
+        "resultTitle": "HTML dosyanız hazır",
+        "note": "Metin, her ekrana uyan anlamsal HTML olarak yeniden kurulur; görseller dosyaya gömülür. Tam konumlar, sütunlar, yazı tipleri ve vektör çizimler kopyalanmaz.",
+        "resultNote": "Dosyada betik yoktur ve internetten hiçbir şey yüklemez.",
+        "options": "Seçenekler",
+        "images": "Görselleri dahil et",
+        "dropRepeated": "Sayfa üst ve alt bilgilerini ve sayfa numaralarını çıkar",
+        "stages": {
+          "reading": "Sayfa okunuyor: {done} / {total}…",
+          "writing": "Yazılıyor…"
+        },
+        "resultLine": "Sayfa: {pages} · başlık: {headings} · paragraf: {paragraphs} · liste öğesi: {lists} · tablo: {tables} · görsel: {pictures}",
+        "removedNote": "Çıkarılan tekrarlı üst bilgi, alt bilgi ve sayfa numarası satırı: {count}.",
+        "textlessNote": "Metin içermeyen sayfa (boş, taranmış ya da fotoğrafı çekilmiş metin): {count}. Görseller dahilse alınır; metin tanıma (OCR) henüz yok.",
+        "rotatedNote": "Alınmayan eğik metin parçası (damgalar, yan etiketler): {count}.",
+        "contents": "İçindekiler",
+        "cover": "Kapak"
+      }
+    },
+    "pdf-to-epub": {
+      "name": "PDF'ten EPUB'a",
+      "short": "PDF'i bölümleri, içindekiler tablosu ve görselleriyle akışkan bir EPUB e-kitaba çevirin.",
+      "metaTitle": "PDF'ten EPUB'a dönüştürücü — akışkan e-kitap, ücretsiz ve gizli",
+      "metaDescription": "PDF'i tarayıcınızda EPUB'a çevirin: metin başlıklarda bölünen akışkan bölümler olarak, içindekiler tablosu, listeler, tablolar ve görsellerle e-okuyucular ve telefonlar için yeniden kurulur. Yükleme yok.",
+      "keywords": [
+        "pdf epub çevirme",
+        "pdf epub dönüştürme",
+        "pdf e-kitap yapma",
+        "kindle için pdf epub",
+        "ücretsiz pdf epub"
+      ],
+      "howTo": [
+        "Bir PDF seçin.",
+        "Görsellerin eklenip eklenmeyeceğini ve üst/alt bilgilerle sayfa numaralarının çıkarılıp çıkarılmayacağını seçin.",
+        "Dönüştürüp EPUB kitabını indirin."
+      ],
+      "faq": [
+        {
+          "q": "Bölümler nasıl oluşuyor?",
+          "a": "Birden çok kez kullanılan en üst düzeydeki her başlıkta yeni bir bölüm başlar ve içindekiler tablosu başlıkları listeler. Başlıksız bir PDF tek bölüm olur (uzun olanlar parçalara ayrılır). Başlık ve yazar, varsa PDF'in özelliklerinden alınır."
+        },
+        {
+          "q": "Düzen nasıl yeniden kuruluyor?",
+          "a": "PDF'ler paragrafları değil, her metin parçasının nereye çizildiğini saklar. Aynı taban çizgisindeki parçalar satır olur, satırlar sütun sütun okunur, paragraflar daha büyük boşluklarda, girintilerde ve kısa son satırlarda ayrılır. Daha büyük ya da kalın kısa satırlar başlık, madde imi veya numarayla başlayan satırlar liste, hizalı sütunlar basit tablo olur; satır sonunda tireyle bölünmüş sözcükler yeniden birleştirilir."
+        },
+        {
+          "q": "Üst bilgi, alt bilgi ve sayfa numaralarına ne oluyor?",
+          "a": "Sayfaların çoğunun üstünde ya da altında tekrarlanan satırlar ve sayfa numaraları, metni bölmesin diye varsayılan olarak çıkarılır. Korumak için seçeneğin işaretini kaldırın."
+        },
+        {
+          "q": "Neler aktarılmıyor?",
+          "a": "Tam konumlar, yazı tipleri, renkler, vektör çizimler, form alanları ve yorumlar. Eğik çizilmiş metin alınmaz. Taranmış sayfalarda okunacak metin yoktur; metin tanıma (OCR) henüz olmadığı için yalnızca görselleri alınır."
+        },
+        {
+          "q": "PDF'im yükleniyor mu?",
+          "a": "Hayır. Bu sayfa tarafından cihazınızda okunur ve dönüştürülür; hiçbir şey sunucuya gönderilmez."
+        }
+      ],
+      "ui": {
+        "run": "EPUB'a dönüştür",
+        "resultTitle": "EPUB kitabınız hazır",
+        "note": "Metin, başlıklarda bölünen akışkan EPUB 3 bölümleri ve içindekiler tablosuyla yeniden kurulur. Tam konumlar, sütunlar, yazı tipleri ve vektör çizimler kopyalanmaz.",
+        "resultNote": "Apple Books, Google Play Kitaplar, Kobo, Thorium ya da herhangi bir EPUB okuyucuda açın; Kindle EPUB'ı Send to Kindle ile okur.",
+        "options": "Seçenekler",
+        "images": "Görselleri dahil et",
+        "dropRepeated": "Sayfa üst ve alt bilgilerini ve sayfa numaralarını çıkar",
+        "stages": {
+          "reading": "Sayfa okunuyor: {done} / {total}…",
+          "writing": "Yazılıyor…"
+        },
+        "resultLine": "Sayfa: {pages} · başlık: {headings} · paragraf: {paragraphs} · liste öğesi: {lists} · tablo: {tables} · görsel: {pictures}",
+        "removedNote": "Çıkarılan tekrarlı üst bilgi, alt bilgi ve sayfa numarası satırı: {count}.",
+        "textlessNote": "Metin içermeyen sayfa (boş, taranmış ya da fotoğrafı çekilmiş metin): {count}. Görseller dahilse alınır; metin tanıma (OCR) henüz yok.",
+        "rotatedNote": "Alınmayan eğik metin parçası (damgalar, yan etiketler): {count}.",
+        "contents": "İçindekiler",
+        "cover": "Kapak"
+      }
     }
   }
 }

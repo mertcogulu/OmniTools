@@ -25933,6 +25933,183 @@
         "backToEditing": "Back to editing",
         "suffix": "-annotated"
       }
+    },
+    "pdf-to-word": {
+      "name": "PDF to Word",
+      "short": "Turn a PDF into an editable Word document with headings, paragraphs, lists, tables and pictures.",
+      "metaTitle": "PDF to Word converter — editable DOCX, free and private",
+      "metaDescription": "Convert PDF to Word (DOCX) in your browser: headings, paragraphs, lists, simple tables and pictures rebuilt as editable text, hyphenated words joined, headers and page numbers left out. No upload.",
+      "keywords": [
+        "pdf to word",
+        "convert pdf to docx",
+        "pdf to editable word",
+        "pdf to doc converter",
+        "pdf to word free"
+      ],
+      "howTo": [
+        "Choose a PDF.",
+        "Choose whether to include pictures and leave out headers, footers and page numbers.",
+        "Convert and download the Word document."
+      ],
+      "faq": [
+        {
+          "q": "Will the Word file look exactly like the PDF?",
+          "a": "No: it is rebuilt as flowing, editable text with real heading styles, lists and tables, so it reads and edits like a normal document. Use PDF to PNG or JPG if you need an exact picture of each page."
+        },
+        {
+          "q": "How is the layout rebuilt?",
+          "a": "PDFs store where each piece of text is drawn, not paragraphs. Pieces on one baseline become lines, lines are read column by column, and paragraphs break at larger gaps, indents and short last lines. Larger or bold short lines become headings, lines starting with bullets or numbers become lists, aligned columns become simple tables, and words split by a hyphen at a line end are joined again."
+        },
+        {
+          "q": "What happens to headers, footers and page numbers?",
+          "a": "Lines that repeat at the top or bottom of most pages, and page numbers, are left out by default so they don't interrupt the text. Untick the option to keep them."
+        },
+        {
+          "q": "What isn't carried over?",
+          "a": "Exact positions, fonts, colours, vector drawings, form fields and comments. Text drawn at an angle is left out. Scanned pages have no text to read; only their pictures are kept, because text recognition (OCR) isn't available yet."
+        },
+        {
+          "q": "Is my PDF uploaded?",
+          "a": "No. It is read and converted by this page on your device; nothing is sent to a server."
+        }
+      ],
+      "ui": {
+        "run": "Convert to Word",
+        "resultTitle": "Your Word document is ready",
+        "note": "The layout is rebuilt as editable headings, paragraphs, lists, simple tables and pictures. Exact positions, columns, fonts and vector drawings are not copied.",
+        "resultNote": "Check the result before you use it: tables with merged or empty cells and complex layouts may need tidying.",
+        "options": "Options",
+        "images": "Include pictures",
+        "dropRepeated": "Leave out running headers, footers and page numbers",
+        "stages": {
+          "reading": "Reading page {done} of {total}…",
+          "writing": "Writing…"
+        },
+        "resultLine": "Pages: {pages} · headings: {headings} · paragraphs: {paragraphs} · list items: {lists} · tables: {tables} · pictures: {pictures}",
+        "removedNote": "Repeated header, footer and page-number lines left out: {count}.",
+        "textlessNote": "Pages without text (blank, or scans and photos of text): {count}. Their pictures are kept when included; text recognition (OCR) isn't available yet.",
+        "rotatedNote": "Text pieces at an angle left out (stamps, side labels): {count}.",
+        "contents": "Contents",
+        "cover": "Cover"
+      }
+    },
+    "pdf-to-html": {
+      "name": "PDF to HTML",
+      "short": "Turn a PDF into one clean HTML page with headings, paragraphs, lists, tables and pictures.",
+      "metaTitle": "PDF to HTML converter — clean, self-contained HTML, free and private",
+      "metaDescription": "Convert PDF to HTML in your browser: one self-contained file with semantic headings, paragraphs, lists, simple tables and embedded pictures, readable on any screen. No upload.",
+      "keywords": [
+        "pdf to html",
+        "convert pdf to html",
+        "pdf to web page",
+        "pdf to html5",
+        "pdf to html free"
+      ],
+      "howTo": [
+        "Choose a PDF.",
+        "Choose whether to include pictures and leave out headers, footers and page numbers.",
+        "Convert and download the HTML file."
+      ],
+      "faq": [
+        {
+          "q": "What kind of HTML is it?",
+          "a": "A single file with semantic h1–h6, p, ul, ol and table elements and the pictures embedded, so it works offline, reflows on phones and can be pasted into a CMS. It doesn't copy the page's exact look."
+        },
+        {
+          "q": "How is the layout rebuilt?",
+          "a": "PDFs store where each piece of text is drawn, not paragraphs. Pieces on one baseline become lines, lines are read column by column, and paragraphs break at larger gaps, indents and short last lines. Larger or bold short lines become headings, lines starting with bullets or numbers become lists, aligned columns become simple tables, and words split by a hyphen at a line end are joined again."
+        },
+        {
+          "q": "What happens to headers, footers and page numbers?",
+          "a": "Lines that repeat at the top or bottom of most pages, and page numbers, are left out by default so they don't interrupt the text. Untick the option to keep them."
+        },
+        {
+          "q": "What isn't carried over?",
+          "a": "Exact positions, fonts, colours, vector drawings, form fields and comments. Text drawn at an angle is left out. Scanned pages have no text to read; only their pictures are kept, because text recognition (OCR) isn't available yet."
+        },
+        {
+          "q": "Is my PDF uploaded?",
+          "a": "No. It is read and converted by this page on your device; nothing is sent to a server."
+        }
+      ],
+      "ui": {
+        "run": "Convert to HTML",
+        "resultTitle": "Your HTML file is ready",
+        "note": "The text is rebuilt as semantic HTML that reflows on any screen; pictures are embedded in the file. Exact positions, columns, fonts and vector drawings are not copied.",
+        "resultNote": "The file has no scripts and loads nothing from the internet.",
+        "options": "Options",
+        "images": "Include pictures",
+        "dropRepeated": "Leave out running headers, footers and page numbers",
+        "stages": {
+          "reading": "Reading page {done} of {total}…",
+          "writing": "Writing…"
+        },
+        "resultLine": "Pages: {pages} · headings: {headings} · paragraphs: {paragraphs} · list items: {lists} · tables: {tables} · pictures: {pictures}",
+        "removedNote": "Repeated header, footer and page-number lines left out: {count}.",
+        "textlessNote": "Pages without text (blank, or scans and photos of text): {count}. Their pictures are kept when included; text recognition (OCR) isn't available yet.",
+        "rotatedNote": "Text pieces at an angle left out (stamps, side labels): {count}.",
+        "contents": "Contents",
+        "cover": "Cover"
+      }
+    },
+    "pdf-to-epub": {
+      "name": "PDF to EPUB",
+      "short": "Turn a PDF into a reflowable EPUB e-book with chapters, a table of contents and pictures.",
+      "metaTitle": "PDF to EPUB converter — reflowable e-book, free and private",
+      "metaDescription": "Convert PDF to EPUB in your browser: text rebuilt as reflowable chapters split at headings, with a table of contents, lists, tables and pictures, for e-readers and phones. No upload.",
+      "keywords": [
+        "pdf to epub",
+        "convert pdf to epub",
+        "pdf to ebook",
+        "pdf to epub for kindle",
+        "pdf to epub free"
+      ],
+      "howTo": [
+        "Choose a PDF.",
+        "Choose whether to include pictures and leave out headers, footers and page numbers.",
+        "Convert and download the EPUB book."
+      ],
+      "faq": [
+        {
+          "q": "How are chapters made?",
+          "a": "A new chapter starts at each heading of the top level used more than once, and the table of contents lists the headings. A PDF without headings becomes one chapter (long ones are split into parts). The title and author come from the PDF's properties when it has them."
+        },
+        {
+          "q": "How is the layout rebuilt?",
+          "a": "PDFs store where each piece of text is drawn, not paragraphs. Pieces on one baseline become lines, lines are read column by column, and paragraphs break at larger gaps, indents and short last lines. Larger or bold short lines become headings, lines starting with bullets or numbers become lists, aligned columns become simple tables, and words split by a hyphen at a line end are joined again."
+        },
+        {
+          "q": "What happens to headers, footers and page numbers?",
+          "a": "Lines that repeat at the top or bottom of most pages, and page numbers, are left out by default so they don't interrupt the text. Untick the option to keep them."
+        },
+        {
+          "q": "What isn't carried over?",
+          "a": "Exact positions, fonts, colours, vector drawings, form fields and comments. Text drawn at an angle is left out. Scanned pages have no text to read; only their pictures are kept, because text recognition (OCR) isn't available yet."
+        },
+        {
+          "q": "Is my PDF uploaded?",
+          "a": "No. It is read and converted by this page on your device; nothing is sent to a server."
+        }
+      ],
+      "ui": {
+        "run": "Convert to EPUB",
+        "resultTitle": "Your EPUB book is ready",
+        "note": "The text is rebuilt as reflowable EPUB 3 chapters split at headings, with a table of contents. Exact positions, columns, fonts and vector drawings are not copied.",
+        "resultNote": "Open it in Apple Books, Google Play Books, Kobo, Thorium or any EPUB reader; Kindle reads EPUB through Send to Kindle.",
+        "options": "Options",
+        "images": "Include pictures",
+        "dropRepeated": "Leave out running headers, footers and page numbers",
+        "stages": {
+          "reading": "Reading page {done} of {total}…",
+          "writing": "Writing…"
+        },
+        "resultLine": "Pages: {pages} · headings: {headings} · paragraphs: {paragraphs} · list items: {lists} · tables: {tables} · pictures: {pictures}",
+        "removedNote": "Repeated header, footer and page-number lines left out: {count}.",
+        "textlessNote": "Pages without text (blank, or scans and photos of text): {count}. Their pictures are kept when included; text recognition (OCR) isn't available yet.",
+        "rotatedNote": "Text pieces at an angle left out (stamps, side labels): {count}.",
+        "contents": "Contents",
+        "cover": "Cover"
+      }
     }
   }
 }
