@@ -2529,3 +2529,23 @@ MP4 otherwise.
   missing) on samples, the repository's workflow and node_modules YAML files: same data before and
   after formatting, formatting is stable, and JSON written as YAML reads back unchanged in libyaml,
   a YAML 1.1 reader. The text box now also opens .yaml, .yml, .js and .css files.
+
+## D-146 — Annotate PDF with standard annotations and their own appearances (2026-12-26)
+
+- **Annotate PDF** (T014) adds highlights, freehand pen strokes, rectangles, ellipses, arrows and
+  sticky notes drawn on a page preview. Each mark is written as the matching standard annotation
+  (Highlight with QuadPoints, Ink with InkList, Square, Circle, Line with an open arrow end, Text)
+  with its own appearance stream, colour, border width, dates and a unique name, so readers that
+  don't build appearances themselves still show it the same way, and it stays movable, editable
+  and deletable in Acrobat, Preview and browsers. Highlights use the Multiply blend mode, so the
+  text under them stays readable; page content is not changed.
+- Note text is stored as UTF-16 in /Contents and shown by the reader in its own font, so notes need
+  no embedded font and are not blocked by the Unicode font decision (D-095). Note icons keep their
+  size and stay upright (NoZoom, NoRotate).
+- Positions are shares of the page as shown and are mapped through the crop box and /Rotate with
+  the stamp tools' helpers; unit tests read the result back with PDF.js on pages rotated 90 and
+  270 degrees and with crop boxes.
+- "Drawn into the page" paints the same appearances into the page content as form XObjects
+  (existing content is wrapped in q/Q first); notes always stay annotations. Existing annotations,
+  links, fields and bookmarks are kept. The site tests' example of a planned tool moved from
+  Annotate PDF to Edit existing PDF text.

@@ -21,6 +21,9 @@ export interface Thumbnail {
   /** Rendered size at the page's own /Rotate (CSS pixels before scaling). */
   width: number;
   height: number;
+  /** Size of the page as shown, in points. */
+  widthPt?: number;
+  heightPt?: number;
 }
 
 /** A piece of page text and its box as shares (0–1) of the shown page, from the top-left. */
@@ -209,7 +212,7 @@ export class PdfJsDocument {
     return this.enqueue(async () => {
       const dpr = Math.min(2, globalThis.devicePixelRatio || 1);
       const canvas = (this.thumbCanvas ??= document.createElement("canvas"));
-      const { viewport } = await this.draw(index, canvas, (w, h) => {
+      const { base, viewport } = await this.draw(index, canvas, (w, h) => {
         const scale = (size * dpr) / Math.max(w, h);
         return { scale, width: Math.max(1, Math.floor(w * scale)), height: Math.max(1, Math.floor(h * scale)) };
       });
@@ -218,7 +221,7 @@ export class PdfJsDocument {
       if (!blob || this.destroyed) return null;
       const url = URL.createObjectURL(blob);
       this.urls.add(url);
-      return { url, width: viewport.width / dpr, height: viewport.height / dpr };
+      return { url, width: viewport.width / dpr, height: viewport.height / dpr, widthPt: base.width, heightPt: base.height };
     });
   }
 

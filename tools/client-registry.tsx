@@ -32,6 +32,7 @@ const loaders = {
   "password-protect-pdf": dynamic(() => import("./pdf/crypt/PasswordTools").then((m) => m.ProtectPdfTool), { ssr: false, loading: () => <ToolLoading /> }),
   "unlock-pdf-with-known-password": dynamic(() => import("./pdf/crypt/PasswordTools").then((m) => m.UnlockPdfTool), { ssr: false, loading: () => <ToolLoading /> }),
   "redact-pdf-securely": dynamic(() => import("./pdf/redact/RedactPdfTool").then((m) => m.RedactPdfTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "annotate-pdf": dynamic(() => import("./pdf/annotate/AnnotatePdfTool").then((m) => m.AnnotatePdfTool), { ssr: false, loading: () => <ToolLoading /> }),
   "inspect-video-metadata": dynamic(() => import("./video/VideoInfoTool").then((m) => m.VideoInfoTool), { ssr: false, loading: () => <ToolLoading /> }),
   "extract-video-frames": dynamic(() => import("./video/VideoFramesTool").then((m) => m.VideoFramesTool), { ssr: false, loading: () => <ToolLoading /> }),
   "video-to-gif": dynamic(() => import("./video/VideoToGifTool").then((m) => m.VideoToGifTool), { ssr: false, loading: () => <ToolLoading /> }),

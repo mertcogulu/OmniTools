@@ -20,17 +20,17 @@ test.describe("site", () => {
 
   test("home shows real counts and only released tools", async ({ page }) => {
     await page.goto("/en/");
-    await expect(page.getByText("423 tools ready to use", { exact: true })).toBeVisible();
+    await expect(page.getByText("424 tools ready to use", { exact: true })).toBeVisible();
     // No roadmap anywhere on the site (D-081): no counts of planned work, no links to it.
     await expect(page.getByText(/roadmap|planned/i)).toHaveCount(0);
     await expect(page.locator('a[href*="/roadmap"]')).toHaveCount(0);
     await expect(page.getByRole("link", { name: /Merge PDF/ }).first()).toBeVisible();
     // Planned tools are never links.
-    await expect(page.locator('a[href*="/tools/annotate-pdf"]')).toHaveCount(0);
+    await expect(page.locator('a[href*="/tools/edit-existing-pdf-text"]')).toHaveCount(0);
   });
 
   test("planned tools have no page", async ({ page }) => {
-    const res = await page.goto("/en/tools/annotate-pdf/");
+    const res = await page.goto("/en/tools/edit-existing-pdf-text/");
     expect(res?.status()).toBe(404);
   });
 
@@ -38,7 +38,7 @@ test.describe("site", () => {
     await page.goto("/en/categories/pdf/");
     await expect(page.getByRole("link", { name: /Merge PDF/ })).toBeVisible();
     await expect(page.getByRole("link", { name: /Split PDF/ })).toBeVisible();
-    await expect(page.getByText("Annotate PDF")).toHaveCount(0);
+    await expect(page.getByText("Edit existing PDF text")).toHaveCount(0);
     await expect(page.getByText(/planned/i)).toHaveCount(0);
     // OCR & AI has no released tool yet: no card on the home page, no link in the footer, no page.
     await page.goto("/en/");
