@@ -22639,6 +22639,10 @@
           "a": "Yes. Select the rows to sort, or just one cell of a table, and choose Sort: pick the column and Ascending or Descending, and say whether the first row holds titles. Numbers come before text, text is sorted without regard to case, and empty cells go last; formulas that refer to their own row move with it. Undo puts the rows back."
         },
         {
+          "q": "Can I find and replace?",
+          "a": "Yes. Choose Find, or press Ctrl+F (Cmd+F on a Mac) in the grid; Ctrl+H opens it with Replace. It searches what is typed in the cells of the sheet you are on, formulas included, row by row; Enter goes to the next match and Shift+Enter to the previous one. Replace all is one step of undo."
+        },
+        {
           "q": "What about formatting in the files I open?",
           "a": "The editor works with cell values and formulas. Fonts, colours, borders, number formats, merged cells, charts, pictures and comments are not shown and are not saved. Keep the original if you need them."
         },
@@ -22678,6 +22682,20 @@
         "sortHeader": "First row is a header (stays in place)",
         "sortAsc": "Ascending",
         "sortDesc": "Descending",
+        "find": "Find",
+        "findTitle": "Find and replace",
+        "findWhat": "Find",
+        "findPrev": "Previous match",
+        "findNext": "Next match",
+        "findCount": "{at} of {count}",
+        "findNone": "No matches",
+        "findCase": "Match case",
+        "findWhole": "Whole cell",
+        "findClose": "Close find",
+        "replaceWith": "Replace with",
+        "replace": "Replace",
+        "replaceAll": "Replace all",
+        "findReplaced": "Replaced in {count} cells",
         "nameBox": "Cell reference",
         "formulaBar": "Cell contents or formula",
         "grid": "Spreadsheet cells",

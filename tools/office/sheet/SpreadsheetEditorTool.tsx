@@ -5,7 +5,7 @@
  * as you type, several sheets, undo, copy and paste; opens XLSX, XLS, ODS and CSV, and saves an
  * XLSX with its formulas, or the values as ODS, XLS or CSV.
  */
-import { ArrowDownAZ, ArrowDownToLine, ArrowDownZA, ArrowRightToLine, BetweenHorizontalStart, BetweenVerticalStart, CircleAlert, Download, Eraser, Pencil, Plus, Redo2, Trash2, Undo2 } from "lucide-react";
+import { ArrowDownAZ, ArrowDownToLine, ArrowDownZA, ArrowRightToLine, BetweenHorizontalStart, BetweenVerticalStart, ChevronDown, ChevronUp, CircleAlert, Download, Eraser, Pencil, Plus, Redo2, Search, Trash2, Undo2, X } from "lucide-react";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ClipboardEvent, type KeyboardEvent, type MouseEvent, type PointerEvent } from "react";
 import { useI18n } from "@/components/layout/I18nProvider";
 import { FileDropzone } from "@/components/tool-ui/FileDropzone";
@@ -22,6 +22,7 @@ import { readOds, writeOds } from "../ods";
 import { readXls, writeXls, xlsLimits } from "../xls";
 import { MAX_CELLS, readXlsx, writeXlsx, type Sheet } from "../xlsx";
 import { cellName, colName, displayValue, FUNCTIONS, isError, MAX_COLS, MAX_ROWS, parseFormula, shiftFormula, spanText } from "./formula";
+import { findMatches, replaceIn, stepMatch } from "./find";
 import { currentRegion, looksLikeHeader, sortRange, type Range } from "./sort";
 import {
   addSheet,
@@ -104,6 +105,9 @@ export function SpreadsheetEditorTool({ slug, input, messages }: ToolUiProps<Fil
   const [dirty, setDirty] = useState(false);
   const [sorting, setSorting] = useState<{ range: Range; header: boolean; key: number } | null>(null);
   const sortFirstRef = useRef<HTMLSelectElement>(null);
+  const [finding, setFinding] = useState<{ query: string; replacement: string; matchCase: boolean; wholeCell: boolean; replacing: boolean } | null>(null);
+  const [findNote, setFindNote] = useState<string | null>(null);
+  const findRef = useRef<HTMLInputElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
   const colHeadRef = useRef<HTMLDivElement>(null);
   const rowHeadRef = useRef<HTMLDivElement>(null);
@@ -119,6 +123,12 @@ export function SpreadsheetEditorTool({ slug, input, messages }: ToolUiProps<Fil
   useEffect(() => {
     if (sortOpen) sortFirstRef.current?.focus();
   }, [sortOpen]);
+  const findOpen = finding !== null;
+  useEffect(() => {
+    if (!findOpen) return;
+    findRef.current?.focus();
+    findRef.current?.select();
+  }, [findOpen]);
   const cells = book.sheets[sheet]!.cells;
   const used = useMemo(() => sheetSize(book.sheets[sheet]!), [book, sheet]);
   const b = box(sel);
@@ -242,6 +252,7 @@ export function SpreadsheetEditorTool({ slug, input, messages }: ToolUiProps<Fil
   /** Opens the sort panel for the selection, or for the block of data around a single selected cell. */
   const openSort = () => {
     commit();
+    setFinding(null);
     const range: Range = b.top === b.bottom && b.left === b.right ? currentRegion(cells, sel.row, sel.col) : { ...b };
     setSel({ row: range.top, col: range.left, row2: range.bottom, col2: range.right });
     setSorting({ range, header: looksLikeHeader(cells, range, (r, c) => calc.value(sheet, r, c)), key: clamp(sel.col, range.left, range.right) });
@@ -260,6 +271,46 @@ export function SpreadsheetEditorTool({ slug, input, messages }: ToolUiProps<Fil
         return sortRange(bk, sheet, rows, key, descending, (r, col) => c.value(sheet, r, col), locale);
       });
     closeSort();
+  };
+  /* ----- find and replace ----- */
+  const findOpts = finding ? { matchCase: finding.matchCase, wholeCell: finding.wholeCell } : { matchCase: false, wholeCell: false };
+  const matches = finding ? findMatches(cells, finding.query, findOpts) : [];
+  const matchAt = matches.findIndex((m) => m.row === sel.row && m.col === sel.col);
+  const openFind = (replacing: boolean) => {
+    commit();
+    setFindNote(null);
+    setSorting(null);
+    setFinding((f) => (f ? { ...f, replacing: f.replacing || replacing } : { query: "", replacement: "", matchCase: false, wholeCell: false, replacing }));
+    findRef.current?.focus();
+    findRef.current?.select();
+  };
+  const closeFind = () => {
+    setFinding(null);
+    setFindNote(null);
+    focusGrid();
+  };
+  const findStep = (back: boolean) => {
+    const next = stepMatch(matches, { row: sel.row, col: sel.col }, back);
+    setFindNote(null);
+    if (next) setSel(single(next.row, next.col));
+  };
+  const replaceOne = () => {
+    if (!finding) return;
+    if (matchAt < 0) return findStep(false);
+    const raw = cells[sel.row]![sel.col]!;
+    const next = normalizeInput(replaceIn(raw, finding.query, finding.replacement, findOpts));
+    if (next !== raw) apply((bk) => setCells(bk, sheet, [{ row: sel.row, col: sel.col, raw: next }]));
+    // The next match after this cell, among the cells as they will be.
+    const after = matches.filter((m) => m.row !== sel.row || m.col !== sel.col);
+    const step = stepMatch(after, { row: sel.row, col: sel.col }, false);
+    if (step) setSel(single(step.row, step.col));
+    setFindNote(null);
+  };
+  const replaceAll = () => {
+    if (!finding || !matches.length) return;
+    const edits: CellEdit[] = matches.map((m) => ({ ...m, raw: normalizeInput(replaceIn(cells[m.row]![m.col]!, finding.query, finding.replacement, findOpts)) }));
+    apply((bk) => setCells(bk, sheet, edits));
+    setFindNote(format(ui.findReplaced!, { count: edits.length }));
   };
   const lines = (axis: "row" | "col", insert: boolean) => {
     const at = axis === "row" ? b.top : b.left;
@@ -327,6 +378,9 @@ export function SpreadsheetEditorTool({ slug, input, messages }: ToolUiProps<Fil
       } else if (lower === "d") {
         e.preventDefault();
         fill("down");
+      } else if (lower === "f" || lower === "h") {
+        e.preventDefault();
+        openFind(lower === "h");
       }
     } else if (k.length === 1) {
       e.preventDefault();
@@ -725,12 +779,98 @@ export function SpreadsheetEditorTool({ slug, input, messages }: ToolUiProps<Fil
           {toolButton(ui.fillRight!, <ArrowRightToLine size={16} aria-hidden="true" />, () => fill("right"), "sheet-fill-right", b.left === b.right)}
           {toolButton(ui.clear!, <Eraser size={16} aria-hidden="true" />, clearSelection, "sheet-clear")}
           <span className="mx-1 h-6 w-px bg-[var(--color-border)]" aria-hidden="true" />
+          <button type="button" className="btn btn-ghost min-h-9 gap-1.5 px-2 text-sm" onClick={() => openFind(true)} title={ui.find} aria-expanded={finding !== null} data-testid="sheet-find-open">
+            <Search size={16} aria-hidden="true" />
+            <span className="hidden sm:inline">{ui.find}</span>
+            <span className="sr-only sm:hidden">{ui.find}</span>
+          </button>
           <button type="button" className="btn btn-ghost min-h-9 gap-1.5 px-2 text-sm" onClick={openSort} title={ui.sort} aria-expanded={sorting !== null} data-testid="sheet-sort-open">
             <ArrowDownAZ size={16} aria-hidden="true" />
             <span className="hidden sm:inline">{ui.sort}</span>
             <span className="sr-only sm:hidden">{ui.sort}</span>
           </button>
         </div>
+        {finding && (
+          <div
+            role="search"
+            aria-label={ui.findTitle}
+            className="bg-surface-2 flex items-start gap-2 rounded-lg p-2 text-sm"
+            data-testid="sheet-find"
+            onKeyDown={(e) => {
+              if (e.key === "Escape") {
+                e.preventDefault();
+                closeFind();
+              }
+            }}
+          >
+            <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-2">
+            <input
+              ref={findRef}
+              className="input min-h-9 w-44 py-1"
+              aria-label={ui.findWhat}
+              placeholder={ui.findWhat}
+              value={finding.query}
+              onChange={(e) => {
+                setFinding({ ...finding, query: e.target.value });
+                setFindNote(null);
+              }}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  e.preventDefault();
+                  findStep(e.shiftKey);
+                }
+              }}
+              data-testid="sheet-find-query"
+            />
+            <span className="flex gap-1">
+              <button type="button" className="btn btn-ghost btn-icon min-h-9 min-w-9" onClick={() => findStep(true)} disabled={!matches.length} aria-label={ui.findPrev} title={ui.findPrev} data-testid="sheet-find-prev">
+                <ChevronUp size={16} aria-hidden="true" />
+              </button>
+              <button type="button" className="btn btn-ghost btn-icon min-h-9 min-w-9" onClick={() => findStep(false)} disabled={!matches.length} aria-label={ui.findNext} title={ui.findNext} data-testid="sheet-find-next">
+                <ChevronDown size={16} aria-hidden="true" />
+              </button>
+            </span>
+            <span className="text-muted tabular-nums" role="status" data-testid="sheet-find-status">
+              {findNote ?? (finding.query ? (matches.length ? format(ui.findCount!, { at: matchAt >= 0 ? matchAt + 1 : "–", count: matches.length }) : ui.findNone) : "")}
+            </span>
+            <label className="flex items-center gap-2">
+              <input type="checkbox" checked={finding.matchCase} onChange={(e) => setFinding({ ...finding, matchCase: e.target.checked })} className="accent-[var(--color-accent)] size-4" data-testid="sheet-find-case" />
+              {ui.findCase}
+            </label>
+            <label className="flex items-center gap-2">
+              <input type="checkbox" checked={finding.wholeCell} onChange={(e) => setFinding({ ...finding, wholeCell: e.target.checked })} className="accent-[var(--color-accent)] size-4" data-testid="sheet-find-whole" />
+              {ui.findWhole}
+            </label>
+            {finding.replacing && (
+              <span className="flex w-full flex-wrap items-center gap-2">
+                <input
+                  className="input min-h-9 w-44 py-1"
+                  aria-label={ui.replaceWith}
+                  placeholder={ui.replaceWith}
+                  value={finding.replacement}
+                  onChange={(e) => setFinding({ ...finding, replacement: e.target.value })}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") {
+                      e.preventDefault();
+                      replaceOne();
+                    }
+                  }}
+                  data-testid="sheet-replace-with"
+                />
+                <button type="button" className="btn btn-secondary min-h-9 px-3 text-sm" onClick={replaceOne} disabled={!matches.length} data-testid="sheet-replace">
+                  {ui.replace}
+                </button>
+                <button type="button" className="btn btn-secondary min-h-9 px-3 text-sm" onClick={replaceAll} disabled={!matches.length} data-testid="sheet-replace-all">
+                  {ui.replaceAll}
+                </button>
+              </span>
+            )}
+            </div>
+            <button type="button" className="btn btn-ghost btn-icon min-h-9 min-w-9 shrink-0" onClick={closeFind} aria-label={ui.findClose} title={ui.findClose} data-testid="sheet-find-close">
+              <X size={16} aria-hidden="true" />
+            </button>
+          </div>
+        )}
         {sorting && (
           <div
             role="group"

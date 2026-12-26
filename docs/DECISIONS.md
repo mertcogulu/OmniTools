@@ -3156,3 +3156,15 @@ file stored for formulas the editor doesn't calculate move with their cells. The
 of undo. Filtering, sorting by several columns and sorting columns left to right are not offered
 yet.
 
+## D-167 — Find and replace in the spreadsheet editor (2026-12-26)
+"Find" (or Ctrl+F / Cmd+F with the grid focused; Ctrl+H opens it with Replace) shows a search bar
+over the grid. Like Excel's default ("Look in: Formulas"), it searches what is typed in the cells
+of the sheet on screen, formula text included, row by row from left to right; "Match case" and
+"Whole cell" narrow it, and the text is matched literally. Enter and the arrows go to the next or
+previous match after the selected cell, wrapping around; the status says which match is selected
+("2 of 5", or "– of 5" when the selected cell isn't one). Replace changes every occurrence in the
+selected matching cell and moves to the next match; Replace all changes every matching cell in one
+step of undo and says how many. Replaced text goes through the same input rules as typing (TRUE and
+FALSE in capitals). The browser's own Ctrl+F still works everywhere else on the page. Searching the
+calculated values of formulas, all sheets at once, and regular expressions are not offered.
+

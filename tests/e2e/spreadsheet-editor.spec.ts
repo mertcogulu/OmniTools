@@ -240,6 +240,58 @@ test.describe("Spreadsheet editor", () => {
     await expect(page.getByTestId("sheet-grid")).toBeFocused();
   });
 
+  test("finds and replaces in the sheet, formulas included, with Ctrl+F and Ctrl+H", async ({ page }) => {
+    await page.goto("/en/tools/spreadsheet-editor/");
+    await clickCell(page, "A1");
+    await paste(page, "Apple pie\tapple\nPineapple\t=LEN(A1)\nAPPLE\tpear");
+    await clickCell(page, "B3");
+    await page.keyboard.press("ControlOrMeta+f");
+    const query = page.getByTestId("sheet-find-query");
+    await expect(query).toBeFocused();
+    await query.fill("apple");
+    await expect(page.getByTestId("sheet-find-status")).toHaveText("– of 4");
+    // Enter goes to the next match after the selected cell, wrapping to the top; Shift+Enter goes back.
+    await query.press("Enter");
+    await expect(page.getByTestId("sheet-namebox")).toHaveValue("A1");
+    await expect(page.getByTestId("sheet-find-status")).toHaveText("1 of 4");
+    await query.press("Enter");
+    await expect(page.getByTestId("sheet-namebox")).toHaveValue("B1");
+    await query.press("Shift+Enter");
+    await query.press("Shift+Enter");
+    await expect(page.getByTestId("sheet-namebox")).toHaveValue("A3");
+    await page.getByTestId("sheet-find-case").check();
+    await expect(page.getByTestId("sheet-find-status")).toHaveText("– of 2");
+    await page.getByTestId("sheet-find-whole").check();
+    await expect(page.getByTestId("sheet-find-status")).toHaveText("– of 1");
+    await query.fill("LEN");
+    await page.getByTestId("sheet-find-case").uncheck();
+    await page.getByTestId("sheet-find-whole").uncheck();
+    await expect(page.getByTestId("sheet-find-status")).toHaveText("– of 1");
+    await query.fill("kiwi");
+    await expect(page.getByTestId("sheet-find-status")).toHaveText("No matches");
+    await query.press("Escape");
+    await expect(page.getByTestId("sheet-find")).toHaveCount(0);
+    await expect(page.getByTestId("sheet-grid")).toBeFocused();
+
+    // Ctrl+H opens it with Replace: one cell, then all the rest in one step of undo.
+    await page.keyboard.press("ControlOrMeta+h");
+    await query.fill("apple");
+    await page.getByTestId("sheet-replace-with").fill("plum");
+    await page.getByTestId("sheet-find-next").click();
+    await expect(page.getByTestId("sheet-namebox")).toHaveValue("A1");
+    await page.getByTestId("sheet-replace").click();
+    await expect(cell(page, "A1")).toHaveText("plum pie");
+    await expect(page.getByTestId("sheet-namebox")).toHaveValue("B1");
+    await expect(cell(page, "B2")).toHaveText("8");
+    await page.getByTestId("sheet-replace-all").click();
+    await expect(page.getByTestId("sheet-find-status")).toHaveText("Replaced in 3 cells");
+    for (const [name, text] of [["A1", "plum pie"], ["B1", "plum"], ["A2", "Pineplum"], ["A3", "plum"], ["B3", "pear"]]) await expect(cell(page, name!)).toHaveText(text!);
+    await page.getByTestId("sheet-find-close").click();
+    await page.getByTestId("sheet-undo").click();
+    await expect(cell(page, "A2")).toHaveText("Pineapple");
+    await expect(cell(page, "A1")).toHaveText("plum pie");
+  });
+
   test("has no serious accessibility problems while editing", async ({ page }) => {
     await page.goto("/en/tools/spreadsheet-editor/");
     await clickCell(page, "A1");
