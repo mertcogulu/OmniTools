@@ -2243,3 +2243,40 @@ MP4 otherwise.
 - Checked on generated tones (silence for 1 s, then a tone): Opus at 44.1, 48 and 22.05 kHz and
   AAC at 44.1 and 32 kHz all decode to exactly the source length (3.000 s), with the tone starting
   at 1.000 s and at its pitch. A 3 s stereo WAV of 517 KB becomes 36.6 KB at the balanced setting.
+
+## D-136 — MOBI to EPUB (2026-12-26)
+
+- **MOBI to EPUB** (T194) reads Mobipocket books with our own code (`tools/office/mobi.ts`) and
+  writes EPUB 3 with an EPUB 2 NCX. The new `tools/office/epub-package.ts` does the packaging;
+  FB2 to EPUB keeps its own writer for now.
+- What it reads:
+  - PalmDB records, with text stored, PalmDOC-compressed or HUFF/CDIC-compressed (phrases that
+    are themselves coded included);
+  - the trailing entries KindleGen adds to text records (indexing data and the tail of a character
+    split between records);
+  - EXTH metadata: title (503), authors (100), publisher, description, ISBN, date, subjects,
+    language (524, else the header's Windows locale) and the cover (201);
+  - plain PalmDOC text (`TEXtREAd`).
+- How the markup becomes XHTML:
+  - Every `filepos` a link points to gets an anchor at that byte offset before the text is decoded,
+    so links land in the right chapter. An offset inside a tag moves before it; one inside a UTF-8
+    character moves to its start.
+  - `<mbp:pagebreak>` splits chapters. Anchors just before a break move to the page after it.
+    Empty pages join the next one, so their anchors survive.
+  - The guide's `toc` reference names the book's own contents page; its links become the EPUB
+    contents. Without one, chapter headings (or a short first line) do.
+  - Unclosed `<p>` tags are closed where a block starts, as HTML parsers do, so old Mobipocket
+    files don't nest every paragraph (and can't run out of stack).
+  - A whitelist keeps structure and inline formatting. MOBI's presentational attributes become CSS:
+    `align`, `width`/`height` on paragraphs (indent, space above), and `font size` and `color`.
+  - `recindex` images that are JPEG, PNG or GIF are kept; other records are not images.
+- Not read, and said so:
+  - DRM-protected books (encryption type ≠ 0) are refused with a message. Nothing tries to remove
+    the protection.
+  - KF8-only books (AZW3, header version 8 without a MOBI part) are refused with their own message.
+    Combined MOBI/KF8 files, as KindleGen writes them, are read from their MOBI 6 part, and the page
+    says so. Reading KF8's skeleton/fragment layout is a possible later step.
+- Tests write their own MOBI files (`tests/helpers/mobi-fixtures.ts`): a PalmDOC compressor, and a
+  HUFF/CDIC coder with 8-bit codes. Both unit and e2e tests build books with Turkish text crossing
+  record boundaries, a contents page, links, an image, a cover and EXTH metadata, then read the
+  EPUB back. The unit tests open it with our EPUB reader.

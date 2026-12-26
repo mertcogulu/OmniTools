@@ -24715,6 +24715,65 @@
         "run": "OGG'ye dönüştür",
         "formats": "MP3"
       }
+    },
+    "mobi-to-epub": {
+      "name": "MOBI'den EPUB'a",
+      "short": "DRM'siz bir Mobipocket (MOBI) e-kitabını EPUB'a dönüştürün.",
+      "metaTitle": "MOBI'den EPUB'a — Mobipocket e-kitapları tarayıcınızda dönüştürün, ücretsiz ve gizli",
+      "metaDescription": "DRM'siz MOBI, PRC ve AZW e-kitapları tarayıcınızda EPUB 3'e dönüştürün: bölümler, içindekiler, bağlantılar, görseller, kapak ve bilgiler. Hiçbir şey yüklenmez.",
+      "keywords": [
+        "mobi'den epub'a",
+        "mobi epub dönüştürme",
+        "mobi dönüştürücü",
+        "prc'den epub'a",
+        "kindle mobi epub"
+      ],
+      "howTo": [
+        "Bir .mobi, .prc veya .azw dosyası seçin.",
+        "Sayfanın bulduğu başlığı, yazarı ve bölümleri kontrol edin.",
+        "EPUB'u indirin ve herhangi bir e-kitap okuyucuda açın."
+      ],
+      "faq": [
+        {
+          "q": "Kitabım yükleniyor mu?",
+          "a": "Hayır. Kitap bu sayfa tarafından cihazınızda okunur ve dönüştürülür; hiçbir şey bir yere gönderilmez ve sayfa yüklendikten sonra çevrimdışı da çalışır."
+        },
+        {
+          "q": "Neler korunur?",
+          "a": "Başlık, yazarlar, dil, yayıncı, açıklama, tarih, ISBN ve kapak; metin başlıkları, vurguları, hizalaması, girintileri, listeleri, tabloları, bağlantıları ve görselleriyle. Sayfa sonları bölüm olur; kitabın kendi içindekiler sayfası EPUB'un içindekileri olur."
+        },
+        {
+          "q": "DRM'li kitapları dönüştürebilir mi?",
+          "a": "Hayır. Mağazalardan alınan kitaplar genellikle DRM ile korunur; sayfa bunu söyler ve kaldırmaya çalışmaz. Kendi yaptığınız veya ücretsiz kütüphanelerden aldığınız kitaplarda DRM yoktur."
+        },
+        {
+          "q": "Hangi MOBI dosyalarını okur?",
+          "a": "Sıkıştırmasız veya sıkıştırılmış (PalmDOC ya da HUFF/CDIC) Mobipocket 6 kitapları, düz PalmDOC metni ve KindleGen'in yazdığı birleşik MOBI/KF8 dosyalarını, MOBI kısmından. Yalnızca yeni KF8 (AZW3) biçimindeki kitaplar okunmaz; sayfa bir dosya böyleyse söyler."
+        },
+        {
+          "q": "EPUB neden Kindle'dakinden sade görünüyor?",
+          "a": "MOBI kitapları çok az biçim taşır; EPUB onlarda olanı korur, yazı tipini ve aralıkları okuyucu uygulamanıza bırakır."
+        }
+      ],
+      "ui": {
+        "dropTitle": "MOBI e-kitabını buraya bırakın",
+        "addFile": "MOBI dosyası seç",
+        "hint": "En fazla 200 MB, DRM'siz bir .mobi, .prc veya .azw dosyası.",
+        "untitled": "Başlıksız kitap",
+        "stats": "{chapters} bölüm · {images} görsel · {words} kelime",
+        "combinedNote": "Bu dosya kitabı iki kez, MOBI ve KF8 olarak içeriyor; MOBI kısmı okundu.",
+        "download": "EPUB'u indir",
+        "note": "Kapak, bölümler, içindekiler ve bağlantılarla bir EPUB 3 e-kitap oluşturur. Sayfa sonları bölüm olur.",
+        "contents": "Bölümler",
+        "noTitle": "(başlıksız bölüm)",
+        "more": "…ve {count} tane daha",
+        "epubContents": "İçindekiler",
+        "epubCover": "Kapak",
+        "err_wrong_format": "{name} bir MOBI e-kitabı değil.",
+        "err_kf8": "{name} bir KF8 (AZW3) kitabı; bu araç onu henüz okumuyor, yalnızca MOBI kitapları dönüştürülür.",
+        "err_drm": "{name} DRM ile korunuyor, bu yüzden dönüştürülemez.",
+        "err_corrupt": "{name} okunamadı. Bozuk olabilir."
+      }
     }
   }
 }

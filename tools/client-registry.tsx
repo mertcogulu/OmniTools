@@ -373,6 +373,7 @@ const loaders = {
   "odt-to-docx": dynamic(() => import("./office/OdtTools").then((m) => m.OdtConvertTool), { ssr: false, loading: () => <ToolLoading /> }),
   "rtf-to-docx": dynamic(() => import("./office/OdtTools").then((m) => m.OdtConvertTool), { ssr: false, loading: () => <ToolLoading /> }),
   "fb2-to-epub": dynamic(() => import("./office/Fb2Tools").then((m) => m.Fb2ToEpubTool), { ssr: false, loading: () => <ToolLoading /> }),
+  "mobi-to-epub": dynamic(() => import("./office/MobiTools").then((m) => m.MobiToEpubTool), { ssr: false, loading: () => <ToolLoading /> }),
   "xlsx-to-ods": dynamic(() => import("./office/OdsTools").then((m) => m.SheetConvertTool), { ssr: false, loading: () => <ToolLoading /> }),
   "ods-to-xlsx": dynamic(() => import("./office/OdsTools").then((m) => m.SheetConvertTool), { ssr: false, loading: () => <ToolLoading /> }),
   "html-to-docx": dynamic(() => import("./office/HtmlToDocxTool").then((m) => m.HtmlToDocxTool), { ssr: false, loading: () => <ToolLoading /> }),

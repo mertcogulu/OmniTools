@@ -24715,6 +24715,65 @@
         "run": "Convert to OGG",
         "formats": "MP3"
       }
+    },
+    "mobi-to-epub": {
+      "name": "MOBI to EPUB",
+      "short": "Convert a Mobipocket (MOBI) e-book without DRM to EPUB.",
+      "metaTitle": "MOBI to EPUB — convert Mobipocket e-books in your browser, free and private",
+      "metaDescription": "Convert MOBI, PRC and AZW e-books without DRM to EPUB 3 in your browser: chapters, contents, links, images, cover and metadata. Nothing is uploaded.",
+      "keywords": [
+        "mobi to epub",
+        "convert mobi to epub",
+        "mobi converter",
+        "prc to epub",
+        "kindle mobi to epub"
+      ],
+      "howTo": [
+        "Choose a .mobi, .prc or .azw file.",
+        "Check the title, author and chapters the page found.",
+        "Download the EPUB and open it in any e-book reader."
+      ],
+      "faq": [
+        {
+          "q": "Is my book uploaded?",
+          "a": "No. The book is read and converted by this page on your device; nothing is sent anywhere, and it works offline once loaded."
+        },
+        {
+          "q": "What is kept?",
+          "a": "Title, authors, language, publisher, description, date, ISBN and cover; the text with its headings, emphasis, alignment, indents, lists, tables, links and images. Page breaks become chapters, and the book's own contents page becomes the EPUB contents."
+        },
+        {
+          "q": "Can it convert books with DRM?",
+          "a": "No. Books bought from a store are usually protected with DRM; the page says so and doesn't try to remove it. Books you made yourself, or got from free libraries, have no DRM."
+        },
+        {
+          "q": "Which MOBI files does it read?",
+          "a": "Mobipocket 6 books, stored or compressed (PalmDOC or HUFF/CDIC), plain PalmDOC text, and combined MOBI/KF8 files as KindleGen writes them, from their MOBI part. Books only in the newer KF8 (AZW3) format are not read; the page tells you when a file is one."
+        },
+        {
+          "q": "Why does the EPUB look plainer than on a Kindle?",
+          "a": "MOBI books carry very little styling; the EPUB keeps what they have and leaves fonts and spacing to your reader app."
+        }
+      ],
+      "ui": {
+        "dropTitle": "Drop a MOBI e-book here",
+        "addFile": "Choose MOBI file",
+        "hint": "One .mobi, .prc or .azw file without DRM, up to 200 MB.",
+        "untitled": "Untitled book",
+        "stats": "{chapters} chapters · {images} images · {words} words",
+        "combinedNote": "This file holds the book twice, as MOBI and as KF8; the MOBI part was read.",
+        "download": "Download EPUB",
+        "note": "Builds an EPUB 3 e-book with a cover, chapters, contents and links. Page breaks become chapters.",
+        "contents": "Chapters",
+        "noTitle": "(untitled section)",
+        "more": "…and {count} more",
+        "epubContents": "Contents",
+        "epubCover": "Cover",
+        "err_wrong_format": "{name} isn't a MOBI e-book.",
+        "err_kf8": "{name} is a KF8 (AZW3) book, which this tool doesn't read yet; only MOBI books are converted.",
+        "err_drm": "{name} is protected with DRM, so it can't be converted.",
+        "err_corrupt": "{name} could not be read. It may be damaged."
+      }
     }
   }
 }
