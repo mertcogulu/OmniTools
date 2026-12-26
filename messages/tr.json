@@ -24943,6 +24943,80 @@
         "fmt_itf14": "ITF-14",
         "fmt_codabar": "Codabar"
       }
+    },
+    "tiff-to-png": {
+      "name": "TIFF'ten PNG'ye",
+      "short": "Bir TIFF dosyasının her sayfasını kayıpsız PNG'ye dönüştürün.",
+      "metaTitle": "TIFF'ten PNG'ye dönüştürücü — çok sayfalı, faks ve tarayıcı TIFF'leri, ücretsiz ve gizli",
+      "metaDescription": "TIFF ve TIF dosyalarını tarayıcınızda PNG'ye dönüştürün: her sayfa; LZW, Deflate, PackBits, faks (CCITT Grup 3 ve 4) veya JPEG sıkıştırma, 16 bit, CMYK ve saydamlık dahil. Yükleme yok.",
+      "keywords": [
+        "tiff png dönüştürme",
+        "tif dosyasını png yapma",
+        "çok sayfalı tiff png",
+        "online tiff dönüştürücü",
+        "faks tiff png"
+      ],
+      "howTo": [
+        "Bir TIFF veya TIF dosyası seçin; örneğin bir tarama ya da faks.",
+        "Her sayfa cihazınızda PNG'ye dönüştürülür; boyutunu, sıkıştırmasını ve çözünürlüğünü görün.",
+        "PNG'yi ya da tüm sayfaları ZIP olarak indirin."
+      ],
+      "faq": [
+        {
+          "q": "Dosyalarım yükleniyor mu?",
+          "a": "Hayır. TIFF bu sayfa tarafından cihazınızda okunur ve dönüştürülür; hiçbir şey bir yere gönderilmez ve sayfa yüklendikten sonra çevrimdışı da çalışır."
+        },
+        {
+          "q": "Kalite kaybı olur mu?",
+          "a": "Hayır. PNG kayıpsızdır: her piksel aynen korunur. 16 bit ve kayan noktalı resimler, PNG'lerin normalde görüntülendiği kanal başına 8 bite indirilir."
+        },
+        {
+          "q": "Çok sayfalı TIFF'ler ne olur?",
+          "a": "Her sayfa ayrı bir PNG olur ve hepsi tek bir ZIP içinde gelir. Bazı programların her sayfanın yanına koyduğu küçük önizleme kopyaları atlanır."
+        },
+        {
+          "q": "Hangi TIFF'leri okuyabilir?",
+          "a": "Sıkıştırmasız, LZW, Deflate (ZIP), PackBits, CCITT Grup 3 ve Grup 4 (faks) ve JPEG sıkıştırma; şeritler veya döşemeler; siyah beyaz, gri, palet, RGB, CMYK ve YCbCr; 1 ile 16 bit arası ve 32 bit kayan nokta; saydamlıklı veya saydamlıksız; BigTIFF de. JPEG 2000, JBIG ve eski tip JPEG okunmaz."
+        },
+        {
+          "q": "Çözünürlük korunur mu?",
+          "a": "Evet. TIFF'teki inç başına nokta değeri PNG'ye yazılır; böylece yazdırma ve sayfa düzeni programları aynı boyutu kullanır. TIFF döndürülmüş saklandığını söylüyorsa resim de düzeltilir."
+        }
+      ],
+      "ui": {
+        "dropTitle": "TIFF dosyasını buraya bırakın",
+        "addFile": "TIFF dosyası seç",
+        "hint": "En fazla 500 MB TIFF veya TIF.",
+        "notTiff": "{name} bir TIFF dosyası değil.",
+        "damaged": "{name} hasarlı veya bu aracın okuyabildiği bir TIFF değil.",
+        "noPage": "{name} dosyasının hiçbir sayfası dönüştürülemedi:",
+        "converting": "Dönüştürülüyor…",
+        "convertingPages": "Sayfa {done} / {total} dönüştürülüyor…",
+        "resultTitle": "PNG dosyaları",
+        "convertedOne": "{name} PNG'ye dönüştürüldü.",
+        "convertedAll": "{name} dosyasının {count} sayfasının tamamı PNG'ye dönüştürüldü.",
+        "convertedMany": "{name} dosyasının {total} sayfasından {count} tanesi PNG'ye dönüştürüldü.",
+        "downloadZip": "{count} dosyanın tümünü ZIP olarak indir",
+        "downloadPng": "PNG'yi indir",
+        "page": "Sayfa {n}",
+        "pageFile": "sayfa",
+        "pageAlt": "Sayfa {n}",
+        "bits": "{bits} bit × {samples}",
+        "uncompressed": "sıkıştırmasız",
+        "dpi": "{dpi} dpi",
+        "colour_bilevel": "siyah beyaz",
+        "colour_grey": "gri tonlamalı",
+        "colour_grey-alpha": "saydamlıklı gri tonlamalı",
+        "colour_rgb": "renkli",
+        "colour_rgba": "saydamlıklı renkli",
+        "reasonCompression": "Bu aracın okuyamadığı {name} sıkıştırmasını kullanıyor.",
+        "reasonTooLarge": "100 megapikselden büyük.",
+        "reasonFormat": "Piksel biçimi desteklenmiyor ({detail}).",
+        "reasonDamaged": "Verisi hasarlı.",
+        "reasonMemory": "Resim bu cihazın belleği için çok büyük.",
+        "previewOne": "Dosyada saklanan 1 önizleme kopyası atlandı.",
+        "previewMany": "Dosyada saklanan {count} önizleme kopyası atlandı."
+      }
     }
   }
 }

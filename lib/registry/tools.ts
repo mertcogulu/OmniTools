@@ -741,6 +741,20 @@ export const TOOLS: readonly ToolDefinition[] = [
     tests: ["tests/unit/image-geometry.test.ts", "tests/unit/validation.test.ts", "tests/e2e/image-formats.spec.ts"],
   },
   {
+    id: "T064",
+    slug: "tiff-to-png",
+    category: "image-conversion",
+    status: "released",
+    processing: "local",
+    privacyVerified: true, // tests/e2e/tiff-to-png.spec.ts
+    icon: "FileImage",
+    input: { type: "files", kinds: ["any"], extensions: [".tif", ".tiff"], mimeTypes: ["image/tiff"], minFiles: 1, maxFiles: 1, maxFileBytes: 500 * MB, maxTotalBytes: 500 * MB },
+    output: { type: "file", mimeType: "image/png", extension: ".png" },
+    engine: { library: "Tulyra TIFF reader and PNG writer · fflate 0.8.4 · browser JPEG decoder (JPEG-compressed TIFFs only)", license: "Own code (project license) · MIT · Web standard", worker: true },
+    related: ["bmp-to-png", "png-to-pdf", "compress-png", "view-exif-metadata"],
+    tests: ["tests/unit/image-tiff.test.ts", "tests/e2e/tiff-to-png.spec.ts"],
+  },
+  {
     id: "T065",
     slug: "gif-to-png",
     category: "image-conversion",
